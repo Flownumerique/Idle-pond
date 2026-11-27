@@ -100,6 +100,19 @@ namespace IdlePond.Noyau
     /// elle est bornée en rangs. `Espece` est null pour elle aussi.
     public sealed record AmeliorationDeRenaissance(string Id, PorteeDAmelioration Portee, string Espece);
 
+    /* ─── Reliques (spec du 2026-11-27) ───────────────────────────────────── */
+
+    public enum SourceDeRelique { Expedition, Exploit }
+    public enum PorteeDeRelique { Tribu, Lieu, Tout }
+
+    /// <summary>
+    /// Une relique : un objet rapporté d'une expédition ou offert par un exploit, qui
+    /// multiplie la production. `Tribus` liste celles qui peuvent la rapporter (vide pour un
+    /// exploit) ; `Cible` est l'id d'une espèce (Tribu), d'une assise (Lieu), ou null (Tout).
+    /// </summary>
+    public sealed record Relique(string Id, string Assise, SourceDeRelique Source, IReadOnlyList<string> Tribus,
+        PorteeDeRelique Portee, string Cible, double Multiplicateur);
+
     /* ─── Bonus de lieu et techniques (spec du 2026-10-10) ────────────────── */
 
     /// <summary>

@@ -93,6 +93,20 @@ namespace IdlePond.Noyau.Donnees
                 "On les voit passer, jamais arriver. Leur voile dit ce qui vient d’avoir lieu."),
         };
 
+        /// <summary>
+        /// Le nom et le texte de chaque relique. PROVISOIRES : à faire valider par l'auteur.
+        /// Le narrateur rapporte ce qui est là, il n'explique pas pourquoi.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, (string Nom, string Texte)> NOM_DES_RELIQUES = new Dictionary<string, (string Nom, string Texte)>
+        {
+            ["relique-noue-1"] = ("le galet chantant", "Un galet lisse, rapporté du fil de l’eau. Il garde le chant des vairons."),
+            ["relique-noue-2"] = ("la plume de héron", "Tombée sur la berge, elle sent encore la vase de la Noue."),
+            ["relique-noue-exploit"] = ("la graine de nénuphar", "Offerte à la Noue le jour où elle a tout rendu."),
+            ["relique-gour-1"] = ("l’écaille de cristal", "Prise dans la roche du Gour. Elle renvoie l’eau qui file."),
+            ["relique-gour-2"] = ("la dent de lamproie", "Elle a remonté tout ce qui descend, et s’en souvient."),
+            ["relique-gour-exploit"] = ("la vasque de pierre", "Creusée par l’eau, offerte à toutes les eaux."),
+        };
+
         /// La faune d'ambiance, dans l'ordre où on la rencontre (Codex v1.3, §2).
         public static readonly IReadOnlyList<(string Id, TexteDeFaune Texte)> TEXTES_DE_LA_FAUNE = new (string, TexteDeFaune)[]
         {

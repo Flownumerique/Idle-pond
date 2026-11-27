@@ -761,6 +761,20 @@ namespace IdlePond.Noyau
         /// </summary>
         public const double SECONDES_MINIMALES_POUR_ANNONCER_LE_RETOUR = 60;
 
+        /* ─── Expéditions (spec du 2026-11-27) ──────────────────────────────────────*/
+
+        /// [P] graine — la durée d'une expédition, en secondes, indexée par rang d'assise
+        /// (40 min à la Noue, 2 h au Gour). À régler au simulateur.
+        public static readonly IReadOnlyList<double> DUREES_D_EXPEDITION_SECONDES = new[] { 2400.0, 7200.0 };
+
+        /// [P] graine — la chance qu'une expédition rapporte une relique, indexée par rang
+        /// d'assise. À régler au simulateur.
+        public static readonly IReadOnlyList<double> CHANCES_DE_RELIQUE = new[] { 0.30, 0.30 };
+
+        /// [P] graine — `K`, la part du mana qu'une expédition rapporte, en multiple de ce que
+        /// la tribu aurait produit sur place. À régler au simulateur.
+        public const double PART_DU_MANA_D_EXPEDITION = 1.2;
+
         /* ─── Boucle ────────────────────────────────────────────────────────────────*/
 
         /// Le jeu appelle tick à 100 ms. Le simulateur l'appelle avec 60 s ou 8 h.
