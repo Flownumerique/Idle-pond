@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using IdlePond.Noyau.Donnees;
+
+namespace IdlePond.Noyau
+{
+    /// <summary>
+    /// IdlePond — les expéditions : une tribu convaincue part pour un lieu ouvert, y reste
+    /// un temps fixe, et rapporte du mana et peut-être une relique (spec 2026-11-27).
+    ///
+    /// Pur et sans hasard : le départ fige la durée et le mana promis ; le tirage de la
+    /// relique n'a lieu qu'à l'arrivée, jamais sur le chemin continu.
+    /// </summary>
+    public static class Expeditions
+    {
+        /// Vrai dès que la percée vers le deuxième lieu a été atteinte, dans ce cycle ou un précédent.
+        public static bool Debloquees(EtatJeu etat) =>
+            Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts) > Assises.Toutes[1].IndexPremierPalier;
+
+        /// Un lieu est ouvert quand son premier palier est creusé.
+        public static bool LieuOuvert(EtatJeu etat, Assise lieu) => lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts;
+
+        /// Le lieu de la tribu et celui juste avant lui, ouverts, dans l'ordre des rangs.
+        public static IReadOnlyList<Assise> LieuxCompatibles(EtatJeu etat, Espece espece)
+        {
+            var chezElle = Assises.ParId(espece.Assise);
+            return Assises.Toutes
+                .Where(a => a.Rang == chezElle.Rang || a.Rang == chezElle.Rang - 1)
+                .Where(a => LieuOuvert(etat, a))
+                .OrderBy(a => a.Rang)
+                .ToList();
+        }
+
+        public static double DureeSecondes(Assise lieu) => Constantes.DUREES_D_EXPEDITION_SECONDES[lieu.Rang - 1];
+
+        /// Les reliques d'expédition de ce lieu que cette tribu peut trouver et que le séjour ne tient pas encore.
+        public static IReadOnlyList<Relique> ReliquesARapporter(EtatJeu etat, Espece espece, Assise lieu) =>
+            Reliques.DuLieu(lieu.Id)
+                .Where(r => r.Source == SourceDeRelique.Expedition
+                    && r.Tribus.Contains(espece.Id)
+                    && !etat.Cycle.Reliques.Contains(r.Id))
+                .ToList();
+
+        /// Ce que la tribu rapportera, figé au départ : sa production d'alors, sur la durée, majorée.
+        public static Decimal ManaPromis(EtatJeu etat, Espece espece, Assise lieu) =>
+            Economie.ProductionDeLEspece(etat, espece)
+                .Mul(DureeSecondes(lieu))
+                .Mul(Constantes.PART_DU_MANA_D_EXPEDITION);
+
+        public static bool EnVoyage(EtatJeu etat, string especeId) =>
+            etat.Cycle.Expedition != null && etat.Cycle.Expedition.Espece == especeId;
+    }
+}

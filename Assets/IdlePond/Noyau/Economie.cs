@@ -132,6 +132,8 @@ namespace IdlePond.Noyau
         {
             if (!etat.Cycle.Especes.TryGetValue(espece.Id, out var vivante) || !vivante.Debloquee || vivante.Niveau == 0)
                 return new Decimal(0);
+            // Une tribu en voyage ne capte plus : son mana est promis, pas produit.
+            if (Expeditions.EnVoyage(etat, espece.Id)) return new Decimal(0);
             return DebitAmeliore(etat, espece)
                 .Mul(vivante.Niveau)
                 .Mul(MultiplicateurDeSeuil(vivante.Niveau))

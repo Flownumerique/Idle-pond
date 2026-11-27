@@ -307,6 +307,31 @@ namespace IdlePond.Noyau
          * inchangé : c'est au-dessus du noyau de ne pas le proposer.
          */
 
+        /// <summary>
+        /// Envoyer une tribu convaincue en expédition. Refusé (même référence) si les
+        /// expéditions ne sont pas débloquées, si la tribu n'est pas convaincue, si le lieu
+        /// ne lui convient pas ou est fermé, ou si une expédition est déjà en cours. Le mana
+        /// promis et la durée sont figés ici : améliorer la tribu en voyage ne les change pas.
+        /// </summary>
+        public static EtatJeu PartirEnExpedition(EtatJeu etat, string especeId, string assiseId)
+        {
+            if (!Expeditions.Debloquees(etat)) return etat;
+            if (etat.Cycle.Expedition != null) return etat;
+            var espece = Especes.ParId(especeId);
+            var lieu = Assises.ParId(assiseId);
+            if (espece == null || lieu == null) return etat;
+            if (!etat.Cycle.Especes.TryGetValue(especeId, out var vivante) || !vivante.Debloquee || vivante.Niveau == 0) return etat;
+            if (!Expeditions.LieuxCompatibles(etat, espece).Contains(lieu)) return etat;
+            var promis = Expeditions.ManaPromis(etat, espece, lieu);
+            return etat with
+            {
+                Cycle = etat.Cycle with
+                {
+                    Expedition = new EtatExpedition(especeId, assiseId, Expeditions.DureeSecondes(lieu), promis),
+                },
+            };
+        }
+
         /// Creuser le palier suivant. Bloqué doux si son coût dépasse la contenance.
         static EtatJeu CreuserSansApprendre(EtatJeu etat)
         {
