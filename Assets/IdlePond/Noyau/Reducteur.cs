@@ -7,9 +7,11 @@ namespace IdlePond.Noyau
 {
     /// `Retours` : les expéditions arrivées pendant le pas, dans l'ordre. Jamais null : les
     /// appelants d'avant les expéditions construisent sans et lisent une liste vide.
-    public sealed record ResultatDeTick(EtatJeu Etat, IReadOnlyList<string> Declenches, IReadOnlyList<RetourDExpedition> Retours = null)
+    public sealed record ResultatDeTick(EtatJeu Etat, IReadOnlyList<string> Declenches, IReadOnlyList<RetourDExpedition> Retours = null, IReadOnlyList<string> Exploits = null)
     {
         public IReadOnlyList<RetourDExpedition> Retours { get; init; } = Retours ?? Array.Empty<RetourDExpedition>();
+        /// Les reliques d'exploit tombées pendant le pas. Jamais null, comme `Retours`.
+        public IReadOnlyList<string> Exploits { get; init; } = Exploits ?? Array.Empty<string>();
     }
 
     /// Ce qu'une tribu rapporte en rentrant : le mana promis au départ, et la relique trouvée
@@ -172,11 +174,25 @@ namespace IdlePond.Noyau
             var aZero = etat with { Cycle = etat.Cycle with { Expedition = expedition with { SecondesRestantes = 0 } } };
             var avant = TickContinu(aZero, r, absent, dejaAbsentSecondes);
             var (rentree, retour) = Expeditions.Arriver(avant.Etat);
-            var apres = TickDetaille(rentree, dt - r, absent, dejaAbsentSecondes + r);
+            var reste = dt - r;
+            var apres = reste > 0
+                ? TickDetaille(rentree, reste, absent, dejaAbsentSecondes + r)
+                : Verifier(rentree);
             return new ResultatDeTick(
                 apres.Etat,
                 avant.Declenches.Concat(apres.Declenches).ToList(),
-                new[] { retour }.Concat(apres.Retours).ToList());
+                new[] { retour }.Concat(apres.Retours).ToList(),
+                avant.Exploits.Concat(apres.Exploits).ToList());
+        }
+
+        /// Les vérifications de fin de pas : succès, puis exploits. L'arrivée pile à la fin du
+        /// pas ne laisse aucun morceau à avancer, mais l'état d'après (tribu rentrée, relique
+        /// rapportée) doit les passer comme n'importe quel pas.
+        static ResultatDeTick Verifier(EtatJeu etat)
+        {
+            var succes = RegleDesSucces.VerifierSucces(etat);
+            var (suivant, exploits) = Exploits.Verifier(succes.Etat);
+            return new ResultatDeTick(suivant, succes.Declenches, null, exploits);
         }
 
         /// Le pas homogène, sans coupure : la production est constante sur tout l'intervalle.
@@ -228,8 +244,7 @@ namespace IdlePond.Noyau
                 },
             };
 
-            var resultat = RegleDesSucces.VerifierSucces(avance);
-            return new ResultatDeTick(resultat.Etat, resultat.Declenches);
+            return Verifier(avance);
         }
 
         /// Le contrat du §5.1. `TickDetaille` en rend en plus les succès déclenchés.
