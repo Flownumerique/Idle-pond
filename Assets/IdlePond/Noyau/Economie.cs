@@ -138,7 +138,8 @@ namespace IdlePond.Noyau
                 .Mul(vivante.Niveau)
                 .Mul(MultiplicateurDeSeuil(vivante.Niveau))
                 .Mul(MultiplicateurDAmelioration(etat, espece))
-                .Fois(MultiplicateurDeLieu(etat, espece));
+                .Fois(MultiplicateurDeLieu(etat, espece))
+                .Fois(MultiplicateurDesReliques(etat, espece));
         }
 
         /// Ce qu'une espèce donne réellement par seconde, tous termes nommés appliqués.
@@ -304,6 +305,9 @@ namespace IdlePond.Noyau
                 new LigneDeCaptation(
                     TermeDeFormule.MultiplicateurDeLieu, MultiplicateurDeLieu(etat, espece),
                     new SourceDeTerme(QuoiSource.BonusDeLieu, RegistreDesBonus.DuLieu(espece.Assise).Sum(b => RangDeBonus(etat, b.Id)))),
+                new LigneDeCaptation(
+                    TermeDeFormule.MultiplicateurDeReliques, MultiplicateurDesReliques(etat, espece),
+                    new SourceDeTerme(QuoiSource.Reliques, ReliquesVisant(etat, espece).Count())),
             };
         }
 
@@ -570,6 +574,18 @@ namespace IdlePond.Noyau
         }
 
         /// Le multiplicateur que les bonus de son lieu donnent à une espèce. 1 sans bonus.
+        /// Les reliques tenues cette vie qui visent l'espèce : sa tribu, son lieu, ou tout.
+        static IEnumerable<Relique> ReliquesVisant(EtatJeu etat, Espece espece) =>
+            etat.Cycle.Reliques
+                .Select(Reliques.ParId)
+                .Where(r => r != null && (r.Portee == PorteeDeRelique.Tout
+                    || (r.Portee == PorteeDeRelique.Tribu && r.Cible == espece.Id)
+                    || (r.Portee == PorteeDeRelique.Lieu && r.Cible == espece.Assise)));
+
+        /// Le produit des multiplicateurs des reliques qui visent l'espèce ; 1 sans relique.
+        public static double MultiplicateurDesReliques(EtatJeu etat, Espece espece) =>
+            ReliquesVisant(etat, espece).Aggregate(1.0, (produit, r) => produit * r.Multiplicateur);
+
         public static double MultiplicateurDeLieu(EtatJeu etat, Espece espece) =>
             FacteurDeBonus(etat, TermeDeFormule.MultiplicateurDeLieu, espece.Assise);
 

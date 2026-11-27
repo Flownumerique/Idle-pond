@@ -78,6 +78,21 @@ namespace IdlePond.Tests
             }
         }
 
+        [Test, Description("avec des reliques tenues, le produit des lignes égale encore la production")]
+        public void Le_produit_des_lignes_egale_la_production_avec_des_reliques_tenues()
+        {
+            var sans = EtatDeTravail.Creer();
+            var etat = sans with { Cycle = sans.Cycle with { Reliques = new[] { "relique-noue-1", "relique-noue-2", "relique-gour-1", "relique-gour-exploit" } } };
+            foreach (var espece in Especes.Toutes.Where(e => e.Palier < etat.Cycle.PaliersOuverts))
+            {
+                var detail = Economie.DetailDeCaptation(etat, espece);
+                var produit = detail.Aggregate(new Decimal(1), (acc, ligne) => acc.Mul(ligne.Valeur));
+                Comparateur.ComparerATolerance(produit, Economie.ProductionDeLEspece(etat, espece));
+                var ligneDeReliques = detail.Single(l => l.Terme == TermeDeFormule.MultiplicateurDeReliques);
+                Assert.AreEqual(Economie.MultiplicateurDesReliques(etat, espece), ligneDeReliques.Valeur, 1e-12, espece.Id);
+            }
+        }
+
         [Test, Description("l'échelle de production est neutre : le détail de captation n'a pas de ligne pour elle")]
         public void L_echelle_de_production_est_neutre_tant_que_le_detail_ne_la_montre_pas()
         {

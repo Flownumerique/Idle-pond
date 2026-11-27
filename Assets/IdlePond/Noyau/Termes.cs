@@ -16,6 +16,7 @@ namespace IdlePond.Noyau
             TermeDeFormule.MultiplicateurDensite, TermeDeFormule.DebitAmbiant, TermeDeFormule.MultiplicateurHeros,
             TermeDeFormule.MultiplicateurAmelioration, TermeDeFormule.AmeliorationGlobale,
             TermeDeFormule.MultiplicateurDeLieu, TermeDeFormule.BaseDuToucher, TermeDeFormule.MultiplicateurDuToucher,
+            TermeDeFormule.MultiplicateurDeReliques,
         };
 
         public static readonly IReadOnlyList<TermeDeFormule> DE_COUT = new[]

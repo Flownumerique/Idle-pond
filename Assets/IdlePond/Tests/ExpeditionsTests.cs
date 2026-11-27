@@ -231,5 +231,43 @@ namespace IdlePond.Tests
             Assert.AreEqual(3600, pasRevenue.Etat.Cycle.Expedition.SecondesRestantes, 1e-9);
             Assert.AreEqual(longue.Prng, pasRevenue.Etat.Prng);
         }
+
+        /* ─── les reliques dans la production ─── */
+
+        static EtatJeu Tenant(EtatJeu etat, params string[] ids) =>
+            etat with { Cycle = etat.Cycle with { Reliques = ids } };
+
+        [Test]
+        public void Une_relique_de_tribu_multiplie_sa_tribu_seule()
+        {
+            var sans = EtatDeTravail.Creer();
+            var avec = Tenant(sans, "relique-gour-2", "relique-noue-1");
+            Assert.AreEqual(1.20, Economie.MultiplicateurDesReliques(avec, Especes.ParId("lamproie")), 1e-12);
+            Assert.AreEqual(1.0, Economie.MultiplicateurDesReliques(avec, Chabot), 1e-12);
+            // relique-noue-1 vise le vairon, convaincu : sa production monte de 1,20 exactement.
+            Comparateur.ComparerATolerance(Economie.ProductionDeLEspece(sans, Vairon).Mul(1.2), Economie.ProductionDeLEspece(avec, Vairon));
+            Assert.AreEqual(Economie.ProductionDeLEspece(sans, Epinoche).ToString(), Economie.ProductionDeLEspece(avec, Epinoche).ToString());
+        }
+
+        [Test]
+        public void Une_relique_de_lieu_multiplie_les_tribus_du_lieu()
+        {
+            var sans = EtatDeTravail.Creer();
+            var avec = Tenant(sans, "relique-gour-1");
+            Comparateur.ComparerATolerance(Economie.ProductionDeLEspece(sans, Epinoche).Mul(1.15), Economie.ProductionDeLEspece(avec, Epinoche));
+            Assert.AreEqual(1.15, Economie.MultiplicateurDesReliques(avec, Chabot), 1e-12);
+            Assert.AreEqual(1.0, Economie.MultiplicateurDesReliques(avec, Vairon), 1e-12);
+            Assert.AreEqual(Economie.ProductionDeLEspece(sans, Vairon).ToString(), Economie.ProductionDeLEspece(avec, Vairon).ToString());
+        }
+
+        [Test]
+        public void Les_reliques_se_multiplient_entre_elles()
+        {
+            var etat = Tenant(EtatDeTravail.Creer(), "relique-noue-1", "relique-noue-2", "relique-gour-exploit");
+            Assert.AreEqual(1.20 * 1.15 * 1.10, Economie.MultiplicateurDesReliques(etat, Vairon), 1e-12);
+            Assert.AreEqual(1.15 * 1.10, Economie.MultiplicateurDesReliques(etat, Espece_("loche")), 1e-12);
+        }
+
+        static Espece Espece_(string id) => Especes.ParId(id);
     }
 }

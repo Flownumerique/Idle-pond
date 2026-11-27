@@ -187,6 +187,8 @@ namespace IdlePond.Jeu.UI
                     return valeur == 0 ? E.AUCUNE_AMELIORATION : Remplir(E.AMELIORE_FOIS, valeur);
                 case QuoiSource.BonusDeLieu:
                     return valeur == 0 ? E.AUCUN_BONUS_DE_LIEU : Remplir(E.BONUS_DE_LIEU_RANGS, valeur);
+                case QuoiSource.Reliques:
+                    return valeur == 0 ? E.AUCUNE_RELIQUE_VISEE : valeur == 1 ? E.UNE_RELIQUE_VISEE : Remplir(E.RELIQUES_VISEES, valeur);
                 default:
                     return E.PLUS_BAS;
             }

@@ -513,6 +513,9 @@ namespace IdlePond.Noyau.Donnees
             public const string DOCK_DEBLOQUER = "Débloquer";
             public const string AUCUN_BONUS_DE_LIEU = "aucun bonus de lieu";
             public const string BONUS_DE_LIEU_RANGS = "{0} rangs de bonus de lieu";
+            public const string AUCUNE_RELIQUE_VISEE = "aucune relique ne la vise";
+            public const string UNE_RELIQUE_VISEE = "1 relique la vise";
+            public const string RELIQUES_VISEES = "{0} reliques la visent";
 
             /* — Le dock : un mot sous chaque icône, qui tient sous le pouce ————————— */
             public const string DOCK_TOI = "Toi";

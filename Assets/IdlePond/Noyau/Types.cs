@@ -25,6 +25,8 @@ namespace IdlePond.Noyau
         // production, ajouté le 2026-11-14 : toucher la mare (spec du 2026-10-11). `DebitAmbiant`,
         // plus haut, est l'ancien `DebitHeros` renommé à sa place : sa valeur ne bouge pas.
         BaseDuToucher, MultiplicateurDuToucher,
+        // production, ajouté le 2026-11-27 : les reliques tenues (spec des expéditions). En queue.
+        MultiplicateurDeReliques,
     }
 
     public enum CapaciteId
@@ -206,7 +208,7 @@ namespace IdlePond.Noyau
 
     /* ─── Détail de captation (§8.2) ──────────────────────────────────────── */
 
-    public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu }
+    public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu, Reliques }
 
     /// Une structure, jamais une phrase : le noyau ne fabrique aucun texte d'écran.
     /// `Valeur` est le niveau, le palier, le nombre d'espèces, les paliers ouverts,

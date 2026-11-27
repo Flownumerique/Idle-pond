@@ -75,5 +75,25 @@ namespace IdlePond.Tests
             CollectionAssert.AreEqual(new[] { 0.3, 0.3 }, Constantes.CHANCES_DE_RELIQUE);
             Assert.AreEqual(1.2, Constantes.PART_DU_MANA_D_EXPEDITION);
         }
+
+        [Test]
+        public void La_cible_de_chaque_relique_est_coherente_avec_sa_portee()
+        {
+            foreach (var relique in Reliques.Toutes)
+            {
+                switch (relique.Portee)
+                {
+                    case PorteeDeRelique.Tribu:
+                        Assert.IsNotNull(Especes.ParId(relique.Cible), relique.Id);
+                        break;
+                    case PorteeDeRelique.Lieu:
+                        Assert.IsTrue(Assises.Toutes.Any(a => a.Id == relique.Cible), relique.Id);
+                        break;
+                    default:
+                        Assert.IsNull(relique.Cible, relique.Id);
+                        break;
+                }
+            }
+        }
     }
 }
