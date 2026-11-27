@@ -148,9 +148,9 @@ namespace IdlePond.Tests
                 var decor = RegistreDArt.DecorDe(lieu);
                 var assise = Assises.ParId(lieu);
                 Assert.That(decor.Assise, Is.EqualTo(lieu), "un vrai décor, pas celui de la Noue par défaut");
-                Assert.That(decor.Lumieres, Has.Count.EqualTo(assise.NombreDePaliers), lieu);
-                Assert.That(decor.Eau, Has.Count.EqualTo(5), lieu);
-                Assert.That(decor.Roche, Has.Count.EqualTo(4), lieu);
+                Assert.That(decor.Lumieres.Count, Is.EqualTo(assise.NombreDePaliers), lieu);
+                Assert.That(decor.Eau.Count, Is.EqualTo(5), lieu);
+                Assert.That(decor.Roche.Count, Is.EqualTo(4), lieu);
                 Assert.That(decor.Inclusions.Count, Is.GreaterThanOrEqualTo(2), lieu);
                 Assert.That(decor.Jonction, Is.EqualTo(JonctionDeLieu.Cassure), $"{lieu} : une membrane de sa magie");
                 Assert.That(decor.Magie.HasValue, Is.True, lieu);

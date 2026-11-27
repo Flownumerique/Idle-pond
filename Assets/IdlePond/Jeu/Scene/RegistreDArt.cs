@@ -201,8 +201,12 @@ namespace IdlePond.Jeu.Scene
         /// Les lieux dont le décor est dessiné, dans l'ordre (2026-11-26) : les assises dessinées,
         /// puis les quatre lieux à venir, préparés en avance — eau, parois, corniches, fond, roche,
         /// membrane. Leurs identifiants restent ceux du noyau tant qu'ils ne sont pas livrés :
-        /// `assise-3` est l'Aven.
-        public static readonly IReadOnlyList<string> DECORS_DESSINES = new[] { "noue", "gour", "assise-3", "assise-4", "assise-5", "assise-6" };
+        /// le troisième est l'Aven.
+        public static readonly IReadOnlyList<string> DECORS_DESSINES = new[] { "noue", "gour", Lieu(2), Lieu(3), Lieu(4), Lieu(5) };
+
+        /// L'identifiant du noyau du lieu de ce rang (0 : la Noue) — lu dans `Assises`, jamais
+        /// recopié, tant que les lieux à venir n'ont pas de nom.
+        static string Lieu(int rang) => Assises.Toutes[rang].Id;
 
         static readonly Dictionary<string, DecorDArt> DECORS = new Dictionary<string, DecorDArt>
         {
@@ -271,8 +275,8 @@ namespace IdlePond.Jeu.Scene
 
             // III · l'Aven (le récif fossile), l'Éclat : violet électrique, blanc. Un calcaire
             // sombre où dorment des ammonites et des coquilles, fendu de veines d'éclat.
-            ["assise-3"] = new DecorDArt(
-                "assise-3",
+            [Lieu(2)] = new DecorDArt(
+                Lieu(2),
                 new[] { 0.34, 0.33, 0.32, 0.31, 0.30, 0.29, 0.28, 0.27, 0.26, 0.25, 0.24, 0.23 },
                 0xC8B8F0,
                 new[] { 0x8C7CE0, 0x6A58C8, 0x4C3CA0, 0x30267A, 0x1C1650 },
@@ -294,8 +298,8 @@ namespace IdlePond.Jeu.Scene
 
             // IV · la fosse, le Gel : bleu glacier, argent. De la glace à grandes facettes,
             // givrée au bord, et des glaçons sous les corniches.
-            ["assise-4"] = new DecorDArt(
-                "assise-4",
+            [Lieu(3)] = new DecorDArt(
+                Lieu(3),
                 new[] { 0.30, 0.29, 0.28, 0.27, 0.26, 0.25, 0.24, 0.23, 0.22, 0.21, 0.20, 0.19 },
                 0xD8F4FF,
                 new[] { 0xA8E8F8, 0x78C8E8, 0x4C98C8, 0x2C6898, 0x183C60 },
@@ -316,8 +320,8 @@ namespace IdlePond.Jeu.Scene
 
             // V · la faille chaude, la Braise : rouge sang, orange, soufre. Du basalte en colonnes,
             // veiné de lave, et des bassins de lave au fond.
-            ["assise-5"] = new DecorDArt(
-                "assise-5",
+            [Lieu(4)] = new DecorDArt(
+                Lieu(4),
                 new[] { 0.38, 0.37, 0.36, 0.35, 0.34, 0.33, 0.32, 0.31, 0.30, 0.29, 0.28, 0.27 },
                 0xFFD0A0,
                 new[] { 0xE88850, 0xC85A38, 0x983A2C, 0x642420, 0x381414 },
@@ -338,8 +342,8 @@ namespace IdlePond.Jeu.Scene
 
             // VI · la mer relique, le Sel : nacre, vert-de-gris, noir. Des lits de sel et de
             // schiste noir, des cubes de sel, une croûte blanche sur les corniches.
-            ["assise-6"] = new DecorDArt(
-                "assise-6",
+            [Lieu(5)] = new DecorDArt(
+                Lieu(5),
                 new[] { 0.26, 0.25, 0.24, 0.23, 0.22, 0.21, 0.20, 0.19 },
                 0xD8E8DC,
                 new[] { 0x8CB8A8, 0x5E9888, 0x3E7468, 0x26504A, 0x14302E },
