@@ -72,7 +72,8 @@ namespace IdlePond.Noyau
                     EspecesAyantAtteintCent: Array.Empty<string>(),
                     ManaAmbiant: new Decimal(0),
                     HeuresHorsLigneCreditees: 0,
-                    AmeliorationsDeRenaissance: new Dictionary<string, int>()),
+                    AmeliorationsDeRenaissance: new Dictionary<string, int>(),
+                    ReliquesTrouvees: Array.Empty<string>()),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: Array.Empty<MesureDeCycle>(),
                     SecondesDepuisDernierSucces: 0,

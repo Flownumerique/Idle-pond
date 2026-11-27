@@ -157,7 +157,15 @@ namespace IdlePond.Noyau
         IReadOnlyDictionary<string, int> Bonus,
         // « La file » (2026-11-14) : les creux demandés d'avance, payés seuls dès que le mana
         // arrive. Du cycle : la renaissance les oublie avec la roche qu'ils devaient ouvrir.
-        int CreuxDemandes);
+        int CreuxDemandes,
+        // « Les expéditions » (2026-11-27) : au plus une en cours (null = aucune), et les
+        // reliques tenues dans cette vie. Du cycle : la renaissance les oublie.
+        EtatExpedition Expedition,
+        IReadOnlyList<string> Reliques);
+
+    /// Une expédition en route : l'espèce partie, l'assise visée, le temps qu'il lui
+    /// reste, et le mana promis au retour (fixé au départ).
+    public sealed record EtatExpedition(string Espece, string Assise, double SecondesRestantes, Decimal ManaPromis);
 
     public sealed record EtatPermanent(
         IReadOnlyList<double> Densites,
@@ -172,7 +180,9 @@ namespace IdlePond.Noyau
         IReadOnlyList<string> EspecesAyantAtteintCent,
         Decimal ManaAmbiant,
         double HeuresHorsLigneCreditees,
-        IReadOnlyDictionary<string, int> AmeliorationsDeRenaissance);
+        IReadOnlyDictionary<string, int> AmeliorationsDeRenaissance,
+        // Les reliques trouvées au moins une fois, toutes vies confondues.
+        IReadOnlyList<string> ReliquesTrouvees);
 
     public sealed record MesureDeCycle(int Index, double DureeEcouleeSecondes, int PaliersOuverts,
         Decimal ProductionPicParSeconde, Decimal SouffleGagne);

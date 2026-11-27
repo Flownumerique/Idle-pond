@@ -176,6 +176,17 @@ namespace IdlePond.Jeu
                 ? tableau.Where(e => e.Type == JTokenType.String).Select(e => (string)e).ToArray()
                 : repli;
 
+        /// Une expédition illisible ou incomplète est une expédition absente : mieux vaut
+        /// la perdre que d'en inventer une.
+        static EtatExpedition LireExpedition(JToken t)
+        {
+            if (!(t is JObject o)) return null;
+            if (o["espece"]?.Type != JTokenType.String || o["lieu"]?.Type != JTokenType.String) return null;
+            if (!TenterNombre(o["secondesRestantes"], out var secondes)) return null;
+            return new EtatExpedition((string)o["espece"], (string)o["lieu"], secondes,
+                DeserialiserDecimal(o["manaPromis"], Decimal.Zero));
+        }
+
         /* ─── Sérialisation ─────────────────────────────────────────────────────────*/
 
         public static SaveSerialisee Serialiser(EtatJeu etat)
@@ -230,6 +241,15 @@ namespace IdlePond.Jeu
                     ["niveauDuHeros"] = c.NiveauDuHeros,
                     ["bonus"] = bonus,
                     ["creuxDemandes"] = c.CreuxDemandes,
+                    // Absente quand aucune expédition n'est en route.
+                    ["expedition"] = c.Expedition == null ? null : new JObject
+                    {
+                        ["espece"] = c.Expedition.Espece,
+                        ["lieu"] = c.Expedition.Assise,
+                        ["secondesRestantes"] = N(c.Expedition.SecondesRestantes),
+                        ["manaPromis"] = SerialiserDecimal(c.Expedition.ManaPromis),
+                    },
+                    ["reliques"] = Textes(c.Reliques),
                 },
                 ["permanent"] = new JObject
                 {
@@ -246,6 +266,7 @@ namespace IdlePond.Jeu
                     ["manaAmbiant"] = SerialiserDecimal(p.ManaAmbiant),
                     ["heuresHorsLigneCreditees"] = N(p.HeuresHorsLigneCreditees),
                     ["ameliorations"] = ameliorations,
+                    ["reliquesTrouvees"] = Textes(p.ReliquesTrouvees),
                 },
                 ["telemetrie"] = new JObject
                 {
@@ -424,7 +445,9 @@ namespace IdlePond.Jeu
                     AcquisDeSejour: Nombre(cycle["acquisDeSejour"], cycleRepli.AcquisDeSejour),
                     NiveauDuHeros: Entier(cycle["niveauDuHeros"], cycleRepli.NiveauDuHeros),
                     Bonus: bonus,
-                    CreuxDemandes: Entier(cycle["creuxDemandes"], cycleRepli.CreuxDemandes)),
+                    CreuxDemandes: Entier(cycle["creuxDemandes"], cycleRepli.CreuxDemandes),
+                    Expedition: LireExpedition(cycle["expedition"]),
+                    Reliques: ListeDeTextes(cycle["reliques"], cycleRepli.Reliques)),
                 Permanent: new EtatPermanent(
                     Densites: densites,
                     Souffle: DeserialiserDecimal(permanent["souffle"], permanentRepli.Souffle),
@@ -438,7 +461,8 @@ namespace IdlePond.Jeu
                     EspecesAyantAtteintCent: ListeDeTextes(permanent["especesAyantAtteintCent"], permanentRepli.EspecesAyantAtteintCent),
                     ManaAmbiant: DeserialiserDecimal(permanent["manaAmbiant"], permanentRepli.ManaAmbiant),
                     HeuresHorsLigneCreditees: Nombre(permanent["heuresHorsLigneCreditees"], permanentRepli.HeuresHorsLigneCreditees),
-                    AmeliorationsDeRenaissance: ameliorations),
+                    AmeliorationsDeRenaissance: ameliorations,
+                    ReliquesTrouvees: ListeDeTextes(permanent["reliquesTrouvees"], permanentRepli.ReliquesTrouvees)),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: cycles,
                     SecondesDepuisDernierSucces: Nombre(telemetrie["secondesDepuisDernierSucces"], telemetrieRepli.SecondesDepuisDernierSucces),

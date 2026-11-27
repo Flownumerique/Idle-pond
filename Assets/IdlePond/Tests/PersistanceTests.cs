@@ -50,6 +50,45 @@ namespace IdlePond.Tests
             return Reducteur.Tick(etat, 61.5);
         }
 
+        [Test, Description("l’expédition en cours et les reliques font l’aller-retour de la save")]
+        public void Une_expedition_et_des_reliques_font_l_aller_retour()
+        {
+            var etat = Reducteur.EtatInitial(1);
+            etat = etat with
+            {
+                Cycle = etat.Cycle with
+                {
+                    Expedition = new EtatExpedition("chabot", "gour", 1234.5, Decimal.Parse("4.2e6")),
+                    Reliques = new[] { "relique-gour-1" },
+                },
+                Permanent = etat.Permanent with { ReliquesTrouvees = new[] { "relique-gour-1", "relique-noue-1" } },
+            };
+
+            var retour = Persistance.Deserialiser(Persistance.Serialiser(etat), Reducteur.EtatInitial(0));
+
+            Assert.That(retour.Cycle.Expedition.Espece, Is.EqualTo("chabot"));
+            Assert.That(retour.Cycle.Expedition.Assise, Is.EqualTo("gour"));
+            Assert.That(retour.Cycle.Expedition.SecondesRestantes, Is.EqualTo(1234.5));
+            Assert.That(retour.Cycle.Expedition.ManaPromis.ToString(), Is.EqualTo(Decimal.Parse("4.2e6").ToString()));
+            Assert.That(retour.Cycle.Reliques, Is.EqualTo(new[] { "relique-gour-1" }));
+            Assert.That(retour.Permanent.ReliquesTrouvees, Is.EqualTo(new[] { "relique-gour-1", "relique-noue-1" }));
+        }
+
+        [Test, Description("une save d’avant les expéditions se charge sans expédition ni relique")]
+        public void Une_save_d_avant_les_expeditions_se_charge_sans_rien()
+        {
+            var save = Persistance.Serialiser(Reducteur.EtatInitial(1));
+            ((JObject)save.Contenu["cycle"]).Remove("expedition");
+            ((JObject)save.Contenu["cycle"]).Remove("reliques");
+            ((JObject)save.Contenu["permanent"]).Remove("reliquesTrouvees");
+
+            var retour = Persistance.Deserialiser(save, Reducteur.EtatInitial(0));
+
+            Assert.That(retour.Cycle.Expedition, Is.Null);
+            Assert.That(retour.Cycle.Reliques, Is.Empty);
+            Assert.That(retour.Permanent.ReliquesTrouvees, Is.Empty);
+        }
+
         [Test, Description("le réglage n’est PAS persisté : il appartient à la version du jeu, pas à la partie")]
         public void Le_reglage_n_est_PAS_persiste()
         {
