@@ -326,7 +326,7 @@ namespace IdlePond.Editeur
         /* ─── Les matières (2026-11-26) ──────────────────────────────────────────
          * Une couleur par pixel de roche, en coordonnées du monde, d'après `DecorDArt.Paroi`.
          * `periodeX` et `periodeY` (0 : aucune) font raccorder le motif à lui-même : la roche à
-         * creuser pave en 48 × 84 ; tout ce qui s'y répète a une période qui les divise. */
+         * creuser pave en 576 × 84 ; tout ce qui s'y répète a une période qui les divise. */
 
         static int Plancher(int a, int b) => a >= 0 ? a / b : -((-a + b - 1) / b);
 
@@ -725,15 +725,16 @@ namespace IdlePond.Editeur
 
         /// <summary>
         /// La roche d'un palier pas encore creusé, dans la matière de ses parois (2026-11-26) ; en
-        /// haut de la bande, le seuil, la ligne sombre où l'eau creusée s'arrête. Se raccorde à
-        /// elle-même en largeur comme en hauteur. Dessinée dans ses couleurs ; c'est l'absence de
+        /// haut de la bande, le seuil, la ligne sombre où l'eau creusée s'arrête. Elle couvre le
+        /// décor d'un seul tenant (2026-11-27 : une tuile de 48 px alignait ses galets en grille)
+        /// et se raccorde à elle-même en hauteur. Dessinée dans ses couleurs ; c'est l'absence de
         /// lumière qui la plonge dans l'obscurité.
         /// </summary>
         static Toile DessinerRoche(DecorDArt d)
         {
             if (d.Paroi == MatiereDeParoi.Pierres || d.Inclusions.Count < 2)
                 return DessinerRocheDePierres(d);
-            var toile = new Toile(Gabarits.LARGEUR_DE_FOND, Gabarits.HAUTEUR_DE_BANDE);
+            var toile = new Toile(Gabarits.LARGEUR_DU_DECOR, Gabarits.HAUTEUR_DE_BANDE);
             for (var y = 0; y < toile.Hauteur; y++)
                 for (var x = 0; x < toile.Largeur; x++)
                     toile.Poser(x, y, y >= toile.Hauteur - 3 ? d.Roche[3] : Matiere(d, x, y, toile.Largeur, toile.Hauteur));
@@ -752,7 +753,7 @@ namespace IdlePond.Editeur
         static Toile DessinerRocheDePierres(DecorDArt d)
         {
             const int CASE = 12;
-            var toile = new Toile(Gabarits.LARGEUR_DE_FOND, Gabarits.HAUTEUR_DE_BANDE);
+            var toile = new Toile(Gabarits.LARGEUR_DU_DECOR, Gabarits.HAUTEUR_DE_BANDE);
             var colonnes = toile.Largeur / CASE;
             var rangees = (toile.Hauteur + CASE - 1) / CASE;
             uint Hacher(int a, int b)

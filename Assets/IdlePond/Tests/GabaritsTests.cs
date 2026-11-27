@@ -321,8 +321,17 @@ namespace IdlePond.Tests
                 }
                 LirePng(Art(Chemins.Lit(assise)), out l, out h);
                 Assert.That(Gabarits.LARGEUR_DU_DECOR % l, Is.EqualTo(0), "le sol pave le décor");
-                LirePng(Art(Chemins.Roche(assise)), out l, out h);
-                Assert.That(new Cadre(l, h), Is.EqualTo(new Cadre(Gabarits.LARGEUR_DE_FOND, Gabarits.HAUTEUR_DE_BANDE)), "la roche pave comme le fond");
+                var roche = LirePng(Art(Chemins.Roche(assise)), out l, out h);
+                Assert.That(new Cadre(l, h), Is.EqualTo(new Cadre(Gabarits.LARGEUR_DU_DECOR, Gabarits.HAUTEUR_DE_BANDE)), "la roche couvre le décor d'un seul tenant");
+                // Une tuile de 48 px répétait ses galets en grille (2026-11-27) : la roche ne se
+                // répète plus à aucune période de tuile.
+                foreach (var periode in new[] { Gabarits.LARGEUR_DE_FOND, 2 * Gabarits.LARGEUR_DE_FOND, 4 * Gabarits.LARGEUR_DE_FOND })
+                {
+                    var pareils = true;
+                    for (var p = 0; p < roche.Length && pareils; p++)
+                        if (p % l + periode < l && Rgb(roche[p]) != Rgb(roche[p + periode])) pareils = false;
+                    Assert.That(pareils, Is.False, $"{assise} : la roche se répète tous les {periode} px");
+                }
                 LirePng(Art(Chemins.Rayons(assise)), out l, out h);
                 Assert.That(new Cadre(l, h), Is.EqualTo(new Cadre(Gabarits.LARGEUR_DE_BERGE, Gabarits.HAUTEUR_DES_RAYONS)));
                 if (RegistreDArt.DecorDe(assise).Berge)

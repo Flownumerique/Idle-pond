@@ -1,6 +1,6 @@
 # IdlePond — la roadmap
 
-**Tenue à jour le** : 2026-11-26
+**Tenue à jour le** : 2026-11-27
 **Objet** : ce qui reste à faire, dans l'ordre, et pourquoi cet ordre.
 **Ce document churne.** Le Codex ne bouge presque jamais ; celui-ci bouge à chaque
 chantier fini. Ne jamais y écrire de définition — elle irait dans `CODEX.md`.
@@ -27,7 +27,12 @@ téléphone en portrait — barre, mare au centre, dock, tiroirs — et tient en
 | Absence | le mana monte jusqu'à la contenance du départ ; le séjour ne bouge pas | — |
 | Prototype | WebGL dans le navigateur du téléphone, Windows | APK Android (module absent) |
 
-**Tests** : 585 EditMode et 37 PlayMode, tous verts dans Unity (2026-11-25), plus cinq mesures à la demande.
+**Tests** : 606 EditMode (601 verts, 5 ignorés) et 39 PlayMode (37 verts, 2 ignorés), lancés dans
+Unity le 2026-11-27, plus cinq mesures à la demande. **Vu dans Unity le 2026-11-27** : ce qui
+avait été écrit hors de l'éditeur les 25 et 26 novembre (parois, membrane, fond du puits, décors
+à venir) compile et passe ; « Générer les sprites provisoires » ne change aucun PNG — le portage
+Python était fidèle à l'octet — et ne fait que reconstruire le catalogue avec les quatre lieux à
+venir ; les captures montrent la membrane, la berge et les corniches comme dans les aperçus.
 Le travail écrit hors de l'éditeur les 23 et 24 novembre compile et passe. Les captures de contrôle
 (`outils/unity.sh captures`) couvrent désormais aussi les saisons, la percée, la bibliothèque et
 Débloquer.
@@ -183,6 +188,11 @@ aussi (spec `2026-10-07-ecran-mobile-mare-au-centre-design.md`). Restent :
   de lumière de ces lieux sont de l'art, à valider à l'écran. **Reste, pour les rendre jouables** :
   le noyau (paliers livrés, identifiants, succès, textes, parité), les espèces dessinées, la
   marque du héros, les noms des lieux IV à VI et de leurs espèces.
+- **La roche à creuser d'un seul tenant** (2026-11-27) : vue dans les captures, la terre de la
+  Noue sous le fond répétait sa tuile de 48 px — une grille de galets alignés. `roche.png` couvre
+  désormais le décor (576 × 84) : les galets, les fentes du calcaire et les inclusions des lieux à
+  venir sont semés sur toute la largeur (`GabaritsTests` vérifie qu'elle ne se répète à aucune
+  période de tuile).
 - **Le vrai dessin** : remplacer les provisoires fichier par fichier, au nom exact, selon
   `docs/da/gabarits.md`, sans toucher au code. Les traits de courant du Gour, trop réguliers,
   sont repris (2026-11-26) : ils quittent la tuile d'eau de 48 px pour l'ambiance de 384 px —

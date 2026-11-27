@@ -117,7 +117,7 @@ Pour chaque lieu de `RegistreDArt.DECORS_DESSINES` : les deux jouables et, prép
 | `parois-{rang}.png` | 576 × 84 | les deux parois d'un palier, dans la matière du lieu (2026-11-26) : la **terre** de la Noue — lits ondulés de quatre teintes, galets pris dedans, racines qui pendent sur l'eau ; le **calcaire** du Gour — lits épais, fentes, croûte et draperies de calcite le long du bord |
 | `corniche-{rang}.png` | 576 × 44 | la corniche d'un palier, dans la même matière ; celle du Gour retient au bout une flaque derrière un rebord de calcite (un gour) |
 | `lit.png` | 192 × 30 | le sol du fond du puits, dans la matière du lieu (2026-11-26) : la terre de la Noue et ses herbes semées, des galets ; les gours du Gour — bassins en terrasses bordés de calcite — et ses grosses pierres moussues |
-| `roche.png` | 48 × 84 | la roche à creuser, dans la matière du lieu, raccordée à elle-même en largeur et en hauteur |
+| `roche.png` | 576 × 84 | la roche à creuser, dans la matière du lieu, d'un seul tenant sur la largeur du décor, raccordée à elle-même en hauteur |
 | `rayons.png` | 384 × 168 | les rayons du jour sur les deux premières bandes, tramés |
 | `berge.png` | 384 × 84 | la surface, les nénuphars, les racines qui pendent de la première bande (si l'assise a une berge) |
 | `seuil.png` | 576 × 48 | l'eau la plus sombre du lieu d'au-dessus, qui appuie sur la membrane de mana d'un lieu en cassure, au-dessus de son arc (`Lieux.CreuxDeLaMembrane`), bord tramé sur deux rangées ; posé à `GAUCHE_DU_DECOR` en haut du premier palier du lieu (2026-11-26). La membrane elle-même n'est pas un dessin : la scène la trace, vivante et sans éclairage, en éclats teintés du mana du lieu |
