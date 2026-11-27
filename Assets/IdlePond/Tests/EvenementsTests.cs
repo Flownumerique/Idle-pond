@@ -153,7 +153,11 @@ namespace IdlePond.Tests
             Assert.That(rapport.SecondesCreditees, Is.EqualTo(3 * 3600.0));
             Assert.That(rapport.SecondesAbsentes, Is.EqualTo(3 * 3600.0));
             Assert.That(rapport.Plafonnee, Is.False);
-            Assert.That(rapport.ContenanceGagnee.Eq(Decimal.Zero), Is.True, "absent, on ne se fait pas à l'eau : la contenance ne bouge pas");
+            // Absent, on se fait à l'eau moins vite (séjour dégressif, 2026-11-27) : la contenance monte,
+            // moins que si l'on était resté.
+            Assert.That(rapport.ContenanceGagnee.Gt(Decimal.Zero), Is.True, "absent, on se fait à l'eau moins vite : la contenance monte");
+            var present = Economie.Contenance(Reducteur.Tick(depart, 3 * 3600)).Sub(Economie.Contenance(depart));
+            Assert.That(rapport.ContenanceGagnee.Lt(present), Is.True, "moins que si l'on était resté");
             var gagne = partie.Etat.Cycle.ManaCourant.Sub(depart.Cycle.ManaCourant);
             Assert.That(rapport.ManaGagne.ToString(), Is.EqualTo((gagne.Gt(0) ? gagne : Decimal.Zero).ToString()));
             Assert.That(rapport.StockPlein, Is.EqualTo(Economie.EstSature(partie.Etat)));

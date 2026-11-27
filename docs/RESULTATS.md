@@ -376,6 +376,40 @@ sous la nouvelle : il a été retiré. **Entretien reste à régler**, une fois 
 arrêtée — et aucun couple ne tiendra le §6.1 pour tous les rythmes, puisque le compteur mesure
 l'absence et non la profondeur.
 
+## Finding 12 — un séjour dégressif en absence (2026-11-27)
+
+**La décision** (auteur, 2026-11-27). Sous la règle du Finding 11, l'absence ne valait presque
+rien, et quinze vies demandaient 92 h de présence devant une mare pleine. Une part fixe a d'abord
+été mesurée — au quart, quinze vies en 13 à 26 jours ; au dixième, en 23 à 47 jours —, puis
+l'auteur a préféré un **buffer dégressif**, avec un premier palier long « pour que le joueur n'ait
+pas la sensation de s'ennuyer » : absent, le séjour avance à **½ pendant les deux premières
+heures, ¼ jusqu'à huit heures, 1/10 au-delà** (`Constantes.BORNES_DU_SEJOUR_EN_ABSENCE_HEURES`,
+`PARTS_DU_SEJOUR_EN_ABSENCE`, `Reducteur.SejourDAbsence`). Une heure dehors vaut 30 min de séjour,
+une nuit de 8 h en vaut 2 h 30, une journée 4 h 06 (sous le plafond d'absence de 6 h, puis 12 h
+et 24 h avec la relève et la veille). Le simulateur, qui découpe l'absence en pas, compte le
+palier depuis le départ (`dejaAbsentSecondes`) : la fonction est additive.
+
+Le toucher reste tel quel (décision du même jour) : dix touchers par seconde divisent toujours la
+partie présente par six. La durée visée sans absence reste ≈ 45 h, le séjour acheté en priorité.
+
+**Après** (`MesureDeLEntretienTests`, graine 7, monde entier, sans toucher) :
+
+| Profil | Quinze vies en | Présence | Absence créditée |
+|---|---|---|---|
+| Toutes les heures (5 min, puis 1 h) | 7,5 jours | 13,9 h | 167 h |
+| Quatre fois par jour (10 min, puis 6 h) | 12,8 jours | 8,3 h | 300 h |
+| Deux fois par jour (10 min, puis 12 h) | 19,3 jours | 6,3 h | 432 h |
+| Une fois par jour (15 min, puis 24 h) | 31,3 jours | 7,8 h | 624 h |
+
+**La branche Entretien** a changé d'échelle avec l'absence créditée : sous (84 ; 100), le dernier
+nœud demandait 630 h et ne tombait plus. Réglée à **(1000 ; 1250)** — nœuds à 6, 21, 54, 114 et
+227 h —, « Ce qui s'est passé pendant » tombe à la vie 8 (une fois par jour, assise IV), 10 (deux
+fois, assise V), 13 (quatre fois, assise VI), jamais pour le profil horaire, qui ne dort pas.
+
+**Ce qui reste.** La partie est désormais courte en calendrier (une à cinq semaines) : à juger
+en jouant, `telemetrie.jsonl` à l'appui. L'avance rapide de la publicité, « calculée comme une
+absence », vaut de nouveau quelque chose : à redéfinir avec cette règle.
+
 ---
 
 ## Journal des références de parité
@@ -396,6 +430,7 @@ régénération n'a lieu que pour un changement voulu, noté ici.
 | 2026-11-14 | Le couple (A, B) de la branche Amélioration passe de (1,9 ; 140) à (4,3 ; 20 000) : « Le geste appris » tombe à la vie 3 au lieu de 4, « L'élan » à la vie 5 au lieu de 10, « Tout le monde suit » à la vie 10 au lieu de jamais | `parties.json` et `hors-ligne.json`. Les durées des quinze cycles simulés sont identiques, à la seconde ; les nœuds acquis plus tôt baissent le prix des crans, et le Souffle final passe de 1,574e135 à 1,627e135. Dans `hors-ligne.json`, `amelioration-geste` figure désormais parmi les nœuds acquis des scénarios |
 | 2026-11-15 | Absent, le séjour ne bouge plus (Finding 11, décision de l'utilisateur) : `HorsLigne.Crediter` et les absences du simulateur passent par `TickDetaille(…, absent: true)` | `hors-ligne.json` seul : l'acquis de séjour reste celui du départ dans tous les scénarios (13,06 au lieu de 42,55 au deuxième pas), donc contenance et mana au retour baissent. `parties.json` ressort identique : la politique de référence joue en continu. Le couple d'Entretien, essayé à (1750 ; 1000) puis remis à (84 ; 100) le même jour, ne laisse aucune trace |
 | 2026-11-25 | La percée (décision de l'auteur) : on ne perce vers un nouveau lieu qu'après avoir rallié toutes les tribus du lieu actuel dans la vie ; le simulateur ne propose plus de creuser une percée fermée | `parties.json` seul, la simulation de quinze cycles : `contenanceMana` 2,65846e28 → 2,65862e28, `manaAmbiant` et la contenance dérivée à 6·10⁻⁵ près ; **durées inchangées** (331 260 s actives, quinze cycles achevés) — le joueur simulé ralliait déjà avant de percer, seul l'ordre de quelques achats bouge. La fixture `EtatDeTravail` rallie maintenant la Noue avant de percer : son état final est identique, `hors-ligne.json` et les scénarios ressortent identiques. Régénéré hors de l'éditeur (.NET 8, même code), seuls ces quatre nombres reportés |
+| 2026-11-27 | Absent, le séjour avance de façon dégressive (Finding 12, décision de l'auteur) : ½ les deux premières heures, ¼ jusqu'à huit, 1/10 au-delà ; couple d'Entretien (84 ; 100) → (1000 ; 1250) | `hors-ligne.json` seul : l'acquis de séjour avance pendant les absences créditées (au deuxième pas, 13,06 → 34,40), contenance et mana au retour montent. `parties.json` ressort identique (la politique de référence joue en continu ; la régénération sous Unity n'a changé que l'écriture du dernier chiffre de deux flottants, non reportée) |
 | 2026-10-08 | Les insufflations deviennent les améliorations de renaissance (Codex v1.1) | Renommage seul, sans régénération : clef `insufflations` → `ameliorations`, identifiants `insufflation-*` → `amelioration-*`, constantes `*_INSUFFLATION_*` → `*_AMELIORATION_*`, termes `cout_insufflation`, `insufflation_globale`. Aucun chiffre ne bouge |
 
 ---

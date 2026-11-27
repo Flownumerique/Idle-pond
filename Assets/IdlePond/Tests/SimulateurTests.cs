@@ -127,13 +127,15 @@ namespace IdlePond.Tests
         {
             // §5.4 : « aucun réglage de paramètre ne produira de croissance de cycle en
             // temps actif — seules les politiques ». Le vérifier plutôt que d'y croire :
-            // doubler l'absence doit à peu près doubler le calendaire, et laisser
-            // l'actif tranquille.
+            // quadrupler l'absence doit gonfler le calendaire, et ne pas gonfler l'actif.
+            // Depuis le 2026-11-27 l'absence fait avancer le séjour (dégressif) : elle n'est plus
+            // du temps perdu, et le calendaire ne double plus.
             var court = Simuler(6, POLITIQUE_PAR_DEFAUT with { SecondesEntreReleves = 2 * 3600 });
             var longue = Simuler(6, POLITIQUE_PAR_DEFAUT with { SecondesEntreReleves = 8 * 3600 });
-            Assert.That(longue.SecondesEcoulees, Is.GreaterThan(court.SecondesEcoulees * 2));
-            var ecartActif = Math.Abs(longue.SecondesActives / court.SecondesActives - 1);
-            Assert.That(ecartActif, Is.LessThan(0.5));
+            Assert.That(longue.SecondesEcoulees, Is.GreaterThan(court.SecondesEcoulees * 1.3));
+            // Et l'actif ne grossit pas : une absence plus longue fait avancer le séjour plus
+            // longtemps, donc elle en économise, elle n'en coûte jamais.
+            Assert.That(longue.SecondesActives, Is.LessThanOrEqualTo(court.SecondesActives));
         }
 
         [Test, Description("le joueur rentre dans l’œuf sur la saturation, pas sur un minuteur")]
@@ -280,6 +282,10 @@ namespace IdlePond.Tests
             // l'eau que pendant ses relevés (un pas chacun) : l'intervalle gonfle le calendrier
             // bien plus qu'avant, et une vie entière à un relevé par jour ne converge plus dans
             // le garde-fou. Le test tient donc sur deux vies et des intervalles courts.
+            //
+            // 2026-11-27 : absent, le séjour avance, de moins en moins vite. L'absence rend un
+            // peu de ce qu'elle coûte : quatre fois plus d'absence coûte encore davantage, mais
+            // plus le double.
             var optimale = Simuler(2, POLITIQUE_PAR_DEFAUT, 1);
             ResultatDeSimulation Relache(double heures) =>
                 Simuler(2, POLITIQUE_PAR_DEFAUT with { SecondesEntreReleves = heures * 3600 }, 1);
@@ -288,7 +294,7 @@ namespace IdlePond.Tests
             Assert.That(a1.CyclesAcheves, Is.EqualTo(2));
             Assert.That(a4.CyclesAcheves, Is.EqualTo(2));
             Assert.That(a1.SecondesEcoulees, Is.GreaterThan(optimale.SecondesEcoulees * 1.3), "une absence d’une heure coûte du temps calendaire");
-            Assert.That(a4.SecondesEcoulees, Is.GreaterThan(a1.SecondesEcoulees * 2), "et quatre fois plus d’absence en coûte davantage");
+            Assert.That(a4.SecondesEcoulees, Is.GreaterThan(a1.SecondesEcoulees * 1.1), "et quatre fois plus d’absence en coûte davantage");
         }
 
         [Test, Description("le gain de chaque achat est la production qu’il ajoute réellement")]

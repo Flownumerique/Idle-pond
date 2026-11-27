@@ -350,6 +350,21 @@ namespace IdlePond.Noyau
         /// </summary>
         public const double RATIO_COUT_D_AMELIORATION_DE_SEJOUR = 100000;
 
+        /// <summary>
+        /// [P] graine — le séjour en absence est dégressif (décision de l'auteur, 2026-11-27,
+        /// RESULTATS.md Finding 12) : les premières heures comptent pour une part de leur
+        /// durée, les suivantes pour moins. `PARTS_DU_SEJOUR_EN_ABSENCE[i]` vaut à partir de
+        /// `BORNES_DU_SEJOUR_EN_ABSENCE_HEURES[i]` heures d'absence. Une heure vaut 30 min de
+        /// séjour, une nuit de 8 h en vaut 2 h 30, une journée 4 h 06 : on revient toujours avec
+        /// du progrès, et être là reste le plus rentable. À 0 (règle du 2026-11-15), l'absence
+        /// ne valait que quelques minutes de production ; à 1 (avant), une vie entière se
+        /// finissait pendant une absence.
+        /// </summary>
+        public static readonly IReadOnlyList<double> BORNES_DU_SEJOUR_EN_ABSENCE_HEURES = new[] { 0.0, 2.0, 8.0 };
+
+        /// [P] graine — voir `BORNES_DU_SEJOUR_EN_ABSENCE_HEURES`.
+        public static readonly IReadOnlyList<double> PARTS_DU_SEJOUR_EN_ABSENCE = new[] { 0.5, 0.25, 0.1 };
+
         /* ─── Graines d'échelle économique ──────────────────────────────────────────
          * Le prompt de lancement fixe les RATIOS (g, D, ×1.15) mais aucune échelle
          * absolue. Ces graines fixent l'origine des trois courbes géométriques ; elles

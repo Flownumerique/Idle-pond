@@ -127,14 +127,16 @@ namespace IdlePond.Noyau
         /// en quatre cent quatre-vingts. C'est ce qui rend l'équivalence de pas triviale
         /// au lieu de délicate, et pourquoi il n'y a plus de `prochaineCoupure`.
         ///
-        /// `absent` (décision de l'utilisateur, 2026-11-15) : le joueur n'est pas là. Le mana
-        /// monte comme toujours, mais on ne se fait pas à l'eau de loin : l'acquis de séjour
-        /// ne bouge pas, donc la mare se remplit jusqu'à ce qu'on portait en partant et pas
-        /// plus. Mesuré (RESULTATS.md, Finding 11) : quand l'absence faisait avancer le séjour,
-        /// une vie entière se finissait pendant une absence, et quinze vies demandaient trois
-        /// heures de présence. Le mur de fin de vie ne s'atteint désormais qu'en jouant.
+        /// `absent` : le joueur n'est pas là. Le mana monte comme toujours, mais on se fait à
+        /// l'eau moins vite de loin, et de moins en moins à mesure que l'absence dure
+        /// (`SejourDAbsence`, décision de l'auteur du 2026-11-27, RESULTATS.md Finding 12).
+        /// `dejaAbsentSecondes` : depuis combien de temps le joueur est parti au début du pas,
+        /// pour qu'une absence découpée en pas ne reparte pas chaque fois au premier palier. Avant, il ne bougeait pas du tout (2026-11-15, Finding 11) : l'absence
+        /// ne valait que quelques minutes de production, et quinze vies demandaient 92 h de
+        /// présence. Avant encore, il avançait à pleine vitesse, et une vie entière se
+        /// finissait pendant une absence.
         /// </summary>
-        public static ResultatDeTick TickDetaille(EtatJeu etat, double dt, bool absent = false)
+        public static ResultatDeTick TickDetaille(EtatJeu etat, double dt, bool absent = false, double dejaAbsentSecondes = 0)
         {
             // Écrit tel quel, et non `dt <= 0` : c'est ce qui rejette aussi NaN.
             if (!(dt > 0)) return new ResultatDeTick(etat, Array.Empty<string>());
@@ -152,9 +154,8 @@ namespace IdlePond.Noyau
             // la renaissance, et la contenance dégénérait en forfait. La saturation borne la
             // VALEUR de l'acquis, pas le TEMPS pour l'atteindre. `τ₀` jauge une durée de
             // cycle constante par construction : il doit l'être aussi.
-            var acquisDeSejour = absent
-                ? etat.Cycle.AcquisDeSejour
-                : Constantes.ACQUIS_MAX + (etat.Cycle.AcquisDeSejour - Constantes.ACQUIS_MAX) * Math.Exp(-dt / TauDuSejourSecondes(etat));
+            var sejour = absent ? SejourDAbsence(dejaAbsentSecondes, dt) : dt;
+            var acquisDeSejour = Constantes.ACQUIS_MAX + (etat.Cycle.AcquisDeSejour - Constantes.ACQUIS_MAX) * Math.Exp(-sejour / TauDuSejourSecondes(etat));
 
             // La contenance limite le stock, pas la production, et elle monte PENDANT le
             // cycle avec l'acquis : le plafond se lit donc à la FIN du pas.
@@ -191,8 +192,33 @@ namespace IdlePond.Noyau
         /// Le contrat du §5.1. `TickDetaille` en rend en plus les succès déclenchés.
         public static EtatJeu Tick(EtatJeu etat, double dt) => TickDetaille(etat, dt).Etat;
 
-        /// Le pas d'une absence : le mana monte, le séjour ne bouge pas (voir `TickDetaille`).
-        public static EtatJeu TickAbsent(EtatJeu etat, double dt) => TickDetaille(etat, dt, absent: true).Etat;
+        /// Le pas d'une absence : le mana monte, le séjour avance moins (voir `TickDetaille`).
+        public static EtatJeu TickAbsent(EtatJeu etat, double dt, double dejaAbsentSecondes = 0) =>
+            TickDetaille(etat, dt, absent: true, dejaAbsentSecondes).Etat;
+
+        /// <summary>
+        /// Les secondes de séjour qu'apporte l'absence entre `dejaAbsentSecondes` et
+        /// `dejaAbsentSecondes + dt` : l'intégrale des parts par palier
+        /// (`Constantes.PARTS_DU_SEJOUR_EN_ABSENCE`). Additive : deux pas valent un pas.
+        /// </summary>
+        public static double SejourDAbsence(double dejaAbsentSecondes, double dt) =>
+            SejourDUneAbsence(dejaAbsentSecondes + dt) - SejourDUneAbsence(dejaAbsentSecondes);
+
+        /// Les secondes de séjour d'une absence de `secondes`, depuis le départ.
+        public static double SejourDUneAbsence(double secondes)
+        {
+            var bornes = Constantes.BORNES_DU_SEJOUR_EN_ABSENCE_HEURES;
+            var parts = Constantes.PARTS_DU_SEJOUR_EN_ABSENCE;
+            double sejour = 0;
+            for (var i = 0; i < parts.Count; i++)
+            {
+                var debut = bornes[i] * 3600;
+                if (secondes <= debut) break;
+                var fin = i + 1 < bornes.Count ? Math.Min(secondes, bornes[i + 1] * 3600) : secondes;
+                sejour += (fin - debut) * parts[i];
+            }
+            return sejour;
+        }
 
         /* ─── L'usage apprend (arbre de technique, 2026-11-13) ───────────────────────
          * Creuser, monter et grandir font monter un compteur d'usage ; si les points de la

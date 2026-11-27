@@ -279,7 +279,7 @@
      },
      "productionPicParSeconde": "2.55714267240567e4",
      "dureeSecondes": 8400.0,
-     "acquisDeSejour": 13.055896362407623,
+     "acquisDeSejour": 34.396932195684954,
      "niveauDuHeros": 1
     },
     "permanent": {
@@ -492,8 +492,8 @@
     },
     "derives": {
      "production": "2.55714267240567e4",
-     "contenance": "1.4055896362407623e15",
-     "partDeContenance": 0.00071004537107071265,
+     "contenance": "3.5396932195684956e15",
+     "partDeContenance": 0.00028195449518627621,
      "eauTroublee": false,
      "estBloque": false,
      "gainDeSoufflePrevu": "1.59e2"
@@ -531,7 +531,7 @@
      },
      "productionPicParSeconde": "2.55714267240567e4",
      "dureeSecondes": 9634.567,
-     "acquisDeSejour": 13.055896362407623,
+     "acquisDeSejour": 36.404255480269356,
      "niveauDuHeros": 1
     },
     "permanent": {
@@ -744,8 +744,8 @@
     },
     "derives": {
      "production": "2.55714267240567e4",
-     "contenance": "1.4055896362407623e15",
-     "partDeContenance": 0.00071006783113925821,
+     "contenance": "3.7404255480269355e15",
+     "partDeContenance": 0.00026683166705557688,
      "eauTroublee": false,
      "estBloque": false,
      "gainDeSoufflePrevu": "1.59e2"
@@ -783,7 +783,7 @@
      },
      "productionPicParSeconde": "2.55714267240567e4",
      "dureeSecondes": 31234.567,
-     "acquisDeSejour": 13.055896362407623,
+     "acquisDeSejour": 45.964483872805467,
      "niveauDuHeros": 1
     },
     "permanent": {
@@ -997,8 +997,8 @@
     },
     "derives": {
      "production": "2.55714267240567e4",
-     "contenance": "1.4055896362407623e15",
-     "partDeContenance": 0.000710460792785388,
+     "contenance": "4.6964483872805465e15",
+     "partDeContenance": 0.00021263223716012783,
      "eauTroublee": false,
      "estBloque": false,
      "gainDeSoufflePrevu": "1.59e2"
@@ -1036,7 +1036,7 @@
      },
      "productionPicParSeconde": "2.55714267240567e4",
      "dureeSecondes": 31234.567,
-     "acquisDeSejour": 13.055896362407623,
+     "acquisDeSejour": 45.964483872805467,
      "niveauDuHeros": 1
     },
     "permanent": {
@@ -1250,8 +1250,8 @@
     },
     "derives": {
      "production": "2.55714267240567e4",
-     "contenance": "1.4055896362407623e15",
-     "partDeContenance": 0.000710460792785388,
+     "contenance": "4.6964483872805465e15",
+     "partDeContenance": 0.00021263223716012783,
      "eauTroublee": false,
      "estBloque": false,
      "gainDeSoufflePrevu": "1.59e2"
@@ -1289,7 +1289,7 @@
      },
      "productionPicParSeconde": "2.55714267240567e4",
      "dureeSecondes": 31234.567,
-     "acquisDeSejour": 13.055896362407623,
+     "acquisDeSejour": 45.964483872805467,
      "niveauDuHeros": 1
     },
     "permanent": {
@@ -1503,8 +1503,8 @@
     },
     "derives": {
      "production": "2.55714267240567e4",
-     "contenance": "1.4055896362407623e15",
-     "partDeContenance": 0.000710460792785388,
+     "contenance": "4.6964483872805465e15",
+     "partDeContenance": 0.00021263223716012783,
      "eauTroublee": false,
      "estBloque": false,
      "gainDeSoufflePrevu": "1.59e2"
@@ -1594,7 +1594,7 @@
       7.9300000000000006
      ],
      "souffle": "1.59e2",
-     "contenanceMana": "3.5396932195684956e15",
+     "contenanceMana": "4.79748909930058e15",
      "couches": [
       "noue",
       "gour"
@@ -1751,8 +1751,8 @@
     },
     "derives": {
      "production": "1.7350904656218495e2",
-     "contenance": "3.5396932195684956e15",
-     "partDeContenance": 1.0170372901521831E-14,
+     "contenance": "4.79748909930058e15",
+     "partDeContenance": 7.5039253357028771E-15,
      "eauTroublee": false,
      "estBloque": false,
      "gainDeSoufflePrevu": "0e0"
@@ -1777,7 +1777,7 @@
      "especes": {},
      "productionPicParSeconde": "1.7350904656218495e2",
      "dureeSecondes": 10800.0,
-     "acquisDeSejour": 0.0,
+     "acquisDeSejour": 33.295156534008484,
      "niveauDuHeros": 1
     },
     "permanent": {
@@ -1846,7 +1846,7 @@
       7.9300000000000006
      ],
      "souffle": "1.59e2",
-     "contenanceMana": "3.5396932195684956e15",
+     "contenanceMana": "4.79748909930058e15",
      "couches": [
       "noue",
       "gour"
@@ -2011,8 +2011,8 @@
     },
     "derives": {
      "production": "1.7350904656218495e2",
-     "contenance": "3.5396932195684956e15",
-     "partDeContenance": 5.29405681970383E-10,
+     "contenance": "1.6453063963071275e17",
+     "partDeContenance": 1.1389572830189098E-11,
      "eauTroublee": false,
      "estBloque": false,
      "gainDeSoufflePrevu": "1.3e1"
@@ -2037,7 +2037,7 @@
      "especes": {},
      "productionPicParSeconde": "1.7350904656218495e2",
      "dureeSecondes": 32400.0,
-     "acquisDeSejour": 0.0,
+     "acquisDeSejour": 45.510295099679055,
      "niveauDuHeros": 1
     },
     "permanent": {
@@ -2106,7 +2106,7 @@
       7.9300000000000006
      ],
      "souffle": "1.59e2",
-     "contenanceMana": "3.5396932195684956e15",
+     "contenanceMana": "4.79748909930058e15",
      "couches": [
       "noue",
       "gour"
@@ -2271,8 +2271,8 @@
     },
     "derives": {
      "production": "1.7350904656218495e2",
-     "contenance": "3.5396932195684956e15",
-     "partDeContenance": 1.5881967051653431E-09,
+     "contenance": "2.2313263374596342e17",
+     "partDeContenance": 2.5194562598203942E-11,
      "eauTroublee": false,
      "estBloque": false,
      "gainDeSoufflePrevu": "1.3e1"

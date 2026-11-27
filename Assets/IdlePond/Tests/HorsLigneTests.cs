@@ -30,15 +30,35 @@ namespace IdlePond.Tests
             Comparateur.ComparerATolerance(Instantane.De(sansCompteur), Instantane.De(Reducteur.TickDetaille(depart, 2 * 3600, absent: true).Etat), 0);
         }
 
-        [Test, Description("absent, on ne se fait pas à l’eau : le séjour n’avance pas, la mare se remplit à ce qu’on portait en partant")]
-        public void L_absence_ne_fait_pas_avancer_le_sejour()
+        [Test, Description("le séjour d’absence est dégressif : 1 h en vaut 30 min, 8 h en valent 2 h 30, 24 h en valent 4 h 06")]
+        public void Le_sejour_d_absence_est_degressif()
+        {
+            Assert.That(Reducteur.SejourDUneAbsence(0), Is.EqualTo(0));
+            Assert.That(Reducteur.SejourDUneAbsence(3600), Is.EqualTo(1800).Within(1e-9));
+            Assert.That(Reducteur.SejourDUneAbsence(2 * 3600), Is.EqualTo(3600).Within(1e-9));
+            Assert.That(Reducteur.SejourDUneAbsence(8 * 3600), Is.EqualTo(2.5 * 3600).Within(1e-9));
+            Assert.That(Reducteur.SejourDUneAbsence(24 * 3600), Is.EqualTo(4.1 * 3600).Within(1e-9));
+            // Additive : une absence découpée en pas rend la même chose qu'en un seul.
+            double deja = 0, somme = 0;
+            foreach (var pas in new[] { 600.0, 5400, 7200, 30000, 43200 })
+            {
+                somme += Reducteur.SejourDAbsence(deja, pas);
+                deja += pas;
+            }
+            Assert.That(somme, Is.EqualTo(Reducteur.SejourDUneAbsence(deja)).Within(1e-6));
+        }
+
+        [Test, Description("absent, on se fait à l’eau moins vite : six heures d’absence valent deux heures de séjour")]
+        public void L_absence_fait_avancer_le_sejour_moins_vite()
         {
             var depart = EtatDeTravail.Creer();
             var credit = HorsLigne.Crediter(depart, 0, 6 * H);
-            Assert.That(credit.Etat.Cycle.AcquisDeSejour, Is.EqualTo(depart.Cycle.AcquisDeSejour));
-            Assert.That(credit.Etat.Cycle.ManaCourant.Lte(Economie.Contenance(depart)), Is.True);
-            // Présent, le même temps fait monter ce qu'on peut porter.
-            Assert.That(Reducteur.Tick(depart, 6 * 3600).Cycle.AcquisDeSejour, Is.GreaterThan(depart.Cycle.AcquisDeSejour));
+            var present = Reducteur.Tick(depart, 2 * 3600);
+            Assert.That(credit.Etat.Cycle.AcquisDeSejour, Is.EqualTo(present.Cycle.AcquisDeSejour).Within(1e-9));
+            Assert.That(credit.Etat.Cycle.AcquisDeSejour, Is.GreaterThan(depart.Cycle.AcquisDeSejour));
+            Assert.That(credit.Etat.Cycle.ManaCourant.Lte(Economie.Contenance(credit.Etat)), Is.True);
+            // Présent, le même temps fait monter davantage ce qu'on peut porter.
+            Assert.That(Reducteur.Tick(depart, 6 * 3600).Cycle.AcquisDeSejour, Is.GreaterThan(credit.Etat.Cycle.AcquisDeSejour));
         }
 
         [Test, Description("le plafond borne ce que l’absence rapporte, il ne retire rien")]

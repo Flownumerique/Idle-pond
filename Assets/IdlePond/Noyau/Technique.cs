@@ -59,14 +59,14 @@ namespace IdlePond.Noyau
         ///   couple (1,9 ; 140) visait 1e40 pour le dernier nœud : quinze vies n'en rendaient
         ///   que 125 points sur 167, et « Tout le monde suit » ne tombait jamais.
         ///
-        ///   ENTRETIEN (84 ; 100). Compteur en heures créditées : nœuds vers 6 h, 23 h, 65 h,
-        ///   184 h et 640 h d'absence comptée.
-        ///   Mesuré le 2026-11-15 (`MesureDeLEntretienTests`, RESULTATS.md Finding 11) : depuis
-        ///   que l'absence ne fait plus avancer le séjour, une partie crédite de 1 100 h (retour
-        ///   toutes les heures) à plus de 8 000 h (une fois par jour), et le dernier nœud tombe
-        ///   entre la vie 3 et la vie 11 selon le rythme. Un couple (1750 ; 1000), essayé le même
-        ///   jour sous l'ancienne règle, faisait tout tomber dans la première vie sous la
-        ///   nouvelle : ne pas le reprendre. À régler quand la règle d'absence sera arrêtée.
+        ///   ENTRETIEN (1000 ; 1250), réglé le 2026-11-27 avec le séjour dégressif en absence
+        ///   (`MesureDeLEntretienTests`, RESULTATS.md Finding 12). Compteur en heures créditées :
+        ///   nœuds vers 6 h, 21 h, 54 h, 114 h et 227 h — presque linéaire. Une partie crédite
+        ///   désormais de 167 h (retour toutes les heures) à 624 h (une fois par jour) ; le
+        ///   dernier nœud tombe à la vie 8 (une fois par jour), 10 (deux fois), 13 (quatre fois),
+        ///   jamais pour qui revient toutes les heures. Le premier reste au-delà de 6 h : une
+        ///   seule absence plafonnée ne suffit pas. L'ancien couple (84 ; 100), réglé pour la
+        ///   règle du séjour figé, mettait le dernier nœud à 630 h : il ne tombait plus.
         ///
         /// `MesureDeLArbreTests` dit à quelle vie chaque nœud tombe réellement au simulateur.
         /// </summary>
@@ -75,7 +75,7 @@ namespace IdlePond.Noyau
             {
                 [BrancheTechnique.Creusement] = (3.8, 60),
                 [BrancheTechnique.Amelioration] = (4.3, 20000),
-                [BrancheTechnique.Entretien] = (84, 100),
+                [BrancheTechnique.Entretien] = (1000, 1250),
             };
 
         /// <summary>

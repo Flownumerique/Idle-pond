@@ -24,7 +24,7 @@ téléphone en portrait — barre, mare au centre, dock, tiroirs — et tient en
 | Axes permanents | améliorations de renaissance (dont le séjour), densité, succès, arbre de technique (5 branches sur 6 actives) | la branche Construction |
 | Achats d'une vie | creuser, convaincre, monter, grandir, bonus de lieu, techniques au mana | — |
 | Gestes | toucher la mare (le héros prend ; dix touchers par seconde au plus) | — |
-| Absence | le mana monte jusqu'à la contenance du départ ; le séjour ne bouge pas | — |
+| Absence | le mana monte ; le séjour avance, dégressif (½ deux heures, ¼ jusqu'à huit, 1/10 au-delà) | — |
 | Prototype | WebGL dans le navigateur du téléphone, Windows | APK Android (module absent) |
 
 **Tests** : 606 EditMode (601 verts, 5 ignorés) et 39 PlayMode (37 verts, 2 ignorés), lancés dans
@@ -263,7 +263,8 @@ Les bonus de lieu ont été renchéris le même jour (Finding 7).
 
 **Ce qui reste, et c'est encore une décision de design.**
 
-- **La durée totale visée.** Avec les dix rangs, les vies redeviennent presque plates (2,4 à
+- ~~**La durée totale visée.**~~ **Tranché le 2026-11-27 : ≈ 45 h** de séjour, le réglage actuel ;
+  la durée en calendrier se règle par l'absence (ci-dessous). Le constat d'origine : avec les dix rangs, les vies redeviennent presque plates (2,4 à
   3,3 h). Choisir entre ≈ 45 h, ≈ 91 h ou un entre-deux, puis régler la part par rang et le rang
   maximal (`Constantes.cs`).
 - **Les bonus après la troisième vie.** Tout est tenu dès la quatrième, quel que soit le prix :
@@ -276,21 +277,18 @@ désormais avancer l'acquis de 0,25 s (plus 10 % par rang de son amélioration, 
 touchers par seconde, quinze vies prennent 47 h de jeu actif au lieu de 92 ; à la borne de dix
 par seconde, 16 h. **Ce qui reste** : la durée totale visée croise maintenant la cadence de
 toucher et l'amélioration de séjour ; décider si un autoclicker peut diviser la partie par six,
-ou borner le séjour gagné par seconde. Le plancher de cadence suppose un toucher toutes les deux
+ou borner le séjour gagné par seconde. **Tranché le 2026-11-27 : tel quel**, on ne borne pas. Le plancher de cadence suppose un toucher toutes les deux
 secondes ; un joueur qui ne touche jamais le troue de 9 s (`PlancherDeCadenceTests`).
 
-**Absent, le séjour ne bouge plus** (tranché le 2026-11-15, `RESULTATS.md`, Finding 11). Avant,
-une vie se finissait pendant une absence, et quinze vies demandaient trois à huit heures de
-présence. Maintenant la mare se remplit à ce qu'on portait en partant, et il faut être là pour
-porter plus. **Ce qui reste, et c'est le plus gros point ouvert du jeu** : l'absence ne vaut plus
-que quelques minutes de production ; quinze vies demandent 92 h de présence (47 h à deux touchers
-par seconde), soit 281 jours à deux sessions de dix minutes par jour ; et cette présence se passe
-devant une mare pleine. Soit on dose (le séjour avance en absence à une fraction de sa vitesse),
-soit on donne quelque chose à faire pendant qu'on attend. Les **expéditions** (décidées le
-2026-11-18, chantier 6) sont faites pour la seconde piste ; elles ne règlent pas la première.
-**Conséquence pour la publicité** (décidée le 2026-11-19 : une avance rapide « calculée comme une
-absence ») : sous la règle actuelle, une absence ne vaut presque rien, donc l'avance rapide non
-plus. Elle est à redéfinir en même temps que la règle d'absence.
+**Absent, le séjour avance, de moins en moins vite** (tranché le 2026-11-27, `RESULTATS.md`,
+Finding 12, après le séjour figé du 2026-11-15, Finding 11). Absent, le séjour avance à ½ les deux
+premières heures, ¼ jusqu'à huit, 1/10 au-delà : une nuit vaut 2 h 30 de séjour. Quinze vies
+prennent 7,5 à 31 jours selon le rythme, 6 à 14 h de présence (contre 50 à 366 jours et 92 h
+avant). La branche Entretien est réglée sur cette échelle (1000 ; 1250) : son dernier nœud tombe
+entre la vie 8 et la vie 13. **Ce qui reste** : juger en jouant si une à cinq semaines est la
+bonne longueur ; redéfinir l'avance rapide de la publicité (« calculée comme une absence ») avec
+cette règle ; les expéditions (chantier 6) restent la piste pour donner quelque chose à faire
+pendant la présence.
 
 **L'outil est en place** : `MesurePolitiquesDAmeliorationTests` et `MesureDesBonusTests`, à
 relancer après tout réglage.

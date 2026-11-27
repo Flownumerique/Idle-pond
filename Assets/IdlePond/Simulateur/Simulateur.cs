@@ -578,6 +578,7 @@ namespace IdlePond.Simulateur
                     // du pas laisse un résidu flottant, et un tick de 1e-14 s n'est pas un
                     // pas de simulation. La tâche 13 balaiera des politiques.
                     var present = true;
+                    double absentDepuis = 0;
                     for (var reste = intervalle; reste > 1e-9; present = false)
                     {
                         var dt = Math.Min(politique.Pas, reste);
@@ -591,9 +592,11 @@ namespace IdlePond.Simulateur
                             touchers += fois;
                             manaTouche = manaTouche.Add(gain);
                         }
-                        // Hors de l'écran, le simulateur s'absente comme le jeu : séjour figé.
-                        etat = present ? Reducteur.Tick(etat, dt) : Reducteur.TickAbsent(etat, dt);
+                        // Hors de l'écran, le simulateur s'absente comme le jeu : séjour dégressif,
+                        // compté depuis le départ, pas depuis le pas.
+                        etat = present ? Reducteur.Tick(etat, dt) : Reducteur.TickAbsent(etat, dt, absentDepuis);
                         if (present) secondesActives += dt;
+                        else absentDepuis += dt;
                         reste -= dt;
                         observer?.Invoke(etat);
                     }
