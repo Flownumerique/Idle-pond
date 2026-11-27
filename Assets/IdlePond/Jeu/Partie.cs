@@ -38,6 +38,9 @@ namespace IdlePond.Jeu
     ///   DescenteRouverte   — le creux suivant était hors de portée au départ, il ne l'est plus.
     ///   PeutCreuser        — le creux suivant est payable tout de suite.
     ///   Succes             — les succès tombés pendant l'absence.
+    ///   SecondesDeSejour   — le séjour que l'absence a rapporté : dégressif (2026-11-27,
+    ///                        `Reducteur.SejourDUneAbsence`), ½ puis ¼ puis 1/10.
+    ///   PlafondSecondes    — le plafond hors ligne au départ : la jauge des tranches s'y arrête.
     /// </summary>
     public sealed record RapportDeRetour(
         double SecondesAbsentes,
@@ -47,10 +50,15 @@ namespace IdlePond.Jeu
         bool StockPlein,
         bool DescenteRouverte,
         bool PeutCreuser,
-        IReadOnlyList<string> Succes)
+        IReadOnlyList<string> Succes,
+        double SecondesDeSejour = 0,
+        double PlafondSecondes = 0)
     {
         /// L'absence a dépassé le plafond hors ligne : le reste n'a pas compté.
         public bool Plafonnee => SecondesAbsentes > SecondesCreditees + 1;
+
+        /// Les tranches de l'absence jusqu'au plafond, et ce que celle-ci en a rempli.
+        public IReadOnlyList<TrancheDAbsence> Tranches => TrancheDAbsence.Jusqua(PlafondSecondes, SecondesCreditees);
 
         public static RapportDeRetour Entre(EtatJeu avant, EtatJeu apres, double secondesAbsentes, double secondesCreditees,
             IReadOnlyList<string> succes)
@@ -67,7 +75,34 @@ namespace IdlePond.Jeu
                 DescenteRouverte: Economie.EstBloque(avant) && !Economie.EstBloque(apres),
                 PeutCreuser: !toutEstCreuse && !Economie.EstBloque(apres)
                     && apres.Cycle.ManaCourant.Gte(Economie.CoutDeDescente(apres, apres.Cycle.PaliersOuverts)),
-                Succes: succes ?? new string[0]);
+                Succes: succes ?? new string[0],
+                SecondesDeSejour: Reducteur.SejourDUneAbsence(secondesCreditees),
+                PlafondSecondes: HorsLigne.CapHorsLigneCourantHeures(avant) * 3600);
+        }
+    }
+
+    /// <summary>
+    /// Une tranche de l'absence (2026-11-27) : de `Debut` à `Fin` secondes, le séjour avance à
+    /// `Part` de sa vitesse présente (`Constantes.PARTS_DU_SEJOUR_EN_ABSENCE`). `Remplie` : la
+    /// part de la tranche qu'une absence a couverte, de 0 à 1.
+    /// </summary>
+    public sealed record TrancheDAbsence(double Debut, double Fin, double Part, double Remplie)
+    {
+        /// Les tranches coupées au plafond ; une tranche qui commence au plafond n'existe pas.
+        public static IReadOnlyList<TrancheDAbsence> Jusqua(double plafondSecondes, double absenceSecondes)
+        {
+            var bornes = Constantes.BORNES_DU_SEJOUR_EN_ABSENCE_HEURES;
+            var parts = Constantes.PARTS_DU_SEJOUR_EN_ABSENCE;
+            var tranches = new List<TrancheDAbsence>();
+            for (var i = 0; i < parts.Count; i++)
+            {
+                var debut = bornes[i] * 3600;
+                if (debut >= plafondSecondes) break;
+                var fin = i + 1 < bornes.Count ? Math.Min(plafondSecondes, bornes[i + 1] * 3600) : plafondSecondes;
+                var remplie = Math.Max(0, Math.Min(1, (absenceSecondes - debut) / (fin - debut)));
+                tranches.Add(new TrancheDAbsence(debut, fin, parts[i], remplie));
+            }
+            return tranches;
         }
     }
 

@@ -161,6 +161,12 @@ namespace IdlePond.Tests
             var gagne = partie.Etat.Cycle.ManaCourant.Sub(depart.Cycle.ManaCourant);
             Assert.That(rapport.ManaGagne.ToString(), Is.EqualTo((gagne.Gt(0) ? gagne : Decimal.Zero).ToString()));
             Assert.That(rapport.StockPlein, Is.EqualTo(Economie.EstSature(partie.Etat)));
+            // Trois heures : deux à moitié, une au quart — une heure et quart de séjour.
+            Assert.That(rapport.SecondesDeSejour, Is.EqualTo(1.25 * 3600).Within(1e-6));
+            // Sous le plafond de départ (6 h), deux tranches : 0-2 h pleine, 2-6 h au quart.
+            Assert.That(rapport.PlafondSecondes, Is.EqualTo(Constantes.CAP_HORS_LIGNE_HEURES_INITIAL * 3600));
+            Assert.That(rapport.Tranches.Select(t => t.Remplie), Is.EqualTo(new[] { 1.0, 0.25 }).Within(1e-9));
+            Assert.That(rapport.Tranches.Select(t => t.Part), Is.EqualTo(new[] { 0.5, 0.25 }));
 
             partie.OublierRetour();
             Assert.That(partie.Rapport, Is.Null);
@@ -176,6 +182,19 @@ namespace IdlePond.Tests
             Assert.That(partie.Rapport.Plafonnee, Is.True);
             Assert.That(partie.Rapport.SecondesAbsentes, Is.EqualTo(48 * 3600.0));
             Assert.That(partie.Rapport.SecondesCreditees, Is.EqualTo(HorsLigne.CapHorsLigneCourantHeures(EtatDeTravail.Creer()) * 3600).Within(1e-6));
+            Assert.That(partie.Rapport.Tranches.All(t => t.Remplie == 1), Is.True, "plafonnée, toutes les tranches sont pleines");
+        }
+
+        [Test, Description("les tranches d'absence s'arrêtent au plafond")]
+        public void Les_tranches_d_absence_s_arretent_au_plafond()
+        {
+            var jour = TrancheDAbsence.Jusqua(24 * 3600, 10 * 3600);
+            Assert.That(jour.Select(t => t.Debut / 3600), Is.EqualTo(new[] { 0.0, 2, 8 }));
+            Assert.That(jour.Select(t => t.Fin / 3600), Is.EqualTo(new[] { 2.0, 8, 24 }));
+            Assert.That(jour.Select(t => t.Remplie), Is.EqualTo(new[] { 1, 1, 2.0 / 16 }).Within(1e-9));
+            // Un plafond pile sur une borne n'ouvre pas de tranche vide.
+            Assert.That(TrancheDAbsence.Jusqua(2 * 3600, 3600).Count, Is.EqualTo(1));
+            Assert.That(TrancheDAbsence.Jusqua(0, 0), Is.Empty);
         }
 
         [Test, Description("une absence trop brève n'a ni retour ni rapport")]

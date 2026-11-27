@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using IdlePond.Noyau;
 using UnityEngine.UIElements;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
@@ -8,13 +10,19 @@ namespace IdlePond.Jeu.UI
     /// Ce qui s'est passé pendant l'absence (`Retour.tsx`).
     ///
     /// On ne punit jamais l'absence, et on ne la fête pas non plus : la ligne dit ce qui a
-    /// été crédité, puis s'en va. Le rapport détaillé est un nœud verbe de la branche
-    /// Entretien (§7.3), donc v0.4 — pas ici. Un toucher l'écarte ; rien ne le force.
+    /// été crédité, puis s'en va. Sous elle, le séjour rapporté et la jauge des tranches
+    /// d'absence (2026-11-27). Le rapport par tribu reste un nœud verbe de la branche
+    /// Entretien (§7.3, « Ce qui s'est passé pendant »). Un toucher l'écarte ; rien ne le force.
     /// </summary>
     public sealed class Retour
     {
         readonly VisualElement racine;
         readonly Label ligne;
+        readonly Label sejour;
+        readonly VisualElement tranches;
+        readonly VisualElement[] tranche;
+        readonly VisualElement[] trancheRemplie;
+        readonly Label[] tranchePart;
         readonly Label plafonne;
         readonly Label mana;
         readonly Label contenance;
@@ -31,6 +39,30 @@ namespace IdlePond.Jeu.UI
             var carte = Elements.Conteneur("retour-ligne");
             ligne = Elements.Texte("doux sm");
             carte.Add(ligne);
+            // Le séjour rapporté, et la jauge de ses tranches : le joueur voit sans lire de
+            // règle qu'une absence courte rapporte plus par heure (2026-11-27).
+            sejour = Elements.Texte("sm retour-detail", "", "retour-sejour");
+            carte.Add(sejour);
+            tranches = Elements.Conteneur("retour-tranches", "retour-tranches");
+            var rangee = Elements.Conteneur("retour-tranches-rangee");
+            var nombre = Constantes.PARTS_DU_SEJOUR_EN_ABSENCE.Count;
+            tranche = new VisualElement[nombre];
+            trancheRemplie = new VisualElement[nombre];
+            tranchePart = new Label[nombre];
+            for (var i = 0; i < nombre; i++)
+            {
+                tranche[i] = Elements.Conteneur("retour-tranche");
+                var rail = Elements.Conteneur("jauge retour-tranche-rail");
+                trancheRemplie[i] = Elements.Conteneur($"jauge-remplissage retour-tranche-{i + 1}");
+                rail.Add(trancheRemplie[i]);
+                tranche[i].Add(rail);
+                tranchePart[i] = Elements.Texte("doux xs retour-tranche-part");
+                tranche[i].Add(tranchePart[i]);
+                rangee.Add(tranche[i]);
+            }
+            tranches.Add(rangee);
+            tranches.Add(Elements.Texte("doux xs", E.RETOUR_TRANCHES));
+            carte.Add(tranches);
             // Le détail : une ligne par chose qui a bougé, montrée seulement si elle a bougé.
             mana = Elements.Texte("chiffre mana base retour-detail", "", "retour-mana");
             contenance = Elements.Texte("sm retour-detail", "", "retour-contenance");
@@ -38,7 +70,7 @@ namespace IdlePond.Jeu.UI
             descente = Elements.Texte("sm retour-detail", "", "retour-descente");
             succes = Elements.Texte("doux sm retour-detail", "", "retour-succes");
             plafonne = Elements.Texte("doux xs retour-detail", "", "retour-plafonne");
-            foreach (var detail in new[] { mana, contenance, plein, descente, succes, plafonne })
+            foreach (var detail in new VisualElement[] { sejour, tranches, mana, contenance, plein, descente, succes, plafonne })
             {
                 Elements.Montrer(detail, false);
                 carte.Add(detail);
@@ -58,6 +90,8 @@ namespace IdlePond.Jeu.UI
         public void Afficher(AbsenceCreditee absence, RapportDeRetour rapport = null)
         {
             Elements.Montrer(racine, absence != null);
+            // Les annonces vivent au même endroit : la carte ouverte, elles descendent (Mare.uss).
+            racine.parent?.EnableInClassList("retour-ouvert", absence != null);
             Detailler(absence == null ? null : rapport);
             if (absence == null) return;
             Elements.Poser(ligne, Format.Remplir(
@@ -68,6 +102,10 @@ namespace IdlePond.Jeu.UI
 
         void Detailler(RapportDeRetour rapport)
         {
+            var aDuSejour = rapport != null && rapport.SecondesDeSejour >= 1;
+            Ligne(sejour, aDuSejour, () => Format.Remplir(E.RETOUR_SEJOUR, Format.Duree(rapport.SecondesDeSejour)));
+            Elements.Montrer(tranches, aDuSejour);
+            if (aDuSejour) Trancher(rapport.Tranches);
             Ligne(mana, rapport != null && rapport.ManaGagne.Gt(0),
                 () => Format.Remplir(E.RETOUR_MANA, Format.Montant(rapport.ManaGagne)));
             Ligne(contenance, rapport != null && rapport.ContenanceGagnee.Gt(0),
@@ -79,6 +117,20 @@ namespace IdlePond.Jeu.UI
                 () => rapport.Succes.Count == 1 ? E.RETOUR_UN_SUCCES : Format.Remplir(E.RETOUR_SUCCES, rapport.Succes.Count));
             Ligne(plafonne, rapport != null && rapport.Plafonnee,
                 () => Format.Remplir(E.RETOUR_PLAFONNE, Format.Duree(rapport.SecondesAbsentes), Format.Duree(rapport.SecondesCreditees)));
+        }
+
+        /// Une tranche par part, large comme sa durée ; celles au-delà du plafond se cachent.
+        void Trancher(IReadOnlyList<TrancheDAbsence> parts)
+        {
+            for (var i = 0; i < tranche.Length; i++)
+            {
+                var montree = i < parts.Count;
+                Elements.Montrer(tranche[i], montree);
+                if (!montree) continue;
+                tranche[i].style.flexGrow = (float)(parts[i].Fin - parts[i].Debut);
+                Elements.RegleLaLargeur(trancheRemplie[i], parts[i].Remplie);
+                Elements.Poser(tranchePart[i], Format.Remplir(E.RETOUR_PART, Math.Round(1 / parts[i].Part)));
+            }
         }
 
         static void Ligne(Label etiquette, bool visible, Func<string> texte)

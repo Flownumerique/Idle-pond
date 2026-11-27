@@ -806,6 +806,12 @@
     padding: 0 var(--marge);
 }
 
+/* La carte du retour occupe le haut : les annonces tombées pendant l absence passent dessous. */
+.retour-ouvert > .annonces {
+    top: auto;
+    bottom: 300px;
+}
+
 .annonce {
     margin-top: 6px;
     padding: 12px 30px;
@@ -1593,6 +1599,41 @@
 
 .retour-detail {
     margin-top: 10px;
+}
+
+/* Les tranches de l absence : larges comme leur duree, plus pales a mesure qu elles comptent moins. */
+
+.retour-tranches-rangee {
+    flex-direction: row;
+}
+
+.retour-tranche {
+    flex-basis: 0;
+    flex-grow: 1;
+    margin-right: 4px;
+}
+
+.retour-tranche-rail {
+    height: 12px;
+    margin: 6px 0 4px 0;
+    background-color: var(--couleur-clair);
+}
+
+/* Posee d un coup : la carte apparait remplie, elle ne rejoue pas la derniere absence. */
+.retour-tranche-rail > .jauge-remplissage {
+    transition-duration: 0s;
+}
+
+.retour-tranche-2 {
+    opacity: 0.7;
+}
+
+.retour-tranche-3 {
+    opacity: 0.45;
+}
+
+.retour-tranche-part {
+    -unity-text-align: upper-left;
 }
 
 /* Toi : ce que tu sais (l arbre de technique). */

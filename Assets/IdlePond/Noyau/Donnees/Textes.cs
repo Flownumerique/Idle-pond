@@ -356,6 +356,11 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_ABSENCE = "{0} a tourné sans toi pendant {1}.";
             /// Le détail du retour (2026-11-13) : une ligne par chose qui a bougé.
             public const string RETOUR_PLAFONNE = "Tu es resté loin {0} ; au-delà de {1}, l’eau ne compte plus.";
+            /// Le séjour que l'absence a rapporté, et la jauge de ses tranches (2026-11-27) :
+            /// la première compte pour moitié, puis un quart, puis un dixième.
+            public const string RETOUR_SEJOUR = "De loin, tu t’es fait à l’eau comme en {0} auprès d’elle.";
+            public const string RETOUR_PART = "1/{0}";
+            public const string RETOUR_TRANCHES = "Les premières heures loin d’elle comptent le plus.";
             public const string RETOUR_MANA = "+{0} de mana";
             public const string RETOUR_CONTENANCE = "Tu peux porter {0} de plus.";
             public const string RETOUR_STOCK_PLEIN = "Tu es plein : le reste s’est perdu dans l’eau. Reste auprès d’elle pour porter plus.";

@@ -165,6 +165,19 @@ namespace IdlePond.TestsDeJeu
                     yield return new WaitForSeconds(0.6f);
                     Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-file.png"));
 
+                    // Le retour (2026-11-27) : trois heures loin, puis dix — le séjour rapporté et
+                    // la jauge de ses tranches, pleine ou non, et la ligne du plafond. La file est
+                    // vidée d'abord : ses creux, creusés pendant l'absence, s'annonceraient par-dessus.
+                    partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { CreuxDemandes = 0 } });
+                    foreach (var heures in new[] { 3, 10 })
+                    {
+                        horloge.AvancerMs(heures * 3_600_000L);
+                        partie.Reprendre();
+                        yield return new WaitForSeconds(0.6f);
+                        Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-retour-{heures}h.png"));
+                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>(className: "retour-ligne"));
+                    }
+
                     // La percée (2026-11-25) : la Noue creusée jusqu'au fond, la loche pas encore
                     // ralliée — « Rallie d'abord la loche » ; puis ralliée — « Percer vers le Gour ».
                     var auBord = ScenePixelTests.EtatDeLaNoue(16, false);
