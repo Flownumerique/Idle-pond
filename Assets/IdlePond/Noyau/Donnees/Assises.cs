@@ -29,6 +29,10 @@ namespace IdlePond.Noyau.Donnees
         /// Nommées au fur et à mesure que la charte phonétique descend (§2.E).
         static readonly IReadOnlyList<string> IDENTIFIANTS_D_ASSISE = new[] { "noue", "gour" };
 
+        /// La magie de chaque lieu, son type de mana (Codex v1.3, §2 « Les six magies », porté
+        /// dans le code le 2026-11-27) : la Sève, le Courant, l'Éclat, le Gel, la Braise, le Sel.
+        static readonly IReadOnlyList<string> MAGIES = new[] { "seve", "courant", "eclat", "gel", "braise", "sel" };
+
         /// <summary>
         /// 6 / 12 / 12 / 12 / 12 / 8 — la géométrie du spec §3, et elle n'est pas
         /// arbitraire : c'est la seule répartition à 62 paliers où « une espèce tous
@@ -50,9 +54,7 @@ namespace IdlePond.Noyau.Donnees
                 assises.Add(new Assise(
                     rang < IDENTIFIANTS_D_ASSISE.Count ? IDENTIFIANTS_D_ASSISE[rang] : $"assise-{rang + 1}",
                     rang + 1,
-                    // Chaque assise a son type de mana propre. [P] mana-typologie.md (Tier 1)
-                    // n'est pas disponible dans le dépôt : les identifiants sont provisoires.
-                    $"type-mana-{rang + 1}",
+                    MAGIES[rang],
                     index,
                     nombreDePaliers));
                 index += nombreDePaliers;

@@ -4,42 +4,42 @@
   {
    "id": "noue",
    "rang": 1,
-   "typeMana": "type-mana-1",
+   "typeMana": "seve",
    "indexPremierPalier": 0,
    "nombreDePaliers": 6
   },
   {
    "id": "gour",
    "rang": 2,
-   "typeMana": "type-mana-2",
+   "typeMana": "courant",
    "indexPremierPalier": 6,
    "nombreDePaliers": 12
   },
   {
    "id": "assise-3",
    "rang": 3,
-   "typeMana": "type-mana-3",
+   "typeMana": "eclat",
    "indexPremierPalier": 18,
    "nombreDePaliers": 12
   },
   {
    "id": "assise-4",
    "rang": 4,
-   "typeMana": "type-mana-4",
+   "typeMana": "gel",
    "indexPremierPalier": 30,
    "nombreDePaliers": 12
   },
   {
    "id": "assise-5",
    "rang": 5,
-   "typeMana": "type-mana-5",
+   "typeMana": "braise",
    "indexPremierPalier": 42,
    "nombreDePaliers": 12
   },
   {
    "id": "assise-6",
    "rang": 6,
-   "typeMana": "type-mana-6",
+   "typeMana": "sel",
    "indexPremierPalier": 54,
    "nombreDePaliers": 8
   }

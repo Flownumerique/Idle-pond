@@ -41,6 +41,12 @@ namespace IdlePond.Tests
             }), Reference["paliers"]);
         }
 
+        [Test, Description("chaque lieu a sa magie, celle du Codex §2 : Sève, Courant, Éclat, Gel, Braise, Sel")]
+        public void Chaque_lieu_a_sa_magie()
+        {
+            Assert.That(Assises.Toutes.Select(a => a.TypeMana), Is.EqualTo(new[] { "seve", "courant", "eclat", "gel", "braise", "sel" }));
+        }
+
         [Test, Description("les améliorations sont celles du TypeScript, renommées")]
         public void Les_ameliorations_sont_celles_du_TypeScript_renommees()
         {

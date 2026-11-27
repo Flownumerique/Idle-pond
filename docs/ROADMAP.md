@@ -339,9 +339,8 @@ et l'interface (un groupe par lieu livré) suivent `PALIERS_LIVRES` sans changem
 
 - **Les noms** des assises III à VI, par la charte phonétique du Codex §6 (de plus en plus
   sombre). `[P] P3` reste ouvert pour elles.
-- **La typologie du mana** est écrite depuis le 2026-11-22 (Codex v1.3, §2 « Les six
-  magies » : Sève, Courant, Éclat, Gel, Braise, Sel). Reste à la porter dans le code, où les
-  types sont encore `type-mana-2`…, y compris pour le Gour.
+- ~~**La typologie du mana**~~ — **dans le code depuis le 2026-11-27** : `Assise.TypeMana` vaut
+  `seve`, `courant`, `eclat`, `gel`, `braise`, `sel` (Codex v1.3, §2 « Les six magies »).
 - **Quinze espèces** (21 moins les 6 livrées), retenues au Codex v1.3 sous noms provisoires,
   et leurs succès ; les marques luminescence, minéralisation, épaississement (GDD §15.1).
 

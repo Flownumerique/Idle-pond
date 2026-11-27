@@ -142,7 +142,7 @@ l'écran), contenance (le ×47,1 émerge, il n'est écrit nulle part).
 | **Arbre de technique permanent** (noyau v1.0 §6) | **Transcrit le 2026-11-13** : voir le lot 2 plus bas. Cette ligne décrivait l'état d'avant |
 | **Capacités** | Onze dans l'énumération ; deux seulement font quelque chose (achat auto, creusement auto), et elles viennent des techniques au mana |
 | **Bonus et simulateur** | Le simulateur n'achète aucun bonus : les quinze entrées sont des graines jamais mesurées |
-| **Lieux III à VI** | Géométrie présente (identifiants `assise-3`…, `espece-3-1`…, `type-mana-N`), aucun nom, aucun texte, aucun bonus, aucun succès. `PALIERS_LIVRES = 18` |
+| **Lieux III à VI** | Géométrie présente (identifiants `assise-3`…, `espece-3-1`… ; leur magie est nommée : `eclat`, `gel`, `braise`, `sel`), aucun nom, aucun texte, aucun bonus, aucun succès. `PALIERS_LIVRES = 18` |
 | **Couches** | Une marque par lieu traversé ; la variante « interrompue » du GDD §10.3 n'est pas suivie |
 | **Télémétrie** | Relevée, jamais publiée ni écrite nulle part |
 | **Son** | Volumes, canaux et `SourceSonore` prêts ; **aucun fichier audio** dans le projet |

@@ -116,7 +116,8 @@ générateur, aucune monnaie nouvelle.
 ### Les six magies
 
 La magie, ce sont le mana et le Souffle. Chaque lieu a son mana, et c'est sa magie : c'est la
-typologie du mana que le code nomme encore `type-mana-N`.
+typologie du mana, que le code nomme `seve`, `courant`, `eclat`, `gel`, `braise`, `sel`
+(depuis le 2026-11-27).
 
 | Lieu | La magie | Ce qu'elle fait | Sa couleur | La marque sur le héros |
 |---|---|---|---|---|
