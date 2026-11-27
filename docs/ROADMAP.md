@@ -313,10 +313,9 @@ quitté l'onglet « Débloquer ».
   (sous la jauge, ce que rentrer vaudrait), « Compter les siens » (les débits par espèce ;
   sans lui, une pente sans chiffre). « Compter les siens » est passé en tête d'Entretien ;
   ces calendriers restent des graines non mesurées.
-- **Entretien est mesurée, pas réglée** (2026-11-15, `RESULTATS.md`, Finding 11) : son compteur
-  est l'absence créditée, qui a changé d'échelle avec le séjour figé. Le dernier nœud tombe
-  avant l'assise V pour trois rythmes de joueur sur quatre. À régler quand la règle d'absence
-  sera arrêtée (`MesureDeLEntretienTests`).
+- **Entretien est réglée** (2026-11-27, `RESULTATS.md`, Finding 12) sur le séjour dégressif en
+  absence : (1000 ; 1250), nœuds à 6, 21, 54, 114 et 227 h créditées ; le dernier tombe entre la
+  vie 8 (un passage par jour) et la vie 13 (quatre par jour) — `MesureDeLEntretienTests`.
 - **Mesurer tout l'arbre en vraie partie.**
 - **La branche Construction** est muette tant que temples et portails n'existent pas (chantier 5).
 - **Les ~4 verbes réservés aux succès** (budget de 15, dont 11 à l'arbre) ne sont pas alloués.
@@ -388,17 +387,13 @@ Hors économie et hors contenu des lieux. Elles peuvent avancer en parallèle de
 
 ## La dette courante
 
-Cinq broutilles laissées par la revue finale du 2026-09-18, du temps du TypeScript — les
-noms de fichiers sont ceux du web ; chacune est à revérifier dans le C# avant d'agir.
-Aucune ne mérite un chantier : **elles montent dans celui qui touche le fichier concerné.**
-
-| Où | Quoi |
-|---|---|
-| `economie.ts` | `ECHELLE_DE_PRODUCTION` n'apparaît dans aucune ligne de `detailDeCaptation` — le test d'invariant ne passe que parce qu'elle vaut 1 aujourd'hui |
-| `canon.test.ts` | `src/scene/` est exempté du balayage des mots morts **en entier**, pour un seul mot (`bancs`) |
-| `canon.test.ts` | Les textes d'amélioration ne sont pas dans la garde lexicale de l'écran |
-| `economie.ts` | `detailDeCaptation` construit sa liste en trois morceaux — fossile d'un correctif |
-| `SceneDeLaMare.ts` | `NaN` si le canevas fait exactement 144 px de large |
+**Revérifiée dans le C# le 2026-11-27.** Des cinq broutilles laissées par la revue finale du
+2026-09-18 (du temps du TypeScript), trois n'existent plus : la scène n'est pas exemptée du
+balayage des mots morts (`LexiqueTests` lit tout `Assets/IdlePond/Jeu`), les textes
+d'amélioration sont dans la garde de l'écran (`Textes.TousLesTextesAffiches`), et le cadrage
+ne divise que par des valeurs bornées à 1 (`Cadrage.cs`). `DetailDeCaptation` est construit en un
+seul morceau. Reste, gardée par un test (`CaptationTests`) : `ECHELLE_DE_PRODUCTION` n'a pas de
+ligne dans les détails de captation et du toucher ; le test tombe dès qu'elle quitte 1.
 
 ---
 

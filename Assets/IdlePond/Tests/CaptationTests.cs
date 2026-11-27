@@ -77,5 +77,17 @@ namespace IdlePond.Tests
                 Comparateur.ComparerATolerance(produit, Economie.ProductionDeLEspece(etat, espece));
             }
         }
+
+        [Test, Description("l'échelle de production est neutre : le détail de captation n'a pas de ligne pour elle")]
+        public void L_echelle_de_production_est_neutre_tant_que_le_detail_ne_la_montre_pas()
+        {
+            // `ECHELLE_DE_PRODUCTION` multiplie toute la production (`MultiplicateursGlobaux`)
+            // mais n'a pas de ligne dans `DetailDeCaptation` ni dans `DetailDuToucher` : le test
+            // du produit, plus haut, ne passe que parce qu'elle vaut 1. Le jour où elle bouge,
+            // ce test tombe d'abord : ajouter alors un terme, sa ligne dans les deux détails et
+            // son texte, puis seulement changer la valeur.
+            Assert.That(Constantes.ECHELLE_DE_PRODUCTION, Is.EqualTo(1),
+                "ajouter la ligne de l'échelle aux détails de captation et du toucher avant de la changer");
+        }
     }
 }

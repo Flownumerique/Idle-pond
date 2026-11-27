@@ -280,7 +280,7 @@ namespace IdlePond.Noyau
             var densite = Densite.DuSejour(etat);
             var rangDeLaGlobale = RangDAmelioration(etat, AmeliorationsDeRenaissance.GLOBALE_ID);
             var rangDeLaCiblee = RangDAmelioration(etat, AmeliorationsDeRenaissance.CibleeDe(espece.Id).Id);
-            var lignes = new List<LigneDeCaptation>
+            return new[]
             {
                 new LigneDeCaptation(TermeDeFormule.Niveau, niveau, new SourceDeTerme(QuoiSource.Niveau, niveau)),
                 new LigneDeCaptation(
@@ -289,21 +289,20 @@ namespace IdlePond.Noyau
                     TermeDeFormule.AmeliorationGlobale,
                     DebitAmeliore(etat, espece).Div(DebitBaseDeLEspece(espece)).ToNumber(),
                     new SourceDeTerme(QuoiSource.AmeliorationDeRenaissance, rangDeLaGlobale)),
+                new LigneDeCaptation(TermeDeFormule.MultiplicateurJalon, MultiplicateurDeSeuil(niveau), new SourceDeTerme(QuoiSource.Niveau, niveau)),
+                new LigneDeCaptation(
+                    TermeDeFormule.MultiplicateurAmelioration, MultiplicateurDAmelioration(etat, espece), new SourceDeTerme(QuoiSource.AmeliorationDeRenaissance, rangDeLaCiblee)),
+                new LigneDeCaptation(
+                    TermeDeFormule.MultiplicateurDrapeau, MultiplicateurDesDrapeaux(etat),
+                    new SourceDeTerme(QuoiSource.DrapeauxPermanents, etat.Permanent.EspecesAyantAtteintCent.Count)),
+                new LigneDeCaptation(
+                    TermeDeFormule.MultiplicateurProfondeur, MultiplicateurDeProfondeur(etat).ToNumber(), new SourceDeTerme(QuoiSource.Profondeur, etat.Cycle.PaliersOuverts)),
+                new LigneDeCaptation(TermeDeFormule.MultiplicateurDensite, Densite.Multiplicateur(densite), new SourceDeTerme(QuoiSource.Densite, densite)),
+                new LigneDeCaptation(TermeDeFormule.MultiplicateurHeros, MultiplicateurDuHeros(etat), new SourceDeTerme(QuoiSource.Heros, etat.Cycle.NiveauDuHeros)),
+                new LigneDeCaptation(
+                    TermeDeFormule.MultiplicateurDeLieu, MultiplicateurDeLieu(etat, espece),
+                    new SourceDeTerme(QuoiSource.BonusDeLieu, RegistreDesBonus.DuLieu(espece.Assise).Sum(b => RangDeBonus(etat, b.Id)))),
             };
-            lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurJalon, MultiplicateurDeSeuil(niveau), new SourceDeTerme(QuoiSource.Niveau, niveau)));
-            lignes.Add(new LigneDeCaptation(
-                TermeDeFormule.MultiplicateurAmelioration, MultiplicateurDAmelioration(etat, espece), new SourceDeTerme(QuoiSource.AmeliorationDeRenaissance, rangDeLaCiblee)));
-            lignes.Add(new LigneDeCaptation(
-                TermeDeFormule.MultiplicateurDrapeau, MultiplicateurDesDrapeaux(etat),
-                new SourceDeTerme(QuoiSource.DrapeauxPermanents, etat.Permanent.EspecesAyantAtteintCent.Count)));
-            lignes.Add(new LigneDeCaptation(
-                TermeDeFormule.MultiplicateurProfondeur, MultiplicateurDeProfondeur(etat).ToNumber(), new SourceDeTerme(QuoiSource.Profondeur, etat.Cycle.PaliersOuverts)));
-            lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDensite, Densite.Multiplicateur(densite), new SourceDeTerme(QuoiSource.Densite, densite)));
-            lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurHeros, MultiplicateurDuHeros(etat), new SourceDeTerme(QuoiSource.Heros, etat.Cycle.NiveauDuHeros)));
-            lignes.Add(new LigneDeCaptation(
-                TermeDeFormule.MultiplicateurDeLieu, MultiplicateurDeLieu(etat, espece),
-                new SourceDeTerme(QuoiSource.BonusDeLieu, RegistreDesBonus.DuLieu(espece.Assise).Sum(b => RangDeBonus(etat, b.Id)))));
-            return lignes;
         }
 
         /* ─── Coûts ─────────────────────────────────────────────────────────────────*/
