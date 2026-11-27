@@ -50,5 +50,54 @@ namespace IdlePond.Noyau
 
         public static bool EnVoyage(EtatJeu etat, string especeId) =>
             etat.Cycle.Expedition != null && etat.Cycle.Expedition.Espece == especeId;
+
+        /// <summary>
+        /// La tribu rentre. Appelé par `Reducteur.TickDetaille` à l'instant exact de l'arrivée,
+        /// jamais ailleurs : c'est le seul endroit du noyau où le PRNG est tiré pendant un pas.
+        ///
+        /// Le mana promis entre comme la production : borné par la contenance du moment, le
+        /// surplus expire vers l'ambiant. Un premier tirage décide s'il y a une relique ; un
+        /// second, seulement alors, choisit laquelle parmi celles que le séjour ne tient pas
+        /// encore. S'il n'en reste aucune, un seul tirage et rien d'autre que le mana.
+        /// </summary>
+        public static (EtatJeu Etat, RetourDExpedition Retour) Arriver(EtatJeu etat)
+        {
+            var expedition = etat.Cycle.Expedition;
+            if (expedition == null) return (etat, null);
+            var espece = Especes.ParId(expedition.Espece);
+            var lieu = Assises.ParId(expedition.Assise);
+
+            var brut = etat.Cycle.ManaCourant.Add(expedition.ManaPromis);
+            var manaCourant = Decimal.Min(brut, Economie.Contenance(etat));
+            var expire = brut.Sub(manaCourant);
+
+            var (valeur, prng) = Prng.Tirer(etat.Prng);
+            string trouvee = null;
+            var candidates = ReliquesARapporter(etat, espece, lieu);
+            if (valeur < Constantes.CHANCES_DE_RELIQUE[lieu.Rang - 1] && candidates.Count > 0)
+            {
+                var (choix, suivant) = Prng.Tirer(prng);
+                prng = suivant;
+                // `choix` est dans [0, 1[ : l'index ne déborde pas, le Min ne garde que la forme.
+                trouvee = candidates[Math.Min((int)(choix * candidates.Count), candidates.Count - 1)].Id;
+            }
+
+            var reliques = trouvee == null ? etat.Cycle.Reliques : etat.Cycle.Reliques.Append(trouvee).ToList();
+            var journal = trouvee == null || etat.Permanent.ReliquesTrouvees.Contains(trouvee)
+                ? etat.Permanent.ReliquesTrouvees
+                : etat.Permanent.ReliquesTrouvees.Append(trouvee).ToList();
+
+            var rentree = etat with
+            {
+                Prng = prng,
+                Cycle = etat.Cycle with { ManaCourant = manaCourant, Expedition = null, Reliques = reliques },
+                Permanent = etat.Permanent with
+                {
+                    ManaAmbiant = expire.Gt(0) ? etat.Permanent.ManaAmbiant.Add(expire) : etat.Permanent.ManaAmbiant,
+                    ReliquesTrouvees = journal,
+                },
+            };
+            return (rentree, new RetourDExpedition(espece.Id, lieu.Id, expedition.ManaPromis, trouvee));
+        }
     }
 }

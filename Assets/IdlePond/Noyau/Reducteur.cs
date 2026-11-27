@@ -5,7 +5,16 @@ using IdlePond.Noyau.Donnees;
 
 namespace IdlePond.Noyau
 {
-    public sealed record ResultatDeTick(EtatJeu Etat, IReadOnlyList<string> Declenches);
+    /// `Retours` : les expéditions arrivées pendant le pas, dans l'ordre. Jamais null : les
+    /// appelants d'avant les expéditions construisent sans et lisent une liste vide.
+    public sealed record ResultatDeTick(EtatJeu Etat, IReadOnlyList<string> Declenches, IReadOnlyList<RetourDExpedition> Retours = null)
+    {
+        public IReadOnlyList<RetourDExpedition> Retours { get; init; } = Retours ?? Array.Empty<RetourDExpedition>();
+    }
+
+    /// Ce qu'une tribu rapporte en rentrant : le mana promis au départ, et la relique trouvée
+    /// (null si rien).
+    public sealed record RetourDExpedition(string Espece, string Assise, Decimal Mana, string Relique);
 
     /// <summary>
     /// IdlePond — le noyau. Tick(state, dt) -> state.
@@ -136,10 +145,43 @@ namespace IdlePond.Noyau
         /// ne valait que quelques minutes de production, et quinze vies demandaient 92 h de
         /// présence. Avant encore, il avançait à pleine vitesse, et une vie entière se
         /// finissait pendant une absence.
+        ///
+        /// L'expédition (2026-11-27) est la seule coupure du pas : son arrivée change la
+        /// production (la tribu rentre) et verse un mana borné par la contenance du moment. Le
+        /// pas se coupe donc à l'arrivée — le morceau d'avant tribu absente, l'arrivée, puis le
+        /// reste tribu rentrée. Le séjour d'absence est additif, la coupure le laisse exact.
+        /// Le décompte suit le `dt` réel, jamais le séjour : la tribu voyage au temps du monde.
         /// </summary>
         public static ResultatDeTick TickDetaille(EtatJeu etat, double dt, bool absent = false, double dejaAbsentSecondes = 0)
         {
             // Écrit tel quel, et non `dt <= 0` : c'est ce qui rejette aussi NaN.
+            if (!(dt > 0)) return new ResultatDeTick(etat, Array.Empty<string>());
+
+            var expedition = etat.Cycle.Expedition;
+            if (expedition == null) return TickContinu(etat, dt, absent, dejaAbsentSecondes);
+
+            if (expedition.SecondesRestantes > dt)
+            {
+                var enRoute = etat with { Cycle = etat.Cycle with { Expedition = expedition with { SecondesRestantes = expedition.SecondesRestantes - dt } } };
+                return TickContinu(enRoute, dt, absent, dejaAbsentSecondes);
+            }
+
+            // L'arrivée tombe dans le pas (ou pile à sa fin). Le premier morceau garde la
+            // tribu dehors, décomptée à zéro, et ne redéclenche rien : il n'a pas d'arrivée.
+            var r = Math.Max(0, expedition.SecondesRestantes);
+            var aZero = etat with { Cycle = etat.Cycle with { Expedition = expedition with { SecondesRestantes = 0 } } };
+            var avant = TickContinu(aZero, r, absent, dejaAbsentSecondes);
+            var (rentree, retour) = Expeditions.Arriver(avant.Etat);
+            var apres = TickDetaille(rentree, dt - r, absent, dejaAbsentSecondes + r);
+            return new ResultatDeTick(
+                apres.Etat,
+                avant.Declenches.Concat(apres.Declenches).ToList(),
+                new[] { retour }.Concat(apres.Retours).ToList());
+        }
+
+        /// Le pas homogène, sans coupure : la production est constante sur tout l'intervalle.
+        static ResultatDeTick TickContinu(EtatJeu etat, double dt, bool absent, double dejaAbsentSecondes)
+        {
             if (!(dt > 0)) return new ResultatDeTick(etat, Array.Empty<string>());
 
             var production = Economie.ProductionTotaleParSeconde(etat);

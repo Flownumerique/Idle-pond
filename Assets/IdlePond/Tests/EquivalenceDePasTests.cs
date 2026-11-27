@@ -23,7 +23,8 @@ namespace IdlePond.Tests
     /// Il est devenu facile à tenir le 2026-09-09, et c'est le bénéfice principal du
     /// modèle à niveau : la production ne dépend plus que de quantités qui ne
     /// changent qu'à l'achat, donc le pas est homogène par construction. Le noyau
-    /// n'a plus de coupure de pas du tout.
+    /// n'a plus de coupure de pas du tout — sauf une, l'arrivée d'une expédition
+    /// (2026-11-27), qui tombe à un instant connu d'avance et que le pas coupe exactement.
     /// </summary>
     public class EquivalenceDePasTests
     {
@@ -82,6 +83,51 @@ namespace IdlePond.Tests
             Assert.That(enUnPas.Cycle.ManaCourant.Eq(Economie.Contenance(enUnPas)), Is.True);
             Assert.That(enUnPas.Permanent.ManaAmbiant.Gt(0), Is.True);
             Comparer(parPetitsPas, enUnPas);
+        }
+
+        [Test, Description("une expédition ne coupe pas l’équivalence de pas")]
+        public void Une_expedition_ne_coupe_pas_l_equivalence_de_pas()
+        {
+            // L'arrivée tombe au milieu du grand pas (2 h dans 8 h) et pile sur la fin du
+            // 120ᵉ petit pas : le grand pas se coupe à l'arrivée, et les deux chemins doivent
+            // verser le même mana, au même plafond, et tirer la même relique.
+            var depart = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Assises.Toutes[1].Id);
+            Assert.That(depart.Cycle.Expedition, Is.Not.Null);
+            var parPetitsPas = depart;
+            var retoursEnPetitsPas = new List<RetourDExpedition>();
+            for (var i = 0; i < NOMBRE_DE_PAS; i += 1)
+            {
+                var resultat = Reducteur.TickDetaille(parPetitsPas, PAS);
+                parPetitsPas = resultat.Etat;
+                retoursEnPetitsPas.AddRange(resultat.Retours);
+            }
+            var enUnPas = Reducteur.TickDetaille(depart, HUIT_HEURES);
+            Comparer(parPetitsPas, enUnPas.Etat);
+            Assert.That(retoursEnPetitsPas.Count, Is.EqualTo(1));
+            Assert.That(enUnPas.Retours.Count, Is.EqualTo(1));
+            Assert.That(enUnPas.Retours[0].Relique, Is.EqualTo(retoursEnPetitsPas[0].Relique));
+            Assert.That(enUnPas.Etat.Cycle.Expedition, Is.Null);
+            Assert.That(parPetitsPas.Cycle.Expedition, Is.Null);
+            CollectionAssert.AreEqual(enUnPas.Etat.Cycle.Reliques, parPetitsPas.Cycle.Reliques);
+            CollectionAssert.AreEqual(enUnPas.Etat.Permanent.ReliquesTrouvees, parPetitsPas.Permanent.ReliquesTrouvees);
+        }
+
+        [Test, Description("une expédition ne coupe pas non plus la cadence de jeu ni l’absence")]
+        public void Une_expedition_ne_coupe_pas_la_cadence_de_jeu_ni_l_absence()
+        {
+            // À 100 ms, le décompte flottant laisse un reste minuscule au lieu de zéro : le
+            // retour tombe alors au pas suivant, sur une coupure de quelques femtosecondes.
+            var depart = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Assises.Toutes[0].Id);
+            var duree = Expeditions.DureeSecondes(Assises.Toutes[0]) + 60;
+            var parTicks = depart;
+            for (var i = 0; i < duree * 10; i += 1) parTicks = Reducteur.Tick(parTicks, 0.1);
+            Comparer(parTicks, Reducteur.Tick(depart, duree));
+            Assert.That(parTicks.Cycle.Expedition, Is.Null);
+
+            // Absent, le séjour se découpe lui aussi : deja + r reprend là où le premier morceau s'arrête.
+            var absentParPas = depart;
+            for (var i = 0; i < 6 * 60; i += 1) absentParPas = Reducteur.TickAbsent(absentParPas, 60, i * 60.0);
+            Comparer(absentParPas, Reducteur.TickAbsent(depart, 6 * 3600));
         }
 
         [Test, Description("le hors ligne à 6 h se crédite en un seul appel")]

@@ -1,8 +1,10 @@
 using System.Linq;
+using IdlePond.Jeu;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
 using IdlePond.Tests.Outils;
 using NUnit.Framework;
+using Decimal = IdlePond.Noyau.Decimal;
 
 namespace IdlePond.Tests
 {
@@ -77,6 +79,157 @@ namespace IdlePond.Tests
             var en = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Gour);
             var mieux = Reducteur.Ameliorer(en, "epinoche");
             Assert.AreEqual(en.Cycle.Expedition.ManaPromis.ToString(), mieux.Cycle.Expedition.ManaPromis.ToString());
+        }
+
+        /* ─── Le retour ───────────────────────────────────────────────────────── */
+
+        static EtatJeu Partie() => Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Gour);
+
+        /// Une graine dont le premier tirage passe (ou non) sous la chance de relique du Gour :
+        /// on la cherche plutôt que de la figer, pour que le test survive au réglage de la chance.
+        static EtatJeu AvecGraine(EtatJeu etat, bool chanceuse)
+        {
+            var chance = Constantes.CHANCES_DE_RELIQUE[Assises.Toutes[1].Rang - 1];
+            for (uint g = 1; ; g++)
+                if ((Prng.Tirer(new EtatPrng(g)).Valeur < chance) == chanceuse) return etat with { Prng = new EtatPrng(g) };
+        }
+
+        static EtatPrng Avance(EtatPrng prng, int tirages)
+        {
+            for (var i = 0; i < tirages; i++) prng = Prng.Tirer(prng).Suivant;
+            return prng;
+        }
+
+        [Test]
+        public void La_tribu_revient_au_bout_de_sa_duree()
+        {
+            var presque = Reducteur.TickDetaille(Partie(), 7199);
+            Assert.IsTrue(Expeditions.EnVoyage(presque.Etat, "epinoche"));
+            Assert.AreEqual(1, presque.Etat.Cycle.Expedition.SecondesRestantes, 1e-9);
+            Assert.AreEqual(0, presque.Retours.Count);
+
+            var revenue = Reducteur.TickDetaille(presque.Etat, 1);
+            Assert.IsNull(revenue.Etat.Cycle.Expedition);
+            Assert.AreEqual(1, revenue.Retours.Count);
+            Assert.AreEqual("epinoche", revenue.Retours[0].Espece);
+            Assert.AreEqual(Gour, revenue.Retours[0].Assise);
+            Assert.IsTrue(Economie.ProductionDeLEspece(revenue.Etat, Epinoche).Gt(0));
+        }
+
+        [Test]
+        public void Le_retour_verse_le_mana_promis()
+        {
+            var presque = Reducteur.Tick(Partie(), 7199);
+            var production = Economie.ProductionTotaleParSeconde(presque);
+            var revenue = Reducteur.TickDetaille(presque, 1);
+            var attendu = Decimal.Min(presque.Cycle.ManaCourant.Add(production).Add(presque.Cycle.Expedition.ManaPromis),
+                Economie.Contenance(revenue.Etat));
+            var obtenu = revenue.Etat.Cycle.ManaCourant;
+            Assert.AreEqual(0, obtenu.Sub(attendu).Abs().Div(attendu).ToNumber(), 1e-9);
+            Assert.AreEqual(presque.Cycle.Expedition.ManaPromis.ToString(), revenue.Retours[0].Mana.ToString());
+            // Le mana promis compte vraiment : sans lui, on serait en dessous.
+            Assert.IsTrue(obtenu.Gt(presque.Cycle.ManaCourant.Add(production)));
+        }
+
+        [Test]
+        public void Le_retour_au_dela_de_la_contenance_expire_vers_l_ambiant()
+        {
+            // Contenance basse : la jauge est déjà pleine quand la tribu rentre.
+            var pleine = Reducteur.Tick(Reducteur.PartirEnExpedition(EtatDeTravail.Creer(12345, "1e5"), "epinoche", Gour), 7199);
+            Assert.IsTrue(pleine.Cycle.ManaCourant.Eq(Economie.Contenance(pleine)));
+            var production = Economie.ProductionTotaleParSeconde(pleine);
+            var revenue = Reducteur.TickDetaille(pleine, 1).Etat;
+            Assert.IsTrue(revenue.Cycle.ManaCourant.Eq(Economie.Contenance(revenue)));
+            Assert.IsTrue(revenue.Permanent.ManaAmbiant.Gt(pleine.Permanent.ManaAmbiant));
+            // Rien ne se perd : ce qui n'entre pas dans la jauge est passé à l'ambiant.
+            var avant = pleine.Cycle.ManaCourant.Add(pleine.Permanent.ManaAmbiant).Add(production).Add(pleine.Cycle.Expedition.ManaPromis);
+            var apres = revenue.Cycle.ManaCourant.Add(revenue.Permanent.ManaAmbiant);
+            Assert.AreEqual(0, apres.Sub(avant).Abs().Div(avant).ToNumber(), 1e-9);
+        }
+
+        [Test]
+        public void Le_tirage_est_reproductible()
+        {
+            foreach (var chanceuse in new[] { true, false })
+            {
+                var depart = AvecGraine(Partie(), chanceuse);
+                var un = Reducteur.TickDetaille(depart, 8000);
+                var deux = Reducteur.TickDetaille(depart, 8000);
+                Assert.AreEqual(un.Retours[0].Relique, deux.Retours[0].Relique);
+                Assert.AreEqual(un.Etat.Prng, deux.Etat.Prng);
+                if (chanceuse)
+                {
+                    Assert.AreEqual("relique-gour-1", un.Retours[0].Relique);
+                    Assert.AreEqual(Avance(depart.Prng, 2), un.Etat.Prng);
+                }
+                else
+                {
+                    Assert.IsNull(un.Retours[0].Relique);
+                    Assert.AreEqual(Avance(depart.Prng, 1), un.Etat.Prng);
+                }
+            }
+        }
+
+        [Test]
+        public void Sans_relique_a_trouver_seulement_le_mana()
+        {
+            var depart = AvecGraine(Partie(), true);
+            depart = depart with { Cycle = depart.Cycle with { Reliques = new[] { "relique-gour-1" } } };
+            Assert.AreEqual(0, Expeditions.ReliquesARapporter(depart, Epinoche, Assises.Toutes[1]).Count);
+            var revenue = Reducteur.TickDetaille(depart, 7200);
+            Assert.IsNull(revenue.Retours[0].Relique);
+            Assert.IsTrue(revenue.Retours[0].Mana.Gt(0));
+            CollectionAssert.AreEqual(new[] { "relique-gour-1" }, revenue.Etat.Cycle.Reliques);
+            Assert.AreEqual(Avance(depart.Prng, 1), revenue.Etat.Prng);
+        }
+
+        [Test]
+        public void Une_relique_trouvee_entre_au_journal_permanent()
+        {
+            var depart = AvecGraine(Partie(), true);
+            var revenue = Reducteur.TickDetaille(depart, 7200).Etat;
+            CollectionAssert.AreEqual(new[] { "relique-gour-1" }, revenue.Cycle.Reliques);
+            CollectionAssert.AreEqual(new[] { "relique-gour-1" }, revenue.Permanent.ReliquesTrouvees);
+
+            // Retrouvée dans une autre vie : le journal ne l'inscrit pas deux fois.
+            var dejaVue = depart with { Permanent = depart.Permanent with { ReliquesTrouvees = new[] { "relique-gour-1" } } };
+            var encore = Reducteur.TickDetaille(dejaVue, 7200).Etat;
+            CollectionAssert.AreEqual(new[] { "relique-gour-1" }, encore.Cycle.Reliques);
+            CollectionAssert.AreEqual(new[] { "relique-gour-1" }, encore.Permanent.ReliquesTrouvees);
+        }
+
+        [Test]
+        public void Un_retour_pile_sur_la_fin_du_pas()
+        {
+            var depart = Partie();
+            var revenue = Reducteur.TickDetaille(depart, 7200);
+            Assert.IsNull(revenue.Etat.Cycle.Expedition);
+            Assert.AreEqual(1, revenue.Retours.Count);
+            Assert.AreEqual(7200, revenue.Etat.TempsJeuSecondes - depart.TempsJeuSecondes, 1e-9);
+        }
+
+        [Test]
+        public void Une_absence_plafonnee_ne_ramene_que_ce_qui_tient_dedans()
+        {
+            const long QUARANTE_HUIT_HEURES_MS = 48L * 3600 * 1000;
+            var depart = Partie();
+            var plafond = HorsLigne.CapHorsLigneCourantHeures(depart) * 3600;
+            Assert.That(plafond, Is.GreaterThan(7200).And.LessThan(48 * 3600));
+
+            var normal = HorsLigne.Crediter(depart, 0, QUARANTE_HUIT_HEURES_MS);
+            Assert.AreEqual(plafond, normal.SecondesCreditees, 1e-9);
+            Assert.IsNull(normal.Etat.Cycle.Expedition);
+            // Un seul retour : un ou deux tirages, pas davantage.
+            Assert.That(normal.Etat.Prng, Is.EqualTo(Avance(depart.Prng, 1)).Or.EqualTo(Avance(depart.Prng, 2)));
+
+            var longue = depart with
+            {
+                Cycle = depart.Cycle with { Expedition = depart.Cycle.Expedition with { SecondesRestantes = plafond + 3600 } },
+            };
+            var pasRevenue = HorsLigne.Crediter(longue, 0, QUARANTE_HUIT_HEURES_MS);
+            Assert.IsNotNull(pasRevenue.Etat.Cycle.Expedition);
+            Assert.AreEqual(3600, pasRevenue.Etat.Cycle.Expedition.SecondesRestantes, 1e-9);
+            Assert.AreEqual(longue.Prng, pasRevenue.Etat.Prng);
         }
     }
 }
