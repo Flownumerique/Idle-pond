@@ -258,6 +258,178 @@ MonoBehaviour:
     Rayons: {fileID: 21300000, guid: 1553b41af361d0c49a211f38dcc6ab81, type: 3}
     Ambiance: {fileID: 21300000, guid: 0445970b5f2ef1d46b44c1221742e965, type: 3}
     Seuil: {fileID: 21300000, guid: 549672e458fd4ec68e0961c963639060, type: 3}
+  - Assise: assise-3
+    Eaux:
+    - {fileID: 21300000, guid: 4cd81172fb99cd96eb884e3bcb1c9c0d, type: 3}
+    - {fileID: 21300000, guid: 26783ffeb69443de6249567a22e1910c, type: 3}
+    - {fileID: 21300000, guid: 442d8fbc3ad93e84ee3153a5e6374840, type: 3}
+    - {fileID: 21300000, guid: 315842fb4025475ef18cefec157f768e, type: 3}
+    - {fileID: 21300000, guid: 4a3e3746c133f5b2453056742f23d0db, type: 3}
+    - {fileID: 21300000, guid: 5d7995d9e55569f019a4eb2f8f5e88cc, type: 3}
+    - {fileID: 21300000, guid: ca3ee1c85213b68c5c8445e3cdd2758e, type: 3}
+    - {fileID: 21300000, guid: a56ebc5320aa42c30366706a2e6afc82, type: 3}
+    - {fileID: 21300000, guid: 23e19602a9d3651eae9594304a606605, type: 3}
+    - {fileID: 21300000, guid: e2870213a82ebe083fdb059be79e3c98, type: 3}
+    - {fileID: 21300000, guid: 10be519200f0a43085a9f4b5f6a1e482, type: 3}
+    - {fileID: 21300000, guid: b15cbaea707f555641671d7faf97dafc, type: 3}
+    Parois:
+    - {fileID: 21300000, guid: dc9df11dbbda9748a6f1aa470a2b87fd, type: 3}
+    - {fileID: 21300000, guid: de346cd8b611e2e586034ee84f994264, type: 3}
+    - {fileID: 21300000, guid: f1f93469cb54ba617220d96dcbc25c99, type: 3}
+    - {fileID: 21300000, guid: 0704125847ee331716d3084e4fbc8eac, type: 3}
+    - {fileID: 21300000, guid: 2fab42868a1bfc27c005e9f12d1555df, type: 3}
+    - {fileID: 21300000, guid: 2d0baf7556432291202ba62a4ecedf52, type: 3}
+    - {fileID: 21300000, guid: 6df56690ac8674063a482097cf1bffe1, type: 3}
+    - {fileID: 21300000, guid: 05add338b8a2b5be5ea08d78a094e50f, type: 3}
+    - {fileID: 21300000, guid: cc484055e1ca803ef626d69703aa6cb1, type: 3}
+    - {fileID: 21300000, guid: c45e821c63c980b3e1d8bad1a6f49681, type: 3}
+    - {fileID: 21300000, guid: 8be757dfa46311d49f26c1cb8394e513, type: 3}
+    - {fileID: 21300000, guid: ac5275e62f1d8274ca41fc1880528b67, type: 3}
+    Corniches:
+    - {fileID: 21300000, guid: a7e947633be6e8d545461dfe98d49014, type: 3}
+    - {fileID: 21300000, guid: 9fc8c02d5082fb382efcb853ae30373c, type: 3}
+    - {fileID: 21300000, guid: 8dcc8fe7b03c51238e7750fad40afcc8, type: 3}
+    - {fileID: 21300000, guid: 1c445699dcf7bb44ba14b2c8f7f7b2ad, type: 3}
+    - {fileID: 21300000, guid: cf02b794d16f6874de8f63b7d47ae5ff, type: 3}
+    - {fileID: 21300000, guid: 827cc96b037afffb4848f8d7278bfd31, type: 3}
+    - {fileID: 21300000, guid: d01b4d153fe5a417bf6b3ce02aa47008, type: 3}
+    - {fileID: 21300000, guid: b0af174a0df35b3770ed9f4266640018, type: 3}
+    - {fileID: 21300000, guid: 5c007483486f63b4fb210becf50ae997, type: 3}
+    - {fileID: 21300000, guid: fc0e7ae5013b462c72e09702a2f17256, type: 3}
+    - {fileID: 21300000, guid: 6b33801dcdd98ad0d511ea56905abde0, type: 3}
+    - {fileID: 21300000, guid: 03e3ce2127b811addc532ea0a301ef79, type: 3}
+    Lit: {fileID: 21300000, guid: 03514feed99fbadcf0c6bd3682d571a3, type: 3}
+    Roche: {fileID: 21300000, guid: 6866d7477d9ea7bf82ac76b92b2d2917, type: 3}
+    Berge: {fileID: 0}
+    Rayons: {fileID: 21300000, guid: 146cb9626e564a7d1d6eb643fe4101ca, type: 3}
+    Ambiance: {fileID: 21300000, guid: a26652ef71969aa8ccba816c02a175fd, type: 3}
+    Seuil: {fileID: 21300000, guid: ac4751ae6fa0a82e60c8334232179ce5, type: 3}
+  - Assise: assise-4
+    Eaux:
+    - {fileID: 21300000, guid: e157bd8ce80db7cedc885a7d529c72c4, type: 3}
+    - {fileID: 21300000, guid: 1ce7074beeea2e2257688c48e247ee4b, type: 3}
+    - {fileID: 21300000, guid: e2b56c478cb0650ac84e72468a067202, type: 3}
+    - {fileID: 21300000, guid: d387ed5566cfca627eaedf6db8603f4b, type: 3}
+    - {fileID: 21300000, guid: 220ef4e073d7b080c40516d516a7a38e, type: 3}
+    - {fileID: 21300000, guid: faa904d3b8d2d6417645e9da86e50661, type: 3}
+    - {fileID: 21300000, guid: da9977ea1df0a529f86507e422e3a5b6, type: 3}
+    - {fileID: 21300000, guid: a3a50d3686698932fdfae5951ac6efe4, type: 3}
+    - {fileID: 21300000, guid: 7b5d776903de7388ff66c26c3dc7420b, type: 3}
+    - {fileID: 21300000, guid: 6ff6bfef25a9dd386aa7e30ab80255ee, type: 3}
+    - {fileID: 21300000, guid: 02e2bcd09550283ba6e94e6b460218d6, type: 3}
+    - {fileID: 21300000, guid: 861ea512b735179b3606d850851c2a83, type: 3}
+    Parois:
+    - {fileID: 21300000, guid: ecb7728103b8e1f1155f6148c01c548b, type: 3}
+    - {fileID: 21300000, guid: d384edf6b871c11b718645fadaec88af, type: 3}
+    - {fileID: 21300000, guid: 3bd67866e2b8f784ea72c8d2a522b090, type: 3}
+    - {fileID: 21300000, guid: 59b8d0e9435857e4022c5608132a89bd, type: 3}
+    - {fileID: 21300000, guid: e3539611e9b3292aa51410caca197268, type: 3}
+    - {fileID: 21300000, guid: 4e9a88fe01cb0aa11e52bd9e6a89a62b, type: 3}
+    - {fileID: 21300000, guid: b12c1a69ed3b177fd5bfb6ebccd3ba61, type: 3}
+    - {fileID: 21300000, guid: 2ac509d34ea556300e5a568d8c7893f0, type: 3}
+    - {fileID: 21300000, guid: ddc28134b9af1c4c9aa0b78ea13ef546, type: 3}
+    - {fileID: 21300000, guid: fdb534785068983fe0f912d47f95574e, type: 3}
+    - {fileID: 21300000, guid: b10e378b81c93a49f5f7961ee53b38d3, type: 3}
+    - {fileID: 21300000, guid: 28a7818718b269bf011c422cbda03741, type: 3}
+    Corniches:
+    - {fileID: 21300000, guid: dfa80efc2c767512e0ae4c05c40139ed, type: 3}
+    - {fileID: 21300000, guid: 7fae65149df5678138a6ff6e4d351ccb, type: 3}
+    - {fileID: 21300000, guid: 4ccdfd843068da7fd5223cc2d6af9628, type: 3}
+    - {fileID: 21300000, guid: 6a0922bcd119add0856d21d6bb81e9a6, type: 3}
+    - {fileID: 21300000, guid: c526e56b0c71c29fb37e8f8d19a38e23, type: 3}
+    - {fileID: 21300000, guid: 3276afaedc6565153f4d33a5506ba1e5, type: 3}
+    - {fileID: 21300000, guid: cb955334534b24710bac019dd81e7641, type: 3}
+    - {fileID: 21300000, guid: 1120edf22e40bdb45dc9ed7c0f872e15, type: 3}
+    - {fileID: 21300000, guid: f9d55dbdc55f143a45e84faa6e2a3dcb, type: 3}
+    - {fileID: 21300000, guid: 58eebb09a618d96db25effd3273be89d, type: 3}
+    - {fileID: 21300000, guid: 237fb92fe1c9d233f436bc4a65c7ebec, type: 3}
+    - {fileID: 21300000, guid: fca04a9b61f7a740291082fcaa043e52, type: 3}
+    Lit: {fileID: 21300000, guid: 9706b9c4bc20945e2643723b5a3fc284, type: 3}
+    Roche: {fileID: 21300000, guid: dc5c9156162c9c02196c003433c5f3ec, type: 3}
+    Berge: {fileID: 0}
+    Rayons: {fileID: 21300000, guid: d67809dd9d567efb18381b3052b39440, type: 3}
+    Ambiance: {fileID: 21300000, guid: f1964f9a9d181524a0385e04e9a071b3, type: 3}
+    Seuil: {fileID: 21300000, guid: 94d458508e80fc875a0de2993506530e, type: 3}
+  - Assise: assise-5
+    Eaux:
+    - {fileID: 21300000, guid: 4d84a1ea9e40daa1cf748245fe2738f0, type: 3}
+    - {fileID: 21300000, guid: 602885571947bf7576c3be41e8f4f202, type: 3}
+    - {fileID: 21300000, guid: c105e7ef2cfcfb143ac1449dac0983a2, type: 3}
+    - {fileID: 21300000, guid: 2234bfbdf22cfa18a9a634d6f90d0a38, type: 3}
+    - {fileID: 21300000, guid: ade0d3fc3d3353567af90a1d26e47a7e, type: 3}
+    - {fileID: 21300000, guid: 23e69e708f45d22574d54fc45141497a, type: 3}
+    - {fileID: 21300000, guid: 9f1733062c9dca077adbfea0aedc0e82, type: 3}
+    - {fileID: 21300000, guid: 354d789b6163ab369d23e6f4b6e095e9, type: 3}
+    - {fileID: 21300000, guid: 1086c6eb88deb47529c1c4e8c8cf5c92, type: 3}
+    - {fileID: 21300000, guid: 90150f4e19b0b9195e9a974c107865bb, type: 3}
+    - {fileID: 21300000, guid: 6d952c82458fb72191c5d483539462d7, type: 3}
+    - {fileID: 21300000, guid: 401dd8f696b3d7c5984f7750e4dadd23, type: 3}
+    Parois:
+    - {fileID: 21300000, guid: 652ae9053e27349e154906a55099aa7f, type: 3}
+    - {fileID: 21300000, guid: 71c5eb2842a301022554b40c0fe6fcfc, type: 3}
+    - {fileID: 21300000, guid: c181841b8d61569f27c5de2fdb71dabf, type: 3}
+    - {fileID: 21300000, guid: 923b461ccfa33ba9b6fd7cae37b1761c, type: 3}
+    - {fileID: 21300000, guid: 03503394eddae07c584d652d20080116, type: 3}
+    - {fileID: 21300000, guid: 7d98c396101f3a0ccae0dc6e500bf24b, type: 3}
+    - {fileID: 21300000, guid: d2479de99b7ff64dc7da5420c0d1ba78, type: 3}
+    - {fileID: 21300000, guid: 10293eec18830d90fc144532dcebe5da, type: 3}
+    - {fileID: 21300000, guid: d6c96ee0a650af6e56546fff7fb53345, type: 3}
+    - {fileID: 21300000, guid: 007548f91664748a437eb4252dba46db, type: 3}
+    - {fileID: 21300000, guid: 97af2d57261e176256e7f11b8165ea72, type: 3}
+    - {fileID: 21300000, guid: c2780c6c92dc4afb9cea67f7202e1c1f, type: 3}
+    Corniches:
+    - {fileID: 21300000, guid: c3991e4a1251980dddc0bab6d5a5b0c5, type: 3}
+    - {fileID: 21300000, guid: f5a86491794295766db9ea16bc3cdca1, type: 3}
+    - {fileID: 21300000, guid: 64303f5cc1635ec8d4a7b23cb5f56ad1, type: 3}
+    - {fileID: 21300000, guid: 5ab4546f4e1e4a2aff48bc879c125f74, type: 3}
+    - {fileID: 21300000, guid: b8a9f15bf8afce13d5492be894ec9977, type: 3}
+    - {fileID: 21300000, guid: 7e2618b13d8fdf101e341f34dea9b6a6, type: 3}
+    - {fileID: 21300000, guid: 2025132c1174f1cd73948d1549dab3ed, type: 3}
+    - {fileID: 21300000, guid: 36c5ab3647a58c8ef5781f131f51e6cc, type: 3}
+    - {fileID: 21300000, guid: f30ebbc866d044181cc3a72923497d71, type: 3}
+    - {fileID: 21300000, guid: b784e39786ebacc92bbd5f926c591984, type: 3}
+    - {fileID: 21300000, guid: a8f67e67398f805b3d65c8de73ae6ae0, type: 3}
+    - {fileID: 21300000, guid: a05fdb940d739ffae76473be6472b14e, type: 3}
+    Lit: {fileID: 21300000, guid: b2e62bb65fbe18c4011fdd8cb4c8c4d5, type: 3}
+    Roche: {fileID: 21300000, guid: 274b2c586df72524d2889fbe642aa1cb, type: 3}
+    Berge: {fileID: 0}
+    Rayons: {fileID: 21300000, guid: 5462292b959a3315a63394e1eb415519, type: 3}
+    Ambiance: {fileID: 21300000, guid: 08800d33fbab882eba6c5ec1939b76bf, type: 3}
+    Seuil: {fileID: 21300000, guid: 01df43d493377296bf2340ef3ba4bb19, type: 3}
+  - Assise: assise-6
+    Eaux:
+    - {fileID: 21300000, guid: c71a0acd39bb4fb736d07a809ba74238, type: 3}
+    - {fileID: 21300000, guid: a90e51ba3573a91d7f9262560bba8a6e, type: 3}
+    - {fileID: 21300000, guid: e8cf0de18ac0a10d861fbd4368b2bcca, type: 3}
+    - {fileID: 21300000, guid: 159325bf21b380498835c1ed1629bb30, type: 3}
+    - {fileID: 21300000, guid: 4dfd120bbe71e13640216207ed8e82eb, type: 3}
+    - {fileID: 21300000, guid: 6a13481c58ba4315b2613aa197f23124, type: 3}
+    - {fileID: 21300000, guid: 55b1d94d29f7012f0e77b65c95b35359, type: 3}
+    - {fileID: 21300000, guid: 0490aa535eef3845ecef63b537af09bf, type: 3}
+    Parois:
+    - {fileID: 21300000, guid: 2d426aa35b20f8da8f3b2494f9974750, type: 3}
+    - {fileID: 21300000, guid: 998866136535554be15f3b0b1d3979d8, type: 3}
+    - {fileID: 21300000, guid: 816939e0e656aaee1051ebac2c5074ef, type: 3}
+    - {fileID: 21300000, guid: c51cc0ed6de0d5e05b5c965a6c846e75, type: 3}
+    - {fileID: 21300000, guid: 64c710556b0eeb2094cc11f49a4472a1, type: 3}
+    - {fileID: 21300000, guid: 313437e98b54c2a354758421da063b86, type: 3}
+    - {fileID: 21300000, guid: 92854f5d18a4f13efb0f738add7c26f9, type: 3}
+    - {fileID: 21300000, guid: a995150f2214eef8e7b8f180ed6c4c95, type: 3}
+    Corniches:
+    - {fileID: 21300000, guid: 3d97b13a0d96a0461c134e8252a4ae51, type: 3}
+    - {fileID: 21300000, guid: 07e874c810138800ab7fc155ea80f3d7, type: 3}
+    - {fileID: 21300000, guid: 3371e317f3cab05f13271cd8f45f5eb0, type: 3}
+    - {fileID: 21300000, guid: 7c62d72011cf7c6dc711e08836e31161, type: 3}
+    - {fileID: 21300000, guid: 17e6efcacc101292416df2e84f502535, type: 3}
+    - {fileID: 21300000, guid: 9db201974c102b6b91afc6fc7261d9fb, type: 3}
+    - {fileID: 21300000, guid: 9ed8f8d0cd4d7db65908006e349696b6, type: 3}
+    - {fileID: 21300000, guid: 28bba9b1d40beadac76305d6088d3f08, type: 3}
+    Lit: {fileID: 21300000, guid: 6152122e035fe9d2f9e0fb318c7bb92a, type: 3}
+    Roche: {fileID: 21300000, guid: e8d0d197e8561698e17659e0c6958dec, type: 3}
+    Berge: {fileID: 0}
+    Rayons: {fileID: 21300000, guid: a13e2199759f65fab4536604b3646f02, type: 3}
+    Ambiance: {fileID: 21300000, guid: 0c0299a91e23c07acd9d5d7252a8b78c, type: 3}
+    Seuil: {fileID: 21300000, guid: e3d6402dc8093a8213e5a8adbd52a1ea, type: 3}
   Voile: {fileID: 21300000, guid: ce926a3c1b461854f9a1480b4d7078dc, type: 3}
   Eclat: {fileID: 21300000, guid: 476a13a1bb0d3334a95ba9f298c2a4b9, type: 3}
   Caustiques:
