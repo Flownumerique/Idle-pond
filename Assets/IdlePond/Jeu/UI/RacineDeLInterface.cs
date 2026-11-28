@@ -199,9 +199,10 @@ namespace IdlePond.Jeu.UI
                     defilement.scrollOffset = Vector2.zero;
                 },
                 id => p.MonterJusquAuSeuil(id),
-                id => CatalogueDeLaScene()?.PortraitDe(id));
+                id => CatalogueDeLaScene()?.PortraitDe(id),
+                (espece, lieu) => p.PartirEnExpedition(espece, lieu));
             // Le gain prévu ne se calcule que tiroir de l'œuf ouvert : voir `Renaissance`.
-            renaissance = new Renaissance(racine.Q<VisualElement>("renaissance"), () => p.Renaitre(),
+            renaissance = new Renaissance(racine.Q<VisualElement>("renaissance"), gardees => p.Renaitre(gardees),
                 () => dock != null && dock.Actif == Tiroir.Oeuf);
             succes = new Succes(racine.Q<VisualElement>("succes"), id => CatalogueDeLaScene()?.PortraitDe(id),
                 (nom, image) =>

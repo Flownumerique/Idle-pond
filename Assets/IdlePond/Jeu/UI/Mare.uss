@@ -1696,3 +1696,106 @@
     margin-top: 6px;
 }
 
+
+/* ─── Les expéditions (spec du 2026-11-27) ──────────────────────────────────────────
+ * Sous la fiche d'une tribu convaincue, accrochée à elle : où partir, ce qu'on rapporte. */
+.expedition-de-tribu {
+    margin: -12px 0 20px 0;
+    padding: 18px 26px 22px 26px;
+    border-radius: 0 0 36px 36px;
+    background-color: var(--couleur-bord);
+}
+
+.expedition-de-tribu > Label {
+    white-space: normal;
+}
+
+.expedition-voyage {
+    margin-top: 6px;
+}
+
+.expedition-ailleurs {
+    margin-top: 6px;
+}
+
+.expedition-departs {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.expedition-depart {
+    margin: 12px 16px 0 0;
+    padding: 0 28px;
+}
+
+.expedition-reliques {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.expedition-reliques-titre {
+    margin-right: 12px;
+}
+
+/* Une relique possible : silhouette « ? » tant que la vie ne la tient pas, son nom ensuite. */
+.puce-de-relique {
+    min-width: 64px;
+    min-height: 56px;
+    justify-content: center;
+    align-items: center;
+    margin: 6px 10px 6px 0;
+    padding: 0 18px;
+    border-width: 2px;
+    border-radius: 28px;
+    border-color: var(--couleur-clair);
+    color: var(--couleur-jour-tu);
+}
+
+.puce-de-relique.tenue {
+    border-color: var(--souffle-60);
+    background-color: var(--couleur-souffle-fond);
+    color: var(--couleur-souffle);
+}
+
+/* La garde des reliques, dans l'œuf : une case par relique tenue. */
+.garde-des-reliques {
+    margin-top: 24px;
+    padding: 20px 26px;
+    border-radius: 28px;
+    background-color: var(--couleur-surface);
+}
+
+.case-de-relique {
+    flex-direction: row;
+    align-items: center;
+    min-height: 88px;
+}
+
+.coche {
+    width: 44px;
+    height: 44px;
+    margin-right: 20px;
+    border-width: 3px;
+    border-radius: 12px;
+    border-color: var(--couleur-clair);
+}
+
+.case-de-relique.cochee > .coche {
+    border-color: var(--couleur-souffle);
+    background-color: var(--couleur-souffle);
+}
+
+.case-de-relique.eteinte {
+    opacity: 0.45;
+}
+
+/* Une relique de la bibliothèque : dorée trouvée, ombre sinon. */
+.vignette-relique {
+    color: var(--couleur-souffle);
+}
+
+.carte-de-relique.apercue > .vignette-relique {
+    color: var(--couleur-jour-tu);
+}

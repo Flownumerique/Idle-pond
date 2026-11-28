@@ -49,6 +49,8 @@ namespace IdlePond.Jeu.UI
             public Label Seuil;
             public Label Indice;
             public BoutonDAchat Achat;
+            /// Sous la fiche : où elle peut partir, ce qu'elle peut rapporter (spec du 2026-11-27).
+            public Expedition Expedition;
         }
 
         readonly Action<string> surDeblocage;
@@ -56,6 +58,7 @@ namespace IdlePond.Jeu.UI
         readonly Action<string> surLot;
         readonly Action<string> surCaptation;
         readonly Func<string, UnityEngine.Sprite> portraitDe;
+        readonly Action<string, string> surExpedition;
         readonly VisualElement puceUnCran;
         readonly VisualElement puceAuSeuil;
 
@@ -85,9 +88,12 @@ namespace IdlePond.Jeu.UI
         /// 2026-10-07), visible sans ouvrir ce tiroir.
         /// `portraitDe` : le portrait du représentant d'une tribu (Codex v1.4), pris au
         /// catalogue d'art ; null tant qu'il n'est pas dessiné — la vignette garde son icône.
+        /// `surExpedition` : une tribu part (espèce, lieu).
         public Mare(VisualElement racine, Action<string> surDeblocage, Action<string> surNiveau,
-            Action<string> surCaptation, Action<string> surLot = null, Func<string, UnityEngine.Sprite> portraitDe = null)
+            Action<string> surCaptation, Action<string> surLot = null, Func<string, UnityEngine.Sprite> portraitDe = null,
+            Action<string, string> surExpedition = null)
         {
+            this.surExpedition = surExpedition ?? ((_, __) => { });
             this.portraitDe = portraitDe;
             this.surDeblocage = surDeblocage;
             this.surNiveau = surNiveau;
@@ -111,7 +117,7 @@ namespace IdlePond.Jeu.UI
             {
                 var groupe = EnTeteDeLieu(lieu);
                 racine.Add(groupe.Tete);
-                foreach (var espece in Especes.DeLAssise(lieu.Id)) groupe.Liste.Add(Creer(espece, groupe));
+                foreach (var espece in Especes.DeLAssise(lieu.Id)) Creer(espece, groupe);
                 racine.Add(groupe.Liste);
                 groupes.Add(groupe);
             }
@@ -181,6 +187,7 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(carte.Detail, atteinte && niveau > 0);
                 PoserLePortrait(carte, atteinte && niveau > 0 ? portraitDe?.Invoke(espece.Id) : null);
                 Elements.Montrer(carte.Indice, !(atteinte && niveau > 0));
+                carte.Expedition.Rafraichir(etat, atteinte && niveau > 0);
                 if (!atteinte)
                 {
                     Elements.Poser(carte.Nom, E.INCONNU);
@@ -264,7 +271,8 @@ namespace IdlePond.Jeu.UI
         static int NiveauDe(EtatJeu etat, string espece) =>
             etat.Cycle.Especes.TryGetValue(espece, out var vivante) && vivante.Debloquee ? vivante.Niveau : 0;
 
-        VisualElement Creer(Espece espece, Groupe groupe)
+        /// La fiche, puis son expédition juste dessous, dans la liste du lieu.
+        void Creer(Espece espece, Groupe groupe)
         {
             var carte = new Carte { Espece = espece };
             groupe.Cartes.Add(carte);
@@ -317,9 +325,12 @@ namespace IdlePond.Jeu.UI
                 else surNiveau(espece.Id);
             });
             carte.Racine.Add(carte.Achat.Racine);
+            groupe.Liste.Add(carte.Racine);
+
+            carte.Expedition = new Expedition(espece, (tribu, lieu) => surExpedition(tribu, lieu));
+            groupe.Liste.Add(carte.Expedition.Racine);
 
             cartes.Add(carte);
-            return carte.Racine;
         }
     }
 }

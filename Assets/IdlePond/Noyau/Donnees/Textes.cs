@@ -473,6 +473,30 @@ namespace IdlePond.Noyau.Donnees
             public const string DETAIL_EFFET = "Ce que ça change : {0}";
             public const string DETAIL_NOTE = "Noté dans ta vie n° {0}";
             public const string DETAIL_TOUCHER = "Touche pour lire le détail";
+            public const string BIBLIOTHEQUE_RELIQUES = "Ce qu’il a rapporté";
+            /// L'effet d'une relique trouvée, selon ce qu'elle vise. {0} : « ×1.20 ».
+            public const string RELIQUE_EFFET_TRIBU = "{0} sur ce que capte {1}";
+            public const string RELIQUE_EFFET_LIEU = "{0} sur les tribus {1}";
+            public const string RELIQUE_EFFET_TOUT = "{0} sur toutes les tribus";
+            public const string RELIQUE_MULTIPLICATEUR = "×{0}";
+            /// D'où vient une relique pas encore trouvée : un indice, pas son nom.
+            public const string RELIQUE_A_RAPPORTER = "Une expédition vers {0} peut la rapporter.";
+            public const string RELIQUE_D_EXPLOIT_CONDITION = "Offerte quand toutes les tribus {0} atteignent {1} crans.";
+
+            /* — Les expéditions (spec du 2026-11-27) : sur la fiche d'une tribu convaincue — */
+            public const string EXPEDITION = "Expédition";
+            /// {0} : « la Noue », {1} : « 40 min ».
+            public const string PARTIR_VERS = "Partir vers {0} · {1}";
+            public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
+            public const string UNE_TRIBU_EN_VOYAGE = "{0} est en voyage : une seule tribu part à la fois.";
+            public const string PEUT_RAPPORTER = "peut rapporter :";
+            /// Une relique pas encore tenue dans cette vie : sa silhouette.
+            public const string RELIQUE_EN_SILHOUETTE = "?";
+
+            /* — Garder des reliques à la renaissance ———————————————————————————————— */
+            public const string RELIQUES_A_GARDER = "Les reliques que tu emportes";
+            public const string RELIQUES_GARDEES_SUR = "{0} / {1} choisies";
+            public const string RELIQUES_GARDEES_TOUTES = "{0} choisies — tu peux toutes les emporter";
             public const string EFFET_AUCUN = "rien d’autre qu’un souvenir";
             public const string EFFET_CREUSER = "creuser coûte {0} de moins";
             public const string EFFET_MONTER = "monter d’un cran coûte {0} de moins";

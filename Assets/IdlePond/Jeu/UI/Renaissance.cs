@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using UnityEngine.UIElements;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 using NoyauRenaissance = IdlePond.Noyau.Renaissance;
@@ -20,6 +23,11 @@ namespace IdlePond.Jeu.UI
     /// de séjour, que `Renaitre` fixe dans `ContenanceMana`), et ce qu'on emporte et laisse.
     /// Rentrer est le seul geste volontaire et sans retour du jeu (§10.1) : il passe par une
     /// confirmation, « Rentrer » ou « Rester ».
+    ///
+    /// Les reliques (spec du 2026-11-27) : avec l'amélioration des reliques et des reliques
+    /// tenues, une case par relique ; au plus `ReliquesGardables` cochées, transmises à la
+    /// renaissance. Pleine, la garde éteint les cases restantes plutôt que d'en décocher une
+    /// à la place du joueur.
     /// </summary>
     public sealed class Renaissance
     {
@@ -28,8 +36,14 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement choix;
         readonly Label gain;
         readonly Label contenance;
+        readonly VisualElement garde;
+        readonly Label compteDeLaGarde;
+        readonly List<(Relique Relique, VisualElement Case)> cases = new List<(Relique, VisualElement)>();
+        /// Ce que le joueur a coché, le temps de la séance : un choix d'écran, pas un état de jeu.
+        readonly HashSet<string> gardees = new HashSet<string>();
+        EtatJeu dernier;
 
-        public Renaissance(VisualElement racine, Action surRenaissance, Func<bool> estVisible)
+        public Renaissance(VisualElement racine, Action<IReadOnlyList<string>> surRenaissance, Func<bool> estVisible)
         {
             this.estVisible = estVisible;
             racine.AddToClassList("panneau");
@@ -67,17 +81,38 @@ namespace IdlePond.Jeu.UI
             colonnes.Add(Colonne(E.TU_LAISSES, E.LAISSE_MANA, E.LAISSE_ESPECES, E.LAISSE_PROFONDEUR, E.LAISSE_TAILLE));
             racine.Add(colonnes);
 
-            ouvrir = Elements.Conteneur("bouton bouton-souffle bouton-renaissance pressant");
+            garde = Elements.Conteneur("garde-des-reliques");
+            var teteDeLaGarde = Elements.Conteneur("rangee entre");
+            teteDeLaGarde.Add(Elements.Texte("gras sm", E.RELIQUES_A_GARDER));
+            compteDeLaGarde = Elements.Texte("chiffre doux xs");
+            teteDeLaGarde.Add(compteDeLaGarde);
+            garde.Add(teteDeLaGarde);
+            foreach (var relique in Reliques.Toutes)
+            {
+                var ligne = Elements.Conteneur("case-de-relique", "garder-" + relique.Id);
+                ligne.Add(Elements.Conteneur("coche"));
+                ligne.Add(Elements.Texte("sm", Format.NomDeLaRelique(relique.Id)));
+                var id = relique.Id;
+                ligne.AddManipulator(new Clickable(() => Basculer(id)));
+                garde.Add(ligne);
+                cases.Add((relique, ligne));
+            }
+            racine.Add(garde);
+            Elements.Montrer(garde, false);
+
+            ouvrir = Elements.Conteneur("bouton bouton-souffle bouton-renaissance pressant", "ouvrir-l-oeuf");
             ouvrir.Add(Elements.Texte("base gras", E.RENTRER_DANS_L_OEUF));
             ouvrir.AddManipulator(new Clickable(() => Confirmer(true)));
             racine.Add(ouvrir);
 
             choix = Elements.Conteneur("rangee");
-            var rentrer = Elements.Conteneur("bouton bouton-souffle bouton-large");
+            var rentrer = Elements.Conteneur("bouton bouton-souffle bouton-large", "rentrer-dans-l-oeuf");
             rentrer.Add(Elements.Texte("base gras", E.RENTRER));
             rentrer.AddManipulator(new Clickable(() =>
             {
-                surRenaissance();
+                // Dans l'ordre du registre : le choix ne dépend pas de l'ordre des touchers.
+                surRenaissance(Reliques.Toutes.Select(r => r.Id).Where(gardees.Contains).ToList());
+                gardees.Clear();
                 Confirmer(false);
             }));
             var rester = Elements.Conteneur("bouton bouton-renaissance");
@@ -105,9 +140,40 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(ouvrir, !demande);
         }
 
+        void Basculer(string relique)
+        {
+            if (dernier == null) return;
+            if (!gardees.Remove(relique) && gardees.Count < NoyauRenaissance.ReliquesGardables(dernier)
+                && dernier.Cycle.Reliques.Contains(relique))
+                gardees.Add(relique);
+            RafraichirLaGarde(dernier);
+        }
+
+        void RafraichirLaGarde(EtatJeu etat)
+        {
+            var permises = NoyauRenaissance.ReliquesGardables(etat);
+            // Une relique qui n'est plus tenue (une autre vie) ne reste pas cochée.
+            gardees.RemoveWhere(id => !etat.Cycle.Reliques.Contains(id));
+            Elements.Montrer(garde, permises > 0 && etat.Cycle.Reliques.Count > 0);
+            if (permises <= 0) return;
+            Elements.Poser(compteDeLaGarde, permises == int.MaxValue
+                ? Format.Remplir(E.RELIQUES_GARDEES_TOUTES, gardees.Count)
+                : Format.Remplir(E.RELIQUES_GARDEES_SUR, gardees.Count, permises));
+            var pleine = gardees.Count >= permises;
+            foreach (var (relique, ligne) in cases)
+            {
+                var cochee = gardees.Contains(relique.Id);
+                Elements.Montrer(ligne, etat.Cycle.Reliques.Contains(relique.Id));
+                Elements.Marquer(ligne, "cochee", cochee);
+                Elements.Marquer(ligne, "eteinte", pleine && !cochee);
+            }
+        }
+
         public void Rafraichir(EtatJeu etat)
         {
             if (!estVisible()) return;
+            dernier = etat;
+            RafraichirLaGarde(etat);
             Elements.Poser(gain, Format.Montant(NoyauRenaissance.GainDeSoufflePrevu(etat)));
             var acquis = (int)Math.Round(etat.Cycle.AcquisDeSejour * 100, MidpointRounding.AwayFromZero);
             Elements.Poser(contenance, Format.Remplir(E.POURCENT, acquis));

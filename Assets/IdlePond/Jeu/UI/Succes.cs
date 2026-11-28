@@ -16,6 +16,10 @@ namespace IdlePond.Jeu.UI
     ///   silhouette. Rien d'un lieu qu'on n'a pas atteint.
     /// - **Ce qui vit autour** : la faune d'ambiance des lieux atteints (Codex v1.3) — en
     ///   silhouette tant qu'on ne l'a pas vue, puis son nom et ce qu'on en sait.
+    /// - **Ce qu'il a rapporté** : les reliques (spec du 2026-11-27) des lieux atteints. Trouvée
+    ///   au moins une fois, dans n'importe quelle vie : son nom, son texte, son effet chiffré ;
+    ///   sinon sa silhouette et d'où elle viendra. Une relique d'exploit dit toujours sa
+    ///   condition : c'est un but, pas un secret.
     /// - **Ce qu'il sait** : les succès (§8.3), en grille (maquette du 2026-10-07, révision 2).
     ///   Toucher un succès arrivé ou en chemin ouvre son détail : la condition, l'effet exact,
     ///   chiffré (§14.3, le lieu de l'audit), et la vie où il a été noté.
@@ -68,6 +72,18 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement faune;
         string signatureDesTribus;
         string signatureDeLaFaune;
+        readonly Label titreDesReliques;
+        readonly List<FicheDeRelique> reliques = new List<FicheDeRelique>();
+
+        sealed class FicheDeRelique
+        {
+            public Relique Relique;
+            public VisualElement Racine;
+            public Label Nom;
+            public Label Texte;
+            public Label Effet;
+            public Label Indice;
+        }
         /// Le succès dont le détail est ouvert : il le reste quand la grille se reconstruit.
         string ouvert;
 
@@ -89,6 +105,11 @@ namespace IdlePond.Jeu.UI
             racine.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_FAUNE));
             faune = Elements.Conteneur("liste bibliotheque-faune");
             racine.Add(faune);
+            titreDesReliques = Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_RELIQUES);
+            racine.Add(titreDesReliques);
+            var listeDesReliques = Elements.Conteneur("liste bibliotheque-reliques");
+            foreach (var relique in Reliques.Toutes) listeDesReliques.Add(CreerLaRelique(relique));
+            racine.Add(listeDesReliques);
             racine.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_SAVOIR));
 
             var resume = Elements.Conteneur("carte carte-souffle journal-resume");
@@ -139,6 +160,7 @@ namespace IdlePond.Jeu.UI
             dernier = etat;
             RafraichirLesTribus(etat);
             RafraichirLaFaune(etat);
+            RafraichirLesReliques(etat);
             if (!ReferenceEquals(signature, etat.Permanent.Succes))
             {
                 signature = etat.Permanent.Succes;
@@ -219,6 +241,63 @@ namespace IdlePond.Jeu.UI
             else vignette.Add(new Icone(connue ? Icones.ESPECES : Icones.CADENAS));
             carte.Add(vignette);
             return carte;
+        }
+
+        /* ─── Ce qu'il a rapporté ─────────────────────────────────────────────────── */
+
+        /// Une fiche par relique, construite une fois ; seuls ses textes et sa visibilité changent.
+        VisualElement CreerLaRelique(Relique relique)
+        {
+            var fiche = new FicheDeRelique { Relique = relique };
+            fiche.Racine = Elements.Conteneur("carte-de-tribu carte-de-relique", "fiche-" + relique.Id);
+            var vignette = Elements.Conteneur("vignette vignette-relique");
+            vignette.Add(new Icone(Icones.ETINCELLE));
+            fiche.Racine.Add(vignette);
+            var infos = Elements.Conteneur("carte-de-tribu-infos");
+            fiche.Nom = Elements.Texte("titre sm");
+            fiche.Texte = Elements.Texte("doux xs");
+            fiche.Effet = Elements.Texte("souffle-doux xs");
+            fiche.Indice = Elements.Texte("tu xs");
+            infos.Add(fiche.Nom);
+            infos.Add(fiche.Texte);
+            infos.Add(fiche.Effet);
+            infos.Add(fiche.Indice);
+            fiche.Racine.Add(infos);
+            reliques.Add(fiche);
+            return fiche.Racine;
+        }
+
+        void RafraichirLesReliques(EtatJeu etat)
+        {
+            var profondeur = System.Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts);
+            var uneVisible = false;
+            foreach (var fiche in reliques)
+            {
+                var relique = fiche.Relique;
+                var trouvee = etat.Permanent.ReliquesTrouvees.Contains(relique.Id);
+                // Rien d'un lieu qu'on n'a jamais atteint, sauf ce qu'on en a déjà rapporté.
+                var visible = trouvee || Assises.ParId(relique.Assise).IndexPremierPalier < profondeur;
+                Elements.Montrer(fiche.Racine, visible);
+                uneVisible |= visible;
+                if (!visible) continue;
+                Elements.Marquer(fiche.Racine, "connue", trouvee);
+                Elements.Marquer(fiche.Racine, "apercue", !trouvee);
+                Elements.Marquer(fiche.Nom, "tu", !trouvee);
+                Elements.Poser(fiche.Nom, trouvee ? Format.NomDeLaRelique(relique.Id) : E.INCONNU);
+                Elements.Montrer(fiche.Texte, trouvee);
+                Elements.Montrer(fiche.Effet, trouvee);
+                if (trouvee)
+                {
+                    Elements.Poser(fiche.Texte, Textes.NOM_DES_RELIQUES.TryGetValue(relique.Id, out var texte) ? texte.Texte : "");
+                    Elements.Poser(fiche.Effet, Format.EffetDeRelique(relique));
+                }
+                var exploit = relique.Source == SourceDeRelique.Exploit;
+                Elements.Montrer(fiche.Indice, exploit || !trouvee);
+                Elements.Poser(fiche.Indice, exploit
+                    ? Format.Remplir(E.RELIQUE_D_EXPLOIT_CONDITION, Format.DuLieu(relique.Assise), Constantes.SEUIL_DU_DRAPEAU_PERMANENT)
+                    : Format.Remplir(E.RELIQUE_A_RAPPORTER, Format.NomDeLAssise(relique.Assise)));
+            }
+            Elements.Montrer(titreDesReliques, uneVisible);
         }
 
         /* ─── Ce qui vit autour ───────────────────────────────────────────────────── */

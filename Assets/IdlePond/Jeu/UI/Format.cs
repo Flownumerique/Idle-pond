@@ -138,7 +138,7 @@ namespace IdlePond.Jeu.UI
             string.IsNullOrEmpty(texte) ? texte : char.ToUpperInvariant(texte[0]) + texte.Substring(1);
 
         /// « de la Noue », « du Gour » : la préposition se contracte avec l'article.
-        static string DuLieu(string assise)
+        public static string DuLieu(string assise)
         {
             var nom = NomDeLAssise(assise);
             return nom.StartsWith("le ") ? "du " + nom.Substring(3) : "de " + nom;
@@ -154,6 +154,22 @@ namespace IdlePond.Jeu.UI
                 return Remplir(E.RETOUR_D_EXPEDITION, tribu, lieu);
             return Remplir(E.RETOUR_D_EXPEDITION_AVEC, tribu, lieu, trouvee.Nom);
         }
+
+        /// Ce que fait une relique, chiffré : « ×1.20 sur ce que capte le vairon ».
+        public static string EffetDeRelique(Relique relique)
+        {
+            var facteur = Remplir(E.RELIQUE_MULTIPLICATEUR, relique.Multiplicateur.ToString("0.00", Inv));
+            switch (relique.Portee)
+            {
+                case PorteeDeRelique.Tribu: return Remplir(E.RELIQUE_EFFET_TRIBU, facteur, NomDeLEspece(relique.Cible));
+                case PorteeDeRelique.Lieu: return Remplir(E.RELIQUE_EFFET_LIEU, facteur, DuLieu(relique.Cible));
+                default: return Remplir(E.RELIQUE_EFFET_TOUT, facteur);
+            }
+        }
+
+        /// Le nom d'une relique, en tête de ligne.
+        public static string NomDeLaRelique(string relique) =>
+            Capitale(Textes.NOM_DES_RELIQUES.TryGetValue(relique, out var texte) ? texte.Nom : E.ESPECE_SANS_NOM);
 
         /// Une relique que l'exploit du lieu rend.
         public static string ReliqueDExploit(string relique) =>

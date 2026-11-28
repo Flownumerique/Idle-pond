@@ -198,6 +198,55 @@ namespace IdlePond.TestsDeJeu
                     yield return new WaitForSeconds(0.6f);
                     Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-percee-ouverte.png"));
 
+                    // Les expéditions (2026-11-27) : la fiche du chabot, où partir et ce qu'il peut
+                    // rapporter (une relique tenue, l'autre en silhouette) ; puis le chabot en voyage.
+                    var auGour = ExpeditionsJouablesTests.EtatAuGour();
+                    partie.Remplacer(auGour with
+                    {
+                        Cycle = auGour.Cycle with { Reliques = new[] { "relique-noue-2" }, ManaCourant = IdlePond.Noyau.Economie.Contenance(auGour) },
+                    });
+                    interfaceDeLaMare.Ouvrir(Tiroir.Especes);
+                    yield return new WaitForSeconds(0.6f);
+                    var ficheDuChabot = document.rootVisualElement.Q<VisualElement>("expedition-chabot");
+                    ficheDuChabot.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(ficheDuChabot);
+                    yield return new WaitForSeconds(0.3f);
+                    Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-expedition.png"));
+                    partie.PartirEnExpedition("chabot", IdlePond.Noyau.Donnees.Assises.Toutes[1].Id);
+                    yield return new WaitForSeconds(0.6f);
+                    ficheDuChabot.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(ficheDuChabot);
+                    yield return new WaitForSeconds(0.3f);
+                    Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-en-voyage.png"));
+
+                    // La bibliothèque : trois reliques trouvées, les autres en silhouette.
+                    partie.Remplacer(auGour with
+                    {
+                        Cycle = auGour.Cycle with { Reliques = new[] { "relique-noue-1", "relique-noue-2", "relique-gour-2" } },
+                        Permanent = auGour.Permanent with
+                        {
+                            ReliquesTrouvees = new[] { "relique-noue-1", "relique-noue-2", "relique-gour-2" },
+                            AmeliorationsDeRenaissance = new System.Collections.Generic.Dictionary<string, int>
+                            {
+                                [IdlePond.Noyau.Donnees.AmeliorationsDeRenaissance.RELIQUES_ID] = 2,
+                            },
+                        },
+                    });
+                    interfaceDeLaMare.Ouvrir(Tiroir.Journal);
+                    yield return new WaitForSeconds(0.6f);
+                    var premiereRelique = document.rootVisualElement.Q<VisualElement>("fiche-relique-gour-exploit");
+                    premiereRelique.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(premiereRelique);
+                    yield return new WaitForSeconds(0.3f);
+                    Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-reliques.png"));
+
+                    // L'œuf : deux reliques à emporter sur trois, une cochée.
+                    interfaceDeLaMare.Ouvrir(Tiroir.Oeuf);
+                    yield return new WaitForSeconds(0.6f);
+                    var caseDeRelique = document.rootVisualElement.Q<VisualElement>("garder-relique-gour-2");
+                    caseDeRelique.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(caseDeRelique);
+                    yield return new WaitForSeconds(0.3f);
+                    yield return Doigt.Toucher(caseDeRelique);
+                    yield return new WaitForSeconds(0.3f);
+                    Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-garde-des-reliques.png"));
+
                     panneau.targetTexture = null;
                     Object.Destroy(rt);
                 }
