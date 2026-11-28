@@ -439,16 +439,16 @@ seulement en présence continue.
 
 | Profil | Jours | Présence (h) | Reliques | Paliers ouverts | Profondeur max | Pic de production | Souffle gagné total | Premier « bloqué » (h) |
 |---|---|---|---|---|---|---|---|---|
-| Présence continue | 3,83 / 3,83 | 92,0 / 92,0 | 2 (0) / 6 (4) | 40,6 / 40,6 | 62 / 62 | 112,40 / 112,31 | 136,98 / 136,95 | 0,07 / 0,09 |
+| Présence continue | 3,83 / 3,83 | 92,0 / 92,0 | 2 (0) / 6 (4) | 40,6 / 40,6 | 62 / 62 | 112,40 / 112,35 | 136,98 / 136,96 | 0,07 / 0,08 |
 | Toutes les heures (5 min, puis 1 h) | 7,54 / 7,54 | 13,9 / 13,9 | 2 (0) / 6 (4) | 40,8 / 40,8 | 62 / 62 | 112,64 / 112,73 | 137,42 / 137,57 | — |
 | Quatre fois par jour (10 min, puis 6 h) | 12,85 / 12,85 | 8,3 / 8,3 | 2 (0) / 6 (4) | 41,0 / 41,0 | 62 / 62 | 111,53 / 111,53 | 136,80 / 136,81 | — |
-| Deux fois par jour (10 min, puis 12 h) | 19,26 / 19,26 | 6,3 / 6,3 | 2 (0) / 4 (2) | 41,0 / 41,0 | 62 / 62 | 111,36 / 111,37 | 136,52 / 136,53 | — |
-| Une fois par jour (15 min, puis 24 h) | 31,32 / 31,32 | 7,8 / 7,8 | 2 (0) / 5 (3) | 41,0 / 41,0 | 62 / 62 | 112,28 / 112,28 | 137,12 / 137,12 | — |
+| Deux fois par jour (10 min, puis 12 h) | 19,26 / 19,26 | 6,3 / 6,3 | 2 (0) / 5 (3) | 41,0 / 41,0 | 62 / 62 | 111,36 / 111,37 | 136,52 / 136,53 | — |
+| Une fois par jour (15 min, puis 24 h) | 31,32 / 31,32 | 7,8 / 7,8 | 2 (0) / 6 (4) | 41,0 / 41,0 | 62 / 62 | 112,28 / 112,28 | 137,12 / 137,12 | — |
 
 **Ce que dit le tableau.** Les jours identiques ne disent pas « les reliques n'ont aucun effet » : ils
 disent que la durée est insensible à la production. Les colonnes de production, elles, bougent, mais
 peu : de l'ordre du centième de log10 à ±0,15 sur le pic et le Souffle, dans les deux sens (en présence
-continue, le pic baisse de 0,09, probablement parce qu'une tribu absente cesse de produire ; aux rythmes espacés ou
+continue, le pic baisse de 0,05, probablement parce qu'une tribu absente cesse de produire ; aux rythmes espacés ou
 horaires, les reliques gagnées font monter ou stagner). Les paliers ouverts et la profondeur (62
 partout, le monde entier est creusé) ne bougent pas : aucun levier de calendrier ne passe par là.
 
@@ -462,6 +462,11 @@ point d'avancer l'achat de l'amélioration de séjour.
 lents, deux fois par jour ne rapporte que deux reliques d'expédition, une fois par jour trois), part
 de mana et bonus des reliques (effet sur la production et le Souffle : faible, de l'ordre de 0,1 en
 log10). Le simulateur ne part qu'à la présence, jamais en s'en allant.
+
+**Le seuil (2026-11-28).** Les expéditions ne s'ouvrent plus à la percée vers le Gour (palier 7) mais à
+douze paliers de profondeur (`PROFONDEUR_DES_EXPEDITIONS`, milieu du Gour). Le tableau ci-dessus a été
+relevé de nouveau avec ce seuil : seules les colonnes de reliques, de pic et de Souffle bougent un peu,
+la durée reste celle de τ. Le simulateur part plus tard dans la vie, donc rapporte parfois une relique de plus.
 
 ---
 
@@ -489,6 +494,7 @@ régénération n'a lieu que pour un changement voulu, noté ici.
 | 2026-11-27 | L’amélioration des reliques (`amelioration-reliques`, portée `Reliques`) entre en queue du registre des améliorations | `donnees.json` seul : une entrée de plus dans `ameliorations`. `parties.json` et les autres sont identiques (aucune politique du simulateur n’achète la garde) |
 | 2026-11-27 | La relique d’exploit se vérifie aussi au début du pas continu (`Reducteur.TickContinu`) : achevé entre deux pas, un lieu donne sa relique pour tout le pas qui suit, qu’il dure 60 s ou 8 h (revue finale des expéditions, dépendance au pas corrigée) | `parties.json` seul, la simulation de quinze cycles : `manaAmbiant` 2,60228e278 → 2,60248e278 (+7,8·10⁻⁵), aucun autre nombre ne bouge. Le simulateur achève la Noue entre deux pas, sa relique valait jusqu’ici un pas trop tard. `hors-ligne.json` et les autres sont identiques |
 | 2026-10-08 | Les insufflations deviennent les améliorations de renaissance (Codex v1.1) | Renommage seul, sans régénération : clef `insufflations` → `ameliorations`, identifiants `insufflation-*` → `amelioration-*`, constantes `*_INSUFFLATION_*` → `*_AMELIORATION_*`, termes `cout_insufflation`, `insufflation_globale`. Aucun chiffre ne bouge |
+| 2026-11-28 | Les expéditions s'ouvrent à douze paliers de profondeur (`PROFONDEUR_DES_EXPEDITIONS`, spec `2026-11-28-vitrine-des-reliques-design.md`) au lieu de la percée vers le Gour | **Aucune référence de parité ne bouge** : la politique par défaut du simulateur ne part pas en expédition, `parties.json`, `hors-ligne.json` et les autres ressortent identiques (suite EditMode verte sans régénération). Seule la mesure explicite du Finding 13 bouge : reliques d'expédition +1 à deux rythmes, pic et Souffle de quelques centièmes de log10 |
 
 ---
 

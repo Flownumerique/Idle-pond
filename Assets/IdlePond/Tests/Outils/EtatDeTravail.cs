@@ -53,5 +53,17 @@ namespace IdlePond.Tests.Outils
             }
             return etat;
         }
+
+        /// <summary>
+        /// Le même état, la profondeur des expéditions atteinte (spec 2026-11-28). Une aide à part
+        /// plutôt que la fixture : `ProfondeurMaxAtteinte` entre dans τ, et `Creer` sert partout.
+        /// </summary>
+        public static EtatJeu AvecExpeditions(EtatJeu etat) => etat with
+        {
+            Permanent = etat.Permanent with
+            {
+                ProfondeurMaxAtteinte = System.Math.Max(etat.Permanent.ProfondeurMaxAtteinte, Constantes.PROFONDEUR_DES_EXPEDITIONS),
+            },
+        };
     }
 }

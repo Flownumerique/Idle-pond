@@ -96,7 +96,7 @@ namespace IdlePond.Tests
         [Test, Description("une tribu en voyage : le produit des lignes égale encore la production, zéro")]
         public void Le_produit_des_lignes_egale_la_production_d_une_tribu_en_voyage()
         {
-            var etat = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Assises.Toutes[1].Id);
+            var etat = Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()), "epinoche", Assises.Toutes[1].Id);
             Assert.That(etat.Cycle.Expedition, Is.Not.Null);
             var epinoche = Especes.ParId("epinoche");
             var detail = Economie.DetailDeCaptation(etat, epinoche);

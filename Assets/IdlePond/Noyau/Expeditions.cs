@@ -14,9 +14,9 @@ namespace IdlePond.Noyau
     /// </summary>
     public static class Expeditions
     {
-        /// Vrai dès que la percée vers le deuxième lieu a été atteinte, dans ce cycle ou un précédent.
+        /// Vrai dès que `PROFONDEUR_DES_EXPEDITIONS` paliers ont été ouverts, dans ce cycle ou un précédent.
         public static bool Debloquees(EtatJeu etat) =>
-            Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts) > Assises.Toutes[1].IndexPremierPalier;
+            Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts) >= Constantes.PROFONDEUR_DES_EXPEDITIONS;
 
         /// Un lieu est ouvert quand son premier palier est creusé.
         public static bool LieuOuvert(EtatJeu etat, Assise lieu) => lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts;

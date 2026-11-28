@@ -215,7 +215,7 @@ namespace IdlePond.Tests
         [Test, Description("une tribu qui rentre, présent, s'annonce")]
         public void Un_retour_present_s_annonce()
         {
-            var partie = new Partie(new HorlogeFigee(DEPART), EtatDeTravail.Creer());
+            var partie = new Partie(new HorlogeFigee(DEPART), EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()));
             partie.PartirEnExpedition("epinoche", Gour);
             Assert.That(partie.Etat.Cycle.Expedition, Is.Not.Null);
             partie.Avancer(7200);
@@ -228,7 +228,7 @@ namespace IdlePond.Tests
         public void Un_retour_absent_va_au_rapport()
         {
             var horloge = new HorlogeFigee(DEPART);
-            var partie = new Partie(horloge, EtatDeTravail.Creer());
+            var partie = new Partie(horloge, EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()));
             partie.PartirEnExpedition("epinoche", Gour);
             horloge.AvancerMs(3 * H);
             partie.Reprendre();
@@ -242,7 +242,7 @@ namespace IdlePond.Tests
         public void Un_retour_pendant_une_absence_breve_s_annonce()
         {
             var horloge = new HorlogeFigee(DEPART);
-            var partie = new Partie(horloge, EtatDeTravail.Creer());
+            var partie = new Partie(horloge, EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()));
             partie.PartirEnExpedition("epinoche", Gour);
             partie.Avancer(Constantes.DUREES_D_EXPEDITION_SECONDES[1] - 10);
             Assert.That(partie.Etat.Cycle.Expedition, Is.Not.Null);

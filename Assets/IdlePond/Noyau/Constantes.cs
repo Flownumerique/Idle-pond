@@ -774,6 +774,10 @@ namespace IdlePond.Noyau
 
         /* ─── Expéditions (spec du 2026-11-27) ──────────────────────────────────────*/
 
+        /// [P] graine — le nombre de paliers ouverts qu'il faut avoir atteint pour débloquer les
+        /// expéditions : le milieu du Gour (spec du 2026-11-28). Une profondeur, pas une percée.
+        public const int PROFONDEUR_DES_EXPEDITIONS = 12;
+
         /// [P] graine — la durée d'une expédition, en secondes, indexée par rang d'assise
         /// (40 min à la Noue, 2 h au Gour). À régler au simulateur.
         public static readonly IReadOnlyList<double> DUREES_D_EXPEDITION_SECONDES = new[] { 2400.0, 7200.0 };

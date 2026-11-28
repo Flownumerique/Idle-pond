@@ -91,7 +91,7 @@ namespace IdlePond.Tests
             // L'arrivée tombe au milieu du grand pas (2 h dans 8 h) et pile sur la fin du
             // 120ᵉ petit pas : le grand pas se coupe à l'arrivée, et les deux chemins doivent
             // verser le même mana, au même plafond, et tirer la même relique.
-            var depart = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Assises.Toutes[1].Id);
+            var depart = Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()), "epinoche", Assises.Toutes[1].Id);
             Assert.That(depart.Cycle.Expedition, Is.Not.Null);
             var parPetitsPas = depart;
             var retoursEnPetitsPas = new List<RetourDExpedition>();
@@ -117,7 +117,7 @@ namespace IdlePond.Tests
         {
             // À 100 ms, le décompte flottant laisse un reste minuscule au lieu de zéro : le
             // retour tombe alors au pas suivant, sur une coupure de quelques femtosecondes.
-            var depart = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Assises.Toutes[0].Id);
+            var depart = Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()), "epinoche", Assises.Toutes[0].Id);
             var duree = Expeditions.DureeSecondes(Assises.Toutes[0]) + 60;
             var parTicks = depart;
             for (var i = 0; i < duree * 10; i += 1) parTicks = Reducteur.Tick(parTicks, 0.1);

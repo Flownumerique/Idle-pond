@@ -18,7 +18,7 @@ namespace IdlePond.Tests
         static Espece Vairon => Especes.ParId("vairon");
 
         [Test]
-        public void Avant_la_percee_on_ne_part_pas()
+        public void Avant_douze_paliers_on_ne_part_pas()
         {
             var etat = Reducteur.EtatInitial(1);
             Assert.IsFalse(Expeditions.Debloquees(etat));
@@ -26,9 +26,41 @@ namespace IdlePond.Tests
         }
 
         [Test]
-        public void Une_tribu_du_Gour_va_au_Gour_et_a_la_Noue()
+        public void Les_expeditions_s_ouvrent_a_douze_paliers()
         {
             var etat = EtatDeTravail.Creer();
+            var a11 = etat with { Cycle = etat.Cycle with { PaliersOuverts = 11 }, Permanent = etat.Permanent with { ProfondeurMaxAtteinte = 11 } };
+            var a12 = a11 with { Cycle = a11.Cycle with { PaliersOuverts = 12 } };
+            Assert.IsFalse(Expeditions.Debloquees(a11));
+            Assert.IsTrue(Expeditions.Debloquees(a12));
+            Assert.AreEqual(12, Constantes.PROFONDEUR_DES_EXPEDITIONS);
+        }
+
+        [Test]
+        public void Une_renaissance_ne_les_referme_pas()
+        {
+            var etat = EtatDeTravail.Creer();
+            var apres = etat with { Cycle = etat.Cycle with { PaliersOuverts = 1 }, Permanent = etat.Permanent with { ProfondeurMaxAtteinte = 12 } };
+            Assert.IsTrue(Expeditions.Debloquees(apres));
+        }
+
+        [Test]
+        public void Une_expedition_partie_avant_le_nouveau_seuil_rentre_quand_meme()
+        {
+            // Une save d'avant le 2026-11-28 : profondeur 9, l'épinoche partie au Gour.
+            var en = Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()), "epinoche", Gour);
+            var ancienne = en with { Permanent = en.Permanent with { ProfondeurMaxAtteinte = 9 } };
+            Assert.IsFalse(Expeditions.Debloquees(ancienne));
+            var resultat = Reducteur.TickDetaille(ancienne, 7200);
+            Assert.IsNull(resultat.Etat.Cycle.Expedition);
+            Assert.AreEqual(1, resultat.Retours.Count);
+            Assert.AreSame(resultat.Etat, Reducteur.PartirEnExpedition(resultat.Etat, "vairon", Noue));
+        }
+
+        [Test]
+        public void Une_tribu_du_Gour_va_au_Gour_et_a_la_Noue()
+        {
+            var etat = EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer());
             Assert.IsTrue(Expeditions.Debloquees(etat));
             CollectionAssert.AreEqual(new[] { Noue, Gour }, Expeditions.LieuxCompatibles(etat, Chabot).Select(a => a.Id).ToArray());
             CollectionAssert.AreEqual(new[] { Noue }, Expeditions.LieuxCompatibles(etat, Vairon).Select(a => a.Id).ToArray());
@@ -48,7 +80,7 @@ namespace IdlePond.Tests
         [Test]
         public void Partir_fige_le_mana_promis_et_la_duree()
         {
-            var avant = EtatDeTravail.Creer();
+            var avant = EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer());
             var apres = Reducteur.PartirEnExpedition(avant, "epinoche", Gour);
             var attendu = Economie.ProductionDeLEspece(avant, Epinoche).Mul(7200).Mul(1.2);
             Assert.AreEqual(attendu.ToString(), apres.Cycle.Expedition.ManaPromis.ToString());
@@ -59,7 +91,7 @@ namespace IdlePond.Tests
         [Test]
         public void En_voyage_la_tribu_ne_produit_plus()
         {
-            var avant = EtatDeTravail.Creer();
+            var avant = EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer());
             var apres = Reducteur.PartirEnExpedition(avant, "epinoche", Gour);
             Assert.AreEqual("0", Economie.ProductionDeLEspece(apres, Epinoche).ToString());
             foreach (var e in Especes.Toutes.Where(e => e.Id != "epinoche"))
@@ -69,7 +101,7 @@ namespace IdlePond.Tests
         [Test]
         public void Une_seule_expedition_a_la_fois()
         {
-            var en = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Gour);
+            var en = Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()), "epinoche", Gour);
             Assert.AreSame(en, Reducteur.PartirEnExpedition(en, "vairon", Noue));
         }
 
@@ -103,7 +135,7 @@ namespace IdlePond.Tests
         [Test]
         public void Le_mana_promis_ne_bouge_plus()
         {
-            var en = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Gour);
+            var en = Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()), "epinoche", Gour);
             var mieux = Reducteur.Ameliorer(en, "epinoche");
             // L'amélioration a bien eu lieu : sinon le test ne prouverait rien.
             Assert.AreNotSame(en, mieux);
@@ -112,7 +144,7 @@ namespace IdlePond.Tests
 
         /* ─── Le retour ───────────────────────────────────────────────────────── */
 
-        static EtatJeu Partie() => Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Gour);
+        static EtatJeu Partie() => Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer()), "epinoche", Gour);
 
         /// Une graine dont le premier tirage passe (ou non) sous la chance de relique du Gour :
         /// on la cherche plutôt que de la figer, pour que le test survive au réglage de la chance.
@@ -164,7 +196,7 @@ namespace IdlePond.Tests
         public void Le_retour_au_dela_de_la_contenance_expire_vers_l_ambiant()
         {
             // Contenance basse : la jauge est déjà pleine quand la tribu rentre.
-            var pleine = Reducteur.Tick(Reducteur.PartirEnExpedition(EtatDeTravail.Creer(12345, "1e5"), "epinoche", Gour), 7199);
+            var pleine = Reducteur.Tick(Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer(12345, "1e5")), "epinoche", Gour), 7199);
             Assert.IsTrue(pleine.Cycle.ManaCourant.Eq(Economie.Contenance(pleine)));
             var production = Economie.ProductionTotaleParSeconde(pleine);
             var revenue = Reducteur.TickDetaille(pleine, 1).Etat;
