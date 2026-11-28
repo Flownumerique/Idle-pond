@@ -97,7 +97,12 @@ namespace IdlePond.TestsDeJeu
         [UnityTest]
         public IEnumerator Toucher_une_niche_ouvre_sa_fiche_toucher_encore_la_ferme()
         {
-            yield return OuvrirLeJournal(LaNoue("relique-noue-1"));
+            // Les expéditions ouvertes : la fiche peut alors nommer les tribus qui rapportent.
+            var noue = LaNoue("relique-noue-1");
+            yield return OuvrirLeJournal(noue with
+            {
+                Permanent = noue.Permanent with { ProfondeurMaxAtteinte = Constantes.PROFONDEUR_DES_EXPEDITIONS },
+            });
 
             var deux = arbre.Q("niche-relique-noue-2");
             yield return Amener(deux);
@@ -124,6 +129,25 @@ namespace IdlePond.TestsDeJeu
         }
 
         [UnityTest]
+        public IEnumerator Avant_les_expeditions_la_fiche_ne_les_nomme_pas()
+        {
+            var noue = LaNoue();
+            Assume.That(Expeditions.Debloquees(noue), Is.False);
+            yield return OuvrirLeJournal(noue);
+
+            var deux = arbre.Q("niche-relique-noue-2");
+            yield return Amener(deux);
+            yield return Doigt.Toucher(deux);
+            yield return null;
+            var texte = TexteDe(arbre.Q("vitrine-fiche"));
+            var assise = Reliques.ParId("relique-noue-2").Assise;
+            Assert.That(texte, Does.Contain(Format.Remplir(E.RELIQUE_ENCORE_CACHEE, Format.DuLieu(assise))));
+            foreach (var espece in Reliques.ParId("relique-noue-2").Tribus)
+                Assert.That(texte, Does.Not.Contain(Format.NomDeLEspece(espece)));
+            Assert.That(texte, Does.Not.Contain(Format.Remplir(E.RELIQUE_A_RAPPORTER, Format.NomDeLAssise(assise))));
+        }
+
+        [UnityTest]
         public IEnumerator Un_lieu_non_atteint_garde_son_secret()
         {
             yield return OuvrirLeJournal(LaNoue());
@@ -133,6 +157,7 @@ namespace IdlePond.TestsDeJeu
             yield return Doigt.Toucher(gour);
             yield return null;
             var texte = TexteDe(arbre.Q("vitrine-fiche"));
+            Assert.That(arbre.Q<Label>("vitrine-lieu-" + Reliques.ParId("relique-gour-1").Assise).text, Is.EqualTo(E.INCONNU));
             Assert.That(texte, Does.Contain(E.RELIQUE_LIEU_INCONNU));
             foreach (var espece in Reliques.ParId("relique-gour-1").Tribus)
                 Assert.That(texte, Does.Not.Contain(Format.NomDeLEspece(espece)));

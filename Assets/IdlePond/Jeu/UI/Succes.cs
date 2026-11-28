@@ -76,6 +76,7 @@ namespace IdlePond.Jeu.UI
         readonly Dictionary<string, VisualElement> niches = new Dictionary<string, VisualElement>();
         readonly VisualElement ficheDeRelique;
         string signatureDesReliques;
+        readonly Dictionary<string, Label> titres = new();
         /// La relique dont la fiche est ouverte : elle le reste quand la vitrine se rafraîchit.
         string choisie;
         /// Le succès dont le détail est ouvert : il le reste quand la grille se reconstruit.
@@ -250,7 +251,9 @@ namespace IdlePond.Jeu.UI
                 var duLieu = Reliques.DuLieu(assise.Id);
                 if (duLieu.Count == 0) continue;
                 var groupe = Elements.Conteneur("vitrine-lieu");
-                groupe.Add(Elements.Texte("doux xs", Format.NomDeLAssiseCapitale(assise.Id), "vitrine-lieu-" + assise.Id));
+                var titre = Elements.Texte("doux xs", Format.NomDeLAssiseCapitale(assise.Id), "vitrine-lieu-" + assise.Id);
+                titres[assise.Id] = titre;
+                groupe.Add(titre);
                 var rangee = Elements.Conteneur("vitrine-rangee");
                 foreach (var relique in duLieu)
                 {
@@ -280,12 +283,15 @@ namespace IdlePond.Jeu.UI
         {
             var trouvees = etat.Permanent.ReliquesTrouvees;
             var profondeur = System.Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts);
-            var cle = string.Join(",", Reliques.Toutes.Where(r => trouvees.Contains(r.Id)).Select(r => r.Id)) + "|" + profondeur + "|" + choisie;
+            var cle = string.Join(",", Reliques.Toutes.Where(r => trouvees.Contains(r.Id)).Select(r => r.Id)) + "|" + profondeur + "|" + Expeditions.Debloquees(etat) + "|" + choisie;
             if (cle == signatureDesReliques) return;
             signatureDesReliques = cle;
 
             var compteTrouvees = Reliques.Toutes.Count(r => trouvees.Contains(r.Id));
             Elements.Poser(compteDesReliques, Format.Remplir(E.VITRINE_COMPTE, compteTrouvees, Reliques.Toutes.Count));
+            foreach (var assise in Assises.Toutes)
+                if (titres.TryGetValue(assise.Id, out var titre))
+                    Elements.Poser(titre, Expeditions.LieuAtteint(etat, assise) ? Format.NomDeLAssiseCapitale(assise.Id) : E.INCONNU);
             foreach (var relique in Reliques.Toutes)
             {
                 var niche = niches[relique.Id];
@@ -320,6 +326,11 @@ namespace IdlePond.Jeu.UI
             if (exploit)
             {
                 ficheDeRelique.Add(Elements.Texte("tu xs", condition));
+                return;
+            }
+            if (!Expeditions.Debloquees(etat))
+            {
+                ficheDeRelique.Add(Elements.Texte("tu xs", Format.Remplir(E.RELIQUE_ENCORE_CACHEE, Format.DuLieu(ouverte.Assise))));
                 return;
             }
             ficheDeRelique.Add(Elements.Texte("tu xs", Format.Remplir(E.RELIQUE_A_RAPPORTER, Format.NomDeLAssise(ouverte.Assise))));

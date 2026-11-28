@@ -47,6 +47,13 @@ namespace IdlePond.Tests
                 Assert.That(string.Concat(grille), Is.Not.EqualTo(string.Concat(Icones.ETINCELLE)), id);
             }
             Assert.That(grilles.Select(g => string.Concat(g.Grille)).Distinct().Count(), Is.EqualTo(grilles.Count));
+            // Et distincte de chaque autre grille publique d'`Icones`, pas seulement des reliques entre elles.
+            var publiques = typeof(Icones).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+                .Where(f => f.FieldType == typeof(string[])).Select(f => (Nom: f.Name, Grille: (string[])f.GetValue(null))).ToList();
+            Assert.That(publiques.Count, Is.GreaterThan(5), "la réflexion trouve bien les grilles");
+            foreach (var (id, grille) in grilles)
+                foreach (var autre in publiques.Where(p => !ReferenceEquals(p.Grille, grille)))
+                    Assert.That(string.Concat(autre.Grille), Is.Not.EqualTo(string.Concat(grille)), id + " = " + autre.Nom);
             Assert.That(Icones.DeLaRelique("inconnue"), Is.SameAs(Icones.ETINCELLE));
         }
 

@@ -489,16 +489,18 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUE_MULTIPLICATEUR = "×{0}";
             /// D'où vient une relique pas encore trouvée : un indice, pas son nom.
             public const string RELIQUE_A_RAPPORTER = "Une expédition vers {0} peut la rapporter.";
-            /// L'annonce du déblocage des expéditions.
-            public const string EXPEDITIONS_OUVERTES = "Les tribus convaincues peuvent maintenant partir en expédition.";
             /// La vitrine : le compte des reliques trouvées, et ce que dit la fiche d'une relique manquante.
             public const string VITRINE_COMPTE = "{0} / {1}";
             public const string RELIQUE_TRIBUS = "Peut la rapporter : {0}.";
+            /// Avant les expéditions : la relique d'un lieu atteint dort quelque part, sans plus.
+            public const string RELIQUE_ENCORE_CACHEE = "Elle dort quelque part au fond {0}.";
             public const string RELIQUE_LIEU_INCONNU = "Un lieu plus profond la garde.";
             public const string RELIQUE_D_EXPLOIT_CONDITION = "Offerte quand toutes les tribus {0} atteignent {1} crans.";
 
             /* — Les expéditions (spec du 2026-11-27) : sur la fiche d'une tribu convaincue — */
             public const string EXPEDITION = "Expédition";
+            /// L'annonce du déblocage des expéditions.
+            public const string EXPEDITIONS_OUVERTES = "Les tribus convaincues peuvent maintenant partir en expédition.";
             /// {0} : « la Noue », {1} : « 40 min ».
             public const string PARTIR_VERS = "Partir vers {0} · {1}";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";

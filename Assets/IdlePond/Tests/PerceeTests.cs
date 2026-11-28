@@ -115,6 +115,24 @@ namespace IdlePond.Tests
             Assert.That(partie.AAnnoncer.Count(i => i == Partie.ANNONCE_DES_EXPEDITIONS), Is.EqualTo(1), "pas une seconde fois");
         }
 
+        [Test, Description("les expéditions s'ouvrent aussi pendant une absence : la file creuse, l'annonce suit au retour")]
+        public void Le_deblocage_des_expeditions_pendant_l_absence_s_annonce_au_retour()
+        {
+            var depart = AvantLesExpeditions();
+            depart = depart with
+            {
+                Cycle = depart.Cycle with { CreuxDemandes = 2 },
+                Permanent = depart.Permanent with { NoeudsTechnique = new[] { "creusement-file" } },
+            };
+            Assume.That(Expeditions.Debloquees(depart), Is.False);
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge, depart);
+            horloge.AvancerMs(3_600_000);
+            partie.Reprendre();
+            Assert.That(Expeditions.Debloquees(partie.Etat), Is.True, "la file a creusé jusqu'à la profondeur");
+            Assert.That(partie.AAnnoncer.Count(i => i == Partie.ANNONCE_DES_EXPEDITIONS), Is.EqualTo(1));
+        }
+
         [Test, Description("une partie déjà débloquée ne réannonce pas")]
         public void Une_save_deja_debloquee_ne_reannonce_pas()
         {

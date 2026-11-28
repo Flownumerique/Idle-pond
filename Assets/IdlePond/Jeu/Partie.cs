@@ -180,15 +180,24 @@ namespace IdlePond.Jeu
         static string AnnonceDeRetour(RetourDExpedition retour) =>
             ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique;
 
-        void Signaler(EtatJeu avant, EtatJeu apres, bool automatique = false)
+        /// Les moments d'ouverture : un nouveau lieu atteint par la percée, les expéditions qui
+        /// s'ouvrent. Au présent (`Signaler`) comme au retour d'une absence (`Reprendre`), où la
+        /// file de creux a pu les franchir.
+        void AnnoncerLesOuvertures(EtatJeu avant, EtatJeu apres)
         {
+            if (avant == null || apres == null) return;
             // La percée vers un nouveau lieu s'annonce, comme un succès : une ligne qui
             // apparaît et s'efface (2026-11-25). Pas à la renaissance : la vie repart d'en haut.
-            if (avant != null && apres != null && apres.Permanent.NombreDeRenaissances == avant.Permanent.NombreDeRenaissances)
+            if (apres.Permanent.NombreDeRenaissances == avant.Permanent.NombreDeRenaissances)
                 for (var palier = avant.Cycle.PaliersOuverts; palier < apres.Cycle.PaliersOuverts; palier++)
                     if (Economie.EstUnePercee(palier)) aAnnoncer.Add(ANNONCE_DE_LIEU + Assises.DuPalier(palier).Id);
-            if (avant != null && apres != null && !Expeditions.Debloquees(avant) && Expeditions.Debloquees(apres))
+            if (!Expeditions.Debloquees(avant) && Expeditions.Debloquees(apres))
                 aAnnoncer.Add(ANNONCE_DES_EXPEDITIONS);
+        }
+
+        void Signaler(EtatJeu avant, EtatJeu apres, bool automatique = false)
+        {
+            AnnoncerLesOuvertures(avant, apres);
             if (EvenementsDeJeu == null) return;
             var evenements = Evenements.Entre(avant, apres, automatique);
             if (evenements.Count > 0) EvenementsDeJeu.Invoke(evenements);
@@ -354,6 +363,7 @@ namespace IdlePond.Jeu
                 aAnnoncer.AddRange(credit.Declenches);
                 SuccesDeclenches?.Invoke(credit.Declenches);
             }
+            AnnoncerLesOuvertures(avant, Etat);
             if (change) EtatChange?.Invoke(Etat);
             if (Retour != null) RetourAffiche?.Invoke(Retour);
         }

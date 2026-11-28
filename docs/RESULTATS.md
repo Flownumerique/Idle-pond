@@ -459,14 +459,14 @@ construction tant que les reliques n'agissent pas sur τ : ni sur la profondeur,
 point d'avancer l'achat de l'amélioration de séjour.
 
 **Ce qui reste.** Régler les [P] avec l'auteur, ce tableau en main : durées et chances (aux rythmes
-lents, deux fois par jour ne rapporte que deux reliques d'expédition, une fois par jour trois), part
+lents, deux fois par jour ne rapporte que trois reliques d'expédition, une fois par jour quatre), part
 de mana et bonus des reliques (effet sur la production et le Souffle : faible, de l'ordre de 0,1 en
 log10). Le simulateur ne part qu'à la présence, jamais en s'en allant.
 
 **Le seuil (2026-11-28).** Les expéditions ne s'ouvrent plus à la percée vers le Gour (palier 7) mais à
 douze paliers de profondeur (`PROFONDEUR_DES_EXPEDITIONS`, milieu du Gour). Le tableau ci-dessus a été
 relevé de nouveau avec ce seuil : seules les colonnes de reliques, de pic et de Souffle bougent un peu,
-la durée reste celle de τ. Le simulateur part plus tard dans la vie, donc rapporte parfois une relique de plus.
+la durée reste celle de τ. Le profil de mesure part plus tard dans la vie, donc rapporte parfois une relique de plus.
 
 ---
 
@@ -480,6 +480,7 @@ régénération n'a lieu que pour un changement voulu, noté ici.
 | Date | Raison | Ce qui a bougé |
 |---|---|---|
 | 2026-10-07 | L'assise II, le Gour, livrée jouable (spec `2026-10-07-assise-ii-le-gour-design.md`) | Identifiants `assise-2` → `gour`, `espece-2-2/3/4` → `chabot`, `lamproie`, `ombre` ; `paliersLivres` 6 → 18 ; registre des succès 41 → 54 (seuils des trois espèces, fond du Gour). Les nouvelles remises de coût changent l'économie simulée : sur quinze cycles, densités ×1,09 (5,35e115 → 5,85e115), pics de production et Souffle gagnés en hausse. Aucun autre écart : le reste est identique au TypeScript, à un dernier chiffre de flottant près |
+| 2026-10-08 | Les insufflations deviennent les améliorations de renaissance (Codex v1.1) | Renommage seul, sans régénération : clef `insufflations` → `ameliorations`, identifiants `insufflation-*` → `amelioration-*`, constantes `*_INSUFFLATION_*` → `*_AMELIORATION_*`, termes `cout_insufflation`, `insufflation_globale`. Aucun chiffre ne bouge |
 | 2026-11-13 | L'arbre de technique entier (Finding 9) : trente nœuds, six branches ; la main sûre et la sonde quittent l'onglet « Débloquer » pour l'arbre | `parties.json` et `hors-ligne.json` régénérés : `noeudsTechnique` se remplit, les remises de creusement, de cran et de conviction, « rentrer à l'heure » (`α` 0,60 → 0,65) et la coquille épaisse déplacent mana, compteurs et densités. Quinze cycles : 331 320 s actives contre 327 300 (+1,2 %). `constantes.json` modifié À LA MAIN, il ne se régénère pas : `BUDGET_DE_VERBES_ARBRE` 10 → 11 (« Le peuple continue » compte comme verbe ; le total reste 15) |
 | 2026-11-13 | L'arbre de technique s'ouvre : branche Recrutement, cinq nœuds appris par l'usage (`NoeudsTechnique.cs`, calendrier 3 / 6 / 12 / 20 / 30 espèces convaincues) | `parties.json` et `hors-ligne.json` : `noeudsTechnique` n'est plus vide, les remises de conviction (−15 / −30 / −50 %) et de cran (−5 %) déplacent les compteurs et les densités d'environ 0,5 % sur quinze cycles (5,878e115 → 5,847e115). Durées de cycle inchangées au dixième d'heure (3,1 / 4,5 / 7,0 / 8,9 h, fond au cycle 13) |
 | 2026-11-13 | L'amélioration de séjour entre au registre (Finding 8) | `donnees.json` seul : une entrée `amelioration-sejour`, portée `sejour`. `parties.json`, `hors-ligne.json` et les autres sont régénérés identiques |
@@ -493,7 +494,6 @@ régénération n'a lieu que pour un changement voulu, noté ici.
 | 2026-11-27 | Les exploits (spec `2026-11-27-expeditions-et-reliques-design.md`) : toutes les tribus d’un lieu au niveau 100 donnent sa relique | `parties.json` seul. Le simulateur atteint l’exploit de la Noue : ×1,25 sur ses tribus, donc densités ×1,98 sur quinze cycles (`densites[0]` 6,50e177 → 1,29e178). `hors-ligne.json` et les autres sont identiques |
 | 2026-11-27 | L’amélioration des reliques (`amelioration-reliques`, portée `Reliques`) entre en queue du registre des améliorations | `donnees.json` seul : une entrée de plus dans `ameliorations`. `parties.json` et les autres sont identiques (aucune politique du simulateur n’achète la garde) |
 | 2026-11-27 | La relique d’exploit se vérifie aussi au début du pas continu (`Reducteur.TickContinu`) : achevé entre deux pas, un lieu donne sa relique pour tout le pas qui suit, qu’il dure 60 s ou 8 h (revue finale des expéditions, dépendance au pas corrigée) | `parties.json` seul, la simulation de quinze cycles : `manaAmbiant` 2,60228e278 → 2,60248e278 (+7,8·10⁻⁵), aucun autre nombre ne bouge. Le simulateur achève la Noue entre deux pas, sa relique valait jusqu’ici un pas trop tard. `hors-ligne.json` et les autres sont identiques |
-| 2026-10-08 | Les insufflations deviennent les améliorations de renaissance (Codex v1.1) | Renommage seul, sans régénération : clef `insufflations` → `ameliorations`, identifiants `insufflation-*` → `amelioration-*`, constantes `*_INSUFFLATION_*` → `*_AMELIORATION_*`, termes `cout_insufflation`, `insufflation_globale`. Aucun chiffre ne bouge |
 | 2026-11-28 | Les expéditions s'ouvrent à douze paliers de profondeur (`PROFONDEUR_DES_EXPEDITIONS`, spec `2026-11-28-vitrine-des-reliques-design.md`) au lieu de la percée vers le Gour | **Aucune référence de parité ne bouge** : la politique par défaut du simulateur ne part pas en expédition, `parties.json`, `hors-ligne.json` et les autres ressortent identiques (suite EditMode verte sans régénération). Seule la mesure explicite du Finding 13 bouge : reliques d'expédition +1 à deux rythmes, pic et Souffle de quelques centièmes de log10 |
 
 ---
