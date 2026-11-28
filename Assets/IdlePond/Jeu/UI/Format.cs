@@ -137,6 +137,28 @@ namespace IdlePond.Jeu.UI
         public static string Capitale(string texte) =>
             string.IsNullOrEmpty(texte) ? texte : char.ToUpperInvariant(texte[0]) + texte.Substring(1);
 
+        /// « de la Noue », « du Gour » : la préposition se contracte avec l'article.
+        static string DuLieu(string assise)
+        {
+            var nom = NomDeLAssise(assise);
+            return nom.StartsWith("le ") ? "du " + nom.Substring(3) : "de " + nom;
+        }
+
+        /// Le retour d'une expédition, tel que l'annonce et la carte de retour le disent.
+        /// `relique` vide ou null : rien n'a été rapporté.
+        public static string RetourDExpedition(string espece, string assise, string relique)
+        {
+            var tribu = Capitale(NomDeLEspece(espece));
+            var lieu = DuLieu(assise);
+            if (string.IsNullOrEmpty(relique) || !Textes.NOM_DES_RELIQUES.TryGetValue(relique, out var trouvee))
+                return Remplir(E.RETOUR_D_EXPEDITION, tribu, lieu);
+            return Remplir(E.RETOUR_D_EXPEDITION_AVEC, tribu, lieu, trouvee.Nom);
+        }
+
+        /// Une relique que l'exploit du lieu rend.
+        public static string ReliqueDExploit(string relique) =>
+            Remplir(E.RELIQUE_D_EXPLOIT, Capitale(Textes.NOM_DES_RELIQUES.TryGetValue(relique, out var trouvee) ? trouvee.Nom : E.ESPECE_SANS_NOM));
+
         public static string NomDeLEspece(string espece) =>
             espece != null && Textes.NOM_DES_ESPECES.TryGetValue(espece, out var nom) ? nom : E.ESPECE_SANS_NOM;
 

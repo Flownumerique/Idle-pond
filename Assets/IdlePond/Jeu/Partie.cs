@@ -52,16 +52,20 @@ namespace IdlePond.Jeu
         bool PeutCreuser,
         IReadOnlyList<string> Succes,
         double SecondesDeSejour = 0,
-        double PlafondSecondes = 0)
+        double PlafondSecondes = 0,
+        IReadOnlyList<RetourDExpedition> Expeditions = null)
     {
         /// L'absence a dépassé le plafond hors ligne : le reste n'a pas compté.
+        /// Les tribus rentrées d'expédition pendant l'absence. Jamais null.
+        public IReadOnlyList<RetourDExpedition> Expeditions { get; init; } = Expeditions ?? new RetourDExpedition[0];
+
         public bool Plafonnee => SecondesAbsentes > SecondesCreditees + 1;
 
         /// Les tranches de l'absence jusqu'au plafond, et ce que celle-ci en a rempli.
         public IReadOnlyList<TrancheDAbsence> Tranches => TrancheDAbsence.Jusqua(PlafondSecondes, SecondesCreditees);
 
         public static RapportDeRetour Entre(EtatJeu avant, EtatJeu apres, double secondesAbsentes, double secondesCreditees,
-            IReadOnlyList<string> succes)
+            IReadOnlyList<string> succes, IReadOnlyList<RetourDExpedition> expeditions = null)
         {
             var gagne = apres.Cycle.ManaCourant.Sub(avant.Cycle.ManaCourant);
             var contenance = Economie.Contenance(apres).Sub(Economie.Contenance(avant));
@@ -77,7 +81,8 @@ namespace IdlePond.Jeu
                     && apres.Cycle.ManaCourant.Gte(Economie.CoutDeDescente(apres, apres.Cycle.PaliersOuverts)),
                 Succes: succes ?? new string[0],
                 SecondesDeSejour: Reducteur.SejourDUneAbsence(secondesCreditees),
-                PlafondSecondes: HorsLigne.CapHorsLigneCourantHeures(avant) * 3600);
+                PlafondSecondes: HorsLigne.CapHorsLigneCourantHeures(avant) * 3600,
+                Expeditions: expeditions);
         }
     }
 
@@ -158,6 +163,15 @@ namespace IdlePond.Jeu
         /// est l'identifiant du lieu. Les annonces de succès, elles, portent leur identifiant.
         public const string ANNONCE_DE_LIEU = "lieu:";
 
+        /// Une expédition rentrée : `espece|lieu|relique`, relique vide si rien n'est rapporté.
+        public const string ANNONCE_D_EXPEDITION = "expedition:";
+
+        /// Une relique rendue par l'exploit d'un lieu : son identifiant.
+        public const string ANNONCE_D_EXPLOIT = "exploit:";
+
+        static string AnnonceDeRetour(RetourDExpedition retour) =>
+            ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique;
+
         void Signaler(EtatJeu avant, EtatJeu apres, bool automatique = false)
         {
             // La percée vers un nouveau lieu s'annonce, comme un succès : une ligne qui
@@ -211,7 +225,10 @@ namespace IdlePond.Jeu
 
         public void AcheterUnBonus(string id) => Appliquer(etat => Reducteur.AcheterUnBonus(etat, id));
 
-        public void Renaitre() => Appliquer(e => Renaissance.Renaitre(e));
+        public void Renaitre(IReadOnlyList<string> gardees = null) => Appliquer(e => Renaissance.Renaitre(e, gardees));
+
+        public void PartirEnExpedition(string especeId, string assiseId) =>
+            Appliquer(e => Reducteur.PartirEnExpedition(e, especeId, assiseId));
 
         /// Au plus ce nombre de touchers dans une fenêtre glissante d'une seconde.
         public const int TOUCHERS_PAR_SECONDE = Constantes.TOUCHERS_PAR_SECONDE_AU_PLUS;
@@ -282,6 +299,9 @@ namespace IdlePond.Jeu
             Signaler(avant, apresLePas);
             // Ce que les verbes ont fait est signalé à part, marqué comme tel.
             if (!ReferenceEquals(apresLePas, Etat)) Signaler(apresLePas, Etat, automatique: true);
+            // Une tribu qui rentre, une relique rendue : on le dit, succès ou non.
+            foreach (var retour in resultat.Retours) aAnnoncer.Add(AnnonceDeRetour(retour));
+            foreach (var relique in resultat.Exploits) aAnnoncer.Add(ANNONCE_D_EXPLOIT + relique);
             if (resultat.Declenches.Count == 0) return;
             aAnnoncer.AddRange(resultat.Declenches);
             SuccesDeclenches?.Invoke(resultat.Declenches);
@@ -306,7 +326,12 @@ namespace IdlePond.Jeu
                 : null;
             Rapport = Retour == null
                 ? null
-                : RapportDeRetour.Entre(avant, Etat, secondesAbsentes, credit.SecondesCreditees, credit.Declenches);
+                : RapportDeRetour.Entre(avant, Etat, secondesAbsentes, credit.SecondesCreditees, credit.Declenches,
+                    credit.Retours);
+            // Les retours d'expédition de l'absence se racontent sur la carte de retour, pas en
+            // annonces ; les reliques d'exploit, elles, s'annoncent.
+            if (credit.Exploits != null)
+                foreach (var relique in credit.Exploits) aAnnoncer.Add(ANNONCE_D_EXPLOIT + relique);
             // Un succès tombé pendant l'absence s'annonce au retour, comme les autres.
             if (credit.Declenches != null && credit.Declenches.Count > 0)
             {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IdlePond.Noyau;
 using UnityEngine.UIElements;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
@@ -29,6 +30,7 @@ namespace IdlePond.Jeu.UI
         readonly Label plein;
         readonly Label descente;
         readonly Label succes;
+        readonly Label expeditions;
 
         public Retour(VisualElement racine, Action surFermeture)
         {
@@ -69,8 +71,10 @@ namespace IdlePond.Jeu.UI
             plein = Elements.Texte("souffle-doux sm retour-detail", "", "retour-plein");
             descente = Elements.Texte("sm retour-detail", "", "retour-descente");
             succes = Elements.Texte("doux sm retour-detail", "", "retour-succes");
+            // Un nombre variable de retours : une étiquette, une ligne par tribu rentrée.
+            expeditions = Elements.Texte("doux sm retour-detail", "", "retour-expeditions");
             plafonne = Elements.Texte("doux xs retour-detail", "", "retour-plafonne");
-            foreach (var detail in new VisualElement[] { sejour, tranches, mana, contenance, plein, descente, succes, plafonne })
+            foreach (var detail in new VisualElement[] { sejour, tranches, mana, contenance, plein, descente, succes, expeditions, plafonne })
             {
                 Elements.Montrer(detail, false);
                 carte.Add(detail);
@@ -115,6 +119,8 @@ namespace IdlePond.Jeu.UI
                 () => rapport.PeutCreuser ? E.RETOUR_PEUT_CREUSER : E.RETOUR_DESCENTE_ROUVERTE);
             Ligne(succes, rapport != null && rapport.Succes.Count > 0,
                 () => rapport.Succes.Count == 1 ? E.RETOUR_UN_SUCCES : Format.Remplir(E.RETOUR_SUCCES, rapport.Succes.Count));
+            Ligne(expeditions, rapport != null && rapport.Expeditions.Count > 0,
+                () => string.Join("\n", rapport.Expeditions.Select(r => Format.RetourDExpedition(r.Espece, r.Assise, r.Relique))));
             Ligne(plafonne, rapport != null && rapport.Plafonnee,
                 () => Format.Remplir(E.RETOUR_PLAFONNE, Format.Duree(rapport.SecondesAbsentes), Format.Duree(rapport.SecondesCreditees)));
         }

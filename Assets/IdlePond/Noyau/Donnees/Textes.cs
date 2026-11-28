@@ -385,6 +385,12 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_DESCENTE_ROUVERTE = "La roche d’en dessous est de nouveau à ta portée.";
             public const string RETOUR_PEUT_CREUSER = "Tu as de quoi creuser plus bas.";
             public const string RETOUR_SUCCES = "{0} choses consignées au journal.";
+            /// Le retour d'une tribu partie en expédition. « rentre » plutôt que « est revenu » :
+            /// les noms d'espèce n'ont pas de genre dans les données, et « la loche est revenu »
+            /// sonnerait faux. {1} est « de la Noue » ou « du Gour » (`Format.DuLieu`).
+            public const string RETOUR_D_EXPEDITION = "{0} rentre {1}.";
+            public const string RETOUR_D_EXPEDITION_AVEC = "{0} rentre {1} avec {2}.";
+            public const string RELIQUE_D_EXPLOIT = "{0} te revient.";
             public const string RETOUR_UN_SUCCES = "Une chose consignée au journal.";
             public const string RETOUR_FERMER = "toucher pour reprendre";
 

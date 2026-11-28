@@ -207,5 +207,70 @@ namespace IdlePond.Tests
             Assert.That(partie.Retour, Is.Null);
             Assert.That(partie.Rapport, Is.Null);
         }
+
+        // — Les retours d'expédition et les exploits (2026-11-27) —
+
+        static string Gour => Assises.Toutes[1].Id;
+
+        [Test, Description("une tribu qui rentre, présent, s'annonce")]
+        public void Un_retour_present_s_annonce()
+        {
+            var partie = new Partie(new HorlogeFigee(DEPART), EtatDeTravail.Creer());
+            partie.PartirEnExpedition("epinoche", Gour);
+            Assert.That(partie.Etat.Cycle.Expedition, Is.Not.Null);
+            partie.Avancer(7200);
+            Assert.That(partie.Etat.Cycle.Expedition, Is.Null);
+            var annonce = partie.AAnnoncer.Single(a => a.StartsWith(Partie.ANNONCE_D_EXPEDITION));
+            Assert.That(annonce, Does.StartWith("expedition:epinoche|" + Gour + "|"));
+        }
+
+        [Test, Description("une tribu rentrée pendant l'absence va au rapport, pas aux annonces")]
+        public void Un_retour_absent_va_au_rapport()
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge, EtatDeTravail.Creer());
+            partie.PartirEnExpedition("epinoche", Gour);
+            horloge.AvancerMs(3 * H);
+            partie.Reprendre();
+            Assert.That(partie.Rapport, Is.Not.Null);
+            Assert.That(partie.Rapport.Expeditions.Count, Is.EqualTo(1));
+            Assert.That(partie.Rapport.Expeditions[0].Espece, Is.EqualTo("epinoche"));
+            Assert.That(partie.AAnnoncer.Any(a => a.StartsWith(Partie.ANNONCE_D_EXPEDITION)), Is.False);
+        }
+
+        [Test, Description("une relique d'exploit s'annonce")]
+        public void Un_exploit_s_annonce()
+        {
+            var noue = Assises.Toutes[0].Id;
+            var etat = EtatDeTravail.Creer();
+            var especes = new Dictionary<string, EtatEspece>(etat.Cycle.Especes);
+            foreach (var e in Especes.DeLAssise(noue)) especes[e.Id] = new EtatEspece(true, Constantes.SEUIL_DU_DRAPEAU_PERMANENT);
+            var partie = new Partie(new HorlogeFigee(DEPART), etat with { Cycle = etat.Cycle with { Especes = especes } });
+            partie.Avancer(1);
+            CollectionAssert.Contains(partie.AAnnoncer, Partie.ANNONCE_D_EXPLOIT + Reliques.DExploit(noue).Id);
+        }
+
+        [Test, Description("chaque annonce a son texte, sans mot interdit")]
+        public void Chaque_annonce_a_son_texte()
+        {
+            var textes = new[]
+            {
+                Annonces_TexteDe("expedition:epinoche|" + Gour + "|"),
+                Annonces_TexteDe("expedition:chabot|" + Gour + "|" + Reliques.Toutes[0].Id),
+                Annonces_TexteDe("expedition:vairon|" + Assises.Toutes[0].Id + "|"),
+                Annonces_TexteDe(Partie.ANNONCE_D_EXPLOIT + Reliques.DExploit(Gour).Id),
+            };
+            foreach (var texte in textes)
+            {
+                Assert.That(texte, Is.Not.Empty);
+                Assert.That(texte, Does.Not.Contain("{"));
+                Assert.That(texte, Does.Not.Match(@"(?i)(paliers?|assises?|couches?|zones?)"));
+            }
+            Assert.That(textes[0], Is.EqualTo("L’épinoche rentre du Gour."));
+            Assert.That(textes[2], Is.EqualTo("Le vairon rentre de la Noue."));
+            Assert.That(textes[1], Does.Contain(" avec "));
+        }
+
+        static string Annonces_TexteDe(string id) => IdlePond.Jeu.UI.Annonces.TexteDe(id);
     }
 }

@@ -5,7 +5,10 @@ using IdlePond.Noyau;
 namespace IdlePond.Jeu
 {
     /// `Declenches` : les succès tombés pendant l'absence, pour qu'ils soient annoncés au retour.
-    public sealed record RetourDeHorsLigne(EtatJeu Etat, double SecondesCreditees, IReadOnlyList<string> Declenches = null);
+    /// `Retours` : les expéditions rentrées pendant l'absence ; `Exploits` : les reliques que
+    /// les exploits ont rendues. Les retours vont au rapport, pas aux annonces en rafale.
+    public sealed record RetourDeHorsLigne(EtatJeu Etat, double SecondesCreditees, IReadOnlyList<string> Declenches = null,
+        IReadOnlyList<RetourDExpedition> Retours = null, IReadOnlyList<string> Exploits = null);
 
     /// <summary>
     /// IdlePond — crédit du temps hors ligne.
@@ -89,7 +92,8 @@ namespace IdlePond.Jeu
             };
             // S'absenter apprend à s'absenter : la branche Entretien de l'arbre.
             credite = Technique.Apprendre(credite, BrancheTechnique.Entretien);
-            return new RetourDeHorsLigne(LaFileSeVide(LePeupleContinue(credite)), secondes, resultat.Declenches);
+            return new RetourDeHorsLigne(LaFileSeVide(LePeupleContinue(credite)), secondes, resultat.Declenches,
+                resultat.Retours, resultat.Exploits);
         }
     }
 }

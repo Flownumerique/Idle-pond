@@ -73,10 +73,17 @@ namespace IdlePond.Jeu.UI
             }
         }
 
-        static string TexteDe(string id) =>
-            id.StartsWith(Partie.ANNONCE_DE_LIEU)
-                ? Textes.ArriveeDans(id.Substring(Partie.ANNONCE_DE_LIEU.Length))
-                : Textes.DuSucces(id).Rapport;
+        public static string TexteDe(string id)
+        {
+            if (id.StartsWith(Partie.ANNONCE_DE_LIEU)) return Textes.ArriveeDans(id.Substring(Partie.ANNONCE_DE_LIEU.Length));
+            if (id.StartsWith(Partie.ANNONCE_D_EXPEDITION))
+            {
+                var morceaux = id.Substring(Partie.ANNONCE_D_EXPEDITION.Length).Split('|');
+                return Format.RetourDExpedition(morceaux[0], morceaux.Length > 1 ? morceaux[1] : null, morceaux.Length > 2 ? morceaux[2] : null);
+            }
+            if (id.StartsWith(Partie.ANNONCE_D_EXPLOIT)) return Format.ReliqueDExploit(id.Substring(Partie.ANNONCE_D_EXPLOIT.Length));
+            return Textes.DuSucces(id).Rapport;
+        }
 
         /// <summary>
         /// Les annonces à montrer, dans l'ordre : une seule ligne par texte — plusieurs succès
