@@ -491,6 +491,10 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUE_A_RAPPORTER = "Une expédition vers {0} peut la rapporter.";
             /// L'annonce du déblocage des expéditions.
             public const string EXPEDITIONS_OUVERTES = "Les tribus convaincues peuvent maintenant partir en expédition.";
+            /// La vitrine : le compte des reliques trouvées, et ce que dit la fiche d'une relique manquante.
+            public const string VITRINE_COMPTE = "{0} / {1}";
+            public const string RELIQUE_TRIBUS = "Peut la rapporter : {0}.";
+            public const string RELIQUE_LIEU_INCONNU = "Un lieu plus profond la garde.";
             public const string RELIQUE_D_EXPLOIT_CONDITION = "Offerte quand toutes les tribus {0} atteignent {1} crans.";
 
             /* — Les expéditions (spec du 2026-11-27) : sur la fiche d'une tribu convaincue — */

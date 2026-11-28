@@ -1798,11 +1798,56 @@
     opacity: 0.45;
 }
 
-/* Une relique de la bibliothèque : dorée trouvée, ombre sinon. */
-.vignette-relique {
+/* La vitrine des reliques : une niche par relique, rangées par lieu. */
+.vitrine-entete {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.vitrine-lieu {
+    margin-bottom: 14px;
+}
+
+.vitrine-rangee {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.niche {
+    width: 96px;
+    height: 96px;
+    margin: 0 14px 14px 0;
+    padding: 12px;
+    border-width: 2px;
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.niche > .icone {
+    width: 72px;
+    height: 72px;
+}
+
+/* Trouvée : dorée, comme le Souffle. Manquante : l'ombre de l'eau sur un fond un peu plus clair. */
+.niche.trouvee {
+    border-color: var(--souffle-60);
+    background-color: var(--couleur-souffle-fond);
     color: var(--couleur-souffle);
 }
 
-.carte-de-relique.apercue > .vignette-relique {
-    color: var(--couleur-jour-tu);
+.niche.manquante {
+    border-color: var(--couleur-clair);
+    background-color: var(--couleur-clair);
+    color: rgb(15, 28, 31);
+}
+
+.niche.choisie {
+    border-color: var(--couleur-souffle);
+}
+
+.vitrine-fiche {
+    margin-top: 4px;
 }

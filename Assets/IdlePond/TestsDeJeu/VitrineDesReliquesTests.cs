@@ -1,0 +1,145 @@
+using System.Collections;
+using System.Linq;
+using IdlePond.Jeu;
+using IdlePond.Jeu.UI;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using E = IdlePond.Noyau.Donnees.Textes.Ecran;
+
+namespace IdlePond.TestsDeJeu
+{
+    /// <summary>
+    /// La vitrine des reliques (spec du 2026-11-28) : une niche par relique, rangées par lieu ;
+    /// sombre tant qu'elle manque, dorée une fois trouvée ; toucher une niche ouvre sa fiche.
+    /// </summary>
+    public class VitrineDesReliquesTests
+    {
+        RacineDeLInterface racine;
+        VisualElement arbre;
+        Partie partie;
+
+        [UnitySetUp]
+        public IEnumerator Preparer()
+        {
+            ServicesDePartie.Oublier();
+            SauvegardeDeTest.Rediriger();
+            partie = new Partie(new HorlogeFigee(1_700_000_000_000L));
+            ServicesDePartie.Installer(partie);
+            yield return ScenePixelTests.ChargerLaMare(_ => { });
+            for (var i = 0; i < 60 && (racine == null || racine.CadreDeScene == null); i++)
+            {
+                yield return null;
+                racine = Object.FindAnyObjectByType<RacineDeLInterface>();
+            }
+            Assert.That(racine, Is.Not.Null);
+            arbre = racine.GetComponent<UIDocument>().rootVisualElement;
+        }
+
+        [TearDown]
+        public void Ranger() => ServicesDePartie.Oublier();
+
+        /// La Noue seule, rien de trouvé.
+        static EtatJeu LaNoue(params string[] trouvees)
+        {
+            var e = ScenePixelTests.EtatDeLaNoue(16, false);
+            return e with { Permanent = e.Permanent with { ReliquesTrouvees = trouvees } };
+        }
+
+        IEnumerator OuvrirLeJournal(EtatJeu etat)
+        {
+            partie.Remplacer(etat);
+            racine.Ouvrir(Tiroir.Journal);
+            yield return new WaitForSecondsRealtime(0.5f);
+        }
+
+        static IEnumerator Amener(VisualElement element)
+        {
+            element.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(element);
+            yield return null;
+            yield return null;
+        }
+
+        static bool Visible(VisualElement element)
+        {
+            for (var e = element; e != null; e = e.parent)
+                if (e.resolvedStyle.display == DisplayStyle.None) return false;
+            return true;
+        }
+
+        [UnityTest]
+        public IEnumerator Sans_relique_six_niches_sombres_et_zero_sur_six()
+        {
+            yield return OuvrirLeJournal(LaNoue());
+
+            var niches = arbre.Query(className: "niche").ToList();
+            Assert.That(niches.Count, Is.EqualTo(6));
+            Assert.That(niches.All(n => n.ClassListContains("manquante") && !n.ClassListContains("trouvee")), Is.True);
+            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo("0 / 6"));
+            Assert.That(Visible(arbre.Q("vitrine-fiche")), Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator Une_relique_trouvee_brille_et_compte()
+        {
+            yield return OuvrirLeJournal(LaNoue("relique-noue-1"));
+
+            var niche = arbre.Q("niche-relique-noue-1");
+            Assert.That(niche.ClassListContains("trouvee"), Is.True);
+            Assert.That(niche.ClassListContains("manquante"), Is.False);
+            Assert.That(arbre.Q("niche-relique-noue-2").ClassListContains("manquante"), Is.True);
+            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo("1 / 6"));
+        }
+
+        [UnityTest]
+        public IEnumerator Toucher_une_niche_ouvre_sa_fiche_toucher_encore_la_ferme()
+        {
+            yield return OuvrirLeJournal(LaNoue("relique-noue-1"));
+
+            var deux = arbre.Q("niche-relique-noue-2");
+            yield return Amener(deux);
+            yield return Doigt.Toucher(deux);
+            yield return null;
+            var fiche = arbre.Q("vitrine-fiche");
+            Assert.That(Visible(fiche), Is.True);
+            Assert.That(TexteDe(fiche), Does.Contain(Format.NomDeLEspece("loche")));
+
+            var un = arbre.Q("niche-relique-noue-1");
+            yield return Amener(un);
+            yield return Doigt.Toucher(un);
+            yield return null;
+            Assert.That(Visible(fiche), Is.True);
+            Assert.That(TexteDe(fiche), Does.Contain(Format.NomDeLaRelique("relique-noue-1")));
+            Assert.That(TexteDe(fiche), Does.Not.Contain(Format.NomDeLEspece("loche")));
+            Assert.That(un.ClassListContains("choisie"), Is.True);
+            Assert.That(arbre.Query(className: "choisie").ToList().Count, Is.EqualTo(1), "une seule niche est choisie");
+
+            yield return Doigt.Toucher(un);
+            yield return null;
+            Assert.That(Visible(arbre.Q("vitrine-fiche")), Is.False);
+            Assert.That(arbre.Query(className: "choisie").ToList().Count, Is.EqualTo(0));
+        }
+
+        [UnityTest]
+        public IEnumerator Un_lieu_non_atteint_garde_son_secret()
+        {
+            yield return OuvrirLeJournal(LaNoue());
+
+            var gour = arbre.Q("niche-relique-gour-1");
+            yield return Amener(gour);
+            yield return Doigt.Toucher(gour);
+            yield return null;
+            var texte = TexteDe(arbre.Q("vitrine-fiche"));
+            Assert.That(texte, Does.Contain(E.RELIQUE_LIEU_INCONNU));
+            foreach (var espece in Reliques.ParId("relique-gour-1").Tribus)
+                Assert.That(texte, Does.Not.Contain(Format.NomDeLEspece(espece)));
+        }
+
+        /// Tous les textes d'un conteneur, bout à bout.
+        static string TexteDe(VisualElement racine) =>
+            string.Join("\n", racine.Query<Label>().ToList().Select(l => l.text));
+    }
+}

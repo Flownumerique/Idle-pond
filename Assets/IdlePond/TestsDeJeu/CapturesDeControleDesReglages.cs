@@ -232,8 +232,13 @@ namespace IdlePond.TestsDeJeu
                     });
                     interfaceDeLaMare.Ouvrir(Tiroir.Journal);
                     yield return new WaitForSeconds(0.6f);
-                    var premiereRelique = document.rootVisualElement.Q<VisualElement>("fiche-relique-gour-exploit");
+                    var premiereRelique = document.rootVisualElement.Q<VisualElement>("niche-relique-noue-2");
                     premiereRelique.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(premiereRelique);
+                    yield return new WaitForSeconds(0.3f);
+                    yield return Doigt.Toucher(premiereRelique);
+                    yield return new WaitForSeconds(0.3f);
+                    var ficheDeLaVitrine = document.rootVisualElement.Q<VisualElement>("vitrine-fiche");
+                    ficheDeLaVitrine.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(ficheDeLaVitrine);
                     yield return new WaitForSeconds(0.3f);
                     Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-reliques.png"));
 

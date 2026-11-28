@@ -215,6 +215,123 @@ namespace IdlePond.Jeu.UI
             "............",
         };
 
+        /// Relique de la Noue : une écaille (dessin provisoire).
+        public static readonly string[] RELIQUE_NOUE_1 =
+        {
+            "....####....",
+            "..########..",
+            ".###.##.###.",
+            ".##.####.##.",
+            "###.#..#.###",
+            "###.#..#.###",
+            ".##.####.##.",
+            ".###.##.###.",
+            "..########..",
+            "...######...",
+            "....####....",
+            "............",
+        };
+
+        /// Relique de la Noue : un galet troué (dessin provisoire).
+        public static readonly string[] RELIQUE_NOUE_2 =
+        {
+            "............",
+            "...######...",
+            ".##########.",
+            "############",
+            "#####..#####",
+            "####....####",
+            "####....####",
+            "#####..#####",
+            "############",
+            ".##########.",
+            "...######...",
+            "............",
+        };
+
+        /// Relique d'exploit de la Noue : une couronne de joncs (dessin provisoire).
+        public static readonly string[] RELIQUE_NOUE_EXPLOIT =
+        {
+            "..#..##..#..",
+            ".##.####.##.",
+            ".#.#....#.#.",
+            "##........##",
+            "#..........#",
+            "#..........#",
+            "##........##",
+            ".##......##.",
+            "..########..",
+            "...######...",
+            "............",
+            "............",
+        };
+
+        /// Relique du Gour : un coquillage spiralé (dessin provisoire).
+        public static readonly string[] RELIQUE_GOUR_1 =
+        {
+            "............",
+            "...######...",
+            "..##....##..",
+            ".##.####.##.",
+            ".#.##..##.#.",
+            ".#.#.##.#.#.",
+            ".#.#.#..#.#.",
+            ".#.#.####.#.",
+            ".##.......#.",
+            "..##.....##.",
+            "...#######..",
+            "............",
+        };
+
+        /// Relique du Gour : une dent (dessin provisoire).
+        public static readonly string[] RELIQUE_GOUR_2 =
+        {
+            "............",
+            "..########..",
+            ".##########.",
+            ".##########.",
+            ".##########.",
+            ".##########.",
+            "..########..",
+            "..###..###..",
+            "..###..###..",
+            "..##....##..",
+            "..##....##..",
+            "...#....#...",
+        };
+
+        /// Relique d'exploit du Gour : une perle dans une valve (dessin provisoire).
+        public static readonly string[] RELIQUE_GOUR_EXPLOIT =
+        {
+            "............",
+            ".....##.....",
+            "....####....",
+            "....####....",
+            ".....##.....",
+            "............",
+            ".##########.",
+            "#.#.#..#.#.#",
+            "#.#.#..#.#.#",
+            ".#.#.##.#.#.",
+            "..########..",
+            "...######...",
+        };
+
+        /// L'icône d'une relique ; l'étincelle pour un id qu'on ne connaît pas.
+        public static string[] DeLaRelique(string reliqueId)
+        {
+            switch (reliqueId)
+            {
+                case "relique-noue-1": return RELIQUE_NOUE_1;
+                case "relique-noue-2": return RELIQUE_NOUE_2;
+                case "relique-noue-exploit": return RELIQUE_NOUE_EXPLOIT;
+                case "relique-gour-1": return RELIQUE_GOUR_1;
+                case "relique-gour-2": return RELIQUE_GOUR_2;
+                case "relique-gour-exploit": return RELIQUE_GOUR_EXPLOIT;
+                default: return ETINCELLE;
+            }
+        }
+
         /// Les cinq icônes du dock, dans son ordre.
         public static readonly IReadOnlyList<(string Nom, string[] Grille)> Toutes = new[]
         {

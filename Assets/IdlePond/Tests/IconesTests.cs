@@ -37,6 +37,20 @@ namespace IdlePond.Tests
         }
 
         [Test]
+        public void Chaque_relique_a_son_icone_de_douze_par_douze_distincte_des_autres()
+        {
+            var grilles = IdlePond.Noyau.Donnees.Reliques.Toutes.Select(r => (r.Id, Grille: Icones.DeLaRelique(r.Id))).ToList();
+            foreach (var (id, grille) in grilles)
+            {
+                Assert.That(grille.Length, Is.EqualTo(12), id);
+                Assert.That(grille.All(ligne => ligne.Length == 12), Is.True, id);
+                Assert.That(string.Concat(grille), Is.Not.EqualTo(string.Concat(Icones.ETINCELLE)), id);
+            }
+            Assert.That(grilles.Select(g => string.Concat(g.Grille)).Distinct().Count(), Is.EqualTo(grilles.Count));
+            Assert.That(Icones.DeLaRelique("inconnue"), Is.SameAs(Icones.ETINCELLE));
+        }
+
+        [Test]
         public void Les_pixels_pleins_d_une_grille_deviennent_des_rectangles()
         {
             var cases = Icones.Pleines(new[] { "#.", ".#" }).ToList();
