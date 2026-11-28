@@ -422,12 +422,13 @@ Le simulateur sait jouer les expéditions (`Politique.PartirEnExpedition`, désa
 la parité ne bouge pas) : à chaque relevé, après les achats, il envoie la tribu la moins productive
 qui a une relique à rapporter, vers le lieu le plus profond qui en a.
 
-**Pourquoi les jours ne peuvent pas bouger.** `Simulateur.DoitRenaitre` demande `EstBloque` ET un
+**Pourquoi les jours ne bougent guère.** `Simulateur.DoitRenaitre` demande `EstBloque` ET un
 acquis de séjour d'au moins 0,95·A∞. Le séjour suit A∞ + (A − A∞)·exp(−séjour/τ), où le séjour est du
 temps seul et τ ne dépend que de `TAU_SEJOUR_HEURES`, de `CroissanceDuSejourParPalier^ProfondeurMaxAtteinte`
 et de l'amélioration de séjour. La production ne décide que de l'instant où `EstBloque` tient pour la
 première fois, bien avant les 95 % : la longueur d'un cycle est τ·ln(20) quoi que fasse la production.
-Un bonus de relique ne peut donc déplacer le calendrier que par `ProfondeurMaxAtteinte` (donc τ).
+Un bonus de relique ne peut donc déplacer le calendrier que par τ : par `ProfondeurMaxAtteinte`, ou
+par l'amélioration de séjour, achetée au Souffle — un Souffle plus gros peut l'acheter plus tôt.
 
 **Mesure** (`MesureDesExpeditionsTests`, graine 7, monde entier, sans toucher, quinze vies, avec et
 sans expéditions : « sans / avec »). La base « sans » contient déjà les reliques d'exploit, qui
@@ -447,14 +448,15 @@ seulement en présence continue.
 **Ce que dit le tableau.** Les jours identiques ne disent pas « les reliques n'ont aucun effet » : ils
 disent que la durée est insensible à la production. Les colonnes de production, elles, bougent, mais
 peu : de l'ordre du centième de log10 à ±0,15 sur le pic et le Souffle, dans les deux sens (en présence
-continue, une tribu absente cesse de produire et le pic baisse de 0,09 ; aux rythmes espacés ou
+continue, le pic baisse de 0,09, probablement parce qu'une tribu absente cesse de produire ; aux rythmes espacés ou
 horaires, les reliques gagnées font monter ou stagner). Les paliers ouverts et la profondeur (62
 partout, le monde entier est creusé) ne bougent pas : aucun levier de calendrier ne passe par là.
 
 **Ce que ce tableau mesure, et non.** Il ne peut PAS garder la durée de la partie contre les bonus de
 relique : celle-ci est fixée par τ. Il mesure l'effet des reliques sur la production et le Souffle, et
 combien de reliques chaque rythme rapporte. Le but « ne pas raccourcir la partie » tient par
-construction tant que les reliques n'agissent pas sur τ ou sur la profondeur.
+construction tant que les reliques n'agissent pas sur τ : ni sur la profondeur, ni sur le Souffle au
+point d'avancer l'achat de l'amélioration de séjour.
 
 **Ce qui reste.** Régler les [P] avec l'auteur, ce tableau en main : durées et chances (aux rythmes
 lents, deux fois par jour ne rapporte que deux reliques d'expédition, une fois par jour trois), part

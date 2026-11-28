@@ -38,7 +38,8 @@ namespace IdlePond.Tests
 
         /// Ce qu'une vie jouée laisse : le calendrier, la présence, et ce que la télémétrie des cycles
         /// sait de la production. La durée d'un cycle ne dépend pas de la production (elle suit τ,
-        /// donc la profondeur) : les colonnes de production sont celles qui voient les reliques.
+        /// donc la profondeur et l'amélioration de séjour, achetée au Souffle) : les colonnes de
+        /// production sont celles qui voient les reliques.
         record Vies(double Jours, double Presence, int Finies, int Expedition, int Total,
             double PaliersMoyens, int Profondeur, double ProductionPicMoyenneLog10, double SouffleTotalLog10,
             double? BloqueMoyenHeures);
