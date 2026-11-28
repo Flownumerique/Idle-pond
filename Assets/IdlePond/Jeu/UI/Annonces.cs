@@ -75,6 +75,7 @@ namespace IdlePond.Jeu.UI
 
         public static string TexteDe(string id)
         {
+            if (id == Partie.ANNONCE_DES_EXPEDITIONS) return Textes.Ecran.EXPEDITIONS_OUVERTES;
             if (id.StartsWith(Partie.ANNONCE_DE_LIEU)) return Textes.ArriveeDans(id.Substring(Partie.ANNONCE_DE_LIEU.Length));
             if (id.StartsWith(Partie.ANNONCE_D_EXPEDITION))
             {

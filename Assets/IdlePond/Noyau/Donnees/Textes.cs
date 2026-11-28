@@ -489,6 +489,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUE_MULTIPLICATEUR = "×{0}";
             /// D'où vient une relique pas encore trouvée : un indice, pas son nom.
             public const string RELIQUE_A_RAPPORTER = "Une expédition vers {0} peut la rapporter.";
+            /// L'annonce du déblocage des expéditions.
+            public const string EXPEDITIONS_OUVERTES = "Les tribus convaincues peuvent maintenant partir en expédition.";
             public const string RELIQUE_D_EXPLOIT_CONDITION = "Offerte quand toutes les tribus {0} atteignent {1} crans.";
 
             /* — Les expéditions (spec du 2026-11-27) : sur la fiche d'une tribu convaincue — */

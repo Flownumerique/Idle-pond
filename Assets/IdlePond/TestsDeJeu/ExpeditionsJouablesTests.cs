@@ -38,7 +38,7 @@ namespace IdlePond.TestsDeJeu
                 Permanent = e.Permanent with
                 {
                     Couches = new[] { Assises.Toutes[0].Id, Assises.Toutes[1].Id },
-                    ProfondeurMaxAtteinte = chabot.Palier + 1,
+                    ProfondeurMaxAtteinte = Constantes.PROFONDEUR_DES_EXPEDITIONS,
                 },
             };
         }

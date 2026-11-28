@@ -91,6 +91,44 @@ namespace IdlePond.Tests
             Assert.That(Textes.ArriveeDans("lieu-inconnu"), Is.EqualTo(Textes.ARRIVEE_AILLEURS));
         }
 
+        /// Dans le Gour, riche, à un creux du palier où s'ouvrent les expéditions.
+        static EtatJeu AvantLesExpeditions()
+        {
+            var etat = Reducteur.EtatInitial(1, Assises.PALIERS_LIVRES);
+            return etat with
+            {
+                Cycle = etat.Cycle with { PaliersOuverts = Constantes.PROFONDEUR_DES_EXPEDITIONS - 1, ManaCourant = Decimal.Parse("1e30") },
+                Permanent = etat.Permanent with { ContenanceMana = Decimal.Parse("1e40") },
+            };
+        }
+
+        [Test, Description("le déblocage des expéditions s'annonce, une fois")]
+        public void Le_deblocage_des_expeditions_s_annonce_une_fois()
+        {
+            var depart = AvantLesExpeditions();
+            Assume.That(Expeditions.Debloquees(depart), Is.False);
+            var partie = new Partie(new HorlogeFigee(DEPART), depart);
+            partie.Creuser();
+            Assert.That(Expeditions.Debloquees(partie.Etat), Is.True);
+            Assert.That(partie.AAnnoncer.Count(i => i == Partie.ANNONCE_DES_EXPEDITIONS), Is.EqualTo(1));
+            partie.Creuser();
+            Assert.That(partie.AAnnoncer.Count(i => i == Partie.ANNONCE_DES_EXPEDITIONS), Is.EqualTo(1), "pas une seconde fois");
+        }
+
+        [Test, Description("une partie déjà débloquée ne réannonce pas")]
+        public void Une_save_deja_debloquee_ne_reannonce_pas()
+        {
+            var partie = new Partie(new HorlogeFigee(DEPART), EtatDeTravail.AvecExpeditions(AvantLesExpeditions()));
+            partie.Creuser();
+            Assert.That(partie.AAnnoncer, Does.Not.Contain(Partie.ANNONCE_DES_EXPEDITIONS));
+        }
+
+        [Test, Description("l'annonce des expéditions a son texte")]
+        public void L_annonce_des_expeditions_a_son_texte()
+        {
+            Assert.That(IdlePond.Jeu.UI.Annonces.TexteDe(Partie.ANNONCE_DES_EXPEDITIONS), Is.EqualTo(Textes.Ecran.EXPEDITIONS_OUVERTES));
+        }
+
         /* ─── Ce qui s'en voit ─────────────────────────────────────────────────────── */
 
         [Test, Description("le seuil affleure la jonction ; la percée jaillit dans le champ")]

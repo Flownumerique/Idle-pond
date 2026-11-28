@@ -174,6 +174,9 @@ namespace IdlePond.Jeu
         /// Une relique rendue par l'exploit d'un lieu : son identifiant.
         public const string ANNONCE_D_EXPLOIT = "exploit:";
 
+        /// Les expéditions s'ouvrent (une seule fois : le déblocage est permanent). Sans charge utile.
+        public const string ANNONCE_DES_EXPEDITIONS = "expeditions-ouvertes";
+
         static string AnnonceDeRetour(RetourDExpedition retour) =>
             ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique;
 
@@ -184,6 +187,8 @@ namespace IdlePond.Jeu
             if (avant != null && apres != null && apres.Permanent.NombreDeRenaissances == avant.Permanent.NombreDeRenaissances)
                 for (var palier = avant.Cycle.PaliersOuverts; palier < apres.Cycle.PaliersOuverts; palier++)
                     if (Economie.EstUnePercee(palier)) aAnnoncer.Add(ANNONCE_DE_LIEU + Assises.DuPalier(palier).Id);
+            if (avant != null && apres != null && !Expeditions.Debloquees(avant) && Expeditions.Debloquees(apres))
+                aAnnoncer.Add(ANNONCE_DES_EXPEDITIONS);
             if (EvenementsDeJeu == null) return;
             var evenements = Evenements.Entre(avant, apres, automatique);
             if (evenements.Count > 0) EvenementsDeJeu.Invoke(evenements);
