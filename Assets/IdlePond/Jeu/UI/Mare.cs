@@ -187,7 +187,7 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(carte.Detail, atteinte && niveau > 0);
                 PoserLePortrait(carte, atteinte && niveau > 0 ? portraitDe?.Invoke(espece.Id) : null);
                 Elements.Montrer(carte.Indice, !(atteinte && niveau > 0));
-                carte.Expedition.Rafraichir(etat, atteinte && niveau > 0);
+                Elements.Marquer(carte.Racine, "avec-expedition", carte.Expedition.Rafraichir(etat, atteinte && niveau > 0));
                 if (!atteinte)
                 {
                     Elements.Poser(carte.Nom, E.INCONNU);

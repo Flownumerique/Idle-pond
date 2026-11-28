@@ -1698,9 +1698,16 @@
 
 
 /* ─── Les expéditions (spec du 2026-11-27) ──────────────────────────────────────────
- * Sous la fiche d'une tribu convaincue, accrochée à elle : où partir, ce qu'on rapporte. */
+ * Sous la fiche d'une tribu convaincue, accrochée à elle : où partir, ce qu'on rapporte.
+ * La fiche qu'un bloc suit perd sa marge du bas et ses coins du bas (`avec-expedition`). */
+.rangee-espece.avec-expedition {
+    margin-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
 .expedition-de-tribu {
-    margin: -12px 0 20px 0;
+    margin: 0 0 20px 0;
     padding: 18px 26px 22px 26px;
     border-radius: 0 0 36px 36px;
     background-color: var(--couleur-bord);

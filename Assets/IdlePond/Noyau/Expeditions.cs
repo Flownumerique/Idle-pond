@@ -21,26 +21,32 @@ namespace IdlePond.Noyau
         /// Un lieu est ouvert quand son premier palier est creusé.
         public static bool LieuOuvert(EtatJeu etat, Assise lieu) => lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts;
 
-        /// Le lieu de la tribu et celui juste avant lui, ouverts, dans l'ordre des rangs.
-        public static IReadOnlyList<Assise> LieuxCompatibles(EtatJeu etat, Espece espece)
+        /// Le lieu de la tribu et celui juste avant lui, ouverts ou non, dans l'ordre des rangs :
+        /// tout ce qu'elle pourra un jour viser. L'écran construit ses boutons d'après cette liste.
+        public static IReadOnlyList<Assise> LieuxDeLaTribu(Espece espece)
         {
             var chezElle = Assises.ParId(espece.Assise);
             return Assises.Toutes
                 .Where(a => a.Rang == chezElle.Rang || a.Rang == chezElle.Rang - 1)
-                .Where(a => LieuOuvert(etat, a))
                 .OrderBy(a => a.Rang)
                 .ToList();
         }
 
+        /// Les lieux de la tribu qui sont ouverts, dans l'ordre des rangs.
+        public static IReadOnlyList<Assise> LieuxCompatibles(EtatJeu etat, Espece espece) =>
+            LieuxDeLaTribu(espece).Where(a => LieuOuvert(etat, a)).ToList();
+
         public static double DureeSecondes(Assise lieu) => Constantes.DUREES_D_EXPEDITION_SECONDES[lieu.Rang - 1];
+
+        /// Les reliques d'expédition de ce lieu que cette tribu peut trouver, tenues ou non.
+        public static IReadOnlyList<Relique> ReliquesPossibles(Espece espece, Assise lieu) =>
+            Reliques.DuLieu(lieu.Id)
+                .Where(r => r.Source == SourceDeRelique.Expedition && r.Tribus.Contains(espece.Id))
+                .ToList();
 
         /// Les reliques d'expédition de ce lieu que cette tribu peut trouver et que le séjour ne tient pas encore.
         public static IReadOnlyList<Relique> ReliquesARapporter(EtatJeu etat, Espece espece, Assise lieu) =>
-            Reliques.DuLieu(lieu.Id)
-                .Where(r => r.Source == SourceDeRelique.Expedition
-                    && r.Tribus.Contains(espece.Id)
-                    && !etat.Cycle.Reliques.Contains(r.Id))
-                .ToList();
+            ReliquesPossibles(espece, lieu).Where(r => !etat.Cycle.Reliques.Contains(r.Id)).ToList();
 
         /// Ce que la tribu rapportera, figé au départ : sa production d'alors, sur la durée, majorée.
         public static Decimal ManaPromis(EtatJeu etat, Espece espece, Assise lieu) =>

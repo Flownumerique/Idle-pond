@@ -35,6 +35,17 @@ namespace IdlePond.Tests
         }
 
         [Test]
+        public void Les_lieux_de_la_tribu_et_ses_reliques_possibles_ne_dependent_pas_de_l_etat()
+        {
+            CollectionAssert.AreEqual(new[] { Noue, Gour }, Expeditions.LieuxDeLaTribu(Chabot).Select(a => a.Id).ToArray());
+            CollectionAssert.AreEqual(new[] { Noue }, Expeditions.LieuxDeLaTribu(Vairon).Select(a => a.Id).ToArray());
+            var possibles = Expeditions.ReliquesPossibles(Chabot, Assises.ParId(Noue)).Select(r => r.Id).ToArray();
+            CollectionAssert.Contains(possibles, "relique-noue-2");
+            CollectionAssert.DoesNotContain(possibles, "relique-noue-exploit");
+            CollectionAssert.IsEmpty(Expeditions.ReliquesPossibles(Vairon, Assises.ParId(Gour)));
+        }
+
+        [Test]
         public void Partir_fige_le_mana_promis_et_la_duree()
         {
             var avant = EtatDeTravail.Creer();

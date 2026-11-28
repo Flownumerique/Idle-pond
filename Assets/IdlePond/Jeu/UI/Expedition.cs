@@ -20,6 +20,12 @@ namespace IdlePond.Jeu.UI
     ///
     /// Les boutons et les reliques possibles sont construits une fois, pour tous les lieux
     /// que la tribu pourra un jour viser ; un lieu fermé les cache, il ne les détruit pas.
+    /// Les lieux et les reliques possibles viennent du noyau (`LieuxDeLaTribu`,
+    /// `ReliquesPossibles`) : l'écran ne redit aucune règle, il ne peut pas diverger du départ
+    /// que le réducteur accepte.
+    ///
+    /// Les phrases ne se refont que lorsque ce qu'elles disent change (une seconde du compte à
+    /// rebours, une autre voyageuse, une relique trouvée) : pas une chaîne neuve à chaque tick.
     /// </summary>
     sealed class Expedition
     {
@@ -30,8 +36,22 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement departs;
         readonly VisualElement rapporter;
         readonly List<(Assise Lieu, VisualElement Bouton)> boutons = new List<(Assise, VisualElement)>();
-        readonly List<(Relique Relique, Assise Lieu, VisualElement Puce, Label Nom)> puces =
-            new List<(Relique, Assise, VisualElement, Label)>();
+        readonly List<Puce> puces = new List<Puce>();
+
+        sealed class Puce
+        {
+            public Relique Relique;
+            public Assise Lieu;
+            public VisualElement Racine;
+            public Label Nom;
+            /// Null tant que la puce n'a rien dit ; ensuite, si elle montrait la relique tenue.
+            public bool? Tenue;
+        }
+
+        // Ce que disent les phrases du moment : on ne les refait que si cela change.
+        string assiseDuVoyage;
+        long secondesDuVoyage = -1;
+        string voyageuseAilleurs;
 
         public Expedition(Espece espece, Action<string, string> surDepart)
         {
@@ -44,12 +64,7 @@ namespace IdlePond.Jeu.UI
             ailleurs = Elements.Texte("tu xs expedition-ailleurs");
             Racine.Add(ailleurs);
 
-            // Les lieux qu'elle pourra viser : le sien et celui juste au-dessus (`LieuxCompatibles`).
-            var chezElle = Assises.ParId(espece.Assise);
-            var possibles = Assises.Toutes
-                .Where(a => a.Rang == chezElle.Rang || a.Rang == chezElle.Rang - 1)
-                .OrderBy(a => a.Rang)
-                .ToList();
+            var possibles = Expeditions.LieuxDeLaTribu(espece);
 
             departs = Elements.Conteneur("expedition-departs");
             foreach (var lieu in possibles)
@@ -67,48 +82,69 @@ namespace IdlePond.Jeu.UI
             rapporter = Elements.Conteneur("expedition-reliques");
             rapporter.Add(Elements.Texte("doux xs expedition-reliques-titre", E.PEUT_RAPPORTER));
             foreach (var lieu in possibles)
-                foreach (var relique in Reliques.DuLieu(lieu.Id).Where(r => r.Source == SourceDeRelique.Expedition && r.Tribus.Contains(espece.Id)))
+                foreach (var relique in Expeditions.ReliquesPossibles(espece, lieu))
                 {
-                    var puce = Elements.Conteneur("puce-de-relique", "relique-de-" + espece.Id + "-" + relique.Id);
-                    var nom = Elements.Texte("xs");
-                    puce.Add(nom);
-                    rapporter.Add(puce);
-                    puces.Add((relique, lieu, puce, nom));
+                    var puce = new Puce
+                    {
+                        Relique = relique,
+                        Lieu = lieu,
+                        Racine = Elements.Conteneur("puce-de-relique", "relique-de-" + espece.Id + "-" + relique.Id),
+                        Nom = Elements.Texte("xs"),
+                    };
+                    puce.Racine.Add(puce.Nom);
+                    rapporter.Add(puce.Racine);
+                    puces.Add(puce);
                 }
             Racine.Add(rapporter);
         }
 
         /// `convaincue` : la fiche montre la tribu (atteinte et ralliée) ; sinon rien ici.
-        public void Rafraichir(EtatJeu etat, bool convaincue)
+        /// Rend vrai si le bloc se montre : la fiche au-dessus s'y accroche alors.
+        public bool Rafraichir(EtatJeu etat, bool convaincue)
         {
             var montre = convaincue && Expeditions.Debloquees(etat);
             Elements.Montrer(Racine, montre);
-            if (!montre) return;
+            if (!montre) return false;
 
             var enCours = etat.Cycle.Expedition;
             var elle = enCours != null && enCours.Espece == espece.Id;
             Elements.Montrer(voyage, elle);
             if (elle)
-                Elements.Poser(voyage, Format.Remplir(E.EN_EXPEDITION,
-                    Format.NomDeLAssise(enCours.Assise), Format.Duree(enCours.SecondesRestantes)));
-            Elements.Montrer(ailleurs, enCours != null && !elle);
-            if (enCours != null && !elle)
+            {
+                var secondes = (long)Math.Ceiling(enCours.SecondesRestantes);
+                if (secondes != secondesDuVoyage || enCours.Assise != assiseDuVoyage)
+                {
+                    secondesDuVoyage = secondes;
+                    assiseDuVoyage = enCours.Assise;
+                    Elements.Poser(voyage, Format.Remplir(E.EN_EXPEDITION,
+                        Format.NomDeLAssise(enCours.Assise), Format.Duree(enCours.SecondesRestantes)));
+                }
+            }
+            var ailleursEnVoyage = enCours != null && !elle;
+            Elements.Montrer(ailleurs, ailleursEnVoyage);
+            if (ailleursEnVoyage && enCours.Espece != voyageuseAilleurs)
+            {
+                voyageuseAilleurs = enCours.Espece;
                 Elements.Poser(ailleurs, Format.Remplir(E.UNE_TRIBU_EN_VOYAGE, Format.Capitale(Format.NomDeLEspece(enCours.Espece))));
+            }
 
             Elements.Montrer(departs, enCours == null);
             foreach (var (lieu, bouton) in boutons) Elements.Montrer(bouton, Expeditions.LieuOuvert(etat, lieu));
 
             var uneVisible = false;
-            foreach (var (relique, lieu, puce, nom) in puces)
+            foreach (var puce in puces)
             {
-                var ouvert = Expeditions.LieuOuvert(etat, lieu);
-                Elements.Montrer(puce, ouvert);
+                var ouvert = Expeditions.LieuOuvert(etat, puce.Lieu);
+                Elements.Montrer(puce.Racine, ouvert);
                 uneVisible |= ouvert;
-                var tenue = etat.Cycle.Reliques.Contains(relique.Id);
-                Elements.Poser(nom, tenue ? Format.NomDeLaRelique(relique.Id) : E.RELIQUE_EN_SILHOUETTE);
-                Elements.Marquer(puce, "tenue", tenue);
+                var tenue = etat.Cycle.Reliques.Contains(puce.Relique.Id);
+                if (puce.Tenue == tenue) continue;
+                puce.Tenue = tenue;
+                Elements.Poser(puce.Nom, tenue ? Format.NomDeLaRelique(puce.Relique.Id) : E.RELIQUE_EN_SILHOUETTE);
+                Elements.Marquer(puce.Racine, "tenue", tenue);
             }
             Elements.Montrer(rapporter, uneVisible);
+            return true;
         }
     }
 }
