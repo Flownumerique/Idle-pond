@@ -312,7 +312,7 @@ namespace IdlePond.Jeu.UI
             }
             ficheDeRelique.Add(Elements.Texte("titre tu sm", E.INCONNU));
             // Rien d'un lieu qu'on n'a jamais atteint : pas même d'où elle viendra.
-            if (Assises.ParId(ouverte.Assise).IndexPremierPalier >= profondeur)
+            if (!Expeditions.LieuAtteint(etat, Assises.ParId(ouverte.Assise)))
             {
                 ficheDeRelique.Add(Elements.Texte("tu xs", E.RELIQUE_LIEU_INCONNU));
                 return;

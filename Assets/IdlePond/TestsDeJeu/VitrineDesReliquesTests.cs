@@ -138,6 +138,23 @@ namespace IdlePond.TestsDeJeu
                 Assert.That(texte, Does.Not.Contain(Format.NomDeLEspece(espece)));
         }
 
+        [UnityTest]
+        public IEnumerator Une_relique_d_exploit_manquante_d_un_lieu_atteint_dit_sa_condition()
+        {
+            yield return OuvrirLeJournal(LaNoue());
+
+            var niche = arbre.Q("niche-relique-noue-exploit");
+            yield return Amener(niche);
+            yield return Doigt.Toucher(niche);
+            yield return null;
+            var texte = TexteDe(arbre.Q("vitrine-fiche"));
+            var condition = Format.Remplir(E.RELIQUE_D_EXPLOIT_CONDITION, Format.DuLieu(Reliques.ParId("relique-noue-exploit").Assise),
+                Constantes.SEUIL_DU_DRAPEAU_PERMANENT);
+            Assert.That(texte, Does.Contain(condition));
+            Assert.That(texte, Does.Contain(E.INCONNU));
+            Assert.That(texte, Does.Not.Contain(E.RELIQUE_LIEU_INCONNU));
+        }
+
         /// Tous les textes d'un conteneur, bout à bout.
         static string TexteDe(VisualElement racine) =>
             string.Join("\n", racine.Query<Label>().ToList().Select(l => l.text));

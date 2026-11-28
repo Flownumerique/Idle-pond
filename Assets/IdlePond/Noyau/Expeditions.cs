@@ -21,6 +21,11 @@ namespace IdlePond.Noyau
         /// Un lieu est ouvert quand son premier palier est creusé.
         public static bool LieuOuvert(EtatJeu etat, Assise lieu) => lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts;
 
+        /// Un lieu est atteint quand son premier palier a été creusé, dans ce cycle ou un précédent :
+        /// la vitrine des reliques ne garde plus le secret d'un lieu atteint une fois.
+        public static bool LieuAtteint(EtatJeu etat, Assise lieu) =>
+            lieu.IndexPremierPalier < Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts);
+
         /// Le lieu de la tribu et celui juste avant lui, ouverts ou non, dans l'ordre des rangs :
         /// tout ce qu'elle pourra un jour viser. L'écran construit ses boutons d'après cette liste.
         public static IReadOnlyList<Assise> LieuxDeLaTribu(Espece espece)

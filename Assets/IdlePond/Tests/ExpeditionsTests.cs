@@ -106,6 +106,25 @@ namespace IdlePond.Tests
         }
 
         [Test]
+        public void Un_lieu_est_atteint_ici_ou_dans_une_vie_passee()
+        {
+            var etat = EtatDeTravail.Creer();
+            var gour = Assises.Toutes[1];
+            var auDebut = etat with
+            {
+                Cycle = etat.Cycle with { PaliersOuverts = 1 },
+                Permanent = etat.Permanent with { ProfondeurMaxAtteinte = 0 },
+            };
+            Assert.IsTrue(Expeditions.LieuAtteint(auDebut, Assises.Toutes[0]));
+            Assert.IsFalse(Expeditions.LieuAtteint(auDebut, gour));
+            var ici = auDebut with { Cycle = auDebut.Cycle with { PaliersOuverts = gour.IndexPremierPalier + 1 } };
+            Assert.IsTrue(Expeditions.LieuAtteint(ici, gour));
+            var avant = auDebut with { Permanent = auDebut.Permanent with { ProfondeurMaxAtteinte = gour.IndexPremierPalier + 1 } };
+            Assert.IsTrue(Expeditions.LieuAtteint(avant, gour), "atteint dans une vie passée");
+            Assert.IsFalse(Expeditions.LieuOuvert(avant, gour), "mais pas ouvert dans celle-ci");
+        }
+
+        [Test]
         public void Les_departs_refuses_rendent_le_meme_etat()
         {
             var etat = EtatDeTravail.Creer();
