@@ -372,7 +372,7 @@ Hors économie et hors contenu des lieux. Elles peuvent avancer en parallèle de
 
 | Fonctionnalité | Ce que c'est | Dépend de |
 |---|---|---|
-| **Expéditions** (décidé 2026-11-18) | Une espèce convaincue part explorer un palier déjà ouvert pendant l'absence et cesse de produire le temps du voyage ; elle rapporte du récit et des points d'arbre, jamais de mana. À calculer en un seul pas | Le récit dans l'état ; la règle d'absence (chantier 2) |
+| **Expéditions** (décidé 2026-11-18) | Faites sur la branche `expeditions` (2026-11-28), reliques et exploits compris : une tribu convaincue part pour un lieu ouvert, rapporte du mana et peut-être une relique ; le simulateur les joue, mesure au Finding 13. Valeurs [P] à régler avec l'auteur, tableau en main | Le récit dans l'état ; la règle d'absence (chantier 2) |
 | **Le récit dans l'état** (BACKEND lot 3) | Les chapitres, le relais qui ouvre `Dialogue`, la pierre trouvée, l'esprit venu ; le journal qui raconte, séparé de la bibliothèque qui inventorie | — |
 | **La bibliothèque / le bestiaire** | **Fait le 2026-11-24** pour les six tribus (silhouette puis fiche, représentant, texte) et le détail des succès. Reste : la faune d'ambiance rencontrée, les textes des égarés, le second bestiaire (ce qu'il libère, GDD §6.8) | Le récit dans l'état ; la faune d'ambiance |
 | **La fin** (BACKEND lot 5, D3 et D6) | La pierre : offrandes de mana jusqu'à la contenance, qui font avancer les actes VII à IX ; décider l'après-acte IX | Le lieu VI |

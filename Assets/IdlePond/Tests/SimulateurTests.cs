@@ -70,6 +70,25 @@ namespace IdlePond.Tests
 
         /* ─── describe('simulateur') ────────────────────────────────────────────── */
 
+        [Test, Description("par défaut, le simulateur ne part jamais en expédition")]
+        public void Par_defaut_le_simulateur_ne_part_jamais()
+        {
+            // Les reliques d'exploit tombent d'elles-mêmes en jeu simulé : seules celles
+            // d'expédition prouvent un départ. La parité (parties.json) fait le reste.
+            var resultat = Simuler(3);
+            Assert.That(resultat.Etat.Permanent.ReliquesTrouvees
+                .Where(id => Reliques.ParId(id).Source == SourceDeRelique.Expedition), Is.Empty);
+        }
+
+        [Test, Description("avec la politique d'expédition, il rapporte des reliques")]
+        public void Avec_la_politique_il_rapporte_des_reliques()
+        {
+            var resultat = Simuler(6, POLITIQUE_PAR_DEFAUT with { PartirEnExpedition = true });
+            Assert.That(resultat.Etat.Permanent.ReliquesTrouvees
+                .Where(id => Reliques.ParId(id).Source == SourceDeRelique.Expedition), Is.Not.Empty);
+        }
+
+
         [Test, Description("une partie sans UI atteint la renaissance 2 en headless")]
         public void Une_partie_sans_UI_atteint_la_renaissance_2_en_headless()
         {

@@ -74,7 +74,11 @@ namespace IdlePond.Simulateur
         // Au-dessus, chaque seconde ACTIVE porte autant de touchers — le premier pas de
         // chaque relevé, jamais l'absence —, et les achats comptent ce qu'ils ajoutent au
         // toucher. Au plus `TOUCHERS_PAR_SECONDE_AU_PLUS`, la borne du jeu. Pour la MESURE.
-        double ToucherParSeconde = 0);
+        double ToucherParSeconde = 0,
+        // Les expéditions (spec 2026-11-27). Faux, c'est la politique historique : aucune tribu ne
+        // part, et c'est ce que la parité fige. Vrai, à chaque relevé, après les achats, la tribu
+        // que `ExpeditionAuMieux` désigne part. Pour la MESURE, pas pour le jeu.
+        bool PartirEnExpedition = false);
 
     /// Les quatre achats du noyau v1.0, chacun avec son coût et la production qu'il ajoute.
     public enum TypeDAchat { Creuser, Grandir, Debloquer, Niveau }
@@ -113,6 +117,31 @@ namespace IdlePond.Simulateur
             Pas: 60,
             FractionDeSaturationPourRenaitre: 0.95,
             DureeMaxParCycleSecondes: 4000 * 3600);
+
+        /// <summary>
+        /// Où et qui envoyer : parmi les tribus convaincues (débloquées, niveau 1 au moins) hors
+        /// voyage qui ont au moins une relique à rapporter dans un lieu compatible, la MOINS
+        /// productive — celle dont l'absence coûte le moins —, vers le lieu compatible le plus
+        /// profond qui a des candidates. Null s'il n'y en a pas, ou si une expédition est déjà
+        /// en cours (une seule à la fois).
+        /// </summary>
+        public static (string Espece, string Assise)? ExpeditionAuMieux(EtatJeu etat)
+        {
+            if (etat.Cycle.Expedition != null || !Expeditions.Debloquees(etat)) return null;
+            (Espece Espece, Assise Lieu, Decimal Production)? choix = null;
+            foreach (var espece in Especes.Toutes)
+            {
+                if (!etat.Cycle.Especes.TryGetValue(espece.Id, out var vivante) || !vivante.Debloquee || vivante.Niveau == 0) continue;
+                var lieu = Expeditions.LieuxCompatibles(etat, espece)
+                    .Where(l => Expeditions.ReliquesARapporter(etat, espece, l).Count > 0)
+                    .OrderByDescending(l => l.Rang)
+                    .FirstOrDefault();
+                if (lieu == null) continue;
+                var production = Economie.ProductionDeLEspece(etat, espece);
+                if (choix == null || production.Lt(choix.Value.Production)) choix = (espece, lieu, production);
+            }
+            return choix == null ? null : (choix.Value.Espece.Id, choix.Value.Lieu.Id);
+        }
 
         /// <summary>
         /// Les achats ouverts, avec leur gain marginal — la production par seconde
@@ -513,6 +542,8 @@ namespace IdlePond.Simulateur
             EtatJeu Relever(EtatJeu e)
             {
                 var releve = Depenser(e, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde);
+                if (politique.PartirEnExpedition && ExpeditionAuMieux(releve) is var (especeId, lieuId))
+                    releve = Reducteur.PartirEnExpedition(releve, especeId, lieuId);
                 if (!DoitRenaitre(releve, politique)) return releve;
                 var rene = (politique.AcheterLesAmeliorations ?? AcheterAuMieux)(Renaissance.Renaitre(releve));
                 return Depenser(rene, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde);
@@ -563,6 +594,8 @@ namespace IdlePond.Simulateur
                 {
                     // ── Un relevé : le joueur est là ────────────────────────────────────
                     etat = Depenser(etat, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde);
+                    if (politique.PartirEnExpedition && ExpeditionAuMieux(etat) is var (especeId, lieuId))
+                        etat = Reducteur.PartirEnExpedition(etat, especeId, lieuId);
                     observer?.Invoke(etat);
                     if (DoitRenaitre(etat, politique)) break;
                     if (etat.Cycle.DureeSecondes >= politique.DureeMaxParCycleSecondes)

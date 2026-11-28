@@ -412,6 +412,41 @@ absence », vaut de nouveau quelque chose : à redéfinir avec cette règle.
 
 ---
 
+## Finding 13 — les expéditions mesurées (2026-11-28)
+
+**Le contexte.** Les expéditions et les reliques sont construites (branche `expeditions`) : une
+tribu convaincue part pour un lieu ouvert, rapporte du mana et peut-être une relique ; l'exploit
+d'un lieu en donne une autre. Toutes les valeurs [P] — durées, chances, part de mana, bonus des
+reliques — sont des **graines non réglées** : elles seront fixées avec l'auteur, ce tableau en main.
+Le simulateur sait jouer les expéditions (`Politique.PartirEnExpedition`, désactivée par défaut :
+la parité ne bouge pas) : à chaque relevé, après les achats, il envoie la tribu la moins productive
+qui a une relique à rapporter, vers le lieu le plus profond qui en a.
+
+**Mesure** (`MesureDesExpeditionsTests`, graine 7, monde entier, sans toucher, quinze vies). La
+base « sans » contient déjà les reliques d'exploit, qui tombent d'elles-mêmes en jeu simulé ; seul
+l'écart tient aux expéditions. Reliques : total / dont d'expédition (sur 6 / 4).
+
+| Profil | Quinze vies sans | Quinze vies avec | Présence sans / avec | Reliques sans | Reliques avec |
+|---|---|---|---|---|---|
+| Présence continue | 3,83 jours | 3,83 jours | 92,0 h / 92,0 h | 2 / 0 | 6 / 4 |
+| Toutes les heures (5 min, puis 1 h) | 7,54 jours | 7,54 jours | 13,9 h / 13,9 h | 2 / 0 | 6 / 4 |
+| Quatre fois par jour (10 min, puis 6 h) | 12,85 jours | 12,85 jours | 8,3 h / 8,3 h | 2 / 0 | 6 / 4 |
+| Deux fois par jour (10 min, puis 12 h) | 19,26 jours | 19,26 jours | 6,3 h / 6,3 h | 2 / 0 | 4 / 2 |
+| Une fois par jour (15 min, puis 24 h) | 31,32 jours | 31,32 jours | 7,8 h / 7,8 h | 2 / 0 | 5 / 3 |
+
+**Ce que dit le tableau.** Avec ces graines, les expéditions ne changent pas le rythme : les quinze
+vies durent exactement autant, au centième de jour. Elles rapportent des reliques (jusqu'aux quatre
+d'expédition), pas de la vitesse. Cause non établie : peut-être des reliques trouvées trop tard
+dans la vie, ou des bonus trop faibles pour déplacer le séjour que la mesure sait voir.
+
+**Ce qui reste.** Régler les [P] avec l'auteur : durées et chances (aux rythmes lents, deux fois
+par jour ne rapporte que deux reliques d'expédition, une fois par jour trois), part de mana et
+bonus des reliques (aujourd'hui sans effet mesurable sur la durée). Le simulateur ne part qu'à la
+présence, jamais en s'en allant : un joueur qui lance une expédition avant de quitter n'est pas
+mesuré autrement.
+
+---
+
 ## Journal des références de parité
 
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
