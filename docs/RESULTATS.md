@@ -422,28 +422,44 @@ Le simulateur sait jouer les expéditions (`Politique.PartirEnExpedition`, désa
 la parité ne bouge pas) : à chaque relevé, après les achats, il envoie la tribu la moins productive
 qui a une relique à rapporter, vers le lieu le plus profond qui en a.
 
-**Mesure** (`MesureDesExpeditionsTests`, graine 7, monde entier, sans toucher, quinze vies). La
-base « sans » contient déjà les reliques d'exploit, qui tombent d'elles-mêmes en jeu simulé ; seul
-l'écart tient aux expéditions. Reliques : total / dont d'expédition (sur 6 / 4).
+**Pourquoi les jours ne peuvent pas bouger.** `Simulateur.DoitRenaitre` demande `EstBloque` ET un
+acquis de séjour d'au moins 0,95·A∞. Le séjour suit A∞ + (A − A∞)·exp(−séjour/τ), où le séjour est du
+temps seul et τ ne dépend que de `TAU_SEJOUR_HEURES`, de `CroissanceDuSejourParPalier^ProfondeurMaxAtteinte`
+et de l'amélioration de séjour. La production ne décide que de l'instant où `EstBloque` tient pour la
+première fois, bien avant les 95 % : la longueur d'un cycle est τ·ln(20) quoi que fasse la production.
+Un bonus de relique ne peut donc déplacer le calendrier que par `ProfondeurMaxAtteinte` (donc τ).
 
-| Profil | Quinze vies sans | Quinze vies avec | Présence sans / avec | Reliques sans | Reliques avec |
-|---|---|---|---|---|---|
-| Présence continue | 3,83 jours | 3,83 jours | 92,0 h / 92,0 h | 2 / 0 | 6 / 4 |
-| Toutes les heures (5 min, puis 1 h) | 7,54 jours | 7,54 jours | 13,9 h / 13,9 h | 2 / 0 | 6 / 4 |
-| Quatre fois par jour (10 min, puis 6 h) | 12,85 jours | 12,85 jours | 8,3 h / 8,3 h | 2 / 0 | 6 / 4 |
-| Deux fois par jour (10 min, puis 12 h) | 19,26 jours | 19,26 jours | 6,3 h / 6,3 h | 2 / 0 | 4 / 2 |
-| Une fois par jour (15 min, puis 24 h) | 31,32 jours | 31,32 jours | 7,8 h / 7,8 h | 2 / 0 | 5 / 3 |
+**Mesure** (`MesureDesExpeditionsTests`, graine 7, monde entier, sans toucher, quinze vies, avec et
+sans expéditions : « sans / avec »). La base « sans » contient déjà les reliques d'exploit, qui
+tombent d'elles-mêmes en jeu simulé ; seul l'écart tient aux expéditions. Reliques : total (dont
+d'expédition), sur 6 (4). Production et Souffle en log10 ; paliers et pic : moyenne des quinze cycles
+de la télémétrie. « Premier bloqué » : heure de cycle où `EstBloque` tient d'abord, moyenne ; relevé
+seulement en présence continue.
 
-**Ce que dit le tableau.** Avec ces graines, les expéditions ne changent pas le rythme : les quinze
-vies durent exactement autant, au centième de jour. Elles rapportent des reliques (jusqu'aux quatre
-d'expédition), pas de la vitesse. Cause non établie : peut-être des reliques trouvées trop tard
-dans la vie, ou des bonus trop faibles pour déplacer le séjour que la mesure sait voir.
+| Profil | Jours | Présence (h) | Reliques | Paliers ouverts | Profondeur max | Pic de production | Souffle gagné total | Premier « bloqué » (h) |
+|---|---|---|---|---|---|---|---|---|
+| Présence continue | 3,83 / 3,83 | 92,0 / 92,0 | 2 (0) / 6 (4) | 40,6 / 40,6 | 62 / 62 | 112,40 / 112,31 | 136,98 / 136,95 | 0,07 / 0,09 |
+| Toutes les heures (5 min, puis 1 h) | 7,54 / 7,54 | 13,9 / 13,9 | 2 (0) / 6 (4) | 40,8 / 40,8 | 62 / 62 | 112,64 / 112,73 | 137,42 / 137,57 | — |
+| Quatre fois par jour (10 min, puis 6 h) | 12,85 / 12,85 | 8,3 / 8,3 | 2 (0) / 6 (4) | 41,0 / 41,0 | 62 / 62 | 111,53 / 111,53 | 136,80 / 136,81 | — |
+| Deux fois par jour (10 min, puis 12 h) | 19,26 / 19,26 | 6,3 / 6,3 | 2 (0) / 4 (2) | 41,0 / 41,0 | 62 / 62 | 111,36 / 111,37 | 136,52 / 136,53 | — |
+| Une fois par jour (15 min, puis 24 h) | 31,32 / 31,32 | 7,8 / 7,8 | 2 (0) / 5 (3) | 41,0 / 41,0 | 62 / 62 | 112,28 / 112,28 | 137,12 / 137,12 | — |
 
-**Ce qui reste.** Régler les [P] avec l'auteur : durées et chances (aux rythmes lents, deux fois
-par jour ne rapporte que deux reliques d'expédition, une fois par jour trois), part de mana et
-bonus des reliques (aujourd'hui sans effet mesurable sur la durée). Le simulateur ne part qu'à la
-présence, jamais en s'en allant : un joueur qui lance une expédition avant de quitter n'est pas
-mesuré autrement.
+**Ce que dit le tableau.** Les jours identiques ne disent pas « les reliques n'ont aucun effet » : ils
+disent que la durée est insensible à la production. Les colonnes de production, elles, bougent, mais
+peu : de l'ordre du centième de log10 à ±0,15 sur le pic et le Souffle, dans les deux sens (en présence
+continue, une tribu absente cesse de produire et le pic baisse de 0,09 ; aux rythmes espacés ou
+horaires, les reliques gagnées font monter ou stagner). Les paliers ouverts et la profondeur (62
+partout, le monde entier est creusé) ne bougent pas : aucun levier de calendrier ne passe par là.
+
+**Ce que ce tableau mesure, et non.** Il ne peut PAS garder la durée de la partie contre les bonus de
+relique : celle-ci est fixée par τ. Il mesure l'effet des reliques sur la production et le Souffle, et
+combien de reliques chaque rythme rapporte. Le but « ne pas raccourcir la partie » tient par
+construction tant que les reliques n'agissent pas sur τ ou sur la profondeur.
+
+**Ce qui reste.** Régler les [P] avec l'auteur, ce tableau en main : durées et chances (aux rythmes
+lents, deux fois par jour ne rapporte que deux reliques d'expédition, une fois par jour trois), part
+de mana et bonus des reliques (effet sur la production et le Souffle : faible, de l'ordre de 0,1 en
+log10). Le simulateur ne part qu'à la présence, jamais en s'en allant.
 
 ---
 

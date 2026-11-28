@@ -88,7 +88,6 @@ namespace IdlePond.Tests
                 .Where(id => Reliques.ParId(id).Source == SourceDeRelique.Expedition), Is.Not.Empty);
         }
 
-
         [Test, Description("une partie sans UI atteint la renaissance 2 en headless")]
         public void Une_partie_sans_UI_atteint_la_renaissance_2_en_headless()
         {

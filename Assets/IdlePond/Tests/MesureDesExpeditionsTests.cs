@@ -36,19 +36,37 @@ namespace IdlePond.Tests
 
         static string F(double x, string format = "F1") => x.ToString(format, CultureInfo.InvariantCulture);
 
-        /// (jours de calendrier, heures de présence, vies finies, reliques d'expédition, reliques au total)
-        static (double Jours, double Presence, int Vies, int Expedition, int Total) Jouer(
-            (string Nom, double MinutesPresent, double HeuresAbsent) profil, bool expeditions)
+        /// Ce qu'une vie jouée laisse : le calendrier, la présence, et ce que la télémétrie des cycles
+        /// sait de la production. La durée d'un cycle ne dépend pas de la production (elle suit τ,
+        /// donc la profondeur) : les colonnes de production sont celles qui voient les reliques.
+        record Vies(double Jours, double Presence, int Finies, int Expedition, int Total,
+            double PaliersMoyens, int Profondeur, double ProductionPicMoyenneLog10, double SouffleTotalLog10,
+            double? BloqueMoyenHeures);
+
+        static Vies Jouer((string Nom, double MinutesPresent, double HeuresAbsent) profil, bool expeditions)
         {
             var politique = POLITIQUE_PAR_DEFAUT with { PartirEnExpedition = expeditions };
             EtatJeu etat;
             double calendrier, presence;
+            double? bloque = null;
             if (profil.MinutesPresent == 0)
             {
-                var r = Simuler(VIES, politique, GRAINE);
+                // Seule la présence continue voit à quel instant `EstBloque` tient pour la première
+                // fois dans chaque cycle : le relevé d'un pas, sans trou.
+                var premiers = new System.Collections.Generic.List<double>();
+                var dernierCycle = -1;
+                var r = Simuler(VIES, politique, GRAINE, e =>
+                {
+                    var cycle = e.Permanent.NombreDeRenaissances;
+                    if (cycle != dernierCycle) { dernierCycle = cycle; premiers.Add(double.NaN); }
+                    if (double.IsNaN(premiers[premiers.Count - 1]) && Economie.EstBloque(e))
+                        premiers[premiers.Count - 1] = e.Cycle.DureeSecondes / 3600;
+                });
                 etat = r.Etat;
                 calendrier = r.SecondesEcoulees / 3600;
                 presence = r.SecondesActives / 3600;
+                var valides = premiers.Where(x => !double.IsNaN(x)).ToList();
+                if (valides.Count > 0) bloque = valides.Average();
             }
             else
             {
@@ -64,8 +82,14 @@ namespace IdlePond.Tests
                 }
             }
             var trouvees = etat.Permanent.ReliquesTrouvees;
-            return (calendrier / 24, presence, etat.Permanent.NombreDeRenaissances,
-                trouvees.Count(id => Reliques.ParId(id).Source == SourceDeRelique.Expedition), trouvees.Count);
+            var cycles = etat.Telemetrie.Cycles;
+            var souffle = cycles.Aggregate(Decimal.Zero, (somme, c) => somme.Add(c.SouffleGagne));
+            return new Vies(calendrier / 24, presence, etat.Permanent.NombreDeRenaissances,
+                trouvees.Count(id => Reliques.ParId(id).Source == SourceDeRelique.Expedition), trouvees.Count,
+                cycles.Count == 0 ? 0 : cycles.Average(c => (double)c.PaliersOuverts),
+                etat.Permanent.ProfondeurMaxAtteinte,
+                cycles.Count == 0 ? 0 : cycles.Average(c => c.ProductionPicParSeconde.Log10()),
+                souffle.Log10(), bloque);
         }
 
         [Test]
@@ -76,16 +100,18 @@ namespace IdlePond.Tests
             texte.AppendLine();
             texte.AppendLine("« Sans » inclut les reliques d'exploit, qui tombent d'elles-mêmes en jeu simulé. Reliques : trouvées au total / dont d'expédition (sur " +
                              $"{Reliques.Toutes.Count} / {Reliques.Toutes.Count(r => r.Source == SourceDeRelique.Expedition)}).");
+            texte.AppendLine("La durée d'un cycle ne dépend pas de la production : les jours ne peuvent bouger que par la profondeur (τ). Les colonnes de production (log10) sont celles qui voient les reliques.");
             texte.AppendLine();
-            texte.AppendLine("| Profil | Jours sans | Jours avec | Écart | Présence sans (h) | Présence avec (h) | Vies finies (sans / avec) | Reliques sans | Reliques avec |");
+            texte.AppendLine("| Profil | Jours sans / avec | Présence (h) sans / avec | Reliques sans / avec | Paliers ouverts moyens sans / avec | Profondeur max sans / avec | Pic de production moyen (log10) sans / avec | Souffle gagné total (log10) sans / avec | Premier « bloqué » moyen (h) sans / avec |");
             texte.AppendLine("|---|---|---|---|---|---|---|---|---|");
             foreach (var profil in PROFILS)
             {
-                var sans = Jouer(profil, false);
-                var avec = Jouer(profil, true);
-                var ecart = sans.Jours > 0 ? (avec.Jours - sans.Jours) / sans.Jours * 100 : 0;
-                texte.AppendLine($"| {profil.Nom} | {F(sans.Jours, "F2")} | {F(avec.Jours, "F2")} | {(ecart >= 0 ? "+" : "")}{F(ecart, "F2")} % | {F(sans.Presence)} | {F(avec.Presence)} | " +
-                                 $"{sans.Vies} / {avec.Vies} | {sans.Total} / {sans.Expedition} | {avec.Total} / {avec.Expedition} |");
+                var s = Jouer(profil, false);
+                var a = Jouer(profil, true);
+                string B(double? x) => x == null ? "—" : F(x.Value, "F2");
+                texte.AppendLine($"| {profil.Nom} | {F(s.Jours, "F2")} / {F(a.Jours, "F2")} | {F(s.Presence)} / {F(a.Presence)} | " +
+                                 $"{s.Total} ({s.Expedition}) / {a.Total} ({a.Expedition}) | {F(s.PaliersMoyens)} / {F(a.PaliersMoyens)} | {s.Profondeur} / {a.Profondeur} | " +
+                                 $"{F(s.ProductionPicMoyenneLog10, "F2")} / {F(a.ProductionPicMoyenneLog10, "F2")} | {F(s.SouffleTotalLog10, "F2")} / {F(a.SouffleTotalLog10, "F2")} | {B(s.BloqueMoyenHeures)} / {B(a.BloqueMoyenHeures)} |");
             }
 
             var dossier = Path.GetFullPath(Path.Combine("Logs", "mesures"));
