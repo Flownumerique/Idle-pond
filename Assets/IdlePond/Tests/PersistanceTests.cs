@@ -74,6 +74,20 @@ namespace IdlePond.Tests
             Assert.That(retour.Permanent.ReliquesTrouvees, Is.EqualTo(new[] { "relique-gour-1", "relique-noue-1" }));
         }
 
+        [Test, Description("une expédition vers une espèce ou un lieu inconnus est une expédition absente")]
+        public void Une_expedition_inconnue_se_charge_absente()
+        {
+            foreach (var (espece, lieu) in new[] { ("brochet-fantome", "gour"), ("chabot", "lieu-fantome") })
+            {
+                var etat = Reducteur.EtatInitial(1);
+                etat = etat with { Cycle = etat.Cycle with { Expedition = new EtatExpedition(espece, lieu, 600, Decimal.Parse("1e3")) } };
+                var retour = Persistance.Deserialiser(Persistance.Serialiser(etat), Reducteur.EtatInitial(0));
+                Assert.That(retour.Cycle.Expedition, Is.Null, espece + " → " + lieu);
+                // Et le pas suivant ne lève pas.
+                Assert.DoesNotThrow(() => Reducteur.Tick(retour, 3600));
+            }
+        }
+
         [Test, Description("une save d’avant les expéditions se charge sans expédition ni relique")]
         public void Une_save_d_avant_les_expeditions_se_charge_sans_rien()
         {

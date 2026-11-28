@@ -53,19 +53,23 @@ namespace IdlePond.Jeu
         IReadOnlyList<string> Succes,
         double SecondesDeSejour = 0,
         double PlafondSecondes = 0,
-        IReadOnlyList<RetourDExpedition> Expeditions = null)
+        IReadOnlyList<RetourDExpedition> Expeditions = null,
+        IReadOnlyList<string> Exploits = null)
     {
-        /// L'absence a dépassé le plafond hors ligne : le reste n'a pas compté.
         /// Les tribus rentrées d'expédition pendant l'absence. Jamais null.
         public IReadOnlyList<RetourDExpedition> Expeditions { get; init; } = Expeditions ?? new RetourDExpedition[0];
 
+        /// Les reliques d'exploit tombées pendant l'absence. Jamais null.
+        public IReadOnlyList<string> Exploits { get; init; } = Exploits ?? new string[0];
+
+        /// L'absence a dépassé le plafond hors ligne : le reste n'a pas compté.
         public bool Plafonnee => SecondesAbsentes > SecondesCreditees + 1;
 
         /// Les tranches de l'absence jusqu'au plafond, et ce que celle-ci en a rempli.
         public IReadOnlyList<TrancheDAbsence> Tranches => TrancheDAbsence.Jusqua(PlafondSecondes, SecondesCreditees);
 
         public static RapportDeRetour Entre(EtatJeu avant, EtatJeu apres, double secondesAbsentes, double secondesCreditees,
-            IReadOnlyList<string> succes, IReadOnlyList<RetourDExpedition> expeditions = null)
+            IReadOnlyList<string> succes, IReadOnlyList<RetourDExpedition> expeditions = null, IReadOnlyList<string> exploits = null)
         {
             var gagne = apres.Cycle.ManaCourant.Sub(avant.Cycle.ManaCourant);
             var contenance = Economie.Contenance(apres).Sub(Economie.Contenance(avant));
@@ -82,7 +86,8 @@ namespace IdlePond.Jeu
                 Succes: succes ?? new string[0],
                 SecondesDeSejour: Reducteur.SejourDUneAbsence(secondesCreditees),
                 PlafondSecondes: HorsLigne.CapHorsLigneCourantHeures(avant) * 3600,
-                Expeditions: expeditions);
+                Expeditions: expeditions,
+                Exploits: exploits);
         }
     }
 
@@ -327,11 +332,17 @@ namespace IdlePond.Jeu
             Rapport = Retour == null
                 ? null
                 : RapportDeRetour.Entre(avant, Etat, secondesAbsentes, credit.SecondesCreditees, credit.Declenches,
-                    credit.Retours);
-            // Les retours d'expédition de l'absence se racontent sur la carte de retour, pas en
-            // annonces ; les reliques d'exploit, elles, s'annoncent.
-            if (credit.Exploits != null)
-                foreach (var relique in credit.Exploits) aAnnoncer.Add(ANNONCE_D_EXPLOIT + relique);
+                    credit.Retours, credit.Exploits);
+            // Les retours d'expédition et les reliques d'exploit de l'absence se racontent sur la
+            // carte de retour. Une absence trop brève pour la carte n'en a pas : ils s'annoncent
+            // alors comme au présent, plutôt que de se perdre.
+            if (Rapport == null)
+            {
+                if (credit.Retours != null)
+                    foreach (var retour in credit.Retours) aAnnoncer.Add(AnnonceDeRetour(retour));
+                if (credit.Exploits != null)
+                    foreach (var relique in credit.Exploits) aAnnoncer.Add(ANNONCE_D_EXPLOIT + relique);
+            }
             // Un succès tombé pendant l'absence s'annonce au retour, comme les autres.
             if (credit.Declenches != null && credit.Declenches.Count > 0)
             {

@@ -177,12 +177,16 @@ namespace IdlePond.Jeu
                 : repli;
 
         /// Une expédition illisible ou incomplète est une expédition absente : mieux vaut
-        /// la perdre que d'en inventer une.
+        /// la perdre que d'en inventer une. De même pour une tribu ou un lieu que ce jeu ne
+        /// connaît pas, ou un lieu sans durée ni chance d'expédition : l'arrivée lèverait à chaque pas.
         static EtatExpedition LireExpedition(JToken t)
         {
             if (!(t is JObject o)) return null;
             if (o["espece"]?.Type != JTokenType.String || o["lieu"]?.Type != JTokenType.String) return null;
             if (!TenterNombre(o["secondesRestantes"], out var secondes)) return null;
+            var lieu = Assises.ParId((string)o["lieu"]);
+            if (Especes.ParId((string)o["espece"]) == null || lieu == null) return null;
+            if (lieu.Rang < 1 || lieu.Rang > Math.Min(Constantes.DUREES_D_EXPEDITION_SECONDES.Count, Constantes.CHANCES_DE_RELIQUE.Count)) return null;
             return new EtatExpedition((string)o["espece"], (string)o["lieu"], secondes,
                 DeserialiserDecimal(o["manaPromis"], Decimal.Zero));
         }
@@ -241,7 +245,7 @@ namespace IdlePond.Jeu
                     ["niveauDuHeros"] = c.NiveauDuHeros,
                     ["bonus"] = bonus,
                     ["creuxDemandes"] = c.CreuxDemandes,
-                    // Absente quand aucune expédition n'est en route.
+                    // Null quand aucune expédition n'est en route.
                     ["expedition"] = c.Expedition == null ? null : new JObject
                     {
                         ["espece"] = c.Expedition.Espece,

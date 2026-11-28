@@ -31,6 +31,7 @@ namespace IdlePond.Jeu.UI
         readonly Label descente;
         readonly Label succes;
         readonly Label expeditions;
+        readonly Label exploits;
 
         public Retour(VisualElement racine, Action surFermeture)
         {
@@ -73,8 +74,10 @@ namespace IdlePond.Jeu.UI
             succes = Elements.Texte("doux sm retour-detail", "", "retour-succes");
             // Un nombre variable de retours : une étiquette, une ligne par tribu rentrée.
             expeditions = Elements.Texte("doux sm retour-detail", "", "retour-expeditions");
+            // Les reliques d'exploit tombées absent : une ligne chacune, comme à l'annonce.
+            exploits = Elements.Texte("doux sm retour-detail", "", "retour-exploits");
             plafonne = Elements.Texte("doux xs retour-detail", "", "retour-plafonne");
-            foreach (var detail in new VisualElement[] { sejour, tranches, mana, contenance, plein, descente, succes, expeditions, plafonne })
+            foreach (var detail in new VisualElement[] { sejour, tranches, mana, contenance, plein, descente, succes, expeditions, exploits, plafonne })
             {
                 Elements.Montrer(detail, false);
                 carte.Add(detail);
@@ -121,6 +124,8 @@ namespace IdlePond.Jeu.UI
                 () => rapport.Succes.Count == 1 ? E.RETOUR_UN_SUCCES : Format.Remplir(E.RETOUR_SUCCES, rapport.Succes.Count));
             Ligne(expeditions, rapport != null && rapport.Expeditions.Count > 0,
                 () => string.Join("\n", rapport.Expeditions.Select(r => Format.RetourDExpedition(r.Espece, r.Assise, r.Relique))));
+            Ligne(exploits, rapport != null && rapport.Exploits.Count > 0,
+                () => string.Join("\n", rapport.Exploits.Select(Format.ReliqueDExploit)));
             Ligne(plafonne, rapport != null && rapport.Plafonnee,
                 () => Format.Remplir(E.RETOUR_PLAFONNE, Format.Duree(rapport.SecondesAbsentes), Format.Duree(rapport.SecondesCreditees)));
         }

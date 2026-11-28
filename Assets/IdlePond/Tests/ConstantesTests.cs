@@ -1,6 +1,8 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using IdlePond.Tests.Outils;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -47,6 +49,18 @@ namespace IdlePond.Tests
         public void La_sauvegarde_Unity_est_en_version_2()
         {
             Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(2));
+        }
+
+        [Test, Description("chaque lieu livré a sa durée d'expédition et sa chance de relique")]
+        public void Chaque_lieu_livre_a_sa_duree_et_sa_chance_d_expedition()
+        {
+            // Les tableaux s'indexent par `Rang - 1` : un lieu livré sans entrée ferait lever
+            // l'arrivée de chaque expédition qui le vise.
+            var livres = Assises.Toutes.Where(a => a.IndexPremierPalier < Assises.PALIERS_LIVRES).ToList();
+            Assert.That(livres, Is.Not.Empty);
+            var rangMax = livres.Max(a => a.Rang);
+            Assert.That(Constantes.DUREES_D_EXPEDITION_SECONDES.Count, Is.GreaterThanOrEqualTo(rangMax));
+            Assert.That(Constantes.CHANCES_DE_RELIQUE.Count, Is.GreaterThanOrEqualTo(rangMax));
         }
 
         [Test, Description("chaque terme a un identifiant, et un seul registre")]

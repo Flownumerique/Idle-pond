@@ -238,16 +238,72 @@ namespace IdlePond.Tests
             Assert.That(partie.AAnnoncer.Any(a => a.StartsWith(Partie.ANNONCE_D_EXPEDITION)), Is.False);
         }
 
-        [Test, Description("une relique d'exploit s'annonce")]
+        [Test, Description("une tribu rentrée pendant une absence trop brève pour la carte s'annonce")]
+        public void Un_retour_pendant_une_absence_breve_s_annonce()
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge, EtatDeTravail.Creer());
+            partie.PartirEnExpedition("epinoche", Gour);
+            partie.Avancer(Constantes.DUREES_D_EXPEDITION_SECONDES[1] - 10);
+            Assert.That(partie.Etat.Cycle.Expedition, Is.Not.Null);
+            horloge.AvancerMs(30_000);
+            partie.Reprendre();
+            Assert.That(partie.Rapport, Is.Null);
+            Assert.That(partie.Etat.Cycle.Expedition, Is.Null);
+            var annonce = partie.AAnnoncer.Single(a => a.StartsWith(Partie.ANNONCE_D_EXPEDITION));
+            Assert.That(annonce, Does.StartWith("expedition:epinoche|" + Gour + "|"));
+        }
+
+        /// La Noue entière au niveau des cent : son exploit est acquis au prochain pas.
+        static EtatJeu NoueAuxCent()
+        {
+            var etat = EtatDeTravail.Creer();
+            var especes = new Dictionary<string, EtatEspece>(etat.Cycle.Especes);
+            foreach (var e in Especes.DeLAssise(Assises.Toutes[0].Id)) especes[e.Id] = new EtatEspece(true, Constantes.SEUIL_DU_DRAPEAU_PERMANENT);
+            return etat with { Cycle = etat.Cycle with { Especes = especes } };
+        }
+
+        [Test, Description("une relique d'exploit gagnée présent s'annonce")]
         public void Un_exploit_s_annonce()
         {
             var noue = Assises.Toutes[0].Id;
-            var etat = EtatDeTravail.Creer();
-            var especes = new Dictionary<string, EtatEspece>(etat.Cycle.Especes);
-            foreach (var e in Especes.DeLAssise(noue)) especes[e.Id] = new EtatEspece(true, Constantes.SEUIL_DU_DRAPEAU_PERMANENT);
-            var partie = new Partie(new HorlogeFigee(DEPART), etat with { Cycle = etat.Cycle with { Especes = especes } });
+            var partie = new Partie(new HorlogeFigee(DEPART), NoueAuxCent());
             partie.Avancer(1);
             CollectionAssert.Contains(partie.AAnnoncer, Partie.ANNONCE_D_EXPLOIT + Reliques.DExploit(noue).Id);
+            Assert.That(partie.Rapport, Is.Null);
+        }
+
+        [Test, Description("une relique d'exploit gagnée absent va au rapport, pas aux annonces")]
+        public void Un_exploit_absent_va_au_rapport()
+        {
+            var noue = Assises.Toutes[0].Id;
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge, NoueAuxCent());
+            horloge.AvancerMs(3 * H);
+            partie.Reprendre();
+            Assert.That(partie.Rapport, Is.Not.Null);
+            CollectionAssert.AreEqual(new[] { Reliques.DExploit(noue).Id }, partie.Rapport.Exploits);
+            Assert.That(partie.AAnnoncer.Any(a => a.StartsWith(Partie.ANNONCE_D_EXPLOIT)), Is.False);
+        }
+
+        [Test, Description("une relique d'exploit gagnée pendant une absence trop brève pour la carte s'annonce")]
+        public void Un_exploit_pendant_une_absence_breve_s_annonce()
+        {
+            var noue = Assises.Toutes[0].Id;
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge, NoueAuxCent());
+            horloge.AvancerMs(30_000);
+            partie.Reprendre();
+            Assert.That(partie.Rapport, Is.Null);
+            CollectionAssert.Contains(partie.AAnnoncer, Partie.ANNONCE_D_EXPLOIT + Reliques.DExploit(noue).Id);
+        }
+
+        [Test, Description("le rapport sans exploit a une liste vide, jamais null")]
+        public void Le_rapport_sans_exploit_a_une_liste_vide()
+        {
+            var etat = EtatDeTravail.Creer();
+            var rapport = RapportDeRetour.Entre(etat, etat, 3600, 3600, null);
+            Assert.That(rapport.Exploits, Is.Not.Null.And.Empty);
         }
 
         [Test, Description("chaque annonce a son texte, sans mot interdit")]
@@ -269,6 +325,9 @@ namespace IdlePond.Tests
             Assert.That(textes[0], Is.EqualTo("L’épinoche rentre du Gour."));
             Assert.That(textes[2], Is.EqualTo("Le vairon rentre de la Noue."));
             Assert.That(textes[1], Does.Contain(" avec "));
+            // La forme « du Gour », « de la Noue » est écrite pour chaque lieu livré, pas fabriquée.
+            foreach (var lieu in Assises.Toutes.Where(a => a.IndexPremierPalier < Assises.PALIERS_LIVRES))
+                Assert.That(Textes.DU_LIEU.ContainsKey(lieu.Id), lieu.Id);
         }
 
         static string Annonces_TexteDe(string id) => IdlePond.Jeu.UI.Annonces.TexteDe(id);

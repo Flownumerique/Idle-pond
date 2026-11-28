@@ -80,8 +80,24 @@ namespace IdlePond.Tests
             Assert.AreSame(etat, Reducteur.PartirEnExpedition(etat, "vairon", Gour));
             var sans = etat with { Cycle = etat.Cycle with { Especes = etat.Cycle.Especes.Where(p => p.Key != "epinoche").ToDictionary(p => p.Key, p => p.Value) } };
             Assert.AreSame(sans, Reducteur.PartirEnExpedition(sans, "epinoche", Gour));
-            var ferme = etat with { Cycle = etat.Cycle with { PaliersOuverts = Assises.Toutes[1].IndexPremierPalier } };
-            Assert.AreSame(ferme, Reducteur.PartirEnExpedition(ferme, "vairon", Gour));
+        }
+
+        [Test]
+        public void Un_lieu_ferme_est_refuse()
+        {
+            // Le Gour refermé (une renaissance l'a remonté) mais la percée atteinte une fois :
+            // les expéditions restent débloquées, et l'épinoche, convaincue, pourrait partir
+            // — vers la Noue, pas vers le Gour fermé.
+            var etat = EtatDeTravail.Creer();
+            var ferme = etat with
+            {
+                Cycle = etat.Cycle with { PaliersOuverts = Assises.Toutes[1].IndexPremierPalier },
+                Permanent = etat.Permanent with { ProfondeurMaxAtteinte = 99 },
+            };
+            Assert.IsTrue(Expeditions.Debloquees(ferme));
+            Assert.IsFalse(Expeditions.LieuOuvert(ferme, Assises.Toutes[1]));
+            Assert.AreSame(ferme, Reducteur.PartirEnExpedition(ferme, "epinoche", Gour));
+            Assert.AreNotSame(ferme, Reducteur.PartirEnExpedition(ferme, "epinoche", Noue));
         }
 
         [Test]
@@ -89,6 +105,8 @@ namespace IdlePond.Tests
         {
             var en = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Gour);
             var mieux = Reducteur.Ameliorer(en, "epinoche");
+            // L'amélioration a bien eu lieu : sinon le test ne prouverait rien.
+            Assert.AreNotSame(en, mieux);
             Assert.AreEqual(en.Cycle.Expedition.ManaPromis.ToString(), mieux.Cycle.Expedition.ManaPromis.ToString());
         }
 
