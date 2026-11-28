@@ -211,7 +211,7 @@ namespace IdlePond.Jeu
 
         public void AcheterUnBonus(string id) => Appliquer(etat => Reducteur.AcheterUnBonus(etat, id));
 
-        public void Renaitre() => Appliquer(Renaissance.Renaitre);
+        public void Renaitre() => Appliquer(e => Renaissance.Renaitre(e));
 
         /// Au plus ce nombre de touchers dans une fenêtre glissante d'une seconde.
         public const int TOUCHERS_PAR_SECONDE = Constantes.TOUCHERS_PAR_SECONDE_AU_PLUS;

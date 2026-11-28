@@ -16,6 +16,7 @@ namespace IdlePond.Noyau.Donnees
         public const string GLOBALE_ID = "amelioration-globale";
         public const string SEJOUR_ID = "amelioration-sejour";
         public const string TOUCHER_ID = "amelioration-toucher";
+        public const string RELIQUES_ID = "amelioration-reliques";
 
         static IReadOnlyList<AmeliorationDeRenaissance> Construire()
         {
@@ -26,7 +27,9 @@ namespace IdlePond.Noyau.Donnees
             var sejour = new AmeliorationDeRenaissance(SEJOUR_ID, PorteeDAmelioration.Sejour, null);
             // En queue aussi, pour la même raison — 2026-11-14, spec du toucher.
             var toucher = new AmeliorationDeRenaissance(TOUCHER_ID, PorteeDAmelioration.Toucher, null);
-            return new[] { globale }.Concat(ciblees).Concat(new[] { sejour, toucher }).ToList();
+            // En queue encore — 2026-11-27, spec des expéditions et des reliques.
+            var reliques = new AmeliorationDeRenaissance(RELIQUES_ID, PorteeDAmelioration.Reliques, null);
+            return new[] { globale }.Concat(ciblees).Concat(new[] { sejour, toucher, reliques }).ToList();
         }
 
         public static readonly IReadOnlyList<AmeliorationDeRenaissance> Toutes = Construire();

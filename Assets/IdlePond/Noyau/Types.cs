@@ -92,7 +92,7 @@ namespace IdlePond.Noyau
     public sealed record Espece(string Id, string Assise, int Rang, int Palier);
     public sealed record Palier(int Index, string Assise, string Espece);
 
-    public enum PorteeDAmelioration { Ciblee, Globale, Sejour, Toucher }
+    public enum PorteeDAmelioration { Ciblee, Globale, Sejour, Toucher, Reliques }
 
     /// Noyau v1.0 §4.2 : la ciblée MULTIPLIE une espèce, la globale ADDITIONNE
     /// au débit de base de toutes. `Espece` est null pour la globale.

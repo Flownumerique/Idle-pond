@@ -406,6 +406,8 @@ namespace IdlePond.Simulateur
                     // Le séjour a sa propre politique ; le toucher ne sert à rien à qui ne touche pas.
                     if (amelioration.Portee == PorteeDAmelioration.Sejour) continue;
                     if (amelioration.Portee == PorteeDAmelioration.Toucher && !avecLeToucher) continue;
+                    // La garde des reliques est une affaire d'expéditions : le simulateur n'en lance pas.
+                    if (amelioration.Portee == PorteeDAmelioration.Reliques) continue;
                     // Le toucher a un dernier rang (2026-11-14) : le noyau refuserait le suivant.
                     if (Economie.AmeliorationAuMaximum(courant, amelioration)) continue;
                     var cout = Economie.CoutDAmelioration(courant, amelioration);
@@ -481,6 +483,7 @@ namespace IdlePond.Simulateur
                 {
                     // Le séjour a sa propre politique ; le toucher ne sert à rien à qui ne touche pas.
                     if (amelioration.Portee == PorteeDAmelioration.Sejour || amelioration.Portee == PorteeDAmelioration.Toucher) continue;
+                    if (amelioration.Portee == PorteeDAmelioration.Reliques) continue;
                     var cout = Economie.CoutDAmelioration(courant, amelioration);
                     if (cout.Gt(courant.Permanent.Souffle) || !permise(courant, amelioration, cout)) continue;
                     if (choix == null || cout.Lt(choix.Value.Cout)) choix = (amelioration, cout);

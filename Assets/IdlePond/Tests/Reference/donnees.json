@@ -604,6 +604,11 @@
    "id": "amelioration-toucher",
    "portee": "toucher",
    "espece": null
+  },
+  {
+   "id": "amelioration-reliques",
+   "portee": "reliques",
+   "espece": null
   }
  ],
  "succes": [

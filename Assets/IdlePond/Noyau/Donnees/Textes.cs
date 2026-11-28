@@ -188,6 +188,10 @@ namespace IdlePond.Noyau.Donnees
         /// dans l'eau — il prend (Codex).
         public static readonly TexteDAmelioration AMELIORATION_DU_TOUCHER = new("Prendre plus fort", "quand tu touches l’eau, tu emportes davantage, et tu t’y fais plus vite");
 
+        /// L'amélioration des reliques (spec du 2026-11-27) : ce qu'on rapporte d'un lieu
+        /// survit à la renaissance.
+        public static readonly TexteDAmelioration AMELIORATION_DES_RELIQUES = new("Garder ce qu’on rapporte", "tu gardes des reliques en renaissant : une de plus à chaque rang, toutes au dernier");
+
         /// Les bonus de l'onglet « Débloquer » (spec du 2026-10-10), par identifiant de registre.
         static readonly IReadOnlyDictionary<string, TexteDeBonus> TEXTES_DE_BONUS = new Dictionary<string, TexteDeBonus>
         {
@@ -676,6 +680,8 @@ namespace IdlePond.Noyau.Donnees
             yield return ("amélioration amelioration-sejour.effet", AMELIORATION_DE_SEJOUR.Effet);
             yield return ("amélioration amelioration-toucher.nom", AMELIORATION_DU_TOUCHER.Nom);
             yield return ("amélioration amelioration-toucher.effet", AMELIORATION_DU_TOUCHER.Effet);
+            yield return ("amélioration amelioration-reliques.nom", AMELIORATION_DES_RELIQUES.Nom);
+            yield return ("amélioration amelioration-reliques.effet", AMELIORATION_DES_RELIQUES.Effet);
 
             foreach (var noeud in NoeudsTechnique.Tous)
             {

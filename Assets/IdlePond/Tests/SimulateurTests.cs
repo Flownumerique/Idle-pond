@@ -518,7 +518,7 @@ namespace IdlePond.Tests
             // est hors du compte : la politique historique ne l'achète pas (parité) ; celle du
             // toucher non plus : le simulateur ne touche jamais.
             var moinsChere = AmeliorationsDeRenaissance.Toutes
-                .Where(b => b.Portee != PorteeDAmelioration.Sejour && b.Portee != PorteeDAmelioration.Toucher)
+                .Where(b => b.Portee != PorteeDAmelioration.Sejour && b.Portee != PorteeDAmelioration.Toucher && b.Portee != PorteeDAmelioration.Reliques)
                 .Select(b => Economie.CoutDAmelioration(resultat.Etat, b)).Aggregate((a, b) => a.Lt(b) ? a : b);
             Assert.That(Economie.RangDAmelioration(resultat.Etat, AmeliorationsDeRenaissance.SEJOUR_ID), Is.EqualTo(0));
             Assert.That(resultat.Etat.Permanent.Souffle.Lt(moinsChere), Is.True);
@@ -629,7 +629,7 @@ namespace IdlePond.Tests
             Assert.That(Economie.RangDAmelioration(apres, AmeliorationsDeRenaissance.TOUCHER_ID), Is.GreaterThan(0));
             Assert.That(Economie.RangDAmelioration(apres, AmeliorationsDeRenaissance.SEJOUR_ID), Is.EqualTo(0));
             var moinsChere = AmeliorationsDeRenaissance.Toutes
-                .Where(b => b.Portee != PorteeDAmelioration.Sejour)
+                .Where(b => b.Portee != PorteeDAmelioration.Sejour && b.Portee != PorteeDAmelioration.Reliques)
                 .Select(b => Economie.CoutDAmelioration(apres, b)).Aggregate((a, b) => a.Lt(b) ? a : b);
             Assert.That(apres.Permanent.Souffle.Lt(moinsChere), Is.True);
         }

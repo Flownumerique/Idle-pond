@@ -106,6 +106,8 @@ namespace IdlePond.Tests
                     Assert.That(Termes.DE_COUT, Has.No.Member(TermeDeFormule.TempsDuSejour));
                     continue;
                 }
+                // Les reliques ne montent aucune production : elles gardent ce que la vie a rapporté.
+                if (amelioration.Portee == PorteeDAmelioration.Reliques) continue;
                 var terme = amelioration.Portee == PorteeDAmelioration.Ciblee ? TermeDeFormule.MultiplicateurAmelioration
                     : amelioration.Portee == PorteeDAmelioration.Toucher ? TermeDeFormule.MultiplicateurDuToucher
                     : TermeDeFormule.AmeliorationGlobale;
@@ -129,7 +131,7 @@ namespace IdlePond.Tests
             var touchers = AmeliorationsDeRenaissance.Toutes.Where(i => i.Portee == PorteeDAmelioration.Toucher).ToList();
             Assert.That(touchers, Has.Count.EqualTo(1));
             Assert.That(touchers[0].Espece, Is.Null);
-            Assert.That(AmeliorationsDeRenaissance.Toutes, Has.Count.EqualTo(ciblees.Count + 3));
+            Assert.That(AmeliorationsDeRenaissance.Toutes, Has.Count.EqualTo(ciblees.Count + 4));
         }
 
         [Test, Description("aucun succès ne monte une production (amendement v1.1 §2.D)")]

@@ -92,12 +92,29 @@ namespace IdlePond.Noyau
         /// « le blocage est doux, il peut continuer à jouer indéfiniment ». Rester
         /// jauge pleine ne fait plus renaître à sa place.
         /// </summary>
-        public static EtatJeu Renaitre(EtatJeu etat) =>
+        ///
+        /// `gardees` : les reliques que le joueur choisit de garder, dans l'ordre de son choix.
+        /// Seules passent celles tenues dans la vie, sans doublon, et pas plus que
+        /// `ReliquesGardables` : l'amélioration des reliques fixe le nombre, le joueur le choix.
+        /// Une expédition en cours s'efface avec le reste du cycle, et ne verse rien.
+        public static EtatJeu Renaitre(EtatJeu etat, IReadOnlyList<string> gardees = null) =>
             // Rentrer apprend à rentrer : le compteur de renaissances vient de monter.
-            Technique.Apprendre(RenaitreSansApprendre(etat), BrancheTechnique.Renaissance);
+            Technique.Apprendre(RenaitreSansApprendre(etat, gardees), BrancheTechnique.Renaissance);
 
-        static EtatJeu RenaitreSansApprendre(EtatJeu etat)
+        /// Combien de reliques la renaissance laisse garder : le rang, et tout au dernier rang.
+        public static int ReliquesGardables(EtatJeu etat)
         {
+            var rang = Economie.RangDAmelioration(etat, AmeliorationsDeRenaissance.RELIQUES_ID);
+            return rang >= Constantes.RANG_MAX_DE_L_AMELIORATION_DES_RELIQUES ? int.MaxValue : rang;
+        }
+
+        static EtatJeu RenaitreSansApprendre(EtatJeu etat, IReadOnlyList<string> gardees = null)
+        {
+            var gardes = (gardees ?? Array.Empty<string>())
+                .Where(id => etat.Cycle.Reliques.Contains(id))
+                .Distinct()
+                .Take(ReliquesGardables(etat))
+                .ToArray();
             var pic = etat.Cycle.ProductionPicParSeconde;
             var souffleGagne = GainDeSoufflePrevu(etat);
             var densites = Densite.AppliquerGain(etat, etat.Cycle.PaliersOuverts, pic);
@@ -124,7 +141,7 @@ namespace IdlePond.Noyau
 
             return etat with
             {
-                Cycle = CycleInitial(),
+                Cycle = CycleInitial() with { Reliques = gardes },
                 Permanent = etat.Permanent with
                 {
                     Densites = densites,

@@ -76,6 +76,10 @@ namespace IdlePond.Jeu.UI
                         nom = Textes.AMELIORATION_DU_TOUCHER.Nom;
                         effet = Textes.AMELIORATION_DU_TOUCHER.Effet;
                         break;
+                    case PorteeDAmelioration.Reliques:
+                        nom = Textes.AMELIORATION_DES_RELIQUES.Nom;
+                        effet = Textes.AMELIORATION_DES_RELIQUES.Effet;
+                        break;
                     default:
                         nom = Format.Remplir(E.AMELIORER_UNE_ESPECE, Format.NomDeLEspece(amelioration.Espece));
                         effet = Textes.AMELIORATION_CIBLEE.Effet;

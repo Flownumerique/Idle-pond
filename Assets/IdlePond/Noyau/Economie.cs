@@ -432,6 +432,10 @@ namespace IdlePond.Noyau
                     @base = Constantes.SOUFFLE_COUT_D_AMELIORATION_DU_TOUCHER;
                     ratio = Constantes.RATIO_COUT_D_AMELIORATION_DU_TOUCHER;
                     break;
+                case PorteeDAmelioration.Reliques:
+                    @base = Constantes.SOUFFLE_COUT_D_AMELIORATION_DES_RELIQUES;
+                    ratio = Constantes.RATIO_COUT_D_AMELIORATION_DES_RELIQUES;
+                    break;
                 default:
                     @base = Constantes.SOUFFLE_COUT_D_AMELIORATION_CIBLEE;
                     ratio = Constantes.RATIO_COUT_D_AMELIORATION;
@@ -482,7 +486,7 @@ namespace IdlePond.Noyau
             return crans == 0 ? (0, CoutDeNiveau(etat, espece, vivante.Niveau)) : (crans, total);
         }
 
-        /// Le séjour et le toucher ont un dernier rang ; les autres s'empilent sans fin.
+        /// Le séjour, le toucher et les reliques ont un dernier rang ; les autres s'empilent sans fin.
         public static bool AmeliorationAuMaximum(EtatJeu etat, AmeliorationDeRenaissance amelioration)
         {
             switch (amelioration.Portee)
@@ -491,6 +495,8 @@ namespace IdlePond.Noyau
                     return RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR;
                 case PorteeDAmelioration.Toucher:
                     return RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DU_TOUCHER;
+                case PorteeDAmelioration.Reliques:
+                    return RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DES_RELIQUES;
                 default:
                     return false;
             }

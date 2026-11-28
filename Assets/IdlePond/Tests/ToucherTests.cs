@@ -254,13 +254,13 @@ namespace IdlePond.Tests
 
         /* ─── l'amélioration du toucher ───────────────────────────────────────────── */
 
-        [Test, Description("le registre porte amelioration-toucher, en queue, de portée Toucher")]
+        [Test, Description("le registre porte amelioration-toucher, en queue (avant les reliques), de portée Toucher")]
         public void Le_registre_porte_l_amelioration_du_toucher()
         {
             var toucher = AmeliorationsDeRenaissance.ParId("amelioration-toucher");
             Assert.That(toucher, Is.Not.Null);
             Assert.That(toucher.Portee, Is.EqualTo(PorteeDAmelioration.Toucher));
-            Assert.That(AmeliorationsDeRenaissance.Toutes.Last(), Is.SameAs(toucher));
+            Assert.That(AmeliorationsDeRenaissance.Toutes.SkipLast(1).Last(), Is.SameAs(toucher));
         }
 
         [Test, Description("son prix en Souffle est géométrique, base × ratio^rang")]

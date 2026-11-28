@@ -537,6 +537,17 @@ namespace IdlePond.Noyau
         /// [P] graine — chaque rang coûte ce facteur de plus que le précédent.
         public const double RATIO_COUT_D_AMELIORATION_DU_TOUCHER = 4;
 
+        /// [P] graine — dernier rang de l'amélioration des reliques (2026-11-27) : au rang 1 à 3,
+        /// on garde autant de reliques ; au dernier rang, on les garde toutes.
+        public const int RANG_MAX_DE_L_AMELIORATION_DES_RELIQUES = 4;
+
+        /// [P] graine — coût du premier rang de l'amélioration des reliques, en Souffle. Cher :
+        /// la garde n'arrive pas avant plusieurs vies.
+        public const double SOUFFLE_COUT_D_AMELIORATION_DES_RELIQUES = 50;
+
+        /// [P] graine — chaque rang coûte ce facteur de plus que le précédent.
+        public const double RATIO_COUT_D_AMELIORATION_DES_RELIQUES = 6;
+
         /// <summary>
         /// [P] — échelle globale de production, neutre à 1. Elle ne règle que la DURÉE
         /// absolue d'une partie, rien dans sa forme.
