@@ -93,6 +93,24 @@ namespace IdlePond.Tests
             }
         }
 
+        [Test, Description("une tribu en voyage : le produit des lignes égale encore la production, zéro")]
+        public void Le_produit_des_lignes_egale_la_production_d_une_tribu_en_voyage()
+        {
+            var etat = Reducteur.PartirEnExpedition(EtatDeTravail.Creer(), "epinoche", Assises.Toutes[1].Id);
+            Assert.That(etat.Cycle.Expedition, Is.Not.Null);
+            var epinoche = Especes.ParId("epinoche");
+            var detail = Economie.DetailDeCaptation(etat, epinoche);
+            var produit = detail.Aggregate(new Decimal(1), (acc, ligne) => acc.Mul(ligne.Valeur));
+            Assert.That(Economie.ProductionDeLEspece(etat, epinoche).ToNumber(), Is.EqualTo(0));
+            Assert.That(produit.ToNumber(), Is.EqualTo(0));
+            var ligne = detail.Single(l => l.Terme == TermeDeFormule.EnExpedition);
+            Assert.That(ligne.Source.Quoi, Is.EqualTo(QuoiSource.Expedition));
+            Assert.That(IdlePond.Jeu.UI.Format.SourceDuTerme(ligne.Source), Is.EqualTo(Textes.Ecran.EN_VOYAGE_NE_CAPTE_RIEN));
+            // Les autres tribus, restées là, n'ont pas cette ligne.
+            foreach (var espece in Especes.Toutes.Where(e => e.Id != "epinoche"))
+                Assert.That(Economie.DetailDeCaptation(etat, espece).Any(l => l.Terme == TermeDeFormule.EnExpedition), Is.False, espece.Id);
+        }
+
         [Test, Description("l'échelle de production est neutre : le détail de captation n'a pas de ligne pour elle")]
         public void L_echelle_de_production_est_neutre_tant_que_le_detail_ne_la_montre_pas()
         {

@@ -27,6 +27,9 @@ namespace IdlePond.Noyau
         BaseDuToucher, MultiplicateurDuToucher,
         // production, ajouté le 2026-11-27 : les reliques tenues (spec des expéditions). En queue.
         MultiplicateurDeReliques,
+        // production, ajouté le 2026-11-28 : une tribu en voyage ne capte rien. Ce facteur nul
+        // n'apparaît au détail que pendant le voyage, pour que le produit des lignes dise vrai.
+        EnExpedition,
     }
 
     public enum CapaciteId
@@ -208,7 +211,7 @@ namespace IdlePond.Noyau
 
     /* ─── Détail de captation (§8.2) ──────────────────────────────────────── */
 
-    public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu, Reliques }
+    public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu, Reliques, Expedition }
 
     /// Une structure, jamais une phrase : le noyau ne fabrique aucun texte d'écran.
     /// `Valeur` est le niveau, le palier, le nombre d'espèces, les paliers ouverts,

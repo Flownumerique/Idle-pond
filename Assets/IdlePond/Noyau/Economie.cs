@@ -283,7 +283,7 @@ namespace IdlePond.Noyau
             var densite = Densite.DuSejour(etat);
             var rangDeLaGlobale = RangDAmelioration(etat, AmeliorationsDeRenaissance.GLOBALE_ID);
             var rangDeLaCiblee = RangDAmelioration(etat, AmeliorationsDeRenaissance.CibleeDe(espece.Id).Id);
-            return new[]
+            var lignes = new List<LigneDeCaptation>
             {
                 new LigneDeCaptation(TermeDeFormule.Niveau, niveau, new SourceDeTerme(QuoiSource.Niveau, niveau)),
                 new LigneDeCaptation(
@@ -309,6 +309,11 @@ namespace IdlePond.Noyau
                     TermeDeFormule.MultiplicateurDeReliques, MultiplicateurDesReliques(etat, espece),
                     new SourceDeTerme(QuoiSource.Reliques, ReliquesVisant(etat, espece).Count())),
             };
+            // Une tribu en voyage ne capte rien (`DebitDeLEspece`) : sans ce facteur nul, le
+            // produit des lignes dirait ce qu'elle capterait si elle était là.
+            if (Expeditions.EnVoyage(etat, espece.Id))
+                lignes.Add(new LigneDeCaptation(TermeDeFormule.EnExpedition, 0, new SourceDeTerme(QuoiSource.Expedition, 1)));
+            return lignes;
         }
 
         /* ─── Coûts ─────────────────────────────────────────────────────────────────*/
@@ -579,7 +584,6 @@ namespace IdlePond.Noyau
             return facteur;
         }
 
-        /// Le multiplicateur que les bonus de son lieu donnent à une espèce. 1 sans bonus.
         /// Les reliques tenues cette vie qui visent l'espèce : sa tribu, son lieu, ou tout.
         static IEnumerable<Relique> ReliquesVisant(EtatJeu etat, Espece espece) =>
             etat.Cycle.Reliques
@@ -592,6 +596,7 @@ namespace IdlePond.Noyau
         public static double MultiplicateurDesReliques(EtatJeu etat, Espece espece) =>
             ReliquesVisant(etat, espece).Aggregate(1.0, (produit, r) => produit * r.Multiplicateur);
 
+        /// Le multiplicateur que les bonus de son lieu donnent à une espèce. 1 sans bonus.
         public static double MultiplicateurDeLieu(EtatJeu etat, Espece espece) =>
             FacteurDeBonus(etat, TermeDeFormule.MultiplicateurDeLieu, espece.Assise);
 

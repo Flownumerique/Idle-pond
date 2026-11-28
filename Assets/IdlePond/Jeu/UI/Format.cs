@@ -137,12 +137,9 @@ namespace IdlePond.Jeu.UI
         public static string Capitale(string texte) =>
             string.IsNullOrEmpty(texte) ? texte : char.ToUpperInvariant(texte[0]) + texte.Substring(1);
 
-        /// « de la Noue », « du Gour » : la préposition se contracte avec l'article.
-        public static string DuLieu(string assise)
-        {
-            var nom = NomDeLAssise(assise);
-            return nom.StartsWith("le ") ? "du " + nom.Substring(3) : "de " + nom;
-        }
+        /// « de la Noue », « du Gour » : la forme contractée, écrite dans `Textes.DU_LIEU`.
+        public static string DuLieu(string assise) =>
+            assise != null && Textes.DU_LIEU.TryGetValue(assise, out var du) ? du : E.PLUS_BAS;
 
         /// Le retour d'une expédition, tel que l'annonce et la carte de retour le disent.
         /// `relique` vide ou null : rien n'a été rapporté.
@@ -227,6 +224,8 @@ namespace IdlePond.Jeu.UI
                     return valeur == 0 ? E.AUCUN_BONUS_DE_LIEU : Remplir(E.BONUS_DE_LIEU_RANGS, valeur);
                 case QuoiSource.Reliques:
                     return valeur == 0 ? E.AUCUNE_RELIQUE_VISEE : valeur == 1 ? E.UNE_RELIQUE_VISEE : Remplir(E.RELIQUES_VISEES, valeur);
+                case QuoiSource.Expedition:
+                    return E.EN_VOYAGE_NE_CAPTE_RIEN;
                 default:
                     return E.PLUS_BAS;
             }

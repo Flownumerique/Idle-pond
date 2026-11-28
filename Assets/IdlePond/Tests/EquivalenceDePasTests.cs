@@ -130,6 +130,26 @@ namespace IdlePond.Tests
             Comparer(absentParPas, Reducteur.TickAbsent(depart, 6 * 3600));
         }
 
+        [Test, Description("une relique d'exploit à prendre ne coupe pas l’équivalence de pas")]
+        public void Une_relique_d_exploit_a_prendre_ne_coupe_pas_l_equivalence_de_pas()
+        {
+            // La Noue entière aux cent crans, sa relique pas encore tenue : elle tombe dès le
+            // début du pas, et sa captation vaut pour tout le pas, qu'il dure 60 s ou 8 h.
+            var etat = EtatDeTravail.Creer();
+            var especes = new Dictionary<string, EtatEspece>(etat.Cycle.Especes);
+            foreach (var e in Especes.DeLAssise(Assises.Toutes[0].Id)) especes[e.Id] = new EtatEspece(true, Constantes.SEUIL_DU_DRAPEAU_PERMANENT);
+            var depart = etat with { Cycle = etat.Cycle with { Especes = especes } };
+            var relique = Reliques.DExploit(Assises.Toutes[0].Id).Id;
+            Assert.That(depart.Cycle.Reliques, Has.No.Member(relique));
+
+            var parPetitsPas = depart;
+            for (var i = 0; i < NOMBRE_DE_PAS; i += 1) parPetitsPas = Reducteur.Tick(parPetitsPas, PAS);
+            var enUnPas = Reducteur.TickDetaille(depart, HUIT_HEURES);
+            Comparer(parPetitsPas, enUnPas.Etat);
+            Assert.That(enUnPas.Exploits, Is.EqualTo(new[] { relique }));
+            Assert.That(enUnPas.Etat.Cycle.Reliques, Has.Member(relique));
+        }
+
         [Test, Description("le hors ligne à 6 h se crédite en un seul appel")]
         public void Le_hors_ligne_a_6_h_se_credite_en_un_seul_appel()
         {

@@ -60,6 +60,14 @@ namespace IdlePond.Noyau.Donnees
             ["gour"] = "le Gour",
         };
 
+        /// Le même nom après « de » : la préposition se contracte avec l'article, et c'est au
+        /// français de le dire, pas à `Format` (« rentre du Gour », « de la Noue »).
+        public static readonly IReadOnlyDictionary<string, string> DU_LIEU = new Dictionary<string, string>
+        {
+            ["noue"] = "de la Noue",
+            ["gour"] = "du Gour",
+        };
+
         public static readonly IReadOnlyDictionary<string, string> NOM_DES_ESPECES = new Dictionary<string, string>
         {
             ["vairon"] = "le vairon",
@@ -550,6 +558,7 @@ namespace IdlePond.Noyau.Donnees
             public const string AUCUNE_RELIQUE_VISEE = "aucune relique ne la vise";
             public const string UNE_RELIQUE_VISEE = "1 relique la vise";
             public const string RELIQUES_VISEES = "{0} reliques la visent";
+            public const string EN_VOYAGE_NE_CAPTE_RIEN = "en voyage, elle ne capte rien";
 
             /* — Le dock : un mot sous chaque icône, qui tient sous le pouce ————————— */
             public const string DOCK_TOI = "Toi";
@@ -697,6 +706,9 @@ namespace IdlePond.Noyau.Donnees
             foreach (var assise in Assises.Toutes)
                 if (NOM_DES_ASSISES.TryGetValue(assise.Id, out var nom))
                     yield return ($"assise {assise.Id}.nom", nom);
+            foreach (var assise in Assises.Toutes)
+                if (DU_LIEU.TryGetValue(assise.Id, out var du))
+                    yield return ($"assise {assise.Id}.du", du);
 
             foreach (var espece in Especes.Toutes)
                 if (NOM_DES_ESPECES.TryGetValue(espece.Id, out var nom))

@@ -195,10 +195,20 @@ namespace IdlePond.Noyau
             return new ResultatDeTick(suivant, succes.Declenches, null, exploits);
         }
 
+        /// <summary>
         /// Le pas homogène, sans coupure : la production est constante sur tout l'intervalle.
+        ///
+        /// Les exploits se vérifient aussi AVANT la production : un niveau acheté entre deux pas
+        /// peut achever un lieu, et sa relique doit valoir pour tout le pas qui suit. Vérifiée
+        /// seulement à la fin, elle tombait après un pas de 60 s mais après huit heures d'un
+        /// pas de 8 h — le résultat dépendait du pas.
+        /// </summary>
         static ResultatDeTick TickContinu(EtatJeu etat, double dt, bool absent, double dejaAbsentSecondes)
         {
             if (!(dt > 0)) return new ResultatDeTick(etat, Array.Empty<string>());
+
+            var (exploitee, exploitsDuDebut) = Exploits.Verifier(etat);
+            etat = exploitee;
 
             var production = Economie.ProductionTotaleParSeconde(etat);
 
@@ -244,7 +254,8 @@ namespace IdlePond.Noyau
                 },
             };
 
-            return Verifier(avance);
+            var fin = Verifier(avance);
+            return exploitsDuDebut.Count == 0 ? fin : fin with { Exploits = exploitsDuDebut.Concat(fin.Exploits).ToList() };
         }
 
         /// Le contrat du §5.1. `TickDetaille` en rend en plus les succès déclenchés.
