@@ -1,6 +1,6 @@
 # IdlePond — la roadmap
 
-**Tenue à jour le** : 2026-11-27
+**Tenue à jour le** : 2026-11-29
 **Objet** : ce qui reste à faire, dans l'ordre, et pourquoi cet ordre.
 **Ce document churne.** Le Codex ne bouge presque jamais ; celui-ci bouge à chaque
 chantier fini. Ne jamais y écrire de définition — elle irait dans `CODEX.md`.
@@ -378,7 +378,7 @@ Hors économie et hors contenu des lieux. Elles peuvent avancer en parallèle de
 | **La fin** (BACKEND lot 5, D3 et D6) | La pierre : offrandes de mana jusqu'à la contenance, qui font avancer les actes VII à IX ; décider l'après-acte IX | Le lieu VI |
 | **Les saisons cosmétiques** (décidé 2026-11-18) | **Fait le 2026-11-24** (`Saisons.cs`) : selon le mois de l'appareil, le frai au printemps (grappes d'œufs au pied des herbes), la crue à l'automne (feuilles mortes que le courant emporte), le gel l'hiver (glace sur la surface, ni libellules ni grenouilles) ; rien à gagner ni à rater | — |
 | **Une mare qui change à chaque renaissance** | **Fait le 2026-11-24** pour la faune et les particules (jardins de la Sève, libellules, hydres, étincelles de Sève). Reste, si on le veut : la lumière, la végétation du Gour | Le chantier 0 |
-| **Les retours visuels et le son** | **Retours visuels faits le 2026-11-24** (`Gerbes.cs`, `RetoursVisuels.cs`) : la roche qui cède au creusement, la couronne d'or d'un seuil, l'éclair d'une tribu ralliée, la vase qui monte quand l'eau se trouble ; les chiffres du toucher s'envolaient déjà. **Reste le son** : aucun fichier audio dans le dépôt (une ambiance par lieu, cinq ou six effets) | — |
+| **Les retours visuels et le son** | **Retours visuels faits le 2026-11-24** (`Gerbes.cs`, `RetoursVisuels.cs`) : la roche qui cède au creusement, la couronne d'or d'un seuil, l'éclair d'une tribu ralliée, la vase qui monte quand l'eau se trouble ; les chiffres du toucher s'envolaient déjà. **Le son, fait le 2026-11-29** (spec `2026-11-29-le-son-design.md`) : une ambiance en boucle par lieu jouable (la Noue : eau calme, bulles, grenouilles, nappe en quinte ; le Gour : courant, gouttes en écho, nappe froide), croisée en 2 s à la percée et à la renaissance ; sept effets (toucher à hauteur variable, roche, percée, seuil, ralliement, trouble, renaissance), plafonnés (`Sons`, `Limiteur`, `JoueurDeSons`). Les `.wav` sont **provisoires**, fabriqués par `Synthe` (« IdlePond ▸ Générer les sons provisoires ») : un vrai son prend la place d'un fichier au même nom. **Reste** : les vrais sons, à l'oreille sur téléphone ; les sons de l'interface (à décider) ; les ambiances des lieux III à VI | — |
 | **Le confort d'application** (BACKEND lot 6) | Export et import de la save, copie tournante, notifications locales qui ne punissent pas l'absence, rapport de retour détaillé (le séjour rapporté et la jauge des tranches d’absence sont faits le 2026-11-27 ; reste le détail par tribu, nœud « Ce qui s’est passé pendant », qui n’ouvre encore rien) | — |
 | **La monétisation** | Modèle à choisir (premium, cosmétique F2P, épisodique) ; jamais de puissance ; une seule exception décidée le 2026-11-19, la pub contre avance rapide, plafonnée et obtenable sans pub — à redéfinir avec la règle d'absence. Le GDD §17 n'est pas encore amendé | La durée totale (chantier 2), une vraie partie (chantier 1) |
 
