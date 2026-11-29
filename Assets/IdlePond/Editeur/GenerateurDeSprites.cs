@@ -91,7 +91,9 @@ namespace IdlePond.Editeur
             return sortie;
         }
 
-        static void Ecrire(SortedDictionary<string, byte[]> fichiers)
+        /// Écrit sous `Art/` ce qui est encore provisoire ; un vrai fichier au même nom est laissé
+        /// tel quel. Sert aussi aux sons provisoires (`GenerateurDeSons`).
+        internal static void Ecrire(SortedDictionary<string, byte[]> fichiers)
         {
             foreach (var fichier in fichiers)
             {
@@ -101,7 +103,7 @@ namespace IdlePond.Editeur
                 var importeur = existe ? AssetImporter.GetAtPath(chemin) : null;
                 if (!PeutEcrire(existe, importeur?.userData, actuel))
                 {
-                    Debug.Log($"IdlePond : {chemin} est un vrai dessin, laissé tel quel.");
+                    Debug.Log($"IdlePond : {chemin} est un vrai fichier, laissé tel quel.");
                     continue;
                 }
                 if (existe && actuel.SequenceEqual(fichier.Value)) continue;

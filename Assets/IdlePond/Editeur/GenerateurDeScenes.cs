@@ -170,6 +170,9 @@ namespace IdlePond.Editeur
             var catalogue = AssetDatabase.LoadAssetAtPath<CatalogueDArt>(Chemins.CATALOGUE);
             if (catalogue == null) Debug.LogWarning("IdlePond : " + Chemins.CATALOGUE + " est absent, la scène se dessinera vide. Lancer « IdlePond ▸ Générer les sprites provisoires ».");
             serialise.FindProperty("catalogue").objectReferenceValue = catalogue;
+            var sons = AssetDatabase.LoadAssetAtPath<CatalogueDeSons>(Chemins.SONS);
+            if (sons == null) Debug.LogWarning("IdlePond : " + Chemins.SONS + " est absent, la mare sera muette. Lancer « IdlePond ▸ Générer les sons provisoires ».");
+            serialise.FindProperty("sons").objectReferenceValue = sons;
             serialise.ApplyModifiedPropertiesWithoutUndo();
 
             new GameObject("Boucle").AddComponent<Boucle>();

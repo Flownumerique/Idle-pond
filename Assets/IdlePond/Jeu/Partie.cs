@@ -164,6 +164,10 @@ namespace IdlePond.Jeu
         /// qui a agi. Pour l'habillage et le son ; aucune règle n'en dépend.
         public event Action<IReadOnlyList<EvenementDeJeu>> EvenementsDeJeu;
 
+        /// Un toucher qui a changé l'état (le son du toucher, spec du 2026-11-29). Un toucher
+        /// ignoré — au-delà de la cadence, ou sans effet — ne l'émet pas.
+        public event Action<GainDuToucher> Touchee;
+
         /// Une annonce d'arrivée dans un lieu (2026-11-25) se reconnaît à ce préfixe ; le reste
         /// est l'identifiant du lieu. Les annonces de succès, elles, portent leur identifiant.
         public const string ANNONCE_DE_LIEU = "lieu:";
@@ -276,7 +280,9 @@ namespace IdlePond.Jeu
             // contenance). Après lui, elle ne l'est presque jamais : en début de vie, un toucher
             // fait cent fois plus de place qu'il n'apporte de mana.
             var plein = avant.Cycle.ManaCourant.Gte(Economie.Contenance(avant));
-            return new GainDuToucher(gain, Economie.Contenance(apres).Sub(Economie.Contenance(avant)), plein);
+            var rendu = new GainDuToucher(gain, Economie.Contenance(apres).Sub(Economie.Contenance(avant)), plein);
+            Touchee?.Invoke(rendu);
+            return rendu;
         }
 
         void Appliquer(Func<EtatJeu, EtatJeu> acte)

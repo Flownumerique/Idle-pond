@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d45e74c73d75e74d92d0f1f89716ef4, type: 3}
+  m_Name: Sons
+  m_EditorClassIdentifier: IdlePond.Jeu::IdlePond.Jeu.Scene.CatalogueDeSons
+  Clips:
+  - Nom: ambiance-noue
+    Son: {fileID: 8300000, guid: 80f20d0449c8bf040a52d28fd541e27c, type: 3}
+  - Nom: ambiance-gour
+    Son: {fileID: 8300000, guid: 5c79523075637eb40b1fec9aa6321ffc, type: 3}
+  - Nom: toucher
+    Son: {fileID: 8300000, guid: f486829e38ab62044b1dee960373a815, type: 3}
+  - Nom: roche
+    Son: {fileID: 8300000, guid: 8ddb72e2bf5d22c4e95c259c8750d1f1, type: 3}
+  - Nom: percee
+    Son: {fileID: 8300000, guid: 16c758f623adc634c9727909a5423f79, type: 3}
+  - Nom: seuil
+    Son: {fileID: 8300000, guid: abf8fea45e2d08c41916670b82542021, type: 3}
+  - Nom: ralliement
+    Son: {fileID: 8300000, guid: 117843328ed62be4a9b7b6afb8448925, type: 3}
+  - Nom: trouble
+    Son: {fileID: 8300000, guid: f03a451a82dc4ec4092f31fce0be4532, type: 3}
+  - Nom: renaissance
+    Son: {fileID: 8300000, guid: e030350f6e56e7f499efbf72eacbfa27, type: 3}

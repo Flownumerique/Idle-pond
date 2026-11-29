@@ -15,6 +15,8 @@ namespace IdlePond.Jeu.Scene
     public sealed class SceneDeLaMare : MonoBehaviour
     {
         [SerializeField] CatalogueDArt catalogue;
+        /// Les sons (spec du 2026-11-29) ; absent, la mare est muette.
+        [SerializeField] CatalogueDeSons sons;
 
         /// Le catalogue d'art : l'interface y prend le portrait des représentants.
         public CatalogueDArt Catalogue => catalogue;
@@ -30,6 +32,7 @@ namespace IdlePond.Jeu.Scene
         public RetoursVisuels RetoursVisuels { get; private set; }
         public PassagesEntreLieux Passages { get; private set; }
         public EauVivante EauVivante { get; private set; }
+        public JoueurDeSons JoueurDeSons { get; private set; }
 
         /// Ce que l'état dit des tribus (pétrifiés, agitées, nids), relu à chaque changement.
         public EtatDesTribus EtatDesTribus { get; private set; } = Scene.EtatDesTribus.CALME;
@@ -69,6 +72,7 @@ namespace IdlePond.Jeu.Scene
             RetoursVisuels = new RetoursVisuels(transform, catalogue);
             Passages = new PassagesEntreLieux(transform, catalogue);
             EauVivante = new EauVivante(transform, catalogue);
+            JoueurDeSons = new JoueurDeSons(transform, sons);
         }
 
         void OnEnable()
@@ -76,6 +80,7 @@ namespace IdlePond.Jeu.Scene
             partie = Boucle.ObtenirOuCreerLaPartie();
             partie.EtatChange += SurEtatChange;
             partie.EvenementsDeJeu += SurEvenements;
+            partie.Touchee += SurToucher;
             vueAJour = false;
             // La saison du calendrier de l'appareil (décision du 2026-11-18) : relue à chaque
             // activation de la scène, par l'horloge du jeu ; rien de la partie n'en dépend.
@@ -87,7 +92,10 @@ namespace IdlePond.Jeu.Scene
             if (partie == null) return;
             partie.EtatChange -= SurEtatChange;
             partie.EvenementsDeJeu -= SurEvenements;
+            partie.Touchee -= SurToucher;
         }
+
+        void SurToucher(GainDuToucher _) => JoueurDeSons?.Toucher(Time.timeAsDouble);
 
         void OnDestroy()
         {
@@ -108,6 +116,7 @@ namespace IdlePond.Jeu.Scene
             EauVivante?.Animer(horloge, premiereVisible, derniereVisible);
             Voile?.Animer(Time.deltaTime);
             Heros?.Animer(horloge);
+            JoueurDeSons?.Animer(horloge);
         }
 
         void SurEtatChange(EtatJeu etat)
@@ -129,6 +138,7 @@ namespace IdlePond.Jeu.Scene
             foreach (var e in evenements)
                 if (e.Genre == IdlePond.Jeu.GenreDEvenement.CreuxOuvert) decor?.Ouvrir((int)e.Valeur, Time.timeAsDouble);
             RetoursVisuels?.Recevoir(evenements, Time.timeAsDouble, Vue != null ? Vue.Paliers.Count : 1, Nageurs != null ? Nageurs.CentreDuPremier : null);
+            JoueurDeSons?.Recevoir(evenements, Time.timeAsDouble);
         }
 
         /// Pour les tests et les captures : une taille de cadre en pixels d'écran, à la place
@@ -166,6 +176,8 @@ namespace IdlePond.Jeu.Scene
             EauVivante.Dessiner(v);
             var assiseDuBas = v.Paliers.Count > 0 ? v.Paliers[v.Paliers.Count - 1].Assise : RegistreDArt.ASSISES_DESSINEES[0];
             Voile.Viser(v.EauTroublee, RegistreDArt.DecorDe(assiseDuBas).Voile);
+            // L'ambiance est celle du lieu du bas : elle change à la percée et à la renaissance.
+            JoueurDeSons.Lieu(assiseDuBas, Time.timeAsDouble);
             // Le redessin remet les pièces au départ : on les replace avant que l'image soit rendue.
             Nageurs.Animer(Time.timeAsDouble, premiereVisible, derniereVisible, EtatDesTribus, Reactions);
             Heros.Animer(Time.timeAsDouble);

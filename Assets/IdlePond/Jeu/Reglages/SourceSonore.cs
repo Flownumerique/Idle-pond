@@ -32,6 +32,20 @@ namespace IdlePond.Jeu
             magasin = null;
         }
 
+        /// Change le volume propre au son et le pose aussitôt (un fondu, par exemple).
+        public void PoserLeVolumeDeBase(float volume)
+        {
+            volumeDeBase = volume;
+            if (magasin != null) Regler(magasin.Courants);
+        }
+
+        /// Change de canal et pose aussitôt le volume qui va avec.
+        public void PoserLeCanal(Canal nouveau)
+        {
+            canal = nouveau;
+            if (magasin != null) Regler(magasin.Courants);
+        }
+
         void Regler(Reglages r) => source.volume = volumeDeBase * Son.VolumeEffectif(canal, r);
     }
 }

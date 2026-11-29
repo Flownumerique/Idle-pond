@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &733826913
+--- !u!1 &474845662
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,55 +127,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 733826915}
-  - component: {fileID: 733826914}
-  m_Layer: 0
-  m_Name: Atelier
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &733826914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 733826913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eaca88a01d6551947846f5f6bd028e3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: IdlePond.Atelier::IdlePond.Atelier.Atelier
-  section: 2
-  depart: 0
---- !u!4 &733826915
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 733826913}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &768313643
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 768313646}
-  - component: {fileID: 768313645}
-  - component: {fileID: 768313644}
+  - component: {fileID: 474845665}
+  - component: {fileID: 474845664}
+  - component: {fileID: 474845663}
   m_Layer: 0
   m_Name: Interface
   m_TagString: Untagged
@@ -183,25 +137,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &768313644
+--- !u!114 &474845663
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 768313643}
+  m_GameObject: {fileID: 474845662}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc7d4abe0cf74ac98a507ecff7c60073, type: 3}
   m_Name: 
   m_EditorClassIdentifier: IdlePond.Jeu::IdlePond.Jeu.UI.RacineDeLInterface
---- !u!114 &768313645
+--- !u!114 &474845664
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 768313643}
+  m_GameObject: {fileID: 474845662}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
@@ -218,13 +172,13 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!4 &768313646
+--- !u!4 &474845665
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 768313643}
+  m_GameObject: {fileID: 474845662}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -233,7 +187,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &775400968
+--- !u!1 &1206482005
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -241,9 +195,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 775400971}
-  - component: {fileID: 775400970}
-  - component: {fileID: 775400969}
+  - component: {fileID: 1206482008}
+  - component: {fileID: 1206482007}
+  - component: {fileID: 1206482006}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -251,21 +205,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &775400969
+--- !u!81 &1206482006
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 775400968}
+  m_GameObject: {fileID: 1206482005}
   m_Enabled: 1
---- !u!20 &775400970
+--- !u!20 &1206482007
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 775400968}
+  m_GameObject: {fileID: 1206482005}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -310,13 +264,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &775400971
+--- !u!4 &1206482008
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 775400968}
+  m_GameObject: {fileID: 1206482005}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.6, y: -2, z: -10}
@@ -325,7 +279,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1653652470
+--- !u!1 &1663043985
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -333,34 +287,36 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1653652472}
-  - component: {fileID: 1653652471}
+  - component: {fileID: 1663043987}
+  - component: {fileID: 1663043986}
   m_Layer: 0
-  m_Name: Boucle
+  m_Name: SceneDeLaMare
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1653652471
+--- !u!114 &1663043986
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1653652470}
+  m_GameObject: {fileID: 1663043985}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1feffb01f768338a5ca144d8c68ba58, type: 3}
+  m_Script: {fileID: 11500000, guid: 4ef9e1b52fc213e84a871502c1497b63, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: IdlePond.Jeu::IdlePond.Jeu.Boucle
---- !u!4 &1653652472
+  m_EditorClassIdentifier: IdlePond.Jeu::IdlePond.Jeu.Scene.SceneDeLaMare
+  catalogue: {fileID: 11400000, guid: cbad010af29e90c4f855abd9b851da81, type: 2}
+  sons: {fileID: 11400000, guid: f544911037f79d740be2192de24b07e1, type: 2}
+--- !u!4 &1663043987
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1653652470}
+  m_GameObject: {fileID: 1663043985}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -369,7 +325,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1873814232
+--- !u!1 &1669921980
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -377,35 +333,80 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1873814234}
-  - component: {fileID: 1873814233}
+  - component: {fileID: 1669921982}
+  - component: {fileID: 1669921981}
   m_Layer: 0
-  m_Name: SceneDeLaMare
+  m_Name: Atelier
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1873814233
+--- !u!114 &1669921981
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1873814232}
+  m_GameObject: {fileID: 1669921980}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ef9e1b52fc213e84a871502c1497b63, type: 3}
+  m_Script: {fileID: 11500000, guid: eaca88a01d6551947846f5f6bd028e3c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: IdlePond.Jeu::IdlePond.Jeu.Scene.SceneDeLaMare
-  catalogue: {fileID: 11400000, guid: cbad010af29e90c4f855abd9b851da81, type: 2}
---- !u!4 &1873814234
+  m_EditorClassIdentifier: IdlePond.Atelier::IdlePond.Atelier.Atelier
+  section: 2
+  depart: 0
+--- !u!4 &1669921982
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1873814232}
+  m_GameObject: {fileID: 1669921980}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1957894370
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1957894372}
+  - component: {fileID: 1957894371}
+  m_Layer: 0
+  m_Name: Boucle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1957894371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957894370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1feffb01f768338a5ca144d8c68ba58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: IdlePond.Jeu::IdlePond.Jeu.Boucle
+--- !u!4 &1957894372
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957894370}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -418,8 +419,8 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 775400971}
-  - {fileID: 1873814234}
-  - {fileID: 1653652472}
-  - {fileID: 768313646}
-  - {fileID: 733826915}
+  - {fileID: 1206482008}
+  - {fileID: 1663043987}
+  - {fileID: 1957894372}
+  - {fileID: 474845665}
+  - {fileID: 1669921982}

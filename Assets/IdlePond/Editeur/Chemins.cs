@@ -11,6 +11,8 @@ namespace IdlePond.Editeur
     {
         public const string ART = "Assets/IdlePond/Art";
         public const string CATALOGUE = ART + "/Catalogue.asset";
+        /// Le catalogue des sons (spec du 2026-11-29), rempli par « Générer les sons provisoires ».
+        public const string SONS = ART + "/Sons.asset";
         public const string VOILE = "Eau/voile.png";
         public const string ECLAT = "Eau/eclat.png";
         /// Une couche des caustiques de l'eau (2026-11-25).
