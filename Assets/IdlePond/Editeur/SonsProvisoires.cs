@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using static IdlePond.Editeur.Synthe;
+
+namespace IdlePond.Editeur
+{
+    /// <summary>
+    /// IdlePond — les sons provisoires (spec du 2026-11-29), fabriqués par `Synthe` comme les
+    /// sprites provisoires par le générateur : un vrai son prend la place d'un fichier en
+    /// portant le même nom, sans toucher au code. Les timbres sont des esquisses, à l'oreille.
+    /// </summary>
+    public static class SonsProvisoires
+    {
+        public const double DUREE_D_AMBIANCE = 16.0;
+        /// Ce qui est fondu sur le début d'une boucle d'ambiance.
+        const double COUTURE = 0.5;
+
+        public static string Chemin(string nom) => $"Sons/{nom}.wav";
+
+        public static readonly string[] NOMS =
+        {
+            "ambiance-noue", "ambiance-gour",
+            "toucher", "roche", "percee", "seuil", "ralliement", "trouble", "renaissance",
+        };
+
+        /// Chemin relatif à `Art/` → octets WAV.
+        public static SortedDictionary<string, byte[]> Produire()
+        {
+            var sons = new Dictionary<string, Func<double[]>>
+            {
+                ["ambiance-noue"] = AmbianceNoue,
+                ["ambiance-gour"] = AmbianceGour,
+                ["toucher"] = Toucher,
+                ["roche"] = Roche,
+                ["percee"] = Percee,
+                ["seuil"] = Seuil,
+                ["ralliement"] = Ralliement,
+                ["trouble"] = Trouble,
+                ["renaissance"] = Renaissance,
+            };
+            var sortie = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
+            foreach (var nom in NOMS) sortie[Chemin(nom)] = Wav.Encoder(EnFlottants(sons[nom]()));
+            return sortie;
+        }
+
+        // ── Les ambiances ─────────────────────────────────────────────────────────────────
+        // Tout ce qui oscille fait un nombre entier de périodes en 16 s (fréquences multiples
+        // de 1/16 Hz) ; le bruit est bouclé par `Boucler` ; les bruits brefs (bulles, gouttes,
+        // grenouilles) tombent loin des deux bouts.
+
+        static double[] Toile(out int n, out int m)
+        {
+            n = Echantillons(DUREE_D_AMBIANCE);
+            m = Echantillons(COUTURE);
+            return new double[n + m];
+        }
+
+        /// La Noue : l'eau calme, des bulles, deux grenouilles au loin, une nappe douce en quinte.
+        static double[] AmbianceNoue()
+        {
+            var x = Toile(out var n, out var m);
+            var eau = PasseBas(BruitBlanc(x.Length, 11), 380);
+            Multiplier(eau, t => 0.9 + 0.1 * Math.Sin(2 * Math.PI * t * 2 / DUREE_D_AMBIANCE));
+            Ajouter(x, eau, 1.0);
+            foreach (var (f, a) in new[] { (220.0, 0.05), (330.0, 0.035), (440.0, 0.012) })
+                Sinus(x, 0, x.Length / F, _ => f, t => a * (0.7 + 0.3 * Math.Sin(2 * Math.PI * t / DUREE_D_AMBIANCE)));
+            var b = new Bruit(23);
+            for (var i = 0; i < 11; i++) Bulle(x, 1.0 + b.Uniforme() * 14.0, 0.05 + 0.04 * b.Uniforme(), 350 + 300 * b.Uniforme());
+            Grenouille(x, 4.3, 170);
+            Grenouille(x, 11.6, 150);
+            return Finir(Boucler(x, n, m), 0.5, 0);
+        }
+
+        /// Le Gour : le courant qui ondule, des gouttes qui résonnent, une nappe plus froide.
+        static double[] AmbianceGour()
+        {
+            var x = Toile(out var n, out var m);
+            var courant = PasseBas(BruitBlanc(x.Length, 37), 1100);
+            Multiplier(courant, t => 0.6 + 0.4 * Math.Sin(2 * Math.PI * t * 3 / DUREE_D_AMBIANCE));
+            Ajouter(x, courant, 0.6);
+            foreach (var (f, a) in new[] { (110.0, 0.05), (130.8125, 0.03), (165.0, 0.03) })
+                Sinus(x, 0, x.Length / F, _ => f, t => a * (0.7 + 0.3 * Math.Cos(2 * Math.PI * t / DUREE_D_AMBIANCE)));
+            var gouttes = new double[x.Length];
+            var b = new Bruit(41);
+            for (var i = 0; i < 7; i++)
+            {
+                var hauteur = 1200 + 700 * b.Uniforme();
+                Sinus(gouttes, 1.0 + b.Uniforme() * 13.0, 0.12, t => hauteur * (1 - 2.5 * t), Percussion(0.25, 0.002, 0.03));
+            }
+            Echo(gouttes, 0.23, 0.45, 3);
+            Ajouter(x, gouttes);
+            return Finir(Boucler(x, n, m), 0.5, 0);
+        }
+
+        static void Bulle(double[] x, double debut, double duree, double depart) =>
+            Sinus(x, debut, duree, t => depart * (1 + 6 * t / duree), Percussion(0.12, 0.003, duree / 3));
+
+        /// Cinq coassements brefs : un grave riche en harmoniques, battu à 22 Hz.
+        static void Grenouille(double[] x, double debut, double hauteur)
+        {
+            for (var k = 0; k < 5; k++)
+                foreach (var (h, a) in new[] { (1.0, 0.05), (2.0, 0.03), (3.0, 0.02) })
+                    Sinus(x, debut + k * 0.045, 0.04, _ => hauteur * h, t => a * Math.Sin(Math.PI * t / 0.04));
+        }
+
+        // ── Les effets ────────────────────────────────────────────────────────────────────
+
+        static double[] Effet(double secondes) => new double[Echantillons(secondes)];
+
+        /// Un plop d'eau : une goutte qui monte vite puis s'éteint.
+        static double[] Toucher()
+        {
+            var x = Effet(0.25);
+            Sinus(x, 0, 0.25, t => 280 + 700 * Math.Min(1, t / 0.035), Percussion(1, 0.002, 0.045));
+            return Finir(x, 0.7, 0.02);
+        }
+
+        /// La roche qui cède : un choc sourd, puis des éclats qui roulent.
+        static double[] Roche()
+        {
+            var x = Effet(0.7);
+            Sinus(x, 0, 0.4, t => 75 - 30 * t, Percussion(0.9, 0.003, 0.09));
+            var grain = PasseBas(BruitBlanc(x.Length, 53), 1400);
+            Multiplier(grain, t => Math.Exp(-t / 0.12) + 0.6 * Eclat(t, 0.14) + 0.4 * Eclat(t, 0.29) + 0.25 * Eclat(t, 0.43));
+            Ajouter(x, grain, 1.6);
+            return Finir(x, 0.8, 0.05);
+        }
+
+        static double Eclat(double t, double a) => t < a ? 0 : Math.Exp(-(t - a) / 0.03);
+
+        /// La percée : une gerbe d'eau qui jaillit, s'ouvre et retombe, et un éclat de Courant.
+        static double[] Percee()
+        {
+            var x = Effet(2.2);
+            var d = x.Length / F;
+            var gerbe = PasseBas(BruitBlanc(x.Length, 67), i => 300 + 3200 * Math.Sin(Math.PI * Math.Min(1, i / F / d)));
+            Multiplier(gerbe, t => Math.Min(1, t / 0.12) * Math.Exp(-t / 0.7));
+            Ajouter(x, gerbe, 2.0);
+            Sinus(x, 0.05, 1.8, t => 330 + 330 * t, Percussion(0.12, 0.2, 0.5));
+            Sinus(x, 0.05, 1.8, t => 495 + 495 * t, Percussion(0.07, 0.2, 0.5));
+            return Finir(x, 0.8, 0.1);
+        }
+
+        /// Un seuil : une cloche d'or, partiels inharmoniques qui s'éteignent chacun à son pas.
+        static double[] Seuil()
+        {
+            var x = Effet(1.6);
+            foreach (var (r, a, tau) in new[] { (1.0, 1.0, 0.6), (2.76, 0.45, 0.3), (5.4, 0.25, 0.15), (8.93, 0.1, 0.08) })
+                Sinus(x, 0, 1.6, _ => 880 * r, Percussion(a, 0.002, tau));
+            return Finir(x, 0.6, 0.05);
+        }
+
+        /// Un ralliement : un accord majeur qui monte, note à note.
+        static double[] Ralliement()
+        {
+            var x = Effet(1.5);
+            var notes = new[] { 440.0, 554.37, 659.25, 880.0 };
+            for (var k = 0; k < notes.Length; k++)
+            {
+                var f = notes[k];
+                Sinus(x, k * 0.11, 1.5 - k * 0.11, _ => f, Percussion(0.5, 0.01, 0.45));
+                Sinus(x, k * 0.11, 1.5 - k * 0.11, _ => 2 * f, Percussion(0.15, 0.01, 0.25));
+            }
+            return Finir(x, 0.6, 0.08);
+        }
+
+        /// L'eau qui se trouble : un grondement sourd qui enfle et retombe.
+        static double[] Trouble()
+        {
+            var x = Effet(2.0);
+            var grondement = PasseBas(PasseBas(BruitBlanc(x.Length, 79), 160), 160);
+            Multiplier(grondement, Enfle(0.7, 2.0));
+            Ajouter(x, grondement, 6.0);
+            Sinus(x, 0, 2.0, t => 55 - 8 * t, Enfle(0.7, 2.0));
+            return Finir(x, 0.7, 0.1);
+        }
+
+        /// Monte en `attaque` secondes, redescend jusqu'à `fin`.
+        static Func<double, double> Enfle(double attaque, double fin) =>
+            t => t < attaque ? Math.Sin(Math.PI / 2 * t / attaque) : Math.Cos(Math.PI / 2 * Math.Min(1, (t - attaque) / (fin - attaque)));
+
+        /// La renaissance : un souffle qui s'ouvre, et un accord grave qui monte d'une quinte.
+        static double[] Renaissance()
+        {
+            var x = Effet(2.6);
+            var souffle = PasseBas(BruitBlanc(x.Length, 97), i => 200 + 1800 * Math.Min(1, i / F / 1.2));
+            Multiplier(souffle, Enfle(1.0, 2.6));
+            Ajouter(x, souffle, 1.5);
+            var enfle = Enfle(1.2, 2.6);
+            foreach (var (f, a) in new[] { (110.0, 0.35), (165.0, 0.25), (220.0, 0.15) })
+                Sinus(x, 0, 2.6, t => f * (1 + 0.5 * Math.Min(1, t / 1.6)), t => a * enfle(t));
+            return Finir(x, 0.7, 0.1);
+        }
+    }
+}
