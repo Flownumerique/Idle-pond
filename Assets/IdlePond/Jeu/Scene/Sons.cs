@@ -40,6 +40,19 @@ namespace IdlePond.Jeu.Scene
 
         public static string AmbianceDe(string assise) => "ambiance-" + assise;
 
+        /// La voix à prendre pour un effet : la première libre ; toutes occupées, la plus
+        /// ancienne (`ordre`, de la plus ancienne à la plus récente ; une voix absente de
+        /// l'ordre n'a jamais servi).
+        public static int VoixAPrendre(IReadOnlyList<bool> occupees, IReadOnlyList<int> ordre)
+        {
+            for (var i = 0; i < occupees.Count; i++) if (!occupees[i]) return i;
+            return ordre.Count > 0 ? ordre[0] : 0;
+        }
+
+        /// Laquelle des deux ambiances prend un nouveau lieu : la moins forte, celle dont
+        /// l'arrêt s'entend le moins (à égalité, la seconde).
+        public static int LaPlusDiscrete(float niveau0, float niveau1) => niveau0 < niveau1 ? 0 : 1;
+
         /// La hauteur du `n`-ième toucher : ± 2 demi-tons, toujours la même pour un même `n`,
         /// pour qu'une rafale de touchers ne sonne pas comme une mitraillette.
         public static float HauteurDuToucher(int n)

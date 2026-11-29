@@ -20,6 +20,7 @@ namespace IdlePond.Editeur
             try
             {
                 GenerateurDeSprites.Ecrire(SonsProvisoires.Produire());
+                NePasNormaliser();
                 Reconstruire();
                 AssetDatabase.SaveAssets();
                 Debug.Log("IdlePond : sons provisoires générés.");
@@ -29,6 +30,25 @@ namespace IdlePond.Editeur
                 Debug.LogException(e);
                 if (Application.isBatchMode) EditorApplication.Exit(1);
                 else throw;
+            }
+        }
+
+        /// Le niveau de chaque son est voulu (une ambiance plus basse qu'un effet) ; normalisé à
+        /// l'import, tout monterait au plafond et quatre voix sur l'ambiance satureraient. Vaut
+        /// pour les vrais sons aussi. `normalize` n'a pas d'accesseur public.
+        public static void NePasNormaliser()
+        {
+            foreach (var nom in SonsProvisoires.NOMS)
+            {
+                var importeur = AssetImporter.GetAtPath(Chemins.ART + "/" + SonsProvisoires.Chemin(nom));
+                if (importeur == null) continue;
+                var serialise = new SerializedObject(importeur);
+                var normaliser = serialise.FindProperty("m_Normalize") ?? serialise.FindProperty("normalize");
+                if (normaliser == null) { Debug.LogWarning("IdlePond : réglage de normalisation introuvable pour " + importeur.assetPath); continue; }
+                if (!normaliser.boolValue) continue;
+                normaliser.boolValue = false;
+                serialise.ApplyModifiedPropertiesWithoutUndo();
+                importeur.SaveAndReimport();
             }
         }
 

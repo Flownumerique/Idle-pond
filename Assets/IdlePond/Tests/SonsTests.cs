@@ -69,5 +69,24 @@ namespace IdlePond.Tests
             Assert.That(l.Autoriser(Effet.Roche, 0.05), Is.False);
             Assert.That(l.Autoriser(Effet.Roche, 0.1), Is.True);
         }
+
+        [Test, Description("une voix libre d'abord : un toucher ne coupe pas une cloche qui sonne")]
+        public void Une_voix_libre_d_abord()
+        {
+            Assert.That(Sons.VoixAPrendre(new[] { true, false, true, true }, new[] { 0, 1, 2, 3 }), Is.EqualTo(1));
+        }
+
+        [Test, Description("toutes occupées : la plus ancienne")]
+        public void Toutes_occupees_la_plus_ancienne()
+        {
+            Assert.That(Sons.VoixAPrendre(new[] { true, true, true, true }, new[] { 2, 0, 3, 1 }), Is.EqualTo(2));
+        }
+
+        [Test, Description("le nouveau lieu prend l'ambiance la plus discrète")]
+        public void Le_nouveau_lieu_prend_la_plus_discrete()
+        {
+            Assert.That(Sons.LaPlusDiscrete(0.6f, 0f), Is.EqualTo(1));
+            Assert.That(Sons.LaPlusDiscrete(0.1f, 0.5f), Is.EqualTo(0));
+        }
     }
 }

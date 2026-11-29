@@ -40,5 +40,15 @@ namespace IdlePond.Tests
             Assert.That(guid, Is.Not.Empty);
             Assert.That(scene, Does.Contain(guid));
         }
+
+        [Test, Description("aucun son n'est normalisé à l'import : les niveaux voulus tiennent")]
+        public void Aucun_son_n_est_normalise()
+        {
+            foreach (var nom in SonsProvisoires.NOMS)
+            {
+                var meta = System.IO.File.ReadAllText(Chemins.ART + "/" + SonsProvisoires.Chemin(nom) + ".meta");
+                Assert.That(meta, Does.Contain("normalize: 0"), nom);
+            }
+        }
     }
 }

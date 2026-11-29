@@ -21,11 +21,16 @@ namespace IdlePond.Jeu.Scene
         readonly SourceSonore[] reglagesDesAmbiances = new SourceSonore[2];
         readonly AudioSource[] voix = new AudioSource[VOIX];
         readonly Limiteur limiteur = new Limiteur();
-        int prochaineVoix;
+        /// L'ordre des voix, de la plus ancienne à la plus récente.
+        readonly List<int> ordreDesVoix = new List<int>();
         int touchers;
         int active;
         double debutDuFondu = double.NegativeInfinity;
         string lieu;
+        /// Le volume de base de chaque ambiance : où il en est, d'où part le fondu, où il va.
+        readonly float[] niveaux = new float[2];
+        readonly float[] departs = new float[2];
+        readonly float[] cibles = new float[2];
 
         public JoueurDeSons(Transform parent, CatalogueDeSons catalogue)
         {
@@ -54,19 +59,38 @@ namespace IdlePond.Jeu.Scene
         }
 
         /// Le lieu du bas : son ambiance prend la place de l'autre en `FONDU` secondes. Un lieu
-        /// sans ambiance éteint doucement celle qui jouait.
+        /// sans ambiance éteint doucement celle qui jouait. Un second changement pendant un
+        /// fondu repart des volumes où ils en sont : rien ne saute.
         public void Lieu(string assise, double instant)
         {
             if (assise == lieu) return;
             lieu = assise;
             var clip = catalogue != null ? catalogue.De(Sons.AmbianceDe(assise)) : null;
-            active = 1 - active;
-            var source = ambiances[active];
-            source.Stop();
-            source.clip = clip;
-            reglagesDesAmbiances[active].PoserLeVolumeDeBase(0f);
-            if (clip != null) source.Play();
+            var sortante = 1 - active;
+            if (clip != null && ambiances[sortante].clip == clip && ambiances[sortante].isPlaying)
+                // On revient au lieu qu'on quittait : le fondu repart en arrière.
+                active = sortante;
+            else
+            {
+                // La plus discrète des deux sources prend le nouveau lieu.
+                active = Sons.LaPlusDiscrete(niveaux[0], niveaux[1]);
+                var source = ambiances[active];
+                source.Stop();
+                source.clip = clip;
+                Poser(active, 0f);
+                if (clip != null) source.Play();
+            }
+            departs[0] = niveaux[0];
+            departs[1] = niveaux[1];
+            cibles[active] = ambiances[active].clip != null ? BASE_AMBIANCE : 0f;
+            cibles[1 - active] = 0f;
             debutDuFondu = instant;
+        }
+
+        void Poser(int i, float niveau)
+        {
+            niveaux[i] = niveau;
+            reglagesDesAmbiances[i].PoserLeVolumeDeBase(niveau);
         }
 
         public void Recevoir(IEnumerable<EvenementDeJeu> evenements, double instant)
@@ -88,11 +112,10 @@ namespace IdlePond.Jeu.Scene
         {
             if (double.IsNegativeInfinity(debutDuFondu)) return;
             var a = Mathf.Clamp01((float)((instant - debutDuFondu) / FONDU));
-            reglagesDesAmbiances[active].PoserLeVolumeDeBase(BASE_AMBIANCE * a);
-            reglagesDesAmbiances[1 - active].PoserLeVolumeDeBase(BASE_AMBIANCE * (1f - a));
+            for (var i = 0; i < 2; i++) Poser(i, Mathf.Lerp(departs[i], cibles[i], a));
             if (a >= 1f)
             {
-                ambiances[1 - active].Stop();
+                if (cibles[1 - active] <= 0f) ambiances[1 - active].Stop();
                 debutDuFondu = double.NegativeInfinity;
             }
         }
@@ -102,9 +125,18 @@ namespace IdlePond.Jeu.Scene
             if (!limiteur.Autoriser(effet, instant)) return;
             var clip = catalogue != null ? catalogue.De(Sons.Nom(effet)) : null;
             if (clip == null) return;
-            // La voix la plus ancienne est reprise.
-            var v = voix[prochaineVoix];
-            prochaineVoix = (prochaineVoix + 1) % VOIX;
+            // Une voix libre d'abord ; sinon la plus ancienne. Une rafale de touchers ne coupe
+            // pas une cloche qui sonne encore, tant qu'une voix est libre.
+            var occupees = new bool[VOIX];
+            var libres = 0;
+            for (var i = 0; i < VOIX; i++) { occupees[i] = voix[i].isPlaying; if (!occupees[i]) libres++; }
+            // Le toucher est le son ordinaire : faute de voix libre, il se tait plutôt que de
+            // couper un seuil ou une renaissance.
+            if (libres == 0 && effet == Effet.Toucher) return;
+            var choisie = Sons.VoixAPrendre(occupees, ordreDesVoix);
+            ordreDesVoix.Remove(choisie);
+            ordreDesVoix.Add(choisie);
+            var v = voix[choisie];
             v.Stop();
             v.clip = clip;
             v.pitch = hauteur;
