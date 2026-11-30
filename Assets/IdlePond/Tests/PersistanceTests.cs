@@ -400,8 +400,170 @@ namespace IdlePond.Tests
                 var second = Reducteur.Tick(premier, 10);
                 Persistance.Sauvegarder(dossier, second, 2);
                 AssertEtatsIdentiques(Persistance.Charger(dossier, Horloge2026).Etat, second);
-                Assert.That(Directory.GetFiles(dossier).Select(Path.GetFileName), Is.EqualTo(new[] { Persistance.NOM_DU_FICHIER }));
+                Assert.That(Directory.GetFiles(dossier).Select(Path.GetFileName).Where(f => !f.StartsWith("idlepond.secours-")),
+                    Is.EqualTo(new[] { Persistance.NOM_DU_FICHIER }), "aucun fichier temporaire ne reste");
             });
+        }
+
+        /* ─── Les copies de secours (lot 6) ─────────────────────────────────────────*/
+
+        const long HEURE = Persistance.PERIODE_DE_SECOURS_MS;
+
+        /// L'instant écrit dans un fichier de partie : ce qui dit de quand date une copie.
+        static long InstantDe(string chemin) => (long)JObject.Parse(File.ReadAllText(chemin))["dernierInstantMs"];
+
+        [Test, Description("la première sauvegarde ne fait pas de copie : il n’y avait rien à copier")]
+        public void La_premiere_sauvegarde_ne_fait_pas_de_copie() => DansUnDossier(dossier =>
+        {
+            Persistance.Sauvegarder(dossier, EtatRiche(), 1_000);
+            Assert.That(File.Exists(Persistance.CheminDeSecours(dossier, 0)), Is.False);
+        });
+
+        [Test, Description("l’ancienne sauvegarde devient une copie, puis au plus une copie par heure")]
+        public void Au_plus_une_copie_de_secours_par_heure() => DansUnDossier(dossier =>
+        {
+            var etat = EtatRiche();
+            Persistance.Sauvegarder(dossier, etat, 1_000);
+            Persistance.Sauvegarder(dossier, etat, 11_000);
+            var copie = Persistance.CheminDeSecours(dossier, 0);
+            Assert.That(InstantDe(copie), Is.EqualTo(1_000), "la copie est la sauvegarde d’avant, pas la nouvelle");
+
+            // Dix secondes, puis presque une heure plus tard : la copie ne bouge pas.
+            Persistance.Sauvegarder(dossier, etat, 21_000);
+            Persistance.Sauvegarder(dossier, etat, 11_000 + HEURE - 1);
+            Assert.That(InstantDe(copie), Is.EqualTo(1_000));
+            Assert.That(File.Exists(Persistance.CheminDeSecours(dossier, 1)), Is.False);
+
+            // Une heure après la copie : la suivante, et la première recule d’un rang.
+            Persistance.Sauvegarder(dossier, etat, 11_000 + HEURE);
+            Assert.That(InstantDe(copie), Is.EqualTo(11_000 + HEURE - 1));
+            Assert.That(InstantDe(Persistance.CheminDeSecours(dossier, 1)), Is.EqualTo(1_000));
+        });
+
+        [Test, Description("les copies tournent : jamais plus de trois, la plus vieille part")]
+        public void Les_copies_tournent_et_la_plus_vieille_part() => DansUnDossier(dossier =>
+        {
+            var etat = EtatRiche();
+            for (var heure = 0; heure <= 5; heure++) Persistance.Sauvegarder(dossier, etat, heure * HEURE);
+
+            var copies = Directory.GetFiles(dossier, "idlepond.secours-*.json");
+            Assert.That(copies.Length, Is.EqualTo(Persistance.COPIES_DE_SECOURS));
+            Assert.That(Enumerable.Range(0, Persistance.COPIES_DE_SECOURS).Select(r => InstantDe(Persistance.CheminDeSecours(dossier, r))),
+                Is.EqualTo(new[] { 4 * HEURE, 3 * HEURE, 2 * HEURE }), "de la plus récente à la plus ancienne");
+        });
+
+        [Test, Description("une horloge qui recule fait une copie tout de suite, sans attendre de la rattraper")]
+        public void Une_horloge_qui_recule_fait_une_copie() => DansUnDossier(dossier =>
+        {
+            var etat = EtatRiche();
+            Persistance.Sauvegarder(dossier, etat, 10 * HEURE);
+            Persistance.Sauvegarder(dossier, etat, 10 * HEURE + 1);
+            Persistance.Sauvegarder(dossier, etat, 2 * HEURE);
+            Assert.That(InstantDe(Persistance.CheminDeSecours(dossier, 0)), Is.EqualTo(10 * HEURE + 1));
+            Assert.That(InstantDe(Persistance.CheminDeSecours(dossier, 1)), Is.EqualTo(10 * HEURE));
+        });
+
+        [Test, Description("une sauvegarde illisible est reprise de la copie de secours la plus récente qui se lit")]
+        public void Une_save_illisible_est_reprise_de_la_copie_la_plus_recente() => DansUnDossier(dossier =>
+        {
+            var ancienne = EtatRiche();
+            var recente = Reducteur.Tick(ancienne, 600);
+            Persistance.Sauvegarder(dossier, ancienne, 1_000);
+            Persistance.Sauvegarder(dossier, recente, 1_000 + HEURE);
+            Persistance.Sauvegarder(dossier, recente, 1_000 + 2 * HEURE);
+            // Copies : -0 = récente (1 h), -1 = ancienne. La plus récente est abîmée elle aussi.
+            File.WriteAllText(Persistance.CheminDeSecours(dossier, 0), "{ tronqué");
+            File.WriteAllText(Persistance.CheminDeLaSauvegarde(dossier), "{ tronqué aussi");
+
+            var charge = Persistance.Charger(dossier, Horloge2026);
+
+            Assert.That(charge.NouvellePartie, Is.False);
+            Assert.That(charge.RepriseDe, Is.EqualTo(Persistance.CheminDeSecours(dossier, 1)));
+            Assert.That(charge.DernierInstantMs, Is.EqualTo(1_000), "l’absence court depuis la copie");
+            AssertEtatsIdentiques(charge.Etat, ancienne);
+            Assert.That(charge.FichierMisDeCote, Is.Not.Null, "la save abîmée est quand même gardée de côté");
+        });
+
+        [Test, Description("une sauvegarde absente est reprise du .tmp resté complet (coupure sur WebGL)")]
+        public void Une_save_absente_est_reprise_du_tmp_complet() => DansUnDossier(dossier =>
+        {
+            var etat = EtatRiche();
+            Persistance.Sauvegarder(dossier, etat, 5_000);
+            var chemin = Persistance.CheminDeLaSauvegarde(dossier);
+            File.Move(chemin, chemin + ".tmp");
+
+            var charge = Persistance.Charger(dossier, Horloge2026);
+
+            Assert.That(charge.NouvellePartie, Is.False);
+            Assert.That(charge.RepriseDe, Is.EqualTo(chemin + ".tmp"));
+            Assert.That(charge.FichierMisDeCote, Is.Null);
+            AssertEtatsIdentiques(charge.Etat, etat);
+        });
+
+        [Test, Description("une sauvegarde lisible n’est jamais remplacée par une copie")]
+        public void Une_save_lisible_n_est_pas_remplacee_par_une_copie() => DansUnDossier(dossier =>
+        {
+            var ancienne = EtatRiche();
+            var recente = Reducteur.Tick(ancienne, 600);
+            Persistance.Sauvegarder(dossier, ancienne, 1_000);
+            Persistance.Sauvegarder(dossier, recente, 2_000);
+
+            var charge = Persistance.Charger(dossier, Horloge2026);
+
+            Assert.That(charge.RepriseDe, Is.Null);
+            AssertEtatsIdentiques(charge.Etat, recente);
+        });
+
+        /* ─── Le code de partie (lot 6) ─────────────────────────────────────────────*/
+
+        [Test, Description("un code de partie rend la même partie, et tient sur une ligne")]
+        public void Un_code_de_partie_fait_l_aller_retour()
+        {
+            var etat = EtatRiche();
+            var code = Persistance.Exporter(etat, 42);
+
+            Assert.That(code, Does.StartWith(Persistance.PREFIXE_DU_CODE));
+            Assert.That(code.Any(char.IsWhiteSpace), Is.False);
+            var import = Persistance.Importer(code, Horloge2026);
+            Assert.That(import.Reussi, Is.True, import.Refus);
+            AssertEtatsIdentiques(import.Etat, etat);
+        }
+
+        [Test, Description("un code collé avec des blancs et des retours à la ligne se lit quand même")]
+        public void Un_code_colle_avec_des_blancs_se_lit()
+        {
+            var etat = EtatRiche();
+            var code = Persistance.Exporter(etat, 42);
+            var abime = "  \n" + code.Substring(0, 30) + "\r\n" + code.Substring(30, 20) + " " + code.Substring(50) + "\n ";
+
+            var import = Persistance.Importer(abime, Horloge2026);
+
+            Assert.That(import.Reussi, Is.True, import.Refus);
+            AssertEtatsIdentiques(import.Etat, etat);
+        }
+
+        [Test, Description("un code faux est refusé avec sa raison, sans lever")]
+        public void Un_code_faux_est_refuse_avec_sa_raison()
+        {
+            var bon = Persistance.Exporter(EtatRiche(), 42);
+            var cas = new (string Code, string Refus)[]
+            {
+                (null, Textes.Ecran.CODE_VIDE),
+                ("   ", Textes.Ecran.CODE_VIDE),
+                ("bonjour", Textes.Ecran.CODE_INCONNU),
+                (bon.Substring(Persistance.PREFIXE_DU_CODE.Length), Textes.Ecran.CODE_INCONNU),
+                (bon.Substring(0, bon.Length / 2), Textes.Ecran.CODE_ABIME),
+                (Persistance.PREFIXE_DU_CODE + "@@@", Textes.Ecran.CODE_ABIME),
+                (Persistance.PREFIXE_DU_CODE + Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("{\"versionSave\": 99, \"contenu\": {}}")),
+                    Textes.Ecran.CODE_ABIME),
+            };
+            foreach (var (code, refus) in cas)
+            {
+                Import import = null;
+                Assert.DoesNotThrow(() => import = Persistance.Importer(code, Horloge2026), code);
+                Assert.That(import.Reussi, Is.False, code);
+                Assert.That(import.Refus, Is.EqualTo(refus), code);
+            }
         }
     }
 }

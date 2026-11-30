@@ -17,9 +17,18 @@ namespace IdlePond.Jeu
 
     /// <summary>
     /// Ce que `Charger` rend : l'état, l'instant de la dernière sauvegarde, et ce qu'il
-    /// est advenu d'un fichier illisible (son nouveau chemin), sinon null.
+    /// est advenu d'un fichier illisible (son nouveau chemin), sinon null. `RepriseDe` est le
+    /// fichier d'où la partie a été reprise quand la sauvegarde manquait ou ne se lisait
+    /// pas — le `.tmp` resté complet, ou une copie de secours —, sinon null.
     /// </summary>
-    public sealed record Chargement(EtatJeu Etat, long DernierInstantMs, bool NouvellePartie, string FichierMisDeCote);
+    public sealed record Chargement(EtatJeu Etat, long DernierInstantMs, bool NouvellePartie, string FichierMisDeCote,
+        string RepriseDe = null);
+
+    /// Ce qu'un code de partie a rendu à l'import : l'état, ou la raison du refus.
+    public sealed record Import(EtatJeu Etat, string Refus)
+    {
+        public bool Reussi => Etat != null;
+    }
 
     /// <summary>
     /// IdlePond — persistance : sérialisation Decimal et versionnage de save.
@@ -47,6 +56,22 @@ namespace IdlePond.Jeu
     {
         public const string NOM_DU_FICHIER = "idlepond.json";
         const string SUFFIXE_TEMPORAIRE = ".tmp";
+
+        /// <summary>
+        /// Les copies de secours (lot 6, 2026-11-30) : `idlepond.secours-0.json` est la plus
+        /// récente, `-2` la plus ancienne. Une sauvegarde sur dix secondes ne garde que la
+        /// dernière ; un état abîmé par un défaut du jeu y serait écrit et réécrit. Les copies
+        /// gardent ce qu'était la partie une, deux et trois heures de jeu plus tôt.
+        /// </summary>
+        public const int COPIES_DE_SECOURS = 3;
+
+        /// Le temps entre deux copies de secours, compté sur l'instant des sauvegardes.
+        public const long PERIODE_DE_SECOURS_MS = 3_600_000L;
+
+        const string PREFIXE_DE_SECOURS = "idlepond.secours-";
+
+        /// Le préfixe d'un code de partie : la version du format, pour pouvoir en changer.
+        public const string PREFIXE_DU_CODE = "IDLEPOND1:";
 
         /// <summary>
         /// Chaîne de migrations. Une entrée par version franchie : `MIGRATIONS[n]`
@@ -490,44 +515,187 @@ namespace IdlePond.Jeu
             var texte = ComposerLeFichier(Serialiser(etat), dernierInstantMs).ToString(Formatting.Indented);
             // Sans BOM : un fichier JSON qui en porte un déroute certains lecteurs.
             File.WriteAllText(temporaire, texte, new UTF8Encoding(false));
+            TournerLesSecours(dossier, dernierInstantMs);
             Fichiers.Remplacer(temporaire, cible);
         }
 
+        public static string CheminDeSecours(string dossier, int rang) =>
+            Path.Combine(dossier, PREFIXE_DE_SECOURS + rang.ToString(CultureInfo.InvariantCulture) + ".json");
+
+        /// L'instant de la copie de secours la plus récente, par dossier : relu du disque une
+        /// fois, pas à chaque sauvegarde.
+        static readonly Dictionary<string, long> dernierSecours = new Dictionary<string, long>();
+
         /// <summary>
-        /// Charge la sauvegarde du dossier. Absente : une nouvelle partie. Illisible — JSON
-        /// tronqué, version inconnue, trou dans la chaîne de migrations : une nouvelle
-        /// partie aussi, et le fichier fautif est renommé en
+        /// Avant que la nouvelle sauvegarde ne remplace l'ancienne, l'ancienne devient la
+        /// copie de secours la plus récente, si la précédente a plus d'une heure : les autres
+        /// reculent d'un rang, la plus vieille part. Une horloge qui recule (l'appareil remis à
+        /// l'heure) fait une copie tout de suite plutôt que d'attendre qu'elle rattrape.
+        ///
+        /// Rien ici n'empêche la sauvegarde : une copie qui échoue (disque plein, fichier
+        /// verrouillé) est une copie de moins, pas une partie perdue.
+        /// </summary>
+        static void TournerLesSecours(string dossier, long instantMs)
+        {
+            var cible = CheminDeLaSauvegarde(dossier);
+            if (!File.Exists(cible)) return;
+            var plusRecente = CheminDeSecours(dossier, 0);
+            var clef = Path.GetFullPath(dossier);
+            if (File.Exists(plusRecente))
+            {
+                if (!dernierSecours.TryGetValue(clef, out var derniere))
+                {
+                    derniere = InstantDuFichier(plusRecente) ?? long.MinValue;
+                    dernierSecours[clef] = derniere;
+                }
+                if (instantMs >= derniere && instantMs - derniere < PERIODE_DE_SECOURS_MS) return;
+            }
+            try
+            {
+                var plusVieille = CheminDeSecours(dossier, COPIES_DE_SECOURS - 1);
+                if (File.Exists(plusVieille)) File.Delete(plusVieille);
+                for (var rang = COPIES_DE_SECOURS - 2; rang >= 0; rang--)
+                {
+                    var source = CheminDeSecours(dossier, rang);
+                    if (File.Exists(source)) File.Move(source, CheminDeSecours(dossier, rang + 1));
+                }
+                File.Copy(cible, plusRecente);
+                dernierSecours[clef] = instantMs;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // Une copie de moins. La sauvegarde, elle, se fait.
+            }
+        }
+
+        /// `dernierInstantMs` d'un fichier de partie, ou null s'il ne se lit pas.
+        static long? InstantDuFichier(string chemin)
+        {
+            try
+            {
+                var racine = Lire(File.ReadAllText(chemin, Encoding.UTF8));
+                return TenterEntier(racine["dernierInstantMs"], out var instant) ? instant : (long?)null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Charge la sauvegarde du dossier. Illisible — JSON tronqué, version inconnue, trou
+        /// dans la chaîne de migrations : le fichier fautif est renommé en
         /// `idlepond.corrompue-&lt;horodatage&gt;.json` au lieu d'être écrasé. Une save
         /// illisible ne doit pas bloquer le jeu sur un écran blanc, ni détruire ce que le
-        /// joueur pourrait encore faire relire.
+        /// joueur pourrait encore faire relire. Absente ou illisible, la partie est reprise du
+        /// `.tmp` complet ou d'une copie de secours s'il en reste une qui se lit (lot 6) ; sinon,
+        /// une nouvelle partie.
         /// </summary>
         public static Chargement Charger(string dossier, IHorloge horloge)
         {
             var maintenant = horloge.MaintenantMs();
             var repli = Partie.NouvelEtat(horloge);
             var chemin = CheminDeLaSauvegarde(dossier);
-            if (!File.Exists(chemin)) return new Chargement(repli, maintenant, true, null);
+            string misDeCote = null;
+            if (File.Exists(chemin))
+            {
+                try
+                {
+                    var (etat, dernier) = LireLaPartie(File.ReadAllText(chemin, Encoding.UTF8), repli, maintenant);
+                    return new Chargement(etat, dernier, false, null);
+                }
+                catch (Exception)
+                {
+                    // Toute cause : JSON tronqué, version inconnue, champ du mauvais type, fichier
+                    // illisible. Une save qu'on ne sait pas lire est une save qu'on met de côté.
+                    misDeCote = MettreDeCote(chemin, maintenant);
+                }
+            }
 
+            // La sauvegarde manque ou ne se lit pas : avant de tout recommencer, ce qui reste.
+            // D'abord le `.tmp` — sur WebGL, une coupure entre l'effacement et le déplacement le
+            // laisse complet et plus récent que tout ; tronqué, il ne se lit pas et on passe.
+            // Puis les copies de secours, de la plus récente à la plus ancienne.
+            foreach (var candidat in Reprises(dossier))
+            {
+                if (!File.Exists(candidat)) continue;
+                try
+                {
+                    var (etat, dernier) = LireLaPartie(File.ReadAllText(candidat, Encoding.UTF8), repli, maintenant);
+                    return new Chargement(etat, dernier, false, misDeCote, candidat);
+                }
+                catch (Exception)
+                {
+                    // Illisible elle aussi : la suivante.
+                }
+            }
+            return new Chargement(repli, maintenant, true, misDeCote);
+        }
+
+        static IEnumerable<string> Reprises(string dossier)
+        {
+            yield return CheminDeLaSauvegarde(dossier) + SUFFIXE_TEMPORAIRE;
+            for (var rang = 0; rang < COPIES_DE_SECOURS; rang++) yield return CheminDeSecours(dossier, rang);
+        }
+
+        /// Le texte d'un fichier de partie, lu tout entier ou pas du tout.
+        static (EtatJeu Etat, long DernierInstantMs) LireLaPartie(string texte, EtatJeu repli, long maintenant)
+        {
+            var racine = Lire(texte);
+            if (!TenterEntier(racine["versionSave"], out var version) || version < int.MinValue || version > int.MaxValue)
+                throw new InvalidDataException("versionSave absente ou illisible");
+            if (!(racine["contenu"] is JObject contenu))
+                throw new InvalidDataException("contenu absent ou illisible");
+            var etat = Deserialiser(new SaveSerialisee((int)version, contenu), repli);
+            // Absent, `dernierInstantMs` vaut maintenant : on ne crédite pas une absence
+            // dont on ne connaît pas le début.
+            var dernier = TenterEntier(racine["dernierInstantMs"], out var instant) ? instant : maintenant;
+            return (etat, dernier);
+        }
+
+        /* ─── Le code de partie ─────────────────────────────────────────────────────*/
+
+        /// <summary>
+        /// La partie en un texte qu'on copie et qu'on colle ailleurs (lot 6, 2026-11-30) : le
+        /// préfixe du format, puis le fichier de partie en base64 — une seule ligne, sans
+        /// espace ni guillemet, qu'un champ de saisie ou une messagerie ne déforment pas. Pas
+        /// de compression : le fichier est petit, et la compression n'est pas sûre sur toutes
+        /// les cibles d'Unity.
+        /// </summary>
+        public static string Exporter(EtatJeu etat, long instantMs)
+        {
+            var texte = ComposerLeFichier(Serialiser(etat), instantMs).ToString(Formatting.None);
+            return PREFIXE_DU_CODE + Convert.ToBase64String(new UTF8Encoding(false).GetBytes(texte));
+        }
+
+        /// <summary>
+        /// Relit un code de partie. Tolère ce qu'un copier-coller ajoute : des blancs autour et
+        /// des retours à la ligne au milieu. Ne lève jamais : un code faux rend un refus, que
+        /// l'écran dit, et la partie en cours ne bouge pas.
+        /// </summary>
+        public static Import Importer(string code, IHorloge horloge)
+        {
+            if (string.IsNullOrWhiteSpace(code)) return new Import(null, Noyau.Donnees.Textes.Ecran.CODE_VIDE);
+            var net = new string(code.Where(c => !char.IsWhiteSpace(c)).ToArray());
+            if (!net.StartsWith(PREFIXE_DU_CODE, StringComparison.Ordinal)) return new Import(null, Noyau.Donnees.Textes.Ecran.CODE_INCONNU);
             try
             {
-                var racine = Lire(File.ReadAllText(chemin, Encoding.UTF8));
-                if (!TenterEntier(racine["versionSave"], out var version) || version < int.MinValue || version > int.MaxValue)
-                    throw new InvalidDataException("versionSave absente ou illisible");
-                if (!(racine["contenu"] is JObject contenu))
-                    throw new InvalidDataException("contenu absent ou illisible");
-                var etat = Deserialiser(new SaveSerialisee((int)version, contenu), repli);
-                // Absent, `dernierInstantMs` vaut maintenant : on ne crédite pas une absence
-                // dont on ne connaît pas le début.
-                var dernier = TenterEntier(racine["dernierInstantMs"], out var instant) ? instant : maintenant;
-                return new Chargement(etat, dernier, false, null);
+                var texte = new UTF8Encoding(false, true).GetString(Convert.FromBase64String(net.Substring(PREFIXE_DU_CODE.Length)));
+                var (etat, _) = LireLaPartie(texte, Partie.NouvelEtat(horloge), horloge.MaintenantMs());
+                return new Import(etat, null);
             }
             catch (Exception)
             {
-                // Toute cause : JSON tronqué, version inconnue, champ du mauvais type, fichier
-                // illisible. Une save qu'on ne sait pas lire est une save qu'on met de côté.
-                return new Chargement(repli, maintenant, true, MettreDeCote(chemin, maintenant));
+                return new Import(null, Noyau.Donnees.Textes.Ecran.CODE_ABIME);
             }
         }
+
+        /// <summary>
+        /// Copie la sauvegarde du dossier en `idlepond.avant-import-&lt;horodatage&gt;.json`
+        /// avant qu'un import ne la remplace, comme avant une réinitialisation.
+        /// </summary>
+        public static string CopierAvantImport(string dossier, long instantMs) =>
+            CopierAvant(dossier, "idlepond.avant-import", instantMs);
 
         /// Dates en chaînes : un texte qui ressemble à une date reste un texte.
         static JObject Lire(string texte)
@@ -543,11 +711,14 @@ namespace IdlePond.Jeu
         /// la copie se relit en la renommant `idlepond.json`. Rend son chemin, ou null s'il
         /// n'y avait rien à copier.
         /// </summary>
-        public static string CopierAvantReinitialisation(string dossier, long instantMs)
+        public static string CopierAvantReinitialisation(string dossier, long instantMs) =>
+            CopierAvant(dossier, "idlepond.avant-reinitialisation", instantMs);
+
+        static string CopierAvant(string dossier, string prefixe, long instantMs)
         {
             var chemin = CheminDeLaSauvegarde(dossier);
             if (!File.Exists(chemin)) return null;
-            var destination = CheminLibre(dossier, "idlepond.avant-reinitialisation", instantMs);
+            var destination = CheminLibre(dossier, prefixe, instantMs);
             File.Copy(chemin, destination);
             return destination;
         }

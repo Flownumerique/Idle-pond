@@ -288,7 +288,8 @@ Pour chaque lieu, la même liste, et rien dans le code hors des registres :
 ### Lot 6 — Le confort de vraie application · S à M
 
 - Rapport de retour détaillé (ce qui a été gagné, borné, automatisé).
-- Export et import de la save (texte), et une copie de secours tournante.
+- ~~Export et import de la save (texte), et une copie de secours tournante.~~ Fait le 2026-11-30
+  (`Persistance.Exporter`, `Importer`, `TournerLesSecours` ; `Partie.Exporter`, `Importer`).
 - Notifications locales (« ta contenance est pleine »), en respectant « ne jamais punir l'absence ».
 - Modules Android et iOS, premier build téléphone, budget de lumières mesuré sur un vrai appareil.
 - Les 5 verbes réservés aux succès (budget de 15, dont 10 à l'arbre) : toujours pas alloués.
@@ -328,6 +329,7 @@ Pour travailler le frontend sans ouvrir le noyau.
 | Succès | `RegleDesSucces.SuccesListables`, `ProgressionVersLeSucces`, `AssisesAtteintes` ; les annonces en attente sont dans `Partie` |
 | Voix | `Voix.PalierDe`, `Voix.AuMoins` |
 | Retour d'absence | `Partie.Retour` (secondes créditées), `OublierRetour()` |
+| Emporter, reprendre | `Partie.Exporter()` (le code d'une ligne), `Partie.Importer(code, dossier)` (rend `Import` : l'état, ou le refus à dire) |
 | Scène | `Jeu/Scene/VueDeScene` (pure) : ce que la scène doit montrer pour un état donné |
 
 Ce que l'écran **ne peut pas encore** demander : un événement « il vient de se passer ceci »

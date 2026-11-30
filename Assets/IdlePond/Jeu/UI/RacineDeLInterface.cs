@@ -223,6 +223,12 @@ namespace IdlePond.Jeu.UI
                     // parle de la nouvelle partie, pas de celle qui vient de partir.
                     if (accueil.Ouvert) accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: true));
                     dock.Fermer();
+                },
+                new MenuDesReglages.Transfert
+                {
+                    Exporter = () => partie.Exporter(),
+                    Copier = code => GUIUtility.systemCopyBuffer = code,
+                    Importer = ImporterLaPartie,
                 });
             accueil = new Accueil(racine.Q<VisualElement>("accueil"), EffacerLaPartie,
                 () => dock.Choisir(Tiroir.Reglages),
@@ -301,8 +307,11 @@ namespace IdlePond.Jeu.UI
             // dans la mare, sans quoi elles expireraient avant que le joueur ne les voie.
             // L'accueil demandé mais pas encore ouvert (pendant le branchement) compte aussi.
             if (ServicesDePartie.AccueilDemande || (accueil != null && accueil.Ouvert)) return;
+            // Une partie reprise d'une copie se dit toujours : ce n'est pas un succès, c'est ce
+            // qu'il est arrivé à la sauvegarde du joueur.
             if (!reglages.Courants.AnnoncesAffichees)
-                foreach (var id in partie.AAnnoncer.ToArray()) partie.OublierAnnonce(id);
+                foreach (var id in partie.AAnnoncer.ToArray())
+                    if (id != Partie.ANNONCE_DE_SECOURS) partie.OublierAnnonce(id);
             annonces.Afficher(partie.AAnnoncer);
         }
 
@@ -315,6 +324,23 @@ namespace IdlePond.Jeu.UI
             partie.Reinitialiser(Boucle.DossierDeSauvegarde());
             retour.Afficher(partie.Retour, partie.Rapport);
             AfficherLesAnnonces();
+        }
+
+        /// <summary>
+        /// Reprendre la partie d'un code, depuis les réglages. Refusé, rien ne bouge et le menu
+        /// dit pourquoi. Accepté, comme après Effacer : ce que l'écran montrait de l'ancienne
+        /// partie part avec elle, l'accueil ouvert parle de la nouvelle, et le tiroir se ferme
+        /// sur la mare, où l'annonce le dit.
+        /// </summary>
+        string ImporterLaPartie(string code)
+        {
+            var import = partie.Importer(code, Boucle.DossierDeSauvegarde());
+            if (!import.Reussi) return import.Refus;
+            retour.Afficher(partie.Retour, partie.Rapport);
+            if (accueil.Ouvert) accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: false));
+            dock.Fermer();
+            AfficherLesAnnonces();
+            return null;
         }
 
         /* ─── Les réglages ─────────────────────────────────────────────────────────── */

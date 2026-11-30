@@ -36,8 +36,20 @@ namespace IdlePond.Jeu.UI
         readonly List<Action> annulations = new List<Action>();
         Onglet ouvert = Onglet.Son;
 
+        /// Ce que la page Jeu demande à la partie pour l'emporter et la reprendre : le code de la
+        /// partie, le presse-papiers, et l'import, qui rend son refus ou null s'il a réussi.
+        public sealed class Transfert
+        {
+            public Func<string> Exporter;
+            public Action<string> Copier;
+            public Func<string, string> Importer;
+        }
+
+        /// Le temps où « Copié. » remplace le libellé du bouton.
+        const long DUREE_DU_COPIE_MS = 2000;
+
         public MenuDesReglages(VisualElement racine, MagasinDeReglages magasin, Func<FormatDAffichage> formatReconnu,
-            Func<bool> pleinEcranCourant, bool pleinEcranDisponible, bool mobile, Action effacerLaPartie)
+            Func<bool> pleinEcranCourant, bool pleinEcranDisponible, bool mobile, Action effacerLaPartie, Transfert transfert)
         {
             this.magasin = magasin;
             this.formatReconnu = formatReconnu;
@@ -54,7 +66,7 @@ namespace IdlePond.Jeu.UI
 
             ConstruireLeSon(Page(racine, Onglet.Son));
             ConstruireLAffichage(Page(racine, Onglet.Affichage), pleinEcranDisponible);
-            ConstruireLeJeu(Page(racine, Onglet.Jeu), effacerLaPartie);
+            ConstruireLeJeu(Page(racine, Onglet.Jeu), effacerLaPartie, transfert);
             ConstruireLAccessibilite(Page(racine, Onglet.Accessibilite));
 
             Ouvrir(ouvert);
@@ -103,7 +115,6 @@ namespace IdlePond.Jeu.UI
 
         void ConstruireLeSon(VisualElement page)
         {
-            page.Add(Elements.Texte("doux sm reglages-note", E.SONS_A_VENIR));
             PasAPas(page, E.VOLUME_GENERAL, "volume-general", r => r.VolumeGeneral, (r, v) => r with { VolumeGeneral = v }, CRAN_DE_VOLUME);
             PasAPas(page, E.VOLUME_MUSIQUE, "volume-musique", r => r.VolumeMusique, (r, v) => r with { VolumeMusique = v }, CRAN_DE_VOLUME);
             PasAPas(page, E.VOLUME_EFFETS, "volume-effets", r => r.VolumeEffets, (r, v) => r with { VolumeEffets = v }, CRAN_DE_VOLUME);
@@ -136,7 +147,7 @@ namespace IdlePond.Jeu.UI
             });
         }
 
-        void ConstruireLeJeu(VisualElement page, Action effacerLaPartie)
+        void ConstruireLeJeu(VisualElement page, Action effacerLaPartie, Transfert transfert)
         {
             Choix(page, E.NOTATION, null, new[]
             {
@@ -149,9 +160,62 @@ namespace IdlePond.Jeu.UI
             var ligne = Ligne(page, E.EFFACER_LA_PARTIE, E.EFFACER_DETAIL);
             ligne.Add(BoutonAConfirmer(E.EFFACER_LA_PARTIE, "reinitialiser", "bouton-danger", effacerLaPartie));
 
+            // Après Effacer, pas avant : Effacer reste où la main l'a toujours trouvé.
+            ConstruireLeTransfert(page, transfert);
+
             var pied = Ligne(page, E.RETABLIR_LES_REGLAGES, null);
             pied.Add(BoutonAConfirmer(E.RETABLIR_LES_REGLAGES, "retablir-reglages", "bouton-sobre",
                 () => magasin.Modifier(_ => Reglages.ParDefaut)));
+        }
+
+        /// <summary>
+        /// Emporter et reprendre la partie (lot 6, 2026-11-30). Copier montre aussi le code
+        /// dans un champ où il se sélectionne : le presse-papiers n'est pas sûr partout — dans
+        /// un navigateur, Unity ne l'atteint pas toujours. Reprendre passe par une
+        /// confirmation, comme Effacer : la partie en cours est remplacée.
+        /// </summary>
+        void ConstruireLeTransfert(VisualElement page, Transfert transfert)
+        {
+            if (transfert == null) return;
+
+            var emporter = Ligne(page, E.EMPORTER_LA_PARTIE, E.EMPORTER_DETAIL);
+            var code = new TextField { name = "code-emporte", isReadOnly = true };
+            code.AddToClassList("code-champ");
+            Elements.Montrer(code, false);
+            var copier = Elements.Conteneur("bouton bouton-sobre", "copier-le-code");
+            var libelle = Elements.Texte("base titre", E.COPIER_LE_CODE);
+            copier.Add(libelle);
+            IVisualElementScheduledItem minuterie = null;
+            copier.AddManipulator(new Clickable(() =>
+            {
+                var texte = transfert.Exporter();
+                code.value = texte;
+                Elements.Montrer(code, true);
+                transfert.Copier(texte);
+                Elements.Poser(libelle, E.CODE_COPIE);
+                minuterie?.Pause();
+                minuterie = copier.schedule.Execute(() => Elements.Poser(libelle, E.COPIER_LE_CODE)).StartingIn(DUREE_DU_COPIE_MS);
+            }));
+            emporter.Add(copier);
+            emporter.Add(code);
+            // Le code d'une partie vieillit avec elle : le tiroir refermé, on le cache.
+            annulations.Add(() => Elements.Montrer(code, false));
+
+            var reprendre = Ligne(page, E.REPRENDRE_UN_CODE, E.REPRENDRE_DETAIL);
+            var colle = new TextField { name = "code-colle" };
+            colle.AddToClassList("code-champ");
+            reprendre.Add(colle);
+            var refus = Elements.Texte("doux sm reglages-detail code-refus", "", "code-refus");
+            Elements.Montrer(refus, false);
+            reprendre.Add(BoutonAConfirmer(E.REPRENDRE_CE_CODE, "reprendre-le-code", "bouton-danger", () =>
+            {
+                var raison = transfert.Importer(colle.value);
+                Elements.Poser(refus, raison ?? "");
+                Elements.Montrer(refus, raison != null);
+                if (raison == null) colle.value = "";
+            }));
+            reprendre.Add(refus);
+            colle.RegisterValueChangedCallback(_ => Elements.Montrer(refus, false));
         }
 
         void ConstruireLAccessibilite(VisualElement page)

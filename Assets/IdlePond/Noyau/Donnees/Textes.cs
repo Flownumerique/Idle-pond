@@ -605,7 +605,6 @@ namespace IdlePond.Noyau.Donnees
             public const string VOLUME_EFFETS = "Effets";
             public const string COUPER_LE_SON = "Couper le son";
             public const string SE_TAIRE_DERRIERE = "Se taire quand le jeu passe derrière";
-            public const string SONS_A_VENIR = "La mare n’a pas encore de sons : ces réglages les attendent.";
             public const string FORMAT_D_AFFICHAGE = "Format de l’écran";
             public const string FORMAT_DETECTE = "Reconnu : {0}";
             public const string FORMAT_AUTO = "Auto";
@@ -622,6 +621,18 @@ namespace IdlePond.Noyau.Donnees
             public const string ANNONCES_DETAIL = "Ils arrivent toujours dans le Journal.";
             public const string EFFACER_LA_PARTIE = "Effacer la partie";
             public const string EFFACER_DETAIL = "Tout recommence. Une copie de ta partie est gardée à côté de la sauvegarde.";
+            public const string EMPORTER_LA_PARTIE = "Emporter ta partie";
+            public const string EMPORTER_DETAIL = "Un code qui contient toute ta partie. Garde-le, ou colle-le sur un autre appareil.";
+            public const string COPIER_LE_CODE = "Copier le code";
+            public const string CODE_COPIE = "Copié.";
+            public const string REPRENDRE_UN_CODE = "Reprendre une partie";
+            public const string REPRENDRE_DETAIL = "Colle un code ici. Il remplace ta partie ; une copie de celle-ci est gardée à côté de la sauvegarde.";
+            public const string REPRENDRE_CE_CODE = "Reprendre ce code";
+            public const string CODE_VIDE = "Colle d’abord un code.";
+            public const string CODE_INCONNU = "Ce texte n’est pas un code de partie.";
+            public const string CODE_ABIME = "Ce code est incomplet ou abîmé : rien n’a changé.";
+            public const string PARTIE_REPRISE_DU_CODE = "La partie reprend du code collé.";
+            public const string PARTIE_REPRISE_DU_SECOURS = "Ta sauvegarde ne se lisait plus : la partie reprend de sa dernière copie.";
             public const string RETABLIR_LES_REGLAGES = "Rétablir les réglages";
             public const string TOUCHER_POUR_CONFIRMER = "Toucher encore pour confirmer";
             public const string MOUVEMENT_REDUIT = "Réduire les animations";

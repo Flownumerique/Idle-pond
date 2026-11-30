@@ -181,6 +181,12 @@ namespace IdlePond.Jeu
         /// Les expéditions s'ouvrent (une seule fois : le déblocage est permanent). Sans charge utile.
         public const string ANNONCE_DES_EXPEDITIONS = "expeditions-ouvertes";
 
+        /// La sauvegarde ne se lisait pas, la partie a été reprise d'une copie (lot 6). Sans charge utile.
+        public const string ANNONCE_DE_SECOURS = "partie-reprise-du-secours";
+
+        /// La partie vient d'un code collé dans les réglages (lot 6). Sans charge utile.
+        public const string ANNONCE_D_IMPORT = "partie-reprise-du-code";
+
         static string AnnonceDeRetour(RetourDExpedition retour) =>
             ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique;
 
@@ -224,6 +230,7 @@ namespace IdlePond.Jeu
             var chargement = Persistance.Charger(dossier, horloge);
             var partie = new Partie(horloge, chargement.Etat, chargement.DernierInstantMs);
             partie.Reprendre();
+            if (chargement.RepriseDe != null) partie.aAnnoncer.Add(ANNONCE_DE_SECOURS);
             return partie;
         }
 
@@ -399,6 +406,33 @@ namespace IdlePond.Jeu
             Remplacer(NouvelEtat(horloge));
             Sauvegarder(dossier);
             return copie;
+        }
+
+        /// La partie en un code à copier (`Persistance.Exporter`).
+        public string Exporter() => Persistance.Exporter(Etat, horloge.MaintenantMs());
+
+        /// <summary>
+        /// Reprendre la partie d'un code collé. Un code refusé ne touche à rien. Accepté, il
+        /// suit le chemin de `Reinitialiser` : l'état courant est écrit puis copié à part
+        /// (`idlepond.avant-import-…`), la partie du code le remplace et s'écrit aussitôt.
+        ///
+        /// L'absence ne court qu'à partir de maintenant : le temps écoulé depuis la création
+        /// du code n'est pas crédité. Sinon, garder un vieux code et le recoller vaudrait une
+        /// absence à volonté.
+        /// </summary>
+        public Import Importer(string code, string dossier)
+        {
+            var import = Persistance.Importer(code, horloge);
+            if (!import.Reussi) return import;
+            Sauvegarder(dossier);
+            Persistance.CopierAvantImport(dossier, horloge.MaintenantMs());
+            aAnnoncer.Clear();
+            Retour = null;
+            Rapport = null;
+            Remplacer(import.Etat);
+            aAnnoncer.Add(ANNONCE_D_IMPORT);
+            Sauvegarder(dossier);
+            return import;
         }
 
         public void OublierAnnonce(string id) => aAnnoncer.RemoveAll(autre => autre == id);

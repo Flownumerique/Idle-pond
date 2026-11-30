@@ -419,6 +419,67 @@ namespace IdlePond.Tests
             AssertEtatsIdentiques(Persistance.Charger(dossier, horloge).Etat, partie.Etat);
         });
 
+        [Test, Description("importer un code remplace la partie, garde une copie de l'ancienne, et s'annonce")]
+        public void Importer_un_code_remplace_la_partie_et_garde_une_copie() => DansUnDossier(dossier =>
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var ailleurs = new Partie(horloge, EtatAise());
+            ailleurs.Creuser();
+            var code = ailleurs.Exporter();
+
+            var partie = new Partie(horloge, EtatDeTravail.Creer());
+            var avant = partie.Etat;
+            var ecoute = new Ecoute(partie);
+            horloge.AvancerMs(5000);
+
+            var import = partie.Importer(code, dossier);
+
+            Assert.That(import.Reussi, Is.True, import.Refus);
+            AssertEtatsIdentiques(partie.Etat, ailleurs.Etat);
+            Assert.That(ecoute.Changements, Has.Count.EqualTo(1));
+            Assert.That(partie.AAnnoncer, Is.EqualTo(new[] { Partie.ANNONCE_D_IMPORT }));
+            Assert.That(partie.DernierInstantMs, Is.EqualTo(DEPART + 5000), "l'absence ne court qu'à partir de l'import");
+            AssertEtatsIdentiques(Persistance.Charger(dossier, horloge).Etat, partie.Etat);
+
+            var copies = Directory.GetFiles(dossier, "idlepond.avant-import-*.json");
+            Assert.That(copies.Length, Is.EqualTo(1));
+            Directory.CreateDirectory(Path.Combine(dossier, "copie"));
+            File.Copy(copies[0], Persistance.CheminDeLaSauvegarde(Path.Combine(dossier, "copie")));
+            AssertEtatsIdentiques(Persistance.Charger(Path.Combine(dossier, "copie"), horloge).Etat, avant);
+        });
+
+        [Test, Description("un code refusé ne touche ni à la partie ni au disque")]
+        public void Un_code_refuse_ne_touche_a_rien() => DansUnDossier(dossier =>
+        {
+            var partie = new Partie(new HorlogeFigee(DEPART), EtatAise());
+            var avant = partie.Etat;
+            var ecoute = new Ecoute(partie);
+
+            var import = partie.Importer("pas un code", dossier);
+
+            Assert.That(import.Reussi, Is.False);
+            Assert.That(partie.Etat, Is.SameAs(avant));
+            Assert.That(ecoute.Changements, Is.Empty);
+            Assert.That(Directory.Exists(dossier), Is.False, "rien n'a été écrit");
+        });
+
+        [Test, Description("une partie reprise d'une copie de secours le dit au joueur")]
+        public void Une_partie_reprise_d_une_copie_s_annonce() => DansUnDossier(dossier =>
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge, EtatAise());
+            partie.Sauvegarder(dossier);
+            horloge.AvancerMs(10_000);
+            partie.Sauvegarder(dossier);
+            File.WriteAllText(Persistance.CheminDeLaSauvegarde(dossier), "{ tronqué");
+
+            var rouverte = Partie.Ouvrir(horloge, dossier);
+
+            Assert.That(rouverte.AAnnoncer, Does.Contain(Partie.ANNONCE_DE_SECOURS));
+            Assert.That(Partie.Ouvrir(new HorlogeFigee(DEPART), Path.Combine(dossier, "vide")).AAnnoncer,
+                Does.Not.Contain(Partie.ANNONCE_DE_SECOURS));
+        });
+
         [Test, Description("réinitialiser sans aucune sauvegarde sur le disque ne lève pas")]
         public void Reinitialiser_sans_sauvegarde_ne_leve_pas() => DansUnDossier(dossier =>
         {

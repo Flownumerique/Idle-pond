@@ -1334,8 +1334,30 @@
     margin-bottom: 8px;
 }
 
-.reglages-note {
-    margin-bottom: 12px;
+/* Le code d'une partie (lot 6) : un champ d'une ligne, à la manière des cartes du tiroir. */
+.code-champ {
+    margin: 18px 0 0 0;
+}
+
+.code-champ > .unity-base-text-field__input {
+    min-height: var(--h-bouton);
+    padding: 0 22px;
+    border-width: 1px;
+    border-radius: 20px;
+    border-color: var(--couleur-clair);
+    background-color: var(--couleur-surface);
+    color: var(--couleur-jour);
+    font-size: var(--t-sm);
+    -unity-font: url("../Polices/Nunito-Regular.ttf");
+    -unity-text-align: middle-left;
+}
+
+.code-champ:focus > .unity-base-text-field__input {
+    border-color: var(--couleur-mana);
+}
+
+.code-refus {
+    color: var(--couleur-alerte);
 }
 
 .reglages-ligne {
