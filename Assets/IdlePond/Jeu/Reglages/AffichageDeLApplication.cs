@@ -4,12 +4,19 @@ namespace IdlePond.Jeu
 {
     /// <summary>
     /// Ce que les réglages changent à l'application entière, hors de l'interface : le plein
-    /// écran et le nombre d'images par seconde. Appelé par la racine de l'interface à chaque
+    /// écran, le nombre d'images par seconde et la veille de l'écran. Appelé par la racine de l'interface à chaque
     /// changement de réglages.
     /// </summary>
     public static class AffichageDeLApplication
     {
         public static bool Mobile => Application.isMobilePlatform;
+
+        /// La cadence demandée au moteur, posée seulement quand elle change : la `Boucle` la
+        /// redemande à chaque image, au gré du repos (`Energie`).
+        public static void PoserLaCadence(int images)
+        {
+            if (Application.targetFrameRate != images) Application.targetFrameRate = images;
+        }
 
         /// Dans un navigateur, la page décide de la fenêtre ; le jeu ne la ferme pas, et un plein
         /// écran demandé au démarrage tomberait au premier toucher, sans qu'on l'ait voulu.
@@ -39,12 +46,16 @@ namespace IdlePond.Jeu
             if (PleinEcranReglable && plein.HasValue && plein.Value != Screen.fullScreen)
                 Screen.fullScreenMode = plein.Value ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
 
-            var limite = r.Images ?? (Mobile ? LimiteDImages.Trente : LimiteDImages.Soixante);
             // Une limite n'est tenue que sans synchronisation verticale ; « sans limite » rend
             // la main à l'écran (une image par rafraîchissement), pas à une boucle qui chauffe.
+            // En économie d'énergie, la cadence est toujours tenue : pas de synchronisation.
             // Pas dans l'éditeur : la qualité y est celle du projet, qu'on ne veut pas voir changer.
-            if (!Application.isEditor) QualitySettings.vSyncCount = limite == LimiteDImages.Illimitee ? 1 : 0;
-            Application.targetFrameRate = limite == LimiteDImages.Trente ? 30 : limite == LimiteDImages.Soixante ? 60 : -1;
+            var libre = Energie.Limite(r, Mobile) == LimiteDImages.Illimitee && !r.EconomieDEnergie;
+            if (!Application.isEditor) QualitySettings.vSyncCount = libre ? 1 : 0;
+            PoserLaCadence(Energie.ImagesVisees(r, Mobile, auRepos: false));
+
+            // L'écran qui ne s'éteint pas : sur un téléphone seulement ; ailleurs, le système décide.
+            Screen.sleepTimeout = r.EcranAllume ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
         }
     }
 }

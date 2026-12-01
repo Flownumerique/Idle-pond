@@ -55,6 +55,20 @@ namespace IdlePond.Jeu
         public bool MouvementReduit { get; init; }
         public bool ContrasteRenforce { get; init; }
 
+        /* Ajoutés le 2026-12-01 (menu pause) : absents d'un fichier plus ancien, ils prennent
+           leur défaut — la version du fichier ne change pas. */
+
+        /// Le téléphone vibre au toucher de la mare et aux grands moments.
+        public bool Vibrations { get; init; } = true;
+        /// L'écran ne se met pas en veille tant que le jeu est devant.
+        public bool EcranAllume { get; init; }
+        /// Le clavier joue (Échap, Espace, 1 à 5). Sur PC seulement.
+        public bool Raccourcis { get; init; } = true;
+        /// Rentrer dans l'œuf passe par « Rentrer » ou « Rester ». Sans, un toucher suffit.
+        public bool ConfirmerLaRenaissance { get; init; } = true;
+        /// Moins d'images : 30 au plus, et `Energie.IMAGES_AU_REPOS` quand personne ne joue.
+        public bool EconomieDEnergie { get; init; }
+
         public static readonly Reglages ParDefaut = new Reglages();
 
         /// Chaque valeur ramenée dans ses bornes ; ce qui n'a pas de sens prend son défaut.
@@ -100,6 +114,11 @@ namespace IdlePond.Jeu
             ["annoncesAffichees"] = r.AnnoncesAffichees,
             ["mouvementReduit"] = r.MouvementReduit,
             ["contrasteRenforce"] = r.ContrasteRenforce,
+            ["vibrations"] = r.Vibrations,
+            ["ecranAllume"] = r.EcranAllume,
+            ["raccourcis"] = r.Raccourcis,
+            ["confirmerLaRenaissance"] = r.ConfirmerLaRenaissance,
+            ["economieDEnergie"] = r.EconomieDEnergie,
         }.ToString(Formatting.Indented);
 
         /// <summary>
@@ -144,6 +163,11 @@ namespace IdlePond.Jeu
                 AnnoncesAffichees = Booleen(o["annoncesAffichees"], d.AnnoncesAffichees),
                 MouvementReduit = Booleen(o["mouvementReduit"], d.MouvementReduit),
                 ContrasteRenforce = Booleen(o["contrasteRenforce"], d.ContrasteRenforce),
+                Vibrations = Booleen(o["vibrations"], d.Vibrations),
+                EcranAllume = Booleen(o["ecranAllume"], d.EcranAllume),
+                Raccourcis = Booleen(o["raccourcis"], d.Raccourcis),
+                ConfirmerLaRenaissance = Booleen(o["confirmerLaRenaissance"], d.ConfirmerLaRenaissance),
+                EconomieDEnergie = Booleen(o["economieDEnergie"], d.EconomieDEnergie),
             }.Borner();
         }
 

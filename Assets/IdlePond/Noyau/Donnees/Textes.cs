@@ -634,6 +634,30 @@ namespace IdlePond.Noyau.Donnees
             public const string PARTIE_REPRISE_DU_CODE = "La partie reprend du code collé.";
             public const string PARTIE_REPRISE_DU_SECOURS = "Ta sauvegarde ne se lisait plus : la partie reprend de sa dernière copie.";
             public const string RETABLIR_LES_REGLAGES = "Rétablir les réglages";
+
+            /* — Le menu pause et ses réglages (2026-12-01) ——————————————————————————— */
+            public const string PAUSE = "Pause";
+            public const string PAUSE_SOUS_TITRE = "La mare continue de vivre pendant ce temps.";
+            public const string REPRENDRE = "Reprendre";
+            public const string ECRAN_D_ACCUEIL = "Écran d’accueil";
+            public const string REGLAGES_RAPIDES = "En un geste";
+            public const string SON_COUPE = "Son coupé";
+            public const string VIBRATIONS = "Vibrations";
+            public const string VIBRATIONS_DETAIL = "Au toucher de la mare, et quand il se passe quelque chose de grand.";
+            public const string ECONOMIE_D_ENERGIE = "Économie d’énergie";
+            public const string ECONOMIE_DETAIL = "30 images par seconde au plus, et 15 quand personne ne joue depuis vingt secondes. La partie avance pareil.";
+            public const string ECRAN_ALLUME = "Écran toujours allumé";
+            public const string ECRAN_ALLUME_DETAIL = "Le téléphone ne se met pas en veille tant que la mare est devant toi.";
+            public const string CONFIRMER_LA_RENAISSANCE = "Confirmer avant de rentrer dans l’œuf";
+            public const string CONFIRMER_LA_RENAISSANCE_DETAIL = "Sans, un seul toucher suffit pour renaître.";
+            public const string RACCOURCIS_CLAVIER = "Raccourcis clavier";
+            public const string RACCOURCIS_DETAIL = "Échap répond toujours : il ouvre la pause et referme ce qui est ouvert.";
+            public const string RACCOURCI_PAUSE = "Pause, ou fermer";
+            public const string RACCOURCI_CREUSER = "Creuser plus bas";
+            public const string TOUCHE_ECHAP = "Échap";
+            public const string TOUCHE_ESPACE = "Espace";
+            public const string TOUCHE_ENTREE = "Entrée";
+            public const string RACCOURCI_CONTINUER = "Continuer, sur l’écran d’accueil";
             public const string TOUCHER_POUR_CONFIRMER = "Toucher encore pour confirmer";
             public const string MOUVEMENT_REDUIT = "Réduire les animations";
             public const string CONTRASTE_RENFORCE = "Contraste renforcé";

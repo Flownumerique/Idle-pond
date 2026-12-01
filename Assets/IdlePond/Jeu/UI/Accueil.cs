@@ -114,6 +114,9 @@ namespace IdlePond.Jeu.UI
         /// </summary>
         void CacherLeJeu(bool cache) => racine.parent?.EnableInClassList("accueil-ouvert", cache);
 
+        /// Entrée, au clavier (2026-12-01) : le geste du bouton principal.
+        public void Continuer() => Entrer();
+
         /// Entrer dans la mare : la couche se fond, puis disparaît.
         void Entrer()
         {

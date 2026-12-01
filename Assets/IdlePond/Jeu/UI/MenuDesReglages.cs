@@ -120,6 +120,8 @@ namespace IdlePond.Jeu.UI
             PasAPas(page, E.VOLUME_EFFETS, "volume-effets", r => r.VolumeEffets, (r, v) => r with { VolumeEffets = v }, CRAN_DE_VOLUME);
             OuiNon(page, E.COUPER_LE_SON, null, "muet", r => r.Muet, (r, v) => r with { Muet = v });
             OuiNon(page, E.SE_TAIRE_DERRIERE, null, "muet-derriere", r => r.MuetEnArrierePlan, (r, v) => r with { MuetEnArrierePlan = v });
+            if (mobile)
+                OuiNon(page, E.VIBRATIONS, E.VIBRATIONS_DETAIL, "vibrations", r => r.Vibrations, (r, v) => r with { Vibrations = v });
         }
 
         void ConstruireLAffichage(VisualElement page, bool pleinEcranDisponible)
@@ -145,6 +147,11 @@ namespace IdlePond.Jeu.UI
                 Option("60", "images-60", r => LimiteDe(r) == LimiteDImages.Soixante, r => r with { Images = LimiteDImages.Soixante }),
                 Option(E.IMAGES_SANS_LIMITE, "images-sans-limite", r => LimiteDe(r) == LimiteDImages.Illimitee, r => r with { Images = LimiteDImages.Illimitee }),
             });
+
+            // L'énergie (2026-12-01) : moins d'images, et l'écran qui ne s'éteint pas.
+            OuiNon(page, E.ECONOMIE_D_ENERGIE, E.ECONOMIE_DETAIL, "economie", r => r.EconomieDEnergie, (r, v) => r with { EconomieDEnergie = v });
+            if (mobile)
+                OuiNon(page, E.ECRAN_ALLUME, E.ECRAN_ALLUME_DETAIL, "ecran-allume", r => r.EcranAllume, (r, v) => r with { EcranAllume = v });
         }
 
         void ConstruireLeJeu(VisualElement page, Action effacerLaPartie, Transfert transfert)
@@ -162,6 +169,10 @@ namespace IdlePond.Jeu.UI
 
             // Après Effacer, pas avant : Effacer reste où la main l'a toujours trouvé.
             ConstruireLeTransfert(page, transfert);
+
+            OuiNon(page, E.CONFIRMER_LA_RENAISSANCE, E.CONFIRMER_LA_RENAISSANCE_DETAIL, "confirmer-renaissance",
+                r => r.ConfirmerLaRenaissance, (r, v) => r with { ConfirmerLaRenaissance = v });
+            if (!mobile) ConstruireLesRaccourcis(page);
 
             var pied = Ligne(page, E.RETABLIR_LES_REGLAGES, null);
             pied.Add(BoutonAConfirmer(E.RETABLIR_LES_REGLAGES, "retablir-reglages", "bouton-sobre",
@@ -218,13 +229,29 @@ namespace IdlePond.Jeu.UI
             colle.RegisterValueChangedCallback(_ => Elements.Montrer(refus, false));
         }
 
+        /// Le clavier, sur PC : oui ou non, et la liste de ce que fait chaque touche.
+        void ConstruireLesRaccourcis(VisualElement page)
+        {
+            OuiNon(page, E.RACCOURCIS_CLAVIER, E.RACCOURCIS_DETAIL, "raccourcis", r => r.Raccourcis, (r, v) => r with { Raccourcis = v });
+            var liste = Elements.Conteneur("raccourcis-liste", "raccourcis-liste");
+            foreach (var (_, touche, libelle) in Raccourcis.Tous)
+            {
+                var ligne = Elements.Conteneur("rangee entre raccourci");
+                ligne.Add(Elements.Texte("sm", libelle));
+                ligne.Add(Elements.Texte("chiffre sm touche", touche));
+                liste.Add(ligne);
+            }
+            page.Add(liste);
+            rafraichisseurs.Add(r => liste.EnableInClassList("eteinte", !r.Raccourcis));
+        }
+
         void ConstruireLAccessibilite(VisualElement page)
         {
             OuiNon(page, E.MOUVEMENT_REDUIT, null, "mouvement-reduit", r => r.MouvementReduit, (r, v) => r with { MouvementReduit = v });
             OuiNon(page, E.CONTRASTE_RENFORCE, null, "contraste-renforce", r => r.ContrasteRenforce, (r, v) => r with { ContrasteRenforce = v });
         }
 
-        LimiteDImages LimiteDe(Reglages r) => r.Images ?? (mobile ? LimiteDImages.Trente : LimiteDImages.Soixante);
+        LimiteDImages LimiteDe(Reglages r) => Energie.Limite(r, mobile);
 
         static string NomDu(FormatDAffichage format)
         {

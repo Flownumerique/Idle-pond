@@ -43,7 +43,10 @@ namespace IdlePond.Jeu.UI
         readonly HashSet<string> gardees = new HashSet<string>();
         EtatJeu dernier;
 
-        public Renaissance(VisualElement racine, Action<IReadOnlyList<string>> surRenaissance, Func<bool> estVisible)
+        /// `confirmer` : le réglage « Confirmer avant de rentrer dans l'œuf ». Faux, le premier
+        /// toucher fait renaître, sans le choix « Rentrer » ou « Rester ».
+        public Renaissance(VisualElement racine, Action<IReadOnlyList<string>> surRenaissance, Func<bool> estVisible,
+            Func<bool> confirmer = null)
         {
             this.estVisible = estVisible;
             racine.AddToClassList("panneau");
@@ -102,19 +105,24 @@ namespace IdlePond.Jeu.UI
 
             ouvrir = Elements.Conteneur("bouton bouton-souffle bouton-renaissance pressant", "ouvrir-l-oeuf");
             ouvrir.Add(Elements.Texte("base gras", E.RENTRER_DANS_L_OEUF));
-            ouvrir.AddManipulator(new Clickable(() => Confirmer(true)));
-            racine.Add(ouvrir);
-
-            choix = Elements.Conteneur("rangee");
-            var rentrer = Elements.Conteneur("bouton bouton-souffle bouton-large", "rentrer-dans-l-oeuf");
-            rentrer.Add(Elements.Texte("base gras", E.RENTRER));
-            rentrer.AddManipulator(new Clickable(() =>
+            void Rentrer()
             {
                 // Dans l'ordre du registre : le choix ne dépend pas de l'ordre des touchers.
                 surRenaissance(Reliques.Toutes.Select(r => r.Id).Where(gardees.Contains).ToList());
                 gardees.Clear();
                 Confirmer(false);
+            }
+            ouvrir.AddManipulator(new Clickable(() =>
+            {
+                if (confirmer == null || confirmer()) Confirmer(true);
+                else Rentrer();
             }));
+            racine.Add(ouvrir);
+
+            choix = Elements.Conteneur("rangee");
+            var rentrer = Elements.Conteneur("bouton bouton-souffle bouton-large", "rentrer-dans-l-oeuf");
+            rentrer.Add(Elements.Texte("base gras", E.RENTRER));
+            rentrer.AddManipulator(new Clickable(Rentrer));
             var rester = Elements.Conteneur("bouton bouton-renaissance");
             rester.Add(Elements.Texte("base", E.RESTER));
             rester.AddManipulator(new Clickable(() => Confirmer(false)));

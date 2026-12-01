@@ -1598,8 +1598,71 @@
 .accueil-ouvert .lieu,
 .accueil-ouvert .creuser,
 .accueil-ouvert .retour,
-.accueil-ouvert .annonces {
+.accueil-ouvert .annonces,
+.pause-ouverte .barre,
+.pause-ouverte .dock,
+.pause-ouverte .lieu,
+.pause-ouverte .creuser,
+.pause-ouverte .retour,
+.pause-ouverte .annonces {
     opacity: 0;
+}
+
+/* ─── Le menu pause (2026-12-01) : la couche de l'accueil, un titre plus court ─────── */
+
+.pause .accueil-sous-titre {
+    margin-bottom: 48px;
+}
+
+.pause-titre {
+    font-size: 110px;
+    color: var(--couleur-mana);
+    letter-spacing: 4px;
+    -unity-text-align: middle-center;
+}
+
+.pause.accueil {
+    transition-duration: 0.25s;
+}
+
+.pause-rapides {
+    margin-top: 36px;
+    padding: 26px 32px;
+}
+
+.pause-puces {
+    margin-top: 14px;
+    margin-bottom: 0;
+    flex-wrap: wrap;
+}
+
+.paysage .pause-titre {
+    font-size: 80px;
+}
+
+.paysage .pause .accueil-sous-titre {
+    margin-bottom: 24px;
+}
+
+/* Les raccourcis du clavier, dans les réglages : une ligne par touche. */
+.raccourcis-liste {
+    padding: 4px 0 26px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--couleur-bord);
+}
+
+.raccourci {
+    padding: 8px 0;
+}
+
+.raccourci > .touche {
+    padding: 2px 14px;
+    border-radius: 10px;
+    background-color: var(--couleur-surface);
+}
+
+.raccourcis-liste.eteinte {
+    opacity: 0.4;
 }
 
 .mouvement-reduit .barre,

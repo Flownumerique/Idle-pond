@@ -25,7 +25,8 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement remplissage;
         readonly VisualElement fantome;
 
-        /// `surReglages` : la roue, à droite du Souffle, ouvre et referme le tiroir des réglages.
+        /// `surReglages` : la roue, à droite du Souffle, ouvre et referme le menu pause (2026-12-01) ;
+        /// les réglages sont un de ses gestes.
         public Barre(VisualElement racine, Action surReglages)
         {
             var haut = Elements.Conteneur("barre-haut");
