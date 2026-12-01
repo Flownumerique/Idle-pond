@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 
 namespace IdlePond.Noyau.Donnees
@@ -70,6 +71,17 @@ namespace IdlePond.Noyau.Donnees
                 new DeclencheurDeSucces(QuoiDeclencheur.PaliersOuverts,
                     Assises.Toutes[0].NombreDePaliers + Assises.Toutes[1].NombreDePaliers + Assises.Toutes[2].NombreDePaliers),
                 EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, Constantes.PART_REMISE_D_UN_SUCCES)),
+
+            // Fins des lieux IV à VI (2026-12-01) : tous les lieux jusqu'à celui-là ouverts dans la vie.
+            Fond("franchissement-fond-de-la-fosse", 3),
+            Fond("franchissement-fond-de-la-faille", 4),
+            Fond("franchissement-fond-de-la-saumure", 5),
         };
+
+        /// Le fond du lieu de ce rang (0 : la Noue) : tous les paliers jusqu'au sien ouverts.
+        static Succes Fond(string id, int rang) =>
+            new Succes(id, FamilleDeSucces.Franchissement, VisibiliteDeSucces.Ferme, Assises.Toutes[rang].Id,
+                new DeclencheurDeSucces(QuoiDeclencheur.PaliersOuverts, Assises.Toutes.Take(rang + 1).Sum(a => a.NombreDePaliers)),
+                EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, Constantes.PART_REMISE_D_UN_SUCCES));
     }
 }

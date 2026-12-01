@@ -779,13 +779,14 @@ namespace IdlePond.Noyau
         public const int PROFONDEUR_DES_EXPEDITIONS = 12;
 
         /// [P] graine — la durée d'une expédition, en secondes, indexée par rang d'assise
-        /// (40 min à la Noue, 2 h au Gour, 6 h à l'Aven — le triple, comme du Gour à la Noue).
+        /// (40 min à la Noue, 2 h au Gour, 6 h à l'Aven — le triple, comme du Gour à la Noue — puis
+        /// 12, 18 et 24 h : continuer à tripler ferait une semaine au fond, plus long qu'une vie).
         /// À régler au simulateur.
-        public static readonly IReadOnlyList<double> DUREES_D_EXPEDITION_SECONDES = new[] { 2400.0, 7200.0, 21600.0 };
+        public static readonly IReadOnlyList<double> DUREES_D_EXPEDITION_SECONDES = new[] { 2400.0, 7200.0, 21600.0, 43200.0, 64800.0, 86400.0 };
 
         /// [P] graine — la chance qu'une expédition rapporte une relique, indexée par rang
         /// d'assise. À régler au simulateur.
-        public static readonly IReadOnlyList<double> CHANCES_DE_RELIQUE = new[] { 0.30, 0.30, 0.30 };
+        public static readonly IReadOnlyList<double> CHANCES_DE_RELIQUE = new[] { 0.30, 0.30, 0.30, 0.30, 0.30, 0.30 };
 
         /// [P] graine — `K`, la part du mana qu'une expédition rapporte, en multiple de ce que
         /// la tribu aurait produit sur place. À régler au simulateur.

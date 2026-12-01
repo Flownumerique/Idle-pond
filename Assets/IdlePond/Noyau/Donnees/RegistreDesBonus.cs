@@ -46,6 +46,21 @@ namespace IdlePond.Noyau.Donnees
             new Bonus("aven-recif", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 23),
             new Bonus("aven-fossiles", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 25),
 
+            /* — La Fosse, la Faille, la Saumure (2026-12-01) : le même gabarit, décalé du premier
+               palier de chaque lieu (30, 42, 54). ——————————————————————————————————————— */
+            new Bonus("fosse-glace-friable", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 32),
+            new Bonus("fosse-gel", "fosse", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 34),
+            new Bonus("fosse-cites", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 35),
+            new Bonus("fosse-silence", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 37),
+            new Bonus("faille-basalte", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 44),
+            new Bonus("faille-braise", "faille", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 46),
+            new Bonus("faille-forges", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 47),
+            new Bonus("faille-coulees", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 49),
+            new Bonus("saumure-sel-tendre", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 56),
+            new Bonus("saumure-sel", "saumure", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 58),
+            new Bonus("saumure-ruines", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 59),
+            new Bonus("saumure-memoire", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 61),
+
             /* — Les techniques : partout ——————————————————————————————————————————— */
             new Bonus("technique-pelle", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.05, 10, 2, 2),
             new Bonus("technique-geste", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.04, 10, 3, 3),

@@ -17,10 +17,10 @@ téléphone en portrait — barre, mare au centre, dock, tiroirs — et tient en
 
 | | Livré | Sur le papier |
 |---|---|---|
-| Assises | 3 (la Noue, le Gour, l’Aven) | 6 |
-| Paliers | 30 | 62 |
-| Espèces | 10 | 21 |
-| Succès | 71 | — |
+| Assises | 6 (la Noue, le Gour, l’Aven, la Fosse, la Faille, la Saumure) | 6 |
+| Paliers | 62 | 62 |
+| Espèces | 21 | 21 |
+| Succès | 118 | — |
 | Axes permanents | améliorations de renaissance (dont le séjour), densité, succès, arbre de technique (5 branches sur 6 actives) | la branche Construction |
 | Achats d'une vie | creuser, convaincre, monter, grandir, bonus de lieu, techniques au mana | — |
 | Gestes | toucher la mare (le héros prend ; dix touchers par seconde au plus) | — |
@@ -337,7 +337,11 @@ quatre tribus est provisoire** (Codex §2, « Les quatre tribus de l'Aven à l'�
 tribu et de représentant, couleurs, comportements, textes, dessins — à valider par l'auteur.
 **Écrit hors de l'éditeur** : le noyau, la parité (régénérée et consignée), les tribus, les
 palettes et le générateur de sprites passent sous .NET (605 tests) ; rien n'a été vu dans Unity.
-Mesurer la Noue, le Gour et l'Aven en vraie partie reste la condition du lieu IV.
+**Les lieux IV à VI — la Fosse, la Faille, la Saumure — sont livrés le 2026-12-01** (spec
+`2026-12-01-lieux-iv-a-vi-design.md`), à la demande de l'auteur, dans la même dérogation : tout le
+monde est jouable, 62 paliers, 21 tribus. Noms des lieux fixés ; tribus, textes, dessins, réactions
+et marques PROVISOIRES. Le contenu du jeu est complet ; ce qui manque est la fin (BACKEND lot 5 : la
+pierre, les actes VII à IX), les égarés (lot 4), et une vraie partie.
 
 **Ce qui est déjà prêt.** Les six assises **existent dans la donnée**, avec leur géométrie
 complète : `6 / 12 / 12 / 12 / 12 / 8 = 62 paliers` — la seule répartition à 62 paliers
@@ -346,12 +350,13 @@ et l'interface (un groupe par lieu livré) suivent `PALIERS_LIVRES` sans changem
 
 **Ce qui manque vraiment** :
 
-- **Les noms** des assises IV à VI, par la charte phonétique du Codex §6 (de plus en plus
-  sombre). `[P] P3` reste ouvert pour elles.
+- ~~**Les noms** des assises IV à VI~~ — fixés le 2026-12-01 : la Fosse, la Faille, la Saumure.
 - ~~**La typologie du mana**~~ — **dans le code depuis le 2026-11-27** : `Assise.TypeMana` vaut
   `seve`, `courant`, `eclat`, `gel`, `braise`, `sel` (Codex v1.3, §2 « Les six magies »).
-- **Onze espèces** (21 moins les 10 livrées), retenues au Codex v1.3 sous noms provisoires,
-  et leurs succès ; les marques minéralisation, épaississement (GDD §15.1).
+- ~~**Onze espèces**~~ — livrées le 2026-12-01, avec leurs succès et les marques de
+  minéralisation et d'épaississement ; leur dérivation à l'écran reste à valider.
+- **Les égarés** des lieux IV et V (BACKEND lot 4) : des espèces qui coûtent et produisent presque
+  rien, avec leurs textes. Pas faits.
 
 **La règle d'engagement** : « *aucune assise n'est produite avant que la précédente ait
 été mesurée* » (§12). Assise par assise, jamais en bloc.

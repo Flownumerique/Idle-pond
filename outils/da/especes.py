@@ -27,7 +27,11 @@ LONGUEUR_DE_TROUPE = 24
 LONGUEUR_DE_REPRESENTANT = 60
 IDS = ["vairon", "loche", "epinoche", "chabot", "lamproie", "ombre",
        # L'Aven (2026-12-01), l'Éclat — PROVISOIRES, dérivation proposée à l'auteur (Codex §2).
-       "neonelle", "archer", "hachette", "torpillon"]
+       "neonelle", "archer", "hachette", "torpillon",
+       # La Fosse, la Faille, la Saumure (2026-12-01) — PROVISOIRES aussi.
+       "givrin", "aveugle", "silure", "esturgeon",
+       "cyprin", "salamandre", "dormeur", "bichir",
+       "myxine", "chimere", "coelacanthe"]
 
 def C(h): return tuple(int(h[i:i+2],16) for i in (1,3,5))+(255,)
 OUT=C('#121C1A'); EYEW=C('#F4F1E4'); PUP=C('#121C1A'); SHINE=C('#FFFFFF')
@@ -130,6 +134,11 @@ def poisson(sp, L):
         for dx_ in range(-1,2):
             if po[jx+dx_,jy][3] and po[jx+dx_,jy]!=OUT: po[jx+dx_,jy]=C(sp['joue'])
     r=max(1,round(sp['eye']*k)) if L>20 else 1
+    if sp.get('sans_oeil'):
+        # L'aveugle-qui-chante : une paupière fermée, d'un trait, à la place de l'œil.
+        po[ex,ey]=C(sp['dos']);
+        if L>20: po[ex-1,ey]=C(sp['dos']); po[ex+1,ey]=C(sp['dos'])
+        return out
     ImageDraw.Draw(out).ellipse([ex-r,ey-r,ex+r,ey+r],fill=OUT)
     ImageDraw.Draw(out).ellipse([ex-r+1,ey-r+1,ex+r-1,ey+r-1],fill=EYEW if r>1 else PUP)
     if r>1:
@@ -233,6 +242,52 @@ def eclairs(col, col2):
             if 0<=tx<W and 0<=ty<H and px[tx,ty][3]: px[tx,ty]=C(col2)
     return f
 
+def givre(col, n):
+    """Le givrin : un sillage de givre derrière la queue, dans la hauteur du corps."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        rr=random.Random(11)
+        for _ in range(n):
+            x=int(cx-a-rr.uniform(0.2,0.9)*a*0.5); y=int(cy+rr.uniform(-b,b))
+            if 0<=x<W and 0<=y<H and px[x,y][3]==0: px[x,y]=C(col)
+    return f
+def ondes(col):
+    """L'aveugle-qui-chante : deux arcs de son devant la tête."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for i,rr in enumerate((3,5)):
+            x0=int(cx+a+1+rr*k*0.6)
+            for dy in range(-rr//2, rr//2+1):
+                x=x0-abs(dy)//2; y=int(cy+dy*max(1,k))
+                if 0<=x<W and 0<=y<H and px[x,y][3]==0: px[x,y]=C(col)
+    return f
+def ecussons(col):
+    """L'esturgeon : des écussons de quartz en rang le long du dos et du flanc."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for rangee in (0.75, 0.1):
+            for i in range(5):
+                x=int(cx-a*0.55+i*a*0.28); h_=hh(x+0.5)
+                if h_<=1: continue
+                y=int(cy-h_*rangee)
+                if 0<=x<W and 0<=y<H and px[x,y][3]: px[x,y]=C(col)
+    return f
+def branchies(col, tip):
+    """La salamandre : des branchies de flamme en panache derrière la tête."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        x=cx+a*0.5
+        for i,(ex,ey) in enumerate(((-3,-5),(-1,-6),(1,-5))):
+            d.line([(x,cy-b*0.6),(x+ex*k,cy-b*0.6+ey*k)],fill=C(col))
+            tx,ty=int(x+ex*k),int(cy-b*0.6+ey*k)
+            if 0<=tx<W and 0<=ty<H: px[tx,ty]=C(tip)
+    return f
+def crete(col, tip):
+    """Le bichir-dragon : une crête de pinnules le long du dos."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for i in range(6):
+            x=cx-a*0.6+i*a*0.25; y=cy-hh(x)
+            d.line([(x,y),(x+k,y-3*k)],fill=C(col))
+            tx,ty=int(x+k),int(y-3*k)
+            if 0<=tx<W and 0<=ty<H: px[tx,ty]=C(tip)
+    return f
+
 ESPECES=[
  dict(nom='le vairon · le Chœur', seed=1, h=17, taper=0.5, cut=(0.32,0.6), joue='#FF8AA0', dos='#2E7D5B', corps='#7FC8A0', ventre='#E8483A', reflet='#B9F0CF',
       fin='#5DB07E', acc='#B8E86A', acc2='#6FA83A', tailtype='leaf', tail=13, tailh=6, dorsh=6, dorsx=-0.05, pect=3, eye=4.2, eyex=0.6, eyey=0.12,
@@ -265,6 +320,38 @@ ESPECES=[
  dict(nom='le torpillon · les Foudroyés', seed=10, h=11, taper=0.72, cut=(0.36,0.68), dos='#1E1430', corps='#4A3460', ventre='#C8B0E8', reflet='#6A5088', tache='#2A1C40', spots=6,
       fin='#6A5090', tailtype='point', tail=9, tailh=4, dorsh=1, dorsx=-0.5, pect=0, eye=2.8, eyex=0.7, eyey=0.15, gill=0.35,
       extra=[eclairs('#C080FF','#FFFFFF')]),
+ # La Fosse (2026-12-01), le Gel : bleu glacier et argent.
+ dict(nom='le givrin · les Tailleurs', seed=11, h=14, taper=0.5, cut=(0.3,0.6), dos='#5A8AA8', corps='#BFE6F5', ventre='#F0FAFF', reflet='#FFFFFF',
+      fin='#9FD0E8', tailtype='fork', tail=8, tailh=5, dorsh=3, dorsx=-0.2, pect=2, eye=4.0, eyex=0.62, eyey=0.12, iris='#5A8AA8',
+      extra=[givre('#E8F4FF',6)]),
+ dict(nom="l'aveugle-qui-chante · le Chant", seed=12, h=13, taper=0.55, cut=(0.34,0.64), dos='#9A8AA0', corps='#E8D8E0', ventre='#F8F0F4', reflet='#FFF4F8',
+      fin='#D0C0D0', tailtype='round', tail=7, tailh=5, dorsh=2, dorsx=-0.3, pect=2, eye=3.0, eyex=0.66, eyey=0.12, sans_oeil=True,
+      extra=[ondes('#BFF0FF')]),
+ dict(nom='le silure · les Dormeurs', seed=13, h=16, taper=0.6, cut=(0.4,0.7), dos='#2E3A48', corps='#56687A', ventre='#C8D4DC', reflet='#7A8CA0', tache='#22303C', spots=10,
+      fin='#46586A', tailtype='round', tail=7, tailh=5, dorsh=2, dorsx=-0.35, pect=4, eye=2.6, eyex=0.7, eyey=0.25, mouthy=0.3,
+      extra=[barbillons('#2E3A48','#BFF0FF')]),
+ dict(nom="l'esturgeon · les Quartz", seed=14, h=13, taper=0.55, cut=(0.36,0.64), dos='#46607A', corps='#8FA8C0', ventre='#E0EAF2', reflet='#B8CCDC',
+      fin='#6E88A0', tailtype='fork', tail=9, tailh=6, dorsh=3, dorsx=-0.5, pect=3, eye=2.8, eyex=0.66, eyey=0.15,
+      extra=[ecussons('#E8F4FF')]),
+ # La Faille, la Braise : rouge sang, orange, soufre.
+ dict(nom='le cyprin · les Braises', seed=15, h=15, taper=0.5, cut=(0.3,0.6), joue='#FFE070', dos='#C8402A', corps='#FF8A30', ventre='#FFE070', reflet='#FFC060',
+      fin='#FF6A20', tailtype='fork', tail=8, tailh=5, dorsh=4, dorsx=-0.2, pect=3, eye=4.2, eyex=0.62, eyey=0.12),
+ dict(nom='la salamandre · les Salamandres', seed=16, h=12, taper=0.6, cut=(0.34,0.64), joue='#FF8A80', dos='#A84A3A', corps='#E8A090', ventre='#F8D0C0', reflet='#F0B8A8',
+      fin='#C86A58', tailtype='point', tail=10, tailh=4, dorsh=2, dorsx=-0.4, pect=3, eye=3.4, eyex=0.66, eyey=0.15,
+      extra=[branchies('#FF6A20','#FFC040')]),
+ dict(nom='le dormeur · les Scellés', seed=17, h=10, taper=0.75, cut=(0.36,0.66), dos='#4A3420', corps='#7A5A3A', ventre='#C8A880', reflet='#9A7A52', tache='#3A2814', spots=10,
+      fin='#6A4C30', tailtype='point', tail=8, tailh=4, dorsh=1, dorsx=-0.5, pect=2, eye=2.6, eyex=0.7, eyey=0.12),
+ dict(nom='le bichir · les Dragonnets', seed=18, h=12, taper=0.7, cut=(0.34,0.66), dos='#4A3A1A', corps='#8A7A3A', ventre='#E8D090', reflet='#A89A5A', tache='#3A2A10', spots=8,
+      fin='#6A5A2A', tailtype='round', tail=7, tailh=5, dorsh=1, dorsx=-0.5, pect=4, eye=3.2, eyex=0.66, eyey=0.12,
+      extra=[crete('#FF8A30','#FFE070')]),
+ # La Saumure, le Sel : nacre, vert-de-gris, noir.
+ dict(nom='la myxine · les Scelleuses', seed=19, h=9, taper=0.8, cut=(0.36,0.66), dos='#A89894', corps='#E0D4D0', ventre='#F4ECE8', reflet='#F0E8E4',
+      fin='#C8BCB8', tailtype='point', tail=8, tailh=3, dorsh=1, dorsx=-0.5, pect=0, eye=2.2, eyex=0.72, eyey=0.12, mouth='none',
+      extra=[barbillons('#A89894','#F4ECE8')]),
+ dict(nom='la chimère · les Chimères', seed=20, h=15, taper=0.35, cut=(0.3,0.6), dos='#5E7874', corps='#B8C8C4', ventre='#E8F0EC', reflet='#D8E4E0',
+      fin='#8CA4A0', tailtype='point', tail=11, tailh=3, dorsh=5, dorsx=-0.1, pect=5, eye=5.4, eyex=0.6, eyey=0.15, iris='#E8E0D0'),
+ dict(nom='le cœlacanthe · les Gardiens', seed=21, h=18, taper=0.45, cut=(0.36,0.66), dos='#26343E', corps='#3E5468', ventre='#7F9C90', reflet='#56707E', tache='#E8E0D0', spots=12,
+      fin='#34485A', tailtype='round', tail=8, tailh=6, dorsh=4, dorsx=-0.3, pect=6, eye=3.8, eyex=0.62, eyey=0.15, iris='#7F9C90'),
 ]
 
 

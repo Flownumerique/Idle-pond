@@ -58,6 +58,10 @@ namespace IdlePond.Noyau.Donnees
         /// </summary>
         static readonly IReadOnlyList<Espece> DE_L_AVEN = Especes.DeLAssise("aven");
 
+        /// Les lieux IV à VI (2026-12-01) : les onze tribus, par le même gabarit, en queue après l'Aven.
+        static readonly IReadOnlyList<Espece> DES_LIEUX_PROFONDS =
+            new[] { "fosse", "faille", "saumure" }.SelectMany(Especes.DeLAssise).ToList();
+
         /// <summary>
         /// Ce que la mare porte en tout. Le gabarit par espèce se tait dès que le joueur
         /// change de banc ; celui-ci compte tous les niveaux tenus et ne se tait jamais.
@@ -107,7 +111,7 @@ namespace IdlePond.Noyau.Donnees
                     EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, Constantes.PART_REMISE_D_UN_SUCCES)));
             }
 
-            foreach (var espece in DE_L_AVEN)
+            foreach (var espece in DE_L_AVEN.Concat(DES_LIEUX_PROFONDS))
                 liste.AddRange(Gabarit(espece));
 
             return liste;

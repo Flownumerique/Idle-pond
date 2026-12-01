@@ -199,13 +199,28 @@ namespace IdlePond.Jeu.Scene
             new CouleursDePoisson(0xA8A8D8, 0x3A3470, 0xF4F4FF) { Accent = 0xC080FF, Pose = PoseDAccent.Flanc },
             // le torpillon, ses zigzags de foudre
             new CouleursDePoisson(0x4A3460, 0x1E1430, 0xC8B0E8) { Accent = 0xC080FF, Pose = PoseDAccent.Flanc },
+            // La Fosse (2026-12-01, provisoires) : le Gel, bleu glacier et argent.
+            new CouleursDePoisson(0xBFE6F5, 0x5A8AA8, 0xF0FAFF) { Accent = 0xE8F4FF, Pose = PoseDAccent.Queue },
+            new CouleursDePoisson(0xE8D8E0, 0x9A8AA0, 0xF8F0F4) { Accent = 0xBFF0FF, Pose = PoseDAccent.Bouche },
+            new CouleursDePoisson(0x56687A, 0x2E3A48, 0xC8D4DC) { Accent = 0xBFF0FF, Pose = PoseDAccent.Bouche },
+            new CouleursDePoisson(0x8FA8C0, 0x46607A, 0xE0EAF2) { Accent = 0xE8F4FF, Pose = PoseDAccent.Taches },
+            // La Faille : la Braise, rouge sang, orange, soufre.
+            new CouleursDePoisson(0xFF8A30, 0xC8402A, 0xFFE070) { Accent = 0xFFE070, Pose = PoseDAccent.Flanc },
+            new CouleursDePoisson(0xE8A090, 0xA84A3A, 0xF8D0C0) { Accent = 0xFF6A20, Pose = PoseDAccent.Epines },
+            new CouleursDePoisson(0x7A5A3A, 0x4A3420, 0xC8A880) { Accent = 0x3A2814, Pose = PoseDAccent.Taches },
+            new CouleursDePoisson(0x8A7A3A, 0x4A3A1A, 0xE8D090) { Accent = 0xFF8A30, Pose = PoseDAccent.Epines },
+            // La Saumure : le Sel, nacre, vert-de-gris, noir.
+            new CouleursDePoisson(0xE0D4D0, 0xA89894, 0xF4ECE8) { Accent = 0xF4ECE8, Pose = PoseDAccent.Bouche },
+            new CouleursDePoisson(0xB8C8C4, 0x5E7874, 0xE8F0EC) { Accent = 0xE8E0D0, Pose = PoseDAccent.Flanc, Oeil = 0xE8E0D0 },
+            new CouleursDePoisson(0x3E5468, 0x26343E, 0x7F9C90) { Accent = 0xE8E0D0, Pose = PoseDAccent.Taches },
         };
 
         public static CouleursDePoisson CouleursDEspece(int rang) => ESPECES_PAR_RANG[Math.Max(0, rang) % ESPECES_PAR_RANG.Length];
 
         /// Les assises qui ont leurs dessins, dans l'ordre — jouables, avec la marque du héros. Les
         /// autres empruntent la Noue.
-        public static readonly IReadOnlyList<string> ASSISES_DESSINEES = new[] { "noue", "gour", "aven" };
+        /// La Saumure n'y est pas : sa marque, au Codex, c'est la pierre — le héros n'en porte pas d'autre.
+        public static readonly IReadOnlyList<string> ASSISES_DESSINEES = new[] { "noue", "gour", "aven", "fosse", "faille" };
 
         /// Les lieux dont le décor est dessiné, dans l'ordre (2026-11-26) : les assises dessinées,
         /// puis les quatre lieux à venir, préparés en avance — eau, parois, corniches, fond, roche,
@@ -277,10 +292,12 @@ namespace IdlePond.Jeu.Scene
                 Meduses = new[] { 0xE8F4FF, 0xC8E8FF },
             },
 
-            /* ─── Les lieux à venir, préparés en avance (2026-11-26) ─────────────────
-             * Le décor seulement : pas encore jouables. Leurs lumières continuent de baisser,
-             * mais le merveilleux croît vers le bas (Codex §2) : ce qui luit tient la vue. Les
-             * valeurs de lumière sont de l'art, à valider à l'écran — pas des graines du noyau. */
+            /* ─── Les lieux III à VI, préparés en avance (2026-11-26), jouables depuis le 2026-12-01 ─
+             * La lumière continue de baisser de lieu en lieu, sans jamais remonter (GDD §15.2,
+             * `EauTests`) : l'Aven de 0,19 à 0,135, la Fosse de 0,13 à 0,097, la Faille de 0,094 à
+             * 0,061, la Saumure de 0,058 à 0,037. Le merveilleux croît vers le bas (Codex §2) : ce
+             * qui tient la vue, c'est ce qui luit sans éclairage (membranes, veines, lueurs, et la
+             * lumière propre du héros). Les valeurs sont de l'art, à valider à l'écran. */
 
             // III · l'Aven (le récif fossile), l'Éclat : violet électrique, blanc. Un calcaire
             // sombre où dorment des ammonites et des coquilles, fendu de veines d'éclat. Jouable
@@ -314,7 +331,7 @@ namespace IdlePond.Jeu.Scene
             // givrée au bord, et des glaçons sous les corniches.
             [Lieu(3)] = new DecorDArt(
                 Lieu(3),
-                new[] { 0.30, 0.29, 0.28, 0.27, 0.26, 0.25, 0.24, 0.23, 0.22, 0.21, 0.20, 0.19 },
+                new[] { 0.13, 0.127, 0.124, 0.121, 0.118, 0.115, 0.112, 0.109, 0.106, 0.103, 0.1, 0.097 },
                 0xD8F4FF,
                 new[] { 0xA8E8F8, 0x78C8E8, 0x4C98C8, 0x2C6898, 0x183C60 },
                 0x2A3A4E,
@@ -336,7 +353,7 @@ namespace IdlePond.Jeu.Scene
             // veiné de lave, et des bassins de lave au fond.
             [Lieu(4)] = new DecorDArt(
                 Lieu(4),
-                new[] { 0.38, 0.37, 0.36, 0.35, 0.34, 0.33, 0.32, 0.31, 0.30, 0.29, 0.28, 0.27 },
+                new[] { 0.094, 0.091, 0.088, 0.085, 0.082, 0.079, 0.076, 0.073, 0.07, 0.067, 0.064, 0.061 },
                 0xFFD0A0,
                 new[] { 0xE88850, 0xC85A38, 0x983A2C, 0x642420, 0x381414 },
                 0x241C1C,
@@ -358,7 +375,7 @@ namespace IdlePond.Jeu.Scene
             // schiste noir, des cubes de sel, une croûte blanche sur les corniches.
             [Lieu(5)] = new DecorDArt(
                 Lieu(5),
-                new[] { 0.26, 0.25, 0.24, 0.23, 0.22, 0.21, 0.20, 0.19 },
+                new[] { 0.058, 0.055, 0.052, 0.049, 0.046, 0.043, 0.04, 0.037 },
                 0xD8E8DC,
                 new[] { 0x8CB8A8, 0x5E9888, 0x3E7468, 0x26504A, 0x14302E },
                 0x1C2020,
@@ -388,6 +405,12 @@ namespace IdlePond.Jeu.Scene
             // du flanc, et une petite lumière — la première marque qui luit. Rayon court : elle
             // signe le héros, elle n'éclaire pas la bande.
             ["aven"] = new MarqueDArt(AncrageId.Flanc, new[] { 0xC080FF, 0xF4ECFF }, null, new LumiereEmise(0xC080FF, 0.35, 6)),
+            // La minéralisation (2026-12-01, provisoire), en argent de Gel : des cristaux de givre
+            // le long du haut du dos.
+            ["fosse"] = new MarqueDArt(AncrageId.Dos, new[] { 0xBFF0FF, 0xE8F4FF }, null, null),
+            // L'épaississement, en Braise : des plaques de croûte fendues de feu sur le bas du flanc,
+            // et le corps tout entier un peu plus chaud — la première marque qui teinte.
+            ["faille"] = new MarqueDArt(AncrageId.Ventre, new[] { 0xFF8A30, 0x8A3A2A }, 0xFFE4D4, null),
         };
 
         public static DecorDArt DecorDe(string assise)
@@ -495,20 +518,27 @@ namespace IdlePond.Jeu.Scene
             HEROS_DESSINE.Append(CONTOUR)
                 .Concat(MARQUES.Values.SelectMany(m => m.Couleurs)).Concat(EVEIL).Distinct().ToList();
 
-        /// Les dix tribus dessinées (`outils/da/especes.py` ; les six premières d'après la maquette
-        /// validée, les quatre de l'Aven provisoires, 2026-12-01) : toutes
+        /// Les vingt et une tribus dessinées (`outils/da/especes.py` ; les six premières d'après la
+        /// maquette validée, les quinze des lieux III à VI provisoires, 2026-12-01) : toutes
         /// les couleurs de leurs poissons de troupe et de leurs représentants — corps, dos, ventre, accent, mais aussi
         /// nageoires, reflets, taches, joues, l'œil et son éclat.
         public static readonly IReadOnlyList<int> ESPECES_DESSINEES = new[]
         {
-            0x121C1A, 0x1E1430, 0x2A1A40, 0x2A1C40, 0x2A2060, 0x2E2650, 0x2E7D5B, 0x2F5A35, 0x2F7FE0, 0x3A2458,
-            0x3A3470, 0x3A4148, 0x3A4870, 0x40D0C0, 0x4A3460, 0x4A3E80, 0x4A5A8A, 0x4B545C, 0x4FE0D0, 0x5A3A18,
-            0x5A3F7A, 0x5A48B0, 0x5A8A48, 0x5DB07E, 0x69747C, 0x6A5088, 0x6A5090, 0x6E4A22, 0x6FA05A, 0x6FA83A,
-            0x7888B0, 0x7A5020, 0x7C8790, 0x7E60A8, 0x7FC8A0, 0x8070D0, 0x8A50E0, 0x8A7CC8, 0x8C7CE0, 0x9B7FC0,
-            0x9FF0FF, 0xA4AFB8, 0xA8783A, 0xA8A8D8, 0xA8B8D8, 0xA8D88A, 0xB8E86A, 0xB8F0FF, 0xB9F0CF, 0xC060F0,
-            0xC080FF, 0xC08A3E, 0xC4A8E8, 0xC8A040, 0xC8B0E8, 0xC8C0EC, 0xC8C8F0, 0xC9CFC9, 0xD4E0F4, 0xD8283A,
-            0xD9C8F0, 0xE2B470, 0xE4E0FA, 0xE8483A, 0xE8E4FF, 0xE8EEF8, 0xF070C0, 0xF0A0D0, 0xF0D070, 0xF0D9A0,
-            0xF4F1E4, 0xF4F4FF, 0xF4FCFF, 0xF6F4FF, 0xFF8AA0, 0xFF8AC8, 0xFF8FA0, 0xFFE070, 0xFFE4EA, 0xFFFFFF,
+            0x121C1A, 0x1E1430, 0x22303C, 0x26343E, 0x2A1A40, 0x2A1C40, 0x2A2060, 0x2E2650, 0x2E3A48, 0x2E7D5B,
+            0x2F5A35, 0x2F7FE0, 0x34485A, 0x3A2458, 0x3A2814, 0x3A2A10, 0x3A3470, 0x3A4148, 0x3A4870, 0x3E5468,
+            0x40D0C0, 0x46586A, 0x46607A, 0x4A3420, 0x4A3460, 0x4A3A1A, 0x4A3E80, 0x4A5A8A, 0x4B545C, 0x4FE0D0,
+            0x56687A, 0x56707E, 0x5A3A18, 0x5A3F7A, 0x5A48B0, 0x5A8A48, 0x5A8AA8, 0x5DB07E, 0x5E7874, 0x69747C,
+            0x6A4C30, 0x6A5088, 0x6A5090, 0x6A5A2A, 0x6E4A22, 0x6E88A0, 0x6FA05A, 0x6FA83A, 0x7888B0, 0x7A5020,
+            0x7A5A3A, 0x7A8CA0, 0x7C8790, 0x7E60A8, 0x7F9C90, 0x7FC8A0, 0x8070D0, 0x8A50E0, 0x8A7A3A, 0x8A7CC8,
+            0x8C7CE0, 0x8CA4A0, 0x8FA8C0, 0x9A7A52, 0x9A8AA0, 0x9B7FC0, 0x9FD0E8, 0x9FF0FF, 0xA4AFB8, 0xA84A3A,
+            0xA8783A, 0xA89894, 0xA89A5A, 0xA8A8D8, 0xA8B8D8, 0xA8D88A, 0xB8C8C4, 0xB8CCDC, 0xB8E86A, 0xB8F0FF,
+            0xB9F0CF, 0xBFE6F5, 0xBFF0FF, 0xC060F0, 0xC080FF, 0xC08A3E, 0xC4A8E8, 0xC8402A, 0xC86A58, 0xC8A040,
+            0xC8A880, 0xC8B0E8, 0xC8BCB8, 0xC8C0EC, 0xC8C8F0, 0xC8D4DC, 0xC9CFC9, 0xD0C0D0, 0xD4E0F4, 0xD8283A,
+            0xD8E4E0, 0xD9C8F0, 0xE0D4D0, 0xE0EAF2, 0xE2B470, 0xE4E0FA, 0xE8483A, 0xE8A090, 0xE8D090, 0xE8D8E0,
+            0xE8E0D0, 0xE8E4FF, 0xE8EEF8, 0xE8F0EC, 0xE8F4FF, 0xF070C0, 0xF0A0D0, 0xF0B8A8, 0xF0D070, 0xF0D9A0,
+            0xF0E8E4, 0xF0FAFF, 0xF4ECE8, 0xF4F1E4, 0xF4F4FF, 0xF4FCFF, 0xF6F4FF, 0xF8D0C0, 0xF8F0F4, 0xFF6A20,
+            0xFF8A30, 0xFF8A80, 0xFF8AA0, 0xFF8AC8, 0xFF8FA0, 0xFFC040, 0xFFC060, 0xFFE070, 0xFFE4EA, 0xFFF4F8,
+            0xFFFFFF,
         };
 
         /// La faune d'ambiance dessinée (`outils/da/faune.py`, Codex v1.3) : libellules,

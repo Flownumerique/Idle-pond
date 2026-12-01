@@ -34,6 +34,9 @@ namespace IdlePond.Jeu.Scene
         /// Les Torpillons : à chaque seuil, ils se déchargent en un arc de foudre. `Source` :
         /// torpillon.
         Arc,
+        /// Les tribus des lieux IV à VI (2026-12-01, provisoire) : un éclat à leur couleur, qui
+        /// s'élargit autour d'elles sur leur moment (`Tribus.ECLATS`). `Source` : la tribu.
+        Eclat,
     }
 
     /// `Debut` : l'instant de la scène (en secondes) où la réaction commence.
@@ -122,6 +125,7 @@ namespace IdlePond.Jeu.Scene
         public const double DUREE_DU_TRAIT = 0.6;
         public const double DUREE_DU_BOND = 0.5;
         public const double DUREE_DE_L_ARC = 0.4;
+        public const double DUREE_DE_L_ECLAT = 0.9;
 
         /// Un fil au plus par tribu source et par seconde : « monter jusqu'au seuil » fait des
         /// dizaines de crans d'un coup, l'écran n'en montre qu'un.
@@ -137,6 +141,7 @@ namespace IdlePond.Jeu.Scene
             GenreDeReaction.Trait => DUREE_DU_TRAIT,
             GenreDeReaction.Bond => DUREE_DU_BOND,
             GenreDeReaction.Arc => DUREE_DE_L_ARC,
+            GenreDeReaction.Eclat => DUREE_DE_L_ECLAT,
             _ => DUREE_DU_MIRAGE,
         };
 
@@ -255,6 +260,42 @@ namespace IdlePond.Jeu.Scene
             return points;
         }
 
+        /// <summary>
+        /// Les tribus des lieux IV à VI (2026-12-01, provisoire) : quand chacune réagit, et la
+        /// couleur de son éclat. `SeuilFranchi` : un de ses seuils ; `EspeceConvaincue` : une AUTRE
+        /// tribu ralliée ; `DescenteRouverte`, `EauTroublee` : l'état de la mare.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, (GenreDEvenement Quand, int Couleur)> ECLATS =
+            new Dictionary<string, (GenreDEvenement, int)>
+            {
+                ["givrin"] = (GenreDEvenement.SeuilFranchi, 0xE8F4FF),
+                ["aveugle"] = (GenreDEvenement.DescenteRouverte, 0xBFF0FF),
+                ["silure"] = (GenreDEvenement.SeuilFranchi, 0x8FA8C0),
+                ["esturgeon"] = (GenreDEvenement.EspeceConvaincue, 0xE8F4FF),
+                ["cyprin"] = (GenreDEvenement.SeuilFranchi, 0xFFE070),
+                ["salamandre"] = (GenreDEvenement.EspeceConvaincue, 0xFF6A20),
+                ["dormeur"] = (GenreDEvenement.EauTroublee, 0xC8A880),
+                ["bichir"] = (GenreDEvenement.SeuilFranchi, 0xF0F0E0),
+                ["myxine"] = (GenreDEvenement.EspeceConvaincue, 0xF4ECE8),
+                ["chimere"] = (GenreDEvenement.SeuilFranchi, 0xE8E0D0),
+                ["coelacanthe"] = (GenreDEvenement.SeuilFranchi, 0x7F9C90),
+            };
+
+        /// L'éclat : huit points qui s'éloignent du centre, de 3 à 13 px, puis s'éteignent. Au pixel
+        /// entier, jamais de demi-teinte.
+        public static IReadOnlyList<Pixel> PointsDeLEclat(Pixel centre, double avancement)
+        {
+            var points = new List<Pixel>();
+            if (avancement <= 0 || avancement >= 1) return points;
+            var rayon = 3 + 10 * avancement;
+            for (var i = 0; i < 8; i++)
+            {
+                var angle = i * Math.PI / 4;
+                points.Add(new Pixel(centre.X + (int)Math.Round(rayon * Math.Cos(angle)), centre.Y + (int)Math.Round(rayon * Math.Sin(angle))));
+            }
+            return points;
+        }
+
         /* ─── L'entrée du représentant ───────────────────────────────────────────── */
 
         /// Le numéro de trajet du représentant dans sa bande : hors de ceux de la troupe (au plus
@@ -365,6 +406,14 @@ namespace IdlePond.Jeu.Scene
                         if (e.Sujet != Tribus.ARCHER && presentes.Contains(Tribus.ARCHER))
                             enCours.Add(new Reaction(GenreDeReaction.Trait, e.Sujet, instant));
                         break;
+                }
+                foreach (var eclat in Tribus.ECLATS)
+                {
+                    if (!presentes.Contains(eclat.Key) || e.Genre != eclat.Value.Quand) continue;
+                    if (e.Genre == GenreDEvenement.SeuilFranchi && e.Sujet != eclat.Key) continue;
+                    if (e.Genre == GenreDEvenement.EspeceConvaincue && e.Sujet == eclat.Key) continue;
+                    enCours.RemoveAll(r => r.Genre == GenreDeReaction.Eclat && r.Source == eclat.Key);
+                    enCours.Add(new Reaction(GenreDeReaction.Eclat, eclat.Key, instant));
                 }
                 if ((e.Genre == GenreDEvenement.CransMontes || e.Genre == GenreDEvenement.SeuilFranchi)
                     && e.Sujet != null && e.Sujet != Tribus.LAMPROIE && presentes.Contains(Tribus.LAMPROIE)

@@ -214,6 +214,51 @@ def luminescence(im, stade, queue, ox, oy, tronc):
     return out
 
 
+# La Fosse et la Faille (2026-12-01, provisoires) : le givre d'argent, la braise sous la croûte.
+FOSSE, FOSSE_ECLAT = (191, 240, 255, 255), (232, 244, 255, 255)
+FAILLE, FAILLE_FENTE = (138, 58, 42, 255), (255, 138, 48, 255)
+
+
+def mineralisation(im, stade, queue, ox, oy, tronc):
+    """La marque de la Fosse : des cristaux de givre le long du haut du dos, sur le tronc — une
+    pointe claire sur un pied d'argent, tous les trois pixels ; deux au premier stade, puis plus
+    loin vers la queue à chaque stade."""
+    px = im.load()
+    pt = tronc.resize(im.size, Image.BOX).load()
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0)); po = out.load()
+    def corps(x, y): return 0 <= x < im.width and 0 <= y < im.height and px[x, y][3] and px[x, y][:3] != CONTOUR and pt[x, y] >= 128
+    nombre = 2 + 2 * stade
+    poses = 0
+    for x in range(ox - 4, queue + 1, -3):
+        haut = min((y for y in range(im.height) if corps(x, y)), default=None)
+        if haut is None or not corps(x, haut + 1): continue
+        po[x, haut] = FOSSE_ECLAT
+        po[x, haut + 1] = FOSSE
+        poses += 1
+        if poses >= nombre: break
+    return out
+
+
+def epaississement(im, stade, queue, ox, oy, tronc):
+    """La marque de la Faille : des plaques de croûte sombre sur le bas du flanc, fendues de braise —
+    une plaque de deux pixels tous les quatre, une fente sur deux ; plus nombreuses à chaque stade."""
+    px = im.load()
+    pt = tronc.resize(im.size, Image.BOX).load()
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0)); po = out.load()
+    def corps(x, y): return 0 <= x < im.width and 0 <= y < im.height and px[x, y][3] and px[x, y][:3] != CONTOUR and pt[x, y] >= 128
+    nombre = 2 + 2 * stade
+    poses = 0
+    for x in range(ox - 5, queue + 1, -4):
+        bas = max((y for y in range(im.height) if corps(x, y)), default=None)
+        if bas is None: continue
+        y = bas - max(2, round(0.15 * im.height))
+        if not (corps(x, y) and corps(x + 1, y) and corps(x, y + 1)): continue
+        po[x, y] = FAILLE; po[x + 1, y] = FAILLE if poses % 2 else FAILLE_FENTE; po[x, y + 1] = FAILLE
+        poses += 1
+        if poses >= nombre: break
+    return out
+
+
 def marques(im, stade, queue, ox, oy, tronc):
     """Les marques des lieux, sur ce corps : les branchies en vert de Sève derrière l'œil ;
     les membranes en bleu de Courant, une colonne sur trois des nageoires (hors queue, qui bat)."""
@@ -399,6 +444,8 @@ def main():
         noue.save(os.path.join(ART, "marques", f"noue-s{s}.png"))
         gour.save(os.path.join(ART, "marques", f"gour-s{s}.png"))
         luminescence(im, s, queue, ox, oy, troncs[s]).save(os.path.join(ART, "marques", f"aven-s{s}.png"))
+        mineralisation(im, s, queue, ox, oy, troncs[s]).save(os.path.join(ART, "marques", f"fosse-s{s}.png"))
+        epaississement(im, s, queue, ox, oy, troncs[s]).save(os.path.join(ART, "marques", f"faille-s{s}.png"))
         for i, d in enumerate((0, 1, 0, -1)):
             battre(im, queue, d).save(os.path.join(ART, f"corps-s{s}-i{i}.png"))
         infos.append({"stade": s, "cadre": [im.width, im.height], "pedoncule": queue,

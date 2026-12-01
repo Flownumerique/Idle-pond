@@ -18,8 +18,8 @@ namespace IdlePond.Tests
             Assert.That(aven.TypeMana, Is.EqualTo("eclat"));
             Assert.That(aven.NombreDePaliers, Is.EqualTo(12));
             Assert.That(aven.IndexPremierPalier, Is.EqualTo(18));
-            Assert.That(Assises.ASSISES_LIVREES, Is.EqualTo(3));
-            Assert.That(Assises.PALIERS_LIVRES, Is.EqualTo(30), "la Noue, le Gour et l'Aven");
+            Assert.That(Assises.ASSISES_LIVREES, Is.GreaterThanOrEqualTo(3));
+            Assert.That(Assises.PALIERS_LIVRES, Is.GreaterThanOrEqualTo(30), "au moins la Noue, le Gour et l'Aven");
             Assert.That(Textes.NOM_DES_ASSISES["aven"], Is.EqualTo("l’Aven"));
             Assert.That(Textes.DU_LIEU["aven"], Is.EqualTo("de l’Aven"));
             Assert.That(Textes.ArriveeDans("aven"), Does.StartWith("L’Aven"));
@@ -60,7 +60,7 @@ namespace IdlePond.Tests
                 var ancienne = Partie.NouvelEtat(horloge) with { LimiteDeContenu = 18 };
                 Persistance.Sauvegarder(dossier, ancienne, horloge.MaintenantMs());
                 var chargee = Persistance.Charger(dossier, horloge);
-                Assert.That(chargee.Etat.LimiteDeContenu, Is.EqualTo(30), "une partie existante ne reste pas au fond du Gour");
+                Assert.That(chargee.Etat.LimiteDeContenu, Is.EqualTo(Assises.PALIERS_LIVRES), "une partie existante ne reste pas au fond du Gour");
             }
             finally
             {

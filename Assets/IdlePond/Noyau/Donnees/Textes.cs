@@ -59,6 +59,9 @@ namespace IdlePond.Noyau.Donnees
             ["noue"] = "la Noue",
             ["gour"] = "le Gour",
             ["aven"] = "l’Aven",
+            ["fosse"] = "la Fosse",
+            ["faille"] = "la Faille",
+            ["saumure"] = "la Saumure",
         };
 
         /// Le même nom après « de » : la préposition se contracte avec l'article, et c'est au
@@ -68,6 +71,9 @@ namespace IdlePond.Noyau.Donnees
             ["noue"] = "de la Noue",
             ["gour"] = "du Gour",
             ["aven"] = "de l’Aven",
+            ["fosse"] = "de la Fosse",
+            ["faille"] = "de la Faille",
+            ["saumure"] = "de la Saumure",
         };
 
         public static readonly IReadOnlyDictionary<string, string> NOM_DES_ESPECES = new Dictionary<string, string>
@@ -82,6 +88,18 @@ namespace IdlePond.Noyau.Donnees
             ["archer"] = "l’archer",
             ["hachette"] = "la hachette-miroir",
             ["torpillon"] = "le torpillon",
+            // Les lieux IV à VI (2026-12-01), noms du Codex v1.3, provisoires.
+            ["givrin"] = "le givrin",
+            ["aveugle"] = "l’aveugle-qui-chante",
+            ["silure"] = "le silure dormeur",
+            ["esturgeon"] = "l’esturgeon de quartz",
+            ["cyprin"] = "le cyprin de braise",
+            ["salamandre"] = "la salamandre de faille",
+            ["dormeur"] = "le dormeur de boue",
+            ["bichir"] = "le bichir-dragon",
+            ["myxine"] = "la myxine",
+            ["chimere"] = "la chimère",
+            ["coelacanthe"] = "le cœlacanthe",
         };
 
         /// Les six tribus livrées, d'après le Codex v1.4 (§2) — mot pour mot pour leur texte.
@@ -120,6 +138,41 @@ namespace IdlePond.Noyau.Donnees
             ["torpillon"] = new("les Torpillons", "le Grand Foudroyé",
                 "À chaque seuil, ils se déchargent en un arc de foudre.",
                 "Ils gardent la foudre dans leurs flancs. Personne ne les approche deux fois."),
+
+            // Les lieux IV à VI (2026-12-01) : PROVISOIRES, proposés à l'auteur (Codex §2).
+            ["givrin"] = new("les Tailleurs de givre", "le Maître tailleur",
+                "À chaque seuil, un éclat de givre s’échappe de leur troupe.",
+                "Des poissons de verre qui laissent du givre derrière eux. Leur tribu taille des cités dans la glace."),
+            ["aveugle"] = new("le Chant des aveugles", "le Premier Chanteur",
+                "Quand la descente se rouvre, leur chant s’élargit en cercles dans l’eau.",
+                "Ils n’ont pas d’yeux. Ils voient par le son, et leurs chants sont des cartes."),
+            ["silure"] = new("les Dormeurs de la Fosse", "l’Ancêtre",
+                "Ils ne bougent presque pas ; à chaque seuil, une onde lente part de l’Ancêtre.",
+                "Des ancêtres colossaux et presque immobiles. Ils répondent aux questions, dans cent ans."),
+            ["esturgeon"] = new("les Esturgeons de quartz", "le Gardien des eaux",
+                "Quand une tribu est ralliée, leur cuirasse renvoie un éclair de cristal.",
+                "Des vieillards cuirassés de cristal. Ils gardent la mémoire des eaux, et ne la donnent pas."),
+            ["cyprin"] = new("les Braises vives", "l’Étincelle",
+                "À chaque seuil, des étincelles montent de leur troupe.",
+                "De petits poissons incandescents, à l’aise dans l’eau qui bout."),
+            ["salamandre"] = new("les Salamandres", "la Mère des braises",
+                "Quand une tribu est ralliée, leurs branchies s’embrasent.",
+                "Des branchies de flamme. Elles repoussent tout ce qu’on leur prend."),
+            ["dormeur"] = new("les Dormeurs de boue", "le Scellé",
+                "Quand l’eau se trouble, un nuage de boue cuite monte d’eux.",
+                "Ils se scellent dans un œuf de boue cuite, et se réveillent changés. Comme toi."),
+            ["bichir"] = new("les Dragonnets", "le Vieux Dragon",
+                "À chaque seuil, ils soufflent un jet de vapeur.",
+                "Des dragonnets à crête, qui crachent de la vapeur. On les croyait des légendes."),
+            ["myxine"] = new("les Myxines scelleuses", "la Plus-Ancienne",
+                "Quand une tribu est ralliée, des grains de sel montent là où elles sont.",
+                "Pâles et sans mâchoire, les plus anciennes de toutes. Elles scellent ce qu’elles touchent."),
+            ["chimere"] = new("les Chimères", "l’Œil d’argent",
+                "À chaque seuil, un éclat d’argent les entoure, comme venu d’ailleurs.",
+                "À demi transparentes, aux yeux d’argent. Elles semblent appartenir à deux mondes."),
+            ["coelacanthe"] = new("les Gardiens de la mer close", "le Premier Gardien",
+                "Ils marchent sur le fond ; à chaque seuil, la vase se soulève sous leurs pas.",
+                "Les gardiens de la mer close. Ils marchent sur le fond, et rien n’est plus vieux qu’eux."),
         };
 
         /// <summary>
@@ -137,6 +190,15 @@ namespace IdlePond.Noyau.Donnees
             ["relique-aven-1"] = ("l’ammonite qui luit", "Prise dans le calcaire de l’Aven. Sa spirale garde un peu d’Éclat."),
             ["relique-aven-2"] = ("le verre de foudre", "Du sable fondu là où un torpillon a frappé. Il crépite encore."),
             ["relique-aven-exploit"] = ("la constellation figée", "Les néonelles l’ont écrite pour toi, et elle ne s’est pas effacée."),
+            ["relique-fosse-1"] = ("le cristal de givre", "Pris dans la glace de la Fosse. Il ne fond pas, même tenu longtemps."),
+            ["relique-fosse-2"] = ("l’écaille de quartz", "Tombée d’un esturgeon. Elle garde un peu de la mémoire des eaux."),
+            ["relique-fosse-exploit"] = ("la cité taillée", "Une cité de glace en petit, offerte par les tailleurs."),
+            ["relique-faille-1"] = ("la pierre de lave", "Encore tiède. Elle ne refroidit jamais tout à fait."),
+            ["relique-faille-2"] = ("la coque de boue cuite", "Celle d’un dormeur réveillé. Elle est vide, et chaude."),
+            ["relique-faille-exploit"] = ("la braise éternelle", "Offerte par la Faille le jour où tout son peuple l’a suivi."),
+            ["relique-saumure-1"] = ("le cube de sel", "Taillé par personne. Il était déjà là."),
+            ["relique-saumure-2"] = ("l’écaille de cœlacanthe", "Elle est plus vieille que tout ce qui nage."),
+            ["relique-saumure-exploit"] = ("la statue de sel", "Une silhouette que personne ne reconnaît, rongée par la mer."),
         };
 
         /// La faune d'ambiance, dans l'ordre où on la rencontre (Codex v1.3, §2).
@@ -218,6 +280,9 @@ namespace IdlePond.Noyau.Donnees
         {
             ["gour"] = "Le Gour. L’eau file, ici : le Courant porte, pousse, et se souvient du chemin.",
             ["aven"] = "L’Aven. Un récif mort, et l’eau qui crépite : l’Éclat luit, frappe, et se décharge.",
+            ["fosse"] = "La Fosse. Tout se tait, ici : le Gel fige, cristallise, et fait taire.",
+            ["faille"] = "La Faille. L’eau brûle : la Braise change, fond, et forge.",
+            ["saumure"] = "La Saumure. Une mer close, et le Sel qui conserve, scelle, et se rappelle.",
         };
 
         public const string ARRIVEE_AILLEURS = "Plus bas, une autre eau.";
@@ -301,6 +366,18 @@ namespace IdlePond.Noyau.Donnees
             ["aven-eclat"] = new("Éclat porteur", "ce qui vit dans l’Aven te donne {0} % de plus, par rang"),
             ["aven-recif"] = new("Récif", "convaincre dans l’Aven coûte {0} % de moins, par rang"),
             ["aven-fossiles"] = new("Fossiles", "monter d’un cran dans l’Aven coûte {0} % de moins, par rang"),
+            ["fosse-glace-friable"] = new("Glace friable", "creuser la Fosse coûte {0} % de moins, par rang"),
+            ["fosse-gel"] = new("Gel porteur", "ce qui vit dans la Fosse te donne {0} % de plus, par rang"),
+            ["fosse-cites"] = new("Cités de glace", "convaincre dans la Fosse coûte {0} % de moins, par rang"),
+            ["fosse-silence"] = new("Silence", "monter d’un cran dans la Fosse coûte {0} % de moins, par rang"),
+            ["faille-basalte"] = new("Basalte fendu", "creuser la Faille coûte {0} % de moins, par rang"),
+            ["faille-braise"] = new("Braise porteuse", "ce qui vit dans la Faille te donne {0} % de plus, par rang"),
+            ["faille-forges"] = new("Forges", "convaincre dans la Faille coûte {0} % de moins, par rang"),
+            ["faille-coulees"] = new("Coulées", "monter d’un cran dans la Faille coûte {0} % de moins, par rang"),
+            ["saumure-sel-tendre"] = new("Sel tendre", "creuser la Saumure coûte {0} % de moins, par rang"),
+            ["saumure-sel"] = new("Sel porteur", "ce qui vit dans la Saumure te donne {0} % de plus, par rang"),
+            ["saumure-ruines"] = new("Ruines de sel", "convaincre dans la Saumure coûte {0} % de moins, par rang"),
+            ["saumure-memoire"] = new("Mémoire", "monter d’un cran dans la Saumure coûte {0} % de moins, par rang"),
             ["technique-pelle"] = new("Pelle de nacre", "creuser coûte {0} % de moins, par rang"),
             ["technique-geste"] = new("Geste sûr", "monter d’un cran coûte {0} % de moins, par rang"),
             ["technique-approche"] = new("Approche", "convaincre coûte {0} % de moins, par rang"),
@@ -394,6 +471,50 @@ namespace IdlePond.Noyau.Donnees
             ["seuil-torpillon-25"] = new("Vingt-cinq torpillons", "Vingt-cinquième cran", "Un arc a frappé la roche. Elle en garde la trace."),
             ["seuil-torpillon-50"] = new("Cinquante torpillons", "Cinquantième cran", "On sent leur foudre avant de les voir."),
             ["seuil-torpillon-100"] = new("Cent torpillons", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-givrin-10"] = new("Dix givrins", "Dixième cran", "Le sillage gèle derrière eux."),
+            ["seuil-givrin-25"] = new("Vingt-cinq givrins", "Vingt-cinquième cran", "Une première tour de glace s’élève."),
+            ["seuil-givrin-50"] = new("Cinquante givrins", "Cinquantième cran", "La Fosse a ses rues, maintenant."),
+            ["seuil-givrin-100"] = new("Cent givrins", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-aveugle-10"] = new("Dix aveugles-qui-chantent", "Dixième cran", "On entend la Fosse avant de la voir."),
+            ["seuil-aveugle-25"] = new("Vingt-cinq aveugles-qui-chantent", "Vingt-cinquième cran", "Leurs chants dessinent les galeries."),
+            ["seuil-aveugle-50"] = new("Cinquante aveugles-qui-chantent", "Cinquantième cran", "Plus rien ici n’est sans nom."),
+            ["seuil-aveugle-100"] = new("Cent aveugles-qui-chantent", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-silure-10"] = new("Dix silures dormeurs", "Dixième cran", "Un œil s’est ouvert, puis refermé."),
+            ["seuil-silure-25"] = new("Vingt-cinq silures dormeurs", "Vingt-cinquième cran", "Ils ont répondu à une question qu’on n’a pas posée."),
+            ["seuil-silure-50"] = new("Cinquante silures dormeurs", "Cinquantième cran", "Le fond de la Fosse respire, lentement."),
+            ["seuil-silure-100"] = new("Cent silures dormeurs", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-esturgeon-10"] = new("Dix esturgeons de quartz", "Dixième cran", "La cuirasse brille sous le givre."),
+            ["seuil-esturgeon-25"] = new("Vingt-cinq esturgeons de quartz", "Vingt-cinquième cran", "Ils se souviennent de la Noue."),
+            ["seuil-esturgeon-50"] = new("Cinquante esturgeons de quartz", "Cinquantième cran", "La mémoire des eaux est gardée."),
+            ["seuil-esturgeon-100"] = new("Cent esturgeons de quartz", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-cyprin-10"] = new("Dix cyprins de braise", "Dixième cran", "L’eau chauffe autour d’eux."),
+            ["seuil-cyprin-25"] = new("Vingt-cinq cyprins de braise", "Vingt-cinquième cran", "Ils nagent là où rien d’autre ne tient."),
+            ["seuil-cyprin-50"] = new("Cinquante cyprins de braise", "Cinquantième cran", "La Faille rougeoie de leur nombre."),
+            ["seuil-cyprin-100"] = new("Cent cyprins de braise", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-salamandre-10"] = new("Dix salamandres de faille", "Dixième cran", "Une branchie perdue a repoussé."),
+            ["seuil-salamandre-25"] = new("Vingt-cinq salamandres de faille", "Vingt-cinquième cran", "Le feu ne leur coûte rien."),
+            ["seuil-salamandre-50"] = new("Cinquante salamandres de faille", "Cinquantième cran", "Elles ont tout repris, et plus."),
+            ["seuil-salamandre-100"] = new("Cent salamandres de faille", "Centième cran", "Elles ne repartiront plus. Jamais."),
+            ["seuil-dormeur-10"] = new("Dix dormeurs de boue", "Dixième cran", "Des coques de boue cuite tapissent le fond."),
+            ["seuil-dormeur-25"] = new("Vingt-cinq dormeurs de boue", "Vingt-cinquième cran", "Un dormeur s’est réveillé changé."),
+            ["seuil-dormeur-50"] = new("Cinquante dormeurs de boue", "Cinquantième cran", "Ils savent ce que c’est, de rentrer."),
+            ["seuil-dormeur-100"] = new("Cent dormeurs de boue", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-bichir-10"] = new("Dix bichirs-dragons", "Dixième cran", "La vapeur monte des crêtes."),
+            ["seuil-bichir-25"] = new("Vingt-cinq bichirs-dragons", "Vingt-cinquième cran", "La Faille siffle de leurs souffles."),
+            ["seuil-bichir-50"] = new("Cinquante bichirs-dragons", "Cinquantième cran", "Les légendes nagent, ici."),
+            ["seuil-bichir-100"] = new("Cent bichirs-dragons", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-myxine-10"] = new("Dix myxines", "Dixième cran", "Le sel prend là où elles passent."),
+            ["seuil-myxine-25"] = new("Vingt-cinq myxines", "Vingt-cinquième cran", "Plus rien ne s’ouvre sans elles."),
+            ["seuil-myxine-50"] = new("Cinquante myxines", "Cinquantième cran", "Elles gardent le passage, et elles attendent."),
+            ["seuil-myxine-100"] = new("Cent myxines", "Centième cran", "Elles ne repartiront plus. Jamais."),
+            ["seuil-chimere-10"] = new("Dix chimères", "Dixième cran", "On ne sait jamais si elles sont là."),
+            ["seuil-chimere-25"] = new("Vingt-cinq chimères", "Vingt-cinquième cran", "Leurs yeux d’argent regardent ailleurs."),
+            ["seuil-chimere-50"] = new("Cinquante chimères", "Cinquantième cran", "Deux mondes, et elles nagent entre."),
+            ["seuil-chimere-100"] = new("Cent chimères", "Centième cran", "Elles ne repartiront plus. Jamais."),
+            ["seuil-coelacanthe-10"] = new("Dix cœlacanthes", "Dixième cran", "Des traces de pas au fond de la mer."),
+            ["seuil-coelacanthe-25"] = new("Vingt-cinq cœlacanthes", "Vingt-cinquième cran", "La mer close a ses gardiens."),
+            ["seuil-coelacanthe-50"] = new("Cinquante cœlacanthes", "Cinquantième cran", "Rien n’est plus vieux qu’eux, ici."),
+            ["seuil-coelacanthe-100"] = new("Cent cœlacanthes", "Centième cran", "Ils ne repartiront plus. Jamais."),
 
             /* — Franchissements ————————————————————————————————————————————————————— */
             ["franchissement-premiere-eclosion"] = new(
@@ -426,6 +547,18 @@ namespace IdlePond.Noyau.Donnees
                 "Le fond de l’Aven",
                 "Ouvrir l’Aven jusqu’au fond",
                 "Le récif s’arrête ici. Plus bas, l’eau se tait."),
+            ["franchissement-fond-de-la-fosse"] = new(
+                "Le fond de la Fosse",
+                "Ouvrir la Fosse jusqu’au fond",
+                "La glace s’arrête là. En dessous, l’eau brûle."),
+            ["franchissement-fond-de-la-faille"] = new(
+                "Le fond de la Faille",
+                "Ouvrir la Faille jusqu’au fond",
+                "Le feu s’arrête là. En dessous, une mer close."),
+            ["franchissement-fond-de-la-saumure"] = new(
+                "Le fond de la Saumure",
+                "Ouvrir la Saumure jusqu’au fond",
+                "Il n’y a plus de roche à ouvrir. Il n’y a plus que le fond."),
         };
 
         /// <summary>

@@ -71,8 +71,8 @@ namespace IdlePond.Tests
         [Test]
         public void Les_graines_d_expedition()
         {
-            CollectionAssert.AreEqual(new[] { 2400.0, 7200.0, 21600.0 }, Constantes.DUREES_D_EXPEDITION_SECONDES);
-            CollectionAssert.AreEqual(new[] { 0.3, 0.3, 0.3 }, Constantes.CHANCES_DE_RELIQUE);
+            CollectionAssert.AreEqual(new[] { 2400.0, 7200.0, 21600.0, 43200.0, 64800.0, 86400.0 }, Constantes.DUREES_D_EXPEDITION_SECONDES);
+            CollectionAssert.AreEqual(new[] { 0.3, 0.3, 0.3, 0.3, 0.3, 0.3 }, Constantes.CHANCES_DE_RELIQUE);
             Assert.AreEqual(1.2, Constantes.PART_DU_MANA_D_EXPEDITION);
         }
 

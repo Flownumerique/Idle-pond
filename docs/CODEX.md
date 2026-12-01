@@ -191,6 +191,37 @@ noms de tribu et de représentant, les couleurs, les comportements, les textes, 
 long du bas du flanc, deux au premier stade, huit au dernier, et une petite lumière à elle : la
 première marque qui luit.
 
+### Les lieux IV à VI (2026-12-01) — noms fixés, tribus PROVISOIRES
+
+**Noms fixés par l'auteur le 2026-12-01** : **la Fosse**, /fos/ (le Gel), **la Faille**, /faj/ (la
+Braise), **la Saumure**, /so.myʁ/ (le Sel) — des mots réels, de plus en plus sourds. Identifiants
+`fosse`, `faille`, `saumure`. Leurs espèces gardent les noms provisoires du Codex v1.3, de la plus
+petite à la plus puissante : `givrin`, `aveugle`, `silure`, `esturgeon` ; `cyprin`, `salamandre`,
+`dormeur`, `bichir` ; `myxine`, `chimere`, `coelacanthe`.
+
+**Proposé par Claude, à valider** : les noms de tribu et de représentant, les couleurs, les textes
+(`Textes.TEXTES_DES_TRIBUS`), les dessins (`outils/da/especes.py`). À l'écran, chaque tribu réagit
+par un éclat à sa couleur, sur son moment (`Tribus.ECLATS`) — moins singulier que les réactions des
+dix premières, à reprendre une par une.
+
+| Lieu | Tribu | Représentant |
+|---|---|---|
+| Fosse | les Tailleurs de givre | le Maître tailleur |
+| Fosse | le Chant des aveugles | le Premier Chanteur |
+| Fosse | les Dormeurs de la Fosse | l'Ancêtre |
+| Fosse | les Esturgeons de quartz | le Gardien des eaux |
+| Faille | les Braises vives | l'Étincelle |
+| Faille | les Salamandres | la Mère des braises |
+| Faille | les Dormeurs de boue | le Scellé |
+| Faille | les Dragonnets | le Vieux Dragon |
+| Saumure | les Myxines scelleuses | la Plus-Ancienne |
+| Saumure | les Chimères | l'Œil d'argent |
+| Saumure | les Gardiens de la mer close | le Premier Gardien |
+
+**Les marques** : la **minéralisation** de la Fosse (des cristaux de givre le long du dos), l'
+**épaississement** de la Faille (des plaques de croûte fendues de braise, et le corps un peu plus
+chaud). La Saumure n'en laisse pas : sa marque, c'est la pierre.
+
 ### Les lieux et le héros à l'écran (2026-11-23)
 
 Validé par l'auteur le 2026-11-23 (bible du monde v0.3). **Chaque lieu a la couleur de sa

@@ -6,7 +6,7 @@ namespace IdlePond.Noyau.Donnees
     /// <summary>
     /// IdlePond — le registre des reliques.
     ///
-    /// Contenu pur, sans logique : neuf reliques, trois par lieu jouable (deux d'expédition,
+    /// Contenu pur, sans logique : dix-huit reliques, trois par lieu jouable (deux d'expédition,
     /// une d'exploit). Les identifiants entrent dans les saves : figés, nouvelles entrées en
     /// queue. Les ids d'assise viennent de `Assises`, jamais en littéral.
     /// </summary>
@@ -17,6 +17,9 @@ namespace IdlePond.Noyau.Donnees
             var noue = Assises.Toutes[0].Id;
             var gour = Assises.Toutes[1].Id;
             var aven = Assises.Toutes[2].Id;
+            var fosse = Assises.Toutes[3].Id;
+            var faille = Assises.Toutes[4].Id;
+            var saumure = Assises.Toutes[5].Id;
             return new[]
             {
                 new Relique("relique-noue-1", noue, SourceDeRelique.Expedition,
@@ -47,6 +50,25 @@ namespace IdlePond.Noyau.Donnees
                 new Relique("relique-aven-exploit", aven, SourceDeRelique.Exploit,
                     new string[0],
                     PorteeDeRelique.Lieu, aven, 1.25),
+                // La Fosse, la Faille, la Saumure (2026-12-01), au même gabarit.
+                new Relique("relique-fosse-1", fosse, SourceDeRelique.Expedition,
+                    new[] { "givrin", "silure" }, PorteeDeRelique.Lieu, fosse, 1.15),
+                new Relique("relique-fosse-2", fosse, SourceDeRelique.Expedition,
+                    new[] { "aveugle", "esturgeon" }, PorteeDeRelique.Tribu, "esturgeon", 1.20),
+                new Relique("relique-fosse-exploit", fosse, SourceDeRelique.Exploit,
+                    new string[0], PorteeDeRelique.Lieu, fosse, 1.25),
+                new Relique("relique-faille-1", faille, SourceDeRelique.Expedition,
+                    new[] { "cyprin", "dormeur" }, PorteeDeRelique.Lieu, faille, 1.15),
+                new Relique("relique-faille-2", faille, SourceDeRelique.Expedition,
+                    new[] { "salamandre", "bichir" }, PorteeDeRelique.Tribu, "bichir", 1.20),
+                new Relique("relique-faille-exploit", faille, SourceDeRelique.Exploit,
+                    new string[0], PorteeDeRelique.Lieu, faille, 1.25),
+                new Relique("relique-saumure-1", saumure, SourceDeRelique.Expedition,
+                    new[] { "myxine", "coelacanthe" }, PorteeDeRelique.Lieu, saumure, 1.15),
+                new Relique("relique-saumure-2", saumure, SourceDeRelique.Expedition,
+                    new[] { "chimere", "coelacanthe" }, PorteeDeRelique.Tribu, "coelacanthe", 1.20),
+                new Relique("relique-saumure-exploit", saumure, SourceDeRelique.Exploit,
+                    new string[0], PorteeDeRelique.Lieu, saumure, 1.25),
             };
         }
 

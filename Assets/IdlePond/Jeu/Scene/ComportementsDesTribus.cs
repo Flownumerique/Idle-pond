@@ -118,7 +118,7 @@ namespace IdlePond.Jeu.Scene
 
         static bool EstDeLAven(GenreDeReaction genre) =>
             genre == GenreDeReaction.Constellation || genre == GenreDeReaction.Trait
-            || genre == GenreDeReaction.Bond || genre == GenreDeReaction.Arc;
+            || genre == GenreDeReaction.Bond || genre == GenreDeReaction.Arc || genre == GenreDeReaction.Eclat;
 
         /// Les points d'une réaction de l'Aven, et leur couleur. Rien si la tribu ne nage pas.
         static IEnumerable<(Pixel, Color)> PointsDeLAven(Reaction r, double avancement, Nageurs nageurs)
@@ -145,6 +145,14 @@ namespace IdlePond.Jeu.Scene
                     var hachette = nageurs.CentreDuPremier(Tribus.HACHETTE);
                     if (hachette == null) yield break;
                     foreach (var p in Tribus.PointsDuBond(hachette, avancement)) yield return (p, BLANC_D_ECLAT);
+                    break;
+                }
+                case GenreDeReaction.Eclat:
+                {
+                    var centre = nageurs.CentreDuPremier(r.Source);
+                    if (centre == null || !Tribus.ECLATS.TryGetValue(r.Source, out var eclat)) yield break;
+                    var couleur = Briques.Couleur(eclat.Couleur);
+                    foreach (var p in Tribus.PointsDeLEclat(centre, avancement)) yield return (p, couleur);
                     break;
                 }
                 case GenreDeReaction.Arc:

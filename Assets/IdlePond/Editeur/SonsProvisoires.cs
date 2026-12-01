@@ -23,6 +23,7 @@ namespace IdlePond.Editeur
             "toucher", "roche", "percee", "seuil", "ralliement", "trouble", "renaissance",
             // En queue (2026-12-01) : les noms déjà là gardent leur rang.
             "ambiance-aven",
+            "ambiance-fosse", "ambiance-faille", "ambiance-saumure",
         };
 
         /// Chemin relatif à `Art/` → octets WAV.
@@ -40,6 +41,9 @@ namespace IdlePond.Editeur
                 ["trouble"] = Trouble,
                 ["renaissance"] = Renaissance,
                 ["ambiance-aven"] = AmbianceAven,
+                ["ambiance-fosse"] = AmbianceFosse,
+                ["ambiance-faille"] = AmbianceFaille,
+                ["ambiance-saumure"] = AmbianceSaumure,
             };
             var sortie = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
             foreach (var nom in NOMS) sortie[Chemin(nom)] = Wav.Encoder(EnFlottants(sons[nom]()));
@@ -118,6 +122,69 @@ namespace IdlePond.Editeur
             }
             foreach (var debut in new[] { 5.2, 12.4 })
                 Sinus(x, debut, 0.35, t => 2200 * (1 - 1.8 * t), Percussion(0.06, 0.002, 0.12));
+            return Finir(Boucler(x, n, m), 0.5, 0);
+        }
+
+        /// <summary>
+        /// La Fosse (2026-12-01) : le Gel, ce qui fait taire. Presque rien : un souffle froid très
+        /// bas, des tintements de givre clairsemés qui s'éteignent longtemps, deux craquements de glace.
+        /// </summary>
+        static double[] AmbianceFosse()
+        {
+            var x = Toile(out var n, out var m);
+            var vent = PasseBas(BruitBlanc(x.Length, 61), 160);
+            Multiplier(vent, t => 0.35 + 0.15 * Math.Sin(2 * Math.PI * t / DUREE_D_AMBIANCE));
+            Ajouter(x, vent, 0.5);
+            Sinus(x, 0, x.Length / F, _ => 65.0, t => 0.025);
+            var b = new Bruit(67);
+            for (var i = 0; i < 9; i++)
+            {
+                var hauteur = 2000 + 1800 * b.Uniforme();
+                Sinus(x, 0.8 + b.Uniforme() * 13.5, 1.2, _ => hauteur, Percussion(0.035, 0.002, 0.35));
+            }
+            foreach (var debut in new[] { 6.1, 13.3 })
+            {
+                var craque = PasseBas(BruitBlanc(Echantillons(0.08), 71), 2500);
+                Multiplier(craque, t => Math.Exp(-t / 0.02));
+                Ajouter(x, craque, 0.25, Echantillons(debut));
+            }
+            return Finir(Boucler(x, n, m), 0.5, 0);
+        }
+
+        /// <summary>
+        /// La Faille : la Braise. Un grondement grave qui roule, des bulles de lave lourdes et lentes,
+        /// un sifflement de vapeur qui va et vient.
+        /// </summary>
+        static double[] AmbianceFaille()
+        {
+            var x = Toile(out var n, out var m);
+            var grondement = PasseBas(BruitBlanc(x.Length, 73), 110);
+            Multiplier(grondement, t => 0.7 + 0.3 * Math.Sin(2 * Math.PI * t * 3 / DUREE_D_AMBIANCE));
+            Ajouter(x, grondement, 1.0);
+            foreach (var (f, a) in new[] { (41.25, 0.05), (61.875, 0.03) })
+                Sinus(x, 0, x.Length / F, _ => f, t => a);
+            var sifflement = PasseBas(BruitBlanc(x.Length, 79), 6000);
+            Multiplier(sifflement, t => 0.04 * Math.Max(0, Math.Sin(2 * Math.PI * t * 2 / DUREE_D_AMBIANCE)));
+            Ajouter(x, sifflement);
+            var b = new Bruit(83);
+            for (var i = 0; i < 8; i++) Bulle(x, 1.0 + b.Uniforme() * 14.0, 0.12 + 0.08 * b.Uniforme(), 90 + 80 * b.Uniforme());
+            return Finir(Boucler(x, n, m), 0.5, 0);
+        }
+
+        /// <summary>
+        /// La Saumure : une mer close. Une houle lente qui monte et descend deux fois par boucle,
+        /// une nappe grave en quinte, et deux notes longues, très loin.
+        /// </summary>
+        static double[] AmbianceSaumure()
+        {
+            var x = Toile(out var n, out var m);
+            var houle = PasseBas(BruitBlanc(x.Length, 89), 300);
+            Multiplier(houle, t => 0.25 + 0.6 * Math.Pow(Math.Sin(Math.PI * t * 2 / DUREE_D_AMBIANCE), 2));
+            Ajouter(x, houle, 0.9);
+            foreach (var (f, a) in new[] { (48.0, 0.05), (72.0, 0.03) })
+                Sinus(x, 0, x.Length / F, _ => f, t => a * (0.8 + 0.2 * Math.Cos(2 * Math.PI * t / DUREE_D_AMBIANCE)));
+            Sinus(x, 3.0, 4.0, _ => 196.0, t => 0.025 * Math.Sin(Math.PI * t / 4.0));
+            Sinus(x, 9.5, 4.0, _ => 294.0, t => 0.02 * Math.Sin(Math.PI * t / 4.0));
             return Finir(Boucler(x, n, m), 0.5, 0);
         }
 

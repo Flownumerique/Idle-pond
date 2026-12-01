@@ -58,6 +58,11 @@ namespace IdlePond.Noyau.Donnees
             // constellation de minuscules d'abord, comme le vairon dans la Noue ; le Torpillon,
             // qui stocke la foudre dans ses flancs, en dernier.
             new[] { "neonelle", "archer", "hachette", "torpillon" },
+            // La Fosse, la Faille, la Saumure (spec du 2026-12-01), dans le même ordre : de la plus
+            // petite à la plus puissante. Noms du Codex v1.3, provisoires.
+            new[] { "givrin", "aveugle", "silure", "esturgeon" },
+            new[] { "cyprin", "salamandre", "dormeur", "bichir" },
+            new[] { "myxine", "chimere", "coelacanthe" },
         };
 
         static IReadOnlyList<Espece> Construire()
