@@ -153,6 +153,65 @@ namespace IdlePond.Noyau.Donnees
             ("lucioles", new("les lucioles d’eau", "Des grains de vie qui s’allument quand on les frôle. L’Aven en est plein.")),
         };
 
+        /// <summary>
+        /// Les titres des actes (Codex §4). Le journal les écrit au-dessus de leurs chapitres.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<int, string> TITRES_DES_ACTES = new Dictionary<int, string>
+        {
+            [1] = "La dette",
+            [2] = "Creuser",
+            [3] = "La renaissance",
+        };
+
+        /// <summary>
+        /// Les chapitres du récit (2026-12-01, BACKEND lot 3). PROVISOIRES : écrits d'après les
+        /// actes I à III du Codex (§4), à valider par l'auteur. Le narrateur rapporte, il
+        /// n'explique pas ; ce que le Codex garde secret (la marraine, la pierre, l'extérieur)
+        /// n'y paraît pas.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, (string Titre, string Texte)> TEXTES_DES_CHAPITRES =
+            new Dictionary<string, (string, string)>
+            {
+                ["chapitre-la-premiere-heure"] = ("La première heure",
+                    "Des œufs ordinaires, d’une espèce ordinaire. Rien ne devait en sortir de particulier. " +
+                    "Un alevin en est sorti quand même, et il a pris ce que les autres œufs n’avaient pas gardé. " +
+                    "Il est vivant parce que d’autres ne le sont pas. Il le sait, c’est tout."),
+                ["chapitre-ceux-qu-on-chasse"] = ("Ceux qu’on chasse",
+                    "Les poissons ordinaires errent sans but, portés par l’instinct, et cela leur suffit. " +
+                    "Ceux qui ont acquis quelque chose de plus, le banc les chasse et les laisse seuls. " +
+                    "Il l’a vu dès le premier jour. Ceux-là viennent, quand il les appelle."),
+                ["chapitre-la-pente"] = ("La pente",
+                    "Quelque chose pèse, en bas. Pas une voix : une pente. " +
+                    "Une direction, du côté où l’eau est plus lourde."),
+                ["chapitre-elargir"] = ("Élargir",
+                    "Il n’y a qu’une façon de descendre : élargir. Ouvrir la roche, faire de la place, " +
+                    "et convaincre le vivant d’y venir. Plus il creuse, plus il peut peupler ; " +
+                    "plus il peuple, plus il peut creuser. Rien ne se détruit."),
+                ["chapitre-l-eau-s-alourdit"] = ("L’eau s’alourdit",
+                    "L’eau s’alourdit à chaque heure, et ce qui y vit change. Un poisson avec une nageoire de trop, " +
+                    "puis des choses moins drôles. Il fabrique un monde, et il ne le tient pas."),
+                ["chapitre-une-intention"] = ("Une intention",
+                    "Un banc qui se détourne juste au bon endroit. Une paroi plus tendre qu’elle ne devrait. " +
+                    "Une lumière dans une direction. Rien qui se prouve."),
+                ["chapitre-rentrer"] = ("Rentrer",
+                    "Il contenait plus qu’il ne pouvait porter. Il est rentré dans son œuf, et il a rendu à l’eau " +
+                    "tout ce qu’il avait pris. Rien de neuf n’est né : c’est le même qui est ressorti, " +
+                    "plus grand, et marqué une fois de plus. Pendant qu’il était scellé, quelque chose s’est déposé."),
+                ["chapitre-la-roche-oublie"] = ("La roche oublie",
+                    "Les parois se sont refermées, les galeries effondrées. Son peuple ne se souvient pas, " +
+                    "ou pas de la même façon : il faudra reconvaincre. Le monde se souvient de la densité. " +
+                    "La roche ne se souvient pas des galeries."),
+                ["chapitre-des-signes"] = ("Des signes",
+                    "La pente est plus nette, maintenant. Ce ne sont plus des coïncidences : " +
+                    "ce sont des signes, et il apprend à les lire."),
+            };
+
+        public static (string Titre, string Texte) DuChapitre(string id) =>
+            id != null && TEXTES_DES_CHAPITRES.TryGetValue(id, out var t) ? t : ("—", "—");
+
+        public static string TitreDeLActe(int acte) =>
+            TITRES_DES_ACTES.TryGetValue(acte, out var titre) ? titre : "—";
+
         /// L'arrivée dans un lieu, annoncée à la percée (2026-11-25) : son nom, et sa magie
         /// (Codex v1.3, §2 « Les six magies »). La Noue n'en a pas : on y naît.
         public static readonly IReadOnlyDictionary<string, string> ARRIVEE_DANS_LE_LIEU = new Dictionary<string, string>
@@ -455,6 +514,11 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_FERMER = "toucher pour reprendre";
             /* « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul. */
             public const string RETOUR_BOUGE = "Ce qui a bougé";
+            /* Le journal qui raconte (2026-12-01). */
+            public const string JOURNAL_RECIT = "Ce qui s’est passé";
+            public const string ACTE = "Acte {0} · {1}";
+            public const string CHAPITRE_OUVERT = "Un chapitre s’écrit : {0}.";
+            public const string JOURNAL_VIDE = "Rien encore.";
             public const string RETOUR_UN_CREUX = "Le peuple a creusé un creux de plus.";
             public const string RETOUR_CREUX = "Le peuple a creusé {0} creux de plus.";
             public const string RETOUR_RALLIES = "Ralliés sans toi : {0}.";
@@ -852,6 +916,14 @@ namespace IdlePond.Noyau.Donnees
                 yield return ($"bonus {bonus.Id}.effet", texte.Effet);
             }
 
+            // Le récit (2026-12-01) : chaque chapitre, et le titre de chaque acte.
+            foreach (var chapitre in Chapitres.Tous)
+            {
+                var (titre, texte) = DuChapitre(chapitre.Id);
+                yield return ($"chapitre {chapitre.Id}.titre", titre);
+                yield return ($"chapitre {chapitre.Id}.texte", texte);
+            }
+            foreach (var acte in TITRES_DES_ACTES) yield return ($"acte {acte.Key}", acte.Value);
             foreach (var arrivee in ARRIVEE_DANS_LE_LIEU) yield return ($"arrivée {arrivee.Key}", arrivee.Value);
             yield return ("arrivée ailleurs", ARRIVEE_AILLEURS);
 

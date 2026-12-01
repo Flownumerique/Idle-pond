@@ -1686,6 +1686,22 @@
     margin-top: 10px;
 }
 
+/* Le journal qui raconte (2026-12-01) : un chapitre par carte, le nom de l acte au-dessus. */
+.journal-chapitre {
+    padding: 24px 30px;
+    margin-bottom: 14px;
+}
+
+.journal-acte {
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.journal-texte {
+    margin-top: 8px;
+    white-space: normal;
+}
+
 /* Ce qui a bouge : un titre qui separe ce que le peuple a fait seul de ce qu on a gagne. */
 .retour-bouge-titre {
     margin-top: 18px;

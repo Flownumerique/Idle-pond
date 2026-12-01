@@ -256,6 +256,11 @@ Résultat : `RESULTATS.md`, Finding 9.
 
 ### Lot 3 — Le récit dans l'état · M
 
+**Commencé le 2026-12-01** : le registre `Chapitres` (actes I à III), `Recit.Verifier` en fin de pas,
+`EtatPermanent.Chapitres`, le journal qui raconte (`JournalDuRecit`). D4 tranchée : découplé des
+renaissances, un chapitre tombe sur un seuil qui ne redescend pas. Restent les points ci-dessous
+à partir du deuxième.
+
 - Un registre `Chapitres` (acte, déclencheur, texte dans `Textes.cs`), relu en fin de pas comme
   les succès, consigné dans l'état permanent avec son registre de voix figé.
 - Les événements qui ne se déduisent pas : le relais (ouvre `Dialogue`), la pierre trouvée,

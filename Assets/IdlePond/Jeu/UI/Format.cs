@@ -208,6 +208,13 @@ namespace IdlePond.Jeu.UI
             return lignes;
         }
 
+        /// Le numéro d'un acte, en chiffres romains (1 à 9 : les neuf actes du Codex).
+        public static string Romain(int n)
+        {
+            var chiffres = new[] { "", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" };
+            return n >= 1 && n < chiffres.Length ? chiffres[n] : n.ToString(CultureInfo.InvariantCulture);
+        }
+
         /// « a », « a et b », « a, b et c ».
         public static string Enumerer(IReadOnlyList<string> noms)
         {

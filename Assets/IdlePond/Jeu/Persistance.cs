@@ -229,10 +229,8 @@ namespace IdlePond.Jeu
                 if (c.Especes.TryGetValue(e.Id, out var v))
                     especes[e.Id] = new JObject { ["debloquee"] = v.Debloquee, ["niveau"] = v.Niveau };
 
-            var succes = new JObject();
-            foreach (var s in RegistreDesSucces.Tous)
-                if (p.Succes.TryGetValue(s.Id, out var entree))
-                    succes[s.Id] = new JObject { ["obtenuAuCycle"] = entree.ObtenuAuCycle, ["registre"] = NomDeRegistre(entree.Registre) };
+            var succes = Entrees(RegistreDesSucces.Tous.Select(s => s.Id), p.Succes);
+            var chapitres = Entrees(Chapitres.Tous.Select(c => c.Id), p.Chapitres);
 
             var ameliorations = new JObject();
             foreach (var i in AmeliorationsDeRenaissance.Toutes)
@@ -296,6 +294,7 @@ namespace IdlePond.Jeu
                     ["heuresHorsLigneCreditees"] = N(p.HeuresHorsLigneCreditees),
                     ["ameliorations"] = ameliorations,
                     ["reliquesTrouvees"] = Textes(p.ReliquesTrouvees),
+                    ["chapitres"] = chapitres,
                 },
                 ["telemetrie"] = new JObject
                 {
@@ -351,6 +350,34 @@ namespace IdlePond.Jeu
 
         /* ─── Désérialisation ───────────────────────────────────────────────────────*/
 
+        /// Une table d'entrées (succès, chapitres) dans l'ordre de son registre.
+        static JObject Entrees(IEnumerable<string> ids, IReadOnlyDictionary<string, EntreeDeSucces> table)
+        {
+            var o = new JObject();
+            foreach (var id in ids)
+                if (table.TryGetValue(id, out var entree))
+                    o[id] = new JObject { ["obtenuAuCycle"] = entree.ObtenuAuCycle, ["registre"] = NomDeRegistre(entree.Registre) };
+            return o;
+        }
+
+        /// Relit une table d'entrées ; un identifiant hors du registre est oublié.
+        static IReadOnlyDictionary<string, EntreeDeSucces> LireEntrees(JToken jeton, IEnumerable<string> ids, int renaissances,
+            IReadOnlyDictionary<string, EntreeDeSucces> repli)
+        {
+            if (!(jeton is JObject table)) return repli;
+            var lus = new Dictionary<string, EntreeDeSucces>();
+            foreach (var id in ids)
+                if (table[id] is JObject v)
+                    lus[id] = new EntreeDeSucces(
+                        Entier(v["obtenuAuCycle"], renaissances),
+                        // Un registre illisible reçoit le palier que les franchissements de
+                        // la save impliquent : aucune autre valeur ne serait plus vraie.
+                        Enum.TryParse<PalierDeVoix>(v["registre"]?.Type == JTokenType.String ? (string)v["registre"] : "", true, out var registre)
+                            ? registre
+                            : Voix.PalierApres(renaissances));
+            return lus;
+        }
+
         public static EtatJeu Deserialiser(SaveSerialisee save, EtatJeu repli)
         {
             var brut = Migrer(save);
@@ -376,21 +403,10 @@ namespace IdlePond.Jeu
 
             var renaissances = Entier(permanent["nombreDeRenaissances"], permanentRepli.NombreDeRenaissances);
 
-            IReadOnlyDictionary<string, EntreeDeSucces> succes = permanentRepli.Succes;
-            if (permanent["succes"] is JObject tableSucces)
-            {
-                var lus = new Dictionary<string, EntreeDeSucces>();
-                foreach (var s in RegistreDesSucces.Tous)
-                    if (tableSucces[s.Id] is JObject v)
-                        lus[s.Id] = new EntreeDeSucces(
-                            Entier(v["obtenuAuCycle"], renaissances),
-                            // Un registre illisible reçoit le palier que les franchissements de
-                            // la save impliquent : aucune autre valeur ne serait plus vraie.
-                            Enum.TryParse<PalierDeVoix>(v["registre"]?.Type == JTokenType.String ? (string)v["registre"] : "", true, out var registre)
-                                ? registre
-                                : Voix.PalierApres(renaissances));
-                succes = lus;
-            }
+            var succes = LireEntrees(permanent["succes"], RegistreDesSucces.Tous.Select(s => s.Id), renaissances, permanentRepli.Succes);
+            // Absents d'une save d'avant le récit (2026-12-01) : aucun chapitre ouvert. Ceux dont le
+            // seuil est déjà atteint s'ouvrent au premier pas, et le joueur rattrape l'histoire.
+            var chapitres = LireEntrees(permanent["chapitres"], Chapitres.Tous.Select(c => c.Id), renaissances, permanentRepli.Chapitres);
 
             IReadOnlyDictionary<string, int> ameliorations = permanentRepli.AmeliorationsDeRenaissance;
             if (permanent["ameliorations"] is JObject tableAmeliorations)
@@ -491,7 +507,8 @@ namespace IdlePond.Jeu
                     ManaAmbiant: DeserialiserDecimal(permanent["manaAmbiant"], permanentRepli.ManaAmbiant),
                     HeuresHorsLigneCreditees: Nombre(permanent["heuresHorsLigneCreditees"], permanentRepli.HeuresHorsLigneCreditees),
                     AmeliorationsDeRenaissance: ameliorations,
-                    ReliquesTrouvees: ListeDeTextes(permanent["reliquesTrouvees"], permanentRepli.ReliquesTrouvees)),
+                    ReliquesTrouvees: ListeDeTextes(permanent["reliquesTrouvees"], permanentRepli.ReliquesTrouvees),
+                    Chapitres: chapitres),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: cycles,
                     SecondesDepuisDernierSucces: Nombre(telemetrie["secondesDepuisDernierSucces"], telemetrieRepli.SecondesDepuisDernierSucces),

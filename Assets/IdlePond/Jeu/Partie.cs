@@ -191,6 +191,9 @@ namespace IdlePond.Jeu
         /// La sauvegarde ne se lisait pas, la partie a été reprise d'une copie (lot 6). Sans charge utile.
         public const string ANNONCE_DE_SECOURS = "partie-reprise-du-secours";
 
+        /// Un chapitre du récit vient de s'ouvrir (2026-12-01) : son identifiant.
+        public const string ANNONCE_DE_CHAPITRE = "chapitre:";
+
         /// La partie vient d'un code collé dans les réglages (lot 6). Sans charge utile.
         public const string ANNONCE_D_IMPORT = "partie-reprise-du-code";
 
@@ -210,6 +213,11 @@ namespace IdlePond.Jeu
                     if (Economie.EstUnePercee(palier)) aAnnoncer.Add(ANNONCE_DE_LIEU + Assises.DuPalier(palier).Id);
             if (!Expeditions.Debloquees(avant) && Expeditions.Debloquees(apres))
                 aAnnoncer.Add(ANNONCE_DES_EXPEDITIONS);
+            // Les chapitres qui viennent de s'ouvrir, dans l'ordre du récit (2026-12-01).
+            if (!ReferenceEquals(avant.Permanent.Chapitres, apres.Permanent.Chapitres))
+                foreach (var chapitre in Chapitres.Tous)
+                    if (apres.Permanent.Chapitres.ContainsKey(chapitre.Id) && !avant.Permanent.Chapitres.ContainsKey(chapitre.Id))
+                        aAnnoncer.Add(ANNONCE_DE_CHAPITRE + chapitre.Id);
         }
 
         void Signaler(EtatJeu avant, EtatJeu apres, bool automatique = false)

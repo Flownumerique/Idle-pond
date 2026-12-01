@@ -89,6 +89,14 @@ namespace IdlePond.Noyau
     public sealed record Succes(string Id, FamilleDeSucces Famille, VisibiliteDeSucces Visibilite, string Assise,
         DeclencheurDeSucces Declencheur, EffetDeSucces Effet);
 
+    /// <summary>
+    /// Un chapitre du récit (2026-12-01, BACKEND lot 3) : un acte de l'arc (Codex §4) et un
+    /// seuil relu en fin de pas, comme un succès — mais sans effet, jamais. Le récit ne paie
+    /// rien : il se lit. Le déclencheur est un seuil qui ne redescend pas (renaissances,
+    /// profondeur la plus basse jamais atteinte…) : un chapitre ne se lit qu'une fois.
+    /// </summary>
+    public sealed record Chapitre(string Id, int Acte, DeclencheurDeSucces Declencheur);
+
     /* ─── Contenu structurel ──────────────────────────────────────────────── */
 
     public sealed record Assise(string Id, int Rang, string TypeMana, int IndexPremierPalier, int NombreDePaliers);
@@ -187,7 +195,10 @@ namespace IdlePond.Noyau
         double HeuresHorsLigneCreditees,
         IReadOnlyDictionary<string, int> AmeliorationsDeRenaissance,
         // Les reliques trouvées au moins une fois, toutes vies confondues.
-        IReadOnlyList<string> ReliquesTrouvees);
+        IReadOnlyList<string> ReliquesTrouvees,
+        // Les chapitres du récit ouverts (2026-12-01, BACKEND lot 3), dans l'ordre du registre,
+        // chacun avec la vie où il s'est ouvert et la voix figée à ce moment, comme un succès.
+        IReadOnlyDictionary<string, EntreeDeSucces> Chapitres);
 
     public sealed record MesureDeCycle(int Index, double DureeEcouleeSecondes, int PaliersOuverts,
         Decimal ProductionPicParSeconde, Decimal SouffleGagne);

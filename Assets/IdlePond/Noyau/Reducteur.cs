@@ -84,7 +84,8 @@ namespace IdlePond.Noyau
                     ManaAmbiant: new Decimal(0),
                     HeuresHorsLigneCreditees: 0,
                     AmeliorationsDeRenaissance: new Dictionary<string, int>(),
-                    ReliquesTrouvees: Array.Empty<string>()),
+                    ReliquesTrouvees: Array.Empty<string>(),
+                    Chapitres: new Dictionary<string, EntreeDeSucces>()),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: Array.Empty<MesureDeCycle>(),
                     SecondesDepuisDernierSucces: 0,
@@ -192,7 +193,9 @@ namespace IdlePond.Noyau
         {
             var succes = RegleDesSucces.VerifierSucces(etat);
             var (suivant, exploits) = Exploits.Verifier(succes.Etat);
-            return new ResultatDeTick(suivant, succes.Declenches, null, exploits);
+            // Le récit en dernier : il lit l'état tel que le pas le laisse, et n'y change rien
+            // d'autre que sa propre table.
+            return new ResultatDeTick(Recit.Verifier(suivant), succes.Declenches, null, exploits);
         }
 
         /// <summary>

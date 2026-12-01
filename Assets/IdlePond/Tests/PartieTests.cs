@@ -172,11 +172,12 @@ namespace IdlePond.Tests
             Assert.That(ecoute.Changements, Has.Count.EqualTo(1));
             Assert.That(ecoute.Succes, Has.Count.EqualTo(1));
             Assert.That(ecoute.Succes[0], Is.EqualTo(tick.Declenches));
-            Assert.That(partie.AAnnoncer, Is.EqualTo(tick.Declenches));
+            // Les chapitres du récit s'annoncent aussi (2026-12-01) : on les met de côté ici.
+            Assert.That(SansChapitres(partie.AAnnoncer), Is.EqualTo(tick.Declenches));
 
             partie.OublierAnnonce(tick.Declenches[0]);
             Assert.That(partie.AAnnoncer, Does.Not.Contain(tick.Declenches[0]));
-            Assert.That(partie.AAnnoncer, Has.Count.EqualTo(tick.Declenches.Count - 1));
+            Assert.That(SansChapitres(partie.AAnnoncer), Has.Count.EqualTo(tick.Declenches.Count - 1));
         }
 
         [Test, Description("un pas sans succès ne déclenche que le changement d’état")]
@@ -187,9 +188,15 @@ namespace IdlePond.Tests
             partie.Avancer(0.1);
             Assert.That(ecoute.Changements, Has.Count.EqualTo(1));
             Assert.That(ecoute.Succes, Is.Empty);
-            Assert.That(partie.AAnnoncer, Is.Empty);
+            // Au premier pas d'une partie, le premier chapitre s'ouvre : il est là (2026-12-01).
+            Assert.That(partie.AAnnoncer, Is.EqualTo(new[] { Partie.ANNONCE_DE_CHAPITRE + "chapitre-la-premiere-heure" }));
             Assert.That(partie.Etat.TempsJeuSecondes, Is.EqualTo(0.1).Within(1e-12));
+            partie.Avancer(0.1);
+            Assert.That(partie.AAnnoncer, Has.Count.EqualTo(1), "un chapitre ne s'ouvre qu'une fois");
         }
+
+        static List<string> SansChapitres(IEnumerable<string> annonces) =>
+            annonces.Where(a => !a.StartsWith(Partie.ANNONCE_DE_CHAPITRE)).ToList();
 
         [Test, Description("un dt non positif ou NaN est ignoré, jamais rattrapé à l’envers")]
         public void Un_dt_non_positif_ou_NaN_est_ignore()
