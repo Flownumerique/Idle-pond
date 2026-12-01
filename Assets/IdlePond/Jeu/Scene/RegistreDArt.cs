@@ -305,6 +305,8 @@ namespace IdlePond.Jeu.Scene
                 Paroi = MatiereDeParoi.Fossiles,
                 // Les fossiles, leur cœur clair, la veine d'éclat.
                 Inclusions = new[] { 0x9A90B8, 0xD0C8F0, 0xC080FF },
+                // Ce qui flotte dans l'Aven : les lucioles d'eau (2026-12-01), dont la bibliothèque
+                // garde le portrait.
                 Grains = new[] { 0xE0C0FF, 0xFFFFFF, 0xB080FF },
             },
 
@@ -517,6 +519,8 @@ namespace IdlePond.Jeu.Scene
             0x121C1A, 0x2FB8B0, 0x3FA060, 0x4A3424, 0x5CC070, 0x6A4C30, 0x7CD070, 0x7FE6E8, 0x8A4A20, 0x8FD8FF,
             0x8FE070, 0xA8F0D0, 0xB8452A, 0xB8E8C8, 0xBFEAFF, 0xC8E8FF, 0xD8FFF0, 0xE07040, 0xE6F8EE, 0xE6F8FF,
             0xE8F4FF, 0xF4A8C8, 0xF6C840, 0xFFD0E4, 0xFFE070, 0xFFF0A0, 0xFFF0C0,
+            // la luciole d'eau de l'Aven (2026-12-01)
+            0x6A58C8, 0xE0C0FF, 0xFFFFFF,
         };
 
         public static IReadOnlyList<int> PaletteDeLaFaune() => FAUNE_DESSINEE.Append(CONTOUR).Distinct().ToList();

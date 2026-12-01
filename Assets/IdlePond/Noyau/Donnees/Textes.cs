@@ -149,6 +149,8 @@ namespace IdlePond.Noyau.Donnees
             ("jardins", new("les jardins de la Sève", "Ils fleurissent et grandissent à chaque renaissance.")),
             ("ecrevisses", new("les écrevisses porte-bannière", "Quand une tribu est ralliée, elles défilent au fond, en procession.")),
             ("meduses", new("les méduses d’eau douce", "Des cloches de lumière, qui dérivent dans le Gour.")),
+            // PROVISOIRE (2026-12-01), à valider : la racine réelle est l'ostracode qui luit au toucher.
+            ("lucioles", new("les lucioles d’eau", "Des grains de vie qui s’allument quand on les frôle. L’Aven en est plein.")),
         };
 
         /// L'arrivée dans un lieu, annoncée à la percée (2026-11-25) : son nom, et sa magie

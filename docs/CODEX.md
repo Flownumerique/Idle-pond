@@ -264,7 +264,10 @@ les ailes s'allument au crépuscule ; les **gerris-scribes**, qui tracent des ru
 surface ; les **grenouilles-chantres**, plus fortes à chaque renaissance ; les **écrevisses
 porte-bannière**, en procession quand une tribu est ralliée ; les **méduses d'eau douce**,
 cloches de lumière du Gour ; l'**hydre**, qui ne vieillit pas et repousse coupée en deux ; les
-**jardins de la Sève**, qui fleurissent et grandissent à chaque renaissance.
+**jardins de la Sève**, qui fleurissent et grandissent à chaque renaissance. **Proposées le
+2026-12-01, provisoires** : les **lucioles d'eau** de l'Aven, des grains de vie qui s'allument
+quand on les frôle (racine : l'ostracode qui luit) — ce sont les grains d'éclat qui flottent
+dans son décor.
 
 ---
 

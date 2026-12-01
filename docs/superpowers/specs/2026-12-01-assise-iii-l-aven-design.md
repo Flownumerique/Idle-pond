@@ -67,4 +67,10 @@ références d'avant à l'octet près.
 
 ## Hors périmètre
 
-La faune d'ambiance de l'Aven ; les lieux IV à VI (noms à fixer) ; le vrai dessin.
+Les lieux IV à VI (noms à fixer) ; le vrai dessin.
+
+## Ajouts du même jour
+
+- **La faune d'ambiance de l'Aven** (provisoire) : les lucioles d'eau. Dans la mare, ce sont
+  les grains d'éclat de son décor ; la bibliothèque a leur portrait (`outils/da/faune.py`,
+  `Faune.LUCIOLE`) et leur texte.

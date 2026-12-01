@@ -214,6 +214,9 @@ MonoBehaviour:
   - Nom: meduse
     Images:
     - {fileID: 21300000, guid: ec622d17365a48b6b21d194078a9e907, type: 3}
+  - Nom: luciole
+    Images:
+    - {fileID: 21300000, guid: 528fe8c5dd2f518eb3daa2112085fb15, type: 3}
   - Nom: glace
     Images:
     - {fileID: 21300000, guid: 3aa1d566c78d431b9e1bd370a12feede, type: 3}

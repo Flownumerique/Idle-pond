@@ -76,6 +76,8 @@ namespace IdlePond.Jeu
                 ["ecrevisses"] = ("noue", Scene.Faune.ECREVISSE_BANNIERE, 0, e => e.Permanent.NombreDeRenaissances > 0 || UneTribuRalliee(e)),
                 // Les méduses sont dans le décor du Gour.
                 ["meduses"] = ("gour", Scene.Faune.MEDUSE, 0, _ => true),
+                // Les lucioles flottent dans tout l'Aven (2026-12-01).
+                ["lucioles"] = ("aven", Scene.Faune.LUCIOLE, 0, _ => true),
             };
 
         static bool UneTribuRalliee(EtatJeu etat) => etat.Cycle.Especes.Values.Any(v => v.Debloquee && v.Niveau > 0);
