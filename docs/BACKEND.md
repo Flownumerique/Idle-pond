@@ -287,7 +287,8 @@ Pour chaque lieu, la même liste, et rien dans le code hors des registres :
 
 ### Lot 6 — Le confort de vraie application · S à M
 
-- Rapport de retour détaillé (ce qui a été gagné, borné, automatisé).
+- ~~Rapport de retour détaillé (ce qui a été gagné, borné, automatisé).~~ Fait le 2026-12-01 :
+  `RapportDeRetour.Mouvements` (`MouvementsDeLAbsence`), avec le nœud « Ce qui s'est passé pendant ».
 - ~~Export et import de la save (texte), et une copie de secours tournante.~~ Fait le 2026-11-30
   (`Persistance.Exporter`, `Importer`, `TournerLesSecours` ; `Partie.Exporter`, `Importer`).
 - Notifications locales (« ta contenance est pleine »), en respectant « ne jamais punir l'absence ».

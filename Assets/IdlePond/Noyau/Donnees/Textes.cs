@@ -451,6 +451,20 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUE_D_EXPLOIT = "{0} te revient.";
             public const string RETOUR_UN_SUCCES = "Une chose consignée au journal.";
             public const string RETOUR_FERMER = "toucher pour reprendre";
+            /* « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul. */
+            public const string RETOUR_BOUGE = "Ce qui a bougé";
+            public const string RETOUR_UN_CREUX = "Le peuple a creusé un creux de plus.";
+            public const string RETOUR_CREUX = "Le peuple a creusé {0} creux de plus.";
+            public const string RETOUR_RALLIES = "Ralliés sans toi : {0}.";
+            public const string RETOUR_UN_CRAN = "{0} : +1 cran";
+            public const string RETOUR_CRANS = "{0} : +{1} crans";
+            public const string RETOUR_GRANDI_UNE_FOIS = "Tu as grandi une fois.";
+            public const string RETOUR_GRANDI = "Tu as grandi {0} fois.";
+            public const string RETOUR_UN_RANG = "{0} : +1 rang";
+            public const string RETOUR_RANGS = "{0} : +{1} rangs";
+            public const string RETOUR_APPRIS = "Appris : {0}.";
+            public const string RETOUR_RIEN_D_AUTRE = "Rien d’autre n’a bougé.";
+            public const string ET = " et ";
 
             /* — Contenance ———————————————————————————————————————————————————————— */
             public const string DEBIT = "+{0} / s";
@@ -498,7 +512,6 @@ namespace IdlePond.Noyau.Donnees
             public const string PERCER_VERS = "Percer vers {0}";
             /// Elle se ferme tant que tout le peuple du lieu ne suit pas le héros.
             public const string RALLIER_POUR_PERCER = "Rallie d’abord {0}";
-            public const string ET = " et ";
 
             /* — La renaissance ———————————————————————————————————————————————————— */
             public const string RENTRER_DANS_L_OEUF = "Rentrer dans l’œuf";

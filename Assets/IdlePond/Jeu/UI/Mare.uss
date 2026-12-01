@@ -1686,6 +1686,14 @@
     margin-top: 10px;
 }
 
+/* Ce qui a bouge : un titre qui separe ce que le peuple a fait seul de ce qu on a gagne. */
+.retour-bouge-titre {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top-width: 1px;
+    border-top-color: var(--couleur-bord);
+}
+
 /* Les tranches de l absence : larges comme leur duree, plus pales a mesure qu elles comptent moins. */
 
 .retour-tranches-rangee {

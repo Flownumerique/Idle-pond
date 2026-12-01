@@ -41,6 +41,8 @@ namespace IdlePond.Jeu
     ///   SecondesDeSejour   — le séjour que l'absence a rapporté : dégressif (2026-11-27,
     ///                        `Reducteur.SejourDUneAbsence`), ½ puis ¼ puis 1/10.
     ///   PlafondSecondes    — le plafond hors ligne au départ : la jauge des tranches s'y arrête.
+    ///   Mouvements         — ce que le peuple a fait seul, avec « Ce qui s'est passé pendant »
+    ///                        (2026-12-01) ; null sans ce nœud.
     /// </summary>
     public sealed record RapportDeRetour(
         double SecondesAbsentes,
@@ -54,7 +56,8 @@ namespace IdlePond.Jeu
         double SecondesDeSejour = 0,
         double PlafondSecondes = 0,
         IReadOnlyList<RetourDExpedition> Expeditions = null,
-        IReadOnlyList<string> Exploits = null)
+        IReadOnlyList<string> Exploits = null,
+        MouvementsDeLAbsence Mouvements = null)
     {
         /// Les tribus rentrées d'expédition pendant l'absence. Jamais null.
         public IReadOnlyList<RetourDExpedition> Expeditions { get; init; } = Expeditions ?? new RetourDExpedition[0];
@@ -87,7 +90,11 @@ namespace IdlePond.Jeu
                 SecondesDeSejour: Reducteur.SejourDUneAbsence(secondesCreditees),
                 PlafondSecondes: HorsLigne.CapHorsLigneCourantHeures(avant) * 3600,
                 Expeditions: expeditions,
-                Exploits: exploits);
+                Exploits: exploits,
+                // Le nœud appris pendant cette absence compte déjà : on sait ce qu'on a appris.
+                Mouvements: Automatismes.Capacites(apres).Contains(CapaciteId.RapportDeRetour)
+                    ? MouvementsDeLAbsence.Entre(avant, apres)
+                    : null);
         }
     }
 
