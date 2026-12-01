@@ -21,6 +21,8 @@ namespace IdlePond.Editeur
         {
             "ambiance-noue", "ambiance-gour",
             "toucher", "roche", "percee", "seuil", "ralliement", "trouble", "renaissance",
+            // En queue (2026-12-01) : les noms déjà là gardent leur rang.
+            "ambiance-aven",
         };
 
         /// Chemin relatif à `Art/` → octets WAV.
@@ -37,6 +39,7 @@ namespace IdlePond.Editeur
                 ["ralliement"] = Ralliement,
                 ["trouble"] = Trouble,
                 ["renaissance"] = Renaissance,
+                ["ambiance-aven"] = AmbianceAven,
             };
             var sortie = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
             foreach (var nom in NOMS) sortie[Chemin(nom)] = Wav.Encoder(EnFlottants(sons[nom]()));
@@ -89,6 +92,32 @@ namespace IdlePond.Editeur
             }
             Echo(gouttes, 0.23, 0.45, 3);
             Ajouter(x, gouttes);
+            return Finir(Boucler(x, n, m), 0.5, 0);
+        }
+
+        /// <summary>
+        /// L'Aven (2026-12-01) : l'Éclat. Un bourdonnement grave en quinte, comme une eau chargée ;
+        /// des tintements de verre très hauts qui vont et viennent ; des crépitements secs, semés ;
+        /// et deux décharges, une sifflée qui tombe. Pas d'eau qui coule : le récif est mort.
+        /// </summary>
+        static double[] AmbianceAven()
+        {
+            var x = Toile(out var n, out var m);
+            var souffle = PasseBas(BruitBlanc(x.Length, 53), 240);
+            Multiplier(souffle, t => 0.5 + 0.2 * Math.Sin(2 * Math.PI * t * 2 / DUREE_D_AMBIANCE));
+            Ajouter(x, souffle, 0.5);
+            foreach (var (f, a) in new[] { (55.0, 0.06), (82.5, 0.035), (110.0, 0.015) })
+                Sinus(x, 0, x.Length / F, _ => f, t => a * (0.75 + 0.25 * Math.Sin(2 * Math.PI * t * 4 / DUREE_D_AMBIANCE)));
+            foreach (var (f, a, p) in new[] { (1760.0, 0.010, 1.0), (2640.0, 0.006, 3.0) })
+                Sinus(x, 0, x.Length / F, _ => f, t => a * Math.Max(0, Math.Sin(2 * Math.PI * t * p / DUREE_D_AMBIANCE)));
+            var b = new Bruit(59);
+            for (var i = 0; i < 40; i++)
+            {
+                var hauteur = 2500 + 3500 * b.Uniforme();
+                Sinus(x, 0.6 + b.Uniforme() * 14.8, 0.012, _ => hauteur, Percussion(0.05 + 0.05 * b.Uniforme(), 0.0005, 0.003));
+            }
+            foreach (var debut in new[] { 5.2, 12.4 })
+                Sinus(x, debut, 0.35, t => 2200 * (1 - 1.8 * t), Percussion(0.06, 0.002, 0.12));
             return Finir(Boucler(x, n, m), 0.5, 0);
         }
 

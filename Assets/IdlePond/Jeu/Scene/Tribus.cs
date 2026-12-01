@@ -22,6 +22,18 @@ namespace IdlePond.Jeu.Scene
         /// La faune d'ambiance (Codex v1.3) : quand une tribu est ralliée, les écrevisses
         /// porte-bannière défilent en procession au fond de sa bande. `Source` : la tribu.
         Procession,
+        /// La Constellation des néonelles (l'Aven, 2026-12-01) : à chaque seuil, elles
+        /// s'assemblent en une figure de lumière, puis se défont. `Source` : néonelle.
+        Constellation,
+        /// Les Archers du récif : quand une autre tribu est ralliée, un trait d'eau chargé de
+        /// lumière part de l'archer vers elle. `Source` : la tribu ralliée.
+        Trait,
+        /// Les Hachettes-miroirs : quand la descente se rouvre, elles bondissent en éclairs.
+        /// `Source` : hachette.
+        Bond,
+        /// Les Torpillons : à chaque seuil, ils se déchargent en un arc de foudre. `Source` :
+        /// torpillon.
+        Arc,
     }
 
     /// `Debut` : l'instant de la scène (en secondes) où la réaction commence.
@@ -44,7 +56,8 @@ namespace IdlePond.Jeu.Scene
     }
 
     /// <summary>
-    /// IdlePond — les six tribus à l'écran (Codex v1.4, §2, « Les six tribus à l'écran »).
+    /// IdlePond — les tribus à l'écran (Codex v1.4, §2, « Les six tribus à l'écran » ; les quatre
+    /// de l'Aven, provisoires, le 2026-12-01).
     ///
     /// Pur, comme `VueDeScene` : aucune référence à UnityEngine. Ce fichier dit QUAND une
     /// tribu réagit et COMMENT se calcule ce qu'elle montre ; `ComportementsDesTribus` le
@@ -64,6 +77,11 @@ namespace IdlePond.Jeu.Scene
         public const string CHABOT = "chabot";
         public const string LAMPROIE = "lamproie";
         public const string OMBRE = "ombre";
+        // L'Aven (2026-12-01).
+        public const string NEONELLE = "neonelle";
+        public const string ARCHER = "archer";
+        public const string HACHETTE = "hachette";
+        public const string TORPILLON = "torpillon";
 
         /// Les loches sentent l'eau se troubler quand la mare en est à cette distance du seuil
         /// d'alerte (85 %) : de 70 % à 85 %.
@@ -100,6 +118,10 @@ namespace IdlePond.Jeu.Scene
         public const double DUREE_DU_FIL = 0.8;
         public const double DUREE_DU_MIRAGE = 2.4;
         public const double DUREE_DE_L_ENTREE = 2.0;
+        public const double DUREE_DE_LA_CONSTELLATION = 1.6;
+        public const double DUREE_DU_TRAIT = 0.6;
+        public const double DUREE_DU_BOND = 0.5;
+        public const double DUREE_DE_L_ARC = 0.4;
 
         /// Un fil au plus par tribu source et par seconde : « monter jusqu'au seuil » fait des
         /// dizaines de crans d'un coup, l'écran n'en montre qu'un.
@@ -111,6 +133,10 @@ namespace IdlePond.Jeu.Scene
             GenreDeReaction.FilDeMana => DUREE_DU_FIL,
             GenreDeReaction.Entree => DUREE_DE_L_ENTREE,
             GenreDeReaction.Procession => Faune.DUREE_DE_LA_PROCESSION,
+            GenreDeReaction.Constellation => DUREE_DE_LA_CONSTELLATION,
+            GenreDeReaction.Trait => DUREE_DU_TRAIT,
+            GenreDeReaction.Bond => DUREE_DU_BOND,
+            GenreDeReaction.Arc => DUREE_DE_L_ARC,
             _ => DUREE_DU_MIRAGE,
         };
 
@@ -178,6 +204,55 @@ namespace IdlePond.Jeu.Scene
             if (avancement < 0.5) return true;
             if (avancement < 0.8) return pas % 2 == 0;
             return pas % 3 == 0;
+        }
+
+        /* ─── Les tribus de l'Aven (2026-12-01) ──────────────────────────────────── */
+
+        /// <summary>
+        /// La figure des néonelles : sept étoiles autour du `centre`, qui s'assemblent pendant le
+        /// premier tiers (chacune vient de deux fois plus loin), tiennent, puis s'éteignent une à
+        /// une. Jamais de demi-teinte : une étoile est là ou pas. Au pixel entier.
+        /// </summary>
+        public static IReadOnlyList<Pixel> EtoilesDeLaConstellation(Pixel centre, double avancement)
+        {
+            var etoiles = new List<Pixel>();
+            if (avancement <= 0 || avancement >= 1) return etoiles;
+            // Une figure fixe, la même à chaque fois : on la reconnaît.
+            var figure = new (int X, int Y)[] { (-12, 4), (-6, 8), (0, 5), (5, 10), (11, 6), (8, -2), (-3, -3) };
+            var rapprochement = avancement < 1.0 / 3 ? 2 - 3 * avancement : 1.0;
+            var allumees = avancement < 2.0 / 3 ? figure.Length : (int)Math.Ceiling(figure.Length * (1 - avancement) * 3);
+            for (var i = 0; i < Math.Min(allumees, figure.Length); i++)
+                etoiles.Add(new Pixel(centre.X + (int)Math.Round(figure[i].X * rapprochement), centre.Y + (int)Math.Round(figure[i].Y * rapprochement)));
+            return etoiles;
+        }
+
+        /// <summary>
+        /// L'arc du torpillon : un zigzag de foudre de `longueur` pixels vers l'avant, au-dessus
+        /// du poisson ; il change de forme quatre fois pendant sa vie — la foudre ne se tient pas
+        /// immobile. Un point sur deux pixels.
+        /// </summary>
+        public static IReadOnlyList<Pixel> PointsDeLArc(Pixel source, int longueur, double avancement)
+        {
+            var points = new List<Pixel>();
+            if (avancement <= 0 || avancement >= 1 || longueur <= 0) return points;
+            var tirage = (int)Math.Floor(avancement * 4);
+            for (var x = 0; x <= longueur; x += 2)
+            {
+                var dent = ((x / 4 + tirage) % 3) - 1;
+                points.Add(new Pixel(source.X + x, source.Y + 6 + 2 * dent + x / 6));
+            }
+            return points;
+        }
+
+        /// Le bond d'une hachette : un trait vertical qui monte d'elle, de plus en plus haut, puis
+        /// s'éteint d'un coup. Trois points, de 3 px en 3 px.
+        public static IReadOnlyList<Pixel> PointsDuBond(Pixel source, double avancement)
+        {
+            var points = new List<Pixel>();
+            if (avancement <= 0 || avancement >= 1) return points;
+            var hauteur = (int)Math.Round(4 + 12 * avancement);
+            for (var i = 0; i < 3; i++) points.Add(new Pixel(source.X, source.Y + hauteur + 3 * i));
+            return points;
         }
 
         /* ─── L'entrée du représentant ───────────────────────────────────────────── */
@@ -273,11 +348,22 @@ namespace IdlePond.Jeu.Scene
                         enCours.RemoveAll(r => r.Genre == GenreDeReaction.VagueRouge);
                         enCours.Add(new Reaction(GenreDeReaction.VagueRouge, Tribus.VAIRON, instant));
                         break;
+                    case GenreDEvenement.SeuilFranchi when e.Sujet == Tribus.NEONELLE:
+                        Remplacer(GenreDeReaction.Constellation, Tribus.NEONELLE, instant);
+                        break;
+                    case GenreDEvenement.SeuilFranchi when e.Sujet == Tribus.TORPILLON:
+                        Remplacer(GenreDeReaction.Arc, Tribus.TORPILLON, instant);
+                        break;
+                    case GenreDEvenement.DescenteRouverte when presentes.Contains(Tribus.HACHETTE):
+                        Remplacer(GenreDeReaction.Bond, Tribus.HACHETTE, instant);
+                        break;
                     case GenreDEvenement.EspeceConvaincue:
                         enCours.Add(new Reaction(GenreDeReaction.Entree, e.Sujet, instant));
                         enCours.Add(new Reaction(GenreDeReaction.Procession, e.Sujet, instant));
                         if (e.Sujet != Tribus.OMBRE && presentes.Contains(Tribus.OMBRE))
                             enCours.Add(new Reaction(GenreDeReaction.Mirage, e.Sujet, instant));
+                        if (e.Sujet != Tribus.ARCHER && presentes.Contains(Tribus.ARCHER))
+                            enCours.Add(new Reaction(GenreDeReaction.Trait, e.Sujet, instant));
                         break;
                 }
                 if ((e.Genre == GenreDEvenement.CransMontes || e.Genre == GenreDEvenement.SeuilFranchi)
@@ -288,6 +374,13 @@ namespace IdlePond.Jeu.Scene
                     enCours.Add(new Reaction(GenreDeReaction.FilDeMana, e.Sujet, instant));
                 }
             }
+        }
+
+        /// Une seule réaction de ce genre à la fois : la nouvelle reprend du début.
+        void Remplacer(GenreDeReaction genre, string source, double instant)
+        {
+            enCours.RemoveAll(r => r.Genre == genre);
+            enCours.Add(new Reaction(genre, source, instant));
         }
 
         /// Oublie les réactions finies ; rend vrai s'il en reste.

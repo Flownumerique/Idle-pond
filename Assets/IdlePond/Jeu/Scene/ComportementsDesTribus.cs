@@ -15,6 +15,10 @@ namespace IdlePond.Jeu.Scene
     {
         static readonly Color ACCENT_DE_LA_LAMPROIE = Briques.Couleur(RegistreDArt.CouleursDEspece(4).Accent ?? 0x9FF0FF);
         static readonly Color ACCENT_DE_L_EPINOCHE = Briques.Couleur(RegistreDArt.CouleursDEspece(2).Accent ?? 0xFF8FA0);
+        // L'Aven (2026-12-01) : le néon des néonelles, le blanc du trait, le violet d'Éclat.
+        static readonly Color NEON = Briques.Couleur(RegistreDArt.CouleursDEspece(6).Accent ?? 0xB8F0FF);
+        static readonly Color BLANC_D_ECLAT = Briques.Couleur(0xF4ECFF);
+        static readonly Color VIOLET_D_ECLAT = Briques.Couleur(0xC080FF);
 
         readonly Transform nids;
         readonly Transform eclairs;
@@ -83,6 +87,15 @@ namespace IdlePond.Jeu.Scene
                             rendu.color = ACCENT_DE_LA_LAMPROIE;
                         }
                     }
+                    else if (catalogue.Eclat != null && EstDeLAven(r.Genre))
+                    {
+                        foreach (var (p, couleur) in PointsDeLAven(r, avancement, nageurs))
+                        {
+                            var rendu = Piece(points, point++, catalogue.Eclat, OrdreDeRendu.FILS);
+                            rendu.transform.localPosition = new Vector3(p.X, p.Y, 0f);
+                            rendu.color = couleur;
+                        }
+                    }
                     else if (r.Genre == GenreDeReaction.Mirage)
                     {
                         var ombre = nageurs.CentreDuPremier(Tribus.OMBRE);
@@ -101,6 +114,49 @@ namespace IdlePond.Jeu.Scene
             }
             Eteindre(points, point);
             Eteindre(mirages, mirage);
+        }
+
+        static bool EstDeLAven(GenreDeReaction genre) =>
+            genre == GenreDeReaction.Constellation || genre == GenreDeReaction.Trait
+            || genre == GenreDeReaction.Bond || genre == GenreDeReaction.Arc;
+
+        /// Les points d'une réaction de l'Aven, et leur couleur. Rien si la tribu ne nage pas.
+        static IEnumerable<(Pixel, Color)> PointsDeLAven(Reaction r, double avancement, Nageurs nageurs)
+        {
+            switch (r.Genre)
+            {
+                case GenreDeReaction.Constellation:
+                {
+                    var centre = nageurs.CentreDuPremier(Tribus.NEONELLE);
+                    if (centre == null) yield break;
+                    foreach (var p in Tribus.EtoilesDeLaConstellation(centre, avancement)) yield return (p, NEON);
+                    break;
+                }
+                case GenreDeReaction.Trait:
+                {
+                    var archer = nageurs.CentreDuPremier(Tribus.ARCHER);
+                    var cible = nageurs.CentreDuPremier(r.Source);
+                    if (archer == null || cible == null) yield break;
+                    foreach (var p in Tribus.PointsDuFil(archer, cible, avancement)) yield return (p, BLANC_D_ECLAT);
+                    break;
+                }
+                case GenreDeReaction.Bond:
+                {
+                    var hachette = nageurs.CentreDuPremier(Tribus.HACHETTE);
+                    if (hachette == null) yield break;
+                    foreach (var p in Tribus.PointsDuBond(hachette, avancement)) yield return (p, BLANC_D_ECLAT);
+                    break;
+                }
+                case GenreDeReaction.Arc:
+                {
+                    var torpillon = nageurs.CentreDuPremier(Tribus.TORPILLON);
+                    if (torpillon == null) yield break;
+                    var debut = nageurs.PremierVersLaDroite(Tribus.TORPILLON) ? torpillon : new Pixel(torpillon.X - 24, torpillon.Y);
+                    var i = 0;
+                    foreach (var p in Tribus.PointsDeLArc(debut, 24, avancement)) yield return (p, i++ % 3 == 0 ? BLANC_D_ECLAT : VIOLET_D_ECLAT);
+                    break;
+                }
+            }
         }
 
         SpriteRenderer Piece(List<SpriteRenderer> reserve, int i, Sprite sprite, int ordre)

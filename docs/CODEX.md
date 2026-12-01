@@ -173,6 +173,24 @@ dans `docs/da/gabarits.md`.
 fins traits bleu clair dans le Gour (le Courant). **Une tribu brille en éclair, jamais en
 continu** : un ornement est une couleur ; la lumière ne vient que sur un événement.
 
+### Les quatre tribus de l'Aven à l'écran (2026-12-01) — PROVISOIRE
+
+**Proposé par Claude, à valider par l'auteur**, dans l'esprit des six autres. L'Éclat est violet
+électrique et blanc ; une tribu brille en éclair, jamais en continu. Tout est provisoire : les
+noms de tribu et de représentant, les couleurs, les comportements, les textes, et les dessins
+(`outils/da/especes.py`).
+
+| Tribu | Représentant | À l'œil | Ce qu'elle fait à l'écran | Son texte |
+|---|---|---|---|---|
+| la Constellation des néonelles | **l'Étoile-mère** | indigo, un trait de néon cyan d'un bout à l'autre du flanc | à chaque seuil, une figure de sept étoiles s'assemble autour d'elles, puis s'éteint étoile par étoile | « Mille éclats qui n'en font qu'un. Elles écrivent avec leur lumière, et ce qu'elles écrivent s'efface. » |
+| les Archers du récif | **la Sentinelle** | blanc-lilas, barres sombres en travers du dos, œil violet | quand une autre tribu est ralliée, un trait d'eau chargé de lumière part de l'archer vers elle | « Ils veillent sur le récif mort. Leur trait d'eau ne manque jamais rien de ce qui bouge. » |
+| les Hachettes-miroirs | **le Miroir ancien** | ventre-miroir blanc, dos indigo, quille piquée de violet | quand la descente se rouvre, elles bondissent en éclairs | « Leur ventre renvoie la lumière d'en haut. On dit qu'elles voient l'autre côté de la surface. » |
+| les Torpillons | **le Grand Foudroyé** | prune sombre, zigzags de foudre violets sur le flanc | à chaque seuil, ils se déchargent en un arc de foudre | « Ils gardent la foudre dans leurs flancs. Personne ne les approche deux fois. » |
+
+**La marque du héros dans l'Aven : la luminescence** (GDD §15.1) — des photophores violets le
+long du bas du flanc, deux au premier stade, huit au dernier, et une petite lumière à elle : la
+première marque qui luit.
+
 ### Les lieux et le héros à l'écran (2026-11-23)
 
 Validé par l'auteur le 2026-11-23 (bible du monde v0.3). **Chaque lieu a la couleur de sa
@@ -192,7 +210,9 @@ Retenues le 2026-11-22. Leurs noms se fixent lieu par lieu, au moment de produir
 **Fixés le 2026-11-26 pour le lieu III**, avec son nom : **l'Aven**, /a.vɛ̃/ — le puits naturel
 du calcaire, qui s'ouvre vers le bas ; une voyelle nasale, plus sombre que la Noue et le Gour. Ses
 quatre espèces gardent leurs noms tels quels : le Torpillon, les Néonelles, l'Archer,
-l'Hachette-miroir. Le code garde l'identifiant `assise-3` jusqu'à ce que le lieu soit livré.
+l'Hachette-miroir. **Livré le 2026-12-01** : identifiants `aven`, `neonelle`, `archer`,
+`hachette`, `torpillon` ; leur ordre d'arrivée va de la plus petite à la plus puissante (les
+Néonelles au palier 18, l'Archer, la Hachette-miroir, le Torpillon au 27).
 
 | Lieu | Espèce | Racine réelle | Ce qu'elle est |
 |---|---|---|---|

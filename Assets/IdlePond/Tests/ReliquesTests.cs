@@ -12,10 +12,10 @@ namespace IdlePond.Tests
     public class ReliquesTests
     {
         [Test]
-        public void Six_reliques_trois_par_lieu_jouable()
+        public void Trois_reliques_par_lieu_jouable()
         {
-            Assert.AreEqual(6, Reliques.Toutes.Count);
-            foreach (var rang in new[] { 0, 1 })
+            Assert.AreEqual(3 * Assises.ASSISES_LIVREES, Reliques.Toutes.Count);
+            for (var rang = 0; rang < Assises.ASSISES_LIVREES; rang++)
             {
                 var lieu = Assises.Toutes[rang].Id;
                 var duLieu = Reliques.DuLieu(lieu);
@@ -71,8 +71,8 @@ namespace IdlePond.Tests
         [Test]
         public void Les_graines_d_expedition()
         {
-            CollectionAssert.AreEqual(new[] { 2400.0, 7200.0 }, Constantes.DUREES_D_EXPEDITION_SECONDES);
-            CollectionAssert.AreEqual(new[] { 0.3, 0.3 }, Constantes.CHANCES_DE_RELIQUE);
+            CollectionAssert.AreEqual(new[] { 2400.0, 7200.0, 21600.0 }, Constantes.DUREES_D_EXPEDITION_SECONDES);
+            CollectionAssert.AreEqual(new[] { 0.3, 0.3, 0.3 }, Constantes.CHANCES_DE_RELIQUE);
             Assert.AreEqual(1.2, Constantes.PART_DU_MANA_D_EXPEDITION);
         }
 

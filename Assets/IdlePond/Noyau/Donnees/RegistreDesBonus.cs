@@ -20,7 +20,7 @@ namespace IdlePond.Noyau.Donnees
     /// ce fichier. Ils n'ont été mesurés ni au simulateur ni en vraie partie : le simulateur
     /// n'achète aucun bonus, et les références de parité ne les voient donc pas.
     ///
-    /// Seuls les deux lieux livrés en portent. Un lieu suivant en recevra quand il sera
+    /// Seuls les lieux livrés en portent. Un lieu suivant en recevra quand il sera
     /// nommé (Codex §6).
     /// </summary>
     public static class RegistreDesBonus
@@ -38,6 +38,13 @@ namespace IdlePond.Noyau.Donnees
             new Bonus("gour-courant", "gour", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 10),
             new Bonus("gour-abris", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 11),
             new Bonus("gour-vasques", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 13),
+
+            /* — L'Aven : douze paliers, la néonelle, l'archer, la hachette, le torpillon (2026-12-01).
+               Le même gabarit que le Gour, décalé de son premier palier (18). ———————— */
+            new Bonus("aven-veines", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 20),
+            new Bonus("aven-eclat", "aven", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 22),
+            new Bonus("aven-recif", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 23),
+            new Bonus("aven-fossiles", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 25),
 
             /* — Les techniques : partout ——————————————————————————————————————————— */
             new Bonus("technique-pelle", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.05, 10, 2, 2),

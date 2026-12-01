@@ -2106,7 +2106,7 @@
    "instants": [
     {
      "tempsJeuSecondes": 60.0,
-     "limiteDeContenu": 18,
+     "limiteDeContenu": 30,
      "prng": {
       "graine": 3
      },
@@ -2232,7 +2232,7 @@
     },
     {
      "tempsJeuSecondes": 600.0,
-     "limiteDeContenu": 18,
+     "limiteDeContenu": 30,
      "prng": {
       "graine": 3
      },
@@ -2372,7 +2372,7 @@
     },
     {
      "tempsJeuSecondes": 1800.0,
-     "limiteDeContenu": 18,
+     "limiteDeContenu": 30,
      "prng": {
       "graine": 3
      },
@@ -2638,7 +2638,7 @@
     },
     {
      "tempsJeuSecondes": 3600.0,
-     "limiteDeContenu": 18,
+     "limiteDeContenu": 30,
      "prng": {
       "graine": 3
      },
@@ -4655,7 +4655,7 @@
  ],
  "simulation": {
   "instant": {
-   "tempsJeuSecondes": 331260.0,
+   "tempsJeuSecondes": 331320.0,
    "limiteDeContenu": 62,
    "prng": {
     "graine": 7
@@ -4671,83 +4671,83 @@
    },
    "permanent": {
     "densites": [
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178,
+     3.5246837360230558E+178
     ],
-    "souffle": "8.4093325299842e135",
-    "contenanceMana": "2.65860465937663e28",
+    "souffle": "5.524163877178e135",
+    "contenanceMana": "2.6577996534922308e28",
     "couches": [
      "noue",
      "gour",
-     "assise-3",
+     "aven",
      "assise-4",
      "assise-5",
      "assise-6"
     ],
     "profondeurMaxAtteinte": 62,
     "compteursTechnique": {
-     "creusement": 1.2137492945779439E+25,
-     "amelioration": 8.19853534911248E+30,
+     "creusement": 1.1906175638601539E+25,
+     "amelioration": 8.2722090903937745E+30,
      "recrutement": 207.0,
      "entretien": 0.0,
      "construction": 0.0,
@@ -4873,8 +4873,8 @@
       "registre": "signes"
      },
      "seuil-chabot-100": {
-      "obtenuAuCycle": 3,
-      "registre": "directives"
+      "obtenuAuCycle": 2,
+      "registre": "signes"
      },
      "seuil-lamproie-10": {
       "obtenuAuCycle": 1,
@@ -4968,6 +4968,70 @@
       "obtenuAuCycle": 0,
       "registre": "pente"
      },
+     "seuil-neonelle-10": {
+      "obtenuAuCycle": 2,
+      "registre": "signes"
+     },
+     "seuil-neonelle-25": {
+      "obtenuAuCycle": 2,
+      "registre": "signes"
+     },
+     "seuil-neonelle-50": {
+      "obtenuAuCycle": 2,
+      "registre": "signes"
+     },
+     "seuil-neonelle-100": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-archer-10": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-archer-25": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-archer-50": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-archer-100": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-hachette-10": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-hachette-25": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-hachette-50": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-hachette-100": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-torpillon-10": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-torpillon-25": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-torpillon-50": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-torpillon-100": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
      "franchissement-premiere-eclosion": {
       "obtenuAuCycle": 1,
       "registre": "signes"
@@ -4991,6 +5055,10 @@
      "franchissement-fond-du-gour": {
       "obtenuAuCycle": 2,
       "registre": "signes"
+     },
+     "franchissement-fond-de-l-aven": {
+      "obtenuAuCycle": 5,
+      "registre": "directives"
      }
     },
     "nombreDeRenaissances": 15,
@@ -5001,10 +5069,10 @@
      "chabot",
      "lamproie",
      "ombre",
-     "espece-3-1",
-     "espece-3-2",
-     "espece-3-3",
-     "espece-3-4",
+     "neonelle",
+     "archer",
+     "hachette",
+     "torpillon",
      "espece-4-1",
      "espece-4-2",
      "espece-4-3",
@@ -5017,25 +5085,25 @@
      "espece-6-2",
      "espece-6-3"
     ],
-    "manaAmbiant": "2.60248211912017e278",
+    "manaAmbiant": "1.22306444679641e279",
     "heuresHorsLigneCreditees": 0.0,
     "ameliorations": {
      "amelioration-globale": 226,
      "amelioration-vairon": 226,
      "amelioration-loche": 226,
-     "amelioration-epinoche": 225,
-     "amelioration-chabot": 225,
-     "amelioration-lamproie": 225,
-     "amelioration-ombre": 225,
-     "amelioration-espece-3-1": 225,
-     "amelioration-espece-3-2": 225,
-     "amelioration-espece-3-3": 225,
-     "amelioration-espece-3-4": 225,
-     "amelioration-espece-4-1": 225,
-     "amelioration-espece-4-2": 225,
-     "amelioration-espece-4-3": 225,
-     "amelioration-espece-4-4": 225,
-     "amelioration-espece-5-1": 225,
+     "amelioration-epinoche": 226,
+     "amelioration-chabot": 226,
+     "amelioration-lamproie": 226,
+     "amelioration-ombre": 226,
+     "amelioration-neonelle": 226,
+     "amelioration-archer": 226,
+     "amelioration-hachette": 226,
+     "amelioration-torpillon": 226,
+     "amelioration-espece-4-1": 226,
+     "amelioration-espece-4-2": 226,
+     "amelioration-espece-4-3": 226,
+     "amelioration-espece-4-4": 226,
+     "amelioration-espece-5-1": 226,
      "amelioration-espece-5-2": 225,
      "amelioration-espece-5-3": 225,
      "amelioration-espece-5-4": 225,
@@ -5064,108 +5132,108 @@
       "index": 2,
       "dureeEcouleeSecondes": 13620.0,
       "paliersOuverts": 19,
-      "productionPicParSeconde": "6.64394489041663e20",
-      "souffleGagne": "2.5775850888e10"
+      "productionPicParSeconde": "7.36557750754283e20",
+      "souffleGagne": "2.7139597468e10"
      },
      {
       "index": 3,
       "dureeEcouleeSecondes": 14940.0,
       "paliersOuverts": 24,
-      "productionPicParSeconde": "6.99805375820056e31",
-      "souffleGagne": "8.365437082544199e15"
+      "productionPicParSeconde": "7.77920342426973e31",
+      "souffleGagne": "8.81997926543466e15"
      },
      {
       "index": 4,
       "dureeEcouleeSecondes": 16260.0,
       "paliersOuverts": 28,
-      "productionPicParSeconde": "5.01129962256001e44",
-      "souffleGagne": "2.2385932240047564e22"
+      "productionPicParSeconde": "6.80082239979588e44",
+      "souffleGagne": "2.6078386452761757e22"
      },
      {
       "index": 5,
       "dureeEcouleeSecondes": 17880.0,
       "paliersOuverts": 33,
-      "productionPicParSeconde": "3.29422541995405e59",
-      "souffleGagne": "5.739534319048933e29"
+      "productionPicParSeconde": "4.89160336753117e59",
+      "souffleGagne": "6.9939998338083846e29"
      },
      {
       "index": 6,
       "dureeEcouleeSecondes": 19740.0,
       "paliersOuverts": 38,
-      "productionPicParSeconde": "2.88233987423072e76",
-      "souffleGagne": "1.6977455269358597e38"
+      "productionPicParSeconde": "4.25003046222099e76",
+      "souffleGagne": "2.0615602009693994e38"
      },
      {
       "index": 7,
       "dureeEcouleeSecondes": 21480.0,
       "paliersOuverts": 42,
-      "productionPicParSeconde": "1.049872284463695e95",
-      "souffleGagne": "3.2401732738600493e47"
+      "productionPicParSeconde": "1.5211481203497079e95",
+      "souffleGagne": "3.9001898932612344e47"
      },
      {
       "index": 8,
       "dureeEcouleeSecondes": 23520.0,
       "paliersOuverts": 47,
-      "productionPicParSeconde": "4.64821958282371e115",
-      "souffleGagne": "6.8177852582959142e57"
+      "productionPicParSeconde": "7.23011906000479e115",
+      "souffleGagne": "8.5030106785801411e57"
      },
      {
       "index": 9,
       "dureeEcouleeSecondes": 25620.0,
       "paliersOuverts": 51,
-      "productionPicParSeconde": "1.1627506182137839e138",
-      "souffleGagne": "1.0783091477928692e69"
+      "productionPicParSeconde": "2.29412460886453e138",
+      "souffleGagne": "1.5146367910705623e69"
      },
      {
       "index": 10,
-      "dureeEcouleeSecondes": 27780.0,
-      "paliersOuverts": 55,
-      "productionPicParSeconde": "2.97389858704888e162",
-      "souffleGagne": "1.7244995178453602e81"
+      "dureeEcouleeSecondes": 27840.0,
+      "paliersOuverts": 56,
+      "productionPicParSeconde": "8.63522069353569e162",
+      "souffleGagne": "2.938574602343063e81"
      },
      {
       "index": 11,
       "dureeEcouleeSecondes": 30480.0,
       "paliersOuverts": 60,
-      "productionPicParSeconde": "6.48257941345313e188",
-      "souffleGagne": "2.5460910065143252e94"
+      "productionPicParSeconde": "2.47305416593074e189",
+      "souffleGagne": "4.9729811641818431e94"
      },
      {
       "index": 12,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "3.19106705484364e216",
-      "souffleGagne": "1.7863558029809292e108"
+      "productionPicParSeconde": "1.5376847204324751e217",
+      "souffleGagne": "3.9213323251574526e108"
      },
      {
       "index": 13,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "6.82632969071853e244",
-      "souffleGagne": "2.6127245723035042e122"
+      "productionPicParSeconde": "4.03446576107119e245",
+      "souffleGagne": "6.351744454141075e122"
      },
      {
       "index": 14,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "8.96067863297652e273",
-      "souffleGagne": "9.4660861146392072e136"
+      "productionPicParSeconde": "4.2091665145439e274",
+      "souffleGagne": "2.0516253348367242e137"
      }
     ],
-    "secondesDepuisDernierSucces": 331260.0,
+    "secondesDepuisDernierSucces": 331320.0,
     "intervallesEntreSucces": []
    },
    "derives": {
-    "production": "2.4643930236074927e236",
-    "contenance": "5.31720931875326e28",
-    "partDeContenance": 6.7704688384246285E-28,
+    "production": "9.4185594086253648e236",
+    "contenance": "5.3155993069844616e28",
+    "partDeContenance": 6.772519507386043E-28,
     "eauTroublee": false,
     "estBloque": false,
     "gainDeSoufflePrevu": "0e0"
    }
   },
   "cyclesAcheves": 15,
-  "secondesActives": 331260.0,
-  "secondesEcoulees": 331260.0
+  "secondesActives": 331320.0,
+  "secondesEcoulees": 331320.0
  }
 }

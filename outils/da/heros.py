@@ -189,6 +189,29 @@ def ancrages(im, queue, ox, oy):
 
 
 NOUE, GOUR = (143, 224, 112, 255), (143, 216, 255, 255)
+# L'Aven (2026-12-01, provisoire) : la luminescence en violet d'Éclat, un cœur blanc-lilas.
+AVEN, AVEN_COEUR = (192, 128, 255, 255), (244, 236, 255, 255)
+
+
+def luminescence(im, stade, queue, ox, oy, tronc):
+    """La marque de l'Aven : des photophores le long du bas du flanc, sur le tronc — un point
+    sur trois, un cœur clair un photophore sur deux. Deux au premier stade, puis de plus en plus
+    loin vers la queue. Elle luit : la lumière vient de RegistreDArt (LumiereEmise)."""
+    px = im.load()
+    pt = tronc.resize(im.size, Image.BOX).load()
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0)); po = out.load()
+    def corps(x, y): return 0 <= x < im.width and 0 <= y < im.height and px[x, y][3] and px[x, y][:3] != CONTOUR and pt[x, y] >= 128
+    nombre = 2 + 2 * stade
+    poses = 0
+    for x in range(ox - 3, queue + 1, -3):
+        bas = max((y for y in range(im.height) if corps(x, y)), default=None)
+        if bas is None: continue
+        y = bas - max(1, round(0.08 * im.height))
+        if not corps(x, y): continue
+        po[x, y] = AVEN_COEUR if poses % 2 == 0 else AVEN
+        poses += 1
+        if poses >= nombre: break
+    return out
 
 
 def marques(im, stade, queue, ox, oy, tronc):
@@ -375,6 +398,7 @@ def main():
         aura(im, s).save(os.path.join(ART, "eveil", f"aura-s{s}.png"))
         noue.save(os.path.join(ART, "marques", f"noue-s{s}.png"))
         gour.save(os.path.join(ART, "marques", f"gour-s{s}.png"))
+        luminescence(im, s, queue, ox, oy, troncs[s]).save(os.path.join(ART, "marques", f"aven-s{s}.png"))
         for i, d in enumerate((0, 1, 0, -1)):
             battre(im, queue, d).save(os.path.join(ART, f"corps-s{s}-i{i}.png"))
         infos.append({"stade": s, "cadre": [im.width, im.height], "pedoncule": queue,

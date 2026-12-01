@@ -1,6 +1,6 @@
 # IdlePond — la roadmap
 
-**Tenue à jour le** : 2026-11-30
+**Tenue à jour le** : 2026-12-01
 **Objet** : ce qui reste à faire, dans l'ordre, et pourquoi cet ordre.
 **Ce document churne.** Le Codex ne bouge presque jamais ; celui-ci bouge à chaque
 chantier fini. Ne jamais y écrire de définition — elle irait dans `CODEX.md`.
@@ -17,10 +17,10 @@ téléphone en portrait — barre, mare au centre, dock, tiroirs — et tient en
 
 | | Livré | Sur le papier |
 |---|---|---|
-| Assises | 2 (la Noue, le Gour) | 6 |
-| Paliers | 18 | 62 |
-| Espèces | 6 | 21 |
-| Succès | 54 | — |
+| Assises | 3 (la Noue, le Gour, l’Aven) | 6 |
+| Paliers | 30 | 62 |
+| Espèces | 10 | 21 |
+| Succès | 71 | — |
 | Axes permanents | améliorations de renaissance (dont le séjour), densité, succès, arbre de technique (5 branches sur 6 actives) | la branche Construction |
 | Achats d'une vie | creuser, convaincre, monter, grandir, bonus de lieu, techniques au mana | — |
 | Gestes | toucher la mare (le héros prend ; dix touchers par seconde au plus) | — |
@@ -328,7 +328,16 @@ quitté l'onglet « Débloquer ».
 `2026-10-07-assise-ii-le-gour-design.md`) : nom, quatre espèces (épinoche, chabot,
 lamproie, ombre), la marque des membranes, son décor, ses succès. **Elle l'a été en
 dérogation à la règle d'engagement** : la Noue n'avait été mesurée qu'au simulateur.
-Mesurer la Noue et le Gour en vraie partie est donc la condition de l'assise III.
+
+**L'assise III, l'Aven, est livrée le 2026-12-01** (spec `2026-12-01-assise-iii-l-aven-design.md`),
+dans la même dérogation, à la demande de l'auteur : douze paliers (30 en tout), quatre tribus
+(néonelle, archer, hachette, torpillon), quatre bonus de lieu, trois reliques, dix-sept succès, la
+marque de la luminescence, une ambiance sonore, ses comportements à l'écran. **La dérivation des
+quatre tribus est provisoire** (Codex §2, « Les quatre tribus de l'Aven à l'écran ») : noms de
+tribu et de représentant, couleurs, comportements, textes, dessins — à valider par l'auteur.
+**Écrit hors de l'éditeur** : le noyau, la parité (régénérée et consignée), les tribus, les
+palettes et le générateur de sprites passent sous .NET (605 tests) ; rien n'a été vu dans Unity.
+Mesurer la Noue, le Gour et l'Aven en vraie partie reste la condition du lieu IV.
 
 **Ce qui est déjà prêt.** Les six assises **existent dans la donnée**, avec leur géométrie
 complète : `6 / 12 / 12 / 12 / 12 / 8 = 62 paliers` — la seule répartition à 62 paliers
@@ -337,17 +346,17 @@ et l'interface (un groupe par lieu livré) suivent `PALIERS_LIVRES` sans changem
 
 **Ce qui manque vraiment** :
 
-- **Les noms** des assises III à VI, par la charte phonétique du Codex §6 (de plus en plus
+- **Les noms** des assises IV à VI, par la charte phonétique du Codex §6 (de plus en plus
   sombre). `[P] P3` reste ouvert pour elles.
 - ~~**La typologie du mana**~~ — **dans le code depuis le 2026-11-27** : `Assise.TypeMana` vaut
   `seve`, `courant`, `eclat`, `gel`, `braise`, `sel` (Codex v1.3, §2 « Les six magies »).
-- **Quinze espèces** (21 moins les 6 livrées), retenues au Codex v1.3 sous noms provisoires,
-  et leurs succès ; les marques luminescence, minéralisation, épaississement (GDD §15.1).
+- **Onze espèces** (21 moins les 10 livrées), retenues au Codex v1.3 sous noms provisoires,
+  et leurs succès ; les marques minéralisation, épaississement (GDD §15.1).
 
 **La règle d'engagement** : « *aucune assise n'est produite avant que la précédente ait
 été mesurée* » (§12). Assise par assise, jamais en bloc.
 
-**Dépend de** : la mesure du Gour, et pour l'équilibrage, du chantier 3.
+**Dépend de** : la mesure de l'Aven, et pour l'équilibrage, du chantier 3.
 
 ---
 

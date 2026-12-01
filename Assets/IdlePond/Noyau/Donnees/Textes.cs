@@ -58,6 +58,7 @@ namespace IdlePond.Noyau.Donnees
         {
             ["noue"] = "la Noue",
             ["gour"] = "le Gour",
+            ["aven"] = "l’Aven",
         };
 
         /// Le même nom après « de » : la préposition se contracte avec l'article, et c'est au
@@ -66,6 +67,7 @@ namespace IdlePond.Noyau.Donnees
         {
             ["noue"] = "de la Noue",
             ["gour"] = "du Gour",
+            ["aven"] = "de l’Aven",
         };
 
         public static readonly IReadOnlyDictionary<string, string> NOM_DES_ESPECES = new Dictionary<string, string>
@@ -76,6 +78,10 @@ namespace IdlePond.Noyau.Donnees
             ["chabot"] = "le chabot",
             ["lamproie"] = "la lamproie",
             ["ombre"] = "l’ombre",
+            ["neonelle"] = "la néonelle",
+            ["archer"] = "l’archer",
+            ["hachette"] = "la hachette-miroir",
+            ["torpillon"] = "le torpillon",
         };
 
         /// Les six tribus livrées, d'après le Codex v1.4 (§2) — mot pour mot pour leur texte.
@@ -99,6 +105,21 @@ namespace IdlePond.Noyau.Donnees
             ["ombre"] = new("les Ombres-hérauts", "le Grand Héraut",
                 "Quand une tribu est convaincue, une ombre laisse son mirage.",
                 "On les voit passer, jamais arriver. Leur voile dit ce qui vient d’avoir lieu."),
+
+            // L'Aven (2026-12-01) : PROVISOIRES, proposés à l'auteur (Codex §2, « Les quatre tribus
+            // de l'Aven »). Une tribu brille en éclair, jamais en continu.
+            ["neonelle"] = new("la Constellation des néonelles", "l’Étoile-mère",
+                "À chaque seuil, elles s’assemblent en une figure de lumière, puis se défont.",
+                "Mille éclats qui n’en font qu’un. Elles écrivent avec leur lumière, et ce qu’elles écrivent s’efface."),
+            ["archer"] = new("les Archers du récif", "la Sentinelle",
+                "Quand une tribu est ralliée, un trait d’eau chargé de lumière traverse leur eau.",
+                "Ils veillent sur le récif mort. Leur trait d’eau ne manque jamais rien de ce qui bouge."),
+            ["hachette"] = new("les Hachettes-miroirs", "le Miroir ancien",
+                "Elles bondissent en éclairs quand la descente se rouvre.",
+                "Leur ventre renvoie la lumière d’en haut. On dit qu’elles voient l’autre côté de la surface."),
+            ["torpillon"] = new("les Torpillons", "le Grand Foudroyé",
+                "À chaque seuil, ils se déchargent en un arc de foudre.",
+                "Ils gardent la foudre dans leurs flancs. Personne ne les approche deux fois."),
         };
 
         /// <summary>
@@ -113,6 +134,9 @@ namespace IdlePond.Noyau.Donnees
             ["relique-gour-1"] = ("l’écaille de cristal", "Prise dans la roche du Gour. Elle renvoie l’eau qui file."),
             ["relique-gour-2"] = ("la dent de lamproie", "Elle a remonté tout ce qui descend, et s’en souvient."),
             ["relique-gour-exploit"] = ("la vasque de pierre", "Creusée par l’eau, offerte à toutes les eaux."),
+            ["relique-aven-1"] = ("l’ammonite qui luit", "Prise dans le calcaire de l’Aven. Sa spirale garde un peu d’Éclat."),
+            ["relique-aven-2"] = ("le verre de foudre", "Du sable fondu là où un torpillon a frappé. Il crépite encore."),
+            ["relique-aven-exploit"] = ("la constellation figée", "Les néonelles l’ont écrite pour toi, et elle ne s’est pas effacée."),
         };
 
         /// La faune d'ambiance, dans l'ordre où on la rencontre (Codex v1.3, §2).
@@ -132,6 +156,7 @@ namespace IdlePond.Noyau.Donnees
         public static readonly IReadOnlyDictionary<string, string> ARRIVEE_DANS_LE_LIEU = new Dictionary<string, string>
         {
             ["gour"] = "Le Gour. L’eau file, ici : le Courant porte, pousse, et se souvient du chemin.",
+            ["aven"] = "L’Aven. Un récif mort, et l’eau qui crépite : l’Éclat luit, frappe, et se décharge.",
         };
 
         public const string ARRIVEE_AILLEURS = "Plus bas, une autre eau.";
@@ -211,6 +236,10 @@ namespace IdlePond.Noyau.Donnees
             ["gour-courant"] = new("Courant porteur", "ce qui vit dans le Gour te donne {0} % de plus, par rang"),
             ["gour-abris"] = new("Abris", "convaincre dans le Gour coûte {0} % de moins, par rang"),
             ["gour-vasques"] = new("Vasques", "monter d’un cran dans le Gour coûte {0} % de moins, par rang"),
+            ["aven-veines"] = new("Veines d’éclat", "creuser l’Aven coûte {0} % de moins, par rang"),
+            ["aven-eclat"] = new("Éclat porteur", "ce qui vit dans l’Aven te donne {0} % de plus, par rang"),
+            ["aven-recif"] = new("Récif", "convaincre dans l’Aven coûte {0} % de moins, par rang"),
+            ["aven-fossiles"] = new("Fossiles", "monter d’un cran dans l’Aven coûte {0} % de moins, par rang"),
             ["technique-pelle"] = new("Pelle de nacre", "creuser coûte {0} % de moins, par rang"),
             ["technique-geste"] = new("Geste sûr", "monter d’un cran coûte {0} % de moins, par rang"),
             ["technique-approche"] = new("Approche", "convaincre coûte {0} % de moins, par rang"),
@@ -288,6 +317,22 @@ namespace IdlePond.Noyau.Donnees
             ["seuil-ombre-25"] = new("Vingt-cinq ombres", "Vingt-cinquième cran", "Elles remontent le courant sans effort."),
             ["seuil-ombre-50"] = new("Cinquante ombres", "Cinquantième cran", "Le noir des galeries a pris leur couleur."),
             ["seuil-ombre-100"] = new("Cent ombres", "Centième cran", "Elles ne repartiront plus. Jamais."),
+            ["seuil-neonelle-10"] = new("Dix néonelles", "Dixième cran", "Une première figure s’allume dans le noir."),
+            ["seuil-neonelle-25"] = new("Vingt-cinq néonelles", "Vingt-cinquième cran", "Elles écrivent plus vite qu’on ne lit."),
+            ["seuil-neonelle-50"] = new("Cinquante néonelles", "Cinquantième cran", "L’Aven a son ciel, maintenant."),
+            ["seuil-neonelle-100"] = new("Cent néonelles", "Centième cran", "Elles ne repartiront plus. Jamais."),
+            ["seuil-archer-10"] = new("Dix archers", "Dixième cran", "Rien ne bouge sur le récif sans qu’ils le voient."),
+            ["seuil-archer-25"] = new("Vingt-cinq archers", "Vingt-cinquième cran", "Leurs traits se croisent sans se toucher."),
+            ["seuil-archer-50"] = new("Cinquante archers", "Cinquantième cran", "Le récif est tenu, de bout en bout."),
+            ["seuil-archer-100"] = new("Cent archers", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-hachette-10"] = new("Dix hachettes", "Dixième cran", "Un éclair, et elles sont ailleurs."),
+            ["seuil-hachette-25"] = new("Vingt-cinq hachettes", "Vingt-cinquième cran", "Leurs ventres renvoient une lumière qui n’est pas d’ici."),
+            ["seuil-hachette-50"] = new("Cinquante hachettes", "Cinquantième cran", "Elles regardent vers le haut, et elles attendent."),
+            ["seuil-hachette-100"] = new("Cent hachettes", "Centième cran", "Elles ne repartiront plus. Jamais."),
+            ["seuil-torpillon-10"] = new("Dix torpillons", "Dixième cran", "L’eau grésille autour d’eux."),
+            ["seuil-torpillon-25"] = new("Vingt-cinq torpillons", "Vingt-cinquième cran", "Un arc a frappé la roche. Elle en garde la trace."),
+            ["seuil-torpillon-50"] = new("Cinquante torpillons", "Cinquantième cran", "On sent leur foudre avant de les voir."),
+            ["seuil-torpillon-100"] = new("Cent torpillons", "Centième cran", "Ils ne repartiront plus. Jamais."),
 
             /* — Franchissements ————————————————————————————————————————————————————— */
             ["franchissement-premiere-eclosion"] = new(
@@ -314,7 +359,12 @@ namespace IdlePond.Noyau.Donnees
             ["franchissement-fond-du-gour"] = new(
                 "Le fond du Gour",
                 "Ouvrir le Gour jusqu’au fond",
-                "Le courant ne mène plus nulle part."),
+                // Réécrit le 2026-12-01 : sous le Gour, il y a l'Aven.
+                "Le courant s’arrête là. En dessous, l’eau crépite."),
+            ["franchissement-fond-de-l-aven"] = new(
+                "Le fond de l’Aven",
+                "Ouvrir l’Aven jusqu’au fond",
+                "Le récif s’arrête ici. Plus bas, l’eau se tait."),
         };
 
         /// <summary>

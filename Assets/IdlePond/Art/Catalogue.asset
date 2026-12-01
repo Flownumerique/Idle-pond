@@ -77,6 +77,12 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 79f7071985de82844a3f0903a06cfeec, type: 3}
     - {fileID: 21300000, guid: 81bcf98da2fe3924d8fe7ae41c36e465, type: 3}
     - {fileID: 21300000, guid: 8499b91e096cc7647ba0166a62085675, type: 3}
+  - Assise: aven
+    ParStade:
+    - {fileID: 21300000, guid: 55ed673765af557d2175cc6cc639d626, type: 3}
+    - {fileID: 21300000, guid: 9c77dfc11c2caccb50c67a08410d3635, type: 3}
+    - {fileID: 21300000, guid: eb15d64ad4a187e9e07bc77da2196371, type: 3}
+    - {fileID: 21300000, guid: c5ab90adccffc3844aebeec4009a7566, type: 3}
   Especes:
   - Espece: vairon
     Images:
@@ -102,6 +108,22 @@ MonoBehaviour:
     Images:
     - {fileID: 21300000, guid: 58a59aa6a13f2b343b17a1b68e46d000, type: 3}
     - {fileID: 21300000, guid: b271dc00eda549f4a96ae61d71847a5a, type: 3}
+  - Espece: neonelle
+    Images:
+    - {fileID: 21300000, guid: 56b2e2db6e78209f435f7f3eb6eca3bb, type: 3}
+    - {fileID: 21300000, guid: cbf257598f4ca881ea604e1eefb79afc, type: 3}
+  - Espece: archer
+    Images:
+    - {fileID: 21300000, guid: 7d3bb082b52256c9830c0d62e99567a7, type: 3}
+    - {fileID: 21300000, guid: 8006488fce16e690c5454221b392ce3a, type: 3}
+  - Espece: hachette
+    Images:
+    - {fileID: 21300000, guid: 97ea53cc66ab30bae0d4bc2ae47522a6, type: 3}
+    - {fileID: 21300000, guid: 54eab6896f3cf073a3c198621a6880f3, type: 3}
+  - Espece: torpillon
+    Images:
+    - {fileID: 21300000, guid: 63087d6e45b20485d5a69c44d14c8b1a, type: 3}
+    - {fileID: 21300000, guid: a91d6b4b2fc5e5dcab27c04037d37eee, type: 3}
   Representants:
   - Espece: vairon
     Images:
@@ -139,6 +161,30 @@ MonoBehaviour:
     - {fileID: 21300000, guid: afa8ea18039547c69f01117105ff0ab7, type: 3}
     - {fileID: 21300000, guid: 0398e8738b3c46f58a8878f5bcdb0c1b, type: 3}
     - {fileID: 21300000, guid: a980e0411167459db0a813568af37625, type: 3}
+  - Espece: neonelle
+    Images:
+    - {fileID: 21300000, guid: a846ff78cf135ff10c76de8df9fd7d0d, type: 3}
+    - {fileID: 21300000, guid: 80ab17164fc35fef0ed9ecd78f263423, type: 3}
+    - {fileID: 21300000, guid: 4b0ccd2ba8beeaaad9f48de69ec72889, type: 3}
+    - {fileID: 21300000, guid: 314883212a6dddd3c26bbc67fc0e335b, type: 3}
+  - Espece: archer
+    Images:
+    - {fileID: 21300000, guid: 3833808524302db83e6421cb4eda630b, type: 3}
+    - {fileID: 21300000, guid: ecebdd10192099e0e06f603e94c1b6a5, type: 3}
+    - {fileID: 21300000, guid: 3a27b5fb44ec5257df9aed56dcc1f983, type: 3}
+    - {fileID: 21300000, guid: 02f55b876ab934ef2d8e47df77f8df31, type: 3}
+  - Espece: hachette
+    Images:
+    - {fileID: 21300000, guid: 935c32c76ba076e387abffde6e5cc06b, type: 3}
+    - {fileID: 21300000, guid: 47ab6aafdce4eade193d0703dc645089, type: 3}
+    - {fileID: 21300000, guid: 0c9b71169e48d8615563c163aff12658, type: 3}
+    - {fileID: 21300000, guid: 12bce0d97892092e86b1e1efd9223ad0, type: 3}
+  - Espece: torpillon
+    Images:
+    - {fileID: 21300000, guid: 4e44f3ec406c090b14fd07ccb8c0a438, type: 3}
+    - {fileID: 21300000, guid: b171f081e5f5e1782cfd3089c7d198b6, type: 3}
+    - {fileID: 21300000, guid: 0683f480218a9552d921c577ffa28b7b, type: 3}
+    - {fileID: 21300000, guid: 378f83f259c5b43c495ae974734a8d27, type: 3}
   Faune:
   - Nom: libellule
     Images:
@@ -258,7 +304,7 @@ MonoBehaviour:
     Rayons: {fileID: 21300000, guid: 1553b41af361d0c49a211f38dcc6ab81, type: 3}
     Ambiance: {fileID: 21300000, guid: 0445970b5f2ef1d46b44c1221742e965, type: 3}
     Seuil: {fileID: 21300000, guid: 549672e458fd4ec68e0961c963639060, type: 3}
-  - Assise: assise-3
+  - Assise: aven
     Eaux:
     - {fileID: 21300000, guid: 4cd81172fb99cd96eb884e3bcb1c9c0d, type: 3}
     - {fileID: 21300000, guid: 26783ffeb69443de6249567a22e1910c, type: 3}

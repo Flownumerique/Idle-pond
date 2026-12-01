@@ -14,7 +14,9 @@ namespace IdlePond.Noyau.Donnees
     /// `noue`. L'assise II est `le Gour`, /guʁ/ (spec du 2026-10-07) : la vasque que
     /// l'eau creuse dans la roche des grottes, et d'où elle déborde vers la suivante —
     /// monosyllabe comme la Noue, voyelle plus sourde : la charte descend. Identifiant
-    /// `gour`. Les quatre autres attendent encore la charte phonétique — leur
+    /// `gour`. L'assise III est `l'Aven`, /a.vɛ̃/ (Codex, nom fixé le 2026-11-26 ; livrée le
+    /// 2026-12-01) : le puits naturel du calcaire, qui s'ouvre vers le bas — une voyelle
+    /// nasale, plus sombre. Identifiant `aven`. Les trois autres attendent encore la charte phonétique — leur
     /// identifiant reste neutre, et rien de générique ne s'affiche à l'écran (§3).
     ///
     /// [P] — répartition des paliers. Le §5.1 fixe 62 paliers en « distribution
@@ -27,7 +29,7 @@ namespace IdlePond.Noyau.Donnees
     public static class Assises
     {
         /// Nommées au fur et à mesure que la charte phonétique descend (§2.E).
-        static readonly IReadOnlyList<string> IDENTIFIANTS_D_ASSISE = new[] { "noue", "gour" };
+        static readonly IReadOnlyList<string> IDENTIFIANTS_D_ASSISE = new[] { "noue", "gour", "aven" };
 
         /// La magie de chaque lieu, son type de mana (Codex v1.3, §2 « Les six magies », porté
         /// dans le code le 2026-11-27) : la Sève, le Courant, l'Éclat, le Gel, la Braise, le Sel.
@@ -86,7 +88,12 @@ namespace IdlePond.Noyau.Donnees
         /// La Noue et le Gour depuis le 2026-10-07 (spec « assise II, le Gour »). La
         /// règle d'engagement a été levée par l'utilisateur pour le Gour : la Noue n'est
         /// mesurée qu'au simulateur, et la mesure en jeu reste à faire pour les deux.
+        ///
+        /// L'Aven depuis le 2026-12-01 (spec « l'Aven ») : livré par l'utilisateur dans la
+        /// même dérogation — ni la Noue ni le Gour n'ont été joués en vrai.
         /// </summary>
-        public static readonly int PALIERS_LIVRES = Toutes[0].NombreDePaliers + Toutes[1].NombreDePaliers;
+        public const int ASSISES_LIVREES = 3;
+
+        public static readonly int PALIERS_LIVRES = Toutes.Take(ASSISES_LIVREES).Sum(a => a.NombreDePaliers);
     }
 }

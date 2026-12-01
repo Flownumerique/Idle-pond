@@ -6,7 +6,7 @@ namespace IdlePond.Noyau.Donnees
     /// <summary>
     /// IdlePond — le registre des reliques.
     ///
-    /// Contenu pur, sans logique : six reliques, trois par lieu jouable (deux d'expédition,
+    /// Contenu pur, sans logique : neuf reliques, trois par lieu jouable (deux d'expédition,
     /// une d'exploit). Les identifiants entrent dans les saves : figés, nouvelles entrées en
     /// queue. Les ids d'assise viennent de `Assises`, jamais en littéral.
     /// </summary>
@@ -16,6 +16,7 @@ namespace IdlePond.Noyau.Donnees
         {
             var noue = Assises.Toutes[0].Id;
             var gour = Assises.Toutes[1].Id;
+            var aven = Assises.Toutes[2].Id;
             return new[]
             {
                 new Relique("relique-noue-1", noue, SourceDeRelique.Expedition,
@@ -36,6 +37,16 @@ namespace IdlePond.Noyau.Donnees
                 new Relique("relique-gour-exploit", gour, SourceDeRelique.Exploit,
                     new string[0],
                     PorteeDeRelique.Tout, null, 1.10),
+                // L'Aven (2026-12-01), au même gabarit : deux d'expédition, une d'exploit.
+                new Relique("relique-aven-1", aven, SourceDeRelique.Expedition,
+                    new[] { "neonelle", "hachette" },
+                    PorteeDeRelique.Lieu, aven, 1.15),
+                new Relique("relique-aven-2", aven, SourceDeRelique.Expedition,
+                    new[] { "archer", "torpillon" },
+                    PorteeDeRelique.Tribu, "torpillon", 1.20),
+                new Relique("relique-aven-exploit", aven, SourceDeRelique.Exploit,
+                    new string[0],
+                    PorteeDeRelique.Lieu, aven, 1.25),
             };
         }
 

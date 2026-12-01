@@ -190,13 +190,22 @@ namespace IdlePond.Jeu.Scene
             new CouleursDePoisson(0x9B7FC0, 0x5A3F7A, 0xD9C8F0) { Accent = 0x9FF0FF, Pose = PoseDAccent.Bouche },
             // l'ombre, son voile : une couleur par image
             new CouleursDePoisson(0xA8B8D8, 0x4A5A8A, 0xE8EEF8) { Accent = 0xC060F0, AccentDeLAutreImage = 0x40D0C0, Pose = PoseDAccent.Voile },
+            // L'Aven (2026-12-01, provisoires) : l'Éclat, violet électrique et blanc.
+            // la néonelle, son trait de néon
+            new CouleursDePoisson(0x5A48B0, 0x2A2060, 0xE8E4FF) { Accent = 0xB8F0FF, Pose = PoseDAccent.Flanc },
+            // l'archer, ses barres de sentinelle, l'œil d'éclat
+            new CouleursDePoisson(0xC8C0EC, 0x4A3E80, 0xF6F4FF) { Accent = 0x2E2650, Pose = PoseDAccent.Taches, Oeil = 0xC080FF },
+            // la hachette, la quille de son ventre-miroir
+            new CouleursDePoisson(0xA8A8D8, 0x3A3470, 0xF4F4FF) { Accent = 0xC080FF, Pose = PoseDAccent.Flanc },
+            // le torpillon, ses zigzags de foudre
+            new CouleursDePoisson(0x4A3460, 0x1E1430, 0xC8B0E8) { Accent = 0xC080FF, Pose = PoseDAccent.Flanc },
         };
 
         public static CouleursDePoisson CouleursDEspece(int rang) => ESPECES_PAR_RANG[Math.Max(0, rang) % ESPECES_PAR_RANG.Length];
 
         /// Les assises qui ont leurs dessins, dans l'ordre — jouables, avec la marque du héros. Les
         /// autres empruntent la Noue.
-        public static readonly IReadOnlyList<string> ASSISES_DESSINEES = new[] { "noue", "gour" };
+        public static readonly IReadOnlyList<string> ASSISES_DESSINEES = new[] { "noue", "gour", "aven" };
 
         /// Les lieux dont le décor est dessiné, dans l'ordre (2026-11-26) : les assises dessinées,
         /// puis les quatre lieux à venir, préparés en avance — eau, parois, corniches, fond, roche,
@@ -274,10 +283,13 @@ namespace IdlePond.Jeu.Scene
              * valeurs de lumière sont de l'art, à valider à l'écran — pas des graines du noyau. */
 
             // III · l'Aven (le récif fossile), l'Éclat : violet électrique, blanc. Un calcaire
-            // sombre où dorment des ammonites et des coquilles, fendu de veines d'éclat.
+            // sombre où dorment des ammonites et des coquilles, fendu de veines d'éclat. Jouable
+            // depuis le 2026-12-01 : sa lumière reprend sous la dernière du Gour (0,20) et descend
+            // encore — GDD §15.2, la lumière est la variable de progression (`EauTests`). Ce qui
+            // tient la vue ici, c'est ce qui luit : la membrane, les veines, la luminescence.
             [Lieu(2)] = new DecorDArt(
                 Lieu(2),
-                new[] { 0.34, 0.33, 0.32, 0.31, 0.30, 0.29, 0.28, 0.27, 0.26, 0.25, 0.24, 0.23 },
+                new[] { 0.19, 0.185, 0.18, 0.175, 0.17, 0.165, 0.16, 0.155, 0.15, 0.145, 0.14, 0.135 },
                 0xC8B8F0,
                 new[] { 0x8C7CE0, 0x6A58C8, 0x4C3CA0, 0x30267A, 0x1C1650 },
                 0x2E2A3C,
@@ -370,6 +382,10 @@ namespace IdlePond.Jeu.Scene
             // Les membranes (GDD §15.1), en bleu de Courant : tendues entre les rayons des
             // nageoires du dos et du ventre, pour tenir dans le courant. L'orange reste.
             ["gour"] = new MarqueDArt(AncrageId.Dos, new[] { 0x8FD8FF }, null, null),
+            // La luminescence (GDD §15.1, 2026-12-01), en violet d'Éclat : des photophores le long
+            // du flanc, et une petite lumière — la première marque qui luit. Rayon court : elle
+            // signe le héros, elle n'éclaire pas la bande.
+            ["aven"] = new MarqueDArt(AncrageId.Flanc, new[] { 0xC080FF, 0xF4ECFF }, null, new LumiereEmise(0xC080FF, 0.35, 6)),
         };
 
         public static DecorDArt DecorDe(string assise)
@@ -477,17 +493,20 @@ namespace IdlePond.Jeu.Scene
             HEROS_DESSINE.Append(CONTOUR)
                 .Concat(MARQUES.Values.SelectMany(m => m.Couleurs)).Concat(EVEIL).Distinct().ToList();
 
-        /// Les six tribus dessinées (`outils/da/especes.py`, d'après la maquette validée) : toutes
+        /// Les dix tribus dessinées (`outils/da/especes.py` ; les six premières d'après la maquette
+        /// validée, les quatre de l'Aven provisoires, 2026-12-01) : toutes
         /// les couleurs de leurs poissons de troupe et de leurs représentants — corps, dos, ventre, accent, mais aussi
         /// nageoires, reflets, taches, joues, l'œil et son éclat.
         public static readonly IReadOnlyList<int> ESPECES_DESSINEES = new[]
         {
-            0x121C1A, 0x2A1A40, 0x2E7D5B, 0x2F5A35, 0x2F7FE0, 0x3A2458, 0x3A4148, 0x3A4870, 0x40D0C0, 0x4A5A8A,
-            0x4B545C, 0x4FE0D0, 0x5A3A18, 0x5A3F7A, 0x5A8A48, 0x5DB07E, 0x69747C, 0x6E4A22, 0x6FA05A, 0x6FA83A,
-            0x7888B0, 0x7A5020, 0x7C8790, 0x7E60A8, 0x7FC8A0, 0x8A50E0, 0x9B7FC0, 0x9FF0FF, 0xA4AFB8, 0xA8783A,
-            0xA8B8D8, 0xA8D88A, 0xB8E86A, 0xB9F0CF, 0xC060F0, 0xC08A3E, 0xC4A8E8, 0xC8A040, 0xC9CFC9, 0xD4E0F4,
-            0xD8283A, 0xD9C8F0, 0xE2B470, 0xE8483A, 0xE8EEF8, 0xF070C0, 0xF0A0D0, 0xF0D070, 0xF0D9A0, 0xF4F1E4,
-            0xFF8AA0, 0xFF8FA0, 0xFFE070, 0xFFE4EA, 0xFFFFFF,
+            0x121C1A, 0x1E1430, 0x2A1A40, 0x2A1C40, 0x2A2060, 0x2E2650, 0x2E7D5B, 0x2F5A35, 0x2F7FE0, 0x3A2458,
+            0x3A3470, 0x3A4148, 0x3A4870, 0x40D0C0, 0x4A3460, 0x4A3E80, 0x4A5A8A, 0x4B545C, 0x4FE0D0, 0x5A3A18,
+            0x5A3F7A, 0x5A48B0, 0x5A8A48, 0x5DB07E, 0x69747C, 0x6A5088, 0x6A5090, 0x6E4A22, 0x6FA05A, 0x6FA83A,
+            0x7888B0, 0x7A5020, 0x7C8790, 0x7E60A8, 0x7FC8A0, 0x8070D0, 0x8A50E0, 0x8A7CC8, 0x8C7CE0, 0x9B7FC0,
+            0x9FF0FF, 0xA4AFB8, 0xA8783A, 0xA8A8D8, 0xA8B8D8, 0xA8D88A, 0xB8E86A, 0xB8F0FF, 0xB9F0CF, 0xC060F0,
+            0xC080FF, 0xC08A3E, 0xC4A8E8, 0xC8A040, 0xC8B0E8, 0xC8C0EC, 0xC8C8F0, 0xC9CFC9, 0xD4E0F4, 0xD8283A,
+            0xD9C8F0, 0xE2B470, 0xE4E0FA, 0xE8483A, 0xE8E4FF, 0xE8EEF8, 0xF070C0, 0xF0A0D0, 0xF0D070, 0xF0D9A0,
+            0xF4F1E4, 0xF4F4FF, 0xF4FCFF, 0xF6F4FF, 0xFF8AA0, 0xFF8AC8, 0xFF8FA0, 0xFFE070, 0xFFE4EA, 0xFFFFFF,
         };
 
         /// La faune d'ambiance dessinée (`outils/da/faune.py`, Codex v1.3) : libellules,

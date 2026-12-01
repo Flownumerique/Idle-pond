@@ -25,7 +25,9 @@ ART = os.path.join(RACINE, "Assets", "IdlePond", "Art", "Especes")
 # La longueur d'un poisson de troupe (≈ 24 px, gabarits) ; le représentant viendra à ≈ 60.
 LONGUEUR_DE_TROUPE = 24
 LONGUEUR_DE_REPRESENTANT = 60
-IDS = ["vairon", "loche", "epinoche", "chabot", "lamproie", "ombre"]
+IDS = ["vairon", "loche", "epinoche", "chabot", "lamproie", "ombre",
+       # L'Aven (2026-12-01), l'Éclat — PROVISOIRES, dérivation proposée à l'auteur (Codex §2).
+       "neonelle", "archer", "hachette", "torpillon"]
 
 def C(h): return tuple(int(h[i:i+2],16) for i in (1,3,5))+(255,)
 OUT=C('#121C1A'); EYEW=C('#F4F1E4'); PUP=C('#121C1A'); SHINE=C('#FFFFFF')
@@ -192,6 +194,45 @@ def graines(col,n):
             if px[x,y][3]==0 and (x<cx-a*0.6 or y<cy-b-2): px[x,y]=C(col)
     return f
 
+def bande(col, col2):
+    """La néonelle : un trait de néon d'un bout à l'autre du flanc, plus clair en son cœur."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        y=int(cy-b*0.18)
+        for x in range(int(cx-a*0.75), int(cx+a*0.6)):
+            if 0<=x<W and px[x,y][3]: px[x,y]=C(col)
+            if k>0.6 and 0<=x<W and px[x,y+1][3] and (x%3): px[x,y+1]=C(col2)
+    return f
+def barres(col, n):
+    """L'archer : des barres sombres en travers du dos, la livrée de la sentinelle."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for i in range(n):
+            x=int(cx-a*0.55+i*a*1.05/n)
+            h_=hh(x+0.5)
+            if h_<=0: continue
+            for y in range(int(cy-h_), int(cy+h_*0.1)):
+                if 0<=x<W and 0<=y<H and px[x,y][3]:
+                    px[x,y]=C(col)
+                    if k>0.6 and px[x+1,y][3]: px[x+1,y]=C(col)
+    return f
+def carene(col):
+    """La hachette : la quille du ventre-miroir, un liseré de points de lumière."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for i in range(6):
+            x=int(cx-a*0.35+i*a*0.14)
+            y=int(cy+hh(x+0.5))-1
+            if 0<=x<W and 0<=y<H and px[x,y][3]: px[x,y]=C(col)
+    return f
+def eclairs(col, col2):
+    """Le torpillon : des zigzags de foudre sur le flanc, éteints au repos, allumés en éclair."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for u in (-0.45, 0.05):
+            x=cx+a*u; y=cy-b*0.4
+            pts=[(x,y),(x+2*k*2,y+b*0.4),(x+0.5*k*2,y+b*0.45),(x+3*k*2,y+b*0.95)]
+            d.line(pts,fill=C(col))
+            tx,ty=int(pts[-1][0]),int(pts[-1][1])
+            if 0<=tx<W and 0<=ty<H and px[tx,ty][3]: px[tx,ty]=C(col2)
+    return f
+
 ESPECES=[
  dict(nom='le vairon · le Chœur', seed=1, h=17, taper=0.5, cut=(0.32,0.6), joue='#FF8AA0', dos='#2E7D5B', corps='#7FC8A0', ventre='#E8483A', reflet='#B9F0CF',
       fin='#5DB07E', acc='#B8E86A', acc2='#6FA83A', tailtype='leaf', tail=13, tailh=6, dorsh=6, dorsx=-0.05, pect=3, eye=4.2, eyex=0.6, eyey=0.12,
@@ -210,6 +251,20 @@ ESPECES=[
       extra=[ventouse('#2A1A40','#9FF0FF')]),
  dict(nom="l'ombre · les Hérauts", seed=6, h=16, taper=0.5, cut=(0.32,0.6), joue='#F0A0D0', dos='#4A5A8A', corps='#A8B8D8', ventre='#E8EEF8', reflet='#D4E0F4', tache='#3A4870', spots=8,
       fin='#7888B0', acc='#C060F0', acc2='#FFE070', sail=13, sailcols=['#8A50E0','#40D0C0','#F070C0'], tailtype='fork', tail=9, tailh=6, dorsx=0, pect=3, eye=4.0, eyex=0.6, eyey=0.12),
+ # L'Aven (2026-12-01), l'Éclat : violet électrique et blanc. Une tribu brille en éclair, jamais
+ # en continu (Codex §2) — l'ornement est une couleur, la lumière viendra des événements.
+ dict(nom='la néonelle · la Constellation', seed=7, h=12, taper=0.55, cut=(0.34,0.62), joue='#FF8AC8', dos='#2A2060', corps='#5A48B0', ventre='#E8E4FF', reflet='#8C7CE0',
+      fin='#8070D0', tailtype='fork', tail=8, tailh=5, dorsh=3, dorsx=-0.15, pect=2, eye=4.4, eyex=0.62, eyey=0.12,
+      extra=[bande('#B8F0FF','#F4FCFF')]),
+ dict(nom="l'archer · les Sentinelles", seed=8, h=19, taper=0.45, cut=(0.3,0.58), dos='#4A3E80', corps='#C8C0EC', ventre='#F6F4FF', reflet='#E4E0FA',
+      fin='#8A7CC8', tailtype='fork', tail=8, tailh=6, dorsh=5, dorsx=-0.4, pect=3, eye=4.8, eyex=0.62, eyey=0.22, iris='#C080FF', mouthy=-0.1,
+      extra=[barres('#2E2650', 4)]),
+ dict(nom='la hachette · les Miroirs', seed=9, h=23, taper=0.3, cut=(0.2,0.34), dos='#3A3470', corps='#A8A8D8', ventre='#F4F4FF', reflet='#FFFFFF',
+      fin='#C8C8F0', tailtype='fork', tail=7, tailh=5, dorsh=4, dorsx=-0.35, pect=6, eye=4.6, eyex=0.6, eyey=0.25, mouthy=-0.2,
+      extra=[carene('#C080FF')]),
+ dict(nom='le torpillon · les Foudroyés', seed=10, h=11, taper=0.72, cut=(0.36,0.68), dos='#1E1430', corps='#4A3460', ventre='#C8B0E8', reflet='#6A5088', tache='#2A1C40', spots=6,
+      fin='#6A5090', tailtype='point', tail=9, tailh=4, dorsh=1, dorsx=-0.5, pect=0, eye=2.8, eyex=0.7, eyey=0.15, gill=0.35,
+      extra=[eclairs('#C080FF','#FFFFFF')]),
 ]
 
 

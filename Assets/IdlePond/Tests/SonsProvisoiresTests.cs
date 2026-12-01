@@ -25,7 +25,7 @@ namespace IdlePond.Tests
         public void Tous_les_sons_sont_produits()
         {
             Assert.That(SONS.Keys, Is.EquivalentTo(SonsProvisoires.NOMS.Select(SonsProvisoires.Chemin)));
-            Assert.That(SonsProvisoires.NOMS, Has.Length.EqualTo(9));
+            Assert.That(SonsProvisoires.NOMS, Has.Length.EqualTo(10));
             Assert.That(SonsProvisoires.Chemin("toucher"), Is.EqualTo("Sons/toucher.wav"));
         }
 

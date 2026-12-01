@@ -62,6 +62,14 @@ namespace IdlePond.Noyau.Donnees
                 "franchissement-fond-du-gour", FamilleDeSucces.Franchissement, VisibiliteDeSucces.Ferme, "gour",
                 new DeclencheurDeSucces(QuoiDeclencheur.PaliersOuverts, Assises.Toutes[0].NombreDePaliers + Assises.Toutes[1].NombreDePaliers),
                 EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, Constantes.PART_REMISE_D_UN_SUCCES)),
+
+            // Fin de l'assise III, l'Aven (spec du 2026-12-01) : les trois lieux ouverts dans la
+            // même vie.
+            new Succes(
+                "franchissement-fond-de-l-aven", FamilleDeSucces.Franchissement, VisibiliteDeSucces.Ferme, "aven",
+                new DeclencheurDeSucces(QuoiDeclencheur.PaliersOuverts,
+                    Assises.Toutes[0].NombreDePaliers + Assises.Toutes[1].NombreDePaliers + Assises.Toutes[2].NombreDePaliers),
+                EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, Constantes.PART_REMISE_D_UN_SUCCES)),
         };
     }
 }

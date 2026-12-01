@@ -54,6 +54,10 @@ namespace IdlePond.Noyau.Donnees
             // Le Gour (spec du 2026-10-07) : trois façons de tenir dans le courant — sous
             // les pierres, accrochée à la roche, en le remontant.
             new[] { "epinoche", "chabot", "lamproie", "ombre" },
+            // L'Aven (spec du 2026-12-01), l'Éclat : de la plus petite à la plus puissante — la
+            // constellation de minuscules d'abord, comme le vairon dans la Noue ; le Torpillon,
+            // qui stocke la foudre dans ses flancs, en dernier.
+            new[] { "neonelle", "archer", "hachette", "torpillon" },
         };
 
         static IReadOnlyList<Espece> Construire()
