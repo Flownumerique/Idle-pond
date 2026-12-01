@@ -470,6 +470,51 @@ la durée reste celle de τ. Le profil de mesure part plus tard dans la vie, don
 
 ---
 
+## Finding 14 — trois lieux livrés : ce que l'Aven change, mesuré (2026-12-01)
+
+Les six mesures à la demande relancées après la livraison de l'Aven (30 paliers livrés, 10 tribus,
+86 rangs de bonus, 9 reliques), graine 7, sous .NET. Rien n'a été réglé : c'est un relevé.
+
+**1. Le contenu livré dure deux fois plus de vies.** Vies au contenu livré (`MesureDeLArbreTests`,
+achat continu) : 3,1 · 3,5 · 3,8 · 4,2 · 4,5 · 4,7 · 4,7 · 4,7 h. Le fond du livré tombe à la **vie
+6** (paliers ouverts 11 / 15 / 19 / 24 / 28 / 30), contre la vie 3 avec 18 paliers (Finding 7 : 10 /
+15 / 18). Six vies font **23,8 h** de jeu actif avant que la descente ne bute sur le fond, contre
+≈ 10 h. Sur le monde entier, rien ne bouge : 92,0 h, 3,1 / 4,5 / 7,1 / 8,9 h aux vies 1, 5, 10, 15,
+fond à la vie 13 (la durée d'une vie est τ, Finding 13).
+
+**2. L'Aven redonne des rangs chers, comme le Finding 7 le prévoyait.** Rangs de bonus tenus à la
+fin des vies (`MesureDesBonusTests`, sur 86) :
+
+| Politique | Vie 1 | Vie 2 | Vie 3 | Vie 4 | Vie 5 | Vie 6 |
+|---|---|---|---|---|---|---|
+| au plus 10 % du mana | 23 | 43 | 58 | 68 | 76 | 84 |
+| dès qu'il est payable | 32 | 54 | 65 | 73 | 82 | 87 |
+
+Avec 18 paliers, tout était tenu dès la quatrième vie ; il faut maintenant la sixième. Les bonus
+de l'Aven, ancrés sur les paliers 20 à 25, restent un choix deux vies de plus. Les durées, elles,
+ne bougent pas (23,8 h sans bonus, 24,1 h en achetant tout) : un palier de plus par vie, comme avant.
+
+**3. L'arbre tombe aux mêmes vies.** Sur le contenu livré (8 vies), les nœuds tombent aux mêmes vies
+qu'avec 18 paliers ; les trois derniers (Galeries connues, Tout le monde suit, Le chemin connu)
+ne tombent toujours pas — ils sont en assise V par construction (§6.1). La vie 3 du monde entier
+se termine désormais dans l'Aven (palier 19), la vie 5 aussi (28).
+
+**4. Entretien et toucher : inchangés.** Mêmes jours qu'au Finding 12 (« Ce qui s'est passé
+pendant » à la vie 8 pour un passage par jour, 10 pour deux, 13 pour quatre ; jamais en quinze vies
+pour un passage par heure, qui ne cumule que 167 h créditées sur 227). Toucher : 92,0 / 74,2 / 62,2 /
+47,1 / 27,3 / 16,1 h de jeu actif de 0 à 10 touchers par seconde, comme au Finding 10.
+
+**5. Expéditions : une relique de plus à prendre, aucune durée qui bouge.** Les jours sont identiques
+avec et sans (τ). Reliques d'expédition rapportées en quinze vies, sur 6 : 3 en présence continue,
+4 aux rythmes horaire, quatre fois et deux fois par jour, 2 une fois par jour (les six heures de
+l'Aven ne rentrent qu'aux passages espacés). Pic et Souffle : à ±0,06 log10.
+
+**Ce que ça ouvre.** Le contenu livré tient maintenant six vies et ≈ 24 h de jeu actif — assez
+pour une vraie partie de plusieurs jours avant le fond (chantier 1). Les bonus redeviennent un
+choix sur deux vies de plus. Rien ne demande de réglage avant d'avoir joué.
+
+---
+
 ## Journal des références de parité
 
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
