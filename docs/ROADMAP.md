@@ -1,6 +1,6 @@
 # IdlePond — la roadmap
 
-**Tenue à jour le** : 2026-12-01
+**Tenue à jour le** : 2026-12-02
 **Objet** : ce qui reste à faire, dans l'ordre, et pourquoi cet ordre.
 **Ce document churne.** Le Codex ne bouge presque jamais ; celui-ci bouge à chaque
 chantier fini. Ne jamais y écrire de définition — elle irait dans `CODEX.md`.
@@ -27,8 +27,11 @@ téléphone en portrait — barre, mare au centre, dock, tiroirs — et tient en
 | Absence | le mana monte ; le séjour avance, dégressif (½ deux heures, ¼ jusqu'à huit, 1/10 au-delà) | — |
 | Prototype | WebGL dans le navigateur du téléphone, Windows | APK Android (module absent) |
 
-**Tests** : 606 EditMode (601 verts, 5 ignorés) et 39 PlayMode (37 verts, 2 ignorés), lancés dans
-Unity le 2026-11-27, plus cinq mesures à la demande. **Vu dans Unity le 2026-11-27** : ce qui
+**Tests** : 751 EditMode (745 verts, 6 ignorés) et 48 PlayMode (46 verts, 2 ignorés), lancés dans
+Unity le 2026-12-02, plus les mesures à la demande. **Lancé dans Unity le 2026-12-02** : ce qui
+avait été écrit hors de l'éditeur du 30 novembre au 1er décembre (export / import, rapport de
+retour, menu pause, récit, Aven, lieux IV à VI) compile et passe ; seuls deux tests de gabarits
+n'avaient pas suivi la livraison de tous les lieux, corrigés. Pas encore vu à l'œil ni au doigt. **Vu dans Unity le 2026-11-27** : ce qui
 avait été écrit hors de l'éditeur les 25 et 26 novembre (parois, membrane, fond du puits, décors
 à venir) compile et passe ; « Générer les sprites provisoires » ne change aucun PNG — le portage
 Python était fidèle à l'octet — et ne fait que reconstruire le catalogue avec les quatre lieux à
