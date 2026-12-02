@@ -10,6 +10,10 @@ namespace IdlePond.Jeu
     /// L'absence qui vient d'être créditée, telle que l'écran de retour la montre.
     public sealed record AbsenceCreditee(double SecondesCreditees);
 
+    /// Ce qu'un retour a mesuré, même trop bref pour la carte de retour (télémétrie, 2026-12-02) :
+    /// le temps réellement absent, ce qui en a été crédité, le plafond appliqué, les succès tombés.
+    public sealed record AbsenceMesuree(double SecondesAbsentes, double SecondesCreditees, double PlafondSecondes, int Succes);
+
     /// <summary>
     /// Ce qu'un toucher a fait (2026-11-14) : le mana gagné, ce qu'il a ajouté à ce qu'on peut
     /// porter — l'acquis de séjour avance à chaque toucher —, et si la mare était pleine quand on
