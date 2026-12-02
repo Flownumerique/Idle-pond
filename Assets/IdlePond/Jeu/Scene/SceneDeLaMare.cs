@@ -95,7 +95,15 @@ namespace IdlePond.Jeu.Scene
             partie.Touchee -= SurToucher;
         }
 
-        void SurToucher(GainDuToucher _) => JoueurDeSons?.Toucher(Time.timeAsDouble);
+        void SurToucher(GainDuToucher _)
+        {
+            JoueurDeSons?.Toucher(Time.timeAsDouble);
+            if (VibrationsPermises()) Vibreur.Vibrer(Vibrations.TOUCHER_MS);
+        }
+
+        /// Le réglage du joueur (2026-12-01) ; sans magasin de réglages (un test), rien ne vibre.
+        static bool VibrationsPermises() =>
+            ServicesDePartie.EstInstallee && Boucle.ObtenirOuCreerLesReglages().Courants.Vibrations;
 
         void OnDestroy()
         {
@@ -139,6 +147,7 @@ namespace IdlePond.Jeu.Scene
                 if (e.Genre == IdlePond.Jeu.GenreDEvenement.CreuxOuvert) decor?.Ouvrir((int)e.Valeur, Time.timeAsDouble);
             RetoursVisuels?.Recevoir(evenements, Time.timeAsDouble, Vue != null ? Vue.Paliers.Count : 1, Nageurs != null ? Nageurs.CentreDuPremier : null);
             JoueurDeSons?.Recevoir(evenements, Time.timeAsDouble);
+            if (VibrationsPermises()) Vibreur.Vibrer(Vibrations.DuLot(evenements));
         }
 
         /// Pour les tests et les captures : une taille de cadre en pixels d'écran, à la place

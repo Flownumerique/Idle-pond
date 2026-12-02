@@ -70,6 +70,7 @@ namespace IdlePond.Jeu.UI
         readonly System.Func<string, int, UnityEngine.Sprite> imageDeFaune;
         readonly VisualElement tribus;
         readonly VisualElement faune;
+        readonly JournalDuRecit recit;
         string signatureDesTribus;
         string signatureDeLaFaune;
         readonly Label compteDesReliques;
@@ -94,6 +95,8 @@ namespace IdlePond.Jeu.UI
             this.portraitDe = portraitDe;
             this.imageDeFaune = imageDeFaune;
 
+            // Le journal qui raconte, d'abord (2026-12-01) ; puis ce que la Bibliothèque inventorie.
+            recit = new JournalDuRecit(racine);
             racine.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_TRIBUS));
             tribus = Elements.Conteneur("liste bibliotheque-tribus");
             racine.Add(tribus);
@@ -154,6 +157,7 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             dernier = etat;
+            recit.Rafraichir(etat);
             RafraichirLesTribus(etat);
             RafraichirLaFaune(etat);
             RafraichirLesReliques(etat);

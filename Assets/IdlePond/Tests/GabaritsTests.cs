@@ -114,7 +114,7 @@ namespace IdlePond.Tests
         [Test, Description("chaque assise dessinée a sa marque et sa courbe de lumière")]
         public void Chaque_assise_dessinee_a_sa_marque_et_sa_lumiere()
         {
-            Assert.That(RegistreDArt.ASSISES_DESSINEES, Is.EqualTo(new[] { "noue", "gour" }));
+            Assert.That(RegistreDArt.ASSISES_DESSINEES, Is.EqualTo(new[] { "noue", "gour", "aven", "fosse", "faille" }));
             foreach (var assise in RegistreDArt.ASSISES_DESSINEES)
             {
                 Assert.That(RegistreDArt.MarqueDe(assise), Is.Not.Null, assise);

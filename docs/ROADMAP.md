@@ -1,6 +1,6 @@
 # IdlePond — la roadmap
 
-**Tenue à jour le** : 2026-11-29
+**Tenue à jour le** : 2026-12-01
 **Objet** : ce qui reste à faire, dans l'ordre, et pourquoi cet ordre.
 **Ce document churne.** Le Codex ne bouge presque jamais ; celui-ci bouge à chaque
 chantier fini. Ne jamais y écrire de définition — elle irait dans `CODEX.md`.
@@ -17,10 +17,10 @@ téléphone en portrait — barre, mare au centre, dock, tiroirs — et tient en
 
 | | Livré | Sur le papier |
 |---|---|---|
-| Assises | 2 (la Noue, le Gour) | 6 |
-| Paliers | 18 | 62 |
-| Espèces | 6 | 21 |
-| Succès | 54 | — |
+| Assises | 6 (la Noue, le Gour, l’Aven, la Fosse, la Faille, la Saumure) | 6 |
+| Paliers | 62 | 62 |
+| Espèces | 21 | 21 |
+| Succès | 118 | — |
 | Axes permanents | améliorations de renaissance (dont le séjour), densité, succès, arbre de technique (5 branches sur 6 actives) | la branche Construction |
 | Achats d'une vie | creuser, convaincre, monter, grandir, bonus de lieu, techniques au mana | — |
 | Gestes | toucher la mare (le héros prend ; dix touchers par seconde au plus) | — |
@@ -328,7 +328,20 @@ quitté l'onglet « Débloquer ».
 `2026-10-07-assise-ii-le-gour-design.md`) : nom, quatre espèces (épinoche, chabot,
 lamproie, ombre), la marque des membranes, son décor, ses succès. **Elle l'a été en
 dérogation à la règle d'engagement** : la Noue n'avait été mesurée qu'au simulateur.
-Mesurer la Noue et le Gour en vraie partie est donc la condition de l'assise III.
+
+**L'assise III, l'Aven, est livrée le 2026-12-01** (spec `2026-12-01-assise-iii-l-aven-design.md`),
+dans la même dérogation, à la demande de l'auteur : douze paliers (30 en tout), quatre tribus
+(néonelle, archer, hachette, torpillon), quatre bonus de lieu, trois reliques, dix-sept succès, la
+marque de la luminescence, une ambiance sonore, ses comportements à l'écran. **La dérivation des
+quatre tribus est provisoire** (Codex §2, « Les quatre tribus de l'Aven à l'écran ») : noms de
+tribu et de représentant, couleurs, comportements, textes, dessins — à valider par l'auteur.
+**Écrit hors de l'éditeur** : le noyau, la parité (régénérée et consignée), les tribus, les
+palettes et le générateur de sprites passent sous .NET (605 tests) ; rien n'a été vu dans Unity.
+**Les lieux IV à VI — la Fosse, la Faille, la Saumure — sont livrés le 2026-12-01** (spec
+`2026-12-01-lieux-iv-a-vi-design.md`), à la demande de l'auteur, dans la même dérogation : tout le
+monde est jouable, 62 paliers, 21 tribus. Noms des lieux fixés ; tribus, textes, dessins, réactions
+et marques PROVISOIRES. Le contenu du jeu est complet ; ce qui manque est la fin (BACKEND lot 5 : la
+pierre, les actes VII à IX), les égarés (lot 4), et une vraie partie.
 
 **Ce qui est déjà prêt.** Les six assises **existent dans la donnée**, avec leur géométrie
 complète : `6 / 12 / 12 / 12 / 12 / 8 = 62 paliers` — la seule répartition à 62 paliers
@@ -337,17 +350,18 @@ et l'interface (un groupe par lieu livré) suivent `PALIERS_LIVRES` sans changem
 
 **Ce qui manque vraiment** :
 
-- **Les noms** des assises III à VI, par la charte phonétique du Codex §6 (de plus en plus
-  sombre). `[P] P3` reste ouvert pour elles.
+- ~~**Les noms** des assises IV à VI~~ — fixés le 2026-12-01 : la Fosse, la Faille, la Saumure.
 - ~~**La typologie du mana**~~ — **dans le code depuis le 2026-11-27** : `Assise.TypeMana` vaut
   `seve`, `courant`, `eclat`, `gel`, `braise`, `sel` (Codex v1.3, §2 « Les six magies »).
-- **Quinze espèces** (21 moins les 6 livrées), retenues au Codex v1.3 sous noms provisoires,
-  et leurs succès ; les marques luminescence, minéralisation, épaississement (GDD §15.1).
+- ~~**Onze espèces**~~ — livrées le 2026-12-01, avec leurs succès et les marques de
+  minéralisation et d'épaississement ; leur dérivation à l'écran reste à valider.
+- **Les égarés** des lieux IV et V (BACKEND lot 4) : des espèces qui coûtent et produisent presque
+  rien, avec leurs textes. Pas faits.
 
 **La règle d'engagement** : « *aucune assise n'est produite avant que la précédente ait
 été mesurée* » (§12). Assise par assise, jamais en bloc.
 
-**Dépend de** : la mesure du Gour, et pour l'équilibrage, du chantier 3.
+**Dépend de** : la mesure de l'Aven, et pour l'équilibrage, du chantier 3.
 
 ---
 
@@ -373,13 +387,14 @@ Hors économie et hors contenu des lieux. Elles peuvent avancer en parallèle de
 | Fonctionnalité | Ce que c'est | Dépend de |
 |---|---|---|
 | **Expéditions** (décidé 2026-11-18) | Faites sur la branche `expeditions` (2026-11-28), reliques et exploits compris : une tribu convaincue part pour un lieu ouvert, rapporte du mana et peut-être une relique ; le simulateur les joue, mesure au Finding 13. Valeurs [P] à régler avec l'auteur, tableau en main | Le récit dans l'état ; la règle d'absence (chantier 2) |
-| **Le récit dans l'état** (BACKEND lot 3) | Les chapitres, le relais qui ouvre `Dialogue`, la pierre trouvée, l'esprit venu ; le journal qui raconte, séparé de la bibliothèque qui inventorie | — |
+| **Le récit dans l'état** (BACKEND lot 3) | **Commencé le 2026-12-01** (spec `2026-12-01-le-recit-dans-l-etat-design.md`) : décision D4, les chapitres tombent sur des moments de jeu, pas un par renaissance. Un registre (`Chapitres`, neuf chapitres des actes I à III), relu en fin de pas comme les succès (`Recit.Verifier`), consigné dans l'état permanent avec sa voix figée, sauvegardé ; chaque chapitre s'annonce d'une ligne, et le **journal qui raconte** ouvre le tiroir de la Bibliothèque (« Ce qui s'est passé »). Textes et seuils PROVISOIRES, à valider. Aucun effet sur l'économie : la parité ne bouge pas. **Reste** : les actes IV à IX (ils attendent les égarés, les lieux profonds, la pierre), et les événements qui ne se déduisent pas — le relais qui ouvre `Dialogue`, la pierre trouvée, l'esprit venu | — |
 | **La bibliothèque / le bestiaire** | **Fait le 2026-11-24** pour les six tribus (silhouette puis fiche, représentant, texte) et le détail des succès. Reste : la faune d'ambiance rencontrée, les textes des égarés, le second bestiaire (ce qu'il libère, GDD §6.8) | Le récit dans l'état ; la faune d'ambiance |
 | **La fin** (BACKEND lot 5, D3 et D6) | La pierre : offrandes de mana jusqu'à la contenance, qui font avancer les actes VII à IX ; décider l'après-acte IX | Le lieu VI |
 | **Les saisons cosmétiques** (décidé 2026-11-18) | **Fait le 2026-11-24** (`Saisons.cs`) : selon le mois de l'appareil, le frai au printemps (grappes d'œufs au pied des herbes), la crue à l'automne (feuilles mortes que le courant emporte), le gel l'hiver (glace sur la surface, ni libellules ni grenouilles) ; rien à gagner ni à rater | — |
 | **Une mare qui change à chaque renaissance** | **Fait le 2026-11-24** pour la faune et les particules (jardins de la Sève, libellules, hydres, étincelles de Sève). Reste, si on le veut : la lumière, la végétation du Gour | Le chantier 0 |
 | **Les retours visuels et le son** | **Retours visuels faits le 2026-11-24** (`Gerbes.cs`, `RetoursVisuels.cs`) : la roche qui cède au creusement, la couronne d'or d'un seuil, l'éclair d'une tribu ralliée, la vase qui monte quand l'eau se trouble ; les chiffres du toucher s'envolaient déjà. **Le son, fait le 2026-11-29** (spec `2026-11-29-le-son-design.md`) : une ambiance en boucle par lieu jouable (la Noue : eau calme, bulles, grenouilles, nappe en quinte ; le Gour : courant, gouttes en écho, nappe froide), croisée en 2 s à la percée et à la renaissance ; sept effets (toucher à hauteur variable, roche, percée, seuil, ralliement, trouble, renaissance), plafonnés (`Sons`, `Limiteur`, `JoueurDeSons`). Les `.wav` sont **provisoires**, fabriqués par `Synthe` (« IdlePond ▸ Générer les sons provisoires ») : un vrai son prend la place d'un fichier au même nom. **Reste** : les vrais sons, à l'oreille sur téléphone ; les sons de l'interface (à décider) ; les ambiances des lieux III à VI | — |
-| **Le confort d'application** (BACKEND lot 6) | Export et import de la save, copie tournante, notifications locales qui ne punissent pas l'absence, rapport de retour détaillé (le séjour rapporté et la jauge des tranches d’absence sont faits le 2026-11-27 ; reste le détail par tribu, nœud « Ce qui s’est passé pendant », qui n’ouvre encore rien) | — |
+| **Le confort d'application** (BACKEND lot 6) | **Fait le 2026-11-30 : la copie tournante et l'export / import.** Toutes les heures de jeu au plus, l'ancienne sauvegarde devient `idlepond.secours-0.json` (trois copies, la plus vieille part) ; une save absente ou illisible est reprise du `.tmp` resté complet, puis de la copie la plus récente qui se lit, et une annonce le dit (`Persistance.Charger`, `RepriseDe`). Réglages ▸ Jeu, sous Effacer : « Emporter ta partie » copie un code d'une ligne (`IDLEPOND1:` puis le fichier en base64) et le montre dans un champ ; « Reprendre une partie » colle un code, confirmé en deux touchers, avec copie `idlepond.avant-import-…` de la partie remplacée ; l'absence repart de l'import. **Écrit hors de l'éditeur** : la persistance et la partie passent leurs tests sous .NET (13 nouveaux) ; le menu, le champ de saisie (premier `TextField` de l'écran) et le presse-papiers n'ont pas été vus dans Unity — à lancer (`outils/unity.sh tests`), puis à l'œil et au doigt, sur téléphone surtout : dans un navigateur, `GUIUtility.systemCopyBuffer` n'atteint pas toujours le presse-papiers, d'où le champ. **Le rapport de retour détaillé est fait le 2026-12-01** : avec le dernier nœud d'Entretien, « Ce qui s'est passé pendant », la carte de retour gagne « Ce qui a bougé » — les creux ouverts, les tribus ralliées, les crans par tribu, les croissances du héros, les bonus et les nœuds appris pendant l'absence, lus sur les deux états (`MouvementsDeLAbsence`, `Format.LignesDeLAbsence`) ; « Rien d'autre n'a bougé » sinon. Pas vu dans Unity. **Reste** : les notifications locales qui ne punissent pas l'absence | — |
+| **Le menu pause et ses réglages** | **Fait le 2026-12-01** (spec `2026-12-01-menu-pause-et-reglages-design.md`) : la roue, Échap et le bouton Retour ouvrent une pause où la mare continue — reprendre, réglages, écran d'accueil, quitter, et trois bascules en un geste (son, économie d'énergie, vibrations). Réglages ajoutés : vibrations, économie d'énergie (30 images, 15 au repos), écran toujours allumé, confirmer la renaissance, raccourcis clavier (Entrée, Échap, Espace, 1 à 5). **Écrit hors de l'éditeur** : les parties pures passent sous .NET, le reste compile contre les assemblys d'Unity 2021.3 (NuGet `UnityEngine.Modules`) ; rien n'a été vu dans Unity ni sur un téléphone | — |
 | **La monétisation** | Modèle à choisir (premium, cosmétique F2P, épisodique) ; jamais de puissance ; une seule exception décidée le 2026-11-19, la pub contre avance rapide, plafonnée et obtenable sans pub — à redéfinir avec la règle d'absence. Le GDD §17 n'est pas encore amendé | La durée totale (chantier 2), une vraie partie (chantier 1) |
 
 ---

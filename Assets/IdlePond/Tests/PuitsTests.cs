@@ -121,12 +121,9 @@ namespace IdlePond.Tests
         public void Une_lumiere_par_nappe()
         {
             var tous = Enumerable.Range(0, Assises.PALIERS_LIVRES);
-            var gour = Assises.Toutes.First(a => a.Id == "gour");
-            Assert.That(RegistreDArt.NappesDeLumiere(tous), Is.EqualTo(new[]
-            {
-                (0, gour.IndexPremierPalier - 1),
-                (gour.IndexPremierPalier, Assises.PALIERS_LIVRES - 1),
-            }));
+            // Une nappe par lieu livré : la lumière se coupe à chaque cassure.
+            Assert.That(RegistreDArt.NappesDeLumiere(tous), Is.EqualTo(Assises.Toutes.Take(Assises.ASSISES_LIVREES)
+                .Select(a => (a.IndexPremierPalier, a.IndexPremierPalier + a.NombreDePaliers - 1)).ToArray()));
             Assert.That(RegistreDArt.NappesDeLumiere(Enumerable.Range(0, 4)), Is.EqualTo(new[] { (0, 3) }));
             Assert.That(RegistreDArt.NappesDeLumiere(new[] { 0, 1, 3 }), Is.EqualTo(new[] { (0, 1), (3, 3) }), "des paliers qui ne se suivent pas");
             Assert.That(RegistreDArt.NappesDeLumiere(new int[0]), Is.Empty);
@@ -158,7 +155,7 @@ namespace IdlePond.Tests
                 Assert.That(decor.Berge, Is.False);
             }
             // Les lueurs de l'Aven, sous le Gour, sont violettes : l'Éclat.
-            Assert.That(Lieux.CouleurDeLaMagie("assise-3"), Is.EqualTo(0xC080FF));
+            Assert.That(Lieux.CouleurDeLaMagie("aven"), Is.EqualTo(0xC080FF));
         }
     }
 }

@@ -1334,8 +1334,30 @@
     margin-bottom: 8px;
 }
 
-.reglages-note {
-    margin-bottom: 12px;
+/* Le code d'une partie (lot 6) : un champ d'une ligne, à la manière des cartes du tiroir. */
+.code-champ {
+    margin: 18px 0 0 0;
+}
+
+.code-champ > .unity-base-text-field__input {
+    min-height: var(--h-bouton);
+    padding: 0 22px;
+    border-width: 1px;
+    border-radius: 20px;
+    border-color: var(--couleur-clair);
+    background-color: var(--couleur-surface);
+    color: var(--couleur-jour);
+    font-size: var(--t-sm);
+    -unity-font: url("../Polices/Nunito-Regular.ttf");
+    -unity-text-align: middle-left;
+}
+
+.code-champ:focus > .unity-base-text-field__input {
+    border-color: var(--couleur-mana);
+}
+
+.code-refus {
+    color: var(--couleur-alerte);
 }
 
 .reglages-ligne {
@@ -1576,8 +1598,71 @@
 .accueil-ouvert .lieu,
 .accueil-ouvert .creuser,
 .accueil-ouvert .retour,
-.accueil-ouvert .annonces {
+.accueil-ouvert .annonces,
+.pause-ouverte .barre,
+.pause-ouverte .dock,
+.pause-ouverte .lieu,
+.pause-ouverte .creuser,
+.pause-ouverte .retour,
+.pause-ouverte .annonces {
     opacity: 0;
+}
+
+/* ─── Le menu pause (2026-12-01) : la couche de l'accueil, un titre plus court ─────── */
+
+.pause .accueil-sous-titre {
+    margin-bottom: 48px;
+}
+
+.pause-titre {
+    font-size: 110px;
+    color: var(--couleur-mana);
+    letter-spacing: 4px;
+    -unity-text-align: middle-center;
+}
+
+.pause.accueil {
+    transition-duration: 0.25s;
+}
+
+.pause-rapides {
+    margin-top: 36px;
+    padding: 26px 32px;
+}
+
+.pause-puces {
+    margin-top: 14px;
+    margin-bottom: 0;
+    flex-wrap: wrap;
+}
+
+.paysage .pause-titre {
+    font-size: 80px;
+}
+
+.paysage .pause .accueil-sous-titre {
+    margin-bottom: 24px;
+}
+
+/* Les raccourcis du clavier, dans les réglages : une ligne par touche. */
+.raccourcis-liste {
+    padding: 4px 0 26px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--couleur-bord);
+}
+
+.raccourci {
+    padding: 8px 0;
+}
+
+.raccourci > .touche {
+    padding: 2px 14px;
+    border-radius: 10px;
+    background-color: var(--couleur-surface);
+}
+
+.raccourcis-liste.eteinte {
+    opacity: 0.4;
 }
 
 .mouvement-reduit .barre,
@@ -1599,6 +1684,30 @@
 
 .retour-detail {
     margin-top: 10px;
+}
+
+/* Le journal qui raconte (2026-12-01) : un chapitre par carte, le nom de l acte au-dessus. */
+.journal-chapitre {
+    padding: 24px 30px;
+    margin-bottom: 14px;
+}
+
+.journal-acte {
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.journal-texte {
+    margin-top: 8px;
+    white-space: normal;
+}
+
+/* Ce qui a bouge : un titre qui separe ce que le peuple a fait seul de ce qu on a gagne. */
+.retour-bouge-titre {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top-width: 1px;
+    border-top-color: var(--couleur-bord);
 }
 
 /* Les tranches de l absence : larges comme leur duree, plus pales a mesure qu elles comptent moins. */

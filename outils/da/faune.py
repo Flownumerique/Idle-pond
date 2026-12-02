@@ -36,6 +36,8 @@ COULEURS = {
     "u": "#FFF0C0", "U": "#F6C840",
     "l": "#E07040", "L": "#F6C840", "d": "#8A4A20",
     "f": "#F4A8C8", "F": "#FFD0E4", "c": "#FFE070", "s": "#3FA060", "S": "#5CC070",
+    # la luciole d'eau de l'Aven (2026-12-01, provisoire) : coque d'indigo, halo d'Éclat, cœur blanc
+    "q": "#6A58C8", "Q": "#E0C0FF", "x": "#FFFFFF",
 }
 
 # Les dessins : regard à droite, une rangée par ligne, du haut vers le bas ; « . » est vide.
@@ -194,6 +196,17 @@ DESSINS = {
             ".M.M.M.",
             "M...M..",
             ".M...M.",
+        ],
+    ],
+    # La luciole d'eau de l'Aven (2026-12-01, provisoire) : pour la fiche de la bibliothèque ;
+    # dans la mare, ce sont les grains d'éclat qui flottent dans le décor de l'Aven.
+    "luciole": [
+        [
+            "..QxQ..",
+            ".QqqqQ.",
+            "QqqxqqQ",
+            ".QqqqQ.",
+            "..Q.Q..",
         ],
     ],
     # Le gel : une tuile de glace sur la surface (48 px, elle se répète), avec ses fêlures.

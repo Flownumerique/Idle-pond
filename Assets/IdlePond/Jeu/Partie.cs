@@ -41,6 +41,8 @@ namespace IdlePond.Jeu
     ///   SecondesDeSejour   — le séjour que l'absence a rapporté : dégressif (2026-11-27,
     ///                        `Reducteur.SejourDUneAbsence`), ½ puis ¼ puis 1/10.
     ///   PlafondSecondes    — le plafond hors ligne au départ : la jauge des tranches s'y arrête.
+    ///   Mouvements         — ce que le peuple a fait seul, avec « Ce qui s'est passé pendant »
+    ///                        (2026-12-01) ; null sans ce nœud.
     /// </summary>
     public sealed record RapportDeRetour(
         double SecondesAbsentes,
@@ -54,7 +56,8 @@ namespace IdlePond.Jeu
         double SecondesDeSejour = 0,
         double PlafondSecondes = 0,
         IReadOnlyList<RetourDExpedition> Expeditions = null,
-        IReadOnlyList<string> Exploits = null)
+        IReadOnlyList<string> Exploits = null,
+        MouvementsDeLAbsence Mouvements = null)
     {
         /// Les tribus rentrées d'expédition pendant l'absence. Jamais null.
         public IReadOnlyList<RetourDExpedition> Expeditions { get; init; } = Expeditions ?? new RetourDExpedition[0];
@@ -87,7 +90,11 @@ namespace IdlePond.Jeu
                 SecondesDeSejour: Reducteur.SejourDUneAbsence(secondesCreditees),
                 PlafondSecondes: HorsLigne.CapHorsLigneCourantHeures(avant) * 3600,
                 Expeditions: expeditions,
-                Exploits: exploits);
+                Exploits: exploits,
+                // Le nœud appris pendant cette absence compte déjà : on sait ce qu'on a appris.
+                Mouvements: Automatismes.Capacites(apres).Contains(CapaciteId.RapportDeRetour)
+                    ? MouvementsDeLAbsence.Entre(avant, apres)
+                    : null);
         }
     }
 
@@ -181,6 +188,15 @@ namespace IdlePond.Jeu
         /// Les expéditions s'ouvrent (une seule fois : le déblocage est permanent). Sans charge utile.
         public const string ANNONCE_DES_EXPEDITIONS = "expeditions-ouvertes";
 
+        /// La sauvegarde ne se lisait pas, la partie a été reprise d'une copie (lot 6). Sans charge utile.
+        public const string ANNONCE_DE_SECOURS = "partie-reprise-du-secours";
+
+        /// Un chapitre du récit vient de s'ouvrir (2026-12-01) : son identifiant.
+        public const string ANNONCE_DE_CHAPITRE = "chapitre:";
+
+        /// La partie vient d'un code collé dans les réglages (lot 6). Sans charge utile.
+        public const string ANNONCE_D_IMPORT = "partie-reprise-du-code";
+
         static string AnnonceDeRetour(RetourDExpedition retour) =>
             ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique;
 
@@ -197,6 +213,11 @@ namespace IdlePond.Jeu
                     if (Economie.EstUnePercee(palier)) aAnnoncer.Add(ANNONCE_DE_LIEU + Assises.DuPalier(palier).Id);
             if (!Expeditions.Debloquees(avant) && Expeditions.Debloquees(apres))
                 aAnnoncer.Add(ANNONCE_DES_EXPEDITIONS);
+            // Les chapitres qui viennent de s'ouvrir, dans l'ordre du récit (2026-12-01).
+            if (!ReferenceEquals(avant.Permanent.Chapitres, apres.Permanent.Chapitres))
+                foreach (var chapitre in Chapitres.Tous)
+                    if (apres.Permanent.Chapitres.ContainsKey(chapitre.Id) && !avant.Permanent.Chapitres.ContainsKey(chapitre.Id))
+                        aAnnoncer.Add(ANNONCE_DE_CHAPITRE + chapitre.Id);
         }
 
         void Signaler(EtatJeu avant, EtatJeu apres, bool automatique = false)
@@ -224,6 +245,7 @@ namespace IdlePond.Jeu
             var chargement = Persistance.Charger(dossier, horloge);
             var partie = new Partie(horloge, chargement.Etat, chargement.DernierInstantMs);
             partie.Reprendre();
+            if (chargement.RepriseDe != null) partie.aAnnoncer.Add(ANNONCE_DE_SECOURS);
             return partie;
         }
 
@@ -399,6 +421,33 @@ namespace IdlePond.Jeu
             Remplacer(NouvelEtat(horloge));
             Sauvegarder(dossier);
             return copie;
+        }
+
+        /// La partie en un code à copier (`Persistance.Exporter`).
+        public string Exporter() => Persistance.Exporter(Etat, horloge.MaintenantMs());
+
+        /// <summary>
+        /// Reprendre la partie d'un code collé. Un code refusé ne touche à rien. Accepté, il
+        /// suit le chemin de `Reinitialiser` : l'état courant est écrit puis copié à part
+        /// (`idlepond.avant-import-…`), la partie du code le remplace et s'écrit aussitôt.
+        ///
+        /// L'absence ne court qu'à partir de maintenant : le temps écoulé depuis la création
+        /// du code n'est pas crédité. Sinon, garder un vieux code et le recoller vaudrait une
+        /// absence à volonté.
+        /// </summary>
+        public Import Importer(string code, string dossier)
+        {
+            var import = Persistance.Importer(code, horloge);
+            if (!import.Reussi) return import;
+            Sauvegarder(dossier);
+            Persistance.CopierAvantImport(dossier, horloge.MaintenantMs());
+            aAnnoncer.Clear();
+            Retour = null;
+            Rapport = null;
+            Remplacer(import.Etat);
+            aAnnoncer.Add(ANNONCE_D_IMPORT);
+            Sauvegarder(dossier);
+            return import;
         }
 
         public void OublierAnnonce(string id) => aAnnoncer.RemoveAll(autre => autre == id);

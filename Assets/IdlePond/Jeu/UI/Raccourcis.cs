@@ -1,0 +1,55 @@
+using System.Collections.Generic;
+using E = IdlePond.Noyau.Donnees.Textes.Ecran;
+
+namespace IdlePond.Jeu.UI
+{
+    /// Ce qu'une touche fait (2026-12-01). Les tiroirs suivent l'ordre du dock.
+    public enum Geste { Continuer, Pause, Creuser, Toi, Especes, Debloquer, Oeuf, Bibliotheque }
+
+    /// Ce que fait Échap — ou le bouton Retour d'Android, qu'Unity lit comme Échap.
+    public enum Recul { Rien, FermerLeTiroir, RevenirALaPause, FermerLaPause, OuvrirLaPause }
+
+    /// <summary>
+    /// IdlePond — le clavier et le bouton Retour (2026-12-01). PUR : la racine lit les
+    /// touches et demande ici ce qu'elles valent ; tout ce qui se décide se teste sans Unity.
+    ///
+    /// Échap recule d'un cran, toujours dans le même ordre : un tiroir ouvert se ferme (les
+    /// réglages ouverts depuis la pause rendent la pause), la pause se ferme, et sinon la
+    /// pause s'ouvre. Sous l'écran d'accueil, il ne fait rien : l'accueil n'a pas d'« avant ».
+    /// Échap répond même raccourcis coupés — sur Android, c'est le bouton Retour.
+    ///
+    /// Les autres touches ne jouent que dans la mare : ni sous l'accueil, ni sous la pause,
+    /// où une touche tapée par mégarde creuserait en aveugle.
+    /// </summary>
+    public static class Raccourcis
+    {
+        /// La touche, telle que l'écran l'écrit, et ce qu'elle fait. L'ordre est celui de la
+        /// liste dans les réglages.
+        public static readonly IReadOnlyList<(Geste Geste, string Touche, string Libelle)> Tous = new[]
+        {
+            (Geste.Continuer, E.TOUCHE_ENTREE, E.RACCOURCI_CONTINUER),
+            (Geste.Pause, E.TOUCHE_ECHAP, E.RACCOURCI_PAUSE),
+            (Geste.Creuser, E.TOUCHE_ESPACE, E.RACCOURCI_CREUSER),
+            (Geste.Toi, "1", E.DOCK_TOI),
+            (Geste.Especes, "2", E.DOCK_ESPECES),
+            (Geste.Debloquer, "3", E.DEBLOQUER),
+            (Geste.Oeuf, "4", E.DOCK_OEUF),
+            (Geste.Bibliotheque, "5", E.DOCK_JOURNAL),
+        };
+
+        public static Recul Echap(bool accueilOuvert, bool pauseOuverte, bool tiroirOuvert, bool reglagesDepuisLaPause)
+        {
+            if (tiroirOuvert) return reglagesDepuisLaPause ? Recul.RevenirALaPause : Recul.FermerLeTiroir;
+            if (accueilOuvert) return Recul.Rien;
+            return pauseOuverte ? Recul.FermerLaPause : Recul.OuvrirLaPause;
+        }
+
+        /// Entrée continue depuis l'écran d'accueil — sauf si un tiroir (les réglages) le recouvre.
+        public static bool ContinuerPermis(Reglages r, bool accueilOuvert, bool tiroirOuvert) =>
+            r.Raccourcis && accueilOuvert && !tiroirOuvert;
+
+        /// Une touche autre qu'Échap et Entrée compte-t-elle maintenant ?
+        public static bool Permis(Reglages r, bool accueilOuvert, bool pauseOuverte) =>
+            r.Raccourcis && !accueilOuvert && !pauseOuverte;
+    }
+}

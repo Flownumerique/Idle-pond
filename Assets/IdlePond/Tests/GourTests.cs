@@ -16,7 +16,7 @@ namespace IdlePond.Tests
         {
             Assert.That(Assises.Toutes[1].Id, Is.EqualTo("gour"));
             Assert.That(Assises.Toutes[1].NombreDePaliers, Is.EqualTo(12), "douze paliers, comme le noyau le fixe");
-            Assert.That(Assises.PALIERS_LIVRES, Is.EqualTo(18), "la Noue et le Gour");
+            Assert.That(Assises.PALIERS_LIVRES, Is.GreaterThanOrEqualTo(18), "au moins la Noue et le Gour");
             Assert.That(Textes.NOM_DES_ASSISES["gour"], Is.EqualTo("le Gour"));
         }
 

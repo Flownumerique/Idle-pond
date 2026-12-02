@@ -40,6 +40,9 @@ namespace IdlePond.Jeu
         /// Vrai tant qu'aucun pas n'a eu lieu depuis la dernière écriture : évite d'écrire
         /// deux fois de suite (pause puis sortie) la même partie.
         bool sauvegardeAJour;
+        /// Le repos du joueur, pour l'économie d'énergie (2026-12-01).
+        readonly Energie energie = new Energie();
+        Vector3 derniereSouris;
 
         /// <summary>
         /// La partie courante, créée au besoin. Un seul chemin de création pour toute la
@@ -99,6 +102,23 @@ namespace IdlePond.Jeu
             depuisLaSauvegarde += dt;
             if (depuisLaSauvegarde >= PERIODE_DE_SAUVEGARDE_S) Sauvegarder();
             Proteger(() => reglages.Avancer(dt));
+            Proteger(() => SuivreLeRepos(dt));
+        }
+
+        /// <summary>
+        /// En économie d'énergie, la cadence tombe quand personne ne joue, et remonte au premier
+        /// geste : un toucher, un clic, une touche, la molette ou la souris qui bouge. Sans
+        /// économie, `ImagesVisees` rend la cadence du réglage, que rien ici ne change.
+        /// </summary>
+        void SuivreLeRepos(double dt)
+        {
+            var souris = Input.mousePosition;
+            var geste = Input.touchCount > 0 || Input.anyKey || Input.mouseScrollDelta.sqrMagnitude > 0
+                        || (souris - derniereSouris).sqrMagnitude > 1f;
+            derniereSouris = souris;
+            energie.Avancer(dt, geste);
+            AffichageDeLApplication.PoserLaCadence(
+                Energie.ImagesVisees(reglages.Courants, AffichageDeLApplication.Mobile, energie.AuRepos));
         }
 
         /// <summary>

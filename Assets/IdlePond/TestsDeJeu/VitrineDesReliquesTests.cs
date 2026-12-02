@@ -71,14 +71,14 @@ namespace IdlePond.TestsDeJeu
         }
 
         [UnityTest]
-        public IEnumerator Sans_relique_six_niches_sombres_et_zero_sur_six()
+        public IEnumerator Sans_relique_toutes_les_niches_sombres_et_zero()
         {
             yield return OuvrirLeJournal(LaNoue());
 
             var niches = arbre.Query(className: "niche").ToList();
-            Assert.That(niches.Count, Is.EqualTo(6));
+            Assert.That(niches.Count, Is.EqualTo(Noyau.Donnees.Reliques.Toutes.Count), "trois par lieu livré");
             Assert.That(niches.All(n => n.ClassListContains("manquante") && !n.ClassListContains("trouvee")), Is.True);
-            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo("0 / 6"));
+            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo("0 / " + Noyau.Donnees.Reliques.Toutes.Count));
             Assert.That(Visible(arbre.Q("vitrine-fiche")), Is.False);
         }
 
@@ -91,7 +91,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(niche.ClassListContains("trouvee"), Is.True);
             Assert.That(niche.ClassListContains("manquante"), Is.False);
             Assert.That(arbre.Q("niche-relique-noue-2").ClassListContains("manquante"), Is.True);
-            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo("1 / 6"));
+            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo("1 / " + Noyau.Donnees.Reliques.Toutes.Count));
         }
 
         [UnityTest]

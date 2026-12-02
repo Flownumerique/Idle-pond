@@ -98,7 +98,13 @@ namespace IdlePond.Tests
         [Test, Description("la faune : chaque bête a son nom, sa description et un portrait dessiné")]
         public void Chaque_bete_a_son_texte_et_son_portrait()
         {
-            var tout = Bibliotheque.Faune(EtatDeTravail.Creer() with { LimiteDeContenu = 18 });
+            // Tous les lieux livrés atteints : toute la faune se liste.
+            var etat = EtatDeTravail.Creer();
+            var tout = Bibliotheque.Faune(etat with
+            {
+                LimiteDeContenu = Assises.PALIERS_LIVRES,
+                Permanent = etat.Permanent with { ProfondeurMaxAtteinte = Assises.PALIERS_LIVRES },
+            });
             Assert.That(tout.Select(f => f.Id), Is.EquivalentTo(Textes.TEXTES_DE_LA_FAUNE.Select(f => f.Id)));
             foreach (var bete in tout)
             {

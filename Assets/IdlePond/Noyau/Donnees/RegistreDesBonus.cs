@@ -20,7 +20,7 @@ namespace IdlePond.Noyau.Donnees
     /// ce fichier. Ils n'ont été mesurés ni au simulateur ni en vraie partie : le simulateur
     /// n'achète aucun bonus, et les références de parité ne les voient donc pas.
     ///
-    /// Seuls les deux lieux livrés en portent. Un lieu suivant en recevra quand il sera
+    /// Seuls les lieux livrés en portent. Un lieu suivant en recevra quand il sera
     /// nommé (Codex §6).
     /// </summary>
     public static class RegistreDesBonus
@@ -38,6 +38,28 @@ namespace IdlePond.Noyau.Donnees
             new Bonus("gour-courant", "gour", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 10),
             new Bonus("gour-abris", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 11),
             new Bonus("gour-vasques", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 13),
+
+            /* — L'Aven : douze paliers, la néonelle, l'archer, la hachette, le torpillon (2026-12-01).
+               Le même gabarit que le Gour, décalé de son premier palier (18). ———————— */
+            new Bonus("aven-veines", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 20),
+            new Bonus("aven-eclat", "aven", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 22),
+            new Bonus("aven-recif", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 23),
+            new Bonus("aven-fossiles", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 25),
+
+            /* — La Fosse, la Faille, la Saumure (2026-12-01) : le même gabarit, décalé du premier
+               palier de chaque lieu (30, 42, 54). ——————————————————————————————————————— */
+            new Bonus("fosse-glace-friable", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 32),
+            new Bonus("fosse-gel", "fosse", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 34),
+            new Bonus("fosse-cites", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 35),
+            new Bonus("fosse-silence", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 37),
+            new Bonus("faille-basalte", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 44),
+            new Bonus("faille-braise", "faille", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 46),
+            new Bonus("faille-forges", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 47),
+            new Bonus("faille-coulees", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 49),
+            new Bonus("saumure-sel-tendre", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 56),
+            new Bonus("saumure-sel", "saumure", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 58),
+            new Bonus("saumure-ruines", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 59),
+            new Bonus("saumure-memoire", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 61),
 
             /* — Les techniques : partout ——————————————————————————————————————————— */
             new Bonus("technique-pelle", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.05, 10, 2, 2),

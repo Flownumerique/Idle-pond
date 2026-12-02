@@ -470,6 +470,51 @@ la durée reste celle de τ. Le profil de mesure part plus tard dans la vie, don
 
 ---
 
+## Finding 14 — trois lieux livrés : ce que l'Aven change, mesuré (2026-12-01)
+
+Les six mesures à la demande relancées après la livraison de l'Aven (30 paliers livrés, 10 tribus,
+86 rangs de bonus, 9 reliques), graine 7, sous .NET. Rien n'a été réglé : c'est un relevé.
+
+**1. Le contenu livré dure deux fois plus de vies.** Vies au contenu livré (`MesureDeLArbreTests`,
+achat continu) : 3,1 · 3,5 · 3,8 · 4,2 · 4,5 · 4,7 · 4,7 · 4,7 h. Le fond du livré tombe à la **vie
+6** (paliers ouverts 11 / 15 / 19 / 24 / 28 / 30), contre la vie 3 avec 18 paliers (Finding 7 : 10 /
+15 / 18). Six vies font **23,8 h** de jeu actif avant que la descente ne bute sur le fond, contre
+≈ 10 h. Sur le monde entier, rien ne bouge : 92,0 h, 3,1 / 4,5 / 7,1 / 8,9 h aux vies 1, 5, 10, 15,
+fond à la vie 13 (la durée d'une vie est τ, Finding 13).
+
+**2. L'Aven redonne des rangs chers, comme le Finding 7 le prévoyait.** Rangs de bonus tenus à la
+fin des vies (`MesureDesBonusTests`, sur 86) :
+
+| Politique | Vie 1 | Vie 2 | Vie 3 | Vie 4 | Vie 5 | Vie 6 |
+|---|---|---|---|---|---|---|
+| au plus 10 % du mana | 23 | 43 | 58 | 68 | 76 | 84 |
+| dès qu'il est payable | 32 | 54 | 65 | 73 | 82 | 87 |
+
+Avec 18 paliers, tout était tenu dès la quatrième vie ; il faut maintenant la sixième. Les bonus
+de l'Aven, ancrés sur les paliers 20 à 25, restent un choix deux vies de plus. Les durées, elles,
+ne bougent pas (23,8 h sans bonus, 24,1 h en achetant tout) : un palier de plus par vie, comme avant.
+
+**3. L'arbre tombe aux mêmes vies.** Sur le contenu livré (8 vies), les nœuds tombent aux mêmes vies
+qu'avec 18 paliers ; les trois derniers (Galeries connues, Tout le monde suit, Le chemin connu)
+ne tombent toujours pas — ils sont en assise V par construction (§6.1). La vie 3 du monde entier
+se termine désormais dans l'Aven (palier 19), la vie 5 aussi (28).
+
+**4. Entretien et toucher : inchangés.** Mêmes jours qu'au Finding 12 (« Ce qui s'est passé
+pendant » à la vie 8 pour un passage par jour, 10 pour deux, 13 pour quatre ; jamais en quinze vies
+pour un passage par heure, qui ne cumule que 167 h créditées sur 227). Toucher : 92,0 / 74,2 / 62,2 /
+47,1 / 27,3 / 16,1 h de jeu actif de 0 à 10 touchers par seconde, comme au Finding 10.
+
+**5. Expéditions : une relique de plus à prendre, aucune durée qui bouge.** Les jours sont identiques
+avec et sans (τ). Reliques d'expédition rapportées en quinze vies, sur 6 : 3 en présence continue,
+4 aux rythmes horaire, quatre fois et deux fois par jour, 2 une fois par jour (les six heures de
+l'Aven ne rentrent qu'aux passages espacés). Pic et Souffle : à ±0,06 log10.
+
+**Ce que ça ouvre.** Le contenu livré tient maintenant six vies et ≈ 24 h de jeu actif — assez
+pour une vraie partie de plusieurs jours avant le fond (chantier 1). Les bonus redeviennent un
+choix sur deux vies de plus. Rien ne demande de réglage avant d'avoir joué.
+
+---
+
 ## Journal des références de parité
 
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
@@ -494,6 +539,8 @@ régénération n'a lieu que pour un changement voulu, noté ici.
 | 2026-11-27 | Les exploits (spec `2026-11-27-expeditions-et-reliques-design.md`) : toutes les tribus d’un lieu au niveau 100 donnent sa relique | `parties.json` seul. Le simulateur atteint l’exploit de la Noue : ×1,25 sur ses tribus, donc densités ×1,98 sur quinze cycles (`densites[0]` 6,50e177 → 1,29e178). `hors-ligne.json` et les autres sont identiques |
 | 2026-11-27 | L’amélioration des reliques (`amelioration-reliques`, portée `Reliques`) entre en queue du registre des améliorations | `donnees.json` seul : une entrée de plus dans `ameliorations`. `parties.json` et les autres sont identiques (aucune politique du simulateur n’achète la garde) |
 | 2026-11-27 | La relique d’exploit se vérifie aussi au début du pas continu (`Reducteur.TickContinu`) : achevé entre deux pas, un lieu donne sa relique pour tout le pas qui suit, qu’il dure 60 s ou 8 h (revue finale des expéditions, dépendance au pas corrigée) | `parties.json` seul, la simulation de quinze cycles : `manaAmbiant` 2,60228e278 → 2,60248e278 (+7,8·10⁻⁵), aucun autre nombre ne bouge. Le simulateur achève la Noue entre deux pas, sa relique valait jusqu’ici un pas trop tard. `hors-ligne.json` et les autres sont identiques |
+| 2026-12-01 | L'assise III, l'Aven, livrée jouable (spec `2026-12-01-assise-iii-l-aven-design.md`, dérogation à la règle d'engagement comme pour le Gour) | Identifiants `assise-3` → `aven`, `espece-3-1/2/3/4` → `neonelle`, `archer`, `hachette`, `torpillon` (et les améliorations ciblées `amelioration-espece-3-*` avec eux) ; `paliersLivres` 18 → 30 ; registre des succès 54 → 71 (seize seuils, en queue des seuils, et le fond de l'Aven en queue du registre). `parties.json` : le joueur scripté a `limiteDeContenu` 30 ; sur quinze cycles, les remises des seuils de l'Aven font monter pics et Souffle gagnés dès le cycle 2 (`densites[0]` 1,29e178 → 3,52e178), le chabot touche ses cent un cycle plus tôt, et les durées sont celles d'avant à la minute près (331 260 → 331 320 s actives : le cycle 10 dure 60 s de plus et ouvre un palier de plus). `hors-ligne.json` identique. **Régénéré hors de l'éditeur** (.NET 8), avec l'écriture des flottants de Mono reproduite : le même générateur, lancé sur le code d'avant, redonne les trois fichiers d'avant à l'octet près |
+| 2026-12-01 | Les lieux IV à VI — la Fosse, la Faille, la Saumure — livrés jouables (spec `2026-12-01-lieux-iv-a-vi-design.md`) : tout le monde est livré | Identifiants `assise-4/5/6` → `fosse`, `faille`, `saumure` et les onze `espece-*` nommés ; `paliersLivres` 30 → 62 ; registre des succès 71 → 118 (44 seuils en queue des seuils, trois fonds en queue du registre). `parties.json` : le joueur scripté a `limiteDeContenu` 62 ; sur quinze cycles, les remises des nouveaux seuils montent pics et Souffle (`densites[0]` 3,52e178 → 9,11e178, Souffle final 5,5e135 → 1,1e136), et les cycles 10 et 11 durent une minute de plus (331 320 → 331 440 s actives). `hors-ligne.json` identique. Régénéré hors de l'éditeur, écriture des flottants de Mono reproduite, comme pour l'Aven |
 | 2026-11-28 | Les expéditions s'ouvrent à douze paliers de profondeur (`PROFONDEUR_DES_EXPEDITIONS`, spec `2026-11-28-vitrine-des-reliques-design.md`) au lieu de la percée vers le Gour | **Aucune référence de parité ne bouge** : la politique par défaut du simulateur ne part pas en expédition, `parties.json`, `hors-ligne.json` et les autres ressortent identiques (suite EditMode verte sans régénération). Seule la mesure explicite du Finding 13 bouge : reliques d'expédition +1 à deux rythmes, pic et Souffle de quelques centièmes de log10 |
 
 ---

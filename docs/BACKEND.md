@@ -256,6 +256,11 @@ Résultat : `RESULTATS.md`, Finding 9.
 
 ### Lot 3 — Le récit dans l'état · M
 
+**Commencé le 2026-12-01** : le registre `Chapitres` (actes I à III), `Recit.Verifier` en fin de pas,
+`EtatPermanent.Chapitres`, le journal qui raconte (`JournalDuRecit`). D4 tranchée : découplé des
+renaissances, un chapitre tombe sur un seuil qui ne redescend pas. Restent les points ci-dessous
+à partir du deuxième.
+
 - Un registre `Chapitres` (acte, déclencheur, texte dans `Textes.cs`), relu en fin de pas comme
   les succès, consigné dans l'état permanent avec son registre de voix figé.
 - Les événements qui ne se déduisent pas : le relais (ouvre `Dialogue`), la pierre trouvée,
@@ -287,8 +292,10 @@ Pour chaque lieu, la même liste, et rien dans le code hors des registres :
 
 ### Lot 6 — Le confort de vraie application · S à M
 
-- Rapport de retour détaillé (ce qui a été gagné, borné, automatisé).
-- Export et import de la save (texte), et une copie de secours tournante.
+- ~~Rapport de retour détaillé (ce qui a été gagné, borné, automatisé).~~ Fait le 2026-12-01 :
+  `RapportDeRetour.Mouvements` (`MouvementsDeLAbsence`), avec le nœud « Ce qui s'est passé pendant ».
+- ~~Export et import de la save (texte), et une copie de secours tournante.~~ Fait le 2026-11-30
+  (`Persistance.Exporter`, `Importer`, `TournerLesSecours` ; `Partie.Exporter`, `Importer`).
 - Notifications locales (« ta contenance est pleine »), en respectant « ne jamais punir l'absence ».
 - Modules Android et iOS, premier build téléphone, budget de lumières mesuré sur un vrai appareil.
 - Les 5 verbes réservés aux succès (budget de 15, dont 10 à l'arbre) : toujours pas alloués.
@@ -328,6 +335,7 @@ Pour travailler le frontend sans ouvrir le noyau.
 | Succès | `RegleDesSucces.SuccesListables`, `ProgressionVersLeSucces`, `AssisesAtteintes` ; les annonces en attente sont dans `Partie` |
 | Voix | `Voix.PalierDe`, `Voix.AuMoins` |
 | Retour d'absence | `Partie.Retour` (secondes créditées), `OublierRetour()` |
+| Emporter, reprendre | `Partie.Exporter()` (le code d'une ligne), `Partie.Importer(code, dossier)` (rend `Import` : l'état, ou le refus à dire) |
 | Scène | `Jeu/Scene/VueDeScene` (pure) : ce que la scène doit montrer pour un état donné |
 
 Ce que l'écran **ne peut pas encore** demander : un événement « il vient de se passer ceci »

@@ -1,5 +1,5 @@
 {
- "paliersLivres": 18,
+ "paliersLivres": 62,
  "assises": [
   {
    "id": "noue",
@@ -16,28 +16,28 @@
    "nombreDePaliers": 12
   },
   {
-   "id": "assise-3",
+   "id": "aven",
    "rang": 3,
    "typeMana": "eclat",
    "indexPremierPalier": 18,
    "nombreDePaliers": 12
   },
   {
-   "id": "assise-4",
+   "id": "fosse",
    "rang": 4,
    "typeMana": "gel",
    "indexPremierPalier": 30,
    "nombreDePaliers": 12
   },
   {
-   "id": "assise-5",
+   "id": "faille",
    "rang": 5,
    "typeMana": "braise",
    "indexPremierPalier": 42,
    "nombreDePaliers": 12
   },
   {
-   "id": "assise-6",
+   "id": "saumure",
    "rang": 6,
    "typeMana": "sel",
    "indexPremierPalier": 54,
@@ -82,92 +82,92 @@
    "palier": 15
   },
   {
-   "id": "espece-3-1",
-   "assise": "assise-3",
+   "id": "neonelle",
+   "assise": "aven",
    "rang": 6,
    "palier": 18
   },
   {
-   "id": "espece-3-2",
-   "assise": "assise-3",
+   "id": "archer",
+   "assise": "aven",
    "rang": 7,
    "palier": 21
   },
   {
-   "id": "espece-3-3",
-   "assise": "assise-3",
+   "id": "hachette",
+   "assise": "aven",
    "rang": 8,
    "palier": 24
   },
   {
-   "id": "espece-3-4",
-   "assise": "assise-3",
+   "id": "torpillon",
+   "assise": "aven",
    "rang": 9,
    "palier": 27
   },
   {
-   "id": "espece-4-1",
-   "assise": "assise-4",
+   "id": "givrin",
+   "assise": "fosse",
    "rang": 10,
    "palier": 30
   },
   {
-   "id": "espece-4-2",
-   "assise": "assise-4",
+   "id": "aveugle",
+   "assise": "fosse",
    "rang": 11,
    "palier": 33
   },
   {
-   "id": "espece-4-3",
-   "assise": "assise-4",
+   "id": "silure",
+   "assise": "fosse",
    "rang": 12,
    "palier": 36
   },
   {
-   "id": "espece-4-4",
-   "assise": "assise-4",
+   "id": "esturgeon",
+   "assise": "fosse",
    "rang": 13,
    "palier": 39
   },
   {
-   "id": "espece-5-1",
-   "assise": "assise-5",
+   "id": "cyprin",
+   "assise": "faille",
    "rang": 14,
    "palier": 42
   },
   {
-   "id": "espece-5-2",
-   "assise": "assise-5",
+   "id": "salamandre",
+   "assise": "faille",
    "rang": 15,
    "palier": 45
   },
   {
-   "id": "espece-5-3",
-   "assise": "assise-5",
+   "id": "dormeur",
+   "assise": "faille",
    "rang": 16,
    "palier": 48
   },
   {
-   "id": "espece-5-4",
-   "assise": "assise-5",
+   "id": "bichir",
+   "assise": "faille",
    "rang": 17,
    "palier": 51
   },
   {
-   "id": "espece-6-1",
-   "assise": "assise-6",
+   "id": "myxine",
+   "assise": "saumure",
    "rang": 18,
    "palier": 54
   },
   {
-   "id": "espece-6-2",
-   "assise": "assise-6",
+   "id": "chimere",
+   "assise": "saumure",
    "rang": 19,
    "palier": 57
   },
   {
-   "id": "espece-6-3",
-   "assise": "assise-6",
+   "id": "coelacanthe",
+   "assise": "saumure",
    "rang": 20,
    "palier": 60
   }
@@ -265,222 +265,222 @@
   },
   {
    "index": 18,
-   "assise": "assise-3",
-   "espece": "espece-3-1"
+   "assise": "aven",
+   "espece": "neonelle"
   },
   {
    "index": 19,
-   "assise": "assise-3",
+   "assise": "aven",
    "espece": null
   },
   {
    "index": 20,
-   "assise": "assise-3",
+   "assise": "aven",
    "espece": null
   },
   {
    "index": 21,
-   "assise": "assise-3",
-   "espece": "espece-3-2"
+   "assise": "aven",
+   "espece": "archer"
   },
   {
    "index": 22,
-   "assise": "assise-3",
+   "assise": "aven",
    "espece": null
   },
   {
    "index": 23,
-   "assise": "assise-3",
+   "assise": "aven",
    "espece": null
   },
   {
    "index": 24,
-   "assise": "assise-3",
-   "espece": "espece-3-3"
+   "assise": "aven",
+   "espece": "hachette"
   },
   {
    "index": 25,
-   "assise": "assise-3",
+   "assise": "aven",
    "espece": null
   },
   {
    "index": 26,
-   "assise": "assise-3",
+   "assise": "aven",
    "espece": null
   },
   {
    "index": 27,
-   "assise": "assise-3",
-   "espece": "espece-3-4"
+   "assise": "aven",
+   "espece": "torpillon"
   },
   {
    "index": 28,
-   "assise": "assise-3",
+   "assise": "aven",
    "espece": null
   },
   {
    "index": 29,
-   "assise": "assise-3",
+   "assise": "aven",
    "espece": null
   },
   {
    "index": 30,
-   "assise": "assise-4",
-   "espece": "espece-4-1"
+   "assise": "fosse",
+   "espece": "givrin"
   },
   {
    "index": 31,
-   "assise": "assise-4",
+   "assise": "fosse",
    "espece": null
   },
   {
    "index": 32,
-   "assise": "assise-4",
+   "assise": "fosse",
    "espece": null
   },
   {
    "index": 33,
-   "assise": "assise-4",
-   "espece": "espece-4-2"
+   "assise": "fosse",
+   "espece": "aveugle"
   },
   {
    "index": 34,
-   "assise": "assise-4",
+   "assise": "fosse",
    "espece": null
   },
   {
    "index": 35,
-   "assise": "assise-4",
+   "assise": "fosse",
    "espece": null
   },
   {
    "index": 36,
-   "assise": "assise-4",
-   "espece": "espece-4-3"
+   "assise": "fosse",
+   "espece": "silure"
   },
   {
    "index": 37,
-   "assise": "assise-4",
+   "assise": "fosse",
    "espece": null
   },
   {
    "index": 38,
-   "assise": "assise-4",
+   "assise": "fosse",
    "espece": null
   },
   {
    "index": 39,
-   "assise": "assise-4",
-   "espece": "espece-4-4"
+   "assise": "fosse",
+   "espece": "esturgeon"
   },
   {
    "index": 40,
-   "assise": "assise-4",
+   "assise": "fosse",
    "espece": null
   },
   {
    "index": 41,
-   "assise": "assise-4",
+   "assise": "fosse",
    "espece": null
   },
   {
    "index": 42,
-   "assise": "assise-5",
-   "espece": "espece-5-1"
+   "assise": "faille",
+   "espece": "cyprin"
   },
   {
    "index": 43,
-   "assise": "assise-5",
+   "assise": "faille",
    "espece": null
   },
   {
    "index": 44,
-   "assise": "assise-5",
+   "assise": "faille",
    "espece": null
   },
   {
    "index": 45,
-   "assise": "assise-5",
-   "espece": "espece-5-2"
+   "assise": "faille",
+   "espece": "salamandre"
   },
   {
    "index": 46,
-   "assise": "assise-5",
+   "assise": "faille",
    "espece": null
   },
   {
    "index": 47,
-   "assise": "assise-5",
+   "assise": "faille",
    "espece": null
   },
   {
    "index": 48,
-   "assise": "assise-5",
-   "espece": "espece-5-3"
+   "assise": "faille",
+   "espece": "dormeur"
   },
   {
    "index": 49,
-   "assise": "assise-5",
+   "assise": "faille",
    "espece": null
   },
   {
    "index": 50,
-   "assise": "assise-5",
+   "assise": "faille",
    "espece": null
   },
   {
    "index": 51,
-   "assise": "assise-5",
-   "espece": "espece-5-4"
+   "assise": "faille",
+   "espece": "bichir"
   },
   {
    "index": 52,
-   "assise": "assise-5",
+   "assise": "faille",
    "espece": null
   },
   {
    "index": 53,
-   "assise": "assise-5",
+   "assise": "faille",
    "espece": null
   },
   {
    "index": 54,
-   "assise": "assise-6",
-   "espece": "espece-6-1"
+   "assise": "saumure",
+   "espece": "myxine"
   },
   {
    "index": 55,
-   "assise": "assise-6",
+   "assise": "saumure",
    "espece": null
   },
   {
    "index": 56,
-   "assise": "assise-6",
+   "assise": "saumure",
    "espece": null
   },
   {
    "index": 57,
-   "assise": "assise-6",
-   "espece": "espece-6-2"
+   "assise": "saumure",
+   "espece": "chimere"
   },
   {
    "index": 58,
-   "assise": "assise-6",
+   "assise": "saumure",
    "espece": null
   },
   {
    "index": 59,
-   "assise": "assise-6",
+   "assise": "saumure",
    "espece": null
   },
   {
    "index": 60,
-   "assise": "assise-6",
-   "espece": "espece-6-3"
+   "assise": "saumure",
+   "espece": "coelacanthe"
   },
   {
    "index": 61,
-   "assise": "assise-6",
+   "assise": "saumure",
    "espece": null
   }
  ],
@@ -521,79 +521,79 @@
    "espece": "ombre"
   },
   {
-   "id": "amelioration-espece-3-1",
+   "id": "amelioration-neonelle",
    "portee": "ciblee",
-   "espece": "espece-3-1"
+   "espece": "neonelle"
   },
   {
-   "id": "amelioration-espece-3-2",
+   "id": "amelioration-archer",
    "portee": "ciblee",
-   "espece": "espece-3-2"
+   "espece": "archer"
   },
   {
-   "id": "amelioration-espece-3-3",
+   "id": "amelioration-hachette",
    "portee": "ciblee",
-   "espece": "espece-3-3"
+   "espece": "hachette"
   },
   {
-   "id": "amelioration-espece-3-4",
+   "id": "amelioration-torpillon",
    "portee": "ciblee",
-   "espece": "espece-3-4"
+   "espece": "torpillon"
   },
   {
-   "id": "amelioration-espece-4-1",
+   "id": "amelioration-givrin",
    "portee": "ciblee",
-   "espece": "espece-4-1"
+   "espece": "givrin"
   },
   {
-   "id": "amelioration-espece-4-2",
+   "id": "amelioration-aveugle",
    "portee": "ciblee",
-   "espece": "espece-4-2"
+   "espece": "aveugle"
   },
   {
-   "id": "amelioration-espece-4-3",
+   "id": "amelioration-silure",
    "portee": "ciblee",
-   "espece": "espece-4-3"
+   "espece": "silure"
   },
   {
-   "id": "amelioration-espece-4-4",
+   "id": "amelioration-esturgeon",
    "portee": "ciblee",
-   "espece": "espece-4-4"
+   "espece": "esturgeon"
   },
   {
-   "id": "amelioration-espece-5-1",
+   "id": "amelioration-cyprin",
    "portee": "ciblee",
-   "espece": "espece-5-1"
+   "espece": "cyprin"
   },
   {
-   "id": "amelioration-espece-5-2",
+   "id": "amelioration-salamandre",
    "portee": "ciblee",
-   "espece": "espece-5-2"
+   "espece": "salamandre"
   },
   {
-   "id": "amelioration-espece-5-3",
+   "id": "amelioration-dormeur",
    "portee": "ciblee",
-   "espece": "espece-5-3"
+   "espece": "dormeur"
   },
   {
-   "id": "amelioration-espece-5-4",
+   "id": "amelioration-bichir",
    "portee": "ciblee",
-   "espece": "espece-5-4"
+   "espece": "bichir"
   },
   {
-   "id": "amelioration-espece-6-1",
+   "id": "amelioration-myxine",
    "portee": "ciblee",
-   "espece": "espece-6-1"
+   "espece": "myxine"
   },
   {
-   "id": "amelioration-espece-6-2",
+   "id": "amelioration-chimere",
    "portee": "ciblee",
-   "espece": "espece-6-2"
+   "espece": "chimere"
   },
   {
-   "id": "amelioration-espece-6-3",
+   "id": "amelioration-coelacanthe",
    "portee": "ciblee",
-   "espece": "espece-6-3"
+   "espece": "coelacanthe"
   },
   {
    "id": "amelioration-sejour",
@@ -1349,6 +1349,966 @@
    }
   },
   {
+   "id": "seuil-neonelle-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "neonelle"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-neonelle-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "neonelle"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-neonelle-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "neonelle"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-neonelle-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "neonelle"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-archer-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "archer"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-archer-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "archer"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-archer-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "archer"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-archer-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "archer"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-hachette-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "hachette"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-hachette-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "hachette"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-hachette-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "hachette"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-hachette-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "hachette"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-torpillon-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "torpillon"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-torpillon-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "torpillon"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-torpillon-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "torpillon"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-torpillon-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "torpillon"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-givrin-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "givrin"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-givrin-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "givrin"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-givrin-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "givrin"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-givrin-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "givrin"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-aveugle-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "aveugle"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-aveugle-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "aveugle"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-aveugle-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "aveugle"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-aveugle-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "aveugle"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-silure-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "silure"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-silure-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "silure"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-silure-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "silure"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-silure-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "silure"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-esturgeon-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "esturgeon"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-esturgeon-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "esturgeon"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-esturgeon-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "esturgeon"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-esturgeon-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "esturgeon"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-cyprin-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "cyprin"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-cyprin-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "cyprin"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-cyprin-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "cyprin"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-cyprin-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "cyprin"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-salamandre-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "salamandre"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-salamandre-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "salamandre"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-salamandre-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "salamandre"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-salamandre-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "salamandre"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-dormeur-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "dormeur"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-dormeur-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "dormeur"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-dormeur-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "dormeur"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-dormeur-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "dormeur"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-bichir-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "bichir"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-bichir-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "bichir"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-bichir-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "bichir"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-bichir-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "bichir"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-myxine-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "myxine"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-myxine-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "myxine"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-myxine-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "myxine"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-myxine-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "myxine"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-chimere-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "chimere"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-chimere-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "chimere"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-chimere-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "chimere"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-chimere-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "chimere"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-coelacanthe-10",
+   "famille": "seuil",
+   "visibilite": "ouvert",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 10.0,
+    "espece": "coelacanthe"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-coelacanthe-25",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 25.0,
+    "espece": "coelacanthe"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-coelacanthe-50",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 50.0,
+    "espece": "coelacanthe"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "seuil-coelacanthe-100",
+   "famille": "seuil",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "niveau_d_espece",
+    "seuil": 100.0,
+    "espece": "coelacanthe"
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_niveau",
+    "part": 0.02
+   }
+  },
+  {
    "id": "franchissement-premiere-eclosion",
    "famille": "franchissement",
    "visibilite": "ouvert",
@@ -1428,6 +2388,66 @@
    "declencheur": {
     "quoi": "paliers_ouverts",
     "seuil": 18.0
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_creuser",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "franchissement-fond-de-l-aven",
+   "famille": "franchissement",
+   "visibilite": "ferme",
+   "assise": "aven",
+   "declencheur": {
+    "quoi": "paliers_ouverts",
+    "seuil": 30.0
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_creuser",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "franchissement-fond-de-la-fosse",
+   "famille": "franchissement",
+   "visibilite": "ferme",
+   "assise": "fosse",
+   "declencheur": {
+    "quoi": "paliers_ouverts",
+    "seuil": 42.0
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_creuser",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "franchissement-fond-de-la-faille",
+   "famille": "franchissement",
+   "visibilite": "ferme",
+   "assise": "faille",
+   "declencheur": {
+    "quoi": "paliers_ouverts",
+    "seuil": 54.0
+   },
+   "effet": {
+    "genre": "reduction_cout",
+    "terme": "cout_creuser",
+    "part": 0.02
+   }
+  },
+  {
+   "id": "franchissement-fond-de-la-saumure",
+   "famille": "franchissement",
+   "visibilite": "ferme",
+   "assise": "saumure",
+   "declencheur": {
+    "quoi": "paliers_ouverts",
+    "seuil": 62.0
    },
    "effet": {
     "genre": "reduction_cout",

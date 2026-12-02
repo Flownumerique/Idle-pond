@@ -2106,7 +2106,7 @@
    "instants": [
     {
      "tempsJeuSecondes": 60.0,
-     "limiteDeContenu": 18,
+     "limiteDeContenu": 62,
      "prng": {
       "graine": 3
      },
@@ -2232,7 +2232,7 @@
     },
     {
      "tempsJeuSecondes": 600.0,
-     "limiteDeContenu": 18,
+     "limiteDeContenu": 62,
      "prng": {
       "graine": 3
      },
@@ -2372,7 +2372,7 @@
     },
     {
      "tempsJeuSecondes": 1800.0,
-     "limiteDeContenu": 18,
+     "limiteDeContenu": 62,
      "prng": {
       "graine": 3
      },
@@ -2638,7 +2638,7 @@
     },
     {
      "tempsJeuSecondes": 3600.0,
-     "limiteDeContenu": 18,
+     "limiteDeContenu": 62,
      "prng": {
       "graine": 3
      },
@@ -4655,7 +4655,7 @@
  ],
  "simulation": {
   "instant": {
-   "tempsJeuSecondes": 331260.0,
+   "tempsJeuSecondes": 331440.0,
    "limiteDeContenu": 62,
    "prng": {
     "graine": 7
@@ -4671,83 +4671,83 @@
    },
    "permanent": {
     "densites": [
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178,
-     1.2894789931618294E+178
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178,
+     9.1114861449968861E+178
     ],
-    "souffle": "8.4093325299842e135",
-    "contenanceMana": "2.65860465937663e28",
+    "souffle": "1.11902470403258e136",
+    "contenanceMana": "2.657592997144226e28",
     "couches": [
      "noue",
      "gour",
-     "assise-3",
-     "assise-4",
-     "assise-5",
-     "assise-6"
+     "aven",
+     "fosse",
+     "faille",
+     "saumure"
     ],
     "profondeurMaxAtteinte": 62,
     "compteursTechnique": {
-     "creusement": 1.2137492945779439E+25,
-     "amelioration": 8.19853534911248E+30,
+     "creusement": 1.1290880909465286E+25,
+     "amelioration": 8.2943460184089218E+30,
      "recrutement": 207.0,
      "entretien": 0.0,
      "construction": 0.0,
@@ -4873,8 +4873,8 @@
       "registre": "signes"
      },
      "seuil-chabot-100": {
-      "obtenuAuCycle": 3,
-      "registre": "directives"
+      "obtenuAuCycle": 2,
+      "registre": "signes"
      },
      "seuil-lamproie-10": {
       "obtenuAuCycle": 1,
@@ -4968,6 +4968,246 @@
       "obtenuAuCycle": 0,
       "registre": "pente"
      },
+     "seuil-neonelle-10": {
+      "obtenuAuCycle": 2,
+      "registre": "signes"
+     },
+     "seuil-neonelle-25": {
+      "obtenuAuCycle": 2,
+      "registre": "signes"
+     },
+     "seuil-neonelle-50": {
+      "obtenuAuCycle": 2,
+      "registre": "signes"
+     },
+     "seuil-neonelle-100": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-archer-10": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-archer-25": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-archer-50": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-archer-100": {
+      "obtenuAuCycle": 3,
+      "registre": "directives"
+     },
+     "seuil-hachette-10": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-hachette-25": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-hachette-50": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-hachette-100": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-torpillon-10": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-torpillon-25": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-torpillon-50": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-torpillon-100": {
+      "obtenuAuCycle": 4,
+      "registre": "directives"
+     },
+     "seuil-givrin-10": {
+      "obtenuAuCycle": 5,
+      "registre": "directives"
+     },
+     "seuil-givrin-25": {
+      "obtenuAuCycle": 5,
+      "registre": "directives"
+     },
+     "seuil-givrin-50": {
+      "obtenuAuCycle": 5,
+      "registre": "directives"
+     },
+     "seuil-givrin-100": {
+      "obtenuAuCycle": 5,
+      "registre": "directives"
+     },
+     "seuil-aveugle-10": {
+      "obtenuAuCycle": 6,
+      "registre": "directives"
+     },
+     "seuil-aveugle-25": {
+      "obtenuAuCycle": 6,
+      "registre": "directives"
+     },
+     "seuil-aveugle-50": {
+      "obtenuAuCycle": 6,
+      "registre": "directives"
+     },
+     "seuil-aveugle-100": {
+      "obtenuAuCycle": 6,
+      "registre": "directives"
+     },
+     "seuil-silure-10": {
+      "obtenuAuCycle": 6,
+      "registre": "directives"
+     },
+     "seuil-silure-25": {
+      "obtenuAuCycle": 6,
+      "registre": "directives"
+     },
+     "seuil-silure-50": {
+      "obtenuAuCycle": 6,
+      "registre": "directives"
+     },
+     "seuil-silure-100": {
+      "obtenuAuCycle": 6,
+      "registre": "directives"
+     },
+     "seuil-esturgeon-10": {
+      "obtenuAuCycle": 7,
+      "registre": "directives"
+     },
+     "seuil-esturgeon-25": {
+      "obtenuAuCycle": 7,
+      "registre": "directives"
+     },
+     "seuil-esturgeon-50": {
+      "obtenuAuCycle": 7,
+      "registre": "directives"
+     },
+     "seuil-esturgeon-100": {
+      "obtenuAuCycle": 7,
+      "registre": "directives"
+     },
+     "seuil-cyprin-10": {
+      "obtenuAuCycle": 8,
+      "registre": "directives"
+     },
+     "seuil-cyprin-25": {
+      "obtenuAuCycle": 8,
+      "registre": "directives"
+     },
+     "seuil-cyprin-50": {
+      "obtenuAuCycle": 8,
+      "registre": "directives"
+     },
+     "seuil-cyprin-100": {
+      "obtenuAuCycle": 8,
+      "registre": "directives"
+     },
+     "seuil-salamandre-10": {
+      "obtenuAuCycle": 8,
+      "registre": "directives"
+     },
+     "seuil-salamandre-25": {
+      "obtenuAuCycle": 8,
+      "registre": "directives"
+     },
+     "seuil-salamandre-50": {
+      "obtenuAuCycle": 8,
+      "registre": "directives"
+     },
+     "seuil-salamandre-100": {
+      "obtenuAuCycle": 8,
+      "registre": "directives"
+     },
+     "seuil-dormeur-10": {
+      "obtenuAuCycle": 9,
+      "registre": "directives"
+     },
+     "seuil-dormeur-25": {
+      "obtenuAuCycle": 9,
+      "registre": "directives"
+     },
+     "seuil-dormeur-50": {
+      "obtenuAuCycle": 9,
+      "registre": "directives"
+     },
+     "seuil-dormeur-100": {
+      "obtenuAuCycle": 9,
+      "registre": "directives"
+     },
+     "seuil-bichir-10": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "seuil-bichir-25": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "seuil-bichir-50": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "seuil-bichir-100": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "seuil-myxine-10": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "seuil-myxine-25": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "seuil-myxine-50": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "seuil-myxine-100": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "seuil-chimere-10": {
+      "obtenuAuCycle": 11,
+      "registre": "directives"
+     },
+     "seuil-chimere-25": {
+      "obtenuAuCycle": 11,
+      "registre": "directives"
+     },
+     "seuil-chimere-50": {
+      "obtenuAuCycle": 11,
+      "registre": "directives"
+     },
+     "seuil-chimere-100": {
+      "obtenuAuCycle": 11,
+      "registre": "directives"
+     },
+     "seuil-coelacanthe-10": {
+      "obtenuAuCycle": 12,
+      "registre": "directives"
+     },
+     "seuil-coelacanthe-25": {
+      "obtenuAuCycle": 12,
+      "registre": "directives"
+     },
+     "seuil-coelacanthe-50": {
+      "obtenuAuCycle": 12,
+      "registre": "directives"
+     },
+     "seuil-coelacanthe-100": {
+      "obtenuAuCycle": 12,
+      "registre": "directives"
+     },
      "franchissement-premiere-eclosion": {
       "obtenuAuCycle": 1,
       "registre": "signes"
@@ -4991,6 +5231,22 @@
      "franchissement-fond-du-gour": {
       "obtenuAuCycle": 2,
       "registre": "signes"
+     },
+     "franchissement-fond-de-l-aven": {
+      "obtenuAuCycle": 5,
+      "registre": "directives"
+     },
+     "franchissement-fond-de-la-fosse": {
+      "obtenuAuCycle": 7,
+      "registre": "directives"
+     },
+     "franchissement-fond-de-la-faille": {
+      "obtenuAuCycle": 10,
+      "registre": "directives"
+     },
+     "franchissement-fond-de-la-saumure": {
+      "obtenuAuCycle": 12,
+      "registre": "directives"
      }
     },
     "nombreDeRenaissances": 15,
@@ -5001,47 +5257,47 @@
      "chabot",
      "lamproie",
      "ombre",
-     "espece-3-1",
-     "espece-3-2",
-     "espece-3-3",
-     "espece-3-4",
-     "espece-4-1",
-     "espece-4-2",
-     "espece-4-3",
-     "espece-4-4",
-     "espece-5-1",
-     "espece-5-2",
-     "espece-5-3",
-     "espece-5-4",
-     "espece-6-1",
-     "espece-6-2",
-     "espece-6-3"
+     "neonelle",
+     "archer",
+     "hachette",
+     "torpillon",
+     "givrin",
+     "aveugle",
+     "silure",
+     "esturgeon",
+     "cyprin",
+     "salamandre",
+     "dormeur",
+     "bichir",
+     "myxine",
+     "chimere",
+     "coelacanthe"
     ],
-    "manaAmbiant": "2.60248211912017e278",
+    "manaAmbiant": "5.27791452918121e279",
     "heuresHorsLigneCreditees": 0.0,
     "ameliorations": {
-     "amelioration-globale": 226,
-     "amelioration-vairon": 226,
-     "amelioration-loche": 226,
-     "amelioration-epinoche": 225,
-     "amelioration-chabot": 225,
-     "amelioration-lamproie": 225,
-     "amelioration-ombre": 225,
-     "amelioration-espece-3-1": 225,
-     "amelioration-espece-3-2": 225,
-     "amelioration-espece-3-3": 225,
-     "amelioration-espece-3-4": 225,
-     "amelioration-espece-4-1": 225,
-     "amelioration-espece-4-2": 225,
-     "amelioration-espece-4-3": 225,
-     "amelioration-espece-4-4": 225,
-     "amelioration-espece-5-1": 225,
-     "amelioration-espece-5-2": 225,
-     "amelioration-espece-5-3": 225,
-     "amelioration-espece-5-4": 225,
-     "amelioration-espece-6-1": 225,
-     "amelioration-espece-6-2": 225,
-     "amelioration-espece-6-3": 225
+     "amelioration-globale": 227,
+     "amelioration-vairon": 227,
+     "amelioration-loche": 227,
+     "amelioration-epinoche": 227,
+     "amelioration-chabot": 227,
+     "amelioration-lamproie": 226,
+     "amelioration-ombre": 226,
+     "amelioration-neonelle": 226,
+     "amelioration-archer": 226,
+     "amelioration-hachette": 226,
+     "amelioration-torpillon": 226,
+     "amelioration-givrin": 226,
+     "amelioration-aveugle": 226,
+     "amelioration-silure": 226,
+     "amelioration-esturgeon": 226,
+     "amelioration-cyprin": 226,
+     "amelioration-salamandre": 226,
+     "amelioration-dormeur": 226,
+     "amelioration-bichir": 226,
+     "amelioration-myxine": 226,
+     "amelioration-chimere": 226,
+     "amelioration-coelacanthe": 226
     }
    },
    "telemetrie": {
@@ -5064,108 +5320,108 @@
       "index": 2,
       "dureeEcouleeSecondes": 13620.0,
       "paliersOuverts": 19,
-      "productionPicParSeconde": "6.64394489041663e20",
-      "souffleGagne": "2.5775850888e10"
+      "productionPicParSeconde": "7.36557750754283e20",
+      "souffleGagne": "2.7139597468e10"
      },
      {
       "index": 3,
       "dureeEcouleeSecondes": 14940.0,
       "paliersOuverts": 24,
-      "productionPicParSeconde": "6.99805375820056e31",
-      "souffleGagne": "8.365437082544199e15"
+      "productionPicParSeconde": "7.77920342426973e31",
+      "souffleGagne": "8.81997926543466e15"
      },
      {
       "index": 4,
       "dureeEcouleeSecondes": 16260.0,
       "paliersOuverts": 28,
-      "productionPicParSeconde": "5.01129962256001e44",
-      "souffleGagne": "2.2385932240047564e22"
+      "productionPicParSeconde": "6.80082239979588e44",
+      "souffleGagne": "2.6078386452761757e22"
      },
      {
       "index": 5,
       "dureeEcouleeSecondes": 17880.0,
       "paliersOuverts": 33,
-      "productionPicParSeconde": "3.29422541995405e59",
-      "souffleGagne": "5.739534319048933e29"
+      "productionPicParSeconde": "4.89232333162139e59",
+      "souffleGagne": "6.9945145161200362e29"
      },
      {
       "index": 6,
       "dureeEcouleeSecondes": 19740.0,
       "paliersOuverts": 38,
-      "productionPicParSeconde": "2.88233987423072e76",
-      "souffleGagne": "1.6977455269358597e38"
+      "productionPicParSeconde": "4.29825530920146e76",
+      "souffleGagne": "2.0732234103447365e38"
      },
      {
       "index": 7,
       "dureeEcouleeSecondes": 21480.0,
       "paliersOuverts": 42,
-      "productionPicParSeconde": "1.049872284463695e95",
-      "souffleGagne": "3.2401732738600493e47"
+      "productionPicParSeconde": "1.901371453155039e95",
+      "souffleGagne": "4.360471824418819e47"
      },
      {
       "index": 8,
       "dureeEcouleeSecondes": 23520.0,
       "paliersOuverts": 47,
-      "productionPicParSeconde": "4.64821958282371e115",
-      "souffleGagne": "6.8177852582959142e57"
+      "productionPicParSeconde": "1.2529491049668739e116",
+      "souffleGagne": "1.1193520915989186e58"
      },
      {
       "index": 9,
       "dureeEcouleeSecondes": 25620.0,
       "paliersOuverts": 51,
-      "productionPicParSeconde": "1.1627506182137839e138",
-      "souffleGagne": "1.0783091477928692e69"
+      "productionPicParSeconde": "3.87333706383664e138",
+      "souffleGagne": "1.9680795369691337e69"
      },
      {
       "index": 10,
-      "dureeEcouleeSecondes": 27780.0,
-      "paliersOuverts": 55,
-      "productionPicParSeconde": "2.97389858704888e162",
-      "souffleGagne": "1.7244995178453602e81"
+      "dureeEcouleeSecondes": 27900.0,
+      "paliersOuverts": 56,
+      "productionPicParSeconde": "1.6737384011590111e163",
+      "souffleGagne": "4.0911348073108158e81"
      },
      {
       "index": 11,
-      "dureeEcouleeSecondes": 30480.0,
+      "dureeEcouleeSecondes": 30540.0,
       "paliersOuverts": 60,
-      "productionPicParSeconde": "6.48257941345313e188",
-      "souffleGagne": "2.5460910065143252e94"
+      "productionPicParSeconde": "4.75554520075219e189",
+      "souffleGagne": "6.8960461140802929e94"
      },
      {
       "index": 12,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "3.19106705484364e216",
-      "souffleGagne": "1.7863558029809292e108"
+      "productionPicParSeconde": "3.45426713208532e217",
+      "souffleGagne": "5.8773013637938627e108"
      },
      {
       "index": 13,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "6.82632969071853e244",
-      "souffleGagne": "2.6127245723035042e122"
+      "productionPicParSeconde": "1.03611364423391e246",
+      "souffleGagne": "1.0178966766002875e123"
      },
      {
       "index": 14,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "8.96067863297652e273",
-      "souffleGagne": "9.4660861146392072e136"
+      "productionPicParSeconde": "1.81452893676188e275",
+      "souffleGagne": "4.2597287903831145e137"
      }
     ],
-    "secondesDepuisDernierSucces": 331260.0,
+    "secondesDepuisDernierSucces": 331440.0,
     "intervallesEntreSucces": []
    },
    "derives": {
-    "production": "2.4643930236074927e236",
-    "contenance": "5.31720931875326e28",
-    "partDeContenance": 6.7704688384246285E-28,
+    "production": "3.3415136090972148e237",
+    "contenance": "5.3151859942884521e28",
+    "partDeContenance": 6.7730461433869993E-28,
     "eauTroublee": false,
     "estBloque": false,
     "gainDeSoufflePrevu": "0e0"
    }
   },
   "cyclesAcheves": 15,
-  "secondesActives": 331260.0,
-  "secondesEcoulees": 331260.0
+  "secondesActives": 331440.0,
+  "secondesEcoulees": 331440.0
  }
 }

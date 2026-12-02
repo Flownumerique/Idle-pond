@@ -59,6 +59,9 @@ namespace IdlePond.Jeu.UI
         Debloquer debloquer;
         Annonces annonces;
         Accueil accueil;
+        Pause pause;
+        /// Les réglages ont été ouverts depuis la pause : les refermer y ramène.
+        bool reglagesDepuisLaPause;
         Action<EtatJeu>[] rafraichisseurs = Array.Empty<Action<EtatJeu>>();
 
         /// <summary>
@@ -150,6 +153,8 @@ namespace IdlePond.Jeu.UI
             panneau = null;
             reglages = null;
             menu = null;
+            pause = null;
+            reglagesDepuisLaPause = false;
             classeDeFormat = null;
             reglagesAppliques = null;
             racine?.UnregisterCallback<GeometryChangedEvent>(SurGeometrie);
@@ -175,8 +180,8 @@ namespace IdlePond.Jeu.UI
             contenus[Tiroir.Oeuf] = racine.Q<VisualElement>("tiroir-oeuf");
             contenus[Tiroir.Reglages] = racine.Q<VisualElement>("tiroir-reglages");
 
-            barre = new Barre(racine.Q<VisualElement>("barre"),
-                () => dock.Choisir(dock.Actif == Tiroir.Reglages ? Tiroir.Aucun : Tiroir.Reglages));
+            // La roue ouvre la pause (2026-12-01) ; les réglages sont un geste de la pause.
+            barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
             lieu = new Lieu(racine.Q<VisualElement>("lieu"));
             creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser());
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
@@ -203,7 +208,8 @@ namespace IdlePond.Jeu.UI
                 (espece, lieu) => p.PartirEnExpedition(espece, lieu));
             // Le gain prévu ne se calcule que tiroir de l'œuf ouvert : voir `Renaissance`.
             renaissance = new Renaissance(racine.Q<VisualElement>("renaissance"), gardees => p.Renaitre(gardees),
-                () => dock != null && dock.Actif == Tiroir.Oeuf);
+                () => dock != null && dock.Actif == Tiroir.Oeuf,
+                () => reglages == null || reglages.Courants.ConfirmerLaRenaissance);
             succes = new Succes(racine.Q<VisualElement>("succes"), id => CatalogueDeLaScene()?.PortraitDe(id),
                 (nom, image) =>
                 {
@@ -223,10 +229,25 @@ namespace IdlePond.Jeu.UI
                     // parle de la nouvelle partie, pas de celle qui vient de partir.
                     if (accueil.Ouvert) accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: true));
                     dock.Fermer();
+                },
+                new MenuDesReglages.Transfert
+                {
+                    Exporter = () => partie.Exporter(),
+                    Copier = code => GUIUtility.systemCopyBuffer = code,
+                    Importer = ImporterLaPartie,
                 });
             accueil = new Accueil(racine.Q<VisualElement>("accueil"), EffacerLaPartie,
                 () => dock.Choisir(Tiroir.Reglages),
                 AffichageDeLApplication.QuitterPossible, Application.Quit, Application.version,
+                () => reglages != null && reglages.Courants.MouvementReduit,
+                AfficherLesAnnonces);
+            pause = new Pause(racine.Q<VisualElement>("pause"), reglages, AffichageDeLApplication.Mobile,
+                () =>
+                {
+                    reglagesDepuisLaPause = true;
+                    dock.Choisir(Tiroir.Reglages);
+                },
+                RevenirALAccueil, AffichageDeLApplication.QuitterPossible, Application.Quit,
                 () => reglages != null && reglages.Courants.MouvementReduit,
                 AfficherLesAnnonces);
             ConstruireLaTeteDuTiroir(racine.Q<VisualElement>("tiroir-tete"));
@@ -301,8 +322,13 @@ namespace IdlePond.Jeu.UI
             // dans la mare, sans quoi elles expireraient avant que le joueur ne les voie.
             // L'accueil demandé mais pas encore ouvert (pendant le branchement) compte aussi.
             if (ServicesDePartie.AccueilDemande || (accueil != null && accueil.Ouvert)) return;
+            // Sous la pause non plus : elles s'y éteindraient sans être lues.
+            if (pause != null && pause.Ouverte) return;
+            // Une partie reprise d'une copie se dit toujours : ce n'est pas un succès, c'est ce
+            // qu'il est arrivé à la sauvegarde du joueur.
             if (!reglages.Courants.AnnoncesAffichees)
-                foreach (var id in partie.AAnnoncer.ToArray()) partie.OublierAnnonce(id);
+                foreach (var id in partie.AAnnoncer.ToArray())
+                    if (id != Partie.ANNONCE_DE_SECOURS) partie.OublierAnnonce(id);
             annonces.Afficher(partie.AAnnoncer);
         }
 
@@ -316,6 +342,99 @@ namespace IdlePond.Jeu.UI
             retour.Afficher(partie.Retour, partie.Rapport);
             AfficherLesAnnonces();
         }
+
+        /// <summary>
+        /// Reprendre la partie d'un code, depuis les réglages. Refusé, rien ne bouge et le menu
+        /// dit pourquoi. Accepté, comme après Effacer : ce que l'écran montrait de l'ancienne
+        /// partie part avec elle, l'accueil ouvert parle de la nouvelle, et le tiroir se ferme
+        /// sur la mare, où l'annonce le dit.
+        /// </summary>
+        string ImporterLaPartie(string code)
+        {
+            var import = partie.Importer(code, Boucle.DossierDeSauvegarde());
+            if (!import.Reussi) return import.Refus;
+            retour.Afficher(partie.Retour, partie.Rapport);
+            if (accueil.Ouvert) accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: false));
+            dock.Fermer();
+            AfficherLesAnnonces();
+            return null;
+        }
+
+        /* ─── La pause et le clavier (2026-12-01) ──────────────────────────────────── */
+
+        /// La roue : ouvre la pause, ou la referme. Un tiroir ouvert se ferme d'abord.
+        void BasculerLaPause()
+        {
+            if (pause == null || accueil.Ouvert) return;
+            if (pause.Ouverte && dock.Actif == Tiroir.Aucun)
+            {
+                pause.Fermer();
+                return;
+            }
+            reglagesDepuisLaPause = false;
+            dock.Fermer();
+            pause.Ouvrir();
+        }
+
+        /// Depuis la pause : l'écran d'accueil, avec ce qu'on sait de la partie.
+        void RevenirALAccueil()
+        {
+            pause.Effacer();
+            dock.Fermer();
+            accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: false));
+        }
+
+        /// Échap — et le bouton Retour d'Android : recule d'un cran (`Raccourcis.Echap`).
+        void Reculer()
+        {
+            switch (Raccourcis.Echap(accueil.Ouvert, pause.Ouverte, dock.Actif != Tiroir.Aucun, reglagesDepuisLaPause))
+            {
+                case Recul.FermerLeTiroir:
+                case Recul.RevenirALaPause:
+                    dock.Fermer();
+                    break;
+                case Recul.FermerLaPause:
+                    pause.Fermer();
+                    break;
+                case Recul.OuvrirLaPause:
+                    BasculerLaPause();
+                    break;
+            }
+        }
+
+        static readonly (KeyCode Touche, KeyCode Pave, Tiroir Tiroir)[] TOUCHES_DES_TIROIRS =
+        {
+            (KeyCode.Alpha1, KeyCode.Keypad1, Tiroir.Toi),
+            (KeyCode.Alpha2, KeyCode.Keypad2, Tiroir.Especes),
+            (KeyCode.Alpha3, KeyCode.Keypad3, Tiroir.Debloquer),
+            (KeyCode.Alpha4, KeyCode.Keypad4, Tiroir.Oeuf),
+            (KeyCode.Alpha5, KeyCode.Keypad5, Tiroir.Journal),
+        };
+
+        void Update()
+        {
+            if (racine == null || pause == null || accueil == null || reglages == null) return;
+            // On écrit dans un champ (le code d'une partie) : le clavier est à lui.
+            if (SaisieEnCours()) return;
+            if (Input.GetKeyDown(KeyCode.Escape)) Reculer();
+            if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                && Raccourcis.ContinuerPermis(reglages.Courants, accueil.Ouvert, dock.Actif != Tiroir.Aucun))
+                accueil.Continuer();
+            if (!Raccourcis.Permis(reglages.Courants, accueil.Ouvert, pause.Ouverte)) return;
+            if (Input.GetKeyDown(KeyCode.Space)) partie.Creuser();
+            foreach (var (touche, pave, quel) in TOUCHES_DES_TIROIRS)
+                if (Input.GetKeyDown(touche) || Input.GetKeyDown(pave))
+                    dock.Choisir(dock.Actif == quel ? Tiroir.Aucun : quel);
+        }
+
+        bool SaisieEnCours()
+        {
+            var focus = racine.panel?.focusController?.focusedElement as VisualElement;
+            return focus != null && (focus is TextField || focus.GetFirstAncestorOfType<TextField>() != null);
+        }
+
+        /// La pause ouverte, pour les tests.
+        public bool PauseOuverte => pause != null && pause.Ouverte;
 
         /* ─── Les réglages ─────────────────────────────────────────────────────────── */
 
@@ -350,6 +469,7 @@ namespace IdlePond.Jeu.UI
             });
             Proteger(AfficherLesAnnonces);
             Proteger(() => menu?.Rafraichir(r));
+            Proteger(() => pause?.Rafraichir(r));
         }
 
         void Proteger(Action appliquer)
@@ -452,6 +572,8 @@ namespace IdlePond.Jeu.UI
             // confirmation : un seul toucher au retour ne doit rien effacer.
             if (actif != Tiroir.Reglages) menu?.Fermer();
             accueil?.Recouvrir(actif != Tiroir.Aucun);
+            pause?.Recouvrir(actif != Tiroir.Aucun);
+            if (actif == Tiroir.Aucun) reglagesDepuisLaPause = false;
             if (actif != Tiroir.Aucun)
             {
                 var (titre, sousTitre) = TitresDu(actif);

@@ -317,6 +317,210 @@ namespace IdlePond.Jeu.UI
             "..########..",
         };
 
+        /// Relique de l'Aven : l'ammonite qui luit, sa spirale (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_AVEN_1 =
+        {
+            "............",
+            "...######...",
+            "..##....##..",
+            ".##..##..##.",
+            ".#..#..#..#.",
+            ".#..#.##..#.",
+            ".#..#.....#.",
+            ".##..####.#.",
+            "..##.....##.",
+            "...#######..",
+            "............",
+            "............",
+        };
+
+        /// Relique de l'Aven : le verre de foudre, une fulgurite en zigzag (dessin provisoire).
+        public static readonly string[] RELIQUE_AVEN_2 =
+        {
+            "......###...",
+            ".....###....",
+            "....###.....",
+            "...######...",
+            ".....###....",
+            "....###.....",
+            "...###......",
+            "..#######...",
+            "....###.....",
+            "...###......",
+            "..##........",
+            ".#..........",
+        };
+
+        /// Relique d'exploit de l'Aven : la constellation figée (dessin provisoire).
+        public static readonly string[] RELIQUE_AVEN_EXPLOIT =
+        {
+            "..#.........",
+            ".###......#.",
+            "..#......###",
+            "..#.......#.",
+            "...#.....#..",
+            "....#.##....",
+            ".....###....",
+            "....#.#.....",
+            "...#...#....",
+            "..#.....#...",
+            ".###...###..",
+            "..#.....#...",
+        };
+
+        /// Relique : le cristal de givre (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_FOSSE_1 =
+        {
+            ".....##.....",
+            "....#..#....",
+            "...#.##.#...",
+            "..#..##..#..",
+            ".#...##...#.",
+            "#####..#####",
+            "#####..#####",
+            ".#...##...#.",
+            "..#..##..#..",
+            "...#.##.#...",
+            "....#..#....",
+            ".....##.....",
+        };
+
+        /// Relique : l'écaille de quartz (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_FOSSE_2 =
+        {
+            "............",
+            "...######...",
+            "..#......#..",
+            ".#..####..#.",
+            ".#.#....#.#.",
+            ".#.#.##.#.#.",
+            ".#.#.##.#.#.",
+            ".#.#....#.#.",
+            ".#..####..#.",
+            "..#......#..",
+            "...######...",
+            "............",
+        };
+
+        /// Relique : la cité taillée (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_FOSSE_EXPLOIT =
+        {
+            ".....#......",
+            "....###.....",
+            "....###..#..",
+            ".#..###.###.",
+            "###.###.###.",
+            "###.#######.",
+            "###########.",
+            "###########.",
+            "##.##.##.##.",
+            "##.##.##.##.",
+            "############",
+            "############",
+        };
+
+        /// Relique : la pierre de lave (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_FAILLE_1 =
+        {
+            "............",
+            "....####....",
+            "..########..",
+            ".###.##.###.",
+            ".##.####.##.",
+            "####.##.####",
+            "###.####.###",
+            ".##########.",
+            ".#.######.#.",
+            "..########..",
+            "....####....",
+            "............",
+        };
+
+        /// Relique : la coque de boue cuite (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_FAILLE_2 =
+        {
+            "............",
+            "....####....",
+            "...#....#...",
+            "..#......#..",
+            ".#........#.",
+            ".#........#.",
+            ".#........#.",
+            "..#......#..",
+            "...#.##.#...",
+            "....#..#....",
+            "............",
+            "............",
+        };
+
+        /// Relique : la braise éternelle (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_FAILLE_EXPLOIT =
+        {
+            ".....#......",
+            "....##......",
+            "....###.....",
+            "...####..#..",
+            "..#####.##..",
+            "..########..",
+            ".##########.",
+            ".####..####.",
+            ".###....###.",
+            "..##....##..",
+            "...######...",
+            "............",
+        };
+
+        /// Relique : le cube de sel (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_SAUMURE_1 =
+        {
+            "............",
+            "....######..",
+            "...#.....##.",
+            "..#.....#.#.",
+            ".########..#",
+            ".#......#..#",
+            ".#......#..#",
+            ".#......#.#.",
+            ".#......##..",
+            ".########...",
+            "............",
+            "............",
+        };
+
+        /// Relique : l'écaille de cœlacanthe (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_SAUMURE_2 =
+        {
+            "............",
+            "....####....",
+            "..##....##..",
+            ".#..#..#..#.",
+            "#....##....#",
+            "#...#..#...#",
+            "#..#....#..#",
+            ".##......##.",
+            "..#......#..",
+            "...#....#...",
+            "....####....",
+            "............",
+        };
+
+        /// Relique : la statue de sel (dessin provisoire, 2026-12-01).
+        public static readonly string[] RELIQUE_SAUMURE_EXPLOIT =
+        {
+            ".....##.....",
+            "....####....",
+            "....####....",
+            ".....##.....",
+            "...######...",
+            "..#.####.#..",
+            "..#.####.#..",
+            "....####....",
+            "....#..#....",
+            "....#..#....",
+            "...##..##...",
+            "..########..",
+        };
+
         /// L'icône d'une relique ; l'étincelle pour un id qu'on ne connaît pas.
         public static string[] DeLaRelique(string reliqueId)
         {
@@ -328,6 +532,18 @@ namespace IdlePond.Jeu.UI
                 case "relique-gour-1": return RELIQUE_GOUR_1;
                 case "relique-gour-2": return RELIQUE_GOUR_2;
                 case "relique-gour-exploit": return RELIQUE_GOUR_EXPLOIT;
+                case "relique-aven-1": return RELIQUE_AVEN_1;
+                case "relique-aven-2": return RELIQUE_AVEN_2;
+                case "relique-aven-exploit": return RELIQUE_AVEN_EXPLOIT;
+                case "relique-fosse-1": return RELIQUE_FOSSE_1;
+                case "relique-fosse-2": return RELIQUE_FOSSE_2;
+                case "relique-fosse-exploit": return RELIQUE_FOSSE_EXPLOIT;
+                case "relique-faille-1": return RELIQUE_FAILLE_1;
+                case "relique-faille-2": return RELIQUE_FAILLE_2;
+                case "relique-faille-exploit": return RELIQUE_FAILLE_EXPLOIT;
+                case "relique-saumure-1": return RELIQUE_SAUMURE_1;
+                case "relique-saumure-2": return RELIQUE_SAUMURE_2;
+                case "relique-saumure-exploit": return RELIQUE_SAUMURE_EXPLOIT;
                 default: return ETINCELLE;
             }
         }

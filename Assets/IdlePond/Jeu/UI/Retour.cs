@@ -12,8 +12,9 @@ namespace IdlePond.Jeu.UI
     ///
     /// On ne punit jamais l'absence, et on ne la fête pas non plus : la ligne dit ce qui a
     /// été crédité, puis s'en va. Sous elle, le séjour rapporté et la jauge des tranches
-    /// d'absence (2026-11-27). Le rapport par tribu reste un nœud verbe de la branche
-    /// Entretien (§7.3, « Ce qui s'est passé pendant »). Un toucher l'écarte ; rien ne le force.
+    /// d'absence (2026-11-27). Avec le dernier nœud d'Entretien, « Ce qui s'est passé pendant »
+    /// (§7.3), « Ce qui a bougé » : ce que le peuple a fait seul (2026-12-01). Un toucher
+    /// l'écarte ; rien ne le force.
     /// </summary>
     public sealed class Retour
     {
@@ -32,6 +33,8 @@ namespace IdlePond.Jeu.UI
         readonly Label succes;
         readonly Label expeditions;
         readonly Label exploits;
+        readonly Label titreDesMouvements;
+        readonly Label mouvements;
 
         public Retour(VisualElement racine, Action surFermeture)
         {
@@ -77,7 +80,11 @@ namespace IdlePond.Jeu.UI
             // Les reliques d'exploit tombées absent : une ligne chacune, comme à l'annonce.
             exploits = Elements.Texte("doux sm retour-detail", "", "retour-exploits");
             plafonne = Elements.Texte("doux xs retour-detail", "", "retour-plafonne");
-            foreach (var detail in new VisualElement[] { sejour, tranches, mana, contenance, plein, descente, succes, expeditions, exploits, plafonne })
+            // « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul, une
+            // ligne par chose, sous un titre. Seulement avec le nœud.
+            titreDesMouvements = Elements.Texte("gras sm retour-detail retour-bouge-titre", E.RETOUR_BOUGE, "retour-bouge-titre");
+            mouvements = Elements.Texte("sm retour-detail", "", "retour-bouge");
+            foreach (var detail in new VisualElement[] { sejour, tranches, mana, contenance, plein, descente, succes, expeditions, exploits, titreDesMouvements, mouvements, plafonne })
             {
                 Elements.Montrer(detail, false);
                 carte.Add(detail);
@@ -126,6 +133,9 @@ namespace IdlePond.Jeu.UI
                 () => string.Join("\n", rapport.Expeditions.Select(r => Format.RetourDExpedition(r.Espece, r.Assise, r.Relique))));
             Ligne(exploits, rapport != null && rapport.Exploits.Count > 0,
                 () => string.Join("\n", rapport.Exploits.Select(Format.ReliqueDExploit)));
+            var lignes = Format.LignesDeLAbsence(rapport?.Mouvements);
+            Elements.Montrer(titreDesMouvements, lignes.Count > 0);
+            Ligne(mouvements, lignes.Count > 0, () => string.Join("\n", lignes));
             Ligne(plafonne, rapport != null && rapport.Plafonnee,
                 () => Format.Remplir(E.RETOUR_PLAFONNE, Format.Duree(rapport.SecondesAbsentes), Format.Duree(rapport.SecondesCreditees)));
         }

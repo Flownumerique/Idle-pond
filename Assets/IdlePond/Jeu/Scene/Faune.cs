@@ -30,6 +30,9 @@ namespace IdlePond.Jeu.Scene
         /// La méduse d'eau douce n'a qu'un portrait (la bibliothèque) : dans la mare, elle est
         /// dessinée dans le décor du Gour.
         public const string MEDUSE = "meduse";
+        /// La luciole d'eau de l'Aven (2026-12-01, provisoire) : un portrait seulement ; dans la
+        /// mare, ce sont les grains d'éclat de son décor.
+        public const string LUCIOLE = "luciole";
         /// Les saisons (`Saisons`) : la glace du gel, les œufs du frai, la feuille de la crue.
         public const string GLACE = "glace";
         public const string OEUFS = "oeufs";
@@ -47,6 +50,7 @@ namespace IdlePond.Jeu.Scene
                 [ECREVISSE_BANNIERE] = (new Cadre(14, 11), 2),
                 [HYDRE] = (new Cadre(7, 12), 2),
                 [MEDUSE] = (new Cadre(7, 7), 1),
+                [LUCIOLE] = (new Cadre(7, 5), 1),
                 [GLACE] = (new Cadre(48, 4), 1),
                 [OEUFS] = (new Cadre(7, 5), 1),
                 [FEUILLE] = (new Cadre(6, 4), 2),

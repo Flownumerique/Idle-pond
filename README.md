@@ -12,7 +12,8 @@ qui s'adapte au portrait et au paysage.
 
 ## État
 
-**La Noue et le Gour** (assises I et II, 18 paliers, 6 espèces) sont jouables de bout
+**Les six lieux** — la Noue, le Gour, l'Aven, la Fosse, la Faille, la Saumure (62 paliers, 21
+espèces ; les lieux III à VI depuis le 2026-12-01, leurs tribus provisoires) — sont jouables de bout
 en bout dans Unity : creuser, convaincre, monter, grandir, améliorer, renaître, quitter,
 revenir et recevoir le crédit hors ligne. La scène est en **pixel art** (URP 2D,
 360 px de large, lumières 2D) : l'eau des paliers ouverts, la roche obscure de ceux

@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
@@ -174,6 +176,52 @@ namespace IdlePond.Jeu.UI
 
         public static string NomDeLEspece(string espece) =>
             espece != null && Textes.NOM_DES_ESPECES.TryGetValue(espece, out var nom) ? nom : E.ESPECE_SANS_NOM;
+
+        /// <summary>
+        /// Les lignes de « Ce qui a bougé » (2026-12-01), dans l'ordre où on les lit : la
+        /// descente, les tribus ralliées, les crans par tribu, le héros, les bonus, l'arbre. Rien
+        /// n'a bougé : une seule ligne qui le dit — avec le nœud, on sait aussi ce qui n'a pas bougé.
+        /// </summary>
+        public static IReadOnlyList<string> LignesDeLAbsence(MouvementsDeLAbsence m)
+        {
+            var lignes = new List<string>();
+            if (m == null) return lignes;
+            if (m.Vide)
+            {
+                lignes.Add(E.RETOUR_RIEN_D_AUTRE);
+                return lignes;
+            }
+            if (m.CreuxOuverts > 0)
+                lignes.Add(m.CreuxOuverts == 1 ? E.RETOUR_UN_CREUX : Remplir(E.RETOUR_CREUX, m.CreuxOuverts));
+            if (m.TribusRalliees.Count > 0)
+                lignes.Add(Remplir(E.RETOUR_RALLIES, Enumerer(m.TribusRalliees.Select(NomDeLEspece).ToList())));
+            foreach (var (espece, crans) in m.Crans)
+                lignes.Add(crans == 1 ? Remplir(E.RETOUR_UN_CRAN, Capitale(NomDeLEspece(espece)))
+                                      : Remplir(E.RETOUR_CRANS, Capitale(NomDeLEspece(espece)), crans));
+            if (m.CroissancesDuHeros > 0)
+                lignes.Add(m.CroissancesDuHeros == 1 ? E.RETOUR_GRANDI_UNE_FOIS : Remplir(E.RETOUR_GRANDI, m.CroissancesDuHeros));
+            foreach (var (bonus, rangs) in m.Bonus)
+                lignes.Add(rangs == 1 ? Remplir(E.RETOUR_UN_RANG, Textes.DuBonus(bonus).Nom)
+                                      : Remplir(E.RETOUR_RANGS, Textes.DuBonus(bonus).Nom, rangs));
+            if (m.NoeudsAppris.Count > 0)
+                lignes.Add(Remplir(E.RETOUR_APPRIS, Enumerer(m.NoeudsAppris.Select(n => Textes.DuNoeud(n).Nom).ToList())));
+            return lignes;
+        }
+
+        /// Le numéro d'un acte, en chiffres romains (1 à 9 : les neuf actes du Codex).
+        public static string Romain(int n)
+        {
+            var chiffres = new[] { "", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" };
+            return n >= 1 && n < chiffres.Length ? chiffres[n] : n.ToString(CultureInfo.InvariantCulture);
+        }
+
+        /// « a », « a et b », « a, b et c ».
+        public static string Enumerer(IReadOnlyList<string> noms)
+        {
+            if (noms.Count == 0) return "";
+            if (noms.Count == 1) return noms[0];
+            return string.Join(", ", noms.Take(noms.Count - 1)) + E.ET + noms[noms.Count - 1];
+        }
 
         /// « grandi n fois », ou « alevin » tant que le héros n'a jamais grandi.
         public static string LibelleDuHeros(int niveau) =>
