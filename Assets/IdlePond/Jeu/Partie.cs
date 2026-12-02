@@ -179,6 +179,12 @@ namespace IdlePond.Jeu
         /// ignoré — au-delà de la cadence, ou sans effet — ne l'émet pas.
         public event Action<GainDuToucher> Touchee;
 
+        /// Chaque retour, même trop bref pour la carte de retour (télémétrie, 2026-12-02).
+        public event Action<AbsenceMesuree> AbsenceRelevee;
+
+        /// Un lieu atteint par la percée : l'identifiant de son assise (télémétrie, 2026-12-02).
+        public event Action<string> LieuAtteint;
+
         /// Une annonce d'arrivée dans un lieu (2026-11-25) se reconnaît à ce préfixe ; le reste
         /// est l'identifiant du lieu. Les annonces de succès, elles, portent leur identifiant.
         public const string ANNONCE_DE_LIEU = "lieu:";
@@ -214,7 +220,12 @@ namespace IdlePond.Jeu
             // apparaît et s'efface (2026-11-25). Pas à la renaissance : la vie repart d'en haut.
             if (apres.Permanent.NombreDeRenaissances == avant.Permanent.NombreDeRenaissances)
                 for (var palier = avant.Cycle.PaliersOuverts; palier < apres.Cycle.PaliersOuverts; palier++)
-                    if (Economie.EstUnePercee(palier)) aAnnoncer.Add(ANNONCE_DE_LIEU + Assises.DuPalier(palier).Id);
+                    if (Economie.EstUnePercee(palier))
+                    {
+                        var lieu = Assises.DuPalier(palier).Id;
+                        aAnnoncer.Add(ANNONCE_DE_LIEU + lieu);
+                        LieuAtteint?.Invoke(lieu);
+                    }
             if (!Expeditions.Debloquees(avant) && Expeditions.Debloquees(apres))
                 aAnnoncer.Add(ANNONCE_DES_EXPEDITIONS);
             // Les chapitres qui viennent de s'ouvrir, dans l'ordre du récit (2026-12-01).
@@ -396,6 +407,8 @@ namespace IdlePond.Jeu
                 SuccesDeclenches?.Invoke(credit.Declenches);
             }
             AnnoncerLesOuvertures(avant, Etat);
+            AbsenceRelevee?.Invoke(new AbsenceMesuree(secondesAbsentes, credit.SecondesCreditees,
+                HorsLigne.CapHorsLigneCourantHeures(avant) * 3600, credit.Declenches?.Count ?? 0));
             if (change) EtatChange?.Invoke(Etat);
             if (Retour != null) RetourAffiche?.Invoke(Retour);
         }

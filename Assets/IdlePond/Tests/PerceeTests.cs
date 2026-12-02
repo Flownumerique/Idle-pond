@@ -81,6 +81,16 @@ namespace IdlePond.Tests
             Assert.That(Reducteur.DemanderUnCreux(avecLaFile).Cycle.CreuxDemandes, Is.EqualTo(0));
         }
 
+        [Test, Description("une percée signale aussi le lieu atteint, pour le journal (2026-12-02)")]
+        public void Une_percee_signale_le_lieu_atteint()
+        {
+            var partie = new Partie(new HorlogeFigee(DEPART), Reducteur.Debloquer(AuBasDeLaNoue(vairon: true, loche: false), "loche"));
+            var lieux = new System.Collections.Generic.List<string>();
+            partie.LieuAtteint += lieux.Add;
+            partie.Creuser();
+            Assert.That(lieux, Is.EqualTo(new[] { "gour" }));
+        }
+
         [Test, Description("la percée s'annonce : une ligne d'arrivée dans le lieu, comme un succès")]
         public void La_percee_s_annonce()
         {

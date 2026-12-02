@@ -369,6 +369,49 @@ namespace IdlePond.Tests
             finally { ServicesDePartie.Oublier(); }
         }
 
+        [Test, Description("chaque retour est relevé pour le journal, même trop bref pour la carte de retour")]
+        public void Chaque_retour_est_releve_meme_trop_bref_pour_la_carte()
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge);
+            var releves = new List<AbsenceMesuree>();
+            partie.AbsenceRelevee += releves.Add;
+            horloge.AvancerMs(5_000);
+            partie.Reprendre();
+            Assert.That(releves.Count, Is.EqualTo(1));
+            Assert.That(releves[0].SecondesAbsentes, Is.EqualTo(5));
+            Assert.That(partie.Retour, Is.Null);
+        }
+
+        [Test, Description("un recul d'horloge est relevé à zéro, sans rien créditer")]
+        public void Un_recul_d_horloge_est_releve_a_zero()
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge);
+            var releves = new List<AbsenceMesuree>();
+            partie.AbsenceRelevee += releves.Add;
+            horloge.AvancerMs(-60_000);
+            partie.Reprendre();
+            Assert.That(releves.Count, Is.EqualTo(1));
+            Assert.That(releves[0].SecondesCreditees, Is.EqualTo(0));
+            Assert.That(releves[0].SecondesAbsentes, Is.EqualTo(0));
+        }
+
+        [Test, Description("le plafond relevé est celui de la partie, et les succès de l'absence sont comptés")]
+        public void Le_plafond_releve_est_celui_de_la_partie()
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var partie = new Partie(horloge);
+            var plafond = HorsLigne.CapHorsLigneCourantHeures(partie.Etat) * 3600;
+            AbsenceMesuree releve = null;
+            partie.AbsenceRelevee += r => releve = r;
+            horloge.AvancerMs(3 * 3_600_000L);
+            partie.Reprendre();
+            Assert.That(releve.PlafondSecondes, Is.EqualTo(plafond));
+            Assert.That(releve.SecondesAbsentes, Is.EqualTo(3 * 3600));
+            Assert.That(releve.Succes, Is.GreaterThanOrEqualTo(0));
+        }
+
         [Test, Description("le collecteur silencieux accepte un relevé sans rien en faire")]
         public void Le_collecteur_silencieux_accepte_un_releve_sans_rien_en_faire()
         {
