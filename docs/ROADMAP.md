@@ -47,8 +47,11 @@ références).
 **Le descriptif complet du backend** (ce qui existe, ce qui reste, les décisions ouvertes) :
 `docs/BACKEND.md`.
 
-**Mesurer une vraie partie** : la boucle écrit une ligne par renaissance dans
-`telemetrie.jsonl`, à côté de la save.
+**Mesurer une vraie partie** (2026-12-02) : le jeu tient un journal, `journal.jsonl`, à côté de
+la save — sessions, absences (réelles et créditées), achats, succès, lieux, mare pleine,
+renaissances, une ligne par minute d'application ouverte. Réglages ▸ Jeu ▸ « Envoyer le relevé »
+l'envoie au PC (`outils/servir.py`, qui remplace `http.server`), ou le télécharge ;
+`outils/lire_releve.py` le résume. Spec : `2026-12-02-telemetrie-d-une-vraie-partie-design.md`.
 
 **Outillage** : MCP for Unity (l'éditeur se pilote depuis Claude Code) et les
 **ateliers**, des bacs à sable à sauvegarde redirigée — voir le README.
@@ -250,7 +253,9 @@ aussi (spec `2026-10-07-ecran-mobile-mare-au-centre-design.md`). Restent :
 
 **Aucune vraie partie n'a été jouée.** Tout ce qui précède vient du simulateur. Le
 prototype WebGL existe depuis le 2026-11-22 : le jouer sur un téléphone jusqu'à la
-première renaissance, puis sur plusieurs jours, et lire `telemetrie.jsonl`. C'est la
+première renaissance, puis sur plusieurs jours, envoyer le relevé et le lire
+(`outils/lire_releve.py`). **Le relevé est prêt depuis le 2026-12-02** ; le jeu est servi par le
+Wi-Fi du PC (décidé le même jour). C'est la
 condition de l'assise III (règle d'engagement), du réglage du séjour, de la règle
 d'absence, de la cadence de toucher et de l'arbre. À relever aussi : la lisibilité sur
 téléphone (encoche, barre de geste, taille des boutons) et le budget de lumières.
@@ -272,7 +277,7 @@ Les bonus de lieu ont été renchéris le même jour (Finding 7).
   maximal (`Constantes.cs`).
 - **Les bonus après la troisième vie.** Tout est tenu dès la quatrième, quel que soit le prix :
   il faut soit de la profondeur (chantier 4), soit un verbe qui les rachète (chantier 3).
-- **Une vraie partie.** Rien de tout cela n'a été joué ; `telemetrie.jsonl` est là pour ça.
+- **Une vraie partie.** Rien de tout cela n'a été joué ; le relevé (chantier 1) est là pour ça.
 
 **Le toucher hâte le séjour** (tranché le 2026-11-14, `RESULTATS.md`, Finding 10). Mesuré seul,
 il mourait à la deuxième vie : la contenance bloquait la mare en 1 à 3 minutes. Un toucher fait

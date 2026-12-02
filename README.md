@@ -66,13 +66,20 @@ outils/unity.sh build android                                         # APK → 
 ```
 
 **Tester le prototype sur téléphone** (sans module Android) : `outils/unity.sh build webgl`,
-puis `python -m http.server 8080 --bind 0.0.0.0` dans `Build/webgl/`, et ouvrir
-`http://<IP du PC>:8080` dans le navigateur du téléphone, sur le même Wi-Fi. Le gabarit
+puis `python outils/servir.py`, et ouvrir l'adresse qu'il affiche (`http://<IP du PC>:8080`)
+dans le navigateur du téléphone, sur le même Wi-Fi. Le gabarit
 `Assets/WebGLTemplates/IdlePond/` met la toile plein écran ; la save vit dans le stockage du
 navigateur (IndexedDB) et survit au rechargement. « Ajouter à l'écran d'accueil » l'ouvre
 sans barre d'adresse. Un build modifie au passage `DefaultVolumeProfile.asset`,
 `PipelineIdlePond.asset` et `UniversalRenderPipelineGlobalSettings.asset` (préfiltrage URP
 recalculé) : à ne pas versionner, `git checkout --` les remet.
+
+**Mesurer une vraie partie** (2026-12-02) : le jeu tient un journal (`journal.jsonl`, à côté de
+la save : sessions, absences, achats, succès, lieux, mare pleine, renaissances, une ligne par
+minute). Réglages ▸ Jeu ▸ **Envoyer le relevé** l'envoie au PC qui sert le jeu
+(`outils/servir.py` le range dans `Logs/releves/`), ou le télécharge sur l'appareil si le PC ne
+répond pas. `python outils/lire_releve.py` résume le plus récent (`--csv` pour les minutes) ;
+`python -m unittest outils/test_releve.py` teste le lecteur.
 
 Menus de l'éditeur : « IdlePond ▸ Générer les scènes », « Générer les sprites
 provisoires », « Parité ▸ Régénérer les références » (changement voulu seulement).
