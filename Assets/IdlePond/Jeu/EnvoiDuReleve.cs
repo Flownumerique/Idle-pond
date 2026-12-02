@@ -9,6 +9,42 @@ using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 namespace IdlePond.Jeu
 {
     /// <summary>
+    /// L'attente d'un envoi, pure : un seul à la fois, clos une seule fois — par la réponse, ou en
+    /// échec passé `DELAI_DE_SECURITE_S`. Un navigateur sans `AbortController`, ou un `SendMessage`
+    /// perdu, ne doit pas laisser le bouton sur « Envoi… » pour toute la session.
+    /// </summary>
+    public sealed class AttenteDEnvoi
+    {
+        /// Plus long que les 10 s du jslib, pour laisser le téléchargement de repli répondre.
+        public const double DELAI_DE_SECURITE_S = 20;
+
+        Action<string> fini;
+        double echeance;
+
+        public bool EnCours => fini != null;
+
+        public bool Commencer(Action<string> quandFini, double maintenantS)
+        {
+            if (EnCours) return false;
+            fini = quandFini ?? (_ => { });
+            echeance = maintenantS + DELAI_DE_SECURITE_S;
+            return true;
+        }
+
+        public void Recu(string issue)
+        {
+            var rappel = fini;
+            fini = null;
+            rappel?.Invoke(issue);
+        }
+
+        public void Verifier(double maintenantS)
+        {
+            if (EnCours && maintenantS > echeance) Recu("echec");
+        }
+    }
+
+    /// <summary>
     /// IdlePond — envoyer le relevé (spec du 2026-12-02).
     ///
     ///   Navigateur   `Plugins/WebGL/Releve.jslib` : POST au PC qui sert le jeu, téléchargement
@@ -28,9 +64,9 @@ namespace IdlePond.Jeu
 #endif
 
         static EnvoiDuReleve instance;
-        Action<string> fini;
+        readonly AttenteDEnvoi attente = new AttenteDEnvoi();
 
-        public bool EnCours => fini != null;
+        public bool EnCours => attente.EnCours;
 
         public static EnvoiDuReleve Obtenir()
         {
@@ -53,8 +89,7 @@ namespace IdlePond.Jeu
 
         public void Envoyer(string paquet, string nomDeFichier, string dossier, Action<string> quandFini)
         {
-            if (EnCours) return;
-            fini = quandFini;
+            if (!attente.Commencer(quandFini, Time.realtimeSinceStartup)) return;
             try
             {
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -74,12 +109,9 @@ namespace IdlePond.Jeu
         }
 
         /// Appelé par le jslib (`SendMessage`), ou directement hors navigateur.
-        public void Recu(string issue)
-        {
-            var rappel = fini;
-            fini = null;
-            rappel?.Invoke(issue);
-        }
+        public void Recu(string issue) => attente.Recu(issue);
+
+        void Update() => attente.Verifier(Time.realtimeSinceStartup);
 
         void OnDestroy()
         {

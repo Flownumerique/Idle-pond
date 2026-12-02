@@ -14,6 +14,10 @@ namespace IdlePond.Jeu
     /// le temps réellement absent, ce qui en a été crédité, le plafond appliqué, les succès tombés.
     public sealed record AbsenceMesuree(double SecondesAbsentes, double SecondesCreditees, double PlafondSecondes, int Succes);
 
+    /// Ce que l'ouverture a crédité avant que quiconque écoute (télémétrie, 2026-12-02) : l'absence,
+    /// les lieux atteints par la percée et les succès tombés pendant elle.
+    public sealed record OuvertureMesuree(AbsenceMesuree Absence, IReadOnlyList<string> Lieux, IReadOnlyList<string> Succes);
+
     /// <summary>
     /// Ce qu'un toucher a fait (2026-11-14) : le mana gagné, ce qu'il a ajouté à ce qu'on peut
     /// porter — l'acquis de séjour avance à chaque toucher —, et si la mare était pleine quand on
@@ -185,15 +189,15 @@ namespace IdlePond.Jeu
         /// Un lieu atteint par la percée : l'identifiant de son assise (télémétrie, 2026-12-02).
         public event Action<string> LieuAtteint;
 
-        AbsenceMesuree absenceDeLOuverture;
+        OuvertureMesuree ouverture;
 
-        /// L'absence créditée par `Ouvrir`, avant que quiconque ait pu écouter `AbsenceRelevee` :
-        /// rendue une fois, puis oubliée (télémétrie, 2026-12-02).
-        public AbsenceMesuree PrendreLAbsenceDeLOuverture()
+        /// Ce que `Ouvrir` a crédité avant que quiconque ait pu écouter `AbsenceRelevee`,
+        /// `LieuAtteint` et `SuccesDeclenches` : rendu une fois, puis oublié (télémétrie, 2026-12-02).
+        public OuvertureMesuree PrendreLOuverture()
         {
-            var absence = absenceDeLOuverture;
-            absenceDeLOuverture = null;
-            return absence;
+            var rendue = ouverture;
+            ouverture = null;
+            return rendue;
         }
 
         /// Une annonce d'arrivée dans un lieu (2026-11-25) se reconnaît à ce préfixe ; le reste
@@ -271,10 +275,16 @@ namespace IdlePond.Jeu
             var chargement = Persistance.Charger(dossier, horloge);
             var partie = new Partie(horloge, chargement.Etat, chargement.DernierInstantMs);
             AbsenceMesuree mesuree = null;
+            var lieux = new List<string>();
+            var succes = new List<string>();
             partie.AbsenceRelevee += m => mesuree = m;
+            partie.LieuAtteint += lieux.Add;
+            partie.SuccesDeclenches += ids => succes.AddRange(ids);
             partie.Reprendre();
             partie.AbsenceRelevee = null;
-            partie.absenceDeLOuverture = mesuree;
+            partie.LieuAtteint = null;
+            partie.SuccesDeclenches = null;
+            if (mesuree != null) partie.ouverture = new OuvertureMesuree(mesuree, lieux, succes);
             if (chargement.RepriseDe != null) partie.aAnnoncer.Add(ANNONCE_DE_SECOURS);
             return partie;
         }

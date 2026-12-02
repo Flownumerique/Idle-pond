@@ -412,17 +412,34 @@ namespace IdlePond.Tests
             Assert.That(releve.Succes, Is.GreaterThanOrEqualTo(0));
         }
 
-        [Test, Description("l'absence crédité à l'ouverture se prend une fois, pour le journal qui n'écoutait pas encore")]
-        public void L_absence_de_l_ouverture_se_prend_une_fois() => DansUnDossier(dossier =>
+        [Test, Description("l'ouverture se prend une fois, pour le journal qui n'écoutait pas encore : l'absence, les lieux, les succès")]
+        public void L_ouverture_se_prend_une_fois() => DansUnDossier(dossier =>
         {
             var horloge = new HorlogeFigee(DEPART);
             new Partie(horloge).Sauvegarder(dossier);
             horloge.AvancerMs(2 * 3_600_000L);
             var partie = Partie.Ouvrir(horloge, dossier);
-            var absence = partie.PrendreLAbsenceDeLOuverture();
-            Assert.That(absence, Is.Not.Null);
-            Assert.That(absence.SecondesAbsentes, Is.EqualTo(2 * 3600));
-            Assert.That(partie.PrendreLAbsenceDeLOuverture(), Is.Null);
+            var ouverture = partie.PrendreLOuverture();
+            Assert.That(ouverture, Is.Not.Null);
+            Assert.That(ouverture.Absence.SecondesAbsentes, Is.EqualTo(2 * 3600));
+            Assert.That(ouverture.Lieux, Is.Not.Null);
+            Assert.That(partie.PrendreLOuverture(), Is.Null);
+        });
+
+        [Test, Description("les succès tombés pendant l'absence de l'ouverture sont gardés pour le journal")]
+        public void Les_succes_de_l_ouverture_sont_gardes() => DansUnDossier(dossier =>
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var avant = new Partie(horloge, EtatDeTravail.Creer());
+            avant.Sauvegarder(dossier);
+            var dernier = avant.DernierInstantMs;
+            horloge.AvancerMs(8 * 3_600_000L);
+            var charge = Persistance.Charger(dossier, horloge);
+            var attendus = HorsLigne.Crediter(charge.Etat, charge.DernierInstantMs, horloge.MaintenantMs()).Declenches ?? new string[0];
+            Assume.That(attendus, Is.Not.Empty, "l'état de travail doit faire tomber un succès pendant huit heures");
+            var ouverture = Partie.Ouvrir(horloge, dossier).PrendreLOuverture();
+            Assert.That(ouverture.Succes, Is.EqualTo(attendus));
+            Assert.That(ouverture.Absence.Succes, Is.EqualTo(attendus.Count));
         });
 
         [Test, Description("le journal suit la redirection de la sauvegarde : un atelier n'écrit pas dans celui du joueur")]

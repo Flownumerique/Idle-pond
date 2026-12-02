@@ -99,8 +99,13 @@ namespace IdlePond.Jeu
             partie.AbsenceRelevee += NoterLAbsence;
             partie.LieuAtteint += NoterLeLieu;
             // L'absence de l'ouverture a été créditée avant qu'on écoute : elle précède la session.
-            var ouverture = partie.PrendreLAbsenceDeLOuverture();
-            if (ouverture != null) NoterLAbsence(ouverture);
+            var ouverture = partie.PrendreLOuverture();
+            if (ouverture != null)
+            {
+                NoterLAbsence(ouverture.Absence);
+                foreach (var lieu in ouverture.Lieux) NoterLeLieu(lieu);
+                if (ouverture.Succes.Count > 0) NoterLesSucces(ouverture.Succes);
+            }
             Proteger(() => NoterLaSession("lancement"));
         }
 

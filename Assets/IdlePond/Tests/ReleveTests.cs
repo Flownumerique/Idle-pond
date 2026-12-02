@@ -64,6 +64,35 @@ namespace IdlePond.Tests
             Assert.That(EnvoiDuReleve.Libelle("n'importe quoi"), Is.EqualTo("L'envoi a échoué."));
         }
 
+        [Test, Description("un envoi sans réponse se clôt en échec après le délai de sécurité, et le bouton se libère")]
+        public void Un_envoi_sans_reponse_se_clot_en_echec()
+        {
+            var attente = new AttenteDEnvoi();
+            string issue = null;
+            Assert.That(attente.Commencer(s => issue = s, 100), Is.True);
+            Assert.That(attente.Commencer(_ => { }, 101), Is.False, "un seul envoi à la fois");
+            attente.Verifier(100 + AttenteDEnvoi.DELAI_DE_SECURITE_S - 0.1);
+            Assert.That(issue, Is.Null);
+            Assert.That(attente.EnCours, Is.True);
+            attente.Verifier(100 + AttenteDEnvoi.DELAI_DE_SECURITE_S + 0.1);
+            Assert.That(issue, Is.EqualTo("echec"));
+            Assert.That(attente.EnCours, Is.False);
+            attente.Recu("envoye");
+            Assert.That(issue, Is.EqualTo("echec"), "une réponse tardive ne rappelle pas deux fois");
+        }
+
+        [Test, Description("une réponse avant le délai clôt l'envoi une seule fois")]
+        public void Une_reponse_clot_l_envoi_une_fois()
+        {
+            var attente = new AttenteDEnvoi();
+            var appels = 0;
+            attente.Commencer(_ => appels++, 0);
+            attente.Recu("envoye");
+            attente.Verifier(1000);
+            Assert.That(appels, Is.EqualTo(1));
+            Assert.That(attente.EnCours, Is.False);
+        }
+
         [Test, Description("le nom du fichier téléchargé dit la date et l'heure, en UTC")]
         public void Le_nom_de_fichier_dit_la_date() =>
             Assert.That(PaquetDeReleve.NomDeFichier(DEPART), Is.EqualTo("idlepond-releve-20251202-1100.json"));
