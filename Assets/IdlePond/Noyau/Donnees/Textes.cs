@@ -223,6 +223,12 @@ namespace IdlePond.Noyau.Donnees
             [1] = "La dette",
             [2] = "Creuser",
             [3] = "La renaissance",
+            [4] = "Le refuge",
+            [5] = "La voix",
+            [6] = "La mer",
+            [7] = "La pierre",
+            [8] = "L’esprit",
+            [9] = "Franchir",
         };
 
         /// <summary>
@@ -266,6 +272,56 @@ namespace IdlePond.Noyau.Donnees
                 ["chapitre-des-signes"] = ("Des signes",
                     "La pente est plus nette, maintenant. Ce ne sont plus des coïncidences : " +
                     "ce sont des signes, et il apprend à les lire."),
+
+                // Actes IV à IX (2026-12-02) : PROVISOIRES, d'après le Codex §4. Avant l'acte VII, la
+                // pierre n'est pas nommée ; avant l'acte VIII, ni la marraine ni l'extérieur.
+                ["chapitre-la-fissure"] = ("La fissure",
+                    "Par une fissure, au fond, quelque chose remonte d’un en-dessous dont personne ne sait rien. " +
+                    "Des égarés : mal faits pour cette eau, seuls, sans congénères. Ils ne menacent personne. " +
+                    "Ils sont pathétiques, et c’est ce qui les rend justes."),
+                ["chapitre-un-endroit"] = ("Un endroit",
+                    "Les poissons ordinaires n’ont besoin de rien. Pour ceux qui deviennent différents, il bâtira " +
+                    "un endroit où l’être ne coûte pas la vie. Il ne veut pas régner : il veut représenter. " +
+                    "Personne n’occupait cette place."),
+                ["chapitre-des-mots"] = ("Des mots",
+                    "Ce qu’il prenait pour la pente de l’eau a des bords, maintenant. " +
+                    "Des impératifs isolés d’abord, sans syntaxe. Puis une voix."),
+                ["chapitre-quelqu-un"] = ("Quelqu’un",
+                    "Il y a quelqu’un. Elle n’explique rien, elle ne sait pas expliquer : elle pousse. " +
+                    "C’est sa seule façon de vouloir quelque chose. Il sait qu’il est guidé ; il ne sait pas vers quoi."),
+                ["chapitre-la-frontiere"] = ("La frontière",
+                    "Plus bas, l’eau change de nature : salée, plus lourde, plus vieille. Il y a une frontière " +
+                    "que rien de la surface ne franchit sans y laisser quelque chose."),
+                ["chapitre-une-mer-scellee"] = ("Une mer scellée",
+                    "De l’autre côté, une mer entière, scellée sous la roche depuis une époque dont plus rien " +
+                    "ne témoigne. Ce qui y vit ne descend pas de ce qu’il connaît. Pour la première fois, " +
+                    "ce n’est pas une version plus profonde de ce qu’il a traversé."),
+                ["chapitre-la-source"] = ("La source",
+                    "Sous la mer, les cavités continuent, noyées. Et il la trouve : la pierre. La source, " +
+                    "celle dont la pente le tirait depuis sa naissance. Elle fait de l’eau depuis des ères, " +
+                    "et autour d’elle l’eau est pure — la chose la plus rare de ce monde."),
+                ["chapitre-donner"] = ("Donner",
+                    "Plus il dédie de mana à la pierre, plus l’eau qu’elle rend est pure. Pendant des vies, " +
+                    "il a amassé pour creuser ; ici, il donne. Il n’amassait pas une fortune : il se préparait à en dédier une."),
+                ["chapitre-quelque-chose-repond"] = ("Quelque chose répond",
+                    "Ce n’est pas un simple minéral : c’est un reste d’œuf, et un œuf a eu un occupant. " +
+                    "Il dédie tout ce mana à celui qui en est sorti. Une offrande, pas une prière : " +
+                    "il n’a pas de mot, il a juste énormément de mana et une adresse. Et quelque chose répond."),
+                ["chapitre-l-esprit-vient"] = ("L’esprit vient",
+                    "Il ne monte pas le chercher : c’est l’esprit qui vient, intrigué, par ce même canal. " +
+                    "L’esprit du Sel. Ni bienveillant ni hostile : curieux, ancien, et avec un but, comme tout le reste."),
+                ["chapitre-le-relais"] = ("Le relais",
+                    "Il met en relation l’esprit et celle qui le guide depuis toujours. L’une n’a jamais su parler ; " +
+                    "l’autre sait parler, et ne savait pas à qui. Alors tout lui est dit : ce qu’elle est, " +
+                    "pourquoi elle l’a choisi, ce qu’elle attend, et ceux qui sont venus avant lui."),
+                ["chapitre-plus-petit"] = ("Plus petit",
+                    "Ce n’est pas le monde : c’est ce continent. Il n’a pas été remarqué par la puissance du monde ; " +
+                    "il a été recruté par une puissance qui décline, sur un continent parmi d’autres, et qui " +
+                    "franchise des bassins parce qu’elle ne peut plus grandir autrement. Rien n’était faux. Tout était plus petit."),
+                ["chapitre-franchir"] = ("Franchir",
+                    "Trois choses lui manquaient, et il les a réunies : l’eau pure, à la pierre, et en quantité ; " +
+                    "la bénédiction de l’esprit ; et l’indication de sa marraine, la manière de franchir sans se défaire, " +
+                    "qu’il fallait une bouche pour transmettre. Il franchit. Et il garde son corps."),
             };
 
         public static (string Titre, string Texte) DuChapitre(string id) =>
@@ -706,6 +762,22 @@ namespace IdlePond.Noyau.Donnees
             public const string CREUSER = "Creuser plus bas";
             /// « La file » : des creux demandés d'avance attendent leur mana.
             public const string CREUSER_EN_ATTENTE = "Creuser plus bas · {0} en attente";
+            // La pierre (2026-12-02) : PROVISOIRES.
+            public const string DEDIER = "Dédier à la pierre";
+            public const string DEDIER_QUAND_PLEINE = "Quand la mare est pleine";
+            public const string OFFRANDES_UNE = "1 offrande";
+            public const string OFFRANDES_PLUSIEURS = "{0} offrandes";
+            // Le générique (2026-12-02) : PROVISOIRE, d'après le Codex §4, acte IX et « Ce qui reste devant lui ».
+            public const string GENERIQUE_TITRE = "Il a franchi";
+            public const string GENERIQUE_TEXTE_1 =
+                "C’est ici qu’il est demi-dieu. Pas la divinité : mieux, pour l’instant. Il reste localisé, " +
+                "donc il peut passer et revenir. Il est le seul pont entre son monde et ce qui est au-dessus.";
+            public const string GENERIQUE_TEXTE_2 =
+                "Un royaume au fond d’une mare, une marraine qui lui parle enfin, un créancier de plus, " +
+                "et le droit de sortir de l’eau du monde. Ce qui tient son corps ensemble, c’est son but.";
+            public const string GENERIQUE_TEXTE_3 = "Il n’a pas gagné un trône. Il a obtenu un aller-retour.";
+            public const string GENERIQUE_MERCI = "Merci d’avoir joué.";
+            public const string GENERIQUE_CONTINUER = "La mare continue";
             public const string PLUS_DE_ROCHE = "Il n’y a plus de roche à ouvrir ici";
             /// La percée (2026-11-25) : le creux qui ouvre un nouveau lieu.
             public const string PERCER_VERS = "Percer vers {0}";

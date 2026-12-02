@@ -96,6 +96,8 @@ namespace IdlePond.Noyau
                     return Densite.DuPalier(etat, declencheur.Palier) >= declencheur.Seuil;
                 case QuoiDeclencheur.PalierAuComplet:
                     return PalierAuComplet(etat, declencheur.Palier);
+                case QuoiDeclencheur.Offrandes:
+                    return etat.Permanent.Offrandes >= declencheur.Seuil;
                 default:
                     throw new InvalidOperationException($"Déclencheur inconnu : {declencheur.Quoi}");
             }
@@ -282,6 +284,8 @@ namespace IdlePond.Noyau
                     return Densite.DuPalier(etat, declencheur.Palier);
                 case QuoiDeclencheur.PalierAuComplet:
                     return null;
+                case QuoiDeclencheur.Offrandes:
+                    return etat.Permanent.Offrandes;
                 default:
                     throw new InvalidOperationException($"Déclencheur inconnu : {declencheur.Quoi}");
             }

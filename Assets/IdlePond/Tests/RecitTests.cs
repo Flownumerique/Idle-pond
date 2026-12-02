@@ -15,24 +15,25 @@ namespace IdlePond.Tests
     {
         static EtatJeu Depart() => Reducteur.EtatInitial(1, Assises.PALIERS_LIVRES);
 
-        [Test, Description("le registre : des identifiants uniques, des actes de I à III, un texte et un titre d'acte chacun")]
+        [Test, Description("le registre : des identifiants uniques, des actes de I à IX, un texte et un titre d'acte chacun")]
         public void Chaque_chapitre_a_son_texte_et_son_acte()
         {
             Assert.That(Chapitres.Tous.Select(c => c.Id), Is.Unique);
             foreach (var c in Chapitres.Tous)
             {
-                Assert.That(c.Acte, Is.InRange(1, 3), c.Id);
+                Assert.That(c.Acte, Is.InRange(1, 9), c.Id);
                 Assert.That(Textes.TEXTES_DES_CHAPITRES.ContainsKey(c.Id), Is.True, c.Id);
                 Assert.That(Textes.TITRES_DES_ACTES.ContainsKey(c.Acte), Is.True, c.Id);
             }
             Assert.That(Chapitres.Tous.Select(c => c.Acte), Is.Ordered, "le registre suit l'arc");
+            Assert.That(Enumerable.Range(1, 9).All(a => Chapitres.Tous.Any(c => c.Acte == a)), Is.True, "chaque acte a son chapitre");
         }
 
         [Test, Description("un chapitre ne repose que sur un seuil qui ne redescend pas")]
         public void Les_declencheurs_ne_redescendent_pas()
         {
             var permis = new[] { QuoiDeclencheur.Renaissances, QuoiDeclencheur.ProfondeurMax,
-                QuoiDeclencheur.EspecesDebloquees, QuoiDeclencheur.NiveauxCumules };
+                QuoiDeclencheur.EspecesDebloquees, QuoiDeclencheur.NiveauxCumules, QuoiDeclencheur.Offrandes };
             foreach (var c in Chapitres.Tous) Assert.That(permis, Does.Contain(c.Declencheur.Quoi), c.Id);
         }
 

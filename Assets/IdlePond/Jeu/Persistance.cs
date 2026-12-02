@@ -295,6 +295,7 @@ namespace IdlePond.Jeu
                     ["ameliorations"] = ameliorations,
                     ["reliquesTrouvees"] = Textes(p.ReliquesTrouvees),
                     ["chapitres"] = chapitres,
+                ["offrandes"] = p.Offrandes,
                 },
                 ["telemetrie"] = new JObject
                 {
@@ -508,7 +509,9 @@ namespace IdlePond.Jeu
                     HeuresHorsLigneCreditees: Nombre(permanent["heuresHorsLigneCreditees"], permanentRepli.HeuresHorsLigneCreditees),
                     AmeliorationsDeRenaissance: ameliorations,
                     ReliquesTrouvees: ListeDeTextes(permanent["reliquesTrouvees"], permanentRepli.ReliquesTrouvees),
-                    Chapitres: chapitres),
+                    Chapitres: chapitres,
+                    // Absentes d'une save d'avant la pierre (2026-12-02) : aucune offrande.
+                    Offrandes: (int)Nombre(permanent["offrandes"], permanentRepli.Offrandes)),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: cycles,
                     SecondesDepuisDernierSucces: Nombre(telemetrie["secondesDepuisDernierSucces"], telemetrieRepli.SecondesDepuisDernierSucces),

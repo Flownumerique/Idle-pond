@@ -7,8 +7,9 @@ namespace IdlePond.Noyau.Donnees
     /// IdlePond — le registre des chapitres (2026-12-01). Contenu pur. Les identifiants entrent
     /// dans les saves : figés, nouvelles entrées en queue. Les textes sont dans `Textes.cs`.
     ///
-    /// Les actes I à III du Codex (§4) : la dette, creuser, la renaissance. L'acte IV s'ouvre
-    /// avec les égarés, qui n'existent pas encore. Chaque déclencheur est un seuil qui ne
+    /// Les actes I à IX du Codex (§4). I à III : la dette, creuser, la renaissance (2026-12-01).
+    /// IV à IX (2026-12-02) : le refuge, la voix, la mer à l'entrée des lieux profonds ; la
+    /// pierre, l'esprit, franchir au fil des offrandes (`QuoiDeclencheur.Offrandes`). Chaque déclencheur est un seuil qui ne
     /// redescend pas — `ProfondeurMax` (jamais remise à zéro), `Renaissances`,
     /// `EspecesDebloquees` (on ne perd pas une tribu dans une vie) et `NiveauxCumules` (idem) :
     /// relu en fin de pas, un chapitre ne dépend pas de la taille du pas.
@@ -38,7 +39,35 @@ namespace IdlePond.Noyau.Donnees
             new Chapitre("chapitre-rentrer", 3, new DeclencheurDeSucces(QuoiDeclencheur.Renaissances, 1)),
             new Chapitre("chapitre-la-roche-oublie", 3, new DeclencheurDeSucces(QuoiDeclencheur.Renaissances, 2)),
             new Chapitre("chapitre-des-signes", 3, new DeclencheurDeSucces(QuoiDeclencheur.Renaissances, 3)),
+
+            /* — Acte IV · Le refuge (2026-12-02) — à l'entrée de la Fosse ——————————————— */
+            new Chapitre("chapitre-la-fissure", 4, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 31)),
+            new Chapitre("chapitre-un-endroit", 4, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 37)),
+
+            /* — Acte V · La voix — à l'entrée de la Faille ———————————————————————————— */
+            new Chapitre("chapitre-des-mots", 5, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 43)),
+            new Chapitre("chapitre-quelqu-un", 5, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 49)),
+
+            /* — Acte VI · La mer — à l'entrée de la Saumure ——————————————————————————— */
+            new Chapitre("chapitre-la-frontiere", 6, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 55)),
+            new Chapitre("chapitre-une-mer-scellee", 6, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 59)),
+
+            /* — Acte VII · La pierre — tout creusé, puis les offrandes ———————————————— */
+            new Chapitre("chapitre-la-source", 7, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, Constantes.NOMBRE_DE_PALIERS)),
+            new Chapitre("chapitre-donner", 7, new DeclencheurDeSucces(QuoiDeclencheur.Offrandes, 1)),
+            new Chapitre("chapitre-quelque-chose-repond", 7, new DeclencheurDeSucces(QuoiDeclencheur.Offrandes, 3)),
+
+            /* — Acte VIII · L'esprit — le relais ouvre le dialogue ———————————————————— */
+            new Chapitre("chapitre-l-esprit-vient", 8, new DeclencheurDeSucces(QuoiDeclencheur.Offrandes, 4)),
+            new Chapitre("chapitre-le-relais", 8, new DeclencheurDeSucces(QuoiDeclencheur.Offrandes, Constantes.OFFRANDES_POUR_LE_RELAIS)),
+            new Chapitre("chapitre-plus-petit", 8, new DeclencheurDeSucces(QuoiDeclencheur.Offrandes, 6)),
+
+            /* — Acte IX · Franchir — le générique, puis la mare continue ——————————————— */
+            new Chapitre(FRANCHIR, 9, new DeclencheurDeSucces(QuoiDeclencheur.Offrandes, 8)),
         };
+
+        /// Le dernier chapitre : il ouvre le générique (2026-12-02).
+        public const string FRANCHIR = "chapitre-franchir";
 
         static readonly IReadOnlyDictionary<string, Chapitre> PAR_ID = Tous.ToDictionary(c => c.Id);
 

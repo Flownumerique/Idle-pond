@@ -704,6 +704,12 @@ namespace IdlePond.Noyau
         public const int FRANCHISSEMENTS_POUR_LES_DIRECTIVES = 3;
 
         /// <summary>
+        /// Le relais (2026-12-02, BACKEND lot 5) : à ce nombre d'offrandes faites à la pierre,
+        /// l'esprit relaie la voix, et elle passe au `Dialogue`. Acte VIII.
+        /// </summary>
+        public const int OFFRANDES_POUR_LE_RELAIS = 5; // [P] graine
+
+        /// <summary>
         /// §8.4 — plancher garanti sur l'assise I. Ce ne sont pas des réglages : ce sont
         /// les garanties que le contenu doit tenir, et que le test de cadence vérifie.
         /// </summary>

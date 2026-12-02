@@ -1,0 +1,134 @@
+using System;
+using System.IO;
+using System.Linq;
+using IdlePond.Jeu;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
+using NUnit.Framework;
+using Decimal = IdlePond.Noyau.Decimal;
+
+namespace IdlePond.Tests
+{
+    /// La fin (spec du 2026-12-02, BACKEND lot 5) : la pierre au fond de tout, les offrandes qui
+    /// font avancer les actes VII à IX, le relais qui ouvre le dialogue. Aucun effet sur l'économie.
+    public class FinTests
+    {
+        static EtatJeu Depart() => Reducteur.EtatInitial(1, Assises.PALIERS_LIVRES);
+
+        /// Tout est creusé dans cette vie ; la mare pleine si demandé.
+        static EtatJeu AuFond(bool pleine, int offrandes = 0)
+        {
+            var e = Depart();
+            e = e with
+            {
+                Cycle = e.Cycle with { PaliersOuverts = Constantes.NOMBRE_DE_PALIERS },
+                Permanent = e.Permanent with { ProfondeurMaxAtteinte = Constantes.NOMBRE_DE_PALIERS, Offrandes = offrandes },
+            };
+            var contenance = Economie.Contenance(e);
+            return e with { Cycle = e.Cycle with { ManaCourant = pleine ? contenance : contenance.Mul(0.5) } };
+        }
+
+        [Test, Description("la pierre n'est atteinte que quand tout est creusé dans cette vie")]
+        public void La_pierre_n_est_atteinte_que_tout_creuse()
+        {
+            Assert.That(Pierre.Atteinte(Depart()), Is.False);
+            Assert.That(Pierre.Atteinte(AuFond(pleine: false)), Is.True);
+        }
+
+        [Test, Description("une offrande demande la mare pleine, la vide entière, et se compte")]
+        public void Dedier_demande_la_mare_pleine_et_la_vide()
+        {
+            var amoitie = AuFond(pleine: false);
+            Assert.That(Pierre.PeutDedier(amoitie), Is.False);
+            Assert.That(Reducteur.Dedier(amoitie), Is.SameAs(amoitie), "à moitié pleine : rien");
+            Assert.That(Reducteur.Dedier(Depart()), Is.SameAs(Depart()).Or.Property("Permanent").Property("Offrandes").EqualTo(0));
+
+            var pleine = AuFond(pleine: true);
+            Assert.That(Pierre.PeutDedier(pleine), Is.True);
+            var apres = Reducteur.Dedier(pleine);
+            Assert.That(apres.Cycle.ManaCourant.ToNumber(), Is.EqualTo(0));
+            Assert.That(apres.Permanent.Offrandes, Is.EqualTo(1));
+        }
+
+        [Test, Description("loin de la pierre, dédier ne fait rien")]
+        public void Loin_de_la_pierre_dedier_ne_fait_rien()
+        {
+            var e = Depart();
+            e = e with { Cycle = e.Cycle with { ManaCourant = Economie.Contenance(e) } };
+            Assert.That(Reducteur.Dedier(e), Is.SameAs(e));
+        }
+
+        [Test, Description("une offrande ne touche ni la production ni le Souffle, et survit à la renaissance")]
+        public void Une_offrande_ne_touche_pas_l_economie()
+        {
+            var pleine = AuFond(pleine: true);
+            var apres = Reducteur.Dedier(pleine);
+            Assert.That(Economie.ProductionTotaleParSeconde(apres).ToNumber(),
+                Is.EqualTo(Economie.ProductionTotaleParSeconde(pleine).ToNumber()));
+            Assert.That(apres.Permanent.Souffle.ToNumber(), Is.EqualTo(pleine.Permanent.Souffle.ToNumber()));
+            Assert.That(apres.Permanent.ContenanceMana.ToNumber(), Is.EqualTo(pleine.Permanent.ContenanceMana.ToNumber()));
+            Assert.That(Renaissance.Renaitre(apres).Permanent.Offrandes, Is.EqualTo(1));
+        }
+
+        [Test, Description("le relais : la voix passe au dialogue au nombre d'offrandes du relais, pas avant")]
+        public void Le_relais_ouvre_le_dialogue()
+        {
+            Assert.That(Voix.PalierDe(AuFond(false, Constantes.OFFRANDES_POUR_LE_RELAIS - 1)), Is.Not.EqualTo(PalierDeVoix.Dialogue));
+            Assert.That(Voix.PalierDe(AuFond(false, Constantes.OFFRANDES_POUR_LE_RELAIS)), Is.EqualTo(PalierDeVoix.Dialogue));
+        }
+
+        [Test, Description("les offrandes ouvrent les actes VII à IX ; la dernière est « Franchir »")]
+        public void Les_offrandes_ouvrent_la_fin()
+        {
+            var franchir = Chapitres.ParId(Chapitres.FRANCHIR);
+            Assert.That(franchir, Is.Not.Null);
+            Assert.That(franchir.Acte, Is.EqualTo(9));
+            Assert.That(Chapitres.Tous.Last().Id, Is.EqualTo(Chapitres.FRANCHIR));
+
+            var avant = Recit.Verifier(AuFond(false, (int)franchir.Declencheur.Seuil - 1));
+            Assert.That(Recit.EstOuvert(avant, Chapitres.FRANCHIR), Is.False);
+            Assert.That(Recit.EstOuvert(avant, "chapitre-la-source"), Is.True, "la pierre trouvée, à la profondeur 62");
+            var fin = Recit.Verifier(AuFond(false, (int)franchir.Declencheur.Seuil));
+            Assert.That(Recit.EstOuvert(fin, Chapitres.FRANCHIR), Is.True);
+        }
+
+        [Test, Description("une offrande s'annonce à l'habillage, au journal et au son : OffrandeFaite")]
+        public void Une_offrande_fait_un_evenement()
+        {
+            var pleine = AuFond(pleine: true);
+            var evenements = Evenements.Entre(pleine, Reducteur.Dedier(pleine), false);
+            Assert.That(evenements.Select(e => e.Genre), Does.Contain(GenreDEvenement.OffrandeFaite));
+        }
+
+        [Test, Description("les offrandes se sauvegardent ; une save d'avant la pierre se lit à zéro")]
+        public void Les_offrandes_se_sauvegardent()
+        {
+            var dossier = Path.Combine(Path.GetTempPath(), "idlepond-fin-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var horloge = new HorlogeFigee(1_790_000_000_000L);
+                new Partie(horloge, AuFond(false, 3)).Sauvegarder(dossier);
+                Assert.That(Persistance.Charger(dossier, horloge).Etat.Permanent.Offrandes, Is.EqualTo(3));
+
+                var chemin = Persistance.CheminDeLaSauvegarde(dossier);
+                var json = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(chemin));
+                var retirees = json.Descendants().OfType<Newtonsoft.Json.Linq.JProperty>().Where(p => p.Name == "offrandes").ToList();
+                Assert.That(retirees.Count, Is.EqualTo(1), "la save écrit les offrandes");
+                foreach (var propriete in retirees) propriete.Remove();
+                File.WriteAllText(chemin, json.ToString());
+                Assert.That(Persistance.Charger(dossier, horloge).Etat.Permanent.Offrandes, Is.EqualTo(0));
+            }
+            finally { if (Directory.Exists(dossier)) Directory.Delete(dossier, true); }
+        }
+
+        [Test, Description("ce que le jeu ne dit jamais : aucun chapitre avant l'acte VII ne nomme la pierre")]
+        public void Avant_l_acte_VII_la_pierre_n_est_pas_nommee()
+        {
+            foreach (var c in Chapitres.Tous.Where(c => c.Acte < 7))
+            {
+                var (titre, texte) = Textes.DuChapitre(c.Id);
+                Assert.That((titre + " " + texte).ToLowerInvariant(), Does.Not.Contain("pierre"), c.Id);
+            }
+        }
+    }
+}

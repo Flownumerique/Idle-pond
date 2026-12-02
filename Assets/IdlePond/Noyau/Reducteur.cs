@@ -311,6 +311,22 @@ namespace IdlePond.Noyau
             return ReferenceEquals(apres, etat) ? etat : Technique.Apprendre(apres, BrancheTechnique.Amelioration);
         }
 
+        /// <summary>
+        /// Dédier à la pierre (2026-12-02, BACKEND lot 5, D6) : au fond de tout, la mare pleine se
+        /// vide entière dans la pierre, et l'offrande se compte, pour toujours. Rien ne revient :
+        /// ni production, ni Souffle, ni contenance. Rend le MÊME état si la pierre n'est pas là
+        /// ou si la mare n'est pas pleine.
+        /// </summary>
+        public static EtatJeu Dedier(EtatJeu etat)
+        {
+            if (!Pierre.PeutDedier(etat)) return etat;
+            return etat with
+            {
+                Cycle = etat.Cycle with { ManaCourant = Decimal.Zero },
+                Permanent = etat.Permanent with { Offrandes = etat.Permanent.Offrandes + 1 },
+            };
+        }
+
         public static EtatJeu Grandir(EtatJeu etat)
         {
             var apres = GrandirSansApprendre(etat);

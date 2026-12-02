@@ -36,12 +36,14 @@ namespace IdlePond.Noyau
         /// <summary>
         /// Le palier courant.
         ///
-        /// `Dialogue` n'est pas atteignable : il est déclenché par le relais (§12.2),
-        /// qui est du contenu de la v1.0. Il figure dans le type parce que le registre
-        /// d'un succès est figé POUR TOUJOURS au moment où il tombe — un type qui
-        /// gagnerait une valeur plus tard rendrait les saves d'aujourd'hui ambiguës.
+        /// `Dialogue` est déclenché par le relais (§12.2, livré le 2026-12-02) : à
+        /// `OFFRANDES_POUR_LE_RELAIS` offrandes faites à la pierre, l'esprit relaie la voix. Les
+        /// renaissances seules n'y mènent jamais.
         /// </summary>
-        public static PalierDeVoix PalierDe(EtatJeu etat) => PalierApres(etat.Permanent.NombreDeRenaissances);
+        public static PalierDeVoix PalierDe(EtatJeu etat) =>
+            etat.Permanent.Offrandes >= Constantes.OFFRANDES_POUR_LE_RELAIS
+                ? PalierDeVoix.Dialogue
+                : PalierApres(etat.Permanent.NombreDeRenaissances);
 
         /// <summary>
         /// Le même, depuis le seul nombre de renaissances.

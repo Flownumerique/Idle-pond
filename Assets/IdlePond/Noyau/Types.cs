@@ -66,6 +66,8 @@ namespace IdlePond.Noyau
     {
         Renaissances, PaliersOuverts, ProfondeurMax, EspecesDebloquees, NiveauDEspece,
         NiveauxCumules, ProductionParSeconde, Souffle, DensiteDePalier, PalierAuComplet,
+        // Les offrandes faites à la pierre (2026-12-02) : un compte qui ne redescend pas.
+        Offrandes,
     }
 
     /// Toujours un SEUIL relu sur l'état de fin de tick, jamais un événement
@@ -198,7 +200,10 @@ namespace IdlePond.Noyau
         IReadOnlyList<string> ReliquesTrouvees,
         // Les chapitres du récit ouverts (2026-12-01, BACKEND lot 3), dans l'ordre du registre,
         // chacun avec la vie où il s'est ouvert et la voix figée à ce moment, comme un succès.
-        IReadOnlyDictionary<string, EntreeDeSucces> Chapitres);
+        IReadOnlyDictionary<string, EntreeDeSucces> Chapitres,
+        // Les offrandes faites à la pierre (2026-12-02, BACKEND lot 5), toutes vies confondues.
+        // Elles font avancer les actes VII à IX ; aucun effet sur la production.
+        int Offrandes = 0);
 
     public sealed record MesureDeCycle(int Index, double DureeEcouleeSecondes, int PaliersOuverts,
         Decimal ProductionPicParSeconde, Decimal SouffleGagne);

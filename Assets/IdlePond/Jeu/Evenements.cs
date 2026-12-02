@@ -36,6 +36,8 @@ namespace IdlePond.Jeu
         Renaissance,
         /// Un nœud de l'arbre de technique vient d'être appris. `Sujet` : son identifiant.
         TechniqueApprise,
+        /// Une offrande vient d'être faite à la pierre (2026-12-02). `Valeur` : le compte des offrandes.
+        OffrandeFaite,
     }
 
     /// <summary>
@@ -77,6 +79,8 @@ namespace IdlePond.Jeu
             }
             // Une partie remplacée ou réinitialisée (moins de renaissances) : pas d'événement.
             if (apres.Permanent.NombreDeRenaissances < avant.Permanent.NombreDeRenaissances) return AUCUN;
+            if (apres.Permanent.Offrandes > avant.Permanent.Offrandes)
+                Noter(GenreDEvenement.OffrandeFaite, null, apres.Permanent.Offrandes);
 
             for (var palier = avant.Cycle.PaliersOuverts; palier < apres.Cycle.PaliersOuverts; palier += 1)
                 Noter(GenreDEvenement.CreuxOuvert, null, palier);
