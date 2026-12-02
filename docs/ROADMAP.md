@@ -52,6 +52,10 @@ la save — sessions, absences (réelles et créditées), achats, succès, lieux
 renaissances, une ligne par minute d'application ouverte. Réglages ▸ Jeu ▸ « Envoyer le relevé »
 l'envoie au PC (`outils/servir.py`, qui remplace `http.server`), ou le télécharge ;
 `outils/lire_releve.py` le résume. Spec : `2026-12-02-telemetrie-d-une-vraie-partie-design.md`.
+**Vu le 2026-12-02 dans un navigateur du PC** (build WebGL, format téléphone, `servir.py`) : le
+bouton envoie, le relevé arrive dans `Logs/releves/` (absence, session, minute avec ses 15
+touchers) ; serveur coupé, le même bouton télécharge le relevé, qui se lit pareil. **Reste à voir
+au doigt sur le téléphone**, à la première session.
 
 **Outillage** : MCP for Unity (l'éditeur se pilote depuis Claude Code) et les
 **ateliers**, des bacs à sable à sauvegarde redirigée — voir le README.

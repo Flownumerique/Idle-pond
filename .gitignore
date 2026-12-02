@@ -45,3 +45,6 @@ dist-ssr
 .playwright-mcp/
 # Artefacts Burst d’un build WebGL
 /Data/
+
+# Python
+__pycache__/
