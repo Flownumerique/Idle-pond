@@ -142,6 +142,29 @@ namespace IdlePond.TestsDeJeu
         }
 
         [UnityTest]
+        public IEnumerator Envoyer_le_releve_l_ecrit_a_cote_de_la_partie_hors_navigateur()
+        {
+            yield return OuvrirLOngletJeu();
+            var bouton = racine.Q<VisualElement>("envoyer-le-releve");
+            Assert.That(bouton, Is.Not.Null, "le bouton est dans l'onglet Jeu");
+            // Il est en bas de l'onglet : le doigt touche à l'écran, on y fait d'abord défiler.
+            bouton.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(bouton);
+            yield return null;
+            yield return null;
+
+            yield return Doigt.Toucher(bouton);
+            yield return null;
+            var issue = racine.Q<Label>("issue-du-releve");
+            Assert.That(issue.text, Does.StartWith("Écrit dans "));
+            var releves = Directory.GetFiles(Boucle.DossierDeSauvegarde(), "idlepond-releve-*.json");
+            Assert.That(releves, Is.Not.Empty, "le relevé est dans le dossier redirigé");
+            var paquet = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(releves[0]));
+            Assert.That((int)paquet["version"], Is.EqualTo(1));
+            Assert.That(((Newtonsoft.Json.Linq.JArray)paquet["journal"]).Count, Is.GreaterThan(0), "la session de la Mare est dans le journal");
+            foreach (var releve in releves) File.Delete(releve);
+        }
+
+        [UnityTest]
         public IEnumerator Effacer_demande_deux_touchers_puis_rend_une_partie_neuve_et_une_copie()
         {
             DonnerDuMana();

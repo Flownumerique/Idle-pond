@@ -43,6 +43,8 @@ namespace IdlePond.Jeu.UI
             public Func<string> Exporter;
             public Action<string> Copier;
             public Func<string, string> Importer;
+            /// Envoyer le relevé (télémétrie, 2026-12-02) : reçoit le rappel qui pose le texte final.
+            public Action<Action<string>> EnvoyerLeReleve;
         }
 
         /// Le temps où « Copié. » remplace le libellé du bouton.
@@ -227,6 +229,43 @@ namespace IdlePond.Jeu.UI
             }));
             reprendre.Add(refus);
             colle.RegisterValueChangedCallback(_ => Elements.Montrer(refus, false));
+
+            if (transfert.EnvoyerLeReleve != null) ConstruireLEnvoi(page, transfert.EnvoyerLeReleve);
+        }
+
+        /// <summary>
+        /// Envoyer le relevé au PC, ou le télécharger (télémétrie, 2026-12-02). Le bouton dit
+        /// « Envoi… » et ne répond plus tant que l'envoi court ; puis il dit ce qui s'est passé,
+        /// et le libellé revient.
+        /// </summary>
+        void ConstruireLEnvoi(VisualElement page, Action<Action<string>> envoyer)
+        {
+            var ligne = Ligne(page, E.ENVOYER_LE_RELEVE, E.ENVOYER_DETAIL);
+            var bouton = Elements.Conteneur("bouton bouton-sobre", "envoyer-le-releve");
+            var libelle = Elements.Texte("base titre", E.ENVOYER_LE_RELEVE);
+            bouton.Add(libelle);
+            var issue = Elements.Texte("doux sm reglages-detail", "", "issue-du-releve");
+            Elements.Montrer(issue, false);
+            var enCours = false;
+            IVisualElementScheduledItem minuterie = null;
+            bouton.AddManipulator(new Clickable(() =>
+            {
+                if (enCours) return;
+                enCours = true;
+                Elements.Poser(libelle, E.ENVOI_EN_COURS);
+                Elements.Montrer(issue, false);
+                envoyer(texte =>
+                {
+                    enCours = false;
+                    Elements.Poser(libelle, E.ENVOYER_LE_RELEVE);
+                    Elements.Poser(issue, texte);
+                    Elements.Montrer(issue, true);
+                    minuterie?.Pause();
+                    minuterie = bouton.schedule.Execute(() => Elements.Montrer(issue, false)).StartingIn(4 * DUREE_DU_COPIE_MS);
+                });
+            }));
+            ligne.Add(bouton);
+            ligne.Add(issue);
         }
 
         /// Le clavier, sur PC : oui ou non, et la liste de ce que fait chaque touche.

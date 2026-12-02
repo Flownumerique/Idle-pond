@@ -890,6 +890,13 @@ namespace IdlePond.Noyau.Donnees
             public const string REPRENDRE_UN_CODE = "Reprendre une partie";
             public const string REPRENDRE_DETAIL = "Colle un code ici. Il remplace ta partie ; une copie de celle-ci est gardée à côté de la sauvegarde.";
             public const string REPRENDRE_CE_CODE = "Reprendre ce code";
+            public const string ENVOYER_LE_RELEVE = "Envoyer le relevé";
+            public const string ENVOYER_DETAIL = "Pour mesurer la partie : envoie au PC ce que le jeu a noté.";
+            public const string ENVOI_EN_COURS = "Envoi…";
+            public const string RELEVE_ENVOYE = "Envoyé au PC.";
+            public const string RELEVE_TELECHARGE = "Pas de PC : téléchargé sur l'appareil.";
+            public const string RELEVE_ECRIT = "Écrit dans {0}";
+            public const string RELEVE_ECHEC = "L'envoi a échoué.";
             public const string CODE_VIDE = "Colle d’abord un code.";
             public const string CODE_INCONNU = "Ce texte n’est pas un code de partie.";
             public const string CODE_ABIME = "Ce code est incomplet ou abîmé : rien n’a changé.";

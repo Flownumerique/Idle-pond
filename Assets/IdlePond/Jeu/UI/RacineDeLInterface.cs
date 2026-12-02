@@ -235,6 +235,7 @@ namespace IdlePond.Jeu.UI
                     Exporter = () => partie.Exporter(),
                     Copier = code => GUIUtility.systemCopyBuffer = code,
                     Importer = ImporterLaPartie,
+                    EnvoyerLeReleve = EnvoyerLeReleve,
                 });
             accueil = new Accueil(racine.Q<VisualElement>("accueil"), EffacerLaPartie,
                 () => dock.Choisir(Tiroir.Reglages),
@@ -360,6 +361,30 @@ namespace IdlePond.Jeu.UI
             dock.Fermer();
             AfficherLesAnnonces();
             return null;
+        }
+
+        /// <summary>
+        /// Le relevé de la partie, pour la mesurer (télémétrie, 2026-12-02) : la partie et le
+        /// journal sont d'abord écrits, pour que le paquet soit à jour, puis il part.
+        /// </summary>
+        void EnvoyerLeReleve(Action<string> fini)
+        {
+            var dossier = Boucle.DossierDeSauvegarde();
+            try
+            {
+                partie.Sauvegarder(dossier);
+                var journal = Boucle.JournalCourant;
+                if (journal != null) JournalSurDisque.Ajouter(dossier, journal.Vider());
+                var maintenant = new HorlogeSysteme().MaintenantMs();
+                var paquet = PaquetDeReleve.Construire(dossier, maintenant, Application.platform.ToString(), $"{Screen.width}x{Screen.height}");
+                EnvoiDuReleve.Obtenir().Envoyer(paquet, PaquetDeReleve.NomDeFichier(maintenant), dossier,
+                    issue => fini(EnvoiDuReleve.Libelle(issue)));
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                fini(EnvoiDuReleve.Libelle("echec"));
+            }
         }
 
         /* ─── La pause et le clavier (2026-12-01) ──────────────────────────────────── */
