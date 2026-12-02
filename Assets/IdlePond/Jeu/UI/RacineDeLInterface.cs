@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using UnityEngine;
 using UnityEngine.UIElements;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
@@ -47,6 +48,8 @@ namespace IdlePond.Jeu.UI
         Barre barre;
         Lieu lieu;
         Creusement creusement;
+        OffrandeALaPierre pierre;
+        Generique generique;
         Dock dock;
         Retour retour;
         FicheDuHeros fiche;
@@ -184,6 +187,9 @@ namespace IdlePond.Jeu.UI
             barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
             lieu = new Lieu(racine.Q<VisualElement>("lieu"));
             creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser());
+            pierre = new OffrandeALaPierre(racine.Q<VisualElement>("pierre"), () => p.Dedier());
+            generique = new Generique(racine.Q<VisualElement>("generique"),
+                () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher());
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour());
@@ -257,7 +263,7 @@ namespace IdlePond.Jeu.UI
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, creusement.Rafraichir, fiche.Rafraichir,
+                barre.Rafraichir, lieu.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
             };
@@ -304,7 +310,23 @@ namespace IdlePond.Jeu.UI
                 try { rafraichir(etat); }
                 catch (Exception exception) { Debug.LogException(exception, this); }
             }
+            // Une annonce arrivée sans succès — un chapitre, un lieu, une expédition rentrée —
+            // s'affiche au pas suivant, sans attendre le prochain succès (2026-12-02 : c'est ce
+            // qui ouvre le générique à temps).
+            var enAttente = partie.AAnnoncer.Count;
+            if (enAttente != annoncesVues)
+            {
+                annoncesVues = enAttente;
+                if (enAttente > 0)
+                {
+                    try { AfficherLesAnnonces(); }
+                    catch (Exception exception) { Debug.LogException(exception, this); }
+                }
+            }
         }
+
+        /// Le nombre d'annonces en attente au dernier pas : un changement les fait afficher.
+        int annoncesVues;
 
         void SurSucces(System.Collections.Generic.IReadOnlyList<string> _)
         {
@@ -325,6 +347,19 @@ namespace IdlePond.Jeu.UI
             if (ServicesDePartie.AccueilDemande || (accueil != null && accueil.Ouvert)) return;
             // Sous la pause non plus : elles s'y éteindraient sans être lues.
             if (pause != null && pause.Ouverte) return;
+            // « Franchir » (2026-12-02) : pas une ligne, le générique. Les autres annonces attendent
+            // qu'il se referme.
+            if (generique != null)
+            {
+                if (generique.Ouvert) return;
+                var fin = Partie.ANNONCE_DE_CHAPITRE + Chapitres.FRANCHIR;
+                if (partie.AAnnoncer.Contains(fin))
+                {
+                    partie.OublierAnnonce(fin);
+                    generique.Ouvrir();
+                    return;
+                }
+            }
             // Une partie reprise d'une copie se dit toujours : ce n'est pas un succès, c'est ce
             // qu'il est arrivé à la sauvegarde du joueur.
             if (!reglages.Courants.AnnoncesAffichees)

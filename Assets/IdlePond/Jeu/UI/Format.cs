@@ -108,6 +108,9 @@ namespace IdlePond.Jeu.UI
         /// La profondeur d'un creux, en brasses. Une mesure, pas un nom de couche : le
         /// premier creux est à zéro brasse, on descend d'une brasse par creusement.
         /// </summary>
+        /// Le compte des offrandes faites à la pierre (2026-12-02).
+        public static string Offrandes(int n) => n == 1 ? E.OFFRANDES_UNE : Remplir(E.OFFRANDES_PLUSIEURS, n);
+
         public static string Profondeur(int palier) =>
             palier == 0 ? E.A_FLEUR_D_EAU : Remplir(palier > 1 ? E.BRASSES : E.BRASSE, palier);
 

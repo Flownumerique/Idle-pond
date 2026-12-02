@@ -303,6 +303,9 @@ namespace IdlePond.Jeu
 
         public void Grandir() => Appliquer(Reducteur.Grandir);
 
+        /// Dédier la mare pleine à la pierre (2026-12-02) : `Reducteur.Dedier`.
+        public void Dedier() => Appliquer(Reducteur.Dedier);
+
         public void AcheterUneAmelioration(string id) => Appliquer(etat => Reducteur.AcheterUneAmelioration(etat, id));
 
         /// Tout le Souffle payable, le rang le moins cher d'abord.

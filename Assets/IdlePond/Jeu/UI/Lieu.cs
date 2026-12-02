@@ -33,6 +33,42 @@ namespace IdlePond.Jeu.UI
     }
 
     /// <summary>
+    /// La pierre (2026-12-02, spec « la fin ») : quand tout est creusé, « Dédier à la pierre »
+    /// prend la place de « Creuser plus bas ». Sa jauge se remplit avec la mare ; il s'allume
+    /// quand elle est pleine. En dessous, le compte des offrandes, qui ne redescend jamais.
+    /// </summary>
+    public sealed class OffrandeALaPierre
+    {
+        readonly VisualElement racine;
+        readonly BoutonDAchat bouton;
+        readonly Label compte;
+
+        public OffrandeALaPierre(VisualElement racine, Action surOffrande)
+        {
+            this.racine = racine;
+            bouton = new BoutonDAchat("bouton-dedier", E.DEDIER, surOffrande);
+            bouton.Racine.name = "bouton-dedier";
+            racine.Add(bouton.Racine);
+            compte = Elements.Texte("doux sm pierre-compte");
+            racine.Add(compte);
+        }
+
+        public void Rafraichir(EtatJeu etat)
+        {
+            var atteinte = Pierre.Atteinte(etat);
+            Elements.Montrer(racine, atteinte);
+            if (!atteinte) return;
+            var contenance = Economie.Contenance(etat);
+            Elements.Poser(bouton.Cout, E.DEDIER_QUAND_PLEINE);
+            bouton.Progresser(etat.Cycle.ManaCourant, contenance);
+            bouton.Regler(Pierre.PeutDedier(etat));
+            var offrandes = etat.Permanent.Offrandes;
+            Elements.Montrer(compte, offrandes > 0);
+            Elements.Poser(compte, Format.Offrandes(offrandes));
+        }
+    }
+
+    /// <summary>
     /// Le bouton « Creuser plus bas », posé sur la mare au-dessus du dock : c'est le geste
     /// qui fait progresser, il se voit sans ouvrir de tiroir. Il suit la règle des achats —
     /// éteint quand on ne peut pas payer, jamais caché pour ça — et ne disparaît que quand

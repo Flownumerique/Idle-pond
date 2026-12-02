@@ -62,6 +62,16 @@ namespace IdlePond.Tests
             Assert.That((int)minute["achatsAuto"], Is.EqualTo(1));
         }
 
+        [Test, Description("une offrande à la pierre fait sa ligne d'achat")]
+        public void Une_offrande_fait_sa_ligne()
+        {
+            var (journal, _, etat) = Neuf();
+            journal.Evenements(new[] { new EvenementDeJeu(GenreDEvenement.OffrandeFaite, null, 1) }, etat);
+            var ligne = Lignes(journal).Single();
+            Assert.That((string)ligne["type"], Is.EqualTo("achat"));
+            Assert.That((string)ligne["genre"], Is.EqualTo("OffrandeFaite"));
+        }
+
         [Test, Description("les touchers se comptent dans la minute, et le compte repart à chaque minute")]
         public void Les_touchers_se_comptent_dans_la_minute()
         {

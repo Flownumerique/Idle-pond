@@ -121,6 +121,24 @@ namespace IdlePond.Tests
             finally { if (Directory.Exists(dossier)) Directory.Delete(dossier, true); }
         }
 
+        [Test, Description("la partie dédie, et le dit aux abonnés : OffrandeFaite")]
+        public void La_partie_dedie_et_le_dit()
+        {
+            var partie = new Partie(new HorlogeFigee(1_790_000_000_000L), AuFond(pleine: true));
+            System.Collections.Generic.IReadOnlyList<EvenementDeJeu> recus = null;
+            partie.EvenementsDeJeu += e => recus = e;
+            partie.Dedier();
+            Assert.That(partie.Etat.Permanent.Offrandes, Is.EqualTo(1));
+            Assert.That(recus?.Select(e => e.Genre), Does.Contain(GenreDEvenement.OffrandeFaite));
+        }
+
+        [Test, Description("le compte des offrandes s'écrit au singulier puis au pluriel")]
+        public void Le_compte_des_offrandes_s_ecrit()
+        {
+            Assert.That(IdlePond.Jeu.UI.Format.Offrandes(1), Is.EqualTo("1 offrande"));
+            Assert.That(IdlePond.Jeu.UI.Format.Offrandes(8), Is.EqualTo("8 offrandes"));
+        }
+
         [Test, Description("ce que le jeu ne dit jamais : aucun chapitre avant l'acte VII ne nomme la pierre")]
         public void Avant_l_acte_VII_la_pierre_n_est_pas_nommee()
         {

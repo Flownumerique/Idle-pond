@@ -20,6 +20,8 @@
             <ui:VisualElement name="retour" class="retour" />
             <ui:VisualElement name="annonces" picking-mode="Ignore" />
             <ui:VisualElement name="creuser" class="creuser" />
+            <!-- La pierre (2026-12-02) : à la place de « Creuser plus bas » quand tout est creusé. -->
+            <ui:VisualElement name="pierre" class="creuser pierre" />
             <ui:VisualElement name="voile-du-tiroir" class="voile-du-tiroir" />
             <ui:VisualElement name="tiroir" class="tiroir">
                 <ui:VisualElement name="tiroir-tete" class="tiroir-tete" />
@@ -53,5 +55,7 @@
         <ui:VisualElement name="pause" />
         <!-- L'écran d'accueil, par-dessus tout : montré au lancement si l'amorce le demande. -->
         <ui:VisualElement name="accueil" />
+        <!-- Le générique (2026-12-02) : à l'ouverture de « Franchir », par-dessus tout. -->
+        <ui:VisualElement name="generique" />
     </ui:VisualElement>
 </ui:UXML>
