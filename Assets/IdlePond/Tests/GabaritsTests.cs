@@ -100,11 +100,13 @@ namespace IdlePond.Tests
         [Test, Description("une assise sans dessin emprunte le décor de la Noue, plus sombre, sans erreur")]
         public void Une_assise_sans_dessin_emprunte_la_Noue_assombrie()
         {
-            var profonde = Assises.Toutes[2].Id;
+            // La première assise que RegistreDArt ne dessine pas (la Saumure, depuis la Faille).
+            var sansDessin = Assises.Toutes.First(a => !RegistreDArt.ASSISES_DESSINEES.Contains(a.Id));
+            var profonde = sansDessin.Id;
             var decor = RegistreDArt.DecorDe(profonde);
             Assert.That(decor.Assise, Is.EqualTo(profonde));
             Assert.That(decor.Berge, Is.False);
-            Assert.That(RegistreDArt.LumiereDuPalier(Assises.Toutes[2].IndexPremierPalier),
+            Assert.That(RegistreDArt.LumiereDuPalier(sansDessin.IndexPremierPalier),
                 Is.LessThan(RegistreDArt.LumiereDuPalier(Assises.Toutes[0].IndexPremierPalier + 5)));
             Assert.That(() => RegistreDArt.LumiereDuPalier(61), Throws.Nothing);
             Assert.That(RegistreDArt.MarqueDe(profonde), Is.Null);
@@ -261,7 +263,8 @@ namespace IdlePond.Tests
         public void Chaque_espece_livree_a_ses_images()
         {
             var livrees = Chemins.EspecesLivrees().ToList();
-            Assert.That(livrees.Select(e => e.Id), Is.EqualTo(new[] { "vairon", "loche", "epinoche", "chabot", "lamproie", "ombre" }));
+            // Depuis la Saumure, tout le monde est livré.
+            Assert.That(livrees.Select(e => e.Id), Is.EqualTo(Especes.Toutes.Select(e => e.Id)));
             foreach (var espece in livrees)
                 for (var image = 0; image < Gabarits.IMAGES_D_ESPECE; image++)
                 {
