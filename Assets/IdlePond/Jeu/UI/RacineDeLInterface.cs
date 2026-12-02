@@ -339,6 +339,7 @@ namespace IdlePond.Jeu.UI
         void EffacerLaPartie()
         {
             partie.Reinitialiser(Boucle.DossierDeSauvegarde());
+            Boucle.JournalCourant?.Coupure("effacee", partie.Etat);
             retour.Afficher(partie.Retour, partie.Rapport);
             AfficherLesAnnonces();
         }
@@ -353,6 +354,7 @@ namespace IdlePond.Jeu.UI
         {
             var import = partie.Importer(code, Boucle.DossierDeSauvegarde());
             if (!import.Reussi) return import.Refus;
+            Boucle.JournalCourant?.Coupure("importee", partie.Etat);
             retour.Afficher(partie.Retour, partie.Rapport);
             if (accueil.Ouvert) accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: false));
             dock.Fermer();

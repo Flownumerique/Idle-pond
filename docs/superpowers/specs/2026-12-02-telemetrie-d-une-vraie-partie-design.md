@@ -44,7 +44,7 @@ Une ligne JSON par moment. Chaque ligne porte `t` (instant de mur, ms, horloge d
 
 | `type` | Quand | Champs |
 |---|---|---|
-| `session` | lancement de la boucle, retour de pause | `raison` (`lancement` \| `retour`), `renaissances`, `palier`, `plateforme`, `ecran` (l × h) |
+| `session` | lancement de la boucle, retour de pause | `raison` (`lancement` \| `retour`), `renaissances`, `creux` (le palier ouvert), `plateforme`, `ecran` (l × h) |
 | `pause` | mise en arrière-plan, sortie | `raison` (`pause` \| `sortie`), `dureeSession` (s) |
 | `absence` | `Partie.Reprendre` | `absentes`, `creditees` (s), `plafond` (s), `succes` (nombre) |
 | `achat` | `EvenementsDeJeu`, gestes du joueur seulement | `genre` (`GenreDEvenement`), `sujet`, `valeur`, `manaRestant` après l'achat |
@@ -52,7 +52,7 @@ Une ligne JSON par moment. Chaque ligne porte `t` (instant de mur, ms, horloge d
 | `lieu` | percée vers un lieu (annonce `lieu:`) | `id` |
 | `pleine` | le stock touche la contenance (événement existant) | — |
 | `renaissance` | une renaissance de plus | les champs de la ligne actuelle de `telemetrie.jsonl` |
-| `minute` | toutes les 60 s de jeu actif | `manaParSeconde`, `mana`, `contenance`, `palier`, `touchers` (dans la minute), `achatsAuto` (achats des techniques dans la minute), `niveauHeros` |
+| `minute` | toutes les 60 s de jeu actif | `manaParSeconde`, `mana`, `contenance`, `creux`, `touchers` (dans la minute), `achatsAuto` (achats des techniques dans la minute), `niveauHeros` |
 | `partie` | effacer la partie, reprendre un code | `raison` (`effacee` \| `importee`) |
 
 - **Les touchers ne font pas de ligne chacun** (jusqu'à dix par seconde) : ils se comptent dans

@@ -32,7 +32,10 @@ namespace IdlePond.Jeu
         Partie partie;
         MagasinDeReglages reglages;
         string dossier;
-        ICollecteur collecteur = CollecteurSilencieux.Instance;
+        /// Le journal de la partie (télémétrie, 2026-12-02), vidé sur le disque à chaque sauvegarde.
+        Journal journal;
+        /// Le temps de mur au premier plan depuis la dernière ligne `session`.
+        double dureeDeLaSession;
         /// Le nombre de renaissances déjà relevé : chaque renaissance de plus écrit une ligne.
         int renaissancesRelevees;
         double cumul;
@@ -65,6 +68,10 @@ namespace IdlePond.Jeu
                 return magasin;
             });
 
+        /// Le journal de la boucle active, pour que l'interface y marque les coupures (partie
+        /// effacée, partie importée). Null sans boucle.
+        public static Journal JournalCourant { get; private set; }
+
         /// Le dossier de la partie : celui du joueur, sauf si un atelier l'a redirigé.
         public static string DossierDeSauvegarde() => ServicesDePartie.DossierDeSauvegardeRedirige ?? Application.persistentDataPath;
 
@@ -83,8 +90,45 @@ namespace IdlePond.Jeu
             dossier = DossierDeSauvegarde();
             partie = ObtenirOuCreerLaPartie();
             reglages = ObtenirOuCreerLesReglages();
-            collecteur = new CollecteurSurDisque(dossier);
             renaissancesRelevees = partie.Etat.Permanent.NombreDeRenaissances;
+            journal = new Journal(new HorlogeSysteme());
+            JournalCourant = journal;
+            partie.Touchee += NoterLeToucher;
+            partie.EvenementsDeJeu += NoterLesEvenements;
+            partie.SuccesDeclenches += NoterLesSucces;
+            partie.AbsenceRelevee += NoterLAbsence;
+            partie.LieuAtteint += NoterLeLieu;
+            // L'absence de l'ouverture a été créditée avant qu'on écoute : elle précède la session.
+            var ouverture = partie.PrendreLAbsenceDeLOuverture();
+            if (ouverture != null) NoterLAbsence(ouverture);
+            Proteger(() => NoterLaSession("lancement"));
+        }
+
+        void OnDestroy()
+        {
+            if (partie != null)
+            {
+                partie.Touchee -= NoterLeToucher;
+                partie.EvenementsDeJeu -= NoterLesEvenements;
+                partie.SuccesDeclenches -= NoterLesSucces;
+                partie.AbsenceRelevee -= NoterLAbsence;
+                partie.LieuAtteint -= NoterLeLieu;
+            }
+            if (ReferenceEquals(JournalCourant, journal)) JournalCourant = null;
+        }
+
+        /* ─── Le journal (télémétrie, 2026-12-02) ───────────────────────────────────── */
+
+        void NoterLeToucher(GainDuToucher _) => journal.Toucher();
+        void NoterLesEvenements(System.Collections.Generic.IReadOnlyList<EvenementDeJeu> e) => Proteger(() => journal.Evenements(e, partie.Etat));
+        void NoterLesSucces(System.Collections.Generic.IReadOnlyList<string> ids) => Proteger(() => journal.Succes(ids, partie.Etat));
+        void NoterLAbsence(AbsenceMesuree mesure) => Proteger(() => journal.Absence(mesure, partie.Etat));
+        void NoterLeLieu(string lieu) => Proteger(() => journal.Lieu(lieu, partie.Etat));
+
+        void NoterLaSession(string raison)
+        {
+            dureeDeLaSession = 0;
+            journal.Session(raison, partie.Etat, Application.platform.ToString(), $"{Screen.width}x{Screen.height}");
         }
 
         void Update()
@@ -99,6 +143,8 @@ namespace IdlePond.Jeu
                 sauvegardeAJour = false;
             }
             ReleverLesRenaissances();
+            dureeDeLaSession += dt;
+            Proteger(() => journal.Avancer(dt, partie.Etat));
             depuisLaSauvegarde += dt;
             if (depuisLaSauvegarde >= PERIODE_DE_SAUVEGARDE_S) Sauvegarder();
             Proteger(() => reglages.Avancer(dt));
@@ -149,7 +195,7 @@ namespace IdlePond.Jeu
         {
             var renaissances = partie.Etat.Permanent.NombreDeRenaissances;
             if (renaissances > renaissancesRelevees)
-                Proteger(() => collecteur.Publier(Telemetrie.Relever(partie.Etat)));
+                Proteger(() => journal.Renaissance(Telemetrie.Relever(partie.Etat), partie.Etat));
             renaissancesRelevees = renaissances;
         }
 
@@ -172,11 +218,13 @@ namespace IdlePond.Jeu
             Taire(enPause);
             if (enPause)
             {
+                Proteger(() => journal.Pause("pause", partie.Etat, dureeDeLaSession));
                 Sauvegarder();
                 Proteger(() => reglages?.Enregistrer());
                 return;
             }
             partie.Reprendre();
+            Proteger(() => NoterLaSession("retour"));
             // Le temps d'avant la pause n'est pas du temps à jouer : il vient d'être crédité.
             cumul = 0;
             depuisLaSauvegarde = 0;
@@ -185,7 +233,9 @@ namespace IdlePond.Jeu
 
         void OnApplicationQuit()
         {
+            if (partie != null) Proteger(() => journal.Pause("sortie", partie.Etat, dureeDeLaSession));
             if (partie != null && !sauvegardeAJour) Sauvegarder();
+            else if (partie != null) ViderLeJournal();
             Proteger(() => reglages?.Enregistrer());
         }
 
@@ -196,6 +246,7 @@ namespace IdlePond.Jeu
             {
                 partie.Sauvegarder(dossier);
                 sauvegardeAJour = true;
+                ViderLeJournal();
             }
             catch (Exception e)
             {
@@ -205,5 +256,8 @@ namespace IdlePond.Jeu
                 Debug.LogException(e);
             }
         }
+
+        /// Le tampon du journal part sur le disque : aux sauvegardes seulement, jamais par événement.
+        void ViderLeJournal() => Proteger(() => JournalSurDisque.Ajouter(dossier, journal.Vider()));
     }
 }

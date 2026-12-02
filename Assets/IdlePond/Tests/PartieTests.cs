@@ -412,35 +412,29 @@ namespace IdlePond.Tests
             Assert.That(releve.Succes, Is.GreaterThanOrEqualTo(0));
         }
 
-        [Test, Description("le collecteur silencieux accepte un relevé sans rien en faire")]
-        public void Le_collecteur_silencieux_accepte_un_releve_sans_rien_en_faire()
+        [Test, Description("l'absence crédité à l'ouverture se prend une fois, pour le journal qui n'écoutait pas encore")]
+        public void L_absence_de_l_ouverture_se_prend_une_fois() => DansUnDossier(dossier =>
         {
-            ICollecteur collecteur = CollecteurSilencieux.Instance;
-            var releve = Telemetrie.Relever(EtatDeTravail.Creer());
-            Assert.That(() => { collecteur.Publier(releve); }, Throws.Nothing);
-        }
+            var horloge = new HorlogeFigee(DEPART);
+            new Partie(horloge).Sauvegarder(dossier);
+            horloge.AvancerMs(2 * 3_600_000L);
+            var partie = Partie.Ouvrir(horloge, dossier);
+            var absence = partie.PrendreLAbsenceDeLOuverture();
+            Assert.That(absence, Is.Not.Null);
+            Assert.That(absence.SecondesAbsentes, Is.EqualTo(2 * 3600));
+            Assert.That(partie.PrendreLAbsenceDeLOuverture(), Is.Null);
+        });
 
-        [Test, Description("le collecteur sur disque écrit une ligne par renaissance, et rien pour une partie sans cycle clos")]
-        public void Le_collecteur_sur_disque_ecrit_une_ligne_par_renaissance() => DansUnDossier(dossier =>
+        [Test, Description("le journal suit la redirection de la sauvegarde : un atelier n'écrit pas dans celui du joueur")]
+        public void Le_journal_suit_la_redirection_de_la_sauvegarde() => DansUnDossier(dossier =>
         {
-            var collecteur = new CollecteurSurDisque(dossier);
-
-            collecteur.Publier(Telemetrie.Relever(EtatDeTravail.Creer()));
-            Assert.That(File.Exists(collecteur.Chemin), Is.False, "aucun cycle clos : rien à écrire");
-
-            var uneVie = IdlePond.Simulateur.Simulateur.Simuler(1, limiteDeContenu: Assises.PALIERS_LIVRES);
-            collecteur.Publier(uneVie.Releve);
-            var deuxVies = IdlePond.Simulateur.Simulateur.Simuler(2, limiteDeContenu: Assises.PALIERS_LIVRES);
-            collecteur.Publier(deuxVies.Releve);
-
-            var lignes = File.ReadAllLines(collecteur.Chemin);
-            Assert.That(lignes.Length, Is.EqualTo(2));
-            var premiere = Newtonsoft.Json.Linq.JObject.Parse(lignes[0]);
-            var seconde = Newtonsoft.Json.Linq.JObject.Parse(lignes[1]);
-            Assert.That((int)premiere["renaissances"], Is.EqualTo(1));
-            Assert.That((int)seconde["renaissances"], Is.EqualTo(2));
-            Assert.That((double)premiere["dureeSecondes"], Is.EqualTo(uneVie.Cycles[0].DureeEcouleeSecondes));
-            Assert.That((int)seconde["paliersOuverts"], Is.EqualTo(deuxVies.Cycles[1].PaliersOuverts));
+            try
+            {
+                ServicesDePartie.RedirigerLaSauvegarde(dossier);
+                Assert.That(Path.GetDirectoryName(JournalSurDisque.Chemin(Boucle.DossierDeSauvegarde())), Is.EqualTo(dossier));
+                Assert.That(Path.GetFileName(JournalSurDisque.Chemin(dossier)), Is.EqualTo("journal.jsonl"));
+            }
+            finally { ServicesDePartie.Oublier(); }
         });
     
         [Test, Description("réinitialiser rend une partie neuve, et garde une copie relisible de l'ancienne")]

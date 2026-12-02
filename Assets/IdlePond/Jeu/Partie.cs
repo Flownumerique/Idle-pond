@@ -185,6 +185,17 @@ namespace IdlePond.Jeu
         /// Un lieu atteint par la percée : l'identifiant de son assise (télémétrie, 2026-12-02).
         public event Action<string> LieuAtteint;
 
+        AbsenceMesuree absenceDeLOuverture;
+
+        /// L'absence créditée par `Ouvrir`, avant que quiconque ait pu écouter `AbsenceRelevee` :
+        /// rendue une fois, puis oubliée (télémétrie, 2026-12-02).
+        public AbsenceMesuree PrendreLAbsenceDeLOuverture()
+        {
+            var absence = absenceDeLOuverture;
+            absenceDeLOuverture = null;
+            return absence;
+        }
+
         /// Une annonce d'arrivée dans un lieu (2026-11-25) se reconnaît à ce préfixe ; le reste
         /// est l'identifiant du lieu. Les annonces de succès, elles, portent leur identifiant.
         public const string ANNONCE_DE_LIEU = "lieu:";
@@ -259,7 +270,11 @@ namespace IdlePond.Jeu
         {
             var chargement = Persistance.Charger(dossier, horloge);
             var partie = new Partie(horloge, chargement.Etat, chargement.DernierInstantMs);
+            AbsenceMesuree mesuree = null;
+            partie.AbsenceRelevee += m => mesuree = m;
             partie.Reprendre();
+            partie.AbsenceRelevee = null;
+            partie.absenceDeLOuverture = mesuree;
             if (chargement.RepriseDe != null) partie.aAnnoncer.Add(ANNONCE_DE_SECOURS);
             return partie;
         }

@@ -36,7 +36,7 @@ namespace IdlePond.Tests
             Assert.That((string)lignes[0]["raison"], Is.EqualTo("lancement"));
             Assert.That((string)lignes[0]["plateforme"], Is.EqualTo("WebGLPlayer"));
             Assert.That((string)lignes[0]["ecran"], Is.EqualTo("1080x2400"));
-            Assert.That((int)lignes[0]["palier"], Is.EqualTo(etat.Cycle.PaliersOuverts));
+            Assert.That((int)lignes[0]["creux"], Is.EqualTo(etat.Cycle.PaliersOuverts));
         }
 
         [Test, Description("un achat du joueur fait une ligne ; un achat automatique se compte dans la minute")]
@@ -156,6 +156,21 @@ namespace IdlePond.Tests
             Assert.That((string)coupure["raison"], Is.EqualTo("effacee"));
             journal.Avancer(30, etat);
             Assert.That((int)Lignes(journal).Single()["touchers"], Is.EqualTo(0));
+        }
+
+        [Test, Description("le journal sur disque ajoute à la suite et se relit ; un dossier neuf se lit vide")]
+        public void Le_journal_sur_disque_ajoute_et_relit()
+        {
+            var dossier = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "idlepond-journal-" + System.Guid.NewGuid().ToString("N"));
+            try
+            {
+                Assert.That(JournalSurDisque.Lire(dossier), Is.Empty);
+                JournalSurDisque.Ajouter(dossier, new[] { "{\"a\":1}", "{\"b\":2}" });
+                JournalSurDisque.Ajouter(dossier, new[] { "{\"c\":3}" });
+                JournalSurDisque.Ajouter(dossier, new string[0]);
+                Assert.That(JournalSurDisque.Lire(dossier), Is.EqualTo(new[] { "{\"a\":1}", "{\"b\":2}", "{\"c\":3}" }));
+            }
+            finally { if (System.IO.Directory.Exists(dossier)) System.IO.Directory.Delete(dossier, true); }
         }
 
         [Test, Description("vider rend les lignes en attente, une seule fois")]

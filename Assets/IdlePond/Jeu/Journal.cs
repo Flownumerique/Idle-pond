@@ -39,7 +39,7 @@ namespace IdlePond.Jeu
             var ligne = Ligne("session", etat);
             ligne["raison"] = raison;
             ligne["renaissances"] = etat.Permanent.NombreDeRenaissances;
-            ligne["palier"] = etat.Cycle.PaliersOuverts;
+            ligne["creux"] = etat.Cycle.PaliersOuverts;
             ligne["plateforme"] = plateforme;
             ligne["ecran"] = ecran;
             Ajouter(ligne);
@@ -117,7 +117,7 @@ namespace IdlePond.Jeu
                 ligne["manaParSeconde"] = Nombre(Economie.ProductionTotaleParSeconde(etat));
                 ligne["mana"] = Nombre(etat.Cycle.ManaCourant);
                 ligne["contenance"] = Nombre(Economie.Contenance(etat));
-                ligne["palier"] = etat.Cycle.PaliersOuverts;
+                ligne["creux"] = etat.Cycle.PaliersOuverts;
                 ligne["touchers"] = touchersDeLaMinute;
                 ligne["achatsAuto"] = achatsAutoDeLaMinute;
                 ligne["niveauHeros"] = etat.Cycle.NiveauDuHeros;

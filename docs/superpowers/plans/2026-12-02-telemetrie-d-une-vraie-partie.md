@@ -46,14 +46,14 @@
   - `public sealed class Journal` :
     - `public Journal(IHorloge horloge)`
     - `public const double SECONDES_PAR_MINUTE = 60;`
-    - `public void Session(string raison, EtatJeu etat, string plateforme, string ecran)` — `raison` ∈ `"lancement"`, `"retour"` ; champs `renaissances`, `palier` (= `etat.Cycle.PaliersOuverts`), `plateforme`, `ecran`.
+    - `public void Session(string raison, EtatJeu etat, string plateforme, string ecran)` — `raison` ∈ `"lancement"`, `"retour"` ; champs `renaissances`, `creux` (= `etat.Cycle.PaliersOuverts` ; « palier » est un mot interdit dans les chaînes, LexiqueTests), `plateforme`, `ecran`.
     - `public void Pause(string raison, EtatJeu etat, double dureeSessionSecondes)` — `raison` ∈ `"pause"`, `"sortie"`.
     - `public void Absence(AbsenceMesuree mesure, EtatJeu etat)` — champs `absentes`, `creditees`, `plafond`, `succes`.
     - `public void Evenements(IReadOnlyList<EvenementDeJeu> evenements, EtatJeu apres)` — une ligne `achat` par événement non automatique de genre `CreuxOuvert`, `EspeceConvaincue`, `CransMontes`, `HerosGrandi`, `BonusAchete`, `AmeliorationAchetee`, `TechniqueApprise` (champs `genre` = nom de l'enum, `sujet`, `valeur`, `manaRestant`) ; un automatique de ces genres incrémente `achatsAuto` ; `ContenancePleine` fait une ligne `pleine` ; tout autre genre est ignoré (les succès viennent de `Succes`).
     - `public void Succes(IReadOnlyList<string> ids, EtatJeu etat)` — une ligne `succes` par id.
     - `public void Lieu(string assiseId, EtatJeu etat)` — ligne `lieu`, champ `id`.
     - `public void Toucher()` — incrémente le compteur de la minute.
-    - `public void Avancer(double secondesDeMur, EtatJeu etat)` — cumule ; à chaque `SECONDES_PAR_MINUTE` franchie, une ligne `minute` (`manaParSeconde`, `mana`, `contenance`, `palier`, `touchers`, `achatsAuto`, `niveauHeros`) puis remise à zéro des compteurs.
+    - `public void Avancer(double secondesDeMur, EtatJeu etat)` — cumule ; à chaque `SECONDES_PAR_MINUTE` franchie, une ligne `minute` (`manaParSeconde`, `mana`, `contenance`, `creux`, `touchers`, `achatsAuto`, `niveauHeros`) puis remise à zéro des compteurs.
     - `public void Renaissance(Releve releve, EtatJeu etat)` — ligne `renaissance` avec exactement les champs de l'actuel `CollecteurSurDisque.Publier` (`renaissances`, `cycle`, `dureeSecondes`, `paliersOuverts`, `productionPicParSeconde`, `souffleGagne`, `intervalleMoyenEntreSuccesSecondes`, `tempsEcouleSecondes`) ; rien si `releve.Cycles` est vide.
     - `public void Coupure(string raison, EtatJeu etat)` — `raison` ∈ `"effacee"`, `"importee"` ; ligne `partie` ; remet à zéro le cumul et les compteurs de la minute.
     - `public IReadOnlyList<string> Vider()` — rend les lignes en attente (JSON compact, sans saut de ligne) et vide le tampon.
