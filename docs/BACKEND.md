@@ -283,7 +283,12 @@ Pour chaque lieu, la même liste, et rien dans le code hors des registres :
   textes) et deux ou trois bêtes du lieu VI en avance.
 - Les ~6 divergences prévues par le noyau v1.0 restent hors périmètre tant que les temples le sont.
 
-### Lot 5 — La fin (décisions D3, D6) · M
+### Lot 5 — La fin (décisions D3, D6) · M — **fait le 2026-12-02**
+
+`Pierre`, `Reducteur.Dedier`, `EtatPermanent.Offrandes`, `QuoiDeclencheur.Offrandes`, le relais
+(`Constantes.OFFRANDES_POUR_LE_RELAIS`, la voix au `Dialogue`), les chapitres des actes IV à IX,
+le générique puis la partie continue (décision de l'auteur). Spec
+`2026-12-02-la-fin-la-pierre-et-les-actes-iv-a-ix-design.md`.
 
 - La pierre : action `Dedier(mana)`, état permanent `offrandes`, paliers qui déclenchent les
   actes VII à IX ; aucun effet sur la production.
