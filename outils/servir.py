@@ -35,7 +35,32 @@ def chemin_libre(dossier, maintenant=None):
     return chemin
 
 
+def en_tetes(chemin):
+    """Les en-têtes d'un fichier compressé du build (gzip, nommé .unityweb).
+
+    Dits au navigateur, il décompresse lui-même, vite ; sans eux, le jeu se décompresse en
+    JavaScript (la décompression de secours), ce qui est lent sur un téléphone.
+    """
+    if not chemin.endswith(".unityweb"):
+        return {}
+    if chemin.endswith(".wasm.unityweb"):
+        type_ = "application/wasm"
+    elif chemin.endswith(".js.unityweb"):
+        type_ = "application/javascript"
+    else:
+        type_ = "application/octet-stream"
+    return {"Content-Encoding": "gzip", "Content-Type": type_}
+
+
 class Gestionnaire(SimpleHTTPRequestHandler):
+    def guess_type(self, path):
+        return en_tetes(str(path)).get("Content-Type") or super().guess_type(path)
+
+    def end_headers(self):
+        if "Content-Encoding" in en_tetes(self.path.split("?")[0]):
+            self.send_header("Content-Encoding", "gzip")
+        super().end_headers()
+
     def do_POST(self):
         if self.path.split("?")[0].rstrip("/") != "/releve":
             self.send_error(404, "Seul /releve reçoit.")

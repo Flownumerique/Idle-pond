@@ -69,6 +69,16 @@ class LireReleveTests(unittest.TestCase):
 
 
 class ServirTests(unittest.TestCase):
+    def test_les_fichiers_compresses_du_build_se_disent_gzip(self):
+        import servir
+        self.assertEqual(servir.en_tetes("Build/webgl.wasm.unityweb"),
+                         {"Content-Encoding": "gzip", "Content-Type": "application/wasm"})
+        self.assertEqual(servir.en_tetes("Build/webgl.framework.js.unityweb"),
+                         {"Content-Encoding": "gzip", "Content-Type": "application/javascript"})
+        self.assertEqual(servir.en_tetes("Build/webgl.data.unityweb"),
+                         {"Content-Encoding": "gzip", "Content-Type": "application/octet-stream"})
+        self.assertEqual(servir.en_tetes("index.html"), {})
+
     def test_un_nom_pris_se_suffixe(self):
         import tempfile
         from datetime import datetime
