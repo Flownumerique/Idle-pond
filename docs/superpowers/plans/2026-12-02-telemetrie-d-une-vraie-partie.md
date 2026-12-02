@@ -42,7 +42,7 @@
 **Interfaces:**
 - Consumes: `IHorloge`, `EtatJeu`, `EvenementDeJeu` / `GenreDEvenement` (`Jeu/Evenements.cs`), `Releve` (`Noyau/Telemetrie.cs`), `Economie.ProductionTotaleParSeconde`, `Economie.Contenance`.
 - Produces :
-  - `public sealed record AbsenceMesuree(double SecondesAbsentes, double SecondesCreditees, double PlafondSecondes, int Succes);` dans `Jeu/Partie.cs` (tâche 2).
+  - `public sealed record AbsenceMesuree(double SecondesAbsentes, double SecondesCreditees, double PlafondSecondes, int Succes);` dans `Jeu/Partie.cs` (créé ici ; la tâche 2 l'émet).
   - `public sealed class Journal` :
     - `public Journal(IHorloge horloge)`
     - `public const double SECONDES_PAR_MINUTE = 60;`
