@@ -31,6 +31,12 @@ namespace IdlePond.Jeu.UI
         readonly Label pastilleDuDeblocage;
         int succesVus = -1;
         int succesConnus;
+        /// Ce qui a déjà paru pendant la séance (ticket #23) : un bouton montré le reste.
+        readonly Revelation.Memoire revelees = new Revelation.Memoire();
+        readonly HashSet<Tiroir> montres = new HashSet<Tiroir>();
+
+        /// Le bouton de ce tiroir est-il dans le dock ? Les raccourcis ne mènent pas ailleurs.
+        public bool EstMontre(Tiroir tiroir) => montres.Contains(tiroir) || tiroir == Tiroir.Reglages || tiroir == Tiroir.Aucun;
 
         public Tiroir Actif { get; private set; } = Tiroir.Aucun;
 
@@ -76,6 +82,13 @@ namespace IdlePond.Jeu.UI
 
         public void Rafraichir(EtatJeu etat)
         {
+            // Un bouton paraît quand son tiroir devient utile ; celui qui est ouvert reste.
+            foreach (var paire in boutons)
+            {
+                var montre = revelees.Montre(etat, paire.Key) || paire.Key == Actif;
+                if (montre) montres.Add(paire.Key);
+                Elements.Montrer(paire.Value, montre);
+            }
             succesConnus = etat.Permanent.Succes.Count;
             if (succesVus < 0) succesVus = succesConnus;
             if (Actif == Tiroir.Journal) succesVus = succesConnus;

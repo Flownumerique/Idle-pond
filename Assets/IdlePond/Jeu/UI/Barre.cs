@@ -24,6 +24,9 @@ namespace IdlePond.Jeu.UI
         readonly Label enRentrant;
         readonly VisualElement remplissage;
         readonly VisualElement fantome;
+        readonly VisualElement pastilleDuSouffle;
+        readonly Label libelleDeLaJauge;
+        readonly Revelation.Memoire revelees = new Revelation.Memoire();
 
         /// `surReglages` : la roue, à droite du Souffle, ouvre et referme le menu pause (2026-12-01) ;
         /// les réglages sont un de ses gestes.
@@ -40,7 +43,8 @@ namespace IdlePond.Jeu.UI
             gauche.Add(debit);
             haut.Add(gauche);
 
-            var pastille = Elements.Conteneur("pastille-souffle");
+            var pastille = Elements.Conteneur("pastille-souffle", "pastille-souffle");
+            pastilleDuSouffle = pastille;
             var etincelle = new Icone(Icones.ETINCELLE);
             etincelle.AddToClassList("pastille-etincelle");
             pastille.Add(etincelle);
@@ -63,6 +67,9 @@ namespace IdlePond.Jeu.UI
             rail.Add(fantome);
             rail.Add(remplissage);
             racine.Add(rail);
+            // La jauge a un nom (ticket #23) : sans lui, un rail presque vide ne disait rien.
+            libelleDeLaJauge = Elements.Texte("doux xs barre-jauge-libelle", "", "jauge-libelle");
+            racine.Add(libelleDeLaJauge);
 
             // « Lire l'eau » : ce que rentrer vaudrait, sous la jauge, toujours sous les yeux une
             // fois le nœud appris. Pas dans la pastille : un Souffle à cent chiffres la ferait déborder.
@@ -87,6 +94,10 @@ namespace IdlePond.Jeu.UI
             if (lisible.HasValue) Elements.Poser(enRentrant, Format.Remplir(E.SOUFFLE_EN_RENTRANT, Format.Montant(lisible.Value)));
 
             Elements.RegleLaLargeur(remplissage, Economie.PartDeContenance(etat));
+            Elements.Poser(libelleDeLaJauge, Format.Remplir(E.JAUGE_DE_CONTENANCE, Format.Montant(Economie.Contenance(etat))));
+            // Le Souffle, à l'approche d'une renaissance seulement (ticket #23) : un zéro à la
+            // surface ne disait que ce qu'on n'a pas.
+            Elements.Montrer(pastilleDuSouffle, revelees.SouffleUtile(etat));
             Elements.Marquer(remplissage, "eau-trouble", trouble);
             var acquis = etat.Cycle.AcquisDeSejour;
             Elements.RegleLaLargeur(fantome, acquis > 0 ? acquis / (1 + acquis) : 0);
