@@ -1,73 +1,73 @@
 #!/usr/bin/env bash
-# IdlePond — construire le WebGL dans Docker (Unity pour Linux, images GameCI) et l'envoyer
-# sur Vercel. Pensé pour le serveur de build (docs/SERVEUR-DE-BUILD.md), utilisable à la main.
+# IdlePond — construire le WebGL avec l'Unity du PC et l'envoyer sur Vercel (docs/PUBLIER.md).
 #
 #   outils/publier-webgl.sh               # build + mise en ligne (production)
 #   outils/publier-webgl.sh --sans-envoi  # build seulement, dans Build/webgl/
 #
-# Réglages, lus dans l'environnement (le service les prend dans ~/.config/idlepond/publier.env) :
-#   UNITY_LICENSE_FILE   le fichier de licence Unity (.ulf), obligatoire
-#   VERCEL_TOKEN         jeton Vercel (vercel.com/account/tokens), sauf --sans-envoi
-#   VERCEL_ORG_ID        identifiant de l'équipe Vercel                  — idem
-#   VERCEL_PROJECT_ID    identifiant du projet Vercel                    — idem
-#   IMAGE_UNITY          facultatif : l'image Docker de l'éditeur (déduite de ProjectVersion.txt)
+# Vercel : par défaut, la connexion de la CLI (`npx vercel login`, une fois) et le lien du
+# dossier vers le projet (`Build/webgl/.vercel/`, fait par `npx vercel link`, gardé d'un build
+# à l'autre). Sinon, dans ~/.config/idlepond/publier.env (modèle : outils/publier.env.exemple)
+# ou dans l'environnement : VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
+#
+# Unity refuse d'ouvrir en batch un projet déjà ouvert : fermer l'éditeur avant.
 set -euo pipefail
 
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
+SORTIE="$RACINE/Build/webgl"
 ENVOYER=1
 [ "${1:-}" = "--sans-envoi" ] && ENVOYER=0
-
-VERSION="$(awk '/^m_EditorVersion:/ {print $2}' "$RACINE/ProjectSettings/ProjectVersion.txt")"
-IMAGE_UNITY="${IMAGE_UNITY:-unityci/editor:ubuntu-$VERSION-webgl-3.2.2}"
-# Versions figées : une mise à jour de l'outil ne casse pas la publication en silence.
-IMAGE_NODE="node:22.21.1-slim"
+# Version figée : une mise à jour de l'outil ne casse pas la publication en silence.
 VERCEL_CLI="vercel@66.5.0"
+REGLAGES="${IDLEPOND_REGLAGES:-$HOME/.config/idlepond/publier.env}"
 
-: "${UNITY_LICENSE_FILE:?UNITY_LICENSE_FILE : le chemin du fichier de licence Unity (.ulf)}"
-[ -r "$UNITY_LICENSE_FILE" ] || { echo "Licence illisible : $UNITY_LICENSE_FILE" >&2; exit 1; }
 if [ $ENVOYER -eq 1 ]; then
-  : "${VERCEL_TOKEN:?VERCEL_TOKEN manquant}"
-  : "${VERCEL_ORG_ID:?VERCEL_ORG_ID manquant}"
-  : "${VERCEL_PROJECT_ID:?VERCEL_PROJECT_ID manquant}"
+  if [ -r "$REGLAGES" ]; then set -a; . "$REGLAGES"; set +a; fi
+  # Sans lien ni identifiants, `vercel deploy --yes` créerait un nouveau projet : on s'arrête.
+  if [ -z "${VERCEL_PROJECT_ID:-}" ] && [ ! -f "$SORTIE/.vercel/project.json" ]; then
+    echo "Build/webgl/ n'est lié à aucun projet Vercel : lancer une fois" >&2
+    echo "  mkdir -p Build/webgl && cd Build/webgl && npx $VERCEL_CLI link" >&2
+    exit 1
+  fi
+  # La version en ligne doit correspondre à un commit : on ne publie pas un travail en cours.
+  if [ -n "$(git -C "$RACINE" status --porcelain)" ]; then
+    echo "Des modifications ne sont pas commitées : commiter (ou les mettre de côté) avant de publier." >&2
+    git -C "$RACINE" status --short >&2
+    exit 1
+  fi
 fi
 
-MOI="$(id -u):$(id -g)"
-mkdir -p "$RACINE/Logs/batch"
-rm -rf "$RACINE/Build/webgl"
+COMMIT="$(git -C "$RACINE" rev-parse --short HEAD)"
 
-echo "== Build WebGL ($IMAGE_UNITY)"
-# Unity tourne en root dans le conteneur : on rend les fichiers à l'utilisateur du serveur à la
-# fin, réussite ou échec, sinon le prochain `git clean` ou `rm` bute sur des fichiers à root.
-docker run --rm \
-  -v "$RACINE":/projet \
-  -v "$(realpath "$UNITY_LICENSE_FILE")":/licence.ulf:ro \
-  -e MOI="$MOI" \
-  "$IMAGE_UNITY" \
-  bash -c '
-    mkdir -p /root/.local/share/unity3d/Unity
-    cp /licence.ulf /root/.local/share/unity3d/Unity/Unity_lic.ulf
-    unity-editor -batchmode -nographics -quit -projectPath /projet -buildTarget WebGL \
-      -executeMethod IdlePond.Editeur.Constructeur.WebGL -logFile /projet/Logs/batch/unity.log
-    CODE=$?
-    chown -R "$MOI" /projet
-    exit $CODE
-  ' || {
-    echo "Le build a échoué : voir Logs/batch/unity.log" >&2
-    grep -E "error CS[0-9]+|\[Constructeur\]|License|licen[cs]e" "$RACINE/Logs/batch/unity.log" 2>/dev/null \
-      | sort -u | head -30 >&2
-    exit 1
-  }
-grep "\[Constructeur\]" "$RACINE/Logs/batch/unity.log" || true
-[ -f "$RACINE/Build/webgl/index.html" ] || { echo "Pas d'index.html dans Build/webgl/" >&2; exit 1; }
+# Le lien Vercel survit au build, qui repart d'un dossier vide.
+LIEN=""
+if [ -d "$SORTIE/.vercel" ]; then
+  LIEN="$(mktemp -d)"
+  cp -r "$SORTIE/.vercel" "$LIEN/"
+fi
+remettre_le_lien() {
+  if [ -n "$LIEN" ]; then
+    mkdir -p "$SORTIE" && cp -r "$LIEN/.vercel" "$SORTIE/" && rm -rf "$LIEN"
+    LIEN=""
+  fi
+}
+trap remettre_le_lien EXIT
+rm -rf "$SORTIE"
+
+echo "== Build WebGL du commit $COMMIT (le premier importe tout le projet : 15 à 30 min)"
+bash "$RACINE/outils/unity.sh" build webgl || {
+  echo "Le build a échoué : voir Logs/batch/unity.log" >&2
+  exit 1
+}
+[ -f "$SORTIE/index.html" ] || { echo "Pas d'index.html dans Build/webgl/" >&2; exit 1; }
+remettre_le_lien
 
 [ $ENVOYER -eq 0 ] && { echo "== Build prêt dans Build/webgl/ (non envoyé)"; exit 0; }
 
 echo "== Envoi sur Vercel ($VERCEL_CLI)"
 # Les en-têtes des fichiers compressés (comme outils/servir.py) : le navigateur décompresse lui-même.
-cp "$RACINE/outils/serveur/vercel.json" "$RACINE/Build/webgl/vercel.json"
-docker run --rm \
-  --user "$MOI" -e HOME=/tmp \
-  -v "$RACINE/Build/webgl":/site -w /site \
-  -e VERCEL_TOKEN -e VERCEL_ORG_ID -e VERCEL_PROJECT_ID \
-  "$IMAGE_NODE" \
-  sh -c "npx --yes $VERCEL_CLI deploy --prod --yes --token \"\$VERCEL_TOKEN\""
+cp "$RACINE/outils/vercel.json" "$SORTIE/vercel.json"
+ARGS=(deploy --prod --yes)
+[ -n "${VERCEL_TOKEN:-}" ] && ARGS+=(--token "$VERCEL_TOKEN")
+cd "$SORTIE"
+npx --yes "$VERCEL_CLI" "${ARGS[@]}"
+echo "== En ligne : commit $COMMIT"
