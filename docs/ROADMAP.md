@@ -41,7 +41,8 @@ Le travail écrit hors de l'éditeur les 23 et 24 novembre compile et passe. Les
 Débloquer.
 **Pas de CI** depuis le 2026-11-23 (retirée faute de licence Unity fournie, avec la publication
 WebGL sur Vercel) : les tests se lancent en local, `outils/unity.sh tests`. La publication
-WebGL revient (2026-12-07) par un serveur de build à la maison : `docs/SERVEUR-DE-BUILD.md`. Les références de
+WebGL revient (2026-12-07), lancée à la main depuis le PC : `docs/PUBLIER.md` (un serveur de
+build dans Docker a été essayé et abandonné : la licence Personal ne s'y active pas). Les références de
 parité sont produites par le C# depuis le Gour (voir `RESULTATS.md`, journal des
 références).
 
