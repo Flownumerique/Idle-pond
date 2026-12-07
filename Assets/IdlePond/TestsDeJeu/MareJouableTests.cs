@@ -99,7 +99,8 @@ namespace IdlePond.TestsDeJeu
             // L'écran affiche un Souffle (zéro avant la première renaissance) ET suit la partie.
             var racine = document.rootVisualElement;
             Assert.That(souffle.text, Is.EqualTo(Format.Montant(partie.Etat.Permanent.Souffle)));
-            Assert.That(racine.Q<Label>("mana-valeur").text, Is.EqualTo(Format.Montant(partie.Etat.Cycle.ManaCourant)),
+            // Au dixième tant qu'un toucher rapporte une fraction (ticket #18) : `Barre.TexteDuMana`.
+            Assert.That(racine.Q<Label>("mana-valeur").text, Is.EqualTo(Barre.TexteDuMana(partie.Etat)),
                 "le mana affiché ne suit pas la partie");
             Assert.That(racine.Q<VisualElement>("espece-" + premiere), Is.Not.Null, "la carte de la première espèce manque");
             Assert.That(racine.Q<VisualElement>("annonces").childCount, Is.GreaterThan(0),

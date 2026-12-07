@@ -690,8 +690,6 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_MANA = "+{0} de mana";
             public const string RETOUR_CONTENANCE = "Tu peux porter {0} de plus.";
             public const string RETOUR_STOCK_PLEIN = "Tu es plein : le reste s’est perdu dans l’eau. Reste auprès d’elle pour porter plus.";
-            public const string RETOUR_DESCENTE_ROUVERTE = "La roche d’en dessous est de nouveau à ta portée.";
-            public const string RETOUR_PEUT_CREUSER = "Tu as de quoi creuser plus bas.";
             public const string RETOUR_SUCCES = "{0} choses consignées au journal.";
             /// Le retour d'une tribu partie en expédition. « rentre » plutôt que « est revenu » :
             /// les noms d'espèce n'ont pas de genre dans les données, et « la loche est revenu »
@@ -700,7 +698,11 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_D_EXPEDITION_AVEC = "{0} rentre {1} avec {2}.";
             public const string RELIQUE_D_EXPLOIT = "{0} te revient.";
             public const string RETOUR_UN_SUCCES = "Une chose consignée au journal.";
-            public const string RETOUR_FERMER = "toucher pour reprendre";
+            /// Le bilan d'absence (ticket #24, 2026-12-07) : un bouton pour reprendre, et le
+            /// détail (séjour, tranches, contenance, plafond) replié sous un lien.
+            public const string RETOUR_REPRENDRE = "Reprendre";
+            public const string RETOUR_VOIR_DETAIL = "Voir le détail";
+            public const string RETOUR_MASQUER_DETAIL = "Masquer le détail";
             /* « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul. */
             public const string RETOUR_BOUGE = "Ce qui a bougé";
             /* Le journal qui raconte (2026-12-01). */
@@ -1010,6 +1012,9 @@ namespace IdlePond.Noyau.Donnees
             public const string POURCENT_DE_CONTENANCE = "+{0} % de ce que tu peux porter";
             public const string FICHE_CAPTATION = "Ce que tu captes";
             public const string FICHE_CONTENANCE = "Ce que tu peux porter";
+            /// Ticket #23 (2026-12-07) : la jauge de la barre a un nom, et la fiche dit ce qu'elle mesure.
+            public const string JAUGE_DE_CONTENANCE = "ce que tu peux porter : {0}";
+            public const string FICHE_CONTENANCE_DETAIL = "C’est le plus de mana que tu peux garder à la fois : au-delà, il se perd dans l’eau. Rester auprès d’elle l’agrandit.";
             public const string FICHE_PAR_TOUCHER = "Par toucher";
             public const string FICHE_RETOURS = "Retours dans l’œuf";
 

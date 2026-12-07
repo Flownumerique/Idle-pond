@@ -10,46 +10,83 @@ namespace IdlePond.Jeu.UI
     /// <summary>
     /// Ce qui s'est passé pendant l'absence (`Retour.tsx`).
     ///
-    /// On ne punit jamais l'absence, et on ne la fête pas non plus : la ligne dit ce qui a
-    /// été crédité, puis s'en va. Sous elle, le séjour rapporté et la jauge des tranches
-    /// d'absence (2026-11-27). Avec le dernier nœud d'Entretien, « Ce qui s'est passé pendant »
-    /// (§7.3), « Ce qui a bougé » : ce que le peuple a fait seul (2026-12-01). Un toucher
-    /// l'écarte ; rien ne le force.
+    /// On ne punit jamais l'absence, et on ne la fête pas non plus : la carte dit combien de
+    /// temps et ce qui a été crédité, puis s'en va. Ce qui a eu lieu (la mare pleine, les
+    /// succès, les expéditions, les reliques, « Ce qui a bougé » avec le dernier nœud
+    /// d'Entretien) reste en vue. Le comment — le séjour rapporté, la jauge des tranches
+    /// (2026-11-27), la contenance gagnée, le plafond — attend dans un détail qu'on déplie
+    /// (ticket #24, 2026-12-07).
+    ///
+    /// Elle ne dit rien de ce que le solde permet : il change au premier achat, et le bouton
+    /// Creuser le dit à l'instant. Un bouton Reprendre l'écarte ; ouvrir un tiroir aussi.
     /// </summary>
     public sealed class Retour
     {
         readonly VisualElement racine;
+        readonly Action surFermeture;
         readonly Label ligne;
-        readonly Label sejour;
-        readonly VisualElement tranches;
-        readonly VisualElement[] tranche;
-        readonly VisualElement[] trancheRemplie;
-        readonly Label[] tranchePart;
-        readonly Label plafonne;
         readonly Label mana;
-        readonly Label contenance;
         readonly Label plein;
-        readonly Label descente;
         readonly Label succes;
         readonly Label expeditions;
         readonly Label exploits;
         readonly Label titreDesMouvements;
         readonly Label mouvements;
+        readonly VisualElement voirLeDetail;
+        readonly Label libelleDuDetail;
+        readonly VisualElement detail;
+        readonly Label sejour;
+        readonly VisualElement tranches;
+        readonly VisualElement[] tranche;
+        readonly VisualElement[] trancheRemplie;
+        readonly Label[] tranchePart;
+        readonly Label contenance;
+        readonly Label plafonne;
+        bool detailOuvert;
 
         public Retour(VisualElement racine, Action surFermeture)
         {
             this.racine = racine;
+            this.surFermeture = surFermeture;
             // L'enveloppe porte le fond plein : tout ce qui n'est pas la scène doit être
             // opaque, la caméra ne dessinant que dans son rectangle.
             racine.AddToClassList("retour");
             var carte = Elements.Conteneur("retour-ligne");
-            ligne = Elements.Texte("doux sm");
+            ligne = Elements.Texte("base");
             carte.Add(ligne);
+            // Le gain effectivement crédité, juste sous la durée.
+            mana = Elements.Texte("chiffre mana lg retour-gain", "", "retour-mana");
+            carte.Add(mana);
+
+            // Ce qui a eu lieu : une ligne par chose, montrée seulement si elle a eu lieu.
+            plein = Elements.Texte("souffle-doux sm retour-ligne-detail", "", "retour-plein");
+            succes = Elements.Texte("doux sm retour-ligne-detail", "", "retour-succes");
+            // Un nombre variable de retours : une étiquette, une ligne par tribu rentrée.
+            expeditions = Elements.Texte("doux sm retour-ligne-detail", "", "retour-expeditions");
+            // Les reliques d'exploit tombées absent : une ligne chacune, comme à l'annonce.
+            exploits = Elements.Texte("doux sm retour-ligne-detail", "", "retour-exploits");
+            // « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul, une
+            // ligne par chose, sous un titre. Seulement avec le nœud.
+            titreDesMouvements = Elements.Texte("gras sm retour-ligne-detail retour-bouge-titre", E.RETOUR_BOUGE, "retour-bouge-titre");
+            mouvements = Elements.Texte("sm retour-ligne-detail", "", "retour-bouge");
+            foreach (var evenement in new VisualElement[] { mana, plein, succes, expeditions, exploits, titreDesMouvements, mouvements })
+            {
+                Elements.Montrer(evenement, false);
+                if (evenement != mana) carte.Add(evenement);
+            }
+
+            // Le comment, replié : on le déplie d'un toucher, sans fermer la carte.
+            // Un conteneur porte le toucher : les libellés n'en reçoivent jamais (`Elements.Texte`).
+            voirLeDetail = Elements.Conteneur("lien retour-voir-detail", "retour-voir-detail");
+            libelleDuDetail = Elements.Texte("sm", E.RETOUR_VOIR_DETAIL);
+            voirLeDetail.Add(libelleDuDetail);
+            voirLeDetail.AddManipulator(new Clickable(() => Deplier(!detailOuvert)));
+            carte.Add(voirLeDetail);
+            detail = Elements.Conteneur("retour-replie", "retour-detail");
             // Le séjour rapporté, et la jauge de ses tranches : le joueur voit sans lire de
             // règle qu'une absence courte rapporte plus par heure (2026-11-27).
-            sejour = Elements.Texte("sm retour-detail", "", "retour-sejour");
-            carte.Add(sejour);
-            tranches = Elements.Conteneur("retour-tranches", "retour-tranches");
+            sejour = Elements.Texte("sm retour-ligne-detail", "", "retour-sejour");
+            tranches = Elements.Conteneur("retour-tranches retour-ligne-detail", "retour-tranches");
             var rangee = Elements.Conteneur("retour-tranches-rangee");
             var nombre = Constantes.PARTS_DU_SEJOUR_EN_ABSENCE.Count;
             tranche = new VisualElement[nombre];
@@ -68,44 +105,41 @@ namespace IdlePond.Jeu.UI
             }
             tranches.Add(rangee);
             tranches.Add(Elements.Texte("doux xs", E.RETOUR_TRANCHES));
-            carte.Add(tranches);
-            // Le détail : une ligne par chose qui a bougé, montrée seulement si elle a bougé.
-            mana = Elements.Texte("chiffre mana base retour-detail", "", "retour-mana");
-            contenance = Elements.Texte("sm retour-detail", "", "retour-contenance");
-            plein = Elements.Texte("souffle-doux sm retour-detail", "", "retour-plein");
-            descente = Elements.Texte("sm retour-detail", "", "retour-descente");
-            succes = Elements.Texte("doux sm retour-detail", "", "retour-succes");
-            // Un nombre variable de retours : une étiquette, une ligne par tribu rentrée.
-            expeditions = Elements.Texte("doux sm retour-detail", "", "retour-expeditions");
-            // Les reliques d'exploit tombées absent : une ligne chacune, comme à l'annonce.
-            exploits = Elements.Texte("doux sm retour-detail", "", "retour-exploits");
-            plafonne = Elements.Texte("doux xs retour-detail", "", "retour-plafonne");
-            // « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul, une
-            // ligne par chose, sous un titre. Seulement avec le nœud.
-            titreDesMouvements = Elements.Texte("gras sm retour-detail retour-bouge-titre", E.RETOUR_BOUGE, "retour-bouge-titre");
-            mouvements = Elements.Texte("sm retour-detail", "", "retour-bouge");
-            foreach (var detail in new VisualElement[] { sejour, tranches, mana, contenance, plein, descente, succes, expeditions, exploits, titreDesMouvements, mouvements, plafonne })
+            contenance = Elements.Texte("sm retour-ligne-detail", "", "retour-contenance");
+            plafonne = Elements.Texte("doux xs retour-ligne-detail", "", "retour-plafonne");
+            foreach (var partie in new VisualElement[] { sejour, tranches, contenance, plafonne })
             {
-                Elements.Montrer(detail, false);
-                carte.Add(detail);
+                Elements.Montrer(partie, false);
+                detail.Add(partie);
             }
-            carte.Add(Elements.Texte("doux xs retour-detail", E.RETOUR_FERMER));
-            carte.AddManipulator(new Clickable(() =>
-            {
-                surFermeture();
-                Afficher(null);
-            }));
+            carte.Add(detail);
+
+            var reprendre = Elements.Conteneur("bouton retour-reprendre", "retour-reprendre");
+            reprendre.Add(Elements.Texte("base titre texte", E.RETOUR_REPRENDRE));
+            reprendre.AddManipulator(new Clickable(Fermer));
+            carte.Add(reprendre);
+
             racine.Add(carte);
             Elements.Montrer(racine, false);
         }
 
-        /// Null efface la ligne : l'absence était trop brève pour valoir d'être annoncée,
+        /// Écarte la carte et oublie le retour : le bouton Reprendre, ou un tiroir qui s'ouvre.
+        /// Sans effet si elle n'est pas montrée.
+        public void Fermer()
+        {
+            if (racine.style.display == DisplayStyle.None) return;
+            surFermeture();
+            Afficher(null);
+        }
+
+        /// Null efface la carte : l'absence était trop brève pour valoir d'être annoncée,
         /// ou le joueur l'a écartée.
         public void Afficher(AbsenceCreditee absence, RapportDeRetour rapport = null)
         {
             Elements.Montrer(racine, absence != null);
             // Les annonces vivent au même endroit : la carte ouverte, elles descendent (Mare.uss).
             racine.parent?.EnableInClassList("retour-ouvert", absence != null);
+            Deplier(false);
             Detailler(absence == null ? null : rapport);
             if (absence == null) return;
             Elements.Poser(ligne, Format.Remplir(
@@ -114,19 +148,18 @@ namespace IdlePond.Jeu.UI
                 Format.Duree(absence.SecondesCreditees)));
         }
 
+        void Deplier(bool ouvert)
+        {
+            detailOuvert = ouvert;
+            Elements.Montrer(detail, ouvert);
+            Elements.Poser(libelleDuDetail, ouvert ? E.RETOUR_MASQUER_DETAIL : E.RETOUR_VOIR_DETAIL);
+        }
+
         void Detailler(RapportDeRetour rapport)
         {
-            var aDuSejour = rapport != null && rapport.SecondesDeSejour >= 1;
-            Ligne(sejour, aDuSejour, () => Format.Remplir(E.RETOUR_SEJOUR, Format.Duree(rapport.SecondesDeSejour)));
-            Elements.Montrer(tranches, aDuSejour);
-            if (aDuSejour) Trancher(rapport.Tranches);
             Ligne(mana, rapport != null && rapport.ManaGagne.Gt(0),
                 () => Format.Remplir(E.RETOUR_MANA, Format.Montant(rapport.ManaGagne)));
-            Ligne(contenance, rapport != null && rapport.ContenanceGagnee.Gt(0),
-                () => Format.Remplir(E.RETOUR_CONTENANCE, Format.Montant(rapport.ContenanceGagnee)));
             Ligne(plein, rapport != null && rapport.StockPlein, () => E.RETOUR_STOCK_PLEIN);
-            Ligne(descente, rapport != null && (rapport.PeutCreuser || rapport.DescenteRouverte),
-                () => rapport.PeutCreuser ? E.RETOUR_PEUT_CREUSER : E.RETOUR_DESCENTE_ROUVERTE);
             Ligne(succes, rapport != null && rapport.Succes.Count > 0,
                 () => rapport.Succes.Count == 1 ? E.RETOUR_UN_SUCCES : Format.Remplir(E.RETOUR_SUCCES, rapport.Succes.Count));
             Ligne(expeditions, rapport != null && rapport.Expeditions.Count > 0,
@@ -136,8 +169,19 @@ namespace IdlePond.Jeu.UI
             var lignes = Format.LignesDeLAbsence(rapport?.Mouvements);
             Elements.Montrer(titreDesMouvements, lignes.Count > 0);
             Ligne(mouvements, lignes.Count > 0, () => string.Join("\n", lignes));
-            Ligne(plafonne, rapport != null && rapport.Plafonnee,
+
+            var aDuSejour = rapport != null && rapport.SecondesDeSejour >= 1;
+            Ligne(sejour, aDuSejour, () => Format.Remplir(E.RETOUR_SEJOUR, Format.Duree(rapport.SecondesDeSejour)));
+            Elements.Montrer(tranches, aDuSejour);
+            if (aDuSejour) Trancher(rapport.Tranches);
+            var aDeLaContenance = rapport != null && rapport.ContenanceGagnee.Gt(0);
+            Ligne(contenance, aDeLaContenance,
+                () => Format.Remplir(E.RETOUR_CONTENANCE, Format.Montant(rapport.ContenanceGagnee)));
+            var plafonnee = rapport != null && rapport.Plafonnee;
+            Ligne(plafonne, plafonnee,
                 () => Format.Remplir(E.RETOUR_PLAFONNE, Format.Duree(rapport.SecondesAbsentes), Format.Duree(rapport.SecondesCreditees)));
+            // Rien à déplier : pas de lien.
+            Elements.Montrer(voirLeDetail, aDuSejour || aDeLaContenance || plafonnee);
         }
 
         /// Une tranche par part, large comme sa durée ; celles au-delà du plafond se cachent.

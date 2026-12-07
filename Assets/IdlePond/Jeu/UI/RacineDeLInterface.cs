@@ -512,7 +512,7 @@ namespace IdlePond.Jeu.UI
             if (!Raccourcis.Permis(reglages.Courants, accueil.Ouvert, pause.Ouverte)) return;
             if (Input.GetKeyDown(KeyCode.Space)) partie.Creuser();
             foreach (var (touche, pave, quel) in TOUCHES_DES_TIROIRS)
-                if (Input.GetKeyDown(touche) || Input.GetKeyDown(pave))
+                if ((Input.GetKeyDown(touche) || Input.GetKeyDown(pave)) && dock.EstMontre(quel))
                     dock.Choisir(dock.Actif == quel ? Tiroir.Aucun : quel);
         }
 
@@ -657,6 +657,9 @@ namespace IdlePond.Jeu.UI
         {
             if (racine == null) return;
             var actif = dock.Actif;
+            // Le bilan d'absence ne reste pas derrière un tiroir : ouvrir un tiroir, c'est
+            // reprendre (ticket #24).
+            if (actif != Tiroir.Aucun) retour?.Fermer();
             // Tiroir ouvert, les annonces narratives attendent qu'il se referme (ticket #25).
             annonces?.Suspendre(actif != Tiroir.Aucun);
             // Quitter la Bibliothèque : ce qu'elle racontait est lu.
