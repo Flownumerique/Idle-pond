@@ -1010,6 +1010,9 @@ namespace IdlePond.Noyau.Donnees
             public const string POURCENT_DE_CONTENANCE = "+{0} % de ce que tu peux porter";
             public const string FICHE_CAPTATION = "Ce que tu captes";
             public const string FICHE_CONTENANCE = "Ce que tu peux porter";
+            /// Ticket #23 (2026-12-07) : la jauge de la barre a un nom, et la fiche dit ce qu'elle mesure.
+            public const string JAUGE_DE_CONTENANCE = "ce que tu peux porter : {0}";
+            public const string FICHE_CONTENANCE_DETAIL = "C’est le plus de mana que tu peux garder à la fois : au-delà, il se perd dans l’eau. Rester auprès d’elle l’agrandit.";
             public const string FICHE_PAR_TOUCHER = "Par toucher";
             public const string FICHE_RETOURS = "Retours dans l’œuf";
 

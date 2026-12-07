@@ -485,7 +485,7 @@ namespace IdlePond.Jeu.UI
             if (!Raccourcis.Permis(reglages.Courants, accueil.Ouvert, pause.Ouverte)) return;
             if (Input.GetKeyDown(KeyCode.Space)) partie.Creuser();
             foreach (var (touche, pave, quel) in TOUCHES_DES_TIROIRS)
-                if (Input.GetKeyDown(touche) || Input.GetKeyDown(pave))
+                if ((Input.GetKeyDown(touche) || Input.GetKeyDown(pave)) && dock.EstMontre(quel))
                     dock.Choisir(dock.Actif == quel ? Tiroir.Aucun : quel);
         }
 

@@ -252,6 +252,16 @@
     border-color: var(--couleur-clair);
 }
 
+/* Ticket #23 : le nom de la jauge, sous elle ; ce qu elle mesure, dans la fiche. */
+.barre-jauge-libelle {
+    margin-top: 4px;
+}
+
+.fiche-contenance-detail {
+    margin: 4px 0 14px 0;
+    white-space: normal;
+}
+
 /* Creuser plus bas : posé sur la mare, au-dessus du dock. */
 .creuser {
     position: absolute;

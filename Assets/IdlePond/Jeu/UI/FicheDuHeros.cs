@@ -70,6 +70,9 @@ namespace IdlePond.Jeu.UI
             retours = Tuile(grille, E.FICHE_RETOURS);
             racine.Add(grille);
 
+            // Ce que la tuile « Ce que tu peux porter » veut dire (ticket #23) : sans cela, 8 k à
+            // côté d'un solde de 35 se lisait comme un second compteur.
+            racine.Add(Elements.Texte("doux sm fiche-contenance-detail", E.FICHE_CONTENANCE_DETAIL, "fiche-contenance-detail"));
             bloque = Elements.Texte("doux base contenance-bloque", E.PLUS_DE_QUOI_PORTER);
             racine.Add(bloque);
 
