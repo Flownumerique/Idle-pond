@@ -98,6 +98,7 @@ namespace IdlePond.Jeu.Scene
         void SurToucher(GainDuToucher _)
         {
             JoueurDeSons?.Toucher(Time.timeAsDouble);
+            Heros?.Sursauter(Time.timeAsDouble);
             if (VibrationsPermises()) Vibreur.Vibrer(Vibrations.TOUCHER_MS);
         }
 

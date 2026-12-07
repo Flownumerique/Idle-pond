@@ -284,6 +284,13 @@ namespace IdlePond.Jeu.Scene
             return lueur;
         }
 
+        /// Un toucher sur la mare : il sursaute de deux pixels, un quart de seconde (ticket #18).
+        public void Sursauter(double horloge) => debutDuSursaut = horloge;
+
+        const double DUREE_DU_SURSAUT_S = 0.25;
+        const int HAUTEUR_DU_SURSAUT_PX = 2;
+        double debutDuSursaut = double.NegativeInfinity;
+
         public void Animer(double horloge)
         {
             if (corps == null) return;
@@ -294,7 +301,8 @@ namespace IdlePond.Jeu.Scene
             corps.sprite = catalogue != null ? catalogue.CorpsDe(stade, image) : null;
             // Il respire d'un pixel, sur 2,2 s : jamais d'un demi-pixel.
             var monte = Mathf.Repeat(secondes, 2.2f) < 1.1f ? 1 : 0;
-            racine.localPosition = new Vector3(x, y + monte, 0f);
+            var sursaut = horloge - debutDuSursaut < DUREE_DU_SURSAUT_S ? HAUTEUR_DU_SURSAUT_PX : 0;
+            racine.localPosition = new Vector3(x, y + monte + sursaut, 0f);
             AnimerLEveil(secondes);
             AnimerLeRenouveau(horloge);
             AnimerLaMue(horloge);

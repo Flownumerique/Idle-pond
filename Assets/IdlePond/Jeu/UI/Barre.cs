@@ -71,12 +71,19 @@ namespace IdlePond.Jeu.UI
             racine.Add(enRentrant);
         }
 
+        /// Le solde, au dixième tant qu'un toucher rapporte une fraction de mana (ticket #18) :
+        /// chaque toucher doit faire bouger le chiffre.
+        public static string TexteDuMana(EtatJeu etat) =>
+            Format.ToucherFractionnaire(Economie.ValeurDuToucher(etat))
+                ? Format.MontantAuDixieme(etat.Cycle.ManaCourant)
+                : Format.Montant(etat.Cycle.ManaCourant);
+
         public void Rafraichir(EtatJeu etat)
         {
             var plein = Economie.EstSature(etat);
             var trouble = Economie.EauTroublee(etat);
 
-            Elements.Poser(mana, Format.Montant(etat.Cycle.ManaCourant));
+            Elements.Poser(mana, TexteDuMana(etat));
             Elements.Poser(debit, plein
                 ? E.CAPTATION_ARRETEE
                 : Format.Remplir(E.DEBIT, Format.Montant(Economie.ProductionTotaleParSeconde(etat))));

@@ -66,6 +66,30 @@ namespace IdlePond.Jeu.UI
         }
 
         /// <summary>
+        /// Un solde au dixième, arrondi vers le bas, tant qu'il est sous mille (ticket #18,
+        /// 2026-12-07) : quand un toucher rapporte 0,1, le chiffre entier ne bougeait qu'un
+        /// toucher sur dix. Dès mille, l'écriture habituelle (`Montant`).
+        /// </summary>
+        public static string MontantAuDixieme(Decimal valeur)
+        {
+            var nombre = valeur.ToNumber();
+            if (double.IsNaN(nombre) || double.IsInfinity(nombre) || nombre >= 1000) return Montant(valeur);
+            // Le petit epsilon : 41,3 s'écrit 41,299999… en double, et ne doit pas tomber à 41,2.
+            return (Math.Floor(nombre * 10 + 1e-9) / 10).ToString("F1", Inv);
+        }
+
+        /// <summary>
+        /// Un toucher qui vaut `valeur` rapporte-t-il une fraction de mana qui se voit au dixième ?
+        /// Alors la barre garde la décimale (`MontantAuDixieme`).
+        /// </summary>
+        public static bool ToucherFractionnaire(Decimal valeur)
+        {
+            var nombre = valeur.ToNumber();
+            if (double.IsNaN(nombre) || double.IsInfinity(nombre) || nombre >= 1000) return false;
+            return Math.Abs(nombre - Math.Round(nombre)) >= 0.05;
+        }
+
+        /// <summary>
         /// Un coût, arrondi VERS LE HAUT.
         ///
         /// Un coût de 58,8 affiché « 58 » à côté d'une bourse de 58 donne un bouton grisé
