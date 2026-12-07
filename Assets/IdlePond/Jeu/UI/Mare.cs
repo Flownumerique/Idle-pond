@@ -48,6 +48,13 @@ namespace IdlePond.Jeu.UI
             public VisualElement Remplissage;
             public Label Seuil;
             public Label Indice;
+            /// Ce que le prochain achat ferait (ticket #19) : le cran atteint, le débit total
+            /// avant/après, ce qu'il manque.
+            public Label Apercu;
+            /// L'achat fait, dans la carte (ticket #25) : le cran atteint et le débit. Quelques
+            /// secondes, à la place de l'aperçu.
+            public Label Confirmation;
+            public IVisualElementScheduledItem FinDeLaConfirmation;
             public BoutonDAchat Achat;
             /// Sous la fiche : où elle peut partir, ce qu'elle peut rapporter (spec du 2026-11-27).
             public Expedition Expedition;
@@ -227,6 +234,7 @@ namespace IdlePond.Jeu.UI
                 Elements.Poser(carte.Achat.Cout, Format.Cout(cout));
                 carte.Achat.Progresser(mana, cout);
                 carte.Achat.Regler(mana.Gte(cout) && cout.Lte(limite));
+                Apercevoir(carte, etat);
             }
 
             var premierFerme = true;
@@ -267,6 +275,40 @@ namespace IdlePond.Jeu.UI
             Elements.Marquer(carte.Vignette, "vignette-portrait", portrait != null);
             Elements.Montrer(carte.Icone, portrait == null);
         }
+
+        /// L'aperçu du prochain achat, dans la façon de monter choisie : les mêmes calculs que
+        /// l'achat (`Apercus`). Caché tant que la confirmation d'un achat est montrée.
+        void Apercevoir(Carte carte, EtatJeu etat)
+        {
+            var apercu = Apercus.DeLEspece(etat, carte.Espece, parLot);
+            var confirme = carte.Confirmation.style.display == DisplayStyle.Flex;
+            Elements.Montrer(carte.Apercu, apercu != null && !confirme);
+            if (apercu == null) return;
+            var texte = Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.Debits(apercu));
+            if (apercu.Manque.Gt(0)) texte = Format.Remplir(E.APERCU, texte, Format.Remplir(E.APERCU_MANQUE, Format.Cout(apercu.Manque)));
+            Elements.Poser(carte.Apercu, texte);
+        }
+
+        /// Après un geste d'achat : si le cran a changé, la carte le dit, avec le débit total
+        /// d'avant et d'après, quatre secondes (ticket #25). Lu sur les états, pas sur le geste.
+        void Confirmer(Carte carte, EtatJeu avant, EtatJeu apres)
+        {
+            if (avant == null || apres == null || ReferenceEquals(avant, apres)) return;
+            var niveau = NiveauDe(apres, carte.Espece.Id);
+            if (niveau == NiveauDe(avant, carte.Espece.Id)) return;
+            Elements.Poser(carte.Confirmation, Format.Remplir(E.ACHAT_CONFIRME, niveau,
+                Format.Montant(Economie.ProductionTotaleParSeconde(avant)), Format.Montant(Economie.ProductionTotaleParSeconde(apres))));
+            Elements.Montrer(carte.Confirmation, true);
+            Elements.Montrer(carte.Apercu, false);
+            carte.FinDeLaConfirmation?.Pause();
+            carte.FinDeLaConfirmation = carte.Confirmation.schedule.Execute(() =>
+            {
+                Elements.Montrer(carte.Confirmation, false);
+                if (dernier != null) Apercevoir(carte, dernier);
+            }).StartingIn(DUREE_DE_LA_CONFIRMATION_MS);
+        }
+
+        public const long DUREE_DE_LA_CONFIRMATION_MS = 4000;
 
         static int NiveauDe(EtatJeu etat, string espece) =>
             etat.Cycle.Especes.TryGetValue(espece, out var vivante) && vivante.Debloquee ? vivante.Niveau : 0;
@@ -315,14 +357,23 @@ namespace IdlePond.Jeu.UI
 
             carte.Indice = Elements.Texte("doux xs");
             infos.Add(carte.Indice);
+            carte.Apercu = Elements.Texte("doux xs carte-apercu", "", "apercu-" + espece.Id);
+            Elements.Montrer(carte.Apercu, false);
+            infos.Add(carte.Apercu);
+            carte.Confirmation = Elements.Texte("mana sm gras carte-confirmation", "", "confirmation-" + espece.Id);
+            Elements.Montrer(carte.Confirmation, false);
+            infos.Add(carte.Confirmation);
             carte.Racine.Add(infos);
 
             carte.Achat = new BoutonDAchat("bouton-compact", E.VERBE_DEBLOQUER, () =>
             {
                 if (dernier == null) return;
+                var avant = dernier;
                 if (NiveauDe(dernier, espece.Id) == 0) surDeblocage(espece.Id);
                 else if (parLot) surLot(espece.Id);
                 else surNiveau(espece.Id);
+                // L'achat a rafraîchi la carte (`dernier`) dans le même appel.
+                Confirmer(carte, avant, dernier);
             });
             carte.Racine.Add(carte.Achat.Racine);
             groupe.Liste.Add(carte.Racine);

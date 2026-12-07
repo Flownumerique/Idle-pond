@@ -117,6 +117,10 @@ namespace IdlePond.TestsDeJeu
         [UnityTest]
         public IEnumerator Masquer_les_annonces_oublie_celles_qui_attendaient()
         {
+            // Le premier pas de la boucle ouvre « La première heure » : on l'attend, sans quoi
+            // le chapitre arrive APRÈS le masquage, selon la vitesse des images (2026-12-07).
+            for (var i = 0; i < 120 && ServicesDePartie.Partie.AAnnoncer.Count == 0; i++) yield return null;
+            Assert.That(ServicesDePartie.Partie.AAnnoncer, Is.Not.Empty, "une annonce attend");
             magasin.Modifier(r => r with { AnnoncesAffichees = false });
             yield return null;
             Assert.That(ServicesDePartie.Partie.AAnnoncer, Is.Empty);

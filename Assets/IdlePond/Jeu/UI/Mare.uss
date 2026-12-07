@@ -261,6 +261,24 @@
     align-items: center;
 }
 
+/* Ticket #19 : ce que la descente et le cran le moins cher feraient, au-dessus du bouton. */
+.creuser-apercus {
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 6px 18px;
+    border-radius: 16px;
+    background-color: var(--fond-60);
+}
+
+.creuser-apercu {
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.creuser-autre-achat {
+    min-height: 36px;
+}
+
 .creuser > .bouton {
     margin-top: 0;
     padding: 0 48px;
@@ -797,19 +815,25 @@
 
 /* ─── Les annonces : une ligne qui apparaît et s'efface, jamais une fenêtre ───── */
 
+/* Ticket #25 : en bas de la mare, au-dessus de Creuser et de ses apercus, hors du poisson. */
 .annonces {
     position: absolute;
     left: 0;
     right: 0;
-    top: 140px;
+    bottom: 340px;
     align-items: center;
     padding: 0 var(--marge);
+}
+
+/* L annonce d un chapitre se touche : elle mene a son entree. */
+.annonce-de-chapitre {
+    border-color: var(--couleur-mana);
 }
 
 /* La carte du retour occupe le haut : les annonces tombées pendant l absence passent dessous. */
 .retour-ouvert > .annonces {
     top: auto;
-    bottom: 300px;
+    bottom: 340px;
 }
 
 .annonce {
@@ -1700,6 +1724,28 @@
 .journal-texte {
     margin-top: 8px;
     white-space: normal;
+}
+
+/* Ticket #19/#25 : l apercu du prochain achat, puis sa confirmation, dans la carte. */
+.carte-apercu {
+    margin-top: 4px;
+    white-space: normal;
+}
+
+.carte-confirmation {
+    margin-top: 4px;
+    white-space: normal;
+}
+
+/* Un chapitre pas encore lu (ticket #25). */
+.journal-chapitre-nouveau {
+    border-color: var(--couleur-mana);
+}
+
+.journal-nouveau {
+    position: absolute;
+    top: 14px;
+    right: 22px;
 }
 
 /* Ce qui a bouge : un titre qui separe ce que le peuple a fait seul de ce qu on a gagne. */
