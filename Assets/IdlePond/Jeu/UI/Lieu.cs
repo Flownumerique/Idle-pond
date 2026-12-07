@@ -78,10 +78,26 @@ namespace IdlePond.Jeu.UI
     {
         readonly VisualElement racine;
         readonly BoutonDAchat bouton;
+        readonly Label apercu;
+        readonly VisualElement autreAchat;
+        readonly Label libelleDeLAutreAchat;
 
-        public Creusement(VisualElement racine, Action surCreusement)
+        /// `surAutreAchat` : toucher l'autre achat proposé ouvre Espèces, où il se fait.
+        public Creusement(VisualElement racine, Action surCreusement, Action surAutreAchat = null)
         {
             this.racine = racine;
+            // Au-dessus du bouton, ce que les deux achats feraient (ticket #19, 2026-12-07) : la
+            // descente (où, le débit avant/après, ce qu'il manque), puis le cran le moins cher.
+            // Les lire ne dépense rien. Le bouton reste à sa place : le bloc pousse vers le haut.
+            var apercus = Elements.Conteneur("creuser-apercus", "creuser-apercus");
+            apercu = Elements.Texte("xs creuser-apercu", "", "creuser-apercu");
+            apercus.Add(apercu);
+            autreAchat = Elements.Conteneur("lien creuser-autre-achat", "creuser-autre-achat");
+            libelleDeLAutreAchat = Elements.Texte("xs");
+            autreAchat.Add(libelleDeLAutreAchat);
+            autreAchat.AddManipulator(new Clickable(() => surAutreAchat?.Invoke()));
+            apercus.Add(autreAchat);
+            racine.Add(apercus);
             bouton = new BoutonDAchat("bouton-creuser", E.CREUSER, surCreusement);
             racine.Add(bouton.Racine);
         }
@@ -110,6 +126,38 @@ namespace IdlePond.Jeu.UI
             else
                 libelle = demandes > 0 ? Format.Remplir(E.CREUSER_EN_ATTENTE, demandes) : E.CREUSER;
             Elements.Poser(bouton.Libelle, libelle);
+            Apercevoir(etat);
+        }
+
+        void Apercevoir(EtatJeu etat)
+        {
+            var descente = Apercus.DeLaDescente(etat);
+            Elements.Montrer(apercu, descente != null);
+            if (descente != null)
+            {
+                var texte = Format.Remplir(E.APERCU, Format.Profondeur(descente.Apres), Format.Debits(descente));
+                if (descente.Manque.Gt(0)) texte = Format.Remplir(E.APERCU, texte, Format.Remplir(E.APERCU_MANQUE, Format.Cout(descente.Manque)));
+                Elements.Poser(apercu, texte);
+            }
+
+            // L'autre achat : le cran (ou le banc à convaincre) le moins cher des lieux atteints.
+            Espece choisie = null;
+            Apercus.Apercu meilleur = null;
+            foreach (var espece in Especes.Toutes)
+            {
+                if (espece.Palier >= etat.Cycle.PaliersOuverts) continue;
+                var a = Apercus.DeLEspece(etat, espece, parLot: false);
+                if (a == null || (meilleur != null && !a.Cout.Lt(meilleur.Cout))) continue;
+                meilleur = a;
+                choisie = espece;
+            }
+            Elements.Montrer(autreAchat, meilleur != null);
+            if (meilleur == null) return;
+            var achat = meilleur.Avant == 0
+                ? Format.Remplir(E.APERCU_A_RALLIER, Format.Cout(meilleur.Cout))
+                : Format.Remplir(E.APERCU_MONTER, Format.NomDeLEspece(choisie.Id), meilleur.Apres, Format.Cout(meilleur.Cout));
+            if (descente != null) achat = Format.Remplir(E.APERCU_OU, achat);
+            Elements.Poser(libelleDeLAutreAchat, Format.Remplir(E.APERCU, achat, Format.Debits(meilleur)));
         }
     }
 }

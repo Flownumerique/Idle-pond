@@ -154,6 +154,9 @@ namespace IdlePond.Jeu.UI
             for (var i = 0; i < puces.Count; i++) Elements.Marquer(puces[i], "actif", i == filtre);
         }
 
+        /// La Bibliothèque se referme : les chapitres qu'elle montrait sont lus (ticket #25).
+        public void RecitLu() => recit.ToutLu();
+
         public void Rafraichir(EtatJeu etat)
         {
             dernier = etat;

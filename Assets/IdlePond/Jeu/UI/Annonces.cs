@@ -17,24 +17,38 @@ namespace IdlePond.Jeu.UI
     /// six secondes elle s'efface, puis la partie l'oublie. Seules les trois dernières se
     /// voient, mais toutes s'éteignent : une rafale de succès ne laisse pas de file d'attente
     /// qui s'afficherait plus tard comme du bruit.
+    ///
+    /// Ticket #25 (2026-12-07) : une seule ligne à la fois, en bas de la mare, hors du poisson.
+    /// Les annonces narratives — un chapitre, un lieu atteint, les expéditions qui s'ouvrent,
+    /// une partie reprise — passent d'abord, l'une après l'autre, chacune ses six secondes :
+    /// leur minuterie ne part qu'à leur apparition. Les autres (les succès, les retours) gardent
+    /// leur minuterie dès l'arrivée et s'éteignent même sans être vues : la Bibliothèque les garde.
+    /// Après une descente, elles se retiennent un instant (`Retenir`) : le décor d'abord. Tiroir
+    /// ouvert, elles attendent (`Suspendre`). L'annonce d'un chapitre se touche : elle ouvre
+    /// son entrée dans la Bibliothèque.
     /// </summary>
     public sealed class Annonces
     {
         public const long DUREE_MS = 6000;
         const long DUREE_DE_L_EFFACEMENT_MS = 600;
-        const int NOMBRE_VISIBLE = 3;
 
         readonly VisualElement racine;
         readonly Action<string> surExpiration;
+        readonly Action<string> surChapitre;
+        bool retenues;
+        bool suspendues;
+        IVisualElementScheduledItem finDeLaRetenue;
         readonly Dictionary<string, Label> lignes = new Dictionary<string, Label>();
         readonly HashSet<string> minuteries = new HashSet<string>();
         string derniereAffichee = "";
         IReadOnlyList<string> source;
 
-        public Annonces(VisualElement racine, Action<string> surExpiration)
+        /// `surChapitre` : l'identifiant du chapitre dont l'annonce a été touchée.
+        public Annonces(VisualElement racine, Action<string> surExpiration, Action<string> surChapitre = null)
         {
             this.racine = racine;
             this.surExpiration = surExpiration;
+            this.surChapitre = surChapitre;
             racine.AddToClassList("annonces");
             // Rien de ce qui est ici n'attrape un toucher : le bouton dessous reste le bouton.
             racine.pickingMode = PickingMode.Ignore;
@@ -47,30 +61,80 @@ namespace IdlePond.Jeu.UI
         {
             source = ids;
             foreach (var id in ids)
-                if (minuteries.Add(id)) Armer(id);
+                if (!EstNarrative(id) && minuteries.Add(id)) Armer(id);
 
-            var montrees = AMontrer(ids, TexteDe, NOMBRE_VISIBLE);
-            var cle = string.Join("|", montrees);
+            var suivante = retenues || suspendues ? null : LaSuivante(ids, TexteDe);
+            if (suivante != null && EstNarrative(suivante) && minuteries.Add(suivante)) Armer(suivante);
+            var cle = suivante ?? "";
             if (cle == derniereAffichee) return;
             derniereAffichee = cle;
 
             racine.Clear();
-            foreach (var id in montrees)
+            if (suivante == null) return;
+            if (lignes.TryGetValue(suivante, out var existante))
             {
-                if (lignes.TryGetValue(id, out var existante))
-                {
-                    racine.Add(existante);
-                    continue;
-                }
-                var ligne = Elements.Texte("annonce base titre", TexteDe(id));
-                if (id.StartsWith(Partie.ANNONCE_DE_LIEU)) ligne.AddToClassList("annonce-de-lieu");
-                lignes[id] = ligne;
-                racine.Add(ligne);
-                // Elle se lève au tour suivant : une classe posée avant le premier calcul de
-                // style ne déclenche aucune transition, et la ligne surgirait au lieu de
-                // s'élever.
-                ligne.schedule.Execute(() => ligne.AddToClassList("annonce-visible")).StartingIn(30);
+                racine.Add(existante);
+                return;
             }
+            var ligne = Elements.Texte("annonce base titre", TexteDe(suivante));
+            if (suivante.StartsWith(Partie.ANNONCE_DE_LIEU)) ligne.AddToClassList("annonce-de-lieu");
+            if (suivante.StartsWith(Partie.ANNONCE_DE_CHAPITRE) && surChapitre != null)
+            {
+                // La seule ligne qu'on touche : elle mène au chapitre. Le conteneur, lui, laisse
+                // passer le toucher vers la mare.
+                var chapitre = suivante.Substring(Partie.ANNONCE_DE_CHAPITRE.Length);
+                ligne.AddToClassList("annonce-de-chapitre");
+                ligne.pickingMode = PickingMode.Position;
+                ligne.AddManipulator(new Clickable(() => surChapitre(chapitre)));
+            }
+            lignes[suivante] = ligne;
+            racine.Add(ligne);
+            // Elle se lève au tour suivant : une classe posée avant le premier calcul de
+            // style ne déclenche aucune transition, et la ligne surgirait au lieu de
+            // s'élever.
+            ligne.schedule.Execute(() => ligne.AddToClassList("annonce-visible")).StartingIn(30);
+        }
+
+        /// Après une descente : aucune annonce pendant `ms`, le temps que le décor paraisse.
+        public void Retenir(long ms)
+        {
+            retenues = true;
+            finDeLaRetenue?.Pause();
+            finDeLaRetenue = racine.schedule.Execute(() =>
+            {
+                retenues = false;
+                derniereAffichee = null;
+                if (source != null) Afficher(source);
+            }).StartingIn(ms);
+            derniereAffichee = null;
+            if (source != null) Afficher(source);
+        }
+
+        /// Tiroir ouvert : les annonces narratives attendent qu'il se referme pour paraître.
+        public void Suspendre(bool oui)
+        {
+            if (suspendues == oui) return;
+            suspendues = oui;
+            derniereAffichee = null;
+            if (source != null) Afficher(source);
+        }
+
+        /// Un chapitre, un lieu atteint, les expéditions qui s'ouvrent, une partie reprise :
+        /// ce qui se raconte, et ne doit pas s'éteindre sans avoir été vu.
+        public static bool EstNarrative(string id) =>
+            id.StartsWith(Partie.ANNONCE_DE_CHAPITRE) || id.StartsWith(Partie.ANNONCE_DE_LIEU)
+            || id == Partie.ANNONCE_DES_EXPEDITIONS || id == Partie.ANNONCE_DE_SECOURS || id == Partie.ANNONCE_D_IMPORT;
+
+        /// <summary>
+        /// L'annonce à montrer seule : la première narrative arrivée, sinon la dernière des autres
+        /// (après le dédoublonnage par texte de `AMontrer`). Null s'il n'y en a aucune.
+        /// </summary>
+        public static string LaSuivante(IReadOnlyList<string> ids, Func<string, string> texteDe)
+        {
+            var distinctes = AMontrer(ids, texteDe, int.MaxValue);
+            foreach (var id in distinctes)
+                if (EstNarrative(id)) return id;
+            return distinctes.Count > 0 ? distinctes[distinctes.Count - 1] : null;
         }
 
         public static string TexteDe(string id)

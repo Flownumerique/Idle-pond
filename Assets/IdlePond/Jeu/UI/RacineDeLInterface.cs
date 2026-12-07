@@ -158,6 +158,8 @@ namespace IdlePond.Jeu.UI
             menu = null;
             pause = null;
             reglagesDepuisLaPause = false;
+            paliersVus = -1;
+            tiroirPrecedent = Tiroir.Aucun;
             classeDeFormat = null;
             reglagesAppliques = null;
             racine?.UnregisterCallback<GeometryChangedEvent>(SurGeometrie);
@@ -186,7 +188,8 @@ namespace IdlePond.Jeu.UI
             // La roue ouvre la pause (2026-12-01) ; les réglages sont un geste de la pause.
             barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
             lieu = new Lieu(racine.Q<VisualElement>("lieu"));
-            creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser());
+            creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser(),
+                () => dock?.Choisir(Tiroir.Especes));
             pierre = new OffrandeALaPierre(racine.Q<VisualElement>("pierre"), () => p.Dedier());
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
@@ -224,7 +227,7 @@ namespace IdlePond.Jeu.UI
                 });
             ameliorations = new AmeliorationsDeRenaissance(racine.Q<VisualElement>("ameliorations"), id => p.AcheterUneAmelioration(id), () => p.ToutAmeliorer());
             debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.AcheterUnBonus(id));
-            annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id));
+            annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id), OuvrirLeChapitre);
             dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir);
             menu = new MenuDesReglages(racine.Q<VisualElement>("menu-reglages"), reglages, FormatReconnu,
                 () => Screen.fullScreen, AffichageDeLApplication.PleinEcranReglable, AffichageDeLApplication.Mobile,
@@ -305,6 +308,8 @@ namespace IdlePond.Jeu.UI
         // par seconde ne doivent pas allouer dix fois huit fermetures.
         void SurEtat(EtatJeu etat)
         {
+            if (paliersVus >= 0 && etat.Cycle.PaliersOuverts > paliersVus) annonces?.Retenir(RETENUE_APRES_UNE_DESCENTE_MS);
+            paliersVus = etat.Cycle.PaliersOuverts;
             foreach (var rafraichir in rafraichisseurs)
             {
                 try { rafraichir(etat); }
@@ -327,6 +332,28 @@ namespace IdlePond.Jeu.UI
 
         /// Le nombre d'annonces en attente au dernier pas : un changement les fait afficher.
         int annoncesVues;
+
+        /// Le creux le plus bas au dernier pas : une descente retient les annonces (ticket #25).
+        int paliersVus = -1;
+
+        /// Le tiroir d'avant : quitter la Bibliothèque marque son récit comme lu.
+        Tiroir tiroirPrecedent = Tiroir.Aucun;
+
+        /// Le délai entre une descente et sa première annonce : le décor paraît d'abord.
+        const long RETENUE_APRES_UNE_DESCENTE_MS = 1500;
+
+        /// L'annonce d'un chapitre touchée : la Bibliothèque s'ouvre, sur ce chapitre.
+        void OuvrirLeChapitre(string chapitre)
+        {
+            if (dock == null) return;
+            dock.Choisir(Tiroir.Journal);
+            // Une fois le tiroir posé : la carte a sa place, on peut y descendre.
+            defilement.schedule.Execute(() =>
+            {
+                var carte = defilement.Q<VisualElement>("chapitre-" + chapitre);
+                if (carte != null && dock.Actif == Tiroir.Journal) defilement.ScrollTo(carte);
+            }).StartingIn(320);
+        }
 
         void SurSucces(System.Collections.Generic.IReadOnlyList<string> _)
         {
@@ -633,6 +660,11 @@ namespace IdlePond.Jeu.UI
             // Le bilan d'absence ne reste pas derrière un tiroir : ouvrir un tiroir, c'est
             // reprendre (ticket #24).
             if (actif != Tiroir.Aucun) retour?.Fermer();
+            // Tiroir ouvert, les annonces narratives attendent qu'il se referme (ticket #25).
+            annonces?.Suspendre(actif != Tiroir.Aucun);
+            // Quitter la Bibliothèque : ce qu'elle racontait est lu.
+            if (tiroirPrecedent == Tiroir.Journal && actif != Tiroir.Journal) succes?.RecitLu();
+            tiroirPrecedent = actif;
             // Quitter les réglages, même pour un autre tiroir, désarme ce qui attendait une
             // confirmation : un seul toucher au retour ne doit rien effacer.
             if (actif != Tiroir.Reglages) menu?.Fermer();

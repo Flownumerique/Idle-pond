@@ -65,6 +65,10 @@ namespace IdlePond.Jeu.UI
             return reste.ToString(reste < 10 ? "F2" : "F1", Inv) + SUFFIXES[rang];
         }
 
+        /// Le débit total avant et après un achat (`Apercus`, ticket #19) : « +0.3 → +0.4 / s ».
+        public static string Debits(Apercus.Apercu apercu) =>
+            Remplir(E.APERCU_DEBIT, Montant(apercu.DebitAvant), Montant(apercu.DebitApres));
+
         /// <summary>
         /// Un solde au dixième, arrondi vers le bas, tant qu'il est sous mille (ticket #18,
         /// 2026-12-07) : quand un toucher rapporte 0,1, le chiffre entier ne bougeait qu'un
