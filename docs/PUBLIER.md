@@ -39,15 +39,17 @@ commande, `-serial`) ou Unity Hub ouvert sur le serveur. Le PC, lui, a déjà la
   modules). `outils/unity.sh` le cherche dans `C:\Program Files\Unity\Hub\Editor\` ; sinon,
   variable `UNITY`.
 - **Node.js** (pour `npx`) : la CLI Vercel est téléchargée à la volée, version figée.
-- **Vercel** : un jeton sur vercel.com/account/tokens ; l'identifiant du projet et de l'équipe
-  dans les réglages du projet Vercel (Settings ▸ General : *Project ID* ; Settings de l'équipe :
-  *Team ID*). Puis, dans Git Bash :
+- **Vercel** : se connecter une fois et lier `Build/webgl/` au projet. Le lien
+  (`Build/webgl/.vercel/`, non versionné) est gardé d'un build à l'autre par le script :
 
   ```bash
-  mkdir -p ~/.config/idlepond
-  cp outils/publier.env.exemple ~/.config/idlepond/publier.env
-  notepad ~/.config/idlepond/publier.env   # remplir les trois lignes
+  npx vercel login
+  mkdir -p Build/webgl && cd Build/webgl && npx vercel link   # choisir le projet existant
   ```
+
+  Sans lien, le script s'arrête plutôt que de laisser Vercel créer un nouveau projet. Autre
+  possibilité (une autre machine, un jeton dédié) : `outils/publier.env.exemple`, à copier en
+  `~/.config/idlepond/publier.env`.
 
   Dans le projet Vercel, *Framework Preset* sur « Other » et pas de *Build Command*. Le
   `vercel.json` de la racine coupe les déploiements automatiques de Vercel à chaque push.

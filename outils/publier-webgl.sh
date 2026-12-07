@@ -4,16 +4,16 @@
 #   outils/publier-webgl.sh               # build + mise en ligne (production)
 #   outils/publier-webgl.sh --sans-envoi  # build seulement, dans Build/webgl/
 #
-# Réglages secrets, lus dans ~/.config/idlepond/publier.env (modèle : outils/publier.env.exemple)
-# ou dans l'environnement :
-#   VERCEL_TOKEN         jeton Vercel (vercel.com/account/tokens)
-#   VERCEL_ORG_ID        identifiant de l'équipe Vercel
-#   VERCEL_PROJECT_ID    identifiant du projet Vercel
+# Vercel : par défaut, la connexion de la CLI (`npx vercel login`, une fois) et le lien du
+# dossier vers le projet (`Build/webgl/.vercel/`, fait par `npx vercel link`, gardé d'un build
+# à l'autre). Sinon, dans ~/.config/idlepond/publier.env (modèle : outils/publier.env.exemple)
+# ou dans l'environnement : VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
 #
 # Unity refuse d'ouvrir en batch un projet déjà ouvert : fermer l'éditeur avant.
 set -euo pipefail
 
 RACINE="$(cd "$(dirname "$0")/.." && pwd)"
+SORTIE="$RACINE/Build/webgl"
 ENVOYER=1
 [ "${1:-}" = "--sans-envoi" ] && ENVOYER=0
 # Version figée : une mise à jour de l'outil ne casse pas la publication en silence.
@@ -22,9 +22,12 @@ REGLAGES="${IDLEPOND_REGLAGES:-$HOME/.config/idlepond/publier.env}"
 
 if [ $ENVOYER -eq 1 ]; then
   if [ -r "$REGLAGES" ]; then set -a; . "$REGLAGES"; set +a; fi
-  : "${VERCEL_TOKEN:?VERCEL_TOKEN manquant (voir $REGLAGES)}"
-  : "${VERCEL_ORG_ID:?VERCEL_ORG_ID manquant (voir $REGLAGES)}"
-  : "${VERCEL_PROJECT_ID:?VERCEL_PROJECT_ID manquant (voir $REGLAGES)}"
+  # Sans lien ni identifiants, `vercel deploy --yes` créerait un nouveau projet : on s'arrête.
+  if [ -z "${VERCEL_PROJECT_ID:-}" ] && [ ! -f "$SORTIE/.vercel/project.json" ]; then
+    echo "Build/webgl/ n'est lié à aucun projet Vercel : lancer une fois" >&2
+    echo "  mkdir -p Build/webgl && cd Build/webgl && npx $VERCEL_CLI link" >&2
+    exit 1
+  fi
   # La version en ligne doit correspondre à un commit : on ne publie pas un travail en cours.
   if [ -n "$(git -C "$RACINE" status --porcelain)" ]; then
     echo "Des modifications ne sont pas commitées : commiter (ou les mettre de côté) avant de publier." >&2
@@ -34,20 +37,37 @@ if [ $ENVOYER -eq 1 ]; then
 fi
 
 COMMIT="$(git -C "$RACINE" rev-parse --short HEAD)"
-rm -rf "$RACINE/Build/webgl"
+
+# Le lien Vercel survit au build, qui repart d'un dossier vide.
+LIEN=""
+if [ -d "$SORTIE/.vercel" ]; then
+  LIEN="$(mktemp -d)"
+  cp -r "$SORTIE/.vercel" "$LIEN/"
+fi
+remettre_le_lien() {
+  if [ -n "$LIEN" ]; then
+    mkdir -p "$SORTIE" && cp -r "$LIEN/.vercel" "$SORTIE/" && rm -rf "$LIEN"
+    LIEN=""
+  fi
+}
+trap remettre_le_lien EXIT
+rm -rf "$SORTIE"
 
 echo "== Build WebGL du commit $COMMIT (le premier importe tout le projet : 15 à 30 min)"
 bash "$RACINE/outils/unity.sh" build webgl || {
   echo "Le build a échoué : voir Logs/batch/unity.log" >&2
   exit 1
 }
-[ -f "$RACINE/Build/webgl/index.html" ] || { echo "Pas d'index.html dans Build/webgl/" >&2; exit 1; }
+[ -f "$SORTIE/index.html" ] || { echo "Pas d'index.html dans Build/webgl/" >&2; exit 1; }
+remettre_le_lien
 
 [ $ENVOYER -eq 0 ] && { echo "== Build prêt dans Build/webgl/ (non envoyé)"; exit 0; }
 
 echo "== Envoi sur Vercel ($VERCEL_CLI)"
 # Les en-têtes des fichiers compressés (comme outils/servir.py) : le navigateur décompresse lui-même.
-cp "$RACINE/outils/vercel.json" "$RACINE/Build/webgl/vercel.json"
-cd "$RACINE/Build/webgl"
-npx --yes "$VERCEL_CLI" deploy --prod --yes --token "$VERCEL_TOKEN"
+cp "$RACINE/outils/vercel.json" "$SORTIE/vercel.json"
+ARGS=(deploy --prod --yes)
+[ -n "${VERCEL_TOKEN:-}" ] && ARGS+=(--token "$VERCEL_TOKEN")
+cd "$SORTIE"
+npx --yes "$VERCEL_CLI" "${ARGS[@]}"
 echo "== En ligne : commit $COMMIT"
