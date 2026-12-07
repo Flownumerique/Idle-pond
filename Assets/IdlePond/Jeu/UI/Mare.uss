@@ -301,24 +301,60 @@
 
 /* Le gain qui s'envole : posé au point touché, centré sur lui. Pas de transition au repos,
    pour qu'un libellé réutilisé en plein vol revienne d'un coup à son départ. */
+/* Il nait au-dessus du doigt, pas dessous : le doigt et l onde le cacheraient (ticket #18). */
 .envol {
     position: absolute;
-    translate: -50% -24px;
+    translate: -50% -72px;
     opacity: 1;
     -unity-font-style: bold;
+    /* Ticket #18 : un contour sombre, lisible sur l eau claire, le poisson dore et le fond. */
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgba(3, 12, 16, 0.92);
+    text-shadow: 0 2px 3px rgba(3, 12, 16, 0.7);
+    /* Une pastille sombre derriere : sur l eau claire, le contour seul ne suffit pas. */
+    padding: 0 12px;
+    border-radius: 16px;
+    background-color: rgba(3, 12, 16, 0.55);
 }
 
+/* L onde du toucher : un anneau clair qui s ouvre et s efface sous le doigt. */
+.onde {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    translate: -50% -50%;
+    border-width: 3px;
+    border-radius: 18px;
+    border-color: rgba(220, 250, 245, 0.85);
+    scale: 0.4 0.4;
+    opacity: 1;
+}
+
+.onde.onde-partie {
+    scale: 2.4 2.4;
+    opacity: 0;
+    transition-property: scale, opacity;
+    transition-duration: 0.45s;
+    transition-timing-function: ease-out-quad;
+}
+
+.mouvement-reduit .onde {
+    display: none;
+}
+
+/* Il monte tout de suite, mais ne s efface qu a la fin : plein, il se lit (ticket #18). */
 .envol.envol-parti {
-    translate: -50% -72px;
+    translate: -50% -124px;
     opacity: 0;
     transition-property: translate, opacity;
-    transition-duration: 0.7s;
-    transition-timing-function: ease-out-cubic;
+    transition-duration: 0.7s, 0.3s;
+    transition-delay: 0s, 0.4s;
+    transition-timing-function: ease-out-cubic, linear;
 }
 
 /* Mouvement réduit : il ne monte pas, il s'efface seulement. */
 .mouvement-reduit .envol.envol-parti {
-    translate: -50% -24px;
+    translate: -50% -72px;
 }
 
 /* ─── Les tiroirs ───────────────────────────────────────────────────────────────── */
