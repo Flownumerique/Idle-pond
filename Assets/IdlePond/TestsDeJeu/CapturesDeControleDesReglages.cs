@@ -175,7 +175,7 @@ namespace IdlePond.TestsDeJeu
                         partie.Reprendre();
                         yield return new WaitForSeconds(0.6f);
                         Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-retour-{heures}h.png"));
-                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>(className: "retour-ligne"));
+                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("retour-reprendre"));
                     }
 
                     // La percée (2026-11-25) : la Noue creusée jusqu'au fond, la loche pas encore

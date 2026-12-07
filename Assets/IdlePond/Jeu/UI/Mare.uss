@@ -1680,10 +1680,29 @@
     margin: 0 24px 16px 0;
 }
 
-/* Le detail du retour d absence : une ligne par chose qui a bouge. */
+/* Le bilan d absence (ticket #24) : une ligne par chose qui a eu lieu ; le gain sous la duree ;
+   le detail replie sous un lien ; Reprendre, un vrai bouton, en bas de la carte. */
 
-.retour-detail {
+.retour-ligne-detail {
     margin-top: 10px;
+}
+
+.retour-gain {
+    margin-top: 8px;
+}
+
+.retour-voir-detail {
+    align-self: flex-start;
+    min-height: 40px;
+    margin-top: 8px;
+}
+
+.retour-replie {
+    margin-top: 4px;
+}
+
+.retour-reprendre {
+    align-self: stretch;
 }
 
 /* Le journal qui raconte (2026-12-01) : un chapitre par carte, le nom de l acte au-dessus. */

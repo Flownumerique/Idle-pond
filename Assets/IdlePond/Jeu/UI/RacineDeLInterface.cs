@@ -630,6 +630,9 @@ namespace IdlePond.Jeu.UI
         {
             if (racine == null) return;
             var actif = dock.Actif;
+            // Le bilan d'absence ne reste pas derrière un tiroir : ouvrir un tiroir, c'est
+            // reprendre (ticket #24).
+            if (actif != Tiroir.Aucun) retour?.Fermer();
             // Quitter les réglages, même pour un autre tiroir, désarme ce qui attendait une
             // confirmation : un seul toucher au retour ne doit rien effacer.
             if (actif != Tiroir.Reglages) menu?.Fermer();
