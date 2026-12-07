@@ -1025,7 +1025,7 @@ namespace IdlePond.Noyau.Donnees
             public const string PROCHAIN_SEUIL = "×{0} au cran {1}";
             /// Les aperçus d'achat (ticket #19, 2026-12-07) : ce qu'un achat ferait, avant de payer.
             /// Le débit est le total, celui de la barre.
-            public const string APERCU_DEBIT = "+{0} → +{1} / s";
+            public const string APERCU_DEBIT = "+{0} » +{1} / s";
             public const string APERCU_CRAN = "cran {0}";
             public const string APERCU = "{0} · {1}";
             public const string APERCU_MANQUE = "il manque {0}";
@@ -1035,7 +1035,7 @@ namespace IdlePond.Noyau.Donnees
             public const string APERCU_A_RALLIER = "convaincre le banc pour {0}";
             public const string APERCU_MONTER = "{0} au cran {1} pour {2}";
             /// L'achat fait, dans la carte de l'espèce (ticket #25) : le cran atteint, le débit.
-            public const string ACHAT_CONFIRME = "Cran {0} · +{1} → +{2} / s";
+            public const string ACHAT_CONFIRME = "Cran {0} · +{1} » +{2} / s";
             public const string TOUS_LES_SEUILS = "tous les seuils franchis";
             public const string CONVAINCUS_SUR = "{0} / {1}";
             public const string JUSQU_A = "jusqu’à {0}";
