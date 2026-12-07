@@ -91,9 +91,10 @@ retouche jamais à la main : on modifie `GenerateurDeScenes.cs` et on relance.
 **Pas de CI** pour l'instant (retirée le 2026-11-23, faute de licence Unity fournie) : les
 tests EditMode et PlayMode se lancent en local, `outils/unity.sh tests EditMode|PlayMode`.
 
-**Pas de prototype en ligne** pour l'instant : le workflow qui construisait le WebGL et le
-publiait sur Vercel a été retiré (2026-11-23). `vercel.json` reste : il empêche Vercel de
-reconstruire l'ancienne version web à chaque push.
+**Prototype en ligne** : un serveur Linux à la maison construit le WebGL (Unity dans Docker)
+et le publie sur Vercel à chaque push sur `main` — voir `docs/SERVEUR-DE-BUILD.md`. À la main :
+`outils/publier-webgl.sh`. `vercel.json`, à la racine, empêche Vercel de construire lui-même
+à chaque push : il ne reçoit que des builds déjà faits.
 
 ## Découpage
 

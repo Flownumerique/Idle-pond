@@ -40,7 +40,8 @@ Le travail écrit hors de l'éditeur les 23 et 24 novembre compile et passe. Les
 (`outils/unity.sh captures`) couvrent désormais aussi les saisons, la percée, la bibliothèque et
 Débloquer.
 **Pas de CI** depuis le 2026-11-23 (retirée faute de licence Unity fournie, avec la publication
-WebGL sur Vercel) : les tests se lancent en local, `outils/unity.sh tests`. Les références de
+WebGL sur Vercel) : les tests se lancent en local, `outils/unity.sh tests`. La publication
+WebGL revient (2026-12-07) par un serveur de build à la maison : `docs/SERVEUR-DE-BUILD.md`. Les références de
 parité sont produites par le C# depuis le Gour (voir `RESULTATS.md`, journal des
 références).
 

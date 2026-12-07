@@ -1,0 +1,10 @@
+# ~/.config/systemd/user/idlepond-publier.timer — voir docs/SERVEUR-DE-BUILD.md
+[Unit]
+Description=IdlePond : regarder main toutes les 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target
