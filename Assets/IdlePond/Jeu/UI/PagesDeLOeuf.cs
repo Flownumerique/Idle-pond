@@ -1,0 +1,54 @@
+using System.Collections.Generic;
+using UnityEngine.UIElements;
+using E = IdlePond.Noyau.Donnees.Textes.Ecran;
+
+namespace IdlePond.Jeu.UI
+{
+    public enum PageDeLOeuf { Rentrer, Souffle }
+
+    /// <summary>
+    /// L'œuf en deux pages (guide UI/UX V2, ticket #58) : préparer la renaissance (ce que
+    /// rentrer rapporte quand c'est lisible, ce qu'on garde, les reliques, la confirmation)
+    /// et dépenser le Souffle. Avant, les deux s'empilaient dans le même défilement, et l'on
+    /// achetait en croyant rentrer, ou l'inverse.
+    ///
+    /// Un choix d'écran, pas d'état de jeu : il dure la séance. Les deux panneaux restent
+    /// ceux d'avant (`Renaissance`, `AmeliorationsDeRenaissance`) ; seule leur visibilité change.
+    /// </summary>
+    public sealed class PagesDeLOeuf
+    {
+        readonly Dictionary<PageDeLOeuf, VisualElement> puces = new Dictionary<PageDeLOeuf, VisualElement>();
+        readonly Dictionary<PageDeLOeuf, VisualElement> pages = new Dictionary<PageDeLOeuf, VisualElement>();
+
+        public PageDeLOeuf Ouverte { get; private set; } = PageDeLOeuf.Rentrer;
+
+        public PagesDeLOeuf(VisualElement tiroir, VisualElement rentrer, VisualElement souffle)
+        {
+            if (tiroir == null) return;
+            var barre = Elements.Conteneur("filtres pages-de-l-oeuf", "pages-de-l-oeuf");
+            Puce(barre, PageDeLOeuf.Rentrer, E.PAGE_DE_L_OEUF_RENTRER, "oeuf-rentrer");
+            Puce(barre, PageDeLOeuf.Souffle, E.PAGE_DE_L_OEUF_SOUFFLE, "oeuf-souffle");
+            tiroir.Insert(0, barre);
+            pages[PageDeLOeuf.Rentrer] = rentrer;
+            pages[PageDeLOeuf.Souffle] = souffle;
+            Ouvrir(Ouverte);
+        }
+
+        void Puce(VisualElement barre, PageDeLOeuf page, string libelle, string nom)
+        {
+            var puce = Elements.Conteneur("filtre", nom);
+            puce.Add(Elements.Texte("sm", libelle));
+            puce.AddManipulator(new Clickable(() => Ouvrir(page)));
+            barre.Add(puce);
+            puces[page] = puce;
+        }
+
+        public void Ouvrir(PageDeLOeuf page)
+        {
+            Ouverte = page;
+            foreach (var paire in pages)
+                if (paire.Value != null) Elements.Montrer(paire.Value, paire.Key == page);
+            foreach (var paire in puces) Elements.Marquer(paire.Value, "actif", paire.Key == page);
+        }
+    }
+}

@@ -868,6 +868,20 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUFFLE_EN_RESERVE = "{0} de Souffle";
             public const string AMELIORER = "Améliorer";
             public const string TOUT_AMELIORER = "Tout améliorer";
+            /* — L'œuf en deux pages (ticket #58) ———————————————————————————————————— */
+            public const string PAGE_DE_L_OEUF_RENTRER = "Préparer la renaissance";
+            public const string PAGE_DE_L_OEUF_SOUFFLE = "Dépenser le Souffle";
+            /// Les améliorations, rangées selon ce qu'elles touchent vraiment (leur portée au noyau).
+            public const string GROUPE_TOUTE_LA_MARE = "Toute la mare";
+            public const string GROUPE_UNE_ESPECE = "Une espèce à la fois";
+            public const string GROUPE_TON_TOUCHER = "Ton toucher";
+            public const string GROUPE_TON_SEJOUR = "Ton séjour";
+            public const string GROUPE_TES_RELIQUES = "Tes reliques";
+            /// L'effet réel d'un rang de plus, lu sur une copie de la partie.
+            public const string APERCU_TOUCHER = "+{0} » +{1} par toucher";
+            public const string APERCU_SEJOUR = "te faire à l’eau : {0} % » {1} % du temps";
+            public const string APERCU_RELIQUES = "reliques gardées : {0} » {1}";
+            public const string TOUTES = "toutes";
             /// Le tiroir « Toi » : ce que le héros a appris, et ce qui vient ensuite.
             public const string SAVOIR_TITRE = "Ce que tu sais";
             public const string SAVOIR_RIEN_ENCORE = "Rien encore. Ça vient en faisant.";

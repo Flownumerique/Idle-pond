@@ -2389,3 +2389,17 @@
 .raison-d-achat.raison-bloquante {
     color: var(--couleur-souffle-doux);
 }
+
+/* Ticket #58 : l oeuf en deux pages, et les ameliorations rangees par ce qu elles touchent. */
+.pages-de-l-oeuf {
+    margin-bottom: 8px;
+}
+
+.groupe-d-ameliorations {
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.apercu-d-amelioration {
+    margin-top: 2px;
+}

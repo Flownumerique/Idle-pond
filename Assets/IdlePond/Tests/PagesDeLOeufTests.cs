@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using System.Linq;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
+using NUnit.Framework;
+using Decimal = IdlePond.Noyau.Decimal;
+using Ecran = IdlePond.Jeu.UI.AmeliorationsDeRenaissance;
+
+namespace IdlePond.Tests
+{
+    /// <summary>
+    /// L'œuf (ticket #58) : les améliorations rangées par ce qu'elles touchent au noyau, et
+    /// l'effet réel d'un rang de plus, lu sur une copie — la partie n'est jamais touchée.
+    /// </summary>
+    public class PagesDeLOeufTests
+    {
+        static EtatJeu Productif()
+        {
+            var e = Reducteur.EtatInitial(1);
+            var especes = new Dictionary<string, EtatEspece>(e.Cycle.Especes) { [Especes.Toutes[0].Id] = new EtatEspece(true, 5) };
+            return e with { Cycle = e.Cycle with { Especes = especes } };
+        }
+
+        static EtatJeu AuRang(EtatJeu etat, string id, int rang) =>
+            etat with { Permanent = etat.Permanent with { AmeliorationsDeRenaissance = new Dictionary<string, int> { [id] = rang } } };
+
+        [Test]
+        public void Chaque_amelioration_est_dans_un_groupe_et_un_seul()
+        {
+            var rangees = Ecran.Groupes().SelectMany(g => g.Membres).Select(a => a.Id).ToList();
+            Assert.That(rangees, Is.Unique);
+            Assert.That(rangees, Is.EquivalentTo(AmeliorationsDeRenaissance.Toutes.Select(a => a.Id)));
+            Assert.That(Ecran.Groupes().All(g => g.Membres.Count > 0), Is.True, "pas de groupe vide");
+        }
+
+        [Test]
+        public void L_effet_se_lit_sans_toucher_a_la_partie()
+        {
+            var etat = Productif();
+            var souffle = etat.Permanent.Souffle;
+            var globale = AmeliorationsDeRenaissance.ParId(AmeliorationsDeRenaissance.GLOBALE_ID);
+            var texte = Ecran.Effet(etat, globale);
+            Assert.That(texte, Is.Not.Null.And.Contain("»").And.Contain("/ s"));
+            Assert.That(etat.Permanent.Souffle.Eq(souffle), Is.True);
+            Assert.That(Economie.RangDAmelioration(etat, globale.Id), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void Le_toucher_et_les_reliques_disent_avant_et_apres()
+        {
+            var etat = Reducteur.EtatInitial(1);
+            var toucher = AmeliorationsDeRenaissance.ParId(AmeliorationsDeRenaissance.TOUCHER_ID);
+            Assert.That(Ecran.Effet(etat, toucher), Does.Contain("par toucher"));
+            var reliques = AmeliorationsDeRenaissance.ParId(AmeliorationsDeRenaissance.RELIQUES_ID);
+            Assert.That(Ecran.Effet(etat, reliques), Does.EndWith("0 » 1"));
+            var avantDernier = AuRang(etat, reliques.Id, Constantes.RANG_MAX_DE_L_AMELIORATION_DES_RELIQUES - 1);
+            Assert.That(Ecran.Effet(avantDernier, reliques), Does.EndWith("» toutes"));
+        }
+
+        [Test]
+        public void Au_maximum_ou_sans_effet_visible_rien_n_est_annonce()
+        {
+            var etat = Reducteur.EtatInitial(1);
+            var toucher = AmeliorationsDeRenaissance.ParId(AmeliorationsDeRenaissance.TOUCHER_ID);
+            Assert.That(Ecran.Effet(AuRang(etat, toucher.Id, Constantes.RANG_MAX_DE_L_AMELIORATION_DU_TOUCHER), toucher), Is.Null);
+            // Une espèce pas encore accueillie : sa ciblée ne change rien qui se voie maintenant.
+            var lointaine = Especes.Toutes.Last();
+            Assert.That(Ecran.Effet(etat, AmeliorationsDeRenaissance.CibleeDe(lointaine.Id)), Is.Null);
+        }
+    }
+}

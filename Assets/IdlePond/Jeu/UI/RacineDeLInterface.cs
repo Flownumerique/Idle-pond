@@ -48,6 +48,10 @@ namespace IdlePond.Jeu.UI
         Vector2Int resolutionDeBase;
 
         Barre barre;
+        PagesDeLOeuf pagesDeLOeuf;
+
+        /// La page ouverte dans le tiroir de l'œuf (ticket #58) ; pour les tests de jeu.
+        public PageDeLOeuf PageDeLOeufOuverte => pagesDeLOeuf?.Ouverte ?? PageDeLOeuf.Rentrer;
         Lieu lieu;
         Creusement creusement;
         OffrandeALaPierre pierre;
@@ -249,6 +253,9 @@ namespace IdlePond.Jeu.UI
                     return images != null && image < images.Length ? images[image] : null;
                 });
             ameliorations = new AmeliorationsDeRenaissance(racine.Q<VisualElement>("ameliorations"), id => p.AcheterUneAmelioration(id), () => p.ToutAmeliorer());
+            // Ticket #58 : préparer la renaissance d'un côté, dépenser le Souffle de l'autre.
+            pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
+                racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
             debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.AcheterUnBonus(id));
             annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id), OuvrirLeChapitre);
             dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir);

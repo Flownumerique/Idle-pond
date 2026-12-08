@@ -53,3 +53,17 @@ conserver l'ordre de révélation (#23), pour qu'un bouton qui apparaît ne dép
   - Option b : revenir à la part sans chiffre tant que le nœud n'est pas appris.
 - **Comportement actuel.** Celui de #31 est conservé tel quel en attendant. Le code n'est pas
   modifié.
+
+## L'œuf (ticket #58)
+
+- **Appliqué.**
+  - Deux pages : « Préparer la renaissance » et « Dépenser le Souffle » (`PagesDeLOeuf`).
+    Les deux panneaux d'avant sont gardés tels quels, achats groupés compris (Tout améliorer).
+  - Les améliorations sont rangées selon leur **portée au noyau** : toute la mare, une espèce
+    à la fois, ton toucher, ton séjour, tes reliques.
+  - Chaque carte dit l'effet réel d'un rang de plus, avant » après. Il est lu sur une copie de
+    la partie par le réducteur, et rien n'est affiché au maximum ni quand l'effet ne se voit
+    pas encore.
+- **Proposé, non appliqué.** Les familles du guide (captation / croissance / exploration /
+  héritage) attendent la validation du noyau. Le rangement par portée n'invente ni bonus ni
+  famille.
