@@ -712,6 +712,11 @@ namespace IdlePond.Noyau.Donnees
             /// Un chapitre pas encore lu, dans la Bibliothèque (ticket #25, 2026-12-07).
             public const string JOURNAL_NOUVEAU = "nouveau";
             public const string JOURNAL_VIDE = "Rien encore.";
+            /// Revue Carnet : le sommaire chronologique et le lecteur.
+            public const string JOURNAL_DERNIER = "Le dernier chapitre";
+            public const string JOURNAL_TOUS_LES_CHAPITRES = "‹ Tous les chapitres";
+            public const string JOURNAL_PRECEDENT = "‹ Précédent";
+            public const string JOURNAL_SUIVANT = "Suivant ›";
             public const string RETOUR_UN_CREUX = "Le peuple a creusé un creux de plus.";
             public const string RETOUR_CREUX = "Le peuple a creusé {0} creux de plus.";
             public const string RETOUR_RALLIES = "Ralliés sans toi : {0}.";

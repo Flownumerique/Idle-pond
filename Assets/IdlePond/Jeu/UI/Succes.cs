@@ -239,7 +239,18 @@ namespace IdlePond.Jeu.UI
         }
 
         /// La Bibliothèque se referme : les chapitres qu'elle montrait sont lus (ticket #25).
-        public void RecitLu() => recit.ToutLu();
+        /// Revue Carnet : ouvre un chapitre dans le lecteur du rayon Récit (le marque lu).
+        public void LireLeChapitre(string chapitre)
+        {
+            if (dernier != null) recit.Rafraichir(dernier);
+            Ouvrir(RayonDeLaBibliotheque.Recit);
+            recit.Lire(chapitre);
+        }
+
+        /// Le chapitre ouvert dans le lecteur ; null sur le sommaire du récit.
+        public string ChapitreEnLecture => recit.EnLecture;
+
+        public JournalDuRecit Recit => recit;
 
         public void Rafraichir(EtatJeu etat)
         {

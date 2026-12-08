@@ -109,13 +109,12 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Journal));
             Assert.That(racine.RayonOuvert, Is.EqualTo(RayonDeLaBibliotheque.Recit), "le lien mène au rayon du récit");
-            yield return new WaitForSeconds(0.5f);
-            Assert.That(arbre.Q("chapitre-chapitre-la-premiere-heure").ClassListContains("journal-chapitre-nouveau"), Is.True,
-                "le chapitre pas encore lu se distingue");
-            racine.Ouvrir(Tiroir.Aucun);
-            yield return null;
+            // Revue Carnet : l'annonce ouvre CE chapitre dans le lecteur, qui le marque lu.
+            Assert.That(racine.ChapitreEnLecture, Is.EqualTo("chapitre-la-premiere-heure"));
+            yield return new WaitForSeconds(0.2f);
+            Assert.That(arbre.Q("journal-lecteur").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
             Assert.That(arbre.Q("chapitre-chapitre-la-premiere-heure").ClassListContains("journal-chapitre-nouveau"), Is.False,
-                "refermée, la Bibliothèque l'a fait lire");
+                "ouvert dans le lecteur, il est lu");
         }
 
         [UnityTest]
