@@ -341,6 +341,24 @@ namespace IdlePond.Jeu.UI
         /// Remplit les trous `{0}`, `{1}` d'une phrase de `Textes.Ecran`.
         public static string Remplir(string phrase, params object[] valeurs) => string.Format(Inv, phrase, valeurs);
 
+        /// Ticket #56 : la cause d'un achat qui attend, en une ligne ; null s'il est payable.
+        public static string RaisonDeBlocage(Disponibilite d)
+        {
+            if (d == null || d.Payable) return null;
+            switch (d.Cause)
+            {
+                case CauseDeBlocage.ManqueDeMana:
+                    return d.AttenteSecondes.HasValue
+                        ? Remplir(E.RAISON_MANQUE_ATTENTE, Cout(d.Manque), Duree(Math.Max(1, d.AttenteSecondes.Value)))
+                        : Remplir(E.RAISON_MANQUE_TRES_LONG, Cout(d.Manque));
+                case CauseDeBlocage.ProductionNulle: return Remplir(E.RAISON_PRODUCTION_NULLE, Cout(d.Manque));
+                case CauseDeBlocage.Contenance: return E.RAISON_CONTENANCE;
+                case CauseDeBlocage.ManqueDeSouffle: return Remplir(E.RAISON_SOUFFLE, Cout(d.Manque));
+                case CauseDeBlocage.Maximum: return E.RAISON_MAXIMUM;
+                default: return d.Condition;
+            }
+        }
+
         /// Ticket #50 : l'état de la sauvegarde, sans annoncer un succès non confirmé. `heure` met
         /// un instant UTC à l'heure de l'appareil.
         public static string EtatDeSauvegarde(SuiviDeSauvegarde suivi, Func<DateTime, string> heure)

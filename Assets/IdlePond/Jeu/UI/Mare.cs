@@ -180,8 +180,6 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             dernier = etat;
-            var mana = etat.Cycle.ManaCourant;
-            var limite = Economie.Contenance(etat);
 
             // Ticket #35 : la façon d'améliorer ne sert qu'une fois une espèce accueillie ; des
             // espèces encore hors d'atteinte, une seule se montre, l'indice de la prochaine
@@ -241,8 +239,8 @@ namespace IdlePond.Jeu.UI
                 }
                 Elements.Poser(carte.Achat.Libelle, libelle);
                 Elements.Poser(carte.Achat.Cout, Format.Cout(cout));
-                carte.Achat.Progresser(mana, cout);
-                carte.Achat.Regler(mana.Gte(cout) && cout.Lte(limite));
+                // Ticket #56 : payable, ou pourquoi pas — manque et attente, contenance.
+                carte.Achat.Expliquer(Disponibilites.EnMana(etat, cout));
                 Apercevoir(carte, etat);
             }
 
@@ -303,7 +301,7 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(carte.Apercu, apercu != null && !confirme);
             if (apercu == null) return;
             var texte = Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.ProductionsDeLApercu(apercu));
-            if (apercu.Manque.Gt(0)) texte = Format.Remplir(E.APERCU, texte, Format.Remplir(E.APERCU_MANQUE, Format.Cout(apercu.Manque)));
+            // Ce qui manque est dit sous le bouton, avec l'attente (ticket #56) : pas deux fois.
             Elements.Poser(carte.Apercu, texte);
         }
 
@@ -394,6 +392,7 @@ namespace IdlePond.Jeu.UI
                 Confirmer(carte, avant, dernier);
             });
             carte.Racine.Add(carte.Achat.Racine);
+            carte.Achat.PoserLaRaisonDans(infos);
             groupe.Liste.Add(carte.Racine);
 
             carte.Expedition = new Expedition(espece, (tribu, lieu) => surExpedition(tribu, lieu));

@@ -126,11 +126,13 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(carte.Achat.Cout, E.AU_MAXIMUM);
                     carte.Achat.Progresser(prix, prix);
                     carte.Achat.Regler(false);
+                    // « max » est déjà dans le prix : pas de seconde ligne.
+                    Elements.Montrer(carte.Achat.Raison, false);
                     continue;
                 }
                 Elements.Poser(carte.Achat.Cout, Format.Remplir(E.SOUFFLE_EN_RESERVE, Format.Cout(prix)));
-                carte.Achat.Progresser(reserve, prix);
-                carte.Achat.Regler(reserve.Gte(prix));
+                // Ticket #56 : le Souffle ne s'attend pas, il se gagne en rentrant dans l'œuf.
+                carte.Achat.Expliquer(Disponibilites.EnSouffle(etat, prix));
             }
         }
     }

@@ -238,6 +238,7 @@ namespace IdlePond.Jeu.UI
             var id = bonus.Id;
             c.Achat = new BoutonDAchat("bouton-compact", E.ACHETER, () => surAchat(id));
             c.Racine.Add(c.Achat.Racine);
+            c.Achat.PoserLaRaisonDans(infos);
             c.Max = Elements.Texte("chiffre mana base bonus-max", E.AU_MAXIMUM);
             c.Racine.Add(c.Max);
             return c;
@@ -248,7 +249,6 @@ namespace IdlePond.Jeu.UI
             // Les lignes se créent à la première rencontre d'un bonus, puis se réutilisent ;
             // celles qui ne jouent plus (un autre lieu) se cachent.
             foreach (var ligne in lignes) Elements.Montrer(ligne.Racine, false);
-            var mana = etat.Cycle.ManaCourant;
             foreach (var r in reductions)
             {
                 var c = lignes.FirstOrDefault(l => l.Id == r.Bonus.Id);
@@ -282,8 +282,7 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(c.Achat.Racine, change);
                 if (!change) continue;
                 Elements.Poser(c.Achat.Cout, Format.Cout(r.Cout));
-                c.Achat.Progresser(mana, r.Cout);
-                c.Achat.Regler(mana.Gte(r.Cout));
+                c.Achat.Expliquer(Disponibilites.EnMana(etat, r.Cout));
             }
         }
 
@@ -339,6 +338,7 @@ namespace IdlePond.Jeu.UI
 
             rangee.Achat = new BoutonDAchat("bouton-compact", E.ACHETER, () => surAchat(bonus.Id));
             rangee.Racine.Add(rangee.Achat.Racine);
+            rangee.Achat.PoserLaRaisonDans(infos);
             rangee.Max = Elements.Texte("chiffre mana base bonus-max", E.AU_MAXIMUM);
             rangee.Racine.Add(rangee.Max);
 
@@ -399,7 +399,6 @@ namespace IdlePond.Jeu.UI
 
         public void Rafraichir(EtatJeu etat)
         {
-            var mana = etat.Cycle.ManaCourant;
             if (Vue == VueDeDebloquer.Creuser) Comparer(etat, Reductions.PourCreuser(etat), pourCreuser, listePourCreuser, true);
             if (Vue == VueDeDebloquer.Ameliorer) Comparer(etat, Reductions.PourAmeliorer(etat), pourAmeliorer, listePourAmeliorer, false);
 
@@ -426,8 +425,7 @@ namespace IdlePond.Jeu.UI
                 if (auMax) continue;
                 var cout = Economie.CoutDeBonus(etat, bonus);
                 Elements.Poser(rangee.Achat.Cout, Format.Cout(cout));
-                rangee.Achat.Progresser(mana, cout);
-                rangee.Achat.Regler(mana.Gte(cout));
+                rangee.Achat.Expliquer(Disponibilites.EnMana(etat, cout));
             }
 
             // Les lieux : les atteints, et le premier qu'on n'atteint pas, fermé.

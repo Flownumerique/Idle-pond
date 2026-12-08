@@ -131,15 +131,17 @@ namespace IdlePond.Jeu.UI
             if (toutEstCreuse) return;
             var cout = Economie.CoutDeDescente(etat, etat.Cycle.PaliersOuverts);
             Elements.Poser(bouton.Cout, Format.Cout(cout));
-            bouton.Progresser(etat.Cycle.ManaCourant, cout);
-            // Allumé quand le geste fait quelque chose : creuser, ou, avec « La file », demander
-            // le creux d'avance. Le réducteur tranche, l'écran ne recopie pas sa règle.
-            bouton.Regler(!ReferenceEquals(Reducteur.DemanderUnCreux(etat), etat));
-            var demandes = etat.Cycle.CreuxDemandes;
             // La percée (2026-11-25) : le bouton dit vers quel lieu on perce, ou quelles tribus
             // il faut encore rallier pour qu'elles suivent.
             var cible = etat.Cycle.PaliersOuverts;
             var manquent = Economie.TribusARallierPourPercer(etat);
+            // Ticket #56 : la cause, sous le bouton. Le libellé dit déjà les tribus à rallier.
+            // Allumé quand le geste fait quelque chose : creuser, ou, avec « La file », demander
+            // le creux d'avance. Le réducteur tranche, l'écran ne recopie pas sa règle.
+            var disponibilite = manquent.Count > 0 ? Disponibilites.SousCondition(cout, null) : Disponibilites.EnMana(etat, cout);
+            if (!ReferenceEquals(Reducteur.DemanderUnCreux(etat), etat)) disponibilite = disponibilite with { Cause = CauseDeBlocage.Aucune };
+            bouton.Expliquer(disponibilite);
+            var demandes = etat.Cycle.CreuxDemandes;
             string libelle;
             if (manquent.Count > 0)
                 libelle = Format.Remplir(E.RALLIER_POUR_PERCER, string.Join(E.ET, manquent.Select(e => Format.NomDeLEspece(e.Id))));
@@ -159,7 +161,7 @@ namespace IdlePond.Jeu.UI
             if (descente != null)
             {
                 var texte = Format.Remplir(E.APERCU, Format.Profondeur(descente.Apres), Format.Debits(descente));
-                if (descente.Manque.Gt(0)) texte = Format.Remplir(E.APERCU, texte, Format.Remplir(E.APERCU_MANQUE, Format.Cout(descente.Manque)));
+                // Ce qui manque est dit sous le bouton, avec l'attente (ticket #56) : pas deux fois.
                 Elements.Poser(apercu, texte);
             }
 

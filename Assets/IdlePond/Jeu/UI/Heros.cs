@@ -41,7 +41,6 @@ namespace IdlePond.Jeu.UI
         {
             var niveauDuHeros = etat.Cycle.NiveauDuHeros;
             var prix = Economie.CoutDeCroissance(etat, niveauDuHeros);
-            var payable = etat.Cycle.ManaCourant.Gte(prix) && prix.Lte(Economie.Contenance(etat));
             var pourcentage = (int)Decimal.JsRound((Economie.MultiplicateurDuHeros(etat) - 1) * 100);
 
             // Ce que grandir ajoute à un toucher : le niveau ET le multiplicateur global montent.
@@ -51,8 +50,8 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(bonus, pourcentage > 0);
             if (pourcentage > 0) Elements.Poser(bonus, Format.Remplir(E.BONUS_DU_HEROS, pourcentage));
             Elements.Poser(grandir.Cout, Format.Cout(prix));
-            grandir.Progresser(etat.Cycle.ManaCourant, prix);
-            grandir.Regler(payable);
+            // Ticket #56 : payable, ou pourquoi pas (manque et attente, contenance).
+            grandir.Expliquer(Disponibilites.EnMana(etat, prix));
         }
     }
 }

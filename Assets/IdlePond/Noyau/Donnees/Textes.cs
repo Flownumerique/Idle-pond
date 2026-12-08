@@ -942,6 +942,13 @@ namespace IdlePond.Noyau.Donnees
             public const string VERSION_LOCALE = "version {0} · build local, sans identité";
             public const string VERSION_NON_COMMITEE = "{0} · non commité";
             public const string A_PROPOS = "À propos";
+            /* Ticket #56 : pourquoi un achat attend, sans survol ni bouton gris muet. */
+            public const string RAISON_MANQUE_ATTENTE = "Manque {0} · environ {1}";
+            public const string RAISON_MANQUE_TRES_LONG = "Manque {0} · plus d’un mois d’attente";
+            public const string RAISON_PRODUCTION_NULLE = "Manque {0} · rien ne produit encore : touche l’eau ou accueille un banc";
+            public const string RAISON_CONTENANCE = "Plus que la mare ne peut contenir dans cette vie : la renaissance l’agrandit";
+            public const string RAISON_SOUFFLE = "Manque {0} · le Souffle se gagne en rentrant dans l’œuf";
+            public const string RAISON_MAXIMUM = "Au maximum";
             /* Ticket #50 : ce qu’on sait de la dernière sauvegarde, et rien de plus. */
             public const string SAUVEGARDE = "Sauvegarde";
             public const string SAUVEGARDE_DETAIL = "La partie s’enregistre d’elle-même, souvent, et quand tu quittes l’écran.";
