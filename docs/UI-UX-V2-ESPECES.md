@@ -1,9 +1,11 @@
-# Revue UI/UX V2 — Espèces et tribus magiques
+# Revue UI/UX V2 — Tribus et peuples magiques
 
-Décision du 8 décembre 2026 : l'auteur est aligné sur l'approche de l'écran Espèces, avec une précision essentielle : les espèces et leur environnement doivent être résolument fantasy/magiques, dans un monde de mana, de peuples et de dieux. Cette précision confirme la direction existante de [CODEX.md](CODEX.md), §2 ; elle n'introduit aucun nouveau pouvoir ou système. Voir [guide V2](UI-UX-V2.md), [inspirations](da/inspirations/ui-ux-v2/README.md) et [maquette Espèces](da/inspirations/ui-ux-v2/especes-fantasy.svg).
+**Terminologie validée le 2026-12-08** : Héros · Tribus · Explorer · Carnet · L'œuf ; Menu en jeu ; Succès dans le Carnet. Réglages inchangé. Voir [Codex §5](CODEX.md#5-le-lexique-intégral) et [guide §15](UI-UX-V2.md). Les anciens noms et wireframes datés décrivent l'état antérieur, non la cible. Identifiants, récit, verbes d'achat et règles de révélation inchangés.
+
+Décision du 8 décembre 2026 : l'auteur est aligné sur l'approche de l'écran Tribus, avec une précision essentielle : les espèces et leur environnement doivent être résolument fantasy/magiques, dans un monde de mana, de peuples et de dieux. Cette précision confirme la direction existante de [CODEX.md](CODEX.md), §2 ; elle n'introduit aucun nouveau pouvoir ou système. Voir [guide V2](UI-UX-V2.md), [inspirations](da/inspirations/ui-ux-v2/README.md) et [maquette Espèces](da/inspirations/ui-ux-v2/especes-fantasy.svg).
 
 ## 1. Trois espaces, trois usages
-- **Espèces** : gestion économique immédiate et comparaison ; noms courts canoniques (Vairon, Loche, Épinoche…), véritable sprite du représentant, niveau, production, prochain seuil, prix et gain. Ne pas transformer cet écran en encyclopédie.
+- **Tribus** : gestion économique immédiate et comparaison ; noms courts canoniques (Vairon, Loche, Épinoche…), véritable sprite du représentant, niveau, production, prochain seuil, prix et gain. Ne pas transformer cet écran en encyclopédie.
 - **Mare** : observation, déplacement vers le banc sélectionné, évolution visible des tribus dans leurs habitats. Sélection explicite distincte de récolte, déplacement et achat ; consulter ne dépense rien.
 - **Carnet** : connaissance et collection ; nom complet de tribu, représentant, magie du lieu, description canonique, habitat et manifestations, illustrations autorisées. Aucun spoiler.
 Navigation entre ces trois espaces avec retour cohérent, conservation de la position de liste, de l'habitat observé et des filtres. Sur PC, gestion à droite et scène jouable à côté ; sur mobile, volet compact/intermédiaire/étendu à la demande.
