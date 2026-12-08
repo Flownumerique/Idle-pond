@@ -43,7 +43,9 @@ namespace IdlePond.Jeu.UI
         /// Le libellé de la rafale en cours : un toucher qui la rejoint le réécrit.
         int envolDeLaRafale = -1;
 
-        public CoucheDuToucher(VisualElement racine, Func<GainDuToucher> toucher)
+        /// Ticket #29 : dans la vue d'ensemble, toucher choisit une bande au lieu de récolter.
+        /// L'intercepteur reçoit le point (monde du panneau) et dit s'il a pris le toucher.
+        public CoucheDuToucher(VisualElement racine, Func<GainDuToucher> toucher, Func<Vector2, bool> intercepter = null)
         {
             couche = racine;
             racine.pickingMode = PickingMode.Position;
@@ -62,6 +64,7 @@ namespace IdlePond.Jeu.UI
             }
             racine.RegisterCallback<PointerDownEvent>(evenement =>
             {
+                if (intercepter != null && intercepter(evenement.position)) return;
                 var gain = toucher();
                 var texte = TexteDeLEnvol(gain);
                 if (texte == null) return;

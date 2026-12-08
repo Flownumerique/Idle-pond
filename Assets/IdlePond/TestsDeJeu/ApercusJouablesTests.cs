@@ -92,7 +92,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(partie.Etat.Cycle.Especes["vairon"].Niveau, Is.EqualTo(2), "l'achat a eu lieu");
             var confirmation = arbre.Q<Label>("confirmation-vairon");
             Assert.That(Visible(confirmation), Is.True, "la carte confirme");
-            Assert.That(confirmation.text, Does.StartWith("Cran 2"));
+            Assert.That(confirmation.text, Does.StartWith("Niveau 2"));
             Assert.That(Visible(arbre.Q("apercu-vairon")), Is.False, "la confirmation prend la place de l'aperçu");
         }
 

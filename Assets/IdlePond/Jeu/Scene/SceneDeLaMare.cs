@@ -99,12 +99,46 @@ namespace IdlePond.Jeu.Scene
         {
             JoueurDeSons?.Toucher(Time.timeAsDouble);
             Heros?.Sursauter(Time.timeAsDouble);
+            // L'eau réagit au toucher (ticket #21) : une onde autour de l'alevin.
+            if (Heros != null && Vue != null) RetoursVisuels?.Ajouter(new Gerbe(GenreDeGerbe.Onde, Heros.Centre, Time.timeAsDouble));
             if (VibrationsPermises()) Vibreur.Vibrer(Vibrations.TOUCHER_MS);
         }
 
         /// Le réglage du joueur (2026-12-01) ; sans magasin de réglages (un test), rien ne vibre.
         static bool VibrationsPermises() =>
             ServicesDePartie.EstInstallee && Boucle.ObtenirOuCreerLesReglages().Courants.Vibrations;
+
+        /// Le guidage des premiers gestes (ticket #21) : l'étape, lue à chaque changement d'état,
+        /// et l'instant de sa prochaine gerbe. Sans magasin de réglages (un test), il est actif.
+        public EtapeDuGuidage EtapeDuGuidage { get; private set; }
+        double prochaineIndication;
+
+        /// La caméra suit l'alevin qui plonge (ticket #22) ; à la fin, le cadrage se refait.
+        int reculDeLaCamera;
+
+        void Suivre(double horloge)
+        {
+            if (reculDeLaCamera <= 0 || Heros == null || Rendu == null) return;
+            var age = Heros.EnPlongee(horloge) ? Heros.DecalageDePlongee(horloge) : 0;
+            Rendu.Decaler(Mathf.Min(age, reculDeLaCamera));
+            if (age > 0) return;
+            reculDeLaCamera = 0;
+            cadrageBandes = -1;
+        }
+
+        static bool IndicationsPermises() =>
+            !ServicesDePartie.EstInstallee || Boucle.ObtenirOuCreerLesReglages().Courants.Indications;
+
+        void Guider(double horloge)
+        {
+            if (EtapeDuGuidage == EtapeDuGuidage.Aucune || horloge < prochaineIndication || partie == null) return;
+            prochaineIndication = horloge + Guidage.EcartDe(EtapeDuGuidage);
+            if (!IndicationsPermises()) return;
+            var compagnon = Guidage.PremierCompagnon(partie.Etat);
+            var gerbe = Guidage.GerbeDe(EtapeDuGuidage, horloge, Heros?.Centre,
+                compagnon != null ? Nageurs?.CentreDuPremier(compagnon) : null, Vue != null ? Vue.Paliers.Count : 1);
+            RetoursVisuels?.Ajouter(gerbe);
+        }
 
         void OnDestroy()
         {
@@ -119,6 +153,8 @@ namespace IdlePond.Jeu.Scene
             Nageurs?.Animer(horloge, premiereVisible, derniereVisible, EtatDesTribus, Reactions);
             Tribus?.Animer(horloge, Reactions.EnCours, Nageurs);
             FauneDAmbiance?.Animer(horloge, premiereVisible, derniereVisible, Reactions.EnCours);
+            Guider(horloge);
+            Suivre(horloge);
             RetoursVisuels?.Animer(horloge);
             decor?.Animer(horloge);
             Passages?.Animer(horloge, Rendu?.Champ);
@@ -131,6 +167,10 @@ namespace IdlePond.Jeu.Scene
         void SurEtatChange(EtatJeu etat)
         {
             vueAJour = false;
+            // Une nouvelle étape se montre tout de suite ; la même garde son rythme.
+            var etape = Guidage.Lire(etat);
+            if (etape != EtapeDuGuidage) prochaineIndication = 0;
+            EtapeDuGuidage = etape;
             var tribus = Scene.Tribus.Lire(etat);
             if (tribus == EtatDesTribus) return;
             EtatDesTribus = tribus;
@@ -195,22 +235,79 @@ namespace IdlePond.Jeu.Scene
             cadrageBandes = -1;
         }
 
+        /* ─── Revisiter les bandes découvertes (ticket #28), la vue d'ensemble (#29) ─── */
+
+        /// La bande que la caméra visite, ou null : le fond, où vit l'alevin. Gratuit : rien que
+        /// la caméra, ni achat, ni récompense.
+        public int? BandeObservee { get; private set; }
+        /// Le recul volontaire : toutes les bandes ouvertes d'un coup d'œil.
+        public bool VueDEnsemble { get; private set; }
+        /// Les bandes ouvertes que la scène connaît : en descendre une ramène la caméra au fond.
+        public int BandesOuvertes => Vue != null ? Vue.Paliers.Count : 0;
+        int bandesConnues = -1;
+        int? cadrageObservee;
+
+        /// Va voir la bande `bande` (null : revenir au fond). Bornée aux bandes ouvertes ; la
+        /// dernière, c'est le fond.
+        public void Observer(int? bande)
+        {
+            if (bande.HasValue && (BandesOuvertes == 0 || bande.Value >= BandesOuvertes - 1)) bande = null;
+            if (bande.HasValue && bande.Value < 0) bande = 0;
+            BandeObservee = bande;
+        }
+
+        public void MontrerLEnsemble(bool ensemble)
+        {
+            if (VueDEnsemble == ensemble) return;
+            VueDEnsemble = ensemble;
+            // Le cadre change de taille de pixel : la texture et le cadrage se refont.
+            cadrageDe = null;
+        }
+
+        /// La bande ouverte sous un point du panneau (coordonnées du monde de l'interface), ou
+        /// null : toucher une bande dans la vue d'ensemble pour y aller (ticket #29).
+        public int? BandeAuPoint(Vector2 pointDuPanneau)
+        {
+            if (cadre == null || cadre.panel == null || Rendu?.Dimensions == null || Rendu.Champ == null) return null;
+            var b = cadre.worldBound;
+            var panneau = cadre.panel.visualTree.worldBound;
+            if (!(panneau.width > 0f)) return null;
+            var parUnite = Screen.width / panneau.width;
+            var d = Rendu.Dimensions;
+            var hauteurPx = Mathf.FloorToInt(b.height * parUnite);
+            var decalageY = (hauteurPx - d.Hauteur * d.Facteur) / 2;
+            var y = Mathf.FloorToInt(((pointDuPanneau.y - b.y) * parUnite - decalageY) / d.Facteur);
+            return Cadrage.BandeAuPoint(Rendu.Champ, y, BandesOuvertes);
+        }
+
         void Cadrer()
         {
             if (!TailleDuCadre(out var largeur, out var hauteur)) return;
-            if (Rendu.Redimensionner(largeur, hauteur)) affichee = default;
-            if (Rendu.Dimensions == null) return;
             var bandes = Vue != null ? Vue.Paliers.Count : 0;
             var roches = Vue != null ? Vue.Roches.Count : 0;
-            if (cadrageDe != Rendu.Dimensions || cadrageBandes != bandes || cadrageRoches != roches)
+            // Une descente ramène au fond : on suit l'alevin, pas la visite.
+            if (bandesConnues >= 0 && bandes > bandesConnues) BandeObservee = null;
+            bandesConnues = bandes;
+            var dimensions = VueDEnsemble ? Cadrage.DimensionsDEnsemble(largeur, hauteur, bandes) : Cadrage.Dimensions(largeur, hauteur);
+            if (Rendu.Redimensionner(dimensions)) affichee = default;
+            if (Rendu.Dimensions == null) return;
+            if (cadrageDe != Rendu.Dimensions || cadrageBandes != bandes || cadrageRoches != roches || cadrageObservee != BandeObservee)
             {
+                cadrageObservee = BandeObservee;
+                var hautAvant = Rendu.Champ != null && cadrageDe == Rendu.Dimensions ? Rendu.Champ.Haut : (int?)null;
                 cadrageDe = Rendu.Dimensions;
                 cadrageBandes = bandes;
                 cadrageRoches = roches;
                 // La roche est dessinée, mais n'a ni lumière ni nageur : seules les bandes
                 // d'eau comptent pour ce qui s'allume.
-                Rendu.Cadrer(bandes, bandes + roches);
-                (premiereVisible, derniereVisible) = Cadrage.BandesVisibles(Rendu.Champ, bandes);
+                Rendu.Cadrer(bandes, bandes + roches, BandeObservee);
+                // Une plongée (ticket #22) : la caméra part d'où elle était, et ce qui s'allume
+                // couvre le chemin, de l'ancien champ au nouveau.
+                reculDeLaCamera = Heros != null && Heros.ChuteDeLaPlongee > 0 && hautAvant.HasValue ? Mathf.Max(0, hautAvant.Value - Rendu.Champ.Haut) : 0;
+                var champ = Rendu.Champ;
+                if (reculDeLaCamera > 0) champ = champ with { Haut = champ.Haut + reculDeLaCamera, Hauteur = champ.Hauteur + reculDeLaCamera };
+                (premiereVisible, derniereVisible) = Cadrage.BandesVisibles(champ, bandes);
+                if (reculDeLaCamera > 0) Rendu.Decaler(reculDeLaCamera);
                 Eclairage.Activer(premiereVisible, derniereVisible);
                 Voile.Couvrir(Rendu.Champ);
             }

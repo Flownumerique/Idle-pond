@@ -70,9 +70,9 @@ namespace IdlePond.Tests
         [Test, Description("l'effet d'un succès est dit en clair, et chiffré")]
         public void L_effet_est_dit_et_chiffre()
         {
-            Assert.That(Bibliotheque.EffetDe(EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, 0.02)), Is.EqualTo("monter d’un cran coûte 2 % de moins"));
+            Assert.That(Bibliotheque.EffetDe(EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, 0.02)), Is.EqualTo("améliorer coûte 2 % de moins"));
             Assert.That(Bibliotheque.EffetDe(EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, 0.025)), Is.EqualTo("creuser coûte 2,5 % de moins"));
-            Assert.That(Bibliotheque.EffetDe(EffetDeSucces.Plafond(TermeDeFormule.ContenanceDeDepart, 0.1)), Is.EqualTo("tu peux porter 10 % de plus"));
+            Assert.That(Bibliotheque.EffetDe(EffetDeSucces.Plafond(TermeDeFormule.ContenanceDeDepart, 0.1)), Is.EqualTo("capacité de mana +10 %"));
             Assert.That(Bibliotheque.EffetDe(EffetDeSucces.Verbe(CapaciteId.CreusementAuto)), Is.EqualTo(Textes.Ecran.EFFET_VERBE));
             Assert.That(Bibliotheque.EffetDe(null), Is.EqualTo(Textes.Ecran.EFFET_AUCUN));
             foreach (var succes in RegistreDesSucces.Tous)

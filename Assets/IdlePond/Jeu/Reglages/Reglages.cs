@@ -68,6 +68,9 @@ namespace IdlePond.Jeu
         public bool ConfirmerLaRenaissance { get; init; } = true;
         /// Moins d'images : 30 au plus, et `Energie.IMAGES_AU_REPOS` quand personne ne joue.
         public bool EconomieDEnergie { get; init; }
+        /// Les indications des premiers gestes (ticket #21) : l'apport du premier compagnon, la
+        /// pente vers le fond. Ajouté le 2026-12-08, défaut comme les autres.
+        public bool Indications { get; init; } = true;
 
         public static readonly Reglages ParDefaut = new Reglages();
 
@@ -119,6 +122,7 @@ namespace IdlePond.Jeu
             ["raccourcis"] = r.Raccourcis,
             ["confirmerLaRenaissance"] = r.ConfirmerLaRenaissance,
             ["economieDEnergie"] = r.EconomieDEnergie,
+            ["indications"] = r.Indications,
         }.ToString(Formatting.Indented);
 
         /// <summary>
@@ -168,6 +172,7 @@ namespace IdlePond.Jeu
                 Raccourcis = Booleen(o["raccourcis"], d.Raccourcis),
                 ConfirmerLaRenaissance = Booleen(o["confirmerLaRenaissance"], d.ConfirmerLaRenaissance),
                 EconomieDEnergie = Booleen(o["economieDEnergie"], d.EconomieDEnergie),
+                Indications = Booleen(o["indications"], d.Indications),
             }.Borner();
         }
 

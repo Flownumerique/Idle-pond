@@ -1,0 +1,69 @@
+using System.Collections;
+using System.Linq;
+using IdlePond.Jeu;
+using IdlePond.Jeu.UI;
+using IdlePond.Noyau.Donnees;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace IdlePond.TestsDeJeu
+{
+    /// <summary>
+    /// La liste Espèces au rythme de l'exploration (ticket #35) : le banc présent d'abord, un
+    /// seul indice pour la prochaine rencontre, les lieux inaccessibles repliés, et la façon
+    /// d'améliorer seulement une fois une espèce accueillie.
+    /// </summary>
+    public class EspecesAlleegeesTests
+    {
+        Partie partie;
+
+        [SetUp]
+        public void Preparer()
+        {
+            ServicesDePartie.Oublier();
+            SauvegardeDeTest.Rediriger();
+            partie = new Partie(new HorlogeFigee(1_700_000_000_000L));
+            ServicesDePartie.Installer(partie);
+        }
+
+        [TearDown]
+        public void Ranger() => ServicesDePartie.Oublier();
+
+        static bool Montre(VisualElement e) => e != null && e.resolvedStyle.display != DisplayStyle.None;
+
+        [UnityTest]
+        public IEnumerator Une_partie_neuve_montre_le_banc_present_et_un_seul_indice()
+        {
+            var chargement = SceneManager.LoadSceneAsync("Mare");
+            while (!chargement.isDone) yield return null;
+            UIDocument document = null;
+            for (var i = 0; i < 120 && document == null; i++)
+            {
+                yield return null;
+                var d = Object.FindAnyObjectByType<UIDocument>();
+                if (d != null && d.rootVisualElement?.Q<VisualElement>("facon-de-monter") != null) document = d;
+            }
+            Assert.That(document, Is.Not.Null);
+            document.GetComponent<RacineDeLInterface>().Ouvrir(Tiroir.Especes);
+            yield return null;
+            yield return null;
+
+            var racine = document.rootVisualElement;
+            var premiere = Especes.Toutes.OrderBy(e => e.Palier).First();
+            var seconde = Especes.Toutes.Where(e => e.Palier > premiere.Palier).OrderBy(e => e.Palier).First();
+            var montrees = racine.Query<VisualElement>(className: "rangee-espece").ToList().Where(Montre).Select(c => c.name).ToList();
+            Assert.That(montrees, Is.EqualTo(new[] { "espece-" + premiere.Id, "espece-" + seconde.Id }),
+                "le banc présent, puis l'indice de la prochaine rencontre, rien d'autre");
+            Assert.That(Montre(racine.Q<VisualElement>("facon-de-monter")), Is.False, "rien à améliorer encore");
+            Assert.That(Montre(racine.Q<VisualElement>("lieu-a-venir")), Is.False);
+
+            partie.Convaincre(premiere.Id);
+            yield return null;
+            yield return null;
+            Assert.That(Montre(racine.Q<VisualElement>("facon-de-monter")), Is.True, "une espèce accueillie s'améliore");
+        }
+    }
+}

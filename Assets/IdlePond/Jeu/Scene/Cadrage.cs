@@ -2,7 +2,8 @@ using System;
 
 namespace IdlePond.Jeu.Scene
 {
-    public sealed record DimensionsDuRendu(int Facteur, int Largeur, int Hauteur);
+    /// `Rapproche` (ticket #34) : en portrait, la scène est vue de plus près, centrée sur l'alevin.
+    public sealed record DimensionsDuRendu(int Facteur, int Largeur, int Hauteur, bool Rapproche = false);
 
     /// Ce que voit la caméra, en pixels du monde (y monte). La bande i occupe
     /// [−(i+1)·56 ; −i·56].
@@ -23,8 +24,24 @@ namespace IdlePond.Jeu.Scene
         {
             if (largeurPx < 1 || hauteurPx < 1) return null;
             var k = Math.Max(1, (int)Math.Round(largeurPx / (double)Gabarits.LARGEUR_VISEE, MidpointRounding.AwayFromZero));
+            // Ticket #34 : en portrait, à la largeur visée, une bande de 84 px se perdait dans
+            // des centaines de pixels de roche. On se rapproche (k entier plus grand) jusqu'à
+            // ce que la hauteur vue tienne dans `HAUTEUR_DE_LA_ZONE_ACTIVE`, sans descendre sous
+            // `LARGEUR_RAPPROCHEE` : l'alevin adulte (97 px) y tient encore avec du champ.
+            if (hauteurPx > largeurPx)
+            {
+                var parLaLargeur = largeurPx / LARGEUR_RAPPROCHEE;
+                var parLaHauteur = (int)Math.Ceiling(hauteurPx / (double)HAUTEUR_DE_LA_ZONE_ACTIVE);
+                var rapproche = Math.Min(parLaLargeur, parLaHauteur);
+                if (rapproche > k) return new DimensionsDuRendu(rapproche, Math.Max(1, largeurPx / rapproche), Math.Max(1, hauteurPx / rapproche), true);
+            }
             return new DimensionsDuRendu(k, Math.Max(1, largeurPx / k), Math.Max(1, hauteurPx / k));
         }
+
+        /// En portrait (ticket #34) : la largeur vue ne descend pas sous ceci…
+        public const int LARGEUR_RAPPROCHEE = 144;
+        /// … et la hauteur vue vise ceci : deux bandes, l'eau et le bord à creuser.
+        public const int HAUTEUR_DE_LA_ZONE_ACTIVE = 2 * Gabarits.HAUTEUR_DE_BANDE;
 
         /// Tout tient : le haut de la coupe en haut du cadre. Sinon, le bas de la coupe en bas
         /// du cadre — c'est là que vit le héros. Le champ est centré sur la largeur visée.
@@ -49,12 +66,68 @@ namespace IdlePond.Jeu.Scene
         /// </summary>
         public static ChampDeCamera Cadrer(DimensionsDuRendu d, int bandesOuvertes, int bandesDessinees)
         {
+            if (d.Rapproche) return CadrerDePres(d, bandesOuvertes, bandesDessinees);
             var gauche = Gabarits.LARGEUR_VISEE / 2 - d.Largeur / 2;
             var eau = Math.Max(0, bandesOuvertes) * Gabarits.HAUTEUR_DE_BANDE;
             var tout = Math.Max(eau, Math.Max(0, bandesDessinees) * Gabarits.HAUTEUR_DE_BANDE);
             if (tout <= d.Hauteur || eau <= d.Hauteur) return new ChampDeCamera(gauche, 0, d.Largeur, d.Hauteur);
             var rive = Math.Max(0, Math.Min(tout - eau, Math.Min(RIVE_DE_ROCHE, d.Hauteur - Gabarits.HAUTEUR_DE_BANDE)));
             return new ChampDeCamera(gauche, d.Hauteur - eau - rive, d.Largeur, d.Hauteur);
+        }
+
+        /// <summary>
+        /// Vu de près (ticket #34) : centré sur l'alevin en largeur, sans sortir du décor ; en
+        /// hauteur, le bas de l'eau et le bord à creuser (la rive) toujours à l'écran, la bande
+        /// de l'alevin au-dessus, jamais plus haut que la surface. La roche plus bas reste à
+        /// découvrir ; le recul volontaire est la vue d'ensemble.
+        /// </summary>
+        static ChampDeCamera CadrerDePres(DimensionsDuRendu d, int bandesOuvertes, int bandesDessinees)
+        {
+            var gauche = Math.Max(Gabarits.GAUCHE_DU_DECOR,
+                Math.Min(Gabarits.X_DU_HEROS - d.Largeur / 2, Gabarits.GAUCHE_DU_DECOR + Gabarits.LARGEUR_DU_DECOR - d.Largeur));
+            var eau = Math.Max(0, bandesOuvertes) * Gabarits.HAUTEUR_DE_BANDE;
+            var tout = Math.Max(eau, Math.Max(0, bandesDessinees) * Gabarits.HAUTEUR_DE_BANDE);
+            var rive = Math.Max(0, Math.Min(tout - eau, Math.Min(RIVE_DE_ROCHE, d.Hauteur - Gabarits.HAUTEUR_DE_BANDE)));
+            var haut = Math.Min(0, d.Hauteur - eau - rive);
+            return new ChampDeCamera(gauche, haut, d.Largeur, d.Hauteur);
+        }
+
+        /// <summary>
+        /// Revisiter une bande découverte (ticket #28) : la caméra la centre, sans monter plus
+        /// haut que la surface ni descendre plus bas que le champ du fond. Null : le fond, le
+        /// cadrage ordinaire. La visite ne change que la caméra : l'alevin reste au fond.
+        /// </summary>
+        public static ChampDeCamera CadrerSur(DimensionsDuRendu d, int? bande, int bandesOuvertes, int bandesDessinees)
+        {
+            var fond = Cadrer(d, bandesOuvertes, bandesDessinees);
+            if (!bande.HasValue || bandesOuvertes <= 0) return fond;
+            var b = Math.Max(0, Math.Min(bande.Value, bandesOuvertes - 1));
+            var haut = -b * Gabarits.HAUTEUR_DE_BANDE + (d.Hauteur - Gabarits.HAUTEUR_DE_BANDE) / 2;
+            return fond with { Haut = Math.Min(0, Math.Max(fond.Haut, haut)) };
+        }
+
+        /// <summary>
+        /// La vue d'ensemble (ticket #29) : toute la largeur visée, et toutes les bandes ouvertes
+        /// avec leur rive si elles tiennent, au plus grand k entier qui le permet ; au moins 1.
+        /// Au-delà (beaucoup de bandes), elle reste à k = 1 et se parcourt comme une visite.
+        /// </summary>
+        public static DimensionsDuRendu DimensionsDEnsemble(int largeurPx, int hauteurPx, int bandesOuvertes)
+        {
+            if (largeurPx < 1 || hauteurPx < 1) return null;
+            var haut = Math.Max(1, bandesOuvertes) * Gabarits.HAUTEUR_DE_BANDE + RIVE_DE_ROCHE;
+            var k = Math.Max(1, Math.Min(largeurPx / Gabarits.LARGEUR_VISEE, hauteurPx / haut));
+            return new DimensionsDuRendu(k, Math.Max(1, largeurPx / k), Math.Max(1, hauteurPx / k));
+        }
+
+        /// La bande ouverte sous un point du champ, `y` compté en pixels du dessin depuis le haut
+        /// du champ ; null hors de l'eau ouverte (ticket #29 : toucher une bande pour y aller).
+        public static int? BandeAuPoint(ChampDeCamera champ, int y, int bandesOuvertes)
+        {
+            if (champ == null || y < 0 || y >= champ.Hauteur) return null;
+            var monde = champ.Haut - y;
+            if (monde > 0) return null;
+            var bande = (-monde) / Gabarits.HAUTEUR_DE_BANDE;
+            return bande < bandesOuvertes ? bande : (int?)null;
         }
 
         public static (int Premiere, int Derniere) BandesVisibles(ChampDeCamera champ, int nombreDeBandes)

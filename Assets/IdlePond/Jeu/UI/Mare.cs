@@ -19,10 +19,10 @@ namespace IdlePond.Jeu.UI
     /// placement est fixé par l'auteur (§4.2). Il convainc, il monte des crans, il creuse.
     ///
     /// Trois états par espèce :
-    ///   - atteinte et convaincue : son nom, ses crans, son débit (qui ouvre la table de
-    ///     captation) — en pente, sans chiffre, tant que le héros ne sait pas compter les
-    ///     siens —, la barre vers le prochain seuil de jalon, et « Monter » ;
-    ///   - atteinte, pas encore convaincue : « un banc s'attarde », et « Convaincre » ;
+    ///   - atteinte et accueillie : son nom, son niveau, sa production en mana/s (ticket #31 ;
+    ///     elle ouvre la table de captation à qui sait compter les siens), la barre vers le
+    ///     prochain bonus de production, et « Améliorer » ;
+    ///   - atteinte, pas encore accueillie : « un banc s'attarde », et « Accueillir » ;
     ///   - plus bas : grisée, sans nom, avec la profondeur où on la trouvera.
     /// Sous le lieu, le suivant, verrouillé : on voit qu'il y a de la suite, pas ce qu'elle est.
     ///
@@ -68,6 +68,8 @@ namespace IdlePond.Jeu.UI
         readonly Action<string, string> surExpedition;
         readonly VisualElement puceUnCran;
         readonly VisualElement puceAuSeuil;
+        readonly VisualElement facon;
+        readonly VisualElement plusLoin;
 
         /// Comment « Monter » achète : un cran, ou un lot jusqu'au prochain seuil. Un choix
         /// d'écran, gardé le temps de la séance — il ne change aucune règle.
@@ -109,7 +111,7 @@ namespace IdlePond.Jeu.UI
             racine.AddToClassList("panneau");
 
             // En tête : la façon de monter. Deux puces, comme les vues de « Débloquer ».
-            var facon = Elements.Conteneur("filtres filtres-mana", "facon-de-monter");
+            facon = Elements.Conteneur("filtres filtres-mana", "facon-de-monter");
             facon.Add(Elements.Texte("doux sm facon-de-monter-titre", E.FACON_DE_MONTER));
             puceUnCran = Puce("monter-un-cran", E.MONTER_UN_CRAN, false);
             puceAuSeuil = Puce("monter-au-seuil", E.MONTER_JUSQU_AU_SEUIL, true);
@@ -130,7 +132,7 @@ namespace IdlePond.Jeu.UI
             }
             if (Assises.Toutes.Any(a => a.IndexPremierPalier >= Assises.PALIERS_LIVRES))
             {
-                var plusLoin = Elements.Conteneur("lieu-a-venir");
+                plusLoin = Elements.Conteneur("lieu-a-venir", "lieu-a-venir");
                 plusLoin.Add(new Icone(Icones.CADENAS));
                 plusLoin.Add(Elements.Texte("doux base", E.INCONNU));
                 racine.Add(plusLoin);
@@ -181,11 +183,18 @@ namespace IdlePond.Jeu.UI
             var mana = etat.Cycle.ManaCourant;
             var limite = Economie.Contenance(etat);
 
+            // Ticket #35 : la façon d'améliorer ne sert qu'une fois une espèce accueillie ; des
+            // espèces encore hors d'atteinte, une seule se montre, l'indice de la prochaine
+            // rencontre. Le catalogue complet reste dans la Bibliothèque.
+            Elements.Montrer(facon, cartes.Any(c => NiveauDe(etat, c.Espece.Id) > 0));
+            var prochaine = ProchaineRencontre(etat);
+
             foreach (var carte in cartes)
             {
                 var espece = carte.Espece;
                 var atteinte = espece.Palier < etat.Cycle.PaliersOuverts;
                 var niveau = NiveauDe(etat, espece.Id);
+                Elements.Montrer(carte.Racine, atteinte || ReferenceEquals(carte, prochaine));
 
                 Elements.Marquer(carte.Racine, "verrouillee", !atteinte);
                 // Inatteinte, sa vignette est grise (celle du .uss) : sa couleur la trahirait.
@@ -210,10 +219,10 @@ namespace IdlePond.Jeu.UI
                 else
                 {
                     Elements.Poser(carte.Crans, Format.CransDeLaCarte(niveau));
+                    // Toujours chiffrée (ticket #31) : sa contribution à elle, pas le débit de la
+                    // mare. « Compter les siens » ouvre toujours la table de captation au toucher.
                     var compte = Economie.LitLesDebits(etat);
-                    Elements.Poser(carte.Production, compte
-                        ? Format.Remplir(E.DEBIT, Format.Montant(Economie.ProductionDeLEspece(etat, espece)))
-                        : Format.PenteDeLEspece(Economie.PartDeLEspece(etat, espece)));
+                    Elements.Poser(carte.Production, Format.ProductionDeLEspece(Economie.ProductionDeLEspece(etat, espece)));
                     Elements.Marquer(carte.Lien, "lien-muet", !compte);
                     var prochain = Constantes.SEUILS_DE_JALON.FirstOrDefault(s => s.Seuil > niveau);
                     Elements.RegleLaLargeur(carte.Remplissage, prochain == null ? 1 : niveau / (double)prochain.Seuil);
@@ -237,15 +246,16 @@ namespace IdlePond.Jeu.UI
                 Apercevoir(carte, etat);
             }
 
-            var premierFerme = true;
             Assise precedent = null;
+            var toutAtteint = true;
             foreach (var groupe in groupes)
             {
                 var lieu = groupe.Lieu;
                 var atteint = lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts;
-                // Le premier lieu qu'on n'atteint pas se montre, verrouillé ; les suivants non.
-                var visible = atteint || premierFerme;
-                if (!atteint) premierFerme = false;
+                if (!atteint) toutAtteint = false;
+                // Un lieu qu'on n'atteint pas reste replié, sauf s'il garde la prochaine
+                // rencontre (ticket #35) : alors son en-tête la situe, verrouillé.
+                var visible = atteint || (prochaine != null && groupe.Cartes.Contains(prochaine));
                 Elements.Montrer(groupe.Tete, visible);
                 Elements.Montrer(groupe.Liste, visible);
                 Elements.Marquer(groupe.Tete, "verrouillee", !atteint);
@@ -263,7 +273,15 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(groupe.SousTitre, Format.Remplir(E.PLUS_BAS_QUE, Format.NomDeLAssise(precedent.Id)));
                 precedent = lieu;
             }
+            // « ??? » au-delà de ce qui est livré : seulement quand tout le reste est atteint.
+            if (plusLoin != null) Elements.Montrer(plusLoin, toutAtteint);
         }
+
+        /// La prochaine rencontre (ticket #35) : la carte de l'espèce la moins profonde qu'on
+        /// n'atteint pas encore ; null quand tout est atteint.
+        Carte ProchaineRencontre(EtatJeu etat) =>
+            cartes.Where(c => c.Espece.Palier >= etat.Cycle.PaliersOuverts)
+                .OrderBy(c => c.Espece.Palier).FirstOrDefault();
 
         /// Convaincue, une tribu montre son représentant dans la vignette ; sinon, l'icône à sa
         /// couleur (ou grise). On ne retouche le style que s'il change.
@@ -284,7 +302,7 @@ namespace IdlePond.Jeu.UI
             var confirme = carte.Confirmation.style.display == DisplayStyle.Flex;
             Elements.Montrer(carte.Apercu, apercu != null && !confirme);
             if (apercu == null) return;
-            var texte = Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.Debits(apercu));
+            var texte = Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.ProductionsDeLApercu(apercu));
             if (apercu.Manque.Gt(0)) texte = Format.Remplir(E.APERCU, texte, Format.Remplir(E.APERCU_MANQUE, Format.Cout(apercu.Manque)));
             Elements.Poser(carte.Apercu, texte);
         }
@@ -297,7 +315,7 @@ namespace IdlePond.Jeu.UI
             var niveau = NiveauDe(apres, carte.Espece.Id);
             if (niveau == NiveauDe(avant, carte.Espece.Id)) return;
             Elements.Poser(carte.Confirmation, Format.Remplir(E.ACHAT_CONFIRME, niveau,
-                Format.Montant(Economie.ProductionTotaleParSeconde(avant)), Format.Montant(Economie.ProductionTotaleParSeconde(apres))));
+                Format.Production(Economie.ProductionDeLEspece(avant, carte.Espece)), Format.Production(Economie.ProductionDeLEspece(apres, carte.Espece))));
             Elements.Montrer(carte.Confirmation, true);
             Elements.Montrer(carte.Apercu, false);
             carte.FinDeLaConfirmation?.Pause();

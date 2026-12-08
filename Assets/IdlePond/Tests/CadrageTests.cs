@@ -13,7 +13,8 @@ namespace IdlePond.Tests
             Assert.That(Cadrage.Dimensions(1080, 768), Is.EqualTo(new DimensionsDuRendu(3, 360, 256)));
             Assert.That(Cadrage.Dimensions(1600, 430), Is.EqualTo(new DimensionsDuRendu(4, 400, 107)));
             Assert.That(Cadrage.Dimensions(360, 170), Is.EqualTo(new DimensionsDuRendu(1, 360, 170)));
-            Assert.That(Cadrage.Dimensions(1440, 3120), Is.EqualTo(new DimensionsDuRendu(4, 360, 780)), "un téléphone de 1440 px de large");
+            // Ticket #34 : en portrait, on se rapproche (144 px de large au moins).
+            Assert.That(Cadrage.Dimensions(1440, 3120), Is.EqualTo(new DimensionsDuRendu(10, 144, 312, true)), "un téléphone de 1440 px de large");
         }
 
         [Test, Description("un cadre étroit garde k = 1 ; un cadre vide ne rend rien, sans erreur")]
@@ -75,6 +76,71 @@ namespace IdlePond.Tests
             Assert.That(Cadrage.BandesVisibles(Cadrage.Cadrer(portrait, 6), 6), Is.EqualTo((2, 5)));
             Assert.That(Cadrage.BandesVisibles(Cadrage.Cadrer(portrait, 2), 2), Is.EqualTo((0, 1)));
             Assert.That(Cadrage.BandesVisibles(Cadrage.Cadrer(portrait, 0), 0), Is.EqualTo((0, -1)));
+        }
+
+        [Test, Description("ticket #34 : vu de près en portrait, l'alevin au centre, l'eau et le bord à creuser à l'écran")]
+        public void En_portrait_on_voit_de_pres_l_eau_et_le_bord_a_creuser()
+        {
+            var pres = Cadrage.Dimensions(1080, 1700);
+            Assert.That(pres.Rapproche, Is.True);
+            Assert.That(pres.Largeur, Is.GreaterThanOrEqualTo(Cadrage.LARGEUR_RAPPROCHEE));
+            Assert.That(pres.Facteur, Is.GreaterThan(3), "plus près qu'à la largeur visée");
+            Assert.That(Cadrage.Dimensions(1700, 1080).Rapproche, Is.False, "le paysage ne change pas");
+
+            // À la surface : le haut de la coupe à la surface, l'eau et la rive dedans.
+            var surface = Cadrage.Cadrer(pres, 1, 6);
+            Assert.That(surface.Haut, Is.EqualTo(0));
+            Assert.That(surface.Bas, Is.LessThanOrEqualTo(-Gabarits.HAUTEUR_DE_BANDE - Cadrage.RIVE_DE_ROCHE));
+            var heros = Gabarits.X_DU_HEROS;
+            Assert.That(surface.Gauche < heros && heros < surface.Gauche + surface.Largeur, Is.True, "l'alevin est dans le champ");
+            Assert.That(surface.Gauche, Is.GreaterThanOrEqualTo(Gabarits.GAUCHE_DU_DECOR));
+            Assert.That(surface.Gauche + surface.Largeur, Is.LessThanOrEqualTo(Gabarits.GAUCHE_DU_DECOR + Gabarits.LARGEUR_DU_DECOR));
+
+            // Plus bas : le bas de l'eau et la rive restent à l'écran, la bande de l'alevin aussi.
+            var profond = Cadrage.Cadrer(pres, 4, 6);
+            Assert.That(profond.Bas, Is.EqualTo(-4 * Gabarits.HAUTEUR_DE_BANDE - Cadrage.RIVE_DE_ROCHE));
+            Assert.That(profond.Haut, Is.GreaterThanOrEqualTo(-3 * Gabarits.HAUTEUR_DE_BANDE), "sa bande entière");
+        }
+
+        [Test, Description("ticket #28 : visiter une bande ouverte la centre, sans sortir de l'eau ni passer le fond")]
+        public void Visiter_une_bande_la_centre_dans_les_bornes()
+        {
+            var portrait = new DimensionsDuRendu(3, 360, 256);
+            // Sans visite, le cadrage du fond.
+            Assert.That(Cadrage.CadrerSur(portrait, null, 6, 6), Is.EqualTo(Cadrage.Cadrer(portrait, 6, 6)));
+            // La bande 3 au milieu du cadre : (256 - 84) / 2 = 86 px au-dessus d'elle.
+            Assert.That(Cadrage.CadrerSur(portrait, 3, 6, 6).Haut, Is.EqualTo(-3 * 84 + 86));
+            // La première ne remonte pas au-dessus de la surface.
+            Assert.That(Cadrage.CadrerSur(portrait, 0, 6, 6).Haut, Is.EqualTo(0));
+            // Le fond (ou plus bas) : pas plus bas que le cadrage du fond.
+            Assert.That(Cadrage.CadrerSur(portrait, 5, 6, 6), Is.EqualTo(Cadrage.Cadrer(portrait, 6, 6)));
+            Assert.That(Cadrage.CadrerSur(portrait, 40, 6, 6), Is.EqualTo(Cadrage.Cadrer(portrait, 6, 6)));
+            Assert.That(Cadrage.CadrerSur(portrait, -3, 6, 6).Haut, Is.EqualTo(0));
+        }
+
+        [Test, Description("ticket #29 : la vue d'ensemble prend le plus grand k entier où toutes les bandes ouvertes tiennent")]
+        public void La_vue_d_ensemble_fait_tenir_toutes_les_bandes()
+        {
+            // 6 bandes + la rive : 546 px ; 768 px de haut n'en tiennent qu'à k = 1.
+            Assert.That(Cadrage.DimensionsDEnsemble(1080, 768, 6), Is.EqualTo(new DimensionsDuRendu(1, 1080, 768)));
+            // Un téléphone haut : k = 3, et toute l'eau creusée tient.
+            var haut = Cadrage.DimensionsDEnsemble(1080, 2400, 6);
+            Assert.That(haut, Is.EqualTo(new DimensionsDuRendu(3, 360, 800)));
+            Assert.That(haut.Hauteur, Is.GreaterThanOrEqualTo(6 * Gabarits.HAUTEUR_DE_BANDE));
+            Assert.That(Cadrage.DimensionsDEnsemble(0, 100, 3), Is.Null);
+        }
+
+        [Test, Description("ticket #29 : un point du cadre dit la bande ouverte qu'il montre, ou rien")]
+        public void Un_point_dit_sa_bande()
+        {
+            var champ = new ChampDeCamera(0, -166, 360, 256);
+            Assert.That(Cadrage.BandeAuPoint(champ, 0, 6), Is.EqualTo(1));
+            Assert.That(Cadrage.BandeAuPoint(champ, 100, 6), Is.EqualTo(3));
+            Assert.That(Cadrage.BandeAuPoint(champ, 100, 3), Is.Null, "sous l'eau creusée : la roche");
+            Assert.That(Cadrage.BandeAuPoint(champ, 256, 6), Is.Null, "hors du cadre");
+            Assert.That(Cadrage.BandeAuPoint(champ, -1, 6), Is.Null);
+            Assert.That(Cadrage.BandeAuPoint(new ChampDeCamera(0, 20, 360, 256), 5, 6), Is.Null, "au-dessus de la surface");
+            Assert.That(Cadrage.BandeAuPoint(new ChampDeCamera(0, 0, 360, 256), 10, 6), Is.EqualTo(0));
         }
     }
 }

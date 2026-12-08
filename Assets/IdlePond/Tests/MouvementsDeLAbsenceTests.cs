@@ -66,8 +66,8 @@ namespace IdlePond.Tests
             {
                 "Le peuple a creusé 3 creux de plus.",
                 "Ralliés sans toi : la loche.",
-                "Le vairon : +12 crans",
-                "La loche : +1 cran",
+                "Le vairon : +12 niveaux",
+                "La loche : +1 niveau",
                 "Tu as grandi 2 fois.",
                 "Vase meuble : +2 rangs",
                 "Appris : Ce qui s’est passé pendant.",

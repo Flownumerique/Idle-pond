@@ -31,6 +31,8 @@ namespace IdlePond.Jeu.UI
         VisualElement racine;
         VisualElement voile;
         VisualElement tiroir;
+        /// La mare : tiroir ouvert, elle se range à côté de lui (ticket #26) au lieu de passer dessous.
+        VisualElement centre;
         ScrollView defilement;
         Label titreDuTiroir;
         Label sousTitreDuTiroir;
@@ -60,6 +62,7 @@ namespace IdlePond.Jeu.UI
         Succes succes;
         AmeliorationsDeRenaissance ameliorations;
         Debloquer debloquer;
+        LienDeReduction ameliorerMoinsCher;
         Annonces annonces;
         Accueil accueil;
         Pause pause;
@@ -177,6 +180,7 @@ namespace IdlePond.Jeu.UI
             ConfigurerLeDefilement(defilement);
             voile = racine.Q<VisualElement>("voile-du-tiroir");
             tiroir = racine.Q<VisualElement>("tiroir");
+            centre = racine.Q<VisualElement>("centre");
             contenus.Clear();
             contenus[Tiroir.Toi] = racine.Q<VisualElement>("tiroir-toi");
             contenus[Tiroir.Especes] = racine.Q<VisualElement>("tiroir-especes");
@@ -189,14 +193,19 @@ namespace IdlePond.Jeu.UI
             barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
             lieu = new Lieu(racine.Q<VisualElement>("lieu"));
             creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser(),
-                () => dock?.Choisir(Tiroir.Especes));
+                () => dock?.Choisir(Tiroir.Especes), surReductions: () => OuvrirLesReductions(VueDeDebloquer.Creuser));
+            // Ticket #32 : en tête des espèces, ce qui rend Améliorer moins cher (Geste sûr).
+            ameliorerMoinsCher = new LienDeReduction("ameliorer-moins-cher", E.POUR_AMELIORER, Reductions.PourAmeliorer,
+                () => OuvrirLesReductions(VueDeDebloquer.Ameliorer));
+            racine.Q<VisualElement>("tiroir-especes")?.Insert(0, ameliorerMoinsCher.Racine);
             pierre = new OffrandeALaPierre(racine.Q<VisualElement>("pierre"), () => p.Dedier());
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
-            _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher());
+            visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee);
+            _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour());
-            fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"));
+            fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene);
             heros = new Heros(racine.Q<VisualElement>("heros"), () => p.Grandir());
             captation = new Captation(racine.Q<VisualElement>("captation"), () =>
             {
@@ -266,9 +275,10 @@ namespace IdlePond.Jeu.UI
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
+                barre.Rafraichir, lieu.Rafraichir, visite.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
+                ameliorerMoinsCher.Rafraichir,
             };
             AppliquerLeTiroir();
         }
@@ -339,8 +349,9 @@ namespace IdlePond.Jeu.UI
         /// Le tiroir d'avant : quitter la Bibliothèque marque son récit comme lu.
         Tiroir tiroirPrecedent = Tiroir.Aucun;
 
-        /// Le délai entre une descente et sa première annonce : le décor paraît d'abord.
-        const long RETENUE_APRES_UNE_DESCENTE_MS = 1500;
+        /// Le délai entre une descente et sa première annonce : le temps que le fond s'ouvre et que
+        /// l'alevin y plonge (ticket #22) : le joueur voit son geste avant toute annonce.
+        static long RETENUE_APRES_UNE_DESCENTE_MS => Scene.Plongee.DureeMs;
 
         /// L'annonce d'un chapitre touchée : la Bibliothèque s'ouvre, sur ce chapitre.
         void OuvrirLeChapitre(string chapitre)
@@ -644,8 +655,11 @@ namespace IdlePond.Jeu.UI
         const long DUREE_DU_TIROIR_MS = 260;
 
         /// <summary>
-        /// Un seul tiroir à la fois. Fermé, la mare est entière ; ouvert, elle reste visible
-        /// derrière le voile. Changer de tiroir remet le défilement en haut : on ouvre un
+        /// Un seul tiroir à la fois. Fermé, la mare est entière ; ouvert, elle reste vivante et
+        /// jouable à côté de lui (ticket #26) : pas de voile, la scène se cadre dans l'eau qui
+        /// reste (au-dessus du volet en portrait, à gauche de la colonne en paysage), et un toucher
+        /// sur l'eau récolte sans fermer le panneau. Seuls les réglages, un geste de la pause,
+        /// gardent le voile. Changer de tiroir remet le défilement en haut : on ouvre un
         /// panneau par son titre, pas au milieu de la liste du précédent.
         ///
         /// Le tiroir glisse : la classe `ouvert` porte la position, le .uss la transition. Il
@@ -678,18 +692,22 @@ namespace IdlePond.Jeu.UI
                 Elements.Poser(sousTitreDuTiroir, sousTitre);
                 foreach (var paire in contenus) Elements.Montrer(paire.Value, paire.Key == actif);
                 defilement.scrollOffset = Vector2.zero;
-                Elements.Montrer(voile, true);
+                var voilee = AvecVoile(actif);
+                Elements.Montrer(voile, voilee);
+                if (!voilee) voile.RemoveFromClassList("ouvert");
                 Elements.Montrer(tiroir, true);
-                voile.pickingMode = PickingMode.Position;
+                voile.pickingMode = voilee ? PickingMode.Position : PickingMode.Ignore;
+                centre?.AddToClassList(CLASSE_TIROIR_OUVERT);
                 tiroir.schedule.Execute(() =>
                 {
                     if (dock.Actif == Tiroir.Aucun) return;
                     tiroir.AddToClassList("ouvert");
-                    voile.AddToClassList("ouvert");
+                    if (AvecVoile(dock.Actif)) voile.AddToClassList("ouvert");
                 });
                 return;
             }
 
+            centre?.RemoveFromClassList(CLASSE_TIROIR_OUVERT);
             var etaitOuvert = tiroir.ClassListContains("ouvert");
             tiroir.RemoveFromClassList("ouvert");
             voile.RemoveFromClassList("ouvert");
@@ -707,6 +725,12 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(tiroir, false);
             }).StartingIn(reglages != null && reglages.Courants.MouvementReduit ? 0 : DUREE_DU_TIROIR_MS);
         }
+
+        public const string CLASSE_TIROIR_OUVERT = "tiroir-ouvert";
+
+        /// Ticket #26 : les panneaux de jeu laissent la mare jouable ; seuls les réglages (un
+        /// geste de la pause) la voilent.
+        public static bool AvecVoile(Tiroir tiroir) => tiroir == Tiroir.Reglages;
 
         static (string Titre, string SousTitre) TitresDu(Tiroir tiroir)
         {
@@ -727,14 +751,31 @@ namespace IdlePond.Jeu.UI
 
         public void Ouvrir(Tiroir quel) => dock?.Choisir(quel);
 
+        /// Ticket #32 : le volet compact d'un geste de la mare. L'ouvrir n'achète ni ne creuse.
+        public void OuvrirLesReductions(VueDeDebloquer vue)
+        {
+            if (debloquer == null || dock == null) return;
+            debloquer.Choisir(vue);
+            if (partie != null) debloquer.Rafraichir(partie.Etat);
+            dock.Choisir(Tiroir.Debloquer);
+        }
+
         /// Le catalogue d'art de la scène dessinée, cherché une fois : l'interface y prend le
         /// portrait des représentants. Null sans scène (un test d'interface seul).
         Scene.SceneDeLaMare sceneDessinee;
 
-        Scene.CatalogueDArt CatalogueDeLaScene()
+        Visite visite;
+
+        Scene.SceneDeLaMare SceneDessinee()
         {
             if (sceneDessinee == null) sceneDessinee = FindAnyObjectByType<Scene.SceneDeLaMare>();
-            return sceneDessinee != null ? sceneDessinee.Catalogue : null;
+            return sceneDessinee;
+        }
+
+        Scene.CatalogueDArt CatalogueDeLaScene()
+        {
+            var scene = SceneDessinee();
+            return scene != null ? scene.Catalogue : null;
         }
     }
 }

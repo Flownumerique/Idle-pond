@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -44,6 +45,18 @@ namespace IdlePond.Jeu.Scene
                 enCours.Add(gerbe);
             }
         }
+
+        /// Une gerbe qui ne vient pas d'un événement de jeu : l'onde d'un toucher, le guidage
+        /// des premiers gestes (ticket #21).
+        public void Ajouter(Gerbe gerbe)
+        {
+            if (gerbe == null) return;
+            if (enCours.Count >= GERBES_AU_PLUS) enCours.RemoveAt(0);
+            enCours.Add(gerbe);
+        }
+
+        /// Les gerbes en cours de ce genre, pour les tests.
+        public int EnCoursDe(GenreDeGerbe genre) => enCours.Count(g => g.Genre == genre);
 
         public void Animer(double instant)
         {

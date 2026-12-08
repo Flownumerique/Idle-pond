@@ -1,0 +1,108 @@
+using System.Collections;
+using IdlePond.Jeu;
+using IdlePond.Jeu.Scene;
+using IdlePond.Jeu.UI;
+using IdlePond.Noyau;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace IdlePond.TestsDeJeu
+{
+    /// <summary>
+    /// Revisiter les profondeurs (ticket #28) et la vue d'ensemble (#29) : rien que la caméra.
+    /// Remonter voir ne coûte rien et ne rapporte rien ; une descente ramène au fond ; dans la
+    /// vue d'ensemble, toucher une profondeur y va au lieu de récolter.
+    /// </summary>
+    public class VisiteTests
+    {
+        Partie partie;
+
+        [SetUp]
+        public void Preparer()
+        {
+            ServicesDePartie.Oublier();
+            SauvegardeDeTest.Rediriger();
+            partie = new Partie(new HorlogeFigee(1_700_000_000_000L));
+            ServicesDePartie.Installer(partie);
+        }
+
+        [TearDown]
+        public void Ranger() => ServicesDePartie.Oublier();
+
+        static VisualElement Racine() => Object.FindAnyObjectByType<UIDocument>()?.rootVisualElement;
+
+        [UnityTest]
+        public IEnumerator Remonter_voir_ne_bouge_que_la_camera()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 4 } });
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            VisualElement plusHaut = null;
+            for (var i = 0; i < 120 && (plusHaut == null || plusHaut.resolvedStyle.display == DisplayStyle.None); i++)
+            {
+                yield return null;
+                plusHaut = Racine()?.Q("visite-plus-haut");
+            }
+            Assert.That(plusHaut, Is.Not.Null);
+            Assert.That(plusHaut.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "deux profondeurs ouvertes : on peut remonter voir");
+            Assert.That(scene.BandeObservee, Is.Null, "on part du fond");
+            var hautDuFond = scene.Rendu.Champ.Haut;
+            var avant = partie.Etat;
+
+            yield return Doigt.Toucher(plusHaut);
+            yield return null;
+            Assert.That(scene.BandeObservee, Is.EqualTo(2));
+            yield return Doigt.Toucher(plusHaut);
+            yield return null;
+            yield return null;
+            Assert.That(scene.BandeObservee, Is.EqualTo(1));
+            Assert.That(scene.Rendu.Champ.Haut, Is.GreaterThanOrEqualTo(hautDuFond), "la caméra remonte");
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant), "visiter ne coûte rien");
+            Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(4));
+
+            // Revenir au fond.
+            yield return Doigt.Toucher(Racine().Q("visite-au-fond"));
+            yield return null;
+            Assert.That(scene.BandeObservee, Is.Null);
+
+            // Une descente ramène au fond d'elle-même.
+            scene.Observer(1);
+            yield return null;
+            partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { PaliersOuverts = 5 } });
+            yield return null;
+            yield return null;
+            Assert.That(scene.BandeObservee, Is.Null, "après une descente, on suit l'alevin");
+        }
+
+        [UnityTest]
+        public IEnumerator La_vue_d_ensemble_choisit_une_profondeur_sans_recolter()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 4 } });
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            VisualElement ensemble = null;
+            for (var i = 0; i < 120 && (ensemble == null || ensemble.resolvedStyle.display == DisplayStyle.None); i++)
+            {
+                yield return null;
+                ensemble = Racine()?.Q("visite-ensemble");
+            }
+            Assert.That(ensemble, Is.Not.Null);
+            yield return Doigt.Toucher(ensemble);
+            yield return null;
+            yield return null;
+            Assert.That(scene.VueDEnsemble, Is.True);
+
+            var mana = partie.Etat.Cycle.ManaCourant;
+            var eau = Racine().Q("toucher");
+            var b = eau.worldBound;
+            yield return Doigt.ToucherEn(eau, new Vector2(b.center.x, b.y + b.height * 0.1f));
+            yield return null;
+            Assert.That(scene.VueDEnsemble, Is.False, "toucher une profondeur y va, de près");
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(mana), "dans la vue d'ensemble, le toucher ne récolte pas");
+        }
+    }
+}

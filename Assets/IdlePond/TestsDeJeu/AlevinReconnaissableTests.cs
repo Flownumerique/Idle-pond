@@ -1,0 +1,118 @@
+using System.Collections;
+using IdlePond.Jeu;
+using IdlePond.Jeu.Scene;
+using IdlePond.Jeu.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+
+namespace IdlePond.TestsDeJeu
+{
+    /// <summary>
+    /// Reconnaître son alevin (ticket #20) : la fiche « Toi » montre le poisson de la mare, au
+    /// même stade ; les représentants ne l'écrasent pas tant qu'il est petit ; le premier
+    /// toucher de la séance le désigne d'un éclair.
+    /// </summary>
+    public class AlevinReconnaissableTests
+    {
+        Partie partie;
+
+        [SetUp]
+        public void Preparer()
+        {
+            ServicesDePartie.Oublier();
+            SauvegardeDeTest.Rediriger();
+            partie = new Partie(new HorlogeFigee(1_700_000_000_000L));
+            ServicesDePartie.Installer(partie);
+        }
+
+        [TearDown]
+        public void Ranger() => ServicesDePartie.Oublier();
+
+        [UnityTest]
+        public IEnumerator Les_representants_nagent_a_la_taille_de_leur_troupe_tant_que_l_alevin_est_petit()
+        {
+            partie.Remplacer(ScenePixelTests.EtatDeLaNoue(1, false));
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            yield return null;
+            yield return null;
+            Assert.That(scene.Heros.StadeAffiche, Is.EqualTo(0));
+            Assert.That(scene.Nageurs.Representants, Is.EqualTo(2), "le Coryphée et la Doyenne restent en tête de leur troupe");
+            Assert.That(scene.Nageurs.RepresentantsEnGrand, Is.EqualTo(0));
+            Assert.That(scene.Nageurs.LargeurDuRepresentant(Tribus.VAIRON), Is.EqualTo(Gabarits.CADRE_D_ESPECE.Largeur));
+            Assert.That(scene.Nageurs.LargeurDuRepresentant(Tribus.VAIRON), Is.LessThan(Gabarits.CadreDuCorps(0).Largeur),
+                "l'alevin reste le plus grand de la surface");
+
+            // Niveau 16 : stade 2, 63 px — il a rattrapé les représentants, qui nagent en grand.
+            partie.Remplacer(ScenePixelTests.EtatDeLaNoue(16, false));
+            yield return null;
+            yield return null;
+            Assert.That(scene.Heros.StadeAffiche, Is.EqualTo(2));
+            Assert.That(scene.Nageurs.Representants, Is.EqualTo(2));
+            Assert.That(scene.Nageurs.RepresentantsEnGrand, Is.EqualTo(2));
+            Assert.That(scene.Nageurs.LargeurDuRepresentant(Tribus.VAIRON), Is.EqualTo(Gabarits.CADRE_DE_REPRESENTANT.Largeur));
+        }
+
+        [UnityTest]
+        public IEnumerator Le_premier_toucher_de_la_seance_allume_l_alevin_une_seule_fois()
+        {
+            partie.Remplacer(ScenePixelTests.EtatDeLaNoue(1, false));
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            yield return null;
+            yield return null;
+            Assert.That(scene.Heros.PremierToucherRecu, Is.False);
+            Assert.That(scene.Heros.EclairAllume, Is.False);
+
+            partie.Toucher();
+            yield return null;
+            Assert.That(scene.Heros.PremierToucherRecu, Is.True);
+            Assert.That(scene.Heros.EclairAllume, Is.True, "au premier toucher, il s'allume");
+            Assert.That(scene.Heros.SursautA(Time.timeAsDouble), Is.EqualTo(4), "et bondit plus haut qu'à l'ordinaire");
+
+            yield return new WaitForSeconds(0.7f);
+            Assert.That(scene.Heros.EclairAllume, Is.False);
+            partie.Toucher();
+            yield return null;
+            Assert.That(scene.Heros.EclairAllume, Is.False, "les touchers suivants le font seulement sursauter");
+            Assert.That(scene.Heros.SursautA(Time.timeAsDouble), Is.EqualTo(2));
+        }
+
+        [UnityTest]
+        public IEnumerator La_fiche_montre_le_poisson_de_la_mare_au_meme_stade()
+        {
+            // Une partie reprise : l'état arrive tout fait, sans passer par les achats.
+            partie.Remplacer(ScenePixelTests.EtatDeLaNoue(16, false));
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            UIDocument document = null;
+            for (var i = 0; i < 120 && document == null; i++)
+            {
+                yield return null;
+                var d = Object.FindAnyObjectByType<UIDocument>();
+                if (d != null && d.rootVisualElement?.Q<VisualElement>("portrait-du-heros") != null) document = d;
+            }
+            Assert.That(document, Is.Not.Null, "la fiche du héros n'a pas de portrait");
+            document.GetComponent<RacineDeLInterface>().Ouvrir(Tiroir.Toi);
+            yield return null;
+            yield return null;
+
+            var portrait = document.rootVisualElement.Q<VisualElement>("portrait-du-heros");
+            Assert.That(portrait.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "le portrait remplace l'icône");
+            Assert.That(scene.Heros.StadeAffiche, Is.EqualTo(2));
+            Assert.That(portrait.style.backgroundImage.value.sprite, Is.SameAs(scene.Catalogue.CorpsDe(2, 0)),
+                "le corps du stade qu'il a dans la mare");
+            Assert.That(portrait.childCount, Is.EqualTo(1), "et la marque de la Noue");
+            Assert.That(portrait[0].style.backgroundImage.value.sprite, Is.SameAs(scene.Catalogue.MarqueDe("noue", 2)));
+
+            // Il redevient petit (une renaissance) : la fiche suit la mare.
+            partie.Remplacer(ScenePixelTests.EtatDeLaNoue(1, false));
+            yield return null;
+            yield return null;
+            Assert.That(scene.Heros.StadeAffiche, Is.EqualTo(0));
+            Assert.That(portrait.style.backgroundImage.value.sprite, Is.SameAs(scene.Catalogue.CorpsDe(0, 0)));
+        }
+    }
+}

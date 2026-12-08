@@ -82,10 +82,30 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement autreAchat;
         readonly Label libelleDeLAutreAchat;
 
+        /// Deux touchers plus rapprochés que ceci ne font qu'une descente (ticket #22) : un double
+        /// toucher ne dépense qu'une fois. Au-delà, chaque toucher compte — « La file » en a besoin.
+        public const double ECART_ENTRE_DEUX_DESCENTES_S = 0.6;
+        readonly Func<double> horloge;
+        double dernierToucher = double.NegativeInfinity;
+
         /// `surAutreAchat` : toucher l'autre achat proposé ouvre Espèces, où il se fait.
-        public Creusement(VisualElement racine, Action surCreusement, Action surAutreAchat = null)
+        /// `horloge` : le temps en secondes (par défaut, celui de Unity, sans échelle).
+        readonly LienDeReduction moinsCher;
+
+        /// `surReductions` (ticket #32) : ouvre le volet qui compare ce qui rend Creuser moins cher.
+        public Creusement(VisualElement racine, Action surCreusement, Action surAutreAchat = null, Func<double> horloge = null,
+            Action surReductions = null)
         {
             this.racine = racine;
+            this.horloge = horloge ?? (() => UnityEngine.Time.unscaledTimeAsDouble);
+            var creuser = surCreusement;
+            surCreusement = () =>
+            {
+                var maintenant = this.horloge();
+                if (maintenant - dernierToucher < ECART_ENTRE_DEUX_DESCENTES_S) return;
+                dernierToucher = maintenant;
+                creuser?.Invoke();
+            };
             // Au-dessus du bouton, ce que les deux achats feraient (ticket #19, 2026-12-07) : la
             // descente (où, le débit avant/après, ce qu'il manque), puis le cran le moins cher.
             // Les lire ne dépense rien. Le bouton reste à sa place : le bloc pousse vers le haut.
@@ -100,6 +120,8 @@ namespace IdlePond.Jeu.UI
             racine.Add(apercus);
             bouton = new BoutonDAchat("bouton-creuser", E.CREUSER, surCreusement);
             racine.Add(bouton.Racine);
+            moinsCher = new LienDeReduction("creuser-moins-cher", E.POUR_CREUSER, Reductions.PourCreuser, surReductions);
+            racine.Add(moinsCher.Racine);
         }
 
         public void Rafraichir(EtatJeu etat)
@@ -127,6 +149,7 @@ namespace IdlePond.Jeu.UI
                 libelle = demandes > 0 ? Format.Remplir(E.CREUSER_EN_ATTENTE, demandes) : E.CREUSER;
             Elements.Poser(bouton.Libelle, libelle);
             Apercevoir(etat);
+            moinsCher.Rafraichir(etat);
         }
 
         void Apercevoir(EtatJeu etat)

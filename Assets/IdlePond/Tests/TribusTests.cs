@@ -231,6 +231,17 @@ namespace IdlePond.Tests
                 Is.LessThan(Tribus.DecalageDEntree(0.2, 120) - Tribus.DecalageDEntree(0.1, 120)), "il ralentit à l'arrivée");
         }
 
+        [Test, Description("ticket #20 : le représentant ne nage en grand qu'une fois l'alevin aussi long que lui")]
+        public void Le_representant_attend_que_l_alevin_l_ait_rattrape()
+        {
+            Assert.That(Gabarits.RepresentantEnGrand(0), Is.False, "32 px contre 60");
+            Assert.That(Gabarits.RepresentantEnGrand(1), Is.False, "42 px contre 60");
+            Assert.That(Gabarits.RepresentantEnGrand(2), Is.True, "63 px");
+            Assert.That(Gabarits.RepresentantEnGrand(3), Is.True);
+            Assert.That(Gabarits.CADRE_D_ESPECE.Largeur, Is.LessThan(Gabarits.CadreDuCorps(0).Largeur),
+                "à la taille de sa troupe, il reste plus petit que l'alevin");
+        }
+
         [Test, Description("le représentant tient dans sa bande, et reste plus petit que le héros adulte")]
         public void Le_representant_tient_dans_sa_bande()
         {

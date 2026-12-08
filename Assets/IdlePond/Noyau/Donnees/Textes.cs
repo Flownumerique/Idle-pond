@@ -365,16 +365,16 @@ namespace IdlePond.Noyau.Donnees
             ["creusement-file"] = new("La file", "tu peux demander plusieurs creux d’avance"),
             ["creusement-percement"] = new("Le percement guidé", "creuser te coûte presque un tiers de moins"),
             ["creusement-galeries"] = new("Galeries connues", "la roche que tu as déjà ouverte dans une autre vie se rouvre seule"),
-            ["amelioration-repetition"] = new("La répétition", "monter d’un cran te coûte moins"),
-            ["amelioration-main-sure"] = new("La main sûre", "le cran le moins cher monte seul, sans vider ta réserve"),
-            ["amelioration-geste"] = new("Le geste appris", "monter d’un cran te coûte encore moins"),
-            ["amelioration-elan"] = new("L’élan", "ceux que tu convaincs arrivent déjà nombreux"),
-            ["amelioration-suite"] = new("Tout le monde suit", "les crans montent seuls jusqu’au prochain seuil"),
-            ["recrutement-approche"] = new("L’approche", "convaincre te coûte moins"),
-            ["recrutement-habitudes"] = new("Les habitudes tiennent", "ceux que tu as déjà convaincus reviennent seuls, dès que tu peux payer"),
-            ["recrutement-memoire"] = new("La mémoire des gestes", "convaincre te coûte encore moins"),
-            ["recrutement-reputation"] = new("La réputation", "monter d’un cran te coûte un peu moins"),
-            ["recrutement-refuge"] = new("Le refuge est connu", "convaincre te coûte moitié prix"),
+            ["amelioration-repetition"] = new("La répétition", "améliorer d’un niveau te coûte moins"),
+            ["amelioration-main-sure"] = new("La main sûre", "l’amélioration la moins chère se fait seule, sans vider ta réserve"),
+            ["amelioration-geste"] = new("Le geste appris", "améliorer d’un niveau te coûte encore moins"),
+            ["amelioration-elan"] = new("L’élan", "ceux que tu accueilles arrivent déjà nombreux"),
+            ["amelioration-suite"] = new("Tout le monde suit", "les niveaux montent seuls jusqu’au prochain bonus de production"),
+            ["recrutement-approche"] = new("L’approche", "accueillir une espèce te coûte moins"),
+            ["recrutement-habitudes"] = new("Les habitudes tiennent", "ceux que tu as déjà accueillis reviennent seuls, dès que tu peux payer"),
+            ["recrutement-memoire"] = new("La mémoire des gestes", "accueillir une espèce te coûte encore moins"),
+            ["recrutement-reputation"] = new("La réputation", "améliorer d’un niveau te coûte un peu moins"),
+            ["recrutement-refuge"] = new("Le refuge est connu", "accueillir une espèce te coûte moitié prix"),
             ["entretien-releve"] = new("La relève", "ton absence compte deux fois plus longtemps"),
             ["entretien-veille"] = new("La veille", "ton absence compte encore deux fois plus longtemps"),
             ["entretien-compte"] = new("Compter les siens", "tu vois ce que chacun te donne"),
@@ -388,7 +388,7 @@ namespace IdlePond.Noyau.Donnees
             ["renaissance-heure"] = new("Rentrer à l’heure", "l’eau garde davantage de ce que tu as porté"),
             ["renaissance-lire-l-eau"] = new("Lire l’eau", "tu vois toujours ce que rentrer te vaudrait"),
             ["renaissance-ce-qui-reste"] = new("Ce qui reste", "l’eau se souvient un peu mieux de toi"),
-            ["renaissance-coquille"] = new("Coquille épaisse", "tu peux porter deux fois plus"),
+            ["renaissance-coquille"] = new("Coquille épaisse", "capacité de mana ×2"),
             ["renaissance-chemin-connu"] = new("Le chemin connu", "tout ce que tu avais refait se refait seul"),
         };
 
@@ -397,7 +397,7 @@ namespace IdlePond.Noyau.Donnees
             NOEUDS.TryGetValue(id, out var texte) ? texte : throw new System.InvalidOperationException($"Aucun texte pour le nœud {id}");
 
         /// L'amélioration de séjour (2026-11-13) : la seule qui raccourcit une vie.
-        public static readonly TexteDAmelioration AMELIORATION_DE_SEJOUR = new("Apprendre à porter", "tu te fais à l’eau plus vite : ce que tu peux porter monte plus tôt");
+        public static readonly TexteDAmelioration AMELIORATION_DE_SEJOUR = new("Apprendre à porter", "tu te fais à l’eau plus vite : ta capacité de mana monte plus tôt");
 
         /// L'amélioration du toucher (spec du 2026-10-11) : actif, le héros est un courant
         /// dans l'eau — il prend (Codex).
@@ -413,30 +413,30 @@ namespace IdlePond.Noyau.Donnees
             ["noue-vase"] = new("Vase meuble", "creuser la Noue coûte {0} % de moins, par rang"),
             ["noue-herbier"] = new("Herbier", "ce qui vit dans la Noue te donne {0} % de plus, par rang"),
             ["noue-racines"] = new("Racines", "convaincre dans la Noue coûte {0} % de moins, par rang"),
-            ["noue-eau-calme"] = new("Eau calme", "monter d’un cran dans la Noue coûte {0} % de moins, par rang"),
+            ["noue-eau-calme"] = new("Eau calme", "améliorer dans la Noue coûte {0} % de moins, par rang"),
             ["gour-roche-tendre"] = new("Roche tendre", "creuser le Gour coûte {0} % de moins, par rang"),
             ["gour-courant"] = new("Courant porteur", "ce qui vit dans le Gour te donne {0} % de plus, par rang"),
             ["gour-abris"] = new("Abris", "convaincre dans le Gour coûte {0} % de moins, par rang"),
-            ["gour-vasques"] = new("Vasques", "monter d’un cran dans le Gour coûte {0} % de moins, par rang"),
+            ["gour-vasques"] = new("Vasques", "améliorer dans le Gour coûte {0} % de moins, par rang"),
             ["aven-veines"] = new("Veines d’éclat", "creuser l’Aven coûte {0} % de moins, par rang"),
             ["aven-eclat"] = new("Éclat porteur", "ce qui vit dans l’Aven te donne {0} % de plus, par rang"),
             ["aven-recif"] = new("Récif", "convaincre dans l’Aven coûte {0} % de moins, par rang"),
-            ["aven-fossiles"] = new("Fossiles", "monter d’un cran dans l’Aven coûte {0} % de moins, par rang"),
+            ["aven-fossiles"] = new("Fossiles", "améliorer dans l’Aven coûte {0} % de moins, par rang"),
             ["fosse-glace-friable"] = new("Glace friable", "creuser la Fosse coûte {0} % de moins, par rang"),
             ["fosse-gel"] = new("Gel porteur", "ce qui vit dans la Fosse te donne {0} % de plus, par rang"),
             ["fosse-cites"] = new("Cités de glace", "convaincre dans la Fosse coûte {0} % de moins, par rang"),
-            ["fosse-silence"] = new("Silence", "monter d’un cran dans la Fosse coûte {0} % de moins, par rang"),
+            ["fosse-silence"] = new("Silence", "améliorer dans la Fosse coûte {0} % de moins, par rang"),
             ["faille-basalte"] = new("Basalte fendu", "creuser la Faille coûte {0} % de moins, par rang"),
             ["faille-braise"] = new("Braise porteuse", "ce qui vit dans la Faille te donne {0} % de plus, par rang"),
             ["faille-forges"] = new("Forges", "convaincre dans la Faille coûte {0} % de moins, par rang"),
-            ["faille-coulees"] = new("Coulées", "monter d’un cran dans la Faille coûte {0} % de moins, par rang"),
+            ["faille-coulees"] = new("Coulées", "améliorer dans la Faille coûte {0} % de moins, par rang"),
             ["saumure-sel-tendre"] = new("Sel tendre", "creuser la Saumure coûte {0} % de moins, par rang"),
             ["saumure-sel"] = new("Sel porteur", "ce qui vit dans la Saumure te donne {0} % de plus, par rang"),
             ["saumure-ruines"] = new("Ruines de sel", "convaincre dans la Saumure coûte {0} % de moins, par rang"),
-            ["saumure-memoire"] = new("Mémoire", "monter d’un cran dans la Saumure coûte {0} % de moins, par rang"),
+            ["saumure-memoire"] = new("Mémoire", "améliorer dans la Saumure coûte {0} % de moins, par rang"),
             ["technique-pelle"] = new("Pelle de nacre", "creuser coûte {0} % de moins, par rang"),
-            ["technique-geste"] = new("Geste sûr", "monter d’un cran coûte {0} % de moins, par rang"),
-            ["technique-approche"] = new("Approche", "convaincre coûte {0} % de moins, par rang"),
+            ["technique-geste"] = new("Geste sûr", "améliorer coûte {0} % de moins, par rang"),
+            ["technique-approche"] = new("Approche", "accueillir une espèce coûte {0} % de moins, par rang"),
             ["technique-croissance"] = new("Mue facile", "grandir coûte {0} % de moins, par rang"),
             ["technique-patience"] = new("Patience", "ton absence compte {0} % plus longtemps, par rang"),
         };
@@ -451,19 +451,19 @@ namespace IdlePond.Noyau.Donnees
             /* — Actes ——————————————————————————————————————————————————————————————— */
             ["acte-premiere-conviction"] = new(
                 "Un banc te suit",
-                "Convaincre un premier banc",
+                "Accueillir une première espèce",
                 "Ils sont venus sans qu’on les appelle deux fois."),
             ["acte-deuxieme-niveau"] = new(
                 "Ils reviennent",
-                "Monter un banc d’un cran",
+                "Améliorer une espèce d’un niveau",
                 "Un de plus s’est joint sans qu’on insiste."),
             ["acte-cinquieme-niveau"] = new(
                 "Le geste prend",
-                "Monter un banc de cinq crans",
+                "Améliorer une espèce de cinq niveaux",
                 "Ça va plus vite qu’au début."),
             ["acte-premier-banc-de-cinq"] = new(
                 "Trois à demeure",
-                "Trois crans tenus dans la Noue",
+                "Trois niveaux tenus dans la Noue",
                 "Ils ne repartent plus entre deux passages."),
             ["acte-premier-creusement"] = new(
                 "La roche cède",
@@ -471,11 +471,11 @@ namespace IdlePond.Noyau.Donnees
                 "Le fond s’est ouvert. Il y avait de la place dessous."),
             ["acte-deux-bancs"] = new(
                 "Ils sont deux",
-                "Convaincre deux bancs dans la même vie",
+                "Accueillir deux espèces dans la même vie",
                 "Le second n’a pas fui en voyant le premier."),
             ["acte-trois-bancs"] = new(
                 "La Noue répond",
-                "Monter la loche de dix crans",
+                "Améliorer la loche de dix niveaux",
                 "On ne peut plus les compter d’un seul regard."),
             ["acte-premier-palier-sature"] = new(
                 "Plein à ras",
@@ -483,94 +483,94 @@ namespace IdlePond.Noyau.Donnees
                 "Ce creux ne prend plus personne. Il faudra descendre."),
             ["acte-dixieme-niveau"] = new(
                 "La main est faite",
-                "Monter un banc de dix crans",
+                "Améliorer une espèce de dix niveaux",
                 "Le geste se répète tout seul, maintenant."),
 
             /* — Seuils, engendrés par gabarit ——————————————————————————————————————— */
-            ["seuil-vairon-10"] = new("Dix vairons", "Dixième cran", "Ils tiennent le banc ensemble."),
-            ["seuil-vairon-25"] = new("Vingt-cinq vairons", "Vingt-cinquième cran", "Le banc vire d’un seul tenant."),
-            ["seuil-vairon-50"] = new("Cinquante vairons", "Cinquantième cran", "On entend le courant qu’ils font."),
-            ["seuil-vairon-100"] = new("Cent vairons", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-loche-10"] = new("Dix loches", "Dixième cran", "Le fond est remué par en dessous."),
-            ["seuil-loche-25"] = new("Vingt-cinq loches", "Vingt-cinquième cran", "Elles ouvrent des passages qu’on n’a pas creusés."),
-            ["seuil-loche-50"] = new("Cinquante loches", "Cinquantième cran", "La vase ne tient plus en place."),
-            ["seuil-loche-100"] = new("Cent loches", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-epinoche-10"] = new("Dix épinoches", "Dixième cran", "Elles tiennent là où l’eau se charge."),
-            ["seuil-epinoche-25"] = new("Vingt-cinq épinoches", "Vingt-cinquième cran", "Rien ne les déloge du bord."),
-            ["seuil-epinoche-50"] = new("Cinquante épinoches", "Cinquantième cran", "L’eau lourde ne leur fait plus rien."),
-            ["seuil-epinoche-100"] = new("Cent épinoches", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-chabot-10"] = new("Dix chabots", "Dixième cran", "Chaque pierre a le sien."),
-            ["seuil-chabot-25"] = new("Vingt-cinq chabots", "Vingt-cinquième cran", "Le courant passe au-dessus d’eux sans les prendre."),
-            ["seuil-chabot-50"] = new("Cinquante chabots", "Cinquantième cran", "Le fond des galeries est tenu, pierre à pierre."),
-            ["seuil-chabot-100"] = new("Cent chabots", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-lamproie-10"] = new("Dix lamproies", "Dixième cran", "Elles s’accrochent à la roche, et elles attendent."),
-            ["seuil-lamproie-25"] = new("Vingt-cinq lamproies", "Vingt-cinquième cran", "Le courant tire. Elles ne lâchent rien."),
-            ["seuil-lamproie-50"] = new("Cinquante lamproies", "Cinquantième cran", "Les parois portent leurs marques."),
-            ["seuil-lamproie-100"] = new("Cent lamproies", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-ombre-10"] = new("Dix ombres", "Dixième cran", "On les voit passer, jamais arriver."),
-            ["seuil-ombre-25"] = new("Vingt-cinq ombres", "Vingt-cinquième cran", "Elles remontent le courant sans effort."),
-            ["seuil-ombre-50"] = new("Cinquante ombres", "Cinquantième cran", "Le noir des galeries a pris leur couleur."),
-            ["seuil-ombre-100"] = new("Cent ombres", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-neonelle-10"] = new("Dix néonelles", "Dixième cran", "Une première figure s’allume dans le noir."),
-            ["seuil-neonelle-25"] = new("Vingt-cinq néonelles", "Vingt-cinquième cran", "Elles écrivent plus vite qu’on ne lit."),
-            ["seuil-neonelle-50"] = new("Cinquante néonelles", "Cinquantième cran", "L’Aven a son ciel, maintenant."),
-            ["seuil-neonelle-100"] = new("Cent néonelles", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-archer-10"] = new("Dix archers", "Dixième cran", "Rien ne bouge sur le récif sans qu’ils le voient."),
-            ["seuil-archer-25"] = new("Vingt-cinq archers", "Vingt-cinquième cran", "Leurs traits se croisent sans se toucher."),
-            ["seuil-archer-50"] = new("Cinquante archers", "Cinquantième cran", "Le récif est tenu, de bout en bout."),
-            ["seuil-archer-100"] = new("Cent archers", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-hachette-10"] = new("Dix hachettes", "Dixième cran", "Un éclair, et elles sont ailleurs."),
-            ["seuil-hachette-25"] = new("Vingt-cinq hachettes", "Vingt-cinquième cran", "Leurs ventres renvoient une lumière qui n’est pas d’ici."),
-            ["seuil-hachette-50"] = new("Cinquante hachettes", "Cinquantième cran", "Elles regardent vers le haut, et elles attendent."),
-            ["seuil-hachette-100"] = new("Cent hachettes", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-torpillon-10"] = new("Dix torpillons", "Dixième cran", "L’eau grésille autour d’eux."),
-            ["seuil-torpillon-25"] = new("Vingt-cinq torpillons", "Vingt-cinquième cran", "Un arc a frappé la roche. Elle en garde la trace."),
-            ["seuil-torpillon-50"] = new("Cinquante torpillons", "Cinquantième cran", "On sent leur foudre avant de les voir."),
-            ["seuil-torpillon-100"] = new("Cent torpillons", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-givrin-10"] = new("Dix givrins", "Dixième cran", "Le sillage gèle derrière eux."),
-            ["seuil-givrin-25"] = new("Vingt-cinq givrins", "Vingt-cinquième cran", "Une première tour de glace s’élève."),
-            ["seuil-givrin-50"] = new("Cinquante givrins", "Cinquantième cran", "La Fosse a ses rues, maintenant."),
-            ["seuil-givrin-100"] = new("Cent givrins", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-aveugle-10"] = new("Dix aveugles-qui-chantent", "Dixième cran", "On entend la Fosse avant de la voir."),
-            ["seuil-aveugle-25"] = new("Vingt-cinq aveugles-qui-chantent", "Vingt-cinquième cran", "Leurs chants dessinent les galeries."),
-            ["seuil-aveugle-50"] = new("Cinquante aveugles-qui-chantent", "Cinquantième cran", "Plus rien ici n’est sans nom."),
-            ["seuil-aveugle-100"] = new("Cent aveugles-qui-chantent", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-silure-10"] = new("Dix silures dormeurs", "Dixième cran", "Un œil s’est ouvert, puis refermé."),
-            ["seuil-silure-25"] = new("Vingt-cinq silures dormeurs", "Vingt-cinquième cran", "Ils ont répondu à une question qu’on n’a pas posée."),
-            ["seuil-silure-50"] = new("Cinquante silures dormeurs", "Cinquantième cran", "Le fond de la Fosse respire, lentement."),
-            ["seuil-silure-100"] = new("Cent silures dormeurs", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-esturgeon-10"] = new("Dix esturgeons de quartz", "Dixième cran", "La cuirasse brille sous le givre."),
-            ["seuil-esturgeon-25"] = new("Vingt-cinq esturgeons de quartz", "Vingt-cinquième cran", "Ils se souviennent de la Noue."),
-            ["seuil-esturgeon-50"] = new("Cinquante esturgeons de quartz", "Cinquantième cran", "La mémoire des eaux est gardée."),
-            ["seuil-esturgeon-100"] = new("Cent esturgeons de quartz", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-cyprin-10"] = new("Dix cyprins de braise", "Dixième cran", "L’eau chauffe autour d’eux."),
-            ["seuil-cyprin-25"] = new("Vingt-cinq cyprins de braise", "Vingt-cinquième cran", "Ils nagent là où rien d’autre ne tient."),
-            ["seuil-cyprin-50"] = new("Cinquante cyprins de braise", "Cinquantième cran", "La Faille rougeoie de leur nombre."),
-            ["seuil-cyprin-100"] = new("Cent cyprins de braise", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-salamandre-10"] = new("Dix salamandres de faille", "Dixième cran", "Une branchie perdue a repoussé."),
-            ["seuil-salamandre-25"] = new("Vingt-cinq salamandres de faille", "Vingt-cinquième cran", "Le feu ne leur coûte rien."),
-            ["seuil-salamandre-50"] = new("Cinquante salamandres de faille", "Cinquantième cran", "Elles ont tout repris, et plus."),
-            ["seuil-salamandre-100"] = new("Cent salamandres de faille", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-dormeur-10"] = new("Dix dormeurs de boue", "Dixième cran", "Des coques de boue cuite tapissent le fond."),
-            ["seuil-dormeur-25"] = new("Vingt-cinq dormeurs de boue", "Vingt-cinquième cran", "Un dormeur s’est réveillé changé."),
-            ["seuil-dormeur-50"] = new("Cinquante dormeurs de boue", "Cinquantième cran", "Ils savent ce que c’est, de rentrer."),
-            ["seuil-dormeur-100"] = new("Cent dormeurs de boue", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-bichir-10"] = new("Dix bichirs-dragons", "Dixième cran", "La vapeur monte des crêtes."),
-            ["seuil-bichir-25"] = new("Vingt-cinq bichirs-dragons", "Vingt-cinquième cran", "La Faille siffle de leurs souffles."),
-            ["seuil-bichir-50"] = new("Cinquante bichirs-dragons", "Cinquantième cran", "Les légendes nagent, ici."),
-            ["seuil-bichir-100"] = new("Cent bichirs-dragons", "Centième cran", "Ils ne repartiront plus. Jamais."),
-            ["seuil-myxine-10"] = new("Dix myxines", "Dixième cran", "Le sel prend là où elles passent."),
-            ["seuil-myxine-25"] = new("Vingt-cinq myxines", "Vingt-cinquième cran", "Plus rien ne s’ouvre sans elles."),
-            ["seuil-myxine-50"] = new("Cinquante myxines", "Cinquantième cran", "Elles gardent le passage, et elles attendent."),
-            ["seuil-myxine-100"] = new("Cent myxines", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-chimere-10"] = new("Dix chimères", "Dixième cran", "On ne sait jamais si elles sont là."),
-            ["seuil-chimere-25"] = new("Vingt-cinq chimères", "Vingt-cinquième cran", "Leurs yeux d’argent regardent ailleurs."),
-            ["seuil-chimere-50"] = new("Cinquante chimères", "Cinquantième cran", "Deux mondes, et elles nagent entre."),
-            ["seuil-chimere-100"] = new("Cent chimères", "Centième cran", "Elles ne repartiront plus. Jamais."),
-            ["seuil-coelacanthe-10"] = new("Dix cœlacanthes", "Dixième cran", "Des traces de pas au fond de la mer."),
-            ["seuil-coelacanthe-25"] = new("Vingt-cinq cœlacanthes", "Vingt-cinquième cran", "La mer close a ses gardiens."),
-            ["seuil-coelacanthe-50"] = new("Cinquante cœlacanthes", "Cinquantième cran", "Rien n’est plus vieux qu’eux, ici."),
-            ["seuil-coelacanthe-100"] = new("Cent cœlacanthes", "Centième cran", "Ils ne repartiront plus. Jamais."),
+            ["seuil-vairon-10"] = new("Dix vairons", "Dixième niveau", "Ils tiennent le banc ensemble."),
+            ["seuil-vairon-25"] = new("Vingt-cinq vairons", "Vingt-cinquième niveau", "Le banc vire d’un seul tenant."),
+            ["seuil-vairon-50"] = new("Cinquante vairons", "Cinquantième niveau", "On entend le courant qu’ils font."),
+            ["seuil-vairon-100"] = new("Cent vairons", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-loche-10"] = new("Dix loches", "Dixième niveau", "Le fond est remué par en dessous."),
+            ["seuil-loche-25"] = new("Vingt-cinq loches", "Vingt-cinquième niveau", "Elles ouvrent des passages qu’on n’a pas creusés."),
+            ["seuil-loche-50"] = new("Cinquante loches", "Cinquantième niveau", "La vase ne tient plus en place."),
+            ["seuil-loche-100"] = new("Cent loches", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-epinoche-10"] = new("Dix épinoches", "Dixième niveau", "Elles tiennent là où l’eau se charge."),
+            ["seuil-epinoche-25"] = new("Vingt-cinq épinoches", "Vingt-cinquième niveau", "Rien ne les déloge du bord."),
+            ["seuil-epinoche-50"] = new("Cinquante épinoches", "Cinquantième niveau", "L’eau lourde ne leur fait plus rien."),
+            ["seuil-epinoche-100"] = new("Cent épinoches", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-chabot-10"] = new("Dix chabots", "Dixième niveau", "Chaque pierre a le sien."),
+            ["seuil-chabot-25"] = new("Vingt-cinq chabots", "Vingt-cinquième niveau", "Le courant passe au-dessus d’eux sans les prendre."),
+            ["seuil-chabot-50"] = new("Cinquante chabots", "Cinquantième niveau", "Le fond des galeries est tenu, pierre à pierre."),
+            ["seuil-chabot-100"] = new("Cent chabots", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-lamproie-10"] = new("Dix lamproies", "Dixième niveau", "Elles s’accrochent à la roche, et elles attendent."),
+            ["seuil-lamproie-25"] = new("Vingt-cinq lamproies", "Vingt-cinquième niveau", "Le courant tire. Elles ne lâchent rien."),
+            ["seuil-lamproie-50"] = new("Cinquante lamproies", "Cinquantième niveau", "Les parois portent leurs marques."),
+            ["seuil-lamproie-100"] = new("Cent lamproies", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-ombre-10"] = new("Dix ombres", "Dixième niveau", "On les voit passer, jamais arriver."),
+            ["seuil-ombre-25"] = new("Vingt-cinq ombres", "Vingt-cinquième niveau", "Elles remontent le courant sans effort."),
+            ["seuil-ombre-50"] = new("Cinquante ombres", "Cinquantième niveau", "Le noir des galeries a pris leur couleur."),
+            ["seuil-ombre-100"] = new("Cent ombres", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-neonelle-10"] = new("Dix néonelles", "Dixième niveau", "Une première figure s’allume dans le noir."),
+            ["seuil-neonelle-25"] = new("Vingt-cinq néonelles", "Vingt-cinquième niveau", "Elles écrivent plus vite qu’on ne lit."),
+            ["seuil-neonelle-50"] = new("Cinquante néonelles", "Cinquantième niveau", "L’Aven a son ciel, maintenant."),
+            ["seuil-neonelle-100"] = new("Cent néonelles", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-archer-10"] = new("Dix archers", "Dixième niveau", "Rien ne bouge sur le récif sans qu’ils le voient."),
+            ["seuil-archer-25"] = new("Vingt-cinq archers", "Vingt-cinquième niveau", "Leurs traits se croisent sans se toucher."),
+            ["seuil-archer-50"] = new("Cinquante archers", "Cinquantième niveau", "Le récif est tenu, de bout en bout."),
+            ["seuil-archer-100"] = new("Cent archers", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-hachette-10"] = new("Dix hachettes", "Dixième niveau", "Un éclair, et elles sont ailleurs."),
+            ["seuil-hachette-25"] = new("Vingt-cinq hachettes", "Vingt-cinquième niveau", "Leurs ventres renvoient une lumière qui n’est pas d’ici."),
+            ["seuil-hachette-50"] = new("Cinquante hachettes", "Cinquantième niveau", "Elles regardent vers le haut, et elles attendent."),
+            ["seuil-hachette-100"] = new("Cent hachettes", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-torpillon-10"] = new("Dix torpillons", "Dixième niveau", "L’eau grésille autour d’eux."),
+            ["seuil-torpillon-25"] = new("Vingt-cinq torpillons", "Vingt-cinquième niveau", "Un arc a frappé la roche. Elle en garde la trace."),
+            ["seuil-torpillon-50"] = new("Cinquante torpillons", "Cinquantième niveau", "On sent leur foudre avant de les voir."),
+            ["seuil-torpillon-100"] = new("Cent torpillons", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-givrin-10"] = new("Dix givrins", "Dixième niveau", "Le sillage gèle derrière eux."),
+            ["seuil-givrin-25"] = new("Vingt-cinq givrins", "Vingt-cinquième niveau", "Une première tour de glace s’élève."),
+            ["seuil-givrin-50"] = new("Cinquante givrins", "Cinquantième niveau", "La Fosse a ses rues, maintenant."),
+            ["seuil-givrin-100"] = new("Cent givrins", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-aveugle-10"] = new("Dix aveugles-qui-chantent", "Dixième niveau", "On entend la Fosse avant de la voir."),
+            ["seuil-aveugle-25"] = new("Vingt-cinq aveugles-qui-chantent", "Vingt-cinquième niveau", "Leurs chants dessinent les galeries."),
+            ["seuil-aveugle-50"] = new("Cinquante aveugles-qui-chantent", "Cinquantième niveau", "Plus rien ici n’est sans nom."),
+            ["seuil-aveugle-100"] = new("Cent aveugles-qui-chantent", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-silure-10"] = new("Dix silures dormeurs", "Dixième niveau", "Un œil s’est ouvert, puis refermé."),
+            ["seuil-silure-25"] = new("Vingt-cinq silures dormeurs", "Vingt-cinquième niveau", "Ils ont répondu à une question qu’on n’a pas posée."),
+            ["seuil-silure-50"] = new("Cinquante silures dormeurs", "Cinquantième niveau", "Le fond de la Fosse respire, lentement."),
+            ["seuil-silure-100"] = new("Cent silures dormeurs", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-esturgeon-10"] = new("Dix esturgeons de quartz", "Dixième niveau", "La cuirasse brille sous le givre."),
+            ["seuil-esturgeon-25"] = new("Vingt-cinq esturgeons de quartz", "Vingt-cinquième niveau", "Ils se souviennent de la Noue."),
+            ["seuil-esturgeon-50"] = new("Cinquante esturgeons de quartz", "Cinquantième niveau", "La mémoire des eaux est gardée."),
+            ["seuil-esturgeon-100"] = new("Cent esturgeons de quartz", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-cyprin-10"] = new("Dix cyprins de braise", "Dixième niveau", "L’eau chauffe autour d’eux."),
+            ["seuil-cyprin-25"] = new("Vingt-cinq cyprins de braise", "Vingt-cinquième niveau", "Ils nagent là où rien d’autre ne tient."),
+            ["seuil-cyprin-50"] = new("Cinquante cyprins de braise", "Cinquantième niveau", "La Faille rougeoie de leur nombre."),
+            ["seuil-cyprin-100"] = new("Cent cyprins de braise", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-salamandre-10"] = new("Dix salamandres de faille", "Dixième niveau", "Une branchie perdue a repoussé."),
+            ["seuil-salamandre-25"] = new("Vingt-cinq salamandres de faille", "Vingt-cinquième niveau", "Le feu ne leur coûte rien."),
+            ["seuil-salamandre-50"] = new("Cinquante salamandres de faille", "Cinquantième niveau", "Elles ont tout repris, et plus."),
+            ["seuil-salamandre-100"] = new("Cent salamandres de faille", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-dormeur-10"] = new("Dix dormeurs de boue", "Dixième niveau", "Des coques de boue cuite tapissent le fond."),
+            ["seuil-dormeur-25"] = new("Vingt-cinq dormeurs de boue", "Vingt-cinquième niveau", "Un dormeur s’est réveillé changé."),
+            ["seuil-dormeur-50"] = new("Cinquante dormeurs de boue", "Cinquantième niveau", "Ils savent ce que c’est, de rentrer."),
+            ["seuil-dormeur-100"] = new("Cent dormeurs de boue", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-bichir-10"] = new("Dix bichirs-dragons", "Dixième niveau", "La vapeur monte des crêtes."),
+            ["seuil-bichir-25"] = new("Vingt-cinq bichirs-dragons", "Vingt-cinquième niveau", "La Faille siffle de leurs souffles."),
+            ["seuil-bichir-50"] = new("Cinquante bichirs-dragons", "Cinquantième niveau", "Les légendes nagent, ici."),
+            ["seuil-bichir-100"] = new("Cent bichirs-dragons", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-myxine-10"] = new("Dix myxines", "Dixième niveau", "Le sel prend là où elles passent."),
+            ["seuil-myxine-25"] = new("Vingt-cinq myxines", "Vingt-cinquième niveau", "Plus rien ne s’ouvre sans elles."),
+            ["seuil-myxine-50"] = new("Cinquante myxines", "Cinquantième niveau", "Elles gardent le passage, et elles attendent."),
+            ["seuil-myxine-100"] = new("Cent myxines", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-chimere-10"] = new("Dix chimères", "Dixième niveau", "On ne sait jamais si elles sont là."),
+            ["seuil-chimere-25"] = new("Vingt-cinq chimères", "Vingt-cinquième niveau", "Leurs yeux d’argent regardent ailleurs."),
+            ["seuil-chimere-50"] = new("Cinquante chimères", "Cinquantième niveau", "Deux mondes, et elles nagent entre."),
+            ["seuil-chimere-100"] = new("Cent chimères", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-coelacanthe-10"] = new("Dix cœlacanthes", "Dixième niveau", "Des traces de pas au fond de la mer."),
+            ["seuil-coelacanthe-25"] = new("Vingt-cinq cœlacanthes", "Vingt-cinquième niveau", "La mer close a ses gardiens."),
+            ["seuil-coelacanthe-50"] = new("Cinquante cœlacanthes", "Cinquantième niveau", "Rien n’est plus vieux qu’eux, ici."),
+            ["seuil-coelacanthe-100"] = new("Cent cœlacanthes", "Centième niveau", "Ils ne repartiront plus. Jamais."),
 
             /* — Franchissements ————————————————————————————————————————————————————— */
             ["franchissement-premiere-eclosion"] = new(
@@ -648,7 +648,7 @@ namespace IdlePond.Noyau.Donnees
         {
             (new Regex(@"^seuil-mare-(\d+)$", RegexOptions.CultureInvariant), n => new TexteDeSucces(
                 $"{n} dans la Noue",
-                $"{n} crans tenus, tous bancs confondus",
+                $"{n} niveaux tenus, toutes espèces confondues",
                 Tour(RAPPORTS_DE_MARE, n / 20))),
 
             (new Regex(@"^seuil-profondeur-(\d+)$", RegexOptions.CultureInvariant), n => new TexteDeSucces(
@@ -688,7 +688,7 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_PART = "1/{0}";
             public const string RETOUR_TRANCHES = "Les premières heures loin d’elle comptent le plus.";
             public const string RETOUR_MANA = "+{0} de mana";
-            public const string RETOUR_CONTENANCE = "Tu peux porter {0} de plus.";
+            public const string RETOUR_CONTENANCE = "Capacité de mana : +{0}.";
             public const string RETOUR_STOCK_PLEIN = "Tu es plein : le reste s’est perdu dans l’eau. Reste auprès d’elle pour porter plus.";
             public const string RETOUR_SUCCES = "{0} choses consignées au journal.";
             /// Le retour d'une tribu partie en expédition. « rentre » plutôt que « est revenu » :
@@ -715,8 +715,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_UN_CREUX = "Le peuple a creusé un creux de plus.";
             public const string RETOUR_CREUX = "Le peuple a creusé {0} creux de plus.";
             public const string RETOUR_RALLIES = "Ralliés sans toi : {0}.";
-            public const string RETOUR_UN_CRAN = "{0} : +1 cran";
-            public const string RETOUR_CRANS = "{0} : +{1} crans";
+            public const string RETOUR_UN_CRAN = "{0} : +1 niveau";
+            public const string RETOUR_CRANS = "{0} : +{1} niveaux";
             public const string RETOUR_GRANDI_UNE_FOIS = "Tu as grandi une fois.";
             public const string RETOUR_GRANDI = "Tu as grandi {0} fois.";
             public const string RETOUR_UN_RANG = "{0} : +1 rang";
@@ -736,7 +736,7 @@ namespace IdlePond.Noyau.Donnees
             public const string HEROS = "toi";
             public const string ALEVIN = "alevin";
             public const string GRANDI = "grandi {0} fois";
-            public const string BONUS_DU_HEROS = "et tout ce que tu convaincs donne +{0} %";
+            public const string BONUS_DU_HEROS = "et chaque espèce accueillie produit +{0} %";
             public const string GRANDIR = "Grandir";
             public const string PAR_TOUCHER_AU_PROCHAIN = "+{0} par toucher en grandissant";
             /// Le chiffre qui s'envole quand on touche la mare.
@@ -755,14 +755,14 @@ namespace IdlePond.Noyau.Donnees
 
             /* — La mare ————————————————————————————————————————————————————————— */
             public const string ESPECE_QUI_S_ATTARDE = "un banc s’attarde";
-            public const string VERBE_DEBLOQUER = "Convaincre";
-            public const string MONTER = "Monter";
-            /// Le bouton d'un lot de crans : « Monter ×7 ».
-            public const string MONTER_PLUSIEURS = "Monter ×{0}";
+            public const string VERBE_DEBLOQUER = "Accueillir";
+            public const string MONTER = "Améliorer";
+            /// Le bouton d'un lot de niveaux : « Améliorer · +7 niveaux ».
+            public const string MONTER_PLUSIEURS = "Améliorer · +{0} niveaux";
             /// Les deux façons de monter, choisies en tête du tiroir « Espèces ».
-            public const string MONTER_UN_CRAN = "un cran";
-            public const string MONTER_JUSQU_AU_SEUIL = "jusqu’au seuil";
-            public const string FACON_DE_MONTER = "Monter";
+            public const string MONTER_UN_CRAN = "1 niveau";
+            public const string MONTER_JUSQU_AU_SEUIL = "jusqu’au prochain bonus";
+            public const string FACON_DE_MONTER = "Améliorer de";
             public const string CREUSER = "Creuser plus bas";
             /// « La file » : des creux demandés d'avance attendent leur mana.
             public const string CREUSER_EN_ATTENTE = "Creuser plus bas · {0} en attente";
@@ -813,7 +813,7 @@ namespace IdlePond.Noyau.Donnees
             /// Une bête d'un lieu atteint qu'on n'a pas encore vue.
             public const string FAUNE_APERCUE = "Quelque chose bouge, qu’on n’a pas encore vu."; 
             /// Une tribu d'un lieu atteint, pas encore convaincue : sa silhouette, rien d'autre.
-            public const string TRIBU_APERCUE = "Une silhouette, au loin. Convaincs-la pour la connaître.";
+            public const string TRIBU_APERCUE = "Une silhouette, au loin. Accueille-la pour la connaître.";
             /// Le détail d'un succès, à la demande : la condition, l'effet chiffré, la vie.
             public const string DETAIL_QUAND = "Quand : {0}";
             public const string DETAIL_EFFET = "Ce que ça change : {0}";
@@ -833,12 +833,12 @@ namespace IdlePond.Noyau.Donnees
             /// Avant les expéditions : la relique d'un lieu atteint dort quelque part, sans plus.
             public const string RELIQUE_ENCORE_CACHEE = "Elle dort quelque part au fond {0}.";
             public const string RELIQUE_LIEU_INCONNU = "Un lieu plus profond la garde.";
-            public const string RELIQUE_D_EXPLOIT_CONDITION = "Offerte quand toutes les tribus {0} atteignent {1} crans.";
+            public const string RELIQUE_D_EXPLOIT_CONDITION = "Offerte quand toutes les tribus {0} atteignent le niveau {1}.";
 
             /* — Les expéditions (spec du 2026-11-27) : sur la fiche d'une tribu convaincue — */
             public const string EXPEDITION = "Expédition";
             /// L'annonce du déblocage des expéditions.
-            public const string EXPEDITIONS_OUVERTES = "Les tribus convaincues peuvent maintenant partir en expédition.";
+            public const string EXPEDITIONS_OUVERTES = "Les tribus accueillies peuvent maintenant partir en expédition.";
             /// {0} : « la Noue », {1} : « 40 min ».
             public const string PARTIR_VERS = "Partir vers {0} · {1}";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
@@ -853,10 +853,10 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUES_GARDEES_TOUTES = "{0} choisies — tu peux toutes les emporter";
             public const string EFFET_AUCUN = "rien d’autre qu’un souvenir";
             public const string EFFET_CREUSER = "creuser coûte {0} de moins";
-            public const string EFFET_MONTER = "monter d’un cran coûte {0} de moins";
-            public const string EFFET_DEBLOQUER = "convaincre coûte {0} de moins";
+            public const string EFFET_MONTER = "améliorer coûte {0} de moins";
+            public const string EFFET_DEBLOQUER = "accueillir une espèce coûte {0} de moins";
             public const string EFFET_COUT = "un prix baisse de {0}";
-            public const string EFFET_PORTER = "tu peux porter {0} de plus";
+            public const string EFFET_PORTER = "capacité de mana +{0}";
             public const string EFFET_ABSENCE = "ton absence compte {0} de plus";
             public const string EFFET_PLAFOND = "une limite monte de {0}";
             public const string EFFET_VERBE = "ton peuple fait désormais un geste seul";
@@ -869,8 +869,8 @@ namespace IdlePond.Noyau.Donnees
             /// Le tiroir « Toi » : ce que le héros a appris, et ce qui vient ensuite.
             public const string SAVOIR_TITRE = "Ce que tu sais";
             public const string SAVOIR_RIEN_ENCORE = "Rien encore. Ça vient en faisant.";
-            public const string SAVOIR_PROCHAIN = "Encore {0} à convaincre, et tu en sauras plus.";
-            public const string SAVOIR_PROCHAIN_UN = "Encore un à convaincre, et tu en sauras plus.";
+            public const string SAVOIR_PROCHAIN = "Encore {0} espèces à accueillir, et tu en sauras plus.";
+            public const string SAVOIR_PROCHAIN_UN = "Encore une espèce à accueillir, et tu en sauras plus.";
             public const string AMELIORER_UNE_ESPECE = "Améliorer {0}";
             public const string JAMAIS = "jamais";
             public const string FOIS = "{0} fois";
@@ -881,6 +881,18 @@ namespace IdlePond.Noyau.Donnees
             public const string ONGLET_LIEUX = "Lieux";
             public const string ONGLET_BONUS_DE_LIEU = "Bonus de lieu";
             public const string ONGLET_TECHNIQUES = "Techniques";
+            /* Ticket #32 : le volet compact ouvert depuis un geste de la mare. */
+            public const string POUR_CREUSER = "Creuser moins cher";
+            public const string POUR_AMELIORER = "Améliorer moins cher";
+            public const string POUR_CREUSER_EXPLIQUE = "Ce qui baisse le prix de la prochaine descente, côte à côte. Payé en mana ; ces achats restent ici quand tu rentres dans l’œuf.";
+            public const string POUR_AMELIORER_EXPLIQUE = "Ce qui baisse le prix d’un niveau. Payé en mana ; ces achats restent ici quand tu rentres dans l’œuf.";
+            public const string PORTEE_PARTOUT = "Tous les lieux";
+            public const string REDUCTION_NIVEAU = "Niveau {0} / {1}";
+            public const string REDUCTION_CREUSER = "Creuser : {0} » {1}";
+            public const string REDUCTION_CREUSER_ACTUEL = "Creuser : {0}";
+            public const string REDUCTION_AMELIORER = "Améliorer {0} : {1} » {2}";
+            public const string REDUCTION_AMELIORER_ACTUEL = "Améliorer {0} : {1}";
+            public const string TOUTE_LA_LISTE = "Toute la liste : lieux et techniques";
             public const string LIEUX_ATTEINTS = "{0} sur {1} atteints";
             public const string LIEU_OUVERT = "ouvert";
             public const string MAITRISE = "Maîtrise";
@@ -898,7 +910,6 @@ namespace IdlePond.Noyau.Donnees
             public const string GENRE_PRODUCTION = "captation";
             public const string GENRE_CONFORT = "absence";
             public const string GENRE_VERBE = "seul";
-            public const string DOCK_DEBLOQUER = "Débloquer";
             public const string AUCUN_BONUS_DE_LIEU = "aucun bonus de lieu";
             public const string BONUS_DE_LIEU_RANGS = "{0} rangs de bonus de lieu";
             public const string AUCUNE_RELIQUE_VISEE = "aucune relique ne la vise";
@@ -913,7 +924,7 @@ namespace IdlePond.Noyau.Donnees
             public const string DOCK_OEUF = "L’œuf";
 
             /* — Ce qu'un tiroir dit sous son titre ————————————————————————————————— */
-            public const string SOUS_TITRE_TOI = "Ce que tu captes, et ce que rester t’a déjà gagné";
+            public const string SOUS_TITRE_TOI = "Ton mana par seconde, et ce que rester t’a déjà gagné";
             public const string SOUS_TITRE_ESPECES = "Ceux qui vivent ici, lieu par lieu";
             public const string SOUS_TITRE_OEUF = "Ce que tu emportes, ce que tu laisses";
             public const string SOUS_TITRE_JOURNAL = "Ceux qu’il a rencontrés, ce qu’il sait";
@@ -957,6 +968,9 @@ namespace IdlePond.Noyau.Donnees
             public const string NOTATION = "Les grands nombres";
             public const string ANNONCES_DE_SUCCES = "Annoncer les succès";
             public const string ANNONCES_DETAIL = "Ils arrivent toujours dans le Journal.";
+            /// Ticket #21 : le guidage des premiers gestes, visuel, qu'on peut couper et rallumer.
+            public const string INDICATIONS = "Indications des premiers gestes";
+            public const string INDICATIONS_DETAIL = "Des lueurs montrent ce qui se passe et où aller, jusqu’à la première descente.";
             public const string EFFACER_LA_PARTIE = "Effacer la partie";
             public const string EFFACER_DETAIL = "Tout recommence. Une copie de ta partie est gardée à côté de la sauvegarde.";
             public const string EMPORTER_LA_PARTIE = "Emporter ta partie";
@@ -1009,47 +1023,58 @@ namespace IdlePond.Noyau.Donnees
 
             /* — Le tiroir « Toi » ——————————————————————————————————————————————————— */
             public const string GAIN_DU_SEJOUR = "Rester t’a gagné";
-            public const string POURCENT_DE_CONTENANCE = "+{0} % de ce que tu peux porter";
-            public const string FICHE_CAPTATION = "Ce que tu captes";
-            public const string FICHE_CONTENANCE = "Ce que tu peux porter";
+            public const string POURCENT_DE_CONTENANCE = "+{0} % de capacité de mana";
+            public const string FICHE_CAPTATION = "Mana par seconde";
+            public const string FICHE_CONTENANCE = "Capacité de mana";
             /// Ticket #23 (2026-12-07) : la jauge de la barre a un nom, et la fiche dit ce qu'elle mesure.
-            public const string JAUGE_DE_CONTENANCE = "ce que tu peux porter : {0}";
+            public const string JAUGE_DE_CONTENANCE = "capacité de mana : {0}";
             public const string FICHE_CONTENANCE_DETAIL = "C’est le plus de mana que tu peux garder à la fois : au-delà, il se perd dans l’eau. Rester auprès d’elle l’agrandit.";
             public const string FICHE_PAR_TOUCHER = "Par toucher";
             public const string FICHE_RETOURS = "Retours dans l’œuf";
 
             /* — Le tiroir « Espèces » ———————————————————————————————————————————————— */
-            public const string CRAN_ET_DEBIT = "{0} cran · ";
-            public const string CRANS_ET_DEBIT = "{0} crans · ";
+            public const string CRAN_ET_DEBIT = "Niveau {0} · ";
+            public const string CRANS_ET_DEBIT = "Niveau {0} · ";
             /// Sans « Compter les siens » : ce qu'une espèce donne, en pente (part du tout).
             public const string PENTE_L_ESSENTIEL = "l’essentiel";
             public const string PENTE_BONNE_PART = "une bonne part";
             public const string PENTE_UN_PEU = "un peu";
             public const string PENTE_PRESQUE_RIEN = "presque rien";
             public const string PENTE_RIEN_ENCORE = "rien encore";
-            public const string PROCHAIN_SEUIL = "×{0} au cran {1}";
+            public const string PROCHAIN_SEUIL = "Production ×{0} au niveau {1}";
             /// Les aperçus d'achat (ticket #19, 2026-12-07) : ce qu'un achat ferait, avant de payer.
             /// Le débit est le total, celui de la barre.
             public const string APERCU_DEBIT = "+{0} » +{1} / s";
-            public const string APERCU_CRAN = "cran {0}";
+            public const string APERCU_CRAN = "niveau {0}";
+            /// Ticket #31 : la production de l'espèce seule, distincte du débit de la mare.
+            public const string PRODUCTION_DE_L_ESPECE = "Production : {0} mana/s";
+            public const string APERCU_PRODUCTION = "production {0} » {1} mana/s";
             public const string APERCU = "{0} · {1}";
             public const string APERCU_MANQUE = "il manque {0}";
             /// Sous « Creuser plus bas » : l'autre achat qu'on pourrait faire, qui ouvre Espèces.
             /// « ou » seulement quand la descente est proposée au-dessus.
             public const string APERCU_OU = "ou {0}";
-            public const string APERCU_A_RALLIER = "convaincre le banc pour {0}";
-            public const string APERCU_MONTER = "{0} au cran {1} pour {2}";
+            public const string APERCU_A_RALLIER = "accueillir le banc · {0}";
+            public const string APERCU_MONTER = "améliorer {0} · {2} · niveau {1}";
             /// L'achat fait, dans la carte de l'espèce (ticket #25) : le cran atteint, le débit.
-            public const string ACHAT_CONFIRME = "Cran {0} · +{1} » +{2} / s";
+            public const string ACHAT_CONFIRME = "Niveau {0} · production {1} » {2} mana/s";
             public const string TOUS_LES_SEUILS = "tous les seuils franchis";
             public const string CONVAINCUS_SUR = "{0} / {1}";
             public const string JUSQU_A = "jusqu’à {0}";
             public const string A_PROFONDEUR = "à {0}";
+            /* — Revisiter ce qu’on a creusé (tickets #28, #29) ———————————————————— */
+            public const string VISITE_PLUS_HAUT = "Remonter voir";
+            public const string VISITE_PLUS_BAS = "Redescendre";
+            public const string VISITE_AU_FOND = "Revenir au fond";
+            public const string VISITE_ICI = "On regarde à {0}";
+            public const string VUE_D_ENSEMBLE = "Vue d’ensemble";
+            public const string VUE_DE_PRES = "Revenir de près";
+            public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
             public const string INCONNU = "???";
             public const string PLUS_BAS_QUE = "plus bas que {0}";
 
             /* — Le tiroir « L'œuf » ——————————————————————————————————————————————————— */
-            public const string CONTENANCE_GARDEE = "Ce que tu pourras porter";
+            public const string CONTENANCE_GARDEE = "Capacité de mana à venir";
             public const string POURCENT = "+{0} %";
             public const string TU_EMPORTES = "Tu emportes";
             public const string TU_LAISSES = "Tu laisses";
@@ -1057,7 +1082,7 @@ namespace IdlePond.Noyau.Donnees
             public const string EMPORTE_JOURNAL = "ce qui est arrivé";
             public const string EMPORTE_MARQUES = "les marques sur ton corps";
             public const string LAISSE_MANA = "le mana";
-            public const string LAISSE_ESPECES = "les espèces convaincues";
+            public const string LAISSE_ESPECES = "les espèces accueillies";
             public const string LAISSE_PROFONDEUR = "la profondeur creusée";
             public const string LAISSE_TAILLE = "ta taille";
 
@@ -1077,8 +1102,8 @@ namespace IdlePond.Noyau.Donnees
             public const string BRASSE = "{0} brasse";
             public const string BRASSES = "{0} brasses";
             public const string PERSONNE_ENCORE = "personne encore";
-            public const string CRAN_TENU = "{0} cran tenu";
-            public const string CRANS_TENUS = "{0} crans tenus";
+            public const string CRAN_TENU = "{0} niveau tenu";
+            public const string CRANS_TENUS = "{0} niveaux tenus";
             public const string AUCUNE_ESPECE_AU_COMPLET = "aucune espèce au complet";
             public const string ESPECE_AU_COMPLET = "{0} espèce déjà au complet";
             public const string ESPECES_AU_COMPLET = "{0} espèces déjà au complet";
