@@ -898,6 +898,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUES_A_GARDER = "Les reliques que tu emportes";
             public const string RELIQUES_GARDEES_SUR = "{0} / {1} choisies";
             public const string RELIQUES_GARDEES_TOUTES = "{0} choisies — tu peux toutes les emporter";
+            /// Revue Renaissance (#58) : avertir sans bloquer qu'on peut encore en choisir.
+            public const string RELIQUES_ENCORE_A_CHOISIR = "Encore {0} à choisir. Celles que tu ne choisis pas restent ici.";
             public const string EFFET_AUCUN = "rien d’autre qu’un souvenir";
             public const string EFFET_CREUSER = "creuser coûte {0} de moins";
             public const string EFFET_MONTER = "améliorer coûte {0} de moins";
@@ -1313,6 +1315,8 @@ namespace IdlePond.Noyau.Donnees
             public const string LAISSE_ESPECES = "les espèces accueillies";
             public const string LAISSE_PROFONDEUR = "la profondeur creusée";
             public const string LAISSE_TAILLE = "ta taille";
+            /// Revue Renaissance (#58) : une expédition en cours est annulée, sans rien rapporter.
+            public const string LAISSE_EXPEDITION = "l’expédition en cours, qui ne rapportera rien";
 
             /* — Le tiroir « Journal » ————————————————————————————————————————————————— */
             public const string JOURNAL_COMPTE = "{0} sur {1}";

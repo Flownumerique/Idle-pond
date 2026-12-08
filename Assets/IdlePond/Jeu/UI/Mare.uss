@@ -2263,6 +2263,11 @@
     background-color: var(--couleur-souffle);
 }
 
+.case-de-relique-libelle {
+    flex-direction: column;
+    flex-shrink: 1;
+}
+
 .case-de-relique.eteinte {
     opacity: 0.45;
 }
