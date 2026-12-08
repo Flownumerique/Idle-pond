@@ -7,7 +7,7 @@ namespace IdlePond.Jeu.UI
     public enum Geste { Continuer, Pause, Creuser, Toi, Especes, Debloquer, Oeuf, Bibliotheque }
 
     /// Ce que fait Échap — ou le bouton Retour d'Android, qu'Unity lit comme Échap.
-    public enum Recul { Rien, FermerLeTiroir, RevenirALaPause, FermerLaPause, OuvrirLaPause, QuitterLaVue }
+    public enum Recul { Rien, FermerLeTiroir, RevenirALaPause, FermerLaPause, OuvrirLaPause, QuitterLaVue, RemonterDansLeTiroir }
 
     /// <summary>
     /// IdlePond — le clavier et le bouton Retour (2026-12-01). PUR : la racine lit les
@@ -16,6 +16,8 @@ namespace IdlePond.Jeu.UI
     /// Échap recule d'un cran, toujours dans le même ordre : un tiroir ouvert se ferme (les
     /// réglages ouverts depuis la pause rendent la pause), la pause se ferme, et sinon la
     /// pause s'ouvre. Sous l'écran d'accueil, il ne fait rien : l'accueil n'a pas d'« avant ».
+    /// Dans un tiroir à pages (une catégorie des réglages, un rayon ou un chapitre de la
+    /// Bibliothèque), il remonte d'abord d'une page, comme le lien de retour (revue #66).
     /// Échap répond même raccourcis coupés — sur Android, c'est le bouton Retour.
     ///
     /// Les autres touches ne jouent que dans la mare : ni sous l'accueil, ni sous la pause,
@@ -32,16 +34,17 @@ namespace IdlePond.Jeu.UI
             (Geste.Creuser, E.TOUCHE_ESPACE, E.RACCOURCI_CREUSER),
             (Geste.Toi, "1", E.DOCK_TOI),
             (Geste.Especes, "2", E.DOCK_ESPECES),
-            (Geste.Debloquer, "3", E.DEBLOQUER),
-            (Geste.Oeuf, "4", E.DOCK_OEUF),
-            (Geste.Bibliotheque, "5", E.DOCK_JOURNAL),
+            (Geste.Debloquer, "3", E.DOCK_EXPLORER),
+            (Geste.Bibliotheque, "4", E.DOCK_JOURNAL),
+            (Geste.Oeuf, "5", E.DOCK_OEUF),
         };
 
         /// `vueReduite` : la mare est en contemplation ou minimaliste (ticket #46) ; Échap y revient.
         public static Recul Echap(bool accueilOuvert, bool pauseOuverte, bool tiroirOuvert, bool reglagesDepuisLaPause,
-            bool vueReduite = false)
+            bool vueReduite = false, bool sousPage = false)
         {
             if (vueReduite && !accueilOuvert && !pauseOuverte && !tiroirOuvert) return Recul.QuitterLaVue;
+            if (tiroirOuvert && sousPage) return Recul.RemonterDansLeTiroir;
             if (tiroirOuvert) return reglagesDepuisLaPause ? Recul.RevenirALaPause : Recul.FermerLeTiroir;
             if (accueilOuvert) return Recul.Rien;
             return pauseOuverte ? Recul.FermerLaPause : Recul.OuvrirLaPause;

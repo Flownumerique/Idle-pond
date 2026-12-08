@@ -15,6 +15,10 @@ namespace IdlePond.Jeu.UI
     /// Les annonces attendent le retour. Ces vues se choisissent dans la pause ; Échap, ou le
     /// toucher du retour, les quitte. Ce sont des choix d'écran : elles ne sont pas gardées, et
     /// le jeu se relance en vue normale.
+    ///
+    /// Revue #66 (§6), navigation du 2026-12-08 : les trois cadrages (héros, lieu, ensemble)
+    /// et les gestes de la visite restent accessibles à la demande dans ces vues, par un
+    /// bouton « Cadrer » discret, dès la première profondeur. Ils ne touchent que la caméra.
     /// </summary>
     public enum VueDeLaMare { Normale, Minimaliste, Contemplation }
 
@@ -22,10 +26,18 @@ namespace IdlePond.Jeu.UI
     {
         public const string CLASSE_MINIMALISTE = "vue-minimaliste";
         public const string CLASSE_CONTEMPLATION = "vue-contemplation";
+        /// Posée sur la racine quand le joueur a demandé les gestes de cadrage dans une vue réduite.
+        public const string CLASSE_CADRAGE = "cadrage-demande";
 
         readonly VisualElement racine;
         readonly VisualElement retour;
+        readonly VisualElement cadrer;
+        readonly Label libelleDeCadrer;
         readonly Action<VueDeLaMare> surChangement;
+        bool cadragePossible;
+
+        /// Vrai quand les gestes de cadrage sont montrés dans une vue réduite.
+        public bool CadrageDemande { get; private set; }
 
         public VueDeLaMare Vue { get; private set; } = VueDeLaMare.Normale;
         public bool Reduite => Vue != VueDeLaMare.Normale;
@@ -39,6 +51,31 @@ namespace IdlePond.Jeu.UI
             retour.AddManipulator(new Clickable(() => Choisir(VueDeLaMare.Normale)));
             racine?.Add(retour);
             Elements.Montrer(retour, false);
+
+            cadrer = Elements.Conteneur("retour-de-vue cadrer-la-vue", "cadrer-la-vue");
+            libelleDeCadrer = Elements.Texte("sm", E.CADRER_LA_VUE);
+            cadrer.Add(libelleDeCadrer);
+            cadrer.AddManipulator(new Clickable(() => DemanderLeCadrage(!CadrageDemande)));
+            racine?.Add(cadrer);
+            Elements.Montrer(cadrer, false);
+        }
+
+        /// Montre ou cache les gestes de cadrage dans la vue réduite ; sans effet en vue normale.
+        public void DemanderLeCadrage(bool demande)
+        {
+            CadrageDemande = demande && Reduite && cadragePossible;
+            racine?.EnableInClassList(CLASSE_CADRAGE, CadrageDemande);
+            Elements.Poser(libelleDeCadrer, CadrageDemande ? E.CADRER_FINI : E.CADRER_LA_VUE);
+        }
+
+        /// L'état de la partie : la vue rapprochée du héros se choisit dès la première profondeur.
+        public void Rafraichir(IdlePond.Noyau.EtatJeu etat)
+        {
+            var possible = etat != null;
+            if (possible == cadragePossible) return;
+            cadragePossible = possible;
+            Elements.Montrer(cadrer, Reduite && cadragePossible);
+            if (!possible) DemanderLeCadrage(false);
         }
 
         /// La classe posée sur la racine pour une vue, ou null pour la vue normale.
@@ -58,8 +95,11 @@ namespace IdlePond.Jeu.UI
                 racine.EnableInClassList(CLASSE_MINIMALISTE, vue == VueDeLaMare.Minimaliste);
                 racine.EnableInClassList(CLASSE_CONTEMPLATION, vue == VueDeLaMare.Contemplation);
                 retour.BringToFront();
+                cadrer.BringToFront();
             }
             Elements.Montrer(retour, Reduite);
+            Elements.Montrer(cadrer, Reduite && cadragePossible);
+            DemanderLeCadrage(false);
             surChangement?.Invoke(vue);
         }
     }

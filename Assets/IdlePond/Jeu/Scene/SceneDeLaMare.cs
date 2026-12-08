@@ -240,8 +240,13 @@ namespace IdlePond.Jeu.Scene
         /// La bande que la caméra visite, ou null : le fond, où vit l'alevin. Gratuit : rien que
         /// la caméra, ni achat, ni récompense.
         public int? BandeObservee { get; private set; }
+        /// Le cadrage choisi (navigation du 2026-12-08) : le lieu par défaut, le héros de près,
+        /// ou l'ensemble. Consulter un menu ne le change pas.
+        public ModeDeCadrage Mode { get; private set; } = ModeDeCadrage.Lieu;
         /// Le recul volontaire : toutes les bandes ouvertes d'un coup d'œil.
-        public bool VueDEnsemble { get; private set; }
+        public bool VueDEnsemble => Mode == ModeDeCadrage.Ensemble;
+        /// Le cadrage d'avant la vue d'ensemble, rendu quand on la quitte.
+        ModeDeCadrage avantLEnsemble = ModeDeCadrage.Lieu;
         /// Les bandes ouvertes que la scène connaît : en descendre une ramène la caméra au fond.
         public int BandesOuvertes => Vue != null ? Vue.Paliers.Count : 0;
         int bandesConnues = -1;
@@ -254,14 +259,27 @@ namespace IdlePond.Jeu.Scene
             if (bande.HasValue && (BandesOuvertes == 0 || bande.Value >= BandesOuvertes - 1)) bande = null;
             if (bande.HasValue && bande.Value < 0) bande = 0;
             BandeObservee = bande;
+            // Aller voir une autre bande, c'est regarder le lieu : la vue du héros la céderait.
+            if (bande.HasValue && Mode == ModeDeCadrage.Heros) Choisir(ModeDeCadrage.Lieu);
         }
 
+        /// Choisir un cadrage. La vue d'ensemble demande deux profondeurs ; avant, le lieu la remplace.
+        public void Choisir(ModeDeCadrage mode)
+        {
+            if (mode == ModeDeCadrage.Ensemble && BandesOuvertes <= 1) mode = ModeDeCadrage.Lieu;
+            if (Mode == mode) return;
+            if (mode == ModeDeCadrage.Ensemble) avantLEnsemble = Mode;
+            Mode = mode;
+            // Le cadre change de taille de pixel : la texture et le cadrage se refont.
+            cadrageDe = null;
+        }
+
+        /// Entrer dans la vue d'ensemble, ou en revenir au cadrage d'avant (#29).
         public void MontrerLEnsemble(bool ensemble)
         {
             if (VueDEnsemble == ensemble) return;
-            VueDEnsemble = ensemble;
-            // Le cadre change de taille de pixel : la texture et le cadrage se refont.
-            cadrageDe = null;
+            if (ensemble) Choisir(ModeDeCadrage.Ensemble);
+            else Choisir(avantLEnsemble);
         }
 
         /// La bande ouverte sous un point du panneau (coordonnées du monde de l'interface), ou
@@ -288,7 +306,9 @@ namespace IdlePond.Jeu.Scene
             // Une descente ramène au fond : on suit l'alevin, pas la visite.
             if (bandesConnues >= 0 && bandes > bandesConnues) BandeObservee = null;
             bandesConnues = bandes;
-            var dimensions = VueDEnsemble ? Cadrage.DimensionsDEnsemble(largeur, hauteur, bandes) : Cadrage.Dimensions(largeur, hauteur);
+            var dimensions = Mode == ModeDeCadrage.Ensemble ? Cadrage.DimensionsDEnsemble(largeur, hauteur, bandes)
+                : Mode == ModeDeCadrage.Heros ? Cadrage.DimensionsDuHeros(largeur, hauteur)
+                : Cadrage.Dimensions(largeur, hauteur);
             if (Rendu.Redimensionner(dimensions)) affichee = default;
             if (Rendu.Dimensions == null) return;
             if (cadrageDe != Rendu.Dimensions || cadrageBandes != bandes || cadrageRoches != roches || cadrageObservee != BandeObservee)

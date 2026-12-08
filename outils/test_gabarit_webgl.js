@@ -35,19 +35,22 @@ const LOADERS = {
   ok: `window.createUnityInstance = function (c, conf, p) {
          p(0.3); return new Promise(function (r) { setTimeout(function () { p(1); r({}); }, 200); }); };`,
   rejet: `window.createUnityInstance = function () { return Promise.reject("Error: wasm trace at 0x1234 /secret/path"); };`,
+  attente: `window.createUnityInstance = function (c, conf, p) { p(0.3); return new Promise(function () {}); };`,
   banniere: `window.createUnityInstance = function (c, conf) {
                conf.showBanner("Unable to parse Build/j.framework.js.gz!", "error"); return new Promise(function () {}); };`,
 };
 
-async function servir(cas) {
+async function servir(cas, versionJson) {
   const dossier = fs.mkdtempSync(path.join(os.tmpdir(), "gabarit-"));
   fs.writeFileSync(path.join(dossier, "index.html"), remplir(GABARIT));
+  if (versionJson) fs.writeFileSync(path.join(dossier, "version.json"), JSON.stringify(versionJson));
   fs.mkdirSync(path.join(dossier, "Build"));
   if (LOADERS[cas]) fs.writeFileSync(path.join(dossier, "Build", "j.loader.js"), LOADERS[cas]);
   const serveur = http.createServer((req, res) => {
     const fichier = path.join(dossier, decodeURIComponent(req.url.split("?")[0]).replace(/^\/$/, "/index.html"));
     if (!fichier.startsWith(dossier) || !fs.existsSync(fichier)) { res.writeHead(404); res.end(); return; }
-    res.writeHead(200, { "Content-Type": fichier.endsWith(".html") ? "text/html; charset=utf-8" : "application/javascript" });
+    const type = fichier.endsWith(".html") ? "text/html; charset=utf-8" : fichier.endsWith(".json") ? "application/json" : "application/javascript";
+    res.writeHead(200, { "Content-Type": type });
     res.end(fs.readFileSync(fichier));
   });
   await new Promise((r) => serveur.listen(0, "127.0.0.1", r));
@@ -60,6 +63,8 @@ async function lire(page) {
     erreur: document.getElementById("erreur").textContent,
     erreurVisible: getComputedStyle(document.getElementById("erreur")).display !== "none",
     reessayer: getComputedStyle(document.getElementById("reessayer")).display !== "none",
+    etat: document.getElementById("etat").textContent,
+    version: document.getElementById("version").textContent,
   }));
 }
 
@@ -69,8 +74,10 @@ function verifier(nom, condition) { if (!condition) echecs.push(nom); console.lo
 (async () => {
   const navigateur = await playwright.chromium.launch();
   try {
-    for (const cas of ["ok", "absent", "rejet", "banniere", "sansWebgl"]) {
-      const site = await servir(cas === "sansWebgl" ? "ok" : cas);
+    for (const cas of ["ok", "absent", "rejet", "banniere", "sansWebgl", "attente", "contexte", "versionConnue"]) {
+      const loader = cas === "sansWebgl" || cas === "contexte" ? "ok" : cas === "versionConnue" ? "rejet" : cas;
+      const site = await servir(loader, cas === "versionConnue"
+        ? { version: "1.0", commit: "4a8efc3d0123456789abcdef0123456789abcdef", date_utc: "2026-12-08T14:03:27Z" } : null);
       const page = await navigateur.newPage();
       if (cas === "sansWebgl")
         await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = function () { return null; }; });
@@ -83,6 +90,8 @@ function verifier(nom, condition) { if (!condition) echecs.push(nom); console.lo
       } else if (cas === "absent") {
         verifier("loader introuvable : un message", l.erreurVisible && /télécharg/.test(l.erreur));
         verifier("loader introuvable : Réessayer", l.reessayer);
+        verifier("loader introuvable : aucune promesse de sauvegarde intacte", !/gardée|intacte/.test(l.erreur));
+        verifier("loader introuvable : version inconnue sans version.json", l.version === "version inconnue");
         // Réessayer recharge la page, et l'IndexedDB reste intacte.
         await page.evaluate(() => new Promise((r) => {
           const o = indexedDB.open("/idbfs", 1);
@@ -105,6 +114,18 @@ function verifier(nom, condition) { if (!condition) echecs.push(nom); console.lo
       } else if (cas === "banniere") {
         verifier("bannière d'erreur Unity : un message français", l.erreurVisible && /pas pu démarrer/.test(l.erreur));
         verifier("bannière d'erreur Unity : Réessayer", l.reessayer);
+      } else if (cas === "attente") {
+        verifier("chargement en cours : la mare s'éveille", /s'éveille doucement/.test(l.etat) && !l.erreurVisible);
+      } else if (cas === "contexte") {
+        await page.evaluate(() => document.getElementById("toile").dispatchEvent(new Event("webglcontextlost")));
+        await page.waitForTimeout(100);
+        const c = await lire(page);
+        verifier("contexte perdu en jeu : le dire", c.chargement !== "none" && c.erreurVisible && /interrompu/.test(c.erreur));
+        verifier("contexte perdu en jeu : Réessayer", c.reessayer);
+      } else if (cas === "versionConnue") {
+        await page.waitForTimeout(200);
+        const v = await lire(page);
+        verifier("échec : l'identité du build pour le signalement", /version 1\.0 · 4a8efc3/.test(v.version));
       } else if (cas === "sansWebgl") {
         verifier("sans WebGL : le dire", l.erreurVisible && /WebGL/.test(l.erreur));
         verifier("sans WebGL : pas de Réessayer inutile", !l.reessayer);

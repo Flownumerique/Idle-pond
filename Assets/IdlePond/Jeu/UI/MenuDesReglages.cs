@@ -6,10 +6,17 @@ using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
 {
+    /// Les six catégories des réglages (revue #66), et le sommaire qui les liste.
+    public enum CategorieDeReglages { Sommaire, Son, Affichage, Experience, Accessibilite, Sauvegarde, APropos }
+
     /// <summary>
-    /// Le tiroir des réglages (spec du 2026-10-08) : quatre onglets — Son, Affichage, Jeu,
-    /// Accessibilité. Chaque geste passe par `MagasinDeReglages.Modifier` et s'applique
-    /// tout de suite ; il n'y a pas de bouton Valider.
+    /// Le tiroir des réglages (spec du 2026-10-08, six catégories de la revue #66) : un
+    /// sommaire en liste — titre et description, lisible au doigt —, puis une page par
+    /// catégorie, avec un retour. La catégorie ouverte reste ouverte d'une visite du tiroir à
+    /// l'autre pendant la séance. Chaque geste passe par `MagasinDeReglages.Modifier` et
+    /// s'applique tout de suite ; il n'y a pas de bouton Valider. Les préférences ne touchent
+    /// jamais la partie : Rétablir les réglages n'efface rien, Effacer la partie est à part,
+    /// dans Sauvegarde et données.
     ///
     /// Les contrôles sont faits maison, comme le reste de l'écran : le `Slider` et le
     /// `Toggle` d'Unity arrivent avec le style du thème par défaut, et un curseur à
@@ -24,27 +31,49 @@ namespace IdlePond.Jeu.UI
         const double CRAN_DE_VOLUME = 0.1;
         const double CRAN_DE_TAILLE = 0.05;
 
-        enum Onglet { Son, Affichage, Jeu, Accessibilite }
+        /// Les noms des entrées du sommaire gardent ceux des anciens onglets quand ils existaient.
+        static readonly (CategorieDeReglages Categorie, string Titre, string Detail, string Nom)[] CATEGORIES =
+        {
+            (CategorieDeReglages.Son, E.CATEGORIE_SON, E.CATEGORIE_SON_DETAIL, "onglet-son"),
+            (CategorieDeReglages.Affichage, E.CATEGORIE_AFFICHAGE, E.CATEGORIE_AFFICHAGE_DETAIL, "onglet-affichage"),
+            (CategorieDeReglages.Experience, E.CATEGORIE_EXPERIENCE, E.CATEGORIE_EXPERIENCE_DETAIL, "onglet-jeu"),
+            (CategorieDeReglages.Accessibilite, E.CATEGORIE_ACCESSIBILITE, E.CATEGORIE_ACCESSIBILITE_DETAIL, "onglet-accessibilite"),
+            (CategorieDeReglages.Sauvegarde, E.CATEGORIE_SAUVEGARDE, E.CATEGORIE_SAUVEGARDE_DETAIL, "onglet-sauvegarde"),
+            (CategorieDeReglages.APropos, E.CATEGORIE_A_PROPOS, E.CATEGORIE_A_PROPOS_DETAIL, "onglet-a-propos"),
+        };
 
         readonly MagasinDeReglages magasin;
         readonly Func<FormatDAffichage> formatReconnu;
         readonly Func<bool> pleinEcranCourant;
         readonly bool mobile;
         readonly List<Action<Reglages>> rafraichisseurs = new List<Action<Reglages>>();
-        readonly Dictionary<Onglet, VisualElement> pages = new Dictionary<Onglet, VisualElement>();
-        readonly Dictionary<Onglet, VisualElement> onglets = new Dictionary<Onglet, VisualElement>();
+        readonly Dictionary<CategorieDeReglages, VisualElement> pages = new Dictionary<CategorieDeReglages, VisualElement>();
         readonly List<Action> annulations = new List<Action>();
-        Onglet ouvert = Onglet.Son;
+        readonly VisualElement sommaire;
+        readonly VisualElement retour;
+        readonly Label titreDeLaPage;
+
+        /// La catégorie ouverte, ou le sommaire.
+        public CategorieDeReglages Categorie { get; private set; } = CategorieDeReglages.Sommaire;
+
+        /// Appelé quand une autre catégorie s'ouvre : la racine remonte le défilement.
+        public Action<CategorieDeReglages> SurCategorie;
 
         /// Ce que la page Jeu demande à la partie pour l'emporter et la reprendre : le code de la
         /// partie, le presse-papiers, et l'import, qui rend son refus ou null s'il a réussi.
         public sealed class Transfert
         {
             public Func<string> Exporter;
-            public Action<string> Copier;
+            /// Pose le code dans le presse-papiers ; vrai seulement si on a pu le relire (#50).
+            public Func<string, bool> Copier;
             public Func<string, string> Importer;
+            /// Lit un code SANS rien écrire (#50, revue #66) : le refus, ou ce que la partie
+            /// importée contient, pour le montrer avant de remplacer quoi que ce soit.
+            public Func<string, (string Refus, ResumeDeLaPartie Resume)> Examiner;
             /// Envoyer le relevé (télémétrie, 2026-12-02) : reçoit le rappel qui pose le texte final.
             public Action<Action<string>> EnvoyerLeReleve;
+            /// Sauvegarder maintenant (#50, #66) : faux si la demande est refusée (une autre attend).
+            public Func<bool> SauvegarderMaintenant;
         }
 
         /// Le temps où « Copié. » remplace le libellé du bouton.
@@ -59,19 +88,30 @@ namespace IdlePond.Jeu.UI
             this.mobile = mobile;
             racine.AddToClassList("reglages");
 
-            var barreDOnglets = Elements.Conteneur("filtres reglages-onglets");
-            AjouterOnglet(barreDOnglets, Onglet.Son, E.ONGLET_SON, "onglet-son");
-            AjouterOnglet(barreDOnglets, Onglet.Affichage, E.ONGLET_AFFICHAGE, "onglet-affichage");
-            AjouterOnglet(barreDOnglets, Onglet.Jeu, E.ONGLET_JEU, "onglet-jeu");
-            AjouterOnglet(barreDOnglets, Onglet.Accessibilite, E.ONGLET_ACCESSIBILITE, "onglet-accessibilite");
-            racine.Add(barreDOnglets);
+            sommaire = Elements.Conteneur("reglages-sommaire", "reglages-sommaire");
+            foreach (var c in CATEGORIES) AjouterAuSommaire(c.Categorie, c.Titre, c.Detail, c.Nom);
+            var pied = Ligne(sommaire, E.RETABLIR_LES_REGLAGES, E.RETABLIR_DETAIL);
+            pied.Add(BoutonAConfirmer(E.RETABLIR_LES_REGLAGES, "retablir-reglages", "bouton-sobre",
+                () => magasin.Modifier(_ => Reglages.ParDefaut)));
+            racine.Add(sommaire);
 
-            ConstruireLeSon(Page(racine, Onglet.Son));
-            ConstruireLAffichage(Page(racine, Onglet.Affichage), pleinEcranDisponible);
-            ConstruireLeJeu(Page(racine, Onglet.Jeu), effacerLaPartie, transfert);
-            ConstruireLAccessibilite(Page(racine, Onglet.Accessibilite));
+            var tete = Elements.Conteneur("reglages-tete", "reglages-tete");
+            retour = Elements.Conteneur("bouton bouton-sobre bouton-compact reglages-retour", "reglages-retour");
+            retour.Add(Elements.Texte("sm", E.REGLAGES_RETOUR));
+            retour.AddManipulator(new Clickable(() => Ouvrir(CategorieDeReglages.Sommaire)));
+            tete.Add(retour);
+            titreDeLaPage = Elements.Texte("titre lg reglages-titre", "", "reglages-titre");
+            tete.Add(titreDeLaPage);
+            racine.Add(tete);
 
-            Ouvrir(ouvert);
+            ConstruireLeSon(Page(racine, CategorieDeReglages.Son));
+            ConstruireLAffichage(Page(racine, CategorieDeReglages.Affichage), pleinEcranDisponible);
+            ConstruireLExperience(Page(racine, CategorieDeReglages.Experience));
+            ConstruireLAccessibilite(Page(racine, CategorieDeReglages.Accessibilite));
+            ConstruireLaSauvegarde(Page(racine, CategorieDeReglages.Sauvegarde), effacerLaPartie, transfert);
+            ConstruireLAPropos(Page(racine, CategorieDeReglages.APropos), transfert);
+
+            Afficher(Categorie);
             Rafraichir(magasin.Courants);
         }
 
@@ -86,31 +126,58 @@ namespace IdlePond.Jeu.UI
             foreach (var annuler in annulations) annuler();
         }
 
-        /* ─── Les onglets ─────────────────────────────────────────────────────────── */
+        /* ─── Le sommaire et les pages ──────────────────────────────────────────────── */
 
-        void AjouterOnglet(VisualElement parent, Onglet onglet, string libelle, string nom)
+        /// Une entrée du sommaire : une carte, son titre et ce qu'on y trouve.
+        void AjouterAuSommaire(CategorieDeReglages categorie, string titre, string detail, string nom)
         {
-            var puce = Elements.Conteneur("filtre", nom);
-            puce.Add(Elements.Texte("sm", libelle));
-            puce.AddManipulator(new Clickable(() => Ouvrir(onglet)));
-            parent.Add(puce);
-            onglets[onglet] = puce;
+            var carte = Elements.Conteneur("carte reglages-categorie", nom);
+            var textes = Elements.Conteneur("reglages-categorie-textes");
+            textes.Add(Elements.Texte("titre base", titre));
+            textes.Add(Elements.Texte("doux sm", detail));
+            carte.Add(textes);
+            carte.Add(Elements.Texte("titre lg doux", "›"));
+            carte.AddManipulator(new Clickable(() => Ouvrir(categorie)));
+            sommaire.Add(carte);
         }
 
-        VisualElement Page(VisualElement racine, Onglet onglet)
+        VisualElement Page(VisualElement racine, CategorieDeReglages categorie)
         {
-            var page = Elements.Conteneur("reglages-page");
+            var page = Elements.Conteneur("reglages-page", "reglages-page-" + Nom(categorie));
             racine.Add(page);
-            pages[onglet] = page;
+            pages[categorie] = page;
             return page;
         }
 
-        void Ouvrir(Onglet onglet)
+        static string Nom(CategorieDeReglages categorie)
         {
-            ouvert = onglet;
-            foreach (var paire in pages) Elements.Montrer(paire.Value, paire.Key == onglet);
-            foreach (var paire in onglets) Elements.Marquer(paire.Value, "actif", paire.Key == onglet);
+            foreach (var c in CATEGORIES) if (c.Categorie == categorie) return c.Nom.Substring("onglet-".Length);
+            return "sommaire";
+        }
+
+        static string TitreDe(CategorieDeReglages categorie)
+        {
+            foreach (var c in CATEGORIES) if (c.Categorie == categorie) return c.Titre;
+            return "";
+        }
+
+        /// Ouvre une catégorie (ou revient au sommaire) : une confirmation armée se désarme.
+        public void Ouvrir(CategorieDeReglages categorie)
+        {
+            var autre = categorie != Categorie;
+            Afficher(categorie);
             Fermer();
+            if (autre) SurCategorie?.Invoke(categorie);
+        }
+
+        void Afficher(CategorieDeReglages categorie)
+        {
+            Categorie = categorie;
+            var auSommaire = categorie == CategorieDeReglages.Sommaire;
+            Elements.Montrer(sommaire, auSommaire);
+            Elements.Montrer(retour.parent, !auSommaire);
+            Elements.Poser(titreDeLaPage, TitreDe(categorie));
+            foreach (var paire in pages) Elements.Montrer(paire.Value, paire.Key == categorie);
         }
 
         /* ─── Les pages ───────────────────────────────────────────────────────────── */
@@ -136,9 +203,7 @@ namespace IdlePond.Jeu.UI
                 Option(E.FORMAT_PC, "format-pc", r => r.Affichage == FormatDAffichage.Pc, r => r with { Affichage = FormatDAffichage.Pc }),
             });
             rafraichisseurs.Add(_ => Elements.Poser(reconnu, Format.Remplir(E.FORMAT_DETECTE, NomDu(formatReconnu()))));
-
-            PasAPas(page, E.TAILLE_DE_L_INTERFACE, "taille-interface", r => r.TailleDInterface, (r, v) => r with { TailleDInterface = v },
-                CRAN_DE_TAILLE, Reglages.TAILLE_MIN, Reglages.TAILLE_MAX);
+            // La taille de l'interface est dans Accessibilité : une seule source (#66).
 
             if (pleinEcranDisponible)
                 OuiNon(page, E.PLEIN_ECRAN, null, "plein-ecran", r => r.PleinEcran ?? pleinEcranCourant(), (r, v) => r with { PleinEcran = v });
@@ -156,7 +221,7 @@ namespace IdlePond.Jeu.UI
                 OuiNon(page, E.ECRAN_ALLUME, E.ECRAN_ALLUME_DETAIL, "ecran-allume", r => r.EcranAllume, (r, v) => r with { EcranAllume = v });
         }
 
-        void ConstruireLeJeu(VisualElement page, Action effacerLaPartie, Transfert transfert)
+        void ConstruireLExperience(VisualElement page)
         {
             Choix(page, E.NOTATION, null, new[]
             {
@@ -166,33 +231,82 @@ namespace IdlePond.Jeu.UI
             });
             OuiNon(page, E.ANNONCES_DE_SUCCES, E.ANNONCES_DETAIL, "annonces-affichees", r => r.AnnoncesAffichees, (r, v) => r with { AnnoncesAffichees = v });
             OuiNon(page, E.INDICATIONS, E.INDICATIONS_DETAIL, "indications", r => r.Indications, (r, v) => r with { Indications = v });
-
-            var ligne = Ligne(page, E.EFFACER_LA_PARTIE, E.EFFACER_DETAIL);
-            ligne.Add(BoutonAConfirmer(E.EFFACER_LA_PARTIE, "reinitialiser", "bouton-danger", effacerLaPartie));
-
-            // Après Effacer, pas avant : Effacer reste où la main l'a toujours trouvé.
-            ConstruireLeTransfert(page, transfert);
-
             OuiNon(page, E.CONFIRMER_LA_RENAISSANCE, E.CONFIRMER_LA_RENAISSANCE_DETAIL, "confirmer-renaissance",
                 r => r.ConfirmerLaRenaissance, (r, v) => r with { ConfirmerLaRenaissance = v });
             if (!mobile) ConstruireLesRaccourcis(page);
 
-            var pied = Ligne(page, E.RETABLIR_LES_REGLAGES, null);
-            pied.Add(BoutonAConfirmer(E.RETABLIR_LES_REGLAGES, "retablir-reglages", "bouton-sobre",
-                () => magasin.Modifier(_ => Reglages.ParDefaut)));
+            // Revue #66 : l'aide courte se relit ici, sans rejouer le guidage ni rien réinitialiser.
+            var aide = Ligne(page, E.AIDE_COURTE, null);
+            var liste = Elements.Conteneur("reglages-aide", "aide-courte");
+            foreach (var phrase in new[] { E.AIDE_TOUCHER, E.AIDE_COMPAGNONS, E.AIDE_CREUSER, E.AIDE_MENU })
+                liste.Add(Elements.Texte("sm reglages-detail", "· " + phrase));
+            aide.Add(liste);
+        }
 
-            // Ticket #50 : la dernière sauvegarde, relue chaque seconde tant que la page est là.
+        /// <summary>
+        /// Sauvegarde et données (ticket #50, revue #66) : ce qu'on sait de la sauvegarde,
+        /// sauvegarder sur demande, emporter et reprendre un code, puis, à part et en dernier,
+        /// recommencer. Rien n'y annonce un succès que le pipeline n'a pas confirmé.
+        /// </summary>
+        void ConstruireLaSauvegarde(VisualElement page, Action effacerLaPartie, Transfert transfert)
+        {
             var sauvegarde = Ligne(page, E.SAUVEGARDE, E.SAUVEGARDE_DETAIL);
             var etatDeLaSauvegarde = Elements.Texte("sm reglages-detail", "", "etat-de-la-sauvegarde");
             sauvegarde.Add(etatDeLaSauvegarde);
-            void LireLaSauvegarde() =>
-                Elements.Poser(etatDeLaSauvegarde, Format.EtatDeSauvegarde(SuiviDeSauvegarde.DeLaSeance, Format.HeureLocale));
+            VisualElement maintenant = null;
+            Label libelleMaintenant = null;
+            if (transfert?.SauvegarderMaintenant != null)
+            {
+                maintenant = Elements.Conteneur("bouton bouton-sobre reglages-action", "sauvegarder-maintenant");
+                libelleMaintenant = Elements.Texte("base titre", E.SAUVEGARDER_MAINTENANT);
+                maintenant.Add(libelleMaintenant);
+                sauvegarde.Add(maintenant);
+            }
+            sauvegarde.Add(Elements.Texte("doux sm reglages-detail", E.SAUVEGARDE_STOCKAGE));
+
+            // Relue chaque seconde tant que la page est là ; le bouton attend la réponse en cours.
+            void LireLaSauvegarde()
+            {
+                var suivi = SuiviDeSauvegarde.DeLaSeance;
+                Elements.Poser(etatDeLaSauvegarde, Format.EtatDeSauvegarde(suivi, Format.HeureLocale));
+                if (maintenant == null) return;
+                var enCours = suivi.Courant == SuiviDeSauvegarde.Etat.EnCoursDEnregistrement;
+                maintenant.EnableInClassList("inactif", enCours);
+                Elements.Poser(libelleMaintenant, enCours ? E.SAUVEGARDE_EN_COURS_BOUTON : E.SAUVEGARDER_MAINTENANT);
+            }
+            maintenant?.AddManipulator(new Clickable(() =>
+            {
+                if (transfert.SauvegarderMaintenant()) LireLaSauvegarde();
+            }));
             LireLaSauvegarde();
             etatDeLaSauvegarde.schedule.Execute(LireLaSauvegarde).Every(1000);
 
-            // Ticket #48 : quel build tourne, pour une recette ou un signalement.
+            ConstruireLeTransfert(page, transfert);
+
+            // Recommencer, à part et en dernier : loin de tout geste courant.
+            var danger = Elements.Conteneur("reglages-danger", "reglages-danger");
+            page.Add(danger);
+            danger.Add(Elements.Texte("titre base", E.RECOMMENCER));
+            var ligne = Ligne(danger, E.EFFACER_LA_PARTIE, E.EFFACER_DETAIL);
+            ligne.Add(Elements.Texte("doux sm reglages-detail", E.EFFACER_AVANT));
+            ligne.Add(BoutonAConfirmer(E.EFFACER_LA_PARTIE, "reinitialiser", "bouton-danger", effacerLaPartie));
+        }
+
+        /// À propos : quel build tourne (#48), et le relevé, envoyé seulement sur demande.
+        void ConstruireLAPropos(VisualElement page, Transfert transfert)
+        {
             var aPropos = Ligne(page, E.A_PROPOS, null);
-            aPropos.Add(Elements.Texte("chiffre doux sm reglages-detail", Format.Identite(IdentiteDuBuild.DuJeu()), "a-propos-version"));
+            var identite = IdentiteDuBuild.DuJeu();
+            aPropos.Add(Elements.Texte("chiffre doux sm reglages-detail", Format.Identite(identite), "a-propos-version"));
+            // #48 : le SHA complet, dans un champ où il se sélectionne (le presse-papiers n'est pas sûr partout).
+            if (identite.Connue)
+            {
+                aPropos.Add(Elements.Texte("doux sm reglages-detail", E.A_PROPOS_COMMIT));
+                var commit = new TextField { name = "a-propos-commit", isReadOnly = true, value = identite.commit };
+                commit.AddToClassList("code-champ");
+                aPropos.Add(commit);
+            }
+            if (transfert?.EnvoyerLeReleve != null) ConstruireLEnvoi(page, transfert.EnvoyerLeReleve);
         }
 
         /// <summary>
@@ -218,8 +332,8 @@ namespace IdlePond.Jeu.UI
                 var texte = transfert.Exporter();
                 code.value = texte;
                 Elements.Montrer(code, true);
-                transfert.Copier(texte);
-                Elements.Poser(libelle, E.CODE_COPIE);
+                // « Copié. » seulement si le presse-papiers l'a confirmé ; sinon, le champ suffit.
+                Elements.Poser(libelle, transfert.Copier(texte) ? E.CODE_COPIE : E.CODE_A_SELECTIONNER);
                 minuterie?.Pause();
                 minuterie = copier.schedule.Execute(() => Elements.Poser(libelle, E.COPIER_LE_CODE)).StartingIn(DUREE_DU_COPIE_MS);
             }));
@@ -234,17 +348,70 @@ namespace IdlePond.Jeu.UI
             reprendre.Add(colle);
             var refus = Elements.Texte("doux sm reglages-detail code-refus", "", "code-refus");
             Elements.Montrer(refus, false);
-            reprendre.Add(BoutonAConfirmer(E.REPRENDRE_CE_CODE, "reprendre-le-code", "bouton-danger", () =>
+            // Revue #66 : d'abord lire le code, sans rien écrire ; puis montrer ce qu'il contient,
+            // et seulement alors proposer de remplacer la partie, avec une confirmation.
+            var examen = Elements.Conteneur("carte reglages-examen", "code-examen");
+            var resume = Elements.Texte("sm reglages-detail", "", "code-resume");
+            examen.Add(Elements.Texte("titre base", E.CODE_CONTIENT));
+            examen.Add(resume);
+            examen.Add(Elements.Texte("doux sm reglages-detail", E.CODE_AVANT_DE_REMPLACER));
+            var remplacer = BoutonAConfirmer(E.REPRENDRE_CE_CODE, "reprendre-le-code", "bouton-danger", () =>
             {
                 var raison = transfert.Importer(colle.value);
                 Elements.Poser(refus, raison ?? "");
                 Elements.Montrer(refus, raison != null);
+                Elements.Montrer(examen, false);
                 if (raison == null) colle.value = "";
+            });
+            examen.Add(remplacer);
+            var annuler = Elements.Conteneur("bouton bouton-sobre reglages-action", "code-annuler");
+            annuler.Add(Elements.Texte("base titre", E.ANNULER));
+            annuler.AddManipulator(new Clickable(() =>
+            {
+                Elements.Montrer(examen, false);
+                Fermer();
             }));
-            reprendre.Add(refus);
-            colle.RegisterValueChangedCallback(_ => Elements.Montrer(refus, false));
+            examen.Add(annuler);
+            Elements.Montrer(examen, false);
 
-            if (transfert.EnvoyerLeReleve != null) ConstruireLEnvoi(page, transfert.EnvoyerLeReleve);
+            var lire = Elements.Conteneur("bouton bouton-sobre reglages-action", "lire-le-code");
+            lire.Add(Elements.Texte("base titre", E.LIRE_CE_CODE));
+            lire.AddManipulator(new Clickable(() =>
+            {
+                Fermer();
+                if (transfert.Examiner == null)
+                {
+                    Elements.Montrer(examen, true);
+                    Elements.Poser(resume, "");
+                    return;
+                }
+                var (raison, lu) = transfert.Examiner(colle.value);
+                Elements.Poser(refus, raison ?? "");
+                Elements.Montrer(refus, raison != null);
+                Elements.Montrer(examen, raison == null);
+                if (raison == null) Elements.Poser(resume, DecrireLImport(lu));
+            }));
+            reprendre.Add(lire);
+            reprendre.Add(refus);
+            reprendre.Add(examen);
+            colle.RegisterValueChangedCallback(_ =>
+            {
+                Elements.Montrer(refus, false);
+                Elements.Montrer(examen, false);
+            });
+            // Le tiroir refermé, un examen en attente ne survit pas : il faudra relire le code.
+            annulations.Add(() => Elements.Montrer(examen, false));
+        }
+
+        /// Ce que contient la partie d'un code : le lieu le plus bas, le mana, la vie s'il y en a eu plusieurs.
+        public static string DecrireLImport(ResumeDeLaPartie r)
+        {
+            if (r == null) return "";
+            var morceaux = new List<string>();
+            if (r.Lieu != null) morceaux.Add(r.Lieu);
+            if (r.Vie != null) morceaux.Add(r.Vie);
+            if (r.Mana != null) morceaux.Add(r.Mana);
+            return string.Join(" · ", morceaux);
         }
 
         /// <summary>
@@ -255,6 +422,7 @@ namespace IdlePond.Jeu.UI
         void ConstruireLEnvoi(VisualElement page, Action<Action<string>> envoyer)
         {
             var ligne = Ligne(page, E.ENVOYER_LE_RELEVE, E.ENVOYER_DETAIL);
+            ligne.Add(Elements.Texte("doux sm reglages-detail", E.ENVOYER_CONTENU));
             var bouton = Elements.Conteneur("bouton bouton-sobre", "envoyer-le-releve");
             var libelle = Elements.Texte("base titre", E.ENVOYER_LE_RELEVE);
             bouton.Add(libelle);
@@ -298,10 +466,28 @@ namespace IdlePond.Jeu.UI
             rafraichisseurs.Add(r => liste.EnableInClassList("eteinte", !r.Raccourcis));
         }
 
+        /// <summary>
+        /// Accessibilité (#51, #66) : la taille de l'interface — sa seule place —, le contraste et
+        /// le mouvement, puis un aperçu. L'aperçu montre des valeurs d'exemple, dites comme telles,
+        /// avec la notation choisie ; il n'a aucune action. La taille et le contraste
+        /// s'appliquent déjà à tout l'écran : l'aperçu les montre sur un chiffre et un texte.
+        /// </summary>
         void ConstruireLAccessibilite(VisualElement page)
         {
-            OuiNon(page, E.MOUVEMENT_REDUIT, null, "mouvement-reduit", r => r.MouvementReduit, (r, v) => r with { MouvementReduit = v });
+            PasAPas(page, E.TAILLE_DE_L_INTERFACE, "taille-interface", r => r.TailleDInterface, (r, v) => r with { TailleDInterface = v },
+                CRAN_DE_TAILLE, Reglages.TAILLE_MIN, Reglages.TAILLE_MAX);
             OuiNon(page, E.CONTRASTE_RENFORCE, null, "contraste-renforce", r => r.ContrasteRenforce, (r, v) => r with { ContrasteRenforce = v });
+            OuiNon(page, E.MOUVEMENT_REDUIT, null, "mouvement-reduit", r => r.MouvementReduit, (r, v) => r with { MouvementReduit = v });
+
+            var apercu = Elements.Conteneur("carte reglages-apercu", "apercu-accessibilite");
+            apercu.Add(Elements.Texte("doux xs", E.APERCU_ACCESSIBILITE));
+            var chiffre = Elements.Texte("chiffre mana xl", "", "apercu-accessibilite-chiffre");
+            apercu.Add(chiffre);
+            apercu.Add(Elements.Texte("base", E.APERCU_TEXTE));
+            page.Add(apercu);
+            // La notation vient des réglages : l'exemple suit le choix fait dans Expérience de jeu.
+            rafraichisseurs.Add(_ => Elements.Poser(chiffre,
+                Format.Remplir(E.ACCUEIL_MANA, Format.Montant(new IdlePond.Noyau.Decimal(1.25e6)))));
         }
 
         LimiteDImages LimiteDe(Reglages r) => Energie.Limite(r, mobile);

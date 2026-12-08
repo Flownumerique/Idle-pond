@@ -13,6 +13,11 @@ namespace IdlePond.Jeu.UI
     /// d'une bande, et la vue d'ensemble. Loin du fond, « Revenir au fond » ramène à l'alevin ;
     /// une descente l'y ramène d'elle-même. Dans la vue d'ensemble, toucher une profondeur y
     /// va (la couche du toucher demande `Intercepter`), et la récolte attend le retour de près.
+    ///
+    /// Navigation du 2026-12-08 : trois cadrages indépendants des menus, en puces — le héros
+    /// de près, le lieu (la vue principale), l'ensemble de la mare et de ses profondeurs. Le
+    /// héros et le lieu se choisissent dès la première profondeur ; l'ensemble, dès la
+    /// deuxième. Remonter, redescendre et la carte complètent ces cadrages.
     /// </summary>
     public sealed class Visite
     {
@@ -22,8 +27,9 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement plusBas;
         readonly VisualElement auFond;
         readonly VisualElement ensemble;
+        readonly VisualElement surLeHeros;
+        readonly VisualElement surLeLieu;
         readonly VisualElement carte;
-        readonly Label libelleDeLEnsemble;
         readonly Label ici;
         readonly Label aide;
 
@@ -33,7 +39,11 @@ namespace IdlePond.Jeu.UI
             this.racine = racine;
             this.scene = scene;
             racine.AddToClassList("visite");
-            ensemble = Geste(E.VUE_D_ENSEMBLE, "visite-ensemble", BasculerLEnsemble, out libelleDeLEnsemble);
+            var cadrages = Elements.Conteneur("visite-cadrages", "visite-cadrages");
+            racine.Add(cadrages);
+            surLeHeros = PuceDeCadrage(cadrages, E.CADRAGE_HEROS, "cadrage-heros", () => scene()?.Choisir(Scene.ModeDeCadrage.Heros));
+            surLeLieu = PuceDeCadrage(cadrages, E.CADRAGE_LIEU, "cadrage-lieu", () => scene()?.Choisir(Scene.ModeDeCadrage.Lieu));
+            ensemble = PuceDeCadrage(cadrages, E.VUE_D_ENSEMBLE, "visite-ensemble", BasculerLEnsemble);
             carte = Geste(E.OUVRIR_LA_CARTE, "visite-carte", () => ouvrirLaCarte?.Invoke(), out _);
             plusHaut = Geste(E.VISITE_PLUS_HAUT, "visite-plus-haut", () => Aller(-1), out _);
             plusBas = Geste(E.VISITE_PLUS_BAS, "visite-plus-bas", () => Aller(+1), out _);
@@ -53,6 +63,16 @@ namespace IdlePond.Jeu.UI
             geste.AddManipulator(new Clickable(action));
             racine.Add(geste);
             return geste;
+        }
+
+        /// Une puce de cadrage : allumée quand c'est le cadrage choisi.
+        static VisualElement PuceDeCadrage(VisualElement parent, string texte, string nom, Action action)
+        {
+            var puce = Elements.Conteneur("visite-geste visite-cadrage", nom);
+            puce.Add(Elements.Texte("sm", texte));
+            puce.AddManipulator(new Clickable(action));
+            parent.Add(puce);
+            return puce;
         }
 
         void Aller(int sens)
@@ -85,13 +105,21 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             var s = scene();
-            var visible = s != null && etat.Cycle.PaliersOuverts > 1;
-            Elements.Montrer(racine, visible);
-            if (!visible) return;
+            Elements.Montrer(racine, s != null);
+            if (s == null) return;
+            var plusieurs = etat.Cycle.PaliersOuverts > 1;
             var vueDEnsemble = s.VueDEnsemble;
+            Elements.Marquer(surLeHeros, "actif", s.Mode == Scene.ModeDeCadrage.Heros);
+            Elements.Marquer(surLeLieu, "actif", s.Mode == Scene.ModeDeCadrage.Lieu);
+            Elements.Marquer(ensemble, "actif", vueDEnsemble);
+            Elements.Montrer(ensemble, plusieurs);
             var fond = Math.Max(0, etat.Cycle.PaliersOuverts - 1);
             var regardee = s.BandeObservee ?? fond;
-            Elements.Poser(libelleDeLEnsemble, vueDEnsemble ? E.VUE_DE_PRES : E.VUE_D_ENSEMBLE);
+            if (!plusieurs)
+            {
+                foreach (var e in new VisualElement[] { plusHaut, plusBas, auFond, ici, aide, carte }) Elements.Montrer(e, false);
+                return;
+            }
             Elements.Montrer(plusHaut, !vueDEnsemble && regardee > 0);
             Elements.Montrer(plusBas, !vueDEnsemble && regardee < fond);
             Elements.Montrer(auFond, !vueDEnsemble && regardee < fond - 1);

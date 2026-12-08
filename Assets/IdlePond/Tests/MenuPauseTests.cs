@@ -106,6 +106,10 @@ namespace IdlePond.Tests
             Assert.That(Raccourcis.Echap(false, false, false, false), Is.EqualTo(Recul.OuvrirLaPause));
             Assert.That(Raccourcis.Echap(false, true, false, false), Is.EqualTo(Recul.FermerLaPause));
             Assert.That(Raccourcis.Echap(false, false, true, false), Is.EqualTo(Recul.FermerLeTiroir));
+            // Revue #66 : dans une page d'un tiroir, Échap remonte d'abord d'une page.
+            Assert.That(Raccourcis.Echap(false, false, true, false, sousPage: true), Is.EqualTo(Recul.RemonterDansLeTiroir));
+            Assert.That(Raccourcis.Echap(false, false, true, true, sousPage: true), Is.EqualTo(Recul.RemonterDansLeTiroir));
+            Assert.That(Raccourcis.Echap(false, false, false, false, sousPage: true), Is.EqualTo(Recul.OuvrirLaPause));
             Assert.That(Raccourcis.Echap(false, true, true, true), Is.EqualTo(Recul.RevenirALaPause));
             Assert.That(Raccourcis.Echap(true, false, false, false), Is.EqualTo(Recul.Rien), "l'accueil n'a pas d'avant");
             Assert.That(Raccourcis.Echap(true, false, true, false), Is.EqualTo(Recul.FermerLeTiroir), "les réglages ouverts sur l'accueil se ferment");

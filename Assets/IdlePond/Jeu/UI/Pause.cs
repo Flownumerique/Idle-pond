@@ -64,11 +64,19 @@ namespace IdlePond.Jeu.UI
             var rapides = Elements.Conteneur("carte pause-rapides");
             rapides.Add(Elements.Texte("doux sm", E.REGLAGES_RAPIDES));
             var puces = Elements.Conteneur("filtres pause-puces");
-            Bascule(puces, E.SON_COUPE, "pause-muet", r => r.Muet, (r, v) => r with { Muet = v });
-            Bascule(puces, E.ECONOMIE_D_ENERGIE, "pause-economie", r => r.EconomieDEnergie, (r, v) => r with { EconomieDEnergie = v });
-            if (mobile) Bascule(puces, E.VIBRATIONS, "pause-vibrations", r => r.Vibrations, (r, v) => r with { Vibrations = v });
+            Bascule(puces, E.SON_COUPE, "pause-muet", Icones.HAUT_PARLEUR, r => r.Muet, (r, v) => r with { Muet = v });
+            Bascule(puces, E.ECONOMIE_D_ENERGIE, "pause-economie", Icones.PILE, r => r.EconomieDEnergie, (r, v) => r with { EconomieDEnergie = v });
+            if (mobile) Bascule(puces, E.VIBRATIONS, "pause-vibrations", Icones.VIBREUR, r => r.Vibrations, (r, v) => r with { Vibrations = v });
             rapides.Add(puces);
             colonne.Add(rapides);
+
+            // Revue #66 : l'état de la sauvegarde, dit tel qu'il est — jamais un vert de façade.
+            var sauvegarde = Elements.Texte("doux sm pause-sauvegarde", "", "pause-sauvegarde");
+            colonne.Add(sauvegarde);
+            void LireLaSauvegarde() =>
+                Elements.Poser(sauvegarde, Format.EtatDeSauvegarde(SuiviDeSauvegarde.DeLaSeance, Format.HeureLocale));
+            LireLaSauvegarde();
+            sauvegarde.schedule.Execute(() => { if (Ouverte) LireLaSauvegarde(); }).Every(1000);
 
             racine.Add(colonne);
             Elements.Montrer(racine, false);
@@ -83,14 +91,22 @@ namespace IdlePond.Jeu.UI
             return bouton;
         }
 
-        /// Une puce qui s'allume quand le réglage est vrai ; la toucher l'inverse.
-        void Bascule(VisualElement parent, string libelle, string nom, Func<Reglages, bool> lire, Func<Reglages, bool, Reglages> ecrire)
+        /// Une puce qui s'allume quand le réglage est vrai ; la toucher l'inverse. Son état se
+        /// lit aussi en toutes lettres (« Son coupé : Oui ») : la couleur seule ne suffit pas (#66).
+        void Bascule(VisualElement parent, string libelle, string nom, string[] pictogramme,
+            Func<Reglages, bool> lire, Func<Reglages, bool, Reglages> ecrire)
         {
-            var puce = Elements.Conteneur("filtre", nom);
-            puce.Add(Elements.Texte("sm", libelle));
+            var puce = Elements.Conteneur("filtre pause-bascule", nom);
+            puce.Add(new Icone(pictogramme));
+            var texte = Elements.Texte("sm", libelle, nom + "-etat");
+            puce.Add(texte);
             puce.AddManipulator(new Clickable(() => magasin.Modifier(r => ecrire(r, !lire(r)))));
             parent.Add(puce);
-            rafraichisseurs.Add(r => Elements.Marquer(puce, "actif", lire(r)));
+            rafraichisseurs.Add(r =>
+            {
+                Elements.Marquer(puce, "actif", lire(r));
+                Elements.Poser(texte, Format.Remplir(E.BASCULE_ETAT, libelle, lire(r) ? E.OUI : E.NON));
+            });
         }
 
         public void Rafraichir(Reglages r)

@@ -42,6 +42,7 @@ namespace IdlePond.Jeu.UI
         string classeDeFormat;
         MagasinDeReglages reglages;
         MenuDesReglages menu;
+        VisualElement versLaCarte;
         Notation notationPosee = Notation.Suffixes;
         Reglages reglagesAppliques;
         PanelSettings panneau;
@@ -57,6 +58,9 @@ namespace IdlePond.Jeu.UI
         Creusement creusement;
         OffrandeALaPierre pierre;
         Generique generique;
+        Preambule preambule;
+        /// Le préambule attend l'entrée : l'accueil d'une première partie s'est ouvert.
+        bool preambuleAttendu;
         Dock dock;
         Retour retour;
         FicheDuHeros fiche;
@@ -146,7 +150,8 @@ namespace IdlePond.Jeu.UI
             if (ServicesDePartie.AccueilDemande)
             {
                 ServicesDePartie.ConsommerLAccueil();
-                accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, partie.Retour, ServicesDePartie.PremiereFois));
+                preambuleAttendu = ServicesDePartie.PremiereFois;
+                accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, partie.Retour, ServicesDePartie.PremiereFois, partie.Lecture));
             }
         }
 
@@ -206,6 +211,8 @@ namespace IdlePond.Jeu.UI
             pierre = new OffrandeALaPierre(racine.Q<VisualElement>("pierre"), () => p.Dedier());
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
+            preambule = new Preambule(racine.Q<VisualElement>("preambule"),
+                () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
             carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee,
                 OuvrirLesBonusDuLieu);
@@ -214,10 +221,16 @@ namespace IdlePond.Jeu.UI
                 carteDesProfondeurs.Ouvrir(true);
                 carteDesProfondeurs.Rafraichir(p.Etat);
             });
+            // Navigation du 2026-12-08 : Explorer mène à la carte, dès deux profondeurs ouvertes.
+            versLaCarte = Elements.Conteneur("bouton bouton-sobre explorer-carte", "explorer-carte");
+            versLaCarte.Add(Elements.Texte("base titre", E.EXPLORER_LA_CARTE));
+            versLaCarte.AddManipulator(new Clickable(OuvrirLaCarte));
+            racine.Q<VisualElement>("tiroir-debloquer")?.Insert(0, versLaCarte);
+
             // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
             voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
             objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
-                () => reglages != null && reglages.Courants.Indications && Scene.Guidage.Lire(p.Etat) != Scene.EtapeDuGuidage.Aucune,
+                () => reglages != null && reglages.Courants.Indications && Scene.Guidage.TaitLObjectif(Scene.Guidage.Lire(p.Etat)),
                 () => reglages != null && reglages.Courants.ObjectifReplie,
                 replie =>
                 {
@@ -226,7 +239,8 @@ namespace IdlePond.Jeu.UI
                 },
                 quel => dock?.Choisir(quel));
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
-            retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour());
+            retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
+                () => OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire));
             fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene);
             heros = new Heros(racine.Q<VisualElement>("heros"), () => p.Grandir());
             captation = new Captation(racine.Q<VisualElement>("captation"), () =>
@@ -273,17 +287,47 @@ namespace IdlePond.Jeu.UI
                     EffacerLaPartie();
                     // Effacée depuis les réglages ouverts sur l'accueil : l'accueil qui revient
                     // parle de la nouvelle partie, pas de celle qui vient de partir.
-                    if (accueil.Ouvert) accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: true));
+                    if (accueil.Ouvert)
+                    {
+                        preambuleAttendu = true;
+                        accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: true));
+                    }
                     dock.Fermer();
                 },
                 new MenuDesReglages.Transfert
                 {
                     Exporter = () => partie.Exporter(),
-                    Copier = code => GUIUtility.systemCopyBuffer = code,
+                    Copier = code =>
+                    {
+                        // Relire, c'est la seule confirmation dont on dispose : dans un navigateur,
+                        // Unity ne joint pas toujours le vrai presse-papiers.
+                        try
+                        {
+                            GUIUtility.systemCopyBuffer = code;
+                            return Application.platform != RuntimePlatform.WebGLPlayer && GUIUtility.systemCopyBuffer == code;
+                        }
+                        catch (Exception) { return false; }
+                    },
                     Importer = ImporterLaPartie,
+                    Examiner = code =>
+                    {
+                        var lu = partie.Examiner(code);
+                        if (!lu.Reussi) return (lu.Refus, null);
+                        return (null, ResumeDeLaPartie.De(lu.Etat, null, premiereFois: false));
+                    },
                     EnvoyerLeReleve = EnvoyerLeReleve,
+                    SauvegarderMaintenant = Boucle.SauvegarderMaintenant,
                 });
-            accueil = new Accueil(racine.Q<VisualElement>("accueil"), EffacerLaPartie,
+            // Une autre catégorie se lit depuis son début.
+            menu.SurCategorie = _ => { if (defilement != null) defilement.scrollOffset = Vector2.zero; };
+            // Revue #66 : depuis l'accueil, la gestion de la partie ouvre Sauvegarde et données ;
+            // Réglages ouvre le tiroir là où on l'avait laissé.
+            accueil = new Accueil(racine.Q<VisualElement>("accueil"),
+                () =>
+                {
+                    menu.Ouvrir(CategorieDeReglages.Sauvegarde);
+                    dock.Choisir(Tiroir.Reglages);
+                },
                 () => dock.Choisir(Tiroir.Reglages),
                 AffichageDeLApplication.QuitterPossible, Application.Quit, Format.Identite(IdentiteDuBuild.DuJeu()),
                 () => reglages != null && reglages.Courants.MouvementReduit,
@@ -296,7 +340,11 @@ namespace IdlePond.Jeu.UI
                 },
                 RevenirALAccueil, AffichageDeLApplication.QuitterPossible, Application.Quit,
                 () => reglages != null && reglages.Courants.MouvementReduit,
-                AfficherLesAnnonces, ChoisirLaVue);
+                () =>
+                {
+                    AfficherLesAnnonces();
+                    RouvrirLEpingle();
+                }, ChoisirLaVue);
             vues = new VuesDeLaMare(racine, vue =>
             {
                 // Les annonces attendent le retour ; revenues, elles reprennent leur file.
@@ -311,7 +359,7 @@ namespace IdlePond.Jeu.UI
                 barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
-                ameliorerMoinsCher.Rafraichir,
+                ameliorerMoinsCher.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
             };
             AppliquerLeTiroir();
         }
@@ -326,10 +374,82 @@ namespace IdlePond.Jeu.UI
             titres.Add(titreDuTiroir);
             titres.Add(sousTitreDuTiroir);
             tete.Add(titres);
+            // Navigation du 2026-12-08 (#26) : la hauteur du volet, et au PC l'épingle et le repli.
+            var boutons = Elements.Conteneur("volet-boutons", "volet-boutons");
+            voletReduire = BoutonDuVolet(boutons, Icones.REDUIRE, "volet-reduire", E.VOLET_REDUIRE,
+                () => ChoisirLaHauteur(Volet.Moins(HauteurChoisie)));
+            voletAgrandir = BoutonDuVolet(boutons, Icones.AGRANDIR, "volet-agrandir", E.VOLET_AGRANDIR,
+                () => ChoisirLaHauteur(Volet.Plus(HauteurChoisie)));
+            voletReplier = BoutonDuVolet(boutons, Icones.REPLIER, "volet-replier", E.VOLET_REPLIER, () =>
+            {
+                Volet.Replie = !Volet.Replie;
+                AppliquerLeVolet();
+            });
+            voletEpingler = BoutonDuVolet(boutons, Icones.EPINGLE, "volet-epingler", E.VOLET_EPINGLER, () =>
+            {
+                Volet.Epingle = !Volet.Epingle;
+                AppliquerLeVolet();
+            });
+            tete.Add(boutons);
             var fermer = Elements.Conteneur("tiroir-fermer", "tiroir-fermer");
             fermer.Add(new Icone(Icones.CROIX));
             fermer.AddManipulator(new Clickable(() => dock.Fermer()));
             tete.Add(fermer);
+            // Glisser la tête choisit la hauteur la plus proche ; la toucher passe à la suivante.
+            tete.AddManipulator(new PoigneeDuVolet(() => centre, () => paysage, ChoisirLaHauteur,
+                () => ChoisirLaHauteur(Volet.Suivante(HauteurChoisie))));
+            AppliquerLeVolet();
+        }
+
+        VisualElement voletReduire, voletAgrandir, voletReplier, voletEpingler;
+
+        static VisualElement BoutonDuVolet(VisualElement parent, string[] grille, string nom, string libelle, Action action)
+        {
+            var bouton = Elements.Conteneur("volet-bouton", nom);
+            bouton.Add(new Icone(grille));
+            bouton.tooltip = libelle;
+            bouton.AddManipulator(new Clickable(action));
+            parent.Add(bouton);
+            return bouton;
+        }
+
+        /// Navigation du 2026-12-08 (#26) : la hauteur du volet, gardée le temps de la session.
+        public void ChoisirLaHauteur(HauteurDuVolet hauteur)
+        {
+            Volet.Retenir(TiroirOuvert, hauteur);
+            Volet.Replie = false;
+            AppliquerLeVolet();
+        }
+
+        /// La hauteur du tiroir ouvert (ou celle d'ouverture, tiroir fermé).
+        public HauteurDuVolet HauteurChoisie => Volet.HauteurDe(TiroirOuvert);
+
+        /// Replier le volet en bande, ou le déplier (PC en paysage ; ailleurs, sans effet visible).
+        public void ReplierLeVolet(bool replie)
+        {
+            Volet.Replie = replie;
+            AppliquerLeVolet();
+        }
+        public bool VoletEpingle => Volet.Epingle && EstAuPc;
+        public bool VoletReplie => Volet.Replie && EstAuPc;
+        bool EstAuPc => racine != null && racine.ClassListContains(Adaptation.CLASSE_PC);
+
+        /// Les classes du volet sur la racine : le .uss en tire hauteur, largeur et repli, et la
+        /// mare se range dans ce qui reste. L'épingle et le repli ne valent qu'au PC.
+        void AppliquerLeVolet()
+        {
+            if (racine == null) return;
+            foreach (var classe in Volet.CLASSES_DE_HAUTEUR)
+                racine.EnableInClassList(classe, classe == Volet.ClasseDe(HauteurChoisie));
+            racine.EnableInClassList(Volet.CLASSE_EPINGLE, VoletEpingle);
+            racine.EnableInClassList(Volet.CLASSE_REPLIE, VoletReplie);
+            if (voletReduire == null) return;
+            Elements.Marquer(voletReduire, "inactif", HauteurChoisie == HauteurDuVolet.Compact);
+            Elements.Marquer(voletAgrandir, "inactif", HauteurChoisie == HauteurDuVolet.Etendu);
+            Elements.Marquer(voletEpingler, "actif", VoletEpingle);
+            Elements.Marquer(voletReplier, "actif", VoletReplie);
+            voletEpingler.tooltip = VoletEpingle ? E.VOLET_DESEPINGLER : E.VOLET_EPINGLER;
+            voletReplier.tooltip = VoletReplie ? E.VOLET_DEPLIER : E.VOLET_REPLIER;
         }
 
         static void ConfigurerLeDefilement(ScrollView defilement)
@@ -399,6 +519,34 @@ namespace IdlePond.Jeu.UI
         /// Le rayon de la Bibliothèque ouvert (pour les tests et les captures).
         public RayonDeLaBibliotheque RayonOuvert => succes?.Rayon ?? RayonDeLaBibliotheque.Sommaire;
 
+        /// <summary>
+        /// La carte des profondeurs depuis Explorer (navigation du 2026-12-08) : le volet se
+        /// ferme pour rendre la mare, qui passe en vue d'ensemble, et la carte s'y pose.
+        /// Rien que la caméra : ni achat, ni récolte.
+        /// </summary>
+        public void OuvrirLaCarte()
+        {
+            if (partie == null || partie.Etat.Cycle.PaliersOuverts <= 1) return;
+            dock?.Fermer();
+            SceneDessinee()?.MontrerLEnsemble(true);
+            carteDesProfondeurs.Ouvrir(true);
+            carteDesProfondeurs.Rafraichir(partie.Etat);
+        }
+
+        /// La carte des profondeurs est-elle ouverte ? (tests)
+        public bool CarteOuverte => carteDesProfondeurs != null && carteDesProfondeurs.Ouverte;
+
+        /// Revue #66 : ouvre les réglages sur une catégorie (ou leur sommaire).
+        public void OuvrirLesReglages(CategorieDeReglages categorie)
+        {
+            if (dock == null) return;
+            menu?.Ouvrir(categorie);
+            dock.Choisir(Tiroir.Reglages);
+        }
+
+        /// La catégorie des réglages ouverte (pour les tests et les captures).
+        public CategorieDeReglages CategorieDesReglages => menu?.Categorie ?? CategorieDeReglages.Sommaire;
+
         /// Revue Carnet : l'annonce d'un chapitre (#25) ouvre CE chapitre dans le lecteur.
         void OuvrirLeChapitre(string chapitre)
         {
@@ -433,6 +581,19 @@ namespace IdlePond.Jeu.UI
             if (pause != null && pause.Ouverte) return;
             // « Franchir » (2026-12-02) : pas une ligne, le générique. Les autres annonces attendent
             // qu'il se referme.
+            // Le préambule (2026-12-08) : à la première entrée, le premier chapitre en grand, une
+            // fois, au lieu de son annonce.
+            if (preambule != null)
+            {
+                if (preambule.Ouvert) return;
+                if (Preambule.AOuvrir(preambuleAttendu, partie.AAnnoncer))
+                {
+                    preambuleAttendu = false;
+                    partie.OublierAnnonce(Preambule.ANNONCE);
+                    preambule.Ouvrir();
+                    return;
+                }
+            }
             if (generique != null)
             {
                 if (generique.Ouvert) return;
@@ -518,6 +679,8 @@ namespace IdlePond.Jeu.UI
                 return;
             }
             reglagesDepuisLaPause = false;
+            // Un volet épinglé est rangé le temps du Menu, et revient à la reprise.
+            if (Volet.RevientApresInterruption(VoletEpingle, dock.Actif)) tiroirARouvrir = dock.Actif;
             dock.Fermer();
             pause.Ouvrir();
         }
@@ -525,6 +688,7 @@ namespace IdlePond.Jeu.UI
         /// Depuis la pause : l'écran d'accueil, avec ce qu'on sait de la partie.
         void RevenirALAccueil()
         {
+            tiroirARouvrir = Tiroir.Aucun;
             pause.Effacer();
             dock.Fermer();
             accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: false));
@@ -540,19 +704,59 @@ namespace IdlePond.Jeu.UI
             if (vues == null) return;
             if (vue != VueDeLaMare.Normale)
             {
+                if (Volet.RevientApresInterruption(VoletEpingle, dock.Actif)) tiroirARouvrir = dock.Actif;
                 if (dock.Actif != Tiroir.Aucun) dock.Fermer();
                 pause?.Effacer();
             }
             vues.Choisir(vue);
+            if (vue == VueDeLaMare.Normale) RouvrirLEpingle();
+        }
+
+        /// Le tiroir épinglé rangé par une interruption (Menu, vue réduite), à rouvrir ensuite.
+        Tiroir tiroirARouvrir = Tiroir.Aucun;
+
+        void RouvrirLEpingle()
+        {
+            var quel = tiroirARouvrir;
+            tiroirARouvrir = Tiroir.Aucun;
+            if (quel == Tiroir.Aucun || !VoletEpingle || accueil == null || accueil.Ouvert) return;
+            if (pause != null && pause.Ouverte) return;
+            if (vues != null && vues.Reduite) return;
+            if (dock.Actif == Tiroir.Aucun) dock.Choisir(quel);
         }
 
         public VueDeLaMare VueCourante => vues?.Vue ?? VueDeLaMare.Normale;
 
+        /// Revue #66 : le tiroir ouvert montre-t-il une page sous son sommaire ?
+        bool SousPageOuverte()
+        {
+            switch (dock.Actif)
+            {
+                case Tiroir.Reglages:
+                    return menu != null && menu.Categorie != CategorieDeReglages.Sommaire;
+                case Tiroir.Journal:
+                    return succes != null && (succes.ChapitreEnLecture != null || succes.Rayon != RayonDeLaBibliotheque.Sommaire);
+                default:
+                    return false;
+            }
+        }
+
+        /// Une page plus haut : le chapitre rend le récit, le rayon ou la catégorie leur sommaire.
+        void RemonterDansLeTiroir()
+        {
+            if (dock.Actif == Tiroir.Reglages) menu.Ouvrir(CategorieDeReglages.Sommaire);
+            else if (succes.ChapitreEnLecture != null) succes.Recit.Lire(null);
+            else succes.Ouvrir(RayonDeLaBibliotheque.Sommaire);
+        }
+
         void Reculer()
         {
             switch (Raccourcis.Echap(accueil.Ouvert, pause.Ouverte, dock.Actif != Tiroir.Aucun, reglagesDepuisLaPause,
-                vues != null && vues.Reduite))
+                vues != null && vues.Reduite, SousPageOuverte()))
             {
+                case Recul.RemonterDansLeTiroir:
+                    RemonterDansLeTiroir();
+                    break;
                 case Recul.QuitterLaVue:
                     ChoisirLaVue(VueDeLaMare.Normale);
                     break;
@@ -574,8 +778,9 @@ namespace IdlePond.Jeu.UI
             (KeyCode.Alpha1, KeyCode.Keypad1, Tiroir.Toi),
             (KeyCode.Alpha2, KeyCode.Keypad2, Tiroir.Especes),
             (KeyCode.Alpha3, KeyCode.Keypad3, Tiroir.Debloquer),
-            (KeyCode.Alpha4, KeyCode.Keypad4, Tiroir.Oeuf),
-            (KeyCode.Alpha5, KeyCode.Keypad5, Tiroir.Journal),
+            // Codex v1.6 : l'ordre du dock, Héros | Tribus | Explorer | Carnet | L'œuf.
+            (KeyCode.Alpha4, KeyCode.Keypad4, Tiroir.Journal),
+            (KeyCode.Alpha5, KeyCode.Keypad5, Tiroir.Oeuf),
         };
 
         void Update()
@@ -583,6 +788,12 @@ namespace IdlePond.Jeu.UI
             if (racine == null || pause == null || accueil == null || reglages == null) return;
             // On écrit dans un champ (le code d'une partie) : le clavier est à lui.
             if (SaisieEnCours()) return;
+            if (preambule != null && preambule.Ouvert)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                    preambule.Fermer();
+                return;
+            }
             if (Input.GetKeyDown(KeyCode.Escape)) Reculer();
             if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
                 && Raccourcis.ContinuerPermis(reglages.Courants, accueil.Ouvert, dock.Actif != Tiroir.Aucun))
@@ -602,6 +813,9 @@ namespace IdlePond.Jeu.UI
 
         /// La pause ouverte, pour les tests.
         public bool PauseOuverte => pause != null && pause.Ouverte;
+
+        /// Le préambule ouvert, pour les tests.
+        public bool PreambuleOuvert => preambule != null && preambule.Ouvert;
 
         /* ─── Les réglages ─────────────────────────────────────────────────────────── */
 
@@ -690,6 +904,7 @@ namespace IdlePond.Jeu.UI
                     classeDeFormat = classe;
                     foreach (var autre in Adaptation.CLASSES_DE_FORMAT) racine.EnableInClassList(autre, autre == classe);
                     Echelonner(format);
+                    AppliquerLeVolet();
                 }
             }
             if (!(largeur > 0 && hauteur > 0)) return;
@@ -738,6 +953,8 @@ namespace IdlePond.Jeu.UI
         {
             if (racine == null) return;
             var actif = dock.Actif;
+            // Chaque tiroir s'ouvre à sa hauteur (choisie dans la session, sinon la sienne).
+            AppliquerLeVolet();
             // Le bilan d'absence ne reste pas derrière un tiroir : ouvrir un tiroir, c'est
             // reprendre (ticket #24).
             if (actif != Tiroir.Aucun) retour?.Fermer();
@@ -817,7 +1034,7 @@ namespace IdlePond.Jeu.UI
             {
                 case Tiroir.Toi: return (E.DOCK_TOI, E.SOUS_TITRE_TOI);
                 case Tiroir.Especes: return (E.DOCK_ESPECES, E.SOUS_TITRE_ESPECES);
-                case Tiroir.Debloquer: return (E.DEBLOQUER, E.SOUS_TITRE_DEBLOQUER);
+                case Tiroir.Debloquer: return (E.DOCK_EXPLORER, E.SOUS_TITRE_DEBLOQUER);
                 case Tiroir.Oeuf: return (E.DOCK_OEUF, E.SOUS_TITRE_OEUF);
                 case Tiroir.Journal: return (E.DOCK_JOURNAL, E.SOUS_TITRE_JOURNAL);
                 case Tiroir.Reglages: return (E.REGLAGES, E.SOUS_TITRE_REGLAGES);

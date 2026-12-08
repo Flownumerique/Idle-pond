@@ -57,6 +57,17 @@ namespace IdlePond.Tests
             Assert.That(Revelation.Montre(plusBas, Tiroir.Journal), Is.True);
         }
 
+        [Test, Description("navigation du 2026-12-08 : Explorer à la première descente, ou au premier bonus pertinent")]
+        public void Explorer_a_la_premiere_descente()
+        {
+            var etat = Neuve() with { Cycle = Neuve().Cycle with { ManaCourant = Decimal.Zero } };
+            Assert.That(Revelation.Montre(etat, Tiroir.Debloquer), Is.False);
+            var plusBas = etat with { Cycle = etat.Cycle with { PaliersOuverts = 2 } };
+            Assert.That(Revelation.Montre(plusBas, Tiroir.Debloquer), Is.True, "la première descente");
+            var bonus = etat with { Cycle = etat.Cycle with { ManaCourant = Economie.CoutDeBonus(etat, RegistreDesBonus.ParId("noue-vase")) } };
+            Assert.That(Revelation.Montre(bonus, Tiroir.Debloquer), Is.True, "une amélioration locale payable");
+        }
+
         [Test, Description("l'œuf et le Souffle à l'approche d'une renaissance, et pour toujours après la première")]
         public void L_oeuf_et_le_souffle_a_l_approche_de_la_renaissance()
         {

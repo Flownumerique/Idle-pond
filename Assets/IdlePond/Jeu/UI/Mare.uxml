@@ -66,5 +66,7 @@
         <ui:VisualElement name="accueil" />
         <!-- Le générique (2026-12-02) : à l'ouverture de « Franchir », par-dessus tout. -->
         <ui:VisualElement name="generique" />
+        <!-- Le préambule (2026-12-08) : le premier chapitre, une fois, à la première entrée. -->
+        <ui:VisualElement name="preambule" />
     </ui:VisualElement>
 </ui:UXML>

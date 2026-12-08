@@ -51,6 +51,34 @@ namespace IdlePond.Tests
             Assert.That(vues, Is.EqualTo(new[] { VueDeLaMare.Contemplation, VueDeLaMare.Minimaliste, VueDeLaMare.Normale }));
         }
 
+        static IdlePond.Noyau.EtatJeu AvecProfondeurs(int ouvertes)
+        {
+            var e = IdlePond.Noyau.Reducteur.EtatInitial(1);
+            return e with { Cycle = e.Cycle with { PaliersOuverts = ouvertes } };
+        }
+
+        [Test, Description("revue #66, navigation du 2026-12-08 : les cadrages se demandent dans une vue réduite, dès la première profondeur")]
+        public void Le_cadrage_se_demande_dans_une_vue_reduite()
+        {
+            var racine = new VisualElement();
+            var controle = new VuesDeLaMare(racine);
+            var cadrer = racine.Q<VisualElement>("cadrer-la-vue");
+            controle.Choisir(VueDeLaMare.Contemplation);
+            Assert.That(cadrer.style.display.value, Is.EqualTo(DisplayStyle.None), "sans état lu, rien");
+            controle.Rafraichir(AvecProfondeurs(1));
+            Assert.That(cadrer.style.display.value, Is.EqualTo(DisplayStyle.Flex), "la vue du héros dès la première profondeur");
+            controle.DemanderLeCadrage(true);
+            Assert.That(racine.ClassListContains(VuesDeLaMare.CLASSE_CADRAGE), Is.True);
+
+            controle.Choisir(VueDeLaMare.Normale);
+            Assert.That(controle.CadrageDemande, Is.False, "revenir en vue normale range le cadrage");
+            Assert.That(racine.ClassListContains(VuesDeLaMare.CLASSE_CADRAGE), Is.False);
+            Assert.That(cadrer.style.display.value, Is.EqualTo(DisplayStyle.None));
+
+            controle.DemanderLeCadrage(true);
+            Assert.That(controle.CadrageDemande, Is.False, "en vue normale, les gestes sont déjà là");
+        }
+
         [Test]
         public void La_partie_se_lance_en_vue_normale()
         {

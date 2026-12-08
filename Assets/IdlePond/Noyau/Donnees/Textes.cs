@@ -708,6 +708,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_REPRENDRE = "Reprendre";
             public const string RETOUR_VOIR_DETAIL = "Voir le détail";
             public const string RETOUR_MASQUER_DETAIL = "Masquer le détail";
+            /// Revue #66, §5 : ce qui a été consigné pendant l'absence se lit dans la Bibliothèque.
+            public const string RETOUR_VOIR_LA_BIBLIOTHEQUE = "Lire dans le Carnet";
             /* « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul. */
             public const string RETOUR_BOUGE = "Ce qui a bougé";
             /* Le journal qui raconte (2026-12-01). */
@@ -799,6 +801,8 @@ namespace IdlePond.Noyau.Donnees
             public const string GENERIQUE_TEXTE_3 = "Il n’a pas gagné un trône. Il a obtenu un aller-retour.";
             public const string GENERIQUE_MERCI = "Merci d’avoir joué.";
             public const string GENERIQUE_CONTINUER = "La mare continue";
+            /// Le préambule (2026-12-08) : son seul texte propre ; le reste est le premier chapitre.
+            public const string PREAMBULE_ENTRER = "Entrer dans la mare";
             public const string PLUS_DE_ROCHE = "Il n’y a plus de roche à ouvrir ici";
             /// La percée (2026-11-25) : le creux qui ouvre un nouveau lieu.
             public const string PERCER_VERS = "Percer vers {0}";
@@ -832,7 +836,7 @@ namespace IdlePond.Noyau.Donnees
             public const string BIBLIOTHEQUE_SAVOIR = "Ce qu’il sait";
             public const string BIBLIOTHEQUE_FAUNE = "Ce qui vit autour";
             /// Le sommaire de la Bibliothèque (ticket #39) : un rayon par accès, et le retour.
-            public const string BIBLIOTHEQUE_RETOUR = "‹ Bibliothèque";
+            public const string BIBLIOTHEQUE_RETOUR = "‹ Carnet";
             public const string RAYON_CHAPITRES_UN = "1 chapitre";
             public const string RAYON_CHAPITRES = "{0} chapitres";
             public const string RAYON_NOUVEAUX = "{0} · {1} à lire";
@@ -874,6 +878,10 @@ namespace IdlePond.Noyau.Donnees
             public const string EXPEDITIONS_OUVERTES = "Les tribus accueillies peuvent maintenant partir en expédition.";
             /// {0} : « la Noue », {1} : « 40 min ».
             public const string PARTIR_VERS = "Partir vers {0} · {1}";
+            /// Sous chaque départ (revue Expéditions §3, aperçu avant départ) : ce que la tribu
+            /// rapportera, à côté de ce qu'elle aurait produit en restant — sa production est
+            /// suspendue pendant le voyage. {0} : le mana promis, {1} : la production sur la durée.
+            public const string APERCU_DU_DEPART = "{0} au retour, au lieu de {1} en restant";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
             public const string UNE_TRIBU_EN_VOYAGE = "{0} est en voyage : une seule tribu part à la fois.";
             /// Le voyage en cours, sur la mare (ticket #43) : « Vairon › le Gour · 3 min ».
@@ -936,7 +944,7 @@ namespace IdlePond.Noyau.Donnees
 
             /* — L’onglet Débloquer : lieux, bonus de lieu, techniques (spec du 2026-10-10) */
             public const string DEBLOQUER = "Débloquer";
-            public const string SOUS_TITRE_DEBLOQUER = "Ce que tu peux encore ouvrir, ici et partout";
+            public const string SOUS_TITRE_DEBLOQUER = "La carte, les lieux ouverts, et ce que tu peux encore y ouvrir";
             public const string ONGLET_LIEUX = "Lieux";
             public const string ONGLET_BONUS_DE_LIEU = "Bonus de lieu";
             public const string ONGLET_TECHNIQUES = "Techniques";
@@ -977,9 +985,13 @@ namespace IdlePond.Noyau.Donnees
             public const string EN_VOYAGE_NE_CAPTE_RIEN = "en voyage, elle ne capte rien";
 
             /* — Le dock : un mot sous chaque icône, qui tient sous le pouce ————————— */
-            public const string DOCK_TOI = "Toi";
-            public const string DOCK_ESPECES = "Espèces";
-            public const string DOCK_JOURNAL = "Bibliothèque";
+            /* Codex v1.6 (2026-12-08) : les libellés de navigation validés. Les identifiants
+               internes (Tiroir.Toi, Especes, Journal, Debloquer, Pause) ne changent pas. */
+            public const string DOCK_TOI = "Héros";
+            public const string DOCK_ESPECES = "Tribus";
+            public const string DOCK_EXPLORER = "Explorer";
+            public const string EXPLORER_LA_CARTE = "Voir la carte des profondeurs";
+            public const string DOCK_JOURNAL = "Carnet";
             public const string DOCK_OEUF = "L’œuf";
 
             /* — Ce qu'un tiroir dit sous son titre ————————————————————————————————— */
@@ -992,7 +1004,6 @@ namespace IdlePond.Noyau.Donnees
             public const string ACCUEIL_SOUS_TITRE = "Une mare, un poisson, et tout le temps du monde";
             public const string COMMENCER = "Commencer";
             public const string CONTINUER = "Continuer";
-            public const string NOUVELLE_PARTIE = "Nouvelle partie";
             public const string QUITTER = "Quitter";
             public const string ACCUEIL_MANA = "{0} de mana";
             public const string ACCUEIL_ABSENT = "absent {0}";
@@ -1035,10 +1046,6 @@ namespace IdlePond.Noyau.Donnees
             /* — Le tiroir des réglages (spec du 2026-10-08) ———————————————————————— */
             public const string REGLAGES = "Réglages";
             public const string SOUS_TITRE_REGLAGES = "Le son, l’écran, et ce qui t’aide à jouer";
-            public const string ONGLET_SON = "Son";
-            public const string ONGLET_AFFICHAGE = "Affichage";
-            public const string ONGLET_JEU = "Jeu";
-            public const string ONGLET_ACCESSIBILITE = "Accessibilité";
             public const string OUI = "Oui";
             public const string NON = "Non";
             public const string POURCENT_DU_REGLAGE = "{0} %";
@@ -1070,9 +1077,18 @@ namespace IdlePond.Noyau.Donnees
             public const string EMPORTER_DETAIL = "Un code qui contient toute ta partie. Garde-le, ou colle-le sur un autre appareil.";
             public const string COPIER_LE_CODE = "Copier le code";
             public const string CODE_COPIE = "Copié.";
+            /// #50 : le presse-papiers n'a pas confirmé — le code est là, à sélectionner.
+            public const string CODE_A_SELECTIONNER = "Le code est ci-dessous : sélectionne-le pour le copier.";
+            /// #48 : le commit complet, sélectionnable, pour un signalement.
+            public const string A_PROPOS_COMMIT = "Commit complet";
             public const string REPRENDRE_UN_CODE = "Reprendre une partie";
             public const string REPRENDRE_DETAIL = "Colle un code ici. Il remplace ta partie ; une copie de celle-ci est gardée à côté de la sauvegarde.";
-            public const string REPRENDRE_CE_CODE = "Reprendre ce code";
+            public const string REPRENDRE_CE_CODE = "Remplacer ma partie";
+            /// #50, revue #66 : le code se lit d'abord, sans rien écrire.
+            public const string LIRE_CE_CODE = "Lire ce code";
+            public const string CODE_CONTIENT = "Ce code contient";
+            public const string CODE_AVANT_DE_REMPLACER = "Ta partie actuelle sera remplacée. Pour pouvoir y revenir ailleurs, copie d’abord son code (Emporter ta partie, juste au-dessus).";
+            public const string ANNULER = "Annuler";
             public const string ENVOYER_LE_RELEVE = "Envoyer le relevé";
             public const string ENVOYER_DETAIL = "Pour mesurer la partie : envoie au PC ce que le jeu a noté.";
             public const string ENVOI_EN_COURS = "Envoi…";
@@ -1086,15 +1102,56 @@ namespace IdlePond.Noyau.Donnees
             public const string PARTIE_REPRISE_DU_CODE = "La partie reprend du code collé.";
             public const string PARTIE_REPRISE_DU_SECOURS = "Ta sauvegarde ne se lisait plus : la partie reprend de sa dernière copie.";
             public const string RETABLIR_LES_REGLAGES = "Rétablir les réglages";
+            /// Revue #66, §4 et §7 : une aide courte, consultable sans rien rejouer. Les premiers
+            /// gestes seulement, rien de ce que la mare n'a pas encore montré.
+            public const string AIDE_COURTE = "Aide courte";
+            public const string AIDE_TOUCHER = "Touche l’eau : chaque toucher donne du mana.";
+            public const string AIDE_COMPAGNONS = "Les espèces que tu accueilles produisent du mana seules, même quand tu es loin.";
+            public const string AIDE_CREUSER = "Quand le mana suffit, creuser ouvre le fond de la mare.";
+            public const string AIDE_MENU = "La roue ouvre le menu : les réglages, et d’autres façons de regarder la mare.";
+            public const string RETABLIR_DETAIL = "Le son, l’écran et l’aide reviennent à leurs valeurs d’origine. Ta partie n’est pas touchée.";
+
+            /* — Les six catégories des réglages (revue Accueil et réglages, #66) ———————— */
+            public const string CATEGORIE_SON = "Son et vibrations";
+            public const string CATEGORIE_SON_DETAIL = "Volumes, silence, vibrations";
+            public const string CATEGORIE_AFFICHAGE = "Affichage et performances";
+            public const string CATEGORIE_AFFICHAGE_DETAIL = "Format de l’écran, images par seconde, énergie";
+            public const string CATEGORIE_EXPERIENCE = "Expérience de jeu";
+            public const string CATEGORIE_EXPERIENCE_DETAIL = "Grands nombres, annonces, indications, confirmations";
+            public const string CATEGORIE_ACCESSIBILITE = "Accessibilité";
+            public const string CATEGORIE_ACCESSIBILITE_DETAIL = "Taille de l’interface, contraste, mouvement";
+            public const string CATEGORIE_SAUVEGARDE = "Sauvegarde et données";
+            public const string CATEGORIE_SAUVEGARDE_DETAIL = "État de la sauvegarde, code de partie, nouvelle partie";
+            public const string CATEGORIE_A_PROPOS = "À propos";
+            public const string CATEGORIE_A_PROPOS_DETAIL = "Version du jeu, relevé pour le diagnostic";
+            public const string REGLAGES_RETOUR = "‹ Tous les réglages";
+            /// L'aperçu de l'accessibilité : des valeurs d'exemple, dites comme telles.
+            public const string APERCU_ACCESSIBILITE = "Aperçu, avec des valeurs d’exemple";
+            public const string APERCU_TEXTE = "Un texte de l’interface, à cette taille et à ce contraste.";
+            /// Ticket #50 : sauvegarder sur demande, et ce que « sur cet appareil » veut dire.
+            public const string SAUVEGARDER_MAINTENANT = "Sauvegarder maintenant";
+            public const string SAUVEGARDE_EN_COURS_BOUTON = "Sauvegarde…";
+            public const string SAUVEGARDE_STOCKAGE = "Ta partie est gardée sur cet appareil, dans ce jeu ou ce navigateur. Effacer les données du site ou de l’application l’efface aussi : emporte son code pour la garder ailleurs.";
+            public const string RECOMMENCER = "Recommencer";
+            public const string EFFACER_AVANT = "Avant d’effacer, copie le code de ta partie si tu veux pouvoir la reprendre : la copie gardée à côté reste sur cet appareil.";
+            public const string ENVOYER_CONTENU = "Le relevé contient ta partie et ce que le jeu a noté pendant tes séances. Il ne part que quand tu touches ce bouton.";
+            /// L'accueil (#66) : la gestion de la partie, à l'écart du bouton principal.
+            public const string ACCUEIL_GERER_LA_PARTIE = "Sauvegarde et données";
+            public const string ACCUEIL_ILLISIBLE = "Ta sauvegarde n’a pas pu être lue. Elle est mise de côté, intacte : rien n’a été effacé. Tu peux reprendre une partie par son code dans Sauvegarde et données.";
+            /// Le menu (#66) : l'état d'un réglage rapide se lit, pas seulement sa couleur.
+            public const string BASCULE_ETAT = "{0} : {1}";
 
             /* — Le menu pause et ses réglages (2026-12-01) ——————————————————————————— */
-            public const string PAUSE = "Pause";
+            public const string PAUSE = "Menu";
             public const string PAUSE_SOUS_TITRE = "La mare continue de vivre pendant ce temps.";
             public const string REPRENDRE = "Reprendre";
             /// Les vues de la mare (ticket #46), depuis la pause.
             public const string CONTEMPLER_LA_MARE = "Contempler la mare";
             public const string AFFICHAGE_MINIMAL = "Affichage minimal";
             public const string REVENIR_A_LA_MARE = "Revenir";
+            /// Revue #66 : les gestes de cadrage, à la demande, dans les vues réduites.
+            public const string CADRER_LA_VUE = "Cadrer";
+            public const string CADRER_FINI = "Masquer le cadrage";
             public const string ECRAN_D_ACCUEIL = "Écran d’accueil";
             public const string REGLAGES_RAPIDES = "En un geste";
             public const string SON_COUPE = "Son coupé";
@@ -1108,7 +1165,7 @@ namespace IdlePond.Noyau.Donnees
             public const string CONFIRMER_LA_RENAISSANCE_DETAIL = "Sans, un seul toucher suffit pour renaître.";
             public const string RACCOURCIS_CLAVIER = "Raccourcis clavier";
             public const string RACCOURCIS_DETAIL = "Échap répond toujours : il ouvre la pause et referme ce qui est ouvert.";
-            public const string RACCOURCI_PAUSE = "Pause, ou fermer";
+            public const string RACCOURCI_PAUSE = "Menu, ou fermer";
             public const string RACCOURCI_CREUSER = "Creuser plus bas";
             public const string TOUCHE_ECHAP = "Échap";
             public const string TOUCHE_ESPACE = "Espace";
@@ -1141,6 +1198,10 @@ namespace IdlePond.Noyau.Donnees
             public const string VIES_SANS_RELEVE = "{0} vies plus anciennes n’ont pas laissé de relevé.";
             public const string VIES_NON_MONTREES = "Et {0} vies plus anciennes, gardées mais non montrées ici.";
             public const string EXPLICATIONS_TOTAL = "= {0}";
+            /// Ticket #47 (revue Alevin) : le multiplicateur global du héros et la production effective.
+            public const string EXPLICATIONS_TOTAL_PAR_SECONDE = "= {0} par seconde, tribus et eau comprises";
+            public const string EXPLICATIONS_HEROS_MULTIPLIE = "Le héros ne produit rien lui-même : son niveau multiplie tout ce que captent les tribus et l’eau.";
+            public const string EXPLICATIONS_SATUREE = "Capacité pleine : ce qui arrive en plus se perd dans l’eau, jusqu’à ce que tu dépenses.";
             public const string TERME_CONTENANCE_GARDEE = "contenance_gardee";
             public const string TERME_ACQUIS_DE_SEJOUR = "acquis_de_sejour";
             public const string SOURCE_RENAISSANCES = "fixée à ta dernière renaissance";
@@ -1207,8 +1268,20 @@ namespace IdlePond.Noyau.Donnees
             public const string VISITE_PLUS_BAS = "Redescendre";
             public const string VISITE_AU_FOND = "Revenir au fond";
             public const string VISITE_ICI = "On regarde à {0}";
-            public const string VUE_D_ENSEMBLE = "Vue d’ensemble";
-            public const string VUE_DE_PRES = "Revenir de près";
+            public const string VUE_D_ENSEMBLE = "Ensemble";
+            /// Navigation du 2026-12-08 : les trois cadrages.
+            public const string CADRAGE_HEROS = "De près";
+
+            // Le volet de gestion (navigation du 2026-12-08, #26) : trois hauteurs au téléphone,
+            // trois largeurs en paysage ; épinglé et replié au PC. Ces libellés s'affichent en
+            // bulle et se lisent aux lecteurs d'écran ; les boutons portent un pictogramme.
+            public const string VOLET_AGRANDIR = "Agrandir le panneau";
+            public const string VOLET_REDUIRE = "Réduire le panneau";
+            public const string VOLET_EPINGLER = "Épingler le panneau";
+            public const string VOLET_DESEPINGLER = "Ne plus épingler";
+            public const string VOLET_REPLIER = "Replier le panneau";
+            public const string VOLET_DEPLIER = "Déplier le panneau";
+            public const string CADRAGE_LIEU = "Le lieu";
             public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
             /* Ticket #41 : la carte des profondeurs découvertes. */
             public const string CARTE_DES_PROFONDEURS = "Carte des profondeurs";
