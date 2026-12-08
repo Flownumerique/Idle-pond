@@ -40,3 +40,22 @@ Ne pas copier ou importer d'assets tiers sans licence. Les captures officielles 
 - Retour : durée et gain, événements effectivement survenus, reprise immédiate, détails repliables.
 - Environnement : trois stades illustratifs à profondeur identique, trois cadrages (rapproché / lieu / ensemble), sélection d'habitat, comparaison visuelle avant/après et effet économique réel.
 - Achat : prix, bénéfice, progression de disponibilité, cause de blocage, temps estimé si calculable. Les valeurs illustratives ne sont pas des constantes.
+
+## Complément fantasy — revue Espèces (2026-12-08)
+[Spécification de revue](../../../UI-UX-V2-ESPECES.md) · [Planche Espèces fantasy](especes-fantasy.svg).
+
+Les inspirations naturelles sont un point de départ uniquement : silhouettes reconnaissables, morphologie dérivée, magie du lieu, peuples et constructions propres. Requêtes de références, pas d'assets importés.
+
+| Sujet | Requête de recherche | Intention |
+|---|---|---|
+| Coryphée | fantasy pixel art magical freshwater minnow green gold glowing leaf tail red belly fish concept art | Queue en feuille, ventre rouge, nage collective de la Sève. |
+| Doyenne | fantasy magical loach fish bronze turquoise runes underwater oracle creature concept art pixel art | Barbillons, runes et présages. |
+| Capitaine | fantasy freshwater stickleback fish red crystal spines bronze scales magical underwater nest fortress concept art | Épines de verre et nid-forteresse évolutif. |
+| Mère pèlerine | fantasy mystical lilac lamprey aquatic creature glowing cold blue runes underwater concept art | Ventouse runique et filaments. |
+| Habitat de tribu | fantasy underwater miniature fortress woven aquatic plants roots red crystal spines magical fish civilization concept art pixel art | Installation, construction, établissement, épanouissement ; selon seuils réels. |
+| Carnet | fantasy naturalist illustrated magical freshwater fish bestiary field journal | Portrait de représentant, histoire et affinité du lieu. |
+| Mythologie | epic fantasy underwater ancient submerged temple glowing runes freshwater magical ruins environment concept art | Références d'ambiance uniquement ; aucun temple nouveau ni révélation anticipée. |
+| Divinité | fantasy colossal ancient catfish deity underwater shrine mysterious aquatic god concept art | Inspiration lointaine pour le panthéon existant, non contenu disponible dès le début. |
+| Esprits | mystical underwater nature spirit green golden light aquatic fantasy illustration | Ambiance, ne pas introduire l'esprit du Sel avant l'acte VIII. |
+
+La palette et les manifestations exactes suivent le Codex et la Bible du monde. Les références externes ne constituent pas une autorisation de copier des œuvres ni d'ajouter de nouveaux pouvoirs.
