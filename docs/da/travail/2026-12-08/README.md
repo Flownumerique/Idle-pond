@@ -44,3 +44,21 @@ Le script n'ouvre les `.aseprite` qu'en lecture (empreintes vérifiées avant et
 
 Ensuite seulement : export PNG sous `Assets/IdlePond/Art/`, couleurs dans `RegistreDArt`,
 `GabaritsTests`, captures et recette WebGL, dans une PR d'intégration distincte.
+
+## Dérivations à l'échelle (rôles validés en provisoire le 2026-12-08)
+
+L'auteur a validé en provisoire les droits et les rôles proposés, en demandant de modifier les
+sprites. `python -I outils/da/derives.py` écrit dans [derives/](derives/) les dérivations,
+redessinées au pixel, et leur planche de contrôle.
+
+| Dérivation | Cadre | Ce qui est repris | Ce qui change | État |
+|---|---|---|---|---|
+| [grenouille-doree-i0/i1](derives/planche-grenouille-doree.png) | 14×8, celui de la grenouille-chantre | Robe jaune, ombre orangée, contour orange, taches noires du dos | La silhouette est celle de la grenouille-chantre en place (yeux sur le dessus, deux images, la gorge qui se gonfle au chant) : un premier essai de profil, comme la source, ne se lisait plus à 14 px. Les taches passent au noir commun de la faune (#121C1A). | À valider sur la planche. |
+
+Le brochet, la tortue et les créatures marines restent en planches : la Cour des Brochets et les
+Carapaces ne se montrent pas encore (pas avant l'acte VIII pour les Carapaces), et les espèces
+marines n'ont ni habitat ni rôle arrêtés.
+
+Une fois la planche validée : déposer les deux images sous `Assets/IdlePond/Art/Faune/`, ajouter
+les cinq couleurs à `RegistreDArt.FAUNE_DESSINEE`, et décider où la variante paraît (une
+grenouille dorée parmi le chœur, par exemple) — un choix de rendu seul, sans bonus ni règle.
