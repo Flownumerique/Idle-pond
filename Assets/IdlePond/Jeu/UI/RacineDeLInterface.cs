@@ -279,7 +279,17 @@ namespace IdlePond.Jeu.UI
                 new MenuDesReglages.Transfert
                 {
                     Exporter = () => partie.Exporter(),
-                    Copier = code => GUIUtility.systemCopyBuffer = code,
+                    Copier = code =>
+                    {
+                        // Relire, c'est la seule confirmation dont on dispose : dans un navigateur,
+                        // Unity ne joint pas toujours le vrai presse-papiers.
+                        try
+                        {
+                            GUIUtility.systemCopyBuffer = code;
+                            return Application.platform != RuntimePlatform.WebGLPlayer && GUIUtility.systemCopyBuffer == code;
+                        }
+                        catch (Exception) { return false; }
+                    },
                     Importer = ImporterLaPartie,
                     EnvoyerLeReleve = EnvoyerLeReleve,
                     SauvegarderMaintenant = Boucle.SauvegarderMaintenant,

@@ -64,7 +64,8 @@ namespace IdlePond.Jeu.UI
         public sealed class Transfert
         {
             public Func<string> Exporter;
-            public Action<string> Copier;
+            /// Pose le code dans le presse-papiers ; vrai seulement si on a pu le relire (#50).
+            public Func<string, bool> Copier;
             public Func<string, string> Importer;
             /// Envoyer le relevé (télémétrie, 2026-12-02) : reçoit le rappel qui pose le texte final.
             public Action<Action<string>> EnvoyerLeReleve;
@@ -285,7 +286,16 @@ namespace IdlePond.Jeu.UI
         void ConstruireLAPropos(VisualElement page, Transfert transfert)
         {
             var aPropos = Ligne(page, E.A_PROPOS, null);
-            aPropos.Add(Elements.Texte("chiffre doux sm reglages-detail", Format.Identite(IdentiteDuBuild.DuJeu()), "a-propos-version"));
+            var identite = IdentiteDuBuild.DuJeu();
+            aPropos.Add(Elements.Texte("chiffre doux sm reglages-detail", Format.Identite(identite), "a-propos-version"));
+            // #48 : le SHA complet, dans un champ où il se sélectionne (le presse-papiers n'est pas sûr partout).
+            if (identite.Connue)
+            {
+                aPropos.Add(Elements.Texte("doux sm reglages-detail", E.A_PROPOS_COMMIT));
+                var commit = new TextField { name = "a-propos-commit", isReadOnly = true, value = identite.commit };
+                commit.AddToClassList("code-champ");
+                aPropos.Add(commit);
+            }
             if (transfert?.EnvoyerLeReleve != null) ConstruireLEnvoi(page, transfert.EnvoyerLeReleve);
         }
 
@@ -312,8 +322,8 @@ namespace IdlePond.Jeu.UI
                 var texte = transfert.Exporter();
                 code.value = texte;
                 Elements.Montrer(code, true);
-                transfert.Copier(texte);
-                Elements.Poser(libelle, E.CODE_COPIE);
+                // « Copié. » seulement si le presse-papiers l'a confirmé ; sinon, le champ suffit.
+                Elements.Poser(libelle, transfert.Copier(texte) ? E.CODE_COPIE : E.CODE_A_SELECTIONNER);
                 minuterie?.Pause();
                 minuterie = copier.schedule.Execute(() => Elements.Poser(libelle, E.COPIER_LE_CODE)).StartingIn(DUREE_DU_COPIE_MS);
             }));

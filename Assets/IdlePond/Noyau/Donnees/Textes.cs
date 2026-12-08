@@ -1065,6 +1065,10 @@ namespace IdlePond.Noyau.Donnees
             public const string EMPORTER_DETAIL = "Un code qui contient toute ta partie. Garde-le, ou colle-le sur un autre appareil.";
             public const string COPIER_LE_CODE = "Copier le code";
             public const string CODE_COPIE = "Copié.";
+            /// #50 : le presse-papiers n'a pas confirmé — le code est là, à sélectionner.
+            public const string CODE_A_SELECTIONNER = "Le code est ci-dessous : sélectionne-le pour le copier.";
+            /// #48 : le commit complet, sélectionnable, pour un signalement.
+            public const string A_PROPOS_COMMIT = "Commit complet";
             public const string REPRENDRE_UN_CODE = "Reprendre une partie";
             public const string REPRENDRE_DETAIL = "Colle un code ici. Il remplace ta partie ; une copie de celle-ci est gardée à côté de la sauvegarde.";
             public const string REPRENDRE_CE_CODE = "Reprendre ce code";
