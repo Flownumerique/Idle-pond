@@ -75,10 +75,10 @@ namespace IdlePond.TestsDeJeu
         {
             yield return OuvrirLeJournal(LaNoue());
 
-            var niches = arbre.Query(className: "niche").ToList();
-            Assert.That(niches.Count, Is.EqualTo(Noyau.Donnees.Reliques.Toutes.Count), "trois par lieu livré");
+            var niches = arbre.Query(className: "niche").ToList().Where(Visible).ToList();
+            Assert.That(niches.Count, Is.EqualTo(Noyau.Donnees.Reliques.DuLieu("noue").Count), "seules les niches des lieux atteints");
             Assert.That(niches.All(n => n.ClassListContains("manquante") && !n.ClassListContains("trouvee")), Is.True);
-            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo("0 / " + Noyau.Donnees.Reliques.Toutes.Count));
+            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo(E.VITRINE_TROUVEES_AUCUNE), "pas de total");
             Assert.That(Visible(arbre.Q("vitrine-fiche")), Is.False);
         }
 
@@ -91,7 +91,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(niche.ClassListContains("trouvee"), Is.True);
             Assert.That(niche.ClassListContains("manquante"), Is.False);
             Assert.That(arbre.Q("niche-relique-noue-2").ClassListContains("manquante"), Is.True);
-            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo("1 / " + Noyau.Donnees.Reliques.Toutes.Count));
+            Assert.That(arbre.Q<Label>("vitrine-compte").text, Is.EqualTo(E.VITRINE_TROUVEES_UNE));
         }
 
         [UnityTest]
@@ -147,20 +147,32 @@ namespace IdlePond.TestsDeJeu
             Assert.That(texte, Does.Not.Contain(Format.Remplir(E.RELIQUE_A_RAPPORTER, Format.NomDeLAssise(assise))));
         }
 
-        [UnityTest]
+        [UnityTest, Description("revue Carnet : un lieu jamais atteint n'a pas de rangée dans la vitrine")]
         public IEnumerator Un_lieu_non_atteint_garde_son_secret()
         {
             yield return OuvrirLeJournal(LaNoue());
+            var gour = Reliques.ParId("relique-gour-1").Assise;
+            Assert.That(Visible(arbre.Q("niche-relique-gour-1")), Is.False, "ni niche");
+            Assert.That(Visible(arbre.Q("vitrine-groupe-" + gour)), Is.False, "ni rangée");
+        }
 
-            var gour = arbre.Q("niche-relique-gour-1");
-            yield return Amener(gour);
-            yield return Doigt.Toucher(gour);
+        [UnityTest, Description("revue Carnet : trouvée n'est pas tenue ; seule la relique tenue agit")]
+        public IEnumerator Trouvee_et_tenue_se_distinguent()
+        {
+            var noue = LaNoue("relique-noue-1", "relique-noue-2");
+            yield return OuvrirLeJournal(noue with { Cycle = noue.Cycle with { Reliques = new[] { "relique-noue-1" } } });
+            Assert.That(arbre.Q("niche-relique-noue-1").ClassListContains("tenue"), Is.True);
+            Assert.That(arbre.Q("niche-relique-noue-2").ClassListContains("tenue"), Is.False);
+            var deux = arbre.Q("niche-relique-noue-2");
+            yield return Amener(deux);
+            yield return Doigt.Toucher(deux);
             yield return null;
-            var texte = TexteDe(arbre.Q("vitrine-fiche"));
-            Assert.That(arbre.Q<Label>("vitrine-lieu-" + Reliques.ParId("relique-gour-1").Assise).text, Is.EqualTo(E.INCONNU));
-            Assert.That(texte, Does.Contain(E.RELIQUE_LIEU_INCONNU));
-            foreach (var espece in Reliques.ParId("relique-gour-1").Tribus)
-                Assert.That(texte, Does.Not.Contain(Format.NomDeLEspece(espece)));
+            Assert.That(TexteDe(arbre.Q("vitrine-fiche")), Does.Contain(E.RELIQUE_PAS_TENUE));
+            var un = arbre.Q("niche-relique-noue-1");
+            yield return Amener(un);
+            yield return Doigt.Toucher(un);
+            yield return null;
+            Assert.That(TexteDe(arbre.Q("vitrine-fiche")), Does.Contain(E.RELIQUE_TENUE));
         }
 
         [UnityTest]

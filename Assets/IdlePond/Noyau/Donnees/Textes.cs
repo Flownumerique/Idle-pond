@@ -696,6 +696,11 @@ namespace IdlePond.Noyau.Donnees
             /// sonnerait faux. {1} est « de la Noue » ou « du Gour » (`Format.DuLieu`).
             public const string RETOUR_D_EXPEDITION = "{0} rentre {1}.";
             public const string RETOUR_D_EXPEDITION_AVEC = "{0} rentre {1} avec {2}.";
+            /// Revue Expéditions : ce que le retour a vraiment donné.
+            public const string RETOUR_RELIQUE_PREMIERE = "Une première.";
+            public const string RETOUR_RELIQUE_RETROUVEE = "Retrouvée.";
+            public const string RETOUR_MANA_CREDITE = "+{0} mana.";
+            public const string RETOUR_MANA_DEBORDE = "{0} n’ont pas tenu dans ta contenance et retournent à l’eau.";
             public const string RELIQUE_D_EXPLOIT = "{0} te revient.";
             public const string RETOUR_UN_SUCCES = "Une chose consignée au journal.";
             /// Le bilan d'absence (ticket #24, 2026-12-07) : un bouton pour reprendre, et le
@@ -712,6 +717,11 @@ namespace IdlePond.Noyau.Donnees
             /// Un chapitre pas encore lu, dans la Bibliothèque (ticket #25, 2026-12-07).
             public const string JOURNAL_NOUVEAU = "nouveau";
             public const string JOURNAL_VIDE = "Rien encore.";
+            /// Revue Carnet : le sommaire chronologique et le lecteur.
+            public const string JOURNAL_DERNIER = "Le dernier chapitre";
+            public const string JOURNAL_TOUS_LES_CHAPITRES = "‹ Tous les chapitres";
+            public const string JOURNAL_PRECEDENT = "‹ Précédent";
+            public const string JOURNAL_SUIVANT = "Suivant ›";
             public const string RETOUR_UN_CREUX = "Le peuple a creusé un creux de plus.";
             public const string RETOUR_CREUX = "Le peuple a creusé {0} creux de plus.";
             public const string RETOUR_RALLIES = "Ralliés sans toi : {0}.";
@@ -845,6 +855,13 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUE_A_RAPPORTER = "Une expédition vers {0} peut la rapporter.";
             /// La vitrine : le compte des reliques trouvées, et ce que dit la fiche d'une relique manquante.
             public const string VITRINE_COMPTE = "{0} / {1}";
+            /// Revue Carnet : la vitrine compte ce qui est trouvé, sans total qui trahirait le reste.
+            public const string VITRINE_TROUVEES_AUCUNE = "aucune trouvée";
+            public const string VITRINE_TROUVEES_UNE = "1 trouvée";
+            public const string VITRINE_TROUVEES = "{0} trouvées";
+            public const string RELIQUE_TENUE = "Tenue dans cette vie : son effet agit.";
+            public const string RELIQUE_PAS_TENUE = "Trouvée, mais pas tenue dans cette vie : son effet n’agit pas.";
+            public const string RELIQUE_TRIBU_INCONNUE = "une tribu pas encore rencontrée";
             public const string RELIQUE_TRIBUS = "Peut la rapporter : {0}.";
             /// Avant les expéditions : la relique d'un lieu atteint dort quelque part, sans plus.
             public const string RELIQUE_ENCORE_CACHEE = "Elle dort quelque part au fond {0}.";

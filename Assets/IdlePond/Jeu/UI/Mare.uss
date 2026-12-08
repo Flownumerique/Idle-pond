@@ -2193,6 +2193,11 @@
     border-color: var(--couleur-souffle);
 }
 
+/* Revue Carnet : tenue dans cette vie (son effet agit) — un trait plus épais que la simple découverte. */
+.niche.tenue {
+    border-width: 4px;
+}
+
 .vitrine-fiche {
     margin-top: 4px;
 }
@@ -2646,4 +2651,38 @@
 .apercu-de-tout-boutons > .bouton {
     flex-grow: 1;
     margin-right: 8px;
+}
+
+/* Revue Carnet : le sommaire chronologique du récit et son lecteur. */
+.journal-dernier {
+    margin-bottom: 16px;
+}
+
+.journal-dernier-titre {
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.journal-acte-tete {
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+.journal-lecteur {
+    padding: 24px 30px;
+}
+
+.journal-retour {
+    align-self: flex-start;
+    margin-bottom: 14px;
+}
+
+.journal-lecteur-texte {
+    margin-top: 14px;
+    white-space: normal;
+    max-width: 680px;
+}
+
+.journal-navigation {
+    margin-top: 20px;
 }

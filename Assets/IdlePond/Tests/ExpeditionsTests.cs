@@ -227,6 +227,33 @@ namespace IdlePond.Tests
             Assert.AreEqual(0, apres.Sub(avant).Abs().Div(avant).ToNumber(), 1e-9);
         }
 
+        [Test, Description("revue Expéditions : le retour dit le crédit réel et le débordement, mesurés à l'arrivée")]
+        public void Le_retour_dit_ce_qui_est_credite_et_ce_qui_deborde()
+        {
+            var presque = Reducteur.Tick(Partie(), 7199);
+            var retour = Reducteur.TickDetaille(presque, 1).Retours[0];
+            Assert.AreEqual(retour.Mana.ToString(), retour.Credite.ToString(), "place libre : tout est crédité");
+            Assert.IsFalse(retour.Expire.Gt(0));
+
+            var pleine = Reducteur.Tick(Reducteur.PartirEnExpedition(EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer(12345, "1e5")), "epinoche", Gour), 7199);
+            var plein = Reducteur.TickDetaille(pleine, 1).Retours[0];
+            Assert.IsFalse(plein.Credite.Gt(0), "jauge pleine : rien n'entre");
+            Assert.AreEqual(plein.Mana.ToString(), plein.Expire.ToString(), "tout retourne à l'eau");
+        }
+
+        [Test, Description("revue Expéditions : une relique déjà découverte se dit retrouvée")]
+        public void Une_relique_deja_decouverte_n_est_pas_une_premiere()
+        {
+            var depart = AvecGraine(Partie(), true);
+            var premier = Reducteur.TickDetaille(depart, 8000).Retours[0];
+            Assert.IsNotNull(premier.Relique);
+            Assert.IsTrue(premier.PremiereDecouverte);
+            var connue = depart with { Permanent = depart.Permanent with { ReliquesTrouvees = new[] { premier.Relique } } };
+            var encore = Reducteur.TickDetaille(connue, 8000).Retours[0];
+            Assert.AreEqual(premier.Relique, encore.Relique);
+            Assert.IsFalse(encore.PremiereDecouverte);
+        }
+
         [Test]
         public void Le_tirage_est_reproductible()
         {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using IdlePond.Noyau.Donnees;
+using Decimal = IdlePond.Noyau.Decimal;
 using UnityEngine.UIElements;
 
 namespace IdlePond.Jeu.UI
@@ -148,7 +149,10 @@ namespace IdlePond.Jeu.UI
             if (id.StartsWith(Partie.ANNONCE_D_EXPEDITION))
             {
                 var morceaux = id.Substring(Partie.ANNONCE_D_EXPEDITION.Length).Split('|');
-                return Format.RetourDExpedition(morceaux[0], morceaux.Length > 1 ? morceaux[1] : null, morceaux.Length > 2 ? morceaux[2] : null);
+                var relique = morceaux.Length > 2 ? morceaux[2] : null;
+                if (morceaux.Length < 6) return Format.RetourDExpedition(morceaux[0], morceaux.Length > 1 ? morceaux[1] : null, relique);
+                return Format.RetourDExpedition(morceaux[0], morceaux[1], relique,
+                    Decimal.Parse(morceaux[3]), Decimal.Parse(morceaux[4]), morceaux[5] == "1");
             }
             if (id.StartsWith(Partie.ANNONCE_D_EXPLOIT)) return Format.ReliqueDExploit(id.Substring(Partie.ANNONCE_D_EXPLOIT.Length));
             return Textes.DuSucces(id).Rapport;

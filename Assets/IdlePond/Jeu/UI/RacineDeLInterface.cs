@@ -258,6 +258,7 @@ namespace IdlePond.Jeu.UI
                 });
             // Un autre rayon se lit depuis son début.
             succes.SurRayon = _ => { if (defilement != null) defilement.scrollOffset = Vector2.zero; };
+            succes.Recit.SurLecture = () => { if (defilement != null) defilement.scrollOffset = Vector2.zero; };
             ameliorations = new AmeliorationsDeRenaissance(racine.Q<VisualElement>("ameliorations"), id => p.AcheterUneAmelioration(id), () => p.ToutAmeliorer());
             // Ticket #58 : préparer la renaissance d'un côté, dépenser le Souffle de l'autre.
             pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
@@ -398,18 +399,18 @@ namespace IdlePond.Jeu.UI
         /// Le rayon de la Bibliothèque ouvert (pour les tests et les captures).
         public RayonDeLaBibliotheque RayonOuvert => succes?.Rayon ?? RayonDeLaBibliotheque.Sommaire;
 
+        /// Revue Carnet : l'annonce d'un chapitre (#25) ouvre CE chapitre dans le lecteur.
         void OuvrirLeChapitre(string chapitre)
         {
             if (dock == null) return;
-            succes?.Ouvrir(RayonDeLaBibliotheque.Recit);
+            if (partie != null) succes?.Rafraichir(partie.Etat);
+            succes?.LireLeChapitre(chapitre);
+            if (dock.Actif != Tiroir.Journal) defilements.ParUnLien();
             dock.Choisir(Tiroir.Journal);
-            // Une fois le tiroir posé : la carte a sa place, on peut y descendre.
-            defilement.schedule.Execute(() =>
-            {
-                var carte = defilement.Q<VisualElement>("chapitre-" + chapitre);
-                if (carte != null && dock.Actif == Tiroir.Journal) defilement.ScrollTo(carte);
-            }).StartingIn(320);
         }
+
+        /// Le chapitre ouvert dans le lecteur de la Bibliothèque (pour les tests).
+        public string ChapitreEnLecture => succes?.ChapitreEnLecture;
 
         void SurSucces(System.Collections.Generic.IReadOnlyList<string> _)
         {
@@ -743,7 +744,6 @@ namespace IdlePond.Jeu.UI
             // Tiroir ouvert, les annonces narratives attendent qu'il se referme (ticket #25).
             annonces?.Suspendre(actif != Tiroir.Aucun);
             // Quitter la Bibliothèque : ce qu'elle racontait est lu.
-            if (tiroirPrecedent == Tiroir.Journal && actif != Tiroir.Journal) succes?.RecitLu();
             // Tickets #26, #35 : le tiroir qu'on quitte garde sa position de défilement.
             if (tiroirPrecedent != actif) defilements.Garder(tiroirPrecedent, defilement.scrollOffset);
             var changeDeTiroir = tiroirPrecedent != actif;

@@ -87,6 +87,7 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement ficheDeRelique;
         string signatureDesReliques;
         readonly Dictionary<string, Label> titres = new();
+        readonly Dictionary<string, VisualElement> groupesDeReliques = new();
         /// La relique dont la fiche est ouverte : elle le reste quand la vitrine se rafraîchit.
         string choisie;
         /// Le succès dont le détail est ouvert : il le reste quand la grille se reconstruit.
@@ -239,7 +240,18 @@ namespace IdlePond.Jeu.UI
         }
 
         /// La Bibliothèque se referme : les chapitres qu'elle montrait sont lus (ticket #25).
-        public void RecitLu() => recit.ToutLu();
+        /// Revue Carnet : ouvre un chapitre dans le lecteur du rayon Récit (le marque lu).
+        public void LireLeChapitre(string chapitre)
+        {
+            if (dernier != null) recit.Rafraichir(dernier);
+            Ouvrir(RayonDeLaBibliotheque.Recit);
+            recit.Lire(chapitre);
+        }
+
+        /// Le chapitre ouvert dans le lecteur ; null sur le sommaire du récit.
+        public string ChapitreEnLecture => recit.EnLecture;
+
+        public JournalDuRecit Recit => recit;
 
         public void Rafraichir(EtatJeu etat)
         {
@@ -342,7 +354,8 @@ namespace IdlePond.Jeu.UI
             {
                 var duLieu = Reliques.DuLieu(assise.Id);
                 if (duLieu.Count == 0) continue;
-                var groupe = Elements.Conteneur("vitrine-lieu");
+                var groupe = Elements.Conteneur("vitrine-lieu", "vitrine-groupe-" + assise.Id);
+                groupesDeReliques[assise.Id] = groupe;
                 var titre = Elements.Texte("doux xs", Format.NomDeLAssiseCapitale(assise.Id), "vitrine-lieu-" + assise.Id);
                 titres[assise.Id] = titre;
                 groupe.Add(titre);
@@ -375,15 +388,25 @@ namespace IdlePond.Jeu.UI
         {
             var trouvees = etat.Permanent.ReliquesTrouvees;
             var profondeur = System.Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts);
-            var cle = string.Join(",", Reliques.Toutes.Where(r => trouvees.Contains(r.Id)).Select(r => r.Id)) + "|" + profondeur + "|" + Expeditions.Debloquees(etat) + "|" + choisie;
+            // Revue Carnet : les reliques tenues entrent dans la clé — une perte ou une garde se
+            // voit même quand la liste des découvertes ne bouge pas.
+            var cle = string.Join(",", Reliques.Toutes.Where(r => trouvees.Contains(r.Id)).Select(r => r.Id)) + "|"
+                + string.Join(",", etat.Cycle.Reliques) + "|" + profondeur + "|" + Expeditions.Debloquees(etat) + "|" + choisie;
             if (cle == signatureDesReliques) return;
             signatureDesReliques = cle;
 
             var compteTrouvees = Reliques.Toutes.Count(r => trouvees.Contains(r.Id));
-            Elements.Poser(compteDesReliques, Format.Remplir(E.VITRINE_COMPTE, compteTrouvees, Reliques.Toutes.Count));
+            Elements.Poser(compteDesReliques, compteTrouvees == 0 ? E.VITRINE_TROUVEES_AUCUNE
+                : compteTrouvees == 1 ? E.VITRINE_TROUVEES_UNE : Format.Remplir(E.VITRINE_TROUVEES, compteTrouvees));
+            // Un lieu jamais atteint n'a pas de rangée : ni niches, ni nombre de places.
             foreach (var assise in Assises.Toutes)
-                if (titres.TryGetValue(assise.Id, out var titre))
-                    Elements.Poser(titre, Expeditions.LieuAtteint(etat, assise) ? Format.NomDeLAssiseCapitale(assise.Id) : E.INCONNU);
+                if (groupesDeReliques.TryGetValue(assise.Id, out var groupe))
+                {
+                    var atteint = Expeditions.LieuAtteint(etat, assise);
+                    Elements.Montrer(groupe, atteint);
+                    Elements.Poser(titres[assise.Id], atteint ? Format.NomDeLAssiseCapitale(assise.Id) : E.INCONNU);
+                }
+            if (choisie != null && !Expeditions.LieuAtteint(etat, Assises.ParId(Reliques.ParId(choisie).Assise))) choisie = null;
             foreach (var relique in Reliques.Toutes)
             {
                 var niche = niches[relique.Id];
@@ -391,6 +414,7 @@ namespace IdlePond.Jeu.UI
                 Elements.Marquer(niche, "trouvee", trouvee);
                 Elements.Marquer(niche, "manquante", !trouvee);
                 Elements.Marquer(niche, "choisie", relique.Id == choisie);
+                Elements.Marquer(niche, "tenue", etat.Cycle.Reliques.Contains(relique.Id));
             }
 
             ficheDeRelique.Clear();
@@ -405,6 +429,8 @@ namespace IdlePond.Jeu.UI
                 if (Textes.NOM_DES_RELIQUES.TryGetValue(ouverte.Id, out var texte))
                     ficheDeRelique.Add(Elements.Texte("doux xs", texte.Texte));
                 ficheDeRelique.Add(Elements.Texte("souffle-doux xs", Format.EffetDeRelique(ouverte)));
+                // Découverte ne veut pas dire effet actif : seule la relique tenue agit.
+                ficheDeRelique.Add(Elements.Texte("tu xs vitrine-etat", etat.Cycle.Reliques.Contains(ouverte.Id) ? E.RELIQUE_TENUE : E.RELIQUE_PAS_TENUE));
                 if (exploit) ficheDeRelique.Add(Elements.Texte("tu xs", condition));
                 return;
             }
@@ -426,7 +452,9 @@ namespace IdlePond.Jeu.UI
                 return;
             }
             ficheDeRelique.Add(Elements.Texte("tu xs", Format.Remplir(E.RELIQUE_A_RAPPORTER, Format.NomDeLAssise(ouverte.Assise))));
-            ficheDeRelique.Add(Elements.Texte("tu xs", Format.Remplir(E.RELIQUE_TRIBUS, string.Join(", ", ouverte.Tribus.Select(Format.NomDeLEspece)))));
+            // Seules les tribus connues se nomment (`Bibliotheque.EstConnue`).
+            var tribus = ouverte.Tribus.Select(t => Bibliotheque.EstConnue(etat, t) ? Format.NomDeLEspece(t) : E.RELIQUE_TRIBU_INCONNUE).Distinct();
+            ficheDeRelique.Add(Elements.Texte("tu xs", Format.Remplir(E.RELIQUE_TRIBUS, string.Join(", ", tribus))));
         }
 
         /* ─── Ce qui vit autour ───────────────────────────────────────────────────── */

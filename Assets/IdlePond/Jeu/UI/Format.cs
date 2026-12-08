@@ -218,6 +218,20 @@ namespace IdlePond.Jeu.UI
             return Remplir(E.RETOUR_D_EXPEDITION_AVEC, tribu, lieu, trouvee.Nom);
         }
 
+        /// <summary>
+        /// Revue Expéditions : le retour avec ce qu'il a vraiment donné — le mana crédité, ce qui
+        /// a débordé la contenance, et si la relique est une première découverte ou retrouvée.
+        /// </summary>
+        public static string RetourDExpedition(string espece, string assise, string relique, Decimal credite, Decimal expire, bool premiere)
+        {
+            var phrase = RetourDExpedition(espece, assise, relique);
+            if (!string.IsNullOrEmpty(relique) && Textes.NOM_DES_RELIQUES.ContainsKey(relique))
+                phrase += " " + (premiere ? E.RETOUR_RELIQUE_PREMIERE : E.RETOUR_RELIQUE_RETROUVEE);
+            if (credite.Gt(0)) phrase += " " + Remplir(E.RETOUR_MANA_CREDITE, Montant(credite));
+            if (expire.Gt(0)) phrase += " " + Remplir(E.RETOUR_MANA_DEBORDE, Montant(expire));
+            return phrase;
+        }
+
         /// Ce que fait une relique, chiffré : « ×1.20 sur ce que capte le vairon ».
         public static string EffetDeRelique(Relique relique)
         {

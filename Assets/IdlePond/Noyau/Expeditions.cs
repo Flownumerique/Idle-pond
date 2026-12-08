@@ -108,7 +108,11 @@ namespace IdlePond.Noyau
                     ReliquesTrouvees = journal,
                 },
             };
-            return (rentree, new RetourDExpedition(espece.Id, lieu.Id, expedition.ManaPromis, trouvee));
+            var credite = manaCourant.Sub(etat.Cycle.ManaCourant);
+            if (credite.Lt(0)) credite = Decimal.Zero;
+            var premiere = trouvee != null && !etat.Permanent.ReliquesTrouvees.Contains(trouvee);
+            return (rentree, new RetourDExpedition(espece.Id, lieu.Id, expedition.ManaPromis, trouvee,
+                credite, expire.Gt(0) ? expire : Decimal.Zero, premiere));
         }
     }
 }
