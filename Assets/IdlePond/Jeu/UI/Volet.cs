@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -12,8 +13,8 @@ namespace IdlePond.Jeu.UI
     /// étendu), les mêmes en largeur en paysage ; au PC, il s'épingle et se replie en bande.
     /// Pur : la mise en page est dans `Mare.uss`, par les classes posées sur la racine.
     /// La mare reste visible et jouable à chaque hauteur : l'étendu lui laisse encore une
-    /// bande d'eau. Ce qui est choisi tient le temps de la session (rien n'est sauvegardé) :
-    /// changer de tiroir, d'orientation ou de format le garde.
+    /// bande d'eau. Ce qui est choisi tient le temps de la session, tiroir par tiroir (rien
+    /// n'est sauvegardé) : changer de tiroir, d'orientation ou de format le garde.
     /// </summary>
     public static class Volet
     {
@@ -59,20 +60,40 @@ namespace IdlePond.Jeu.UI
             return meilleure;
         }
 
-        /// Épingler (PC) : le volet ne se referme plus en touchant à nouveau son onglet du dock ;
-        /// seuls la croix et Échap — une fermeture voulue — le referment.
-        public static bool SeFermeAuRetoucher(bool epingle) => !epingle;
+        /// <summary>
+        /// La hauteur d'ouverture de chaque tiroir (UI-UX-V2-NAVIGATION §2) : Héros, Tribus,
+        /// Explorer et Carnet s'ouvrent à l'intermédiaire (gestion courante, liste qui défile) ;
+        /// L'œuf, étendu, pour préparer. Le choix du joueur, tiroir par tiroir, prime ensuite.
+        /// </summary>
+        public static HauteurDuVolet HauteurParDefaut(Tiroir tiroir) =>
+            tiroir == Tiroir.Oeuf ? HauteurDuVolet.Etendu : HauteurDuVolet.Intermediaire;
+
+        /// <summary>
+        /// Épingler (PC) : le volet reste dans la disposition. Les fermetures voulues (la croix,
+        /// son onglet du dock, Échap) le ferment toujours ; une interruption — le Menu, une vue
+        /// réduite — le range le temps qu'elle dure, et il revient ensuite, au même tiroir.
+        /// </summary>
+        public static bool RevientApresInterruption(bool epingle, Tiroir tiroir) =>
+            epingle && tiroir != Tiroir.Aucun && tiroir != Tiroir.Reglages;
 
         /* — La mémoire de la session — */
 
-        public static HauteurDuVolet Hauteur { get; set; } = HauteurDuVolet.Intermediaire;
+        static readonly Dictionary<Tiroir, HauteurDuVolet> choisies = new Dictionary<Tiroir, HauteurDuVolet>();
+
+        /// La hauteur de ce tiroir : celle choisie pendant la session, sinon celle d'ouverture.
+        public static HauteurDuVolet HauteurDe(Tiroir tiroir) =>
+            choisies.TryGetValue(tiroir, out var h) ? h : HauteurParDefaut(tiroir);
+
+        /// Retenir le choix du joueur pour ce tiroir, le temps de la session.
+        public static void Retenir(Tiroir tiroir, HauteurDuVolet hauteur) => choisies[tiroir] = hauteur;
+
         public static bool Epingle { get; set; }
         public static bool Replie { get; set; }
 
         /// Pour les tests : la session repart des valeurs d'origine.
         public static void Oublier()
         {
-            Hauteur = HauteurDuVolet.Intermediaire;
+            choisies.Clear();
             Epingle = false;
             Replie = false;
         }

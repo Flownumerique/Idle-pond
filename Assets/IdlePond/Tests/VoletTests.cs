@@ -40,21 +40,36 @@ namespace IdlePond.Tests
             Assert.That(Volet.LaPlusProche(-1f), Is.EqualTo(HauteurDuVolet.Compact));
         }
 
-        [Test]
-        public void Epingle_le_volet_ne_se_referme_plus_en_retouchant_son_onglet()
+        [Test, Description("UI-UX-V2-NAVIGATION §2 : chaque tiroir s'ouvre à sa hauteur, puis garde celle choisie")]
+        public void Chaque_tiroir_a_sa_hauteur_et_garde_le_choix()
         {
-            Assert.That(Volet.SeFermeAuRetoucher(false), Is.True);
-            Assert.That(Volet.SeFermeAuRetoucher(true), Is.False);
+            Assert.That(Volet.HauteurDe(Tiroir.Toi), Is.EqualTo(HauteurDuVolet.Intermediaire));
+            Assert.That(Volet.HauteurDe(Tiroir.Especes), Is.EqualTo(HauteurDuVolet.Intermediaire));
+            Assert.That(Volet.HauteurDe(Tiroir.Debloquer), Is.EqualTo(HauteurDuVolet.Intermediaire));
+            Assert.That(Volet.HauteurDe(Tiroir.Journal), Is.EqualTo(HauteurDuVolet.Intermediaire));
+            Assert.That(Volet.HauteurDe(Tiroir.Oeuf), Is.EqualTo(HauteurDuVolet.Etendu), "L'œuf s'ouvre pour préparer");
+            Volet.Retenir(Tiroir.Toi, HauteurDuVolet.Compact);
+            Assert.That(Volet.HauteurDe(Tiroir.Toi), Is.EqualTo(HauteurDuVolet.Compact));
+            Assert.That(Volet.HauteurDe(Tiroir.Especes), Is.EqualTo(HauteurDuVolet.Intermediaire), "l'autre tiroir n'est pas écrasé");
+        }
+
+        [Test, Description("épinglé, le volet revient après le Menu ou une vue réduite ; jamais les réglages")]
+        public void Epingle_le_volet_revient_apres_une_interruption()
+        {
+            Assert.That(Volet.RevientApresInterruption(true, Tiroir.Especes), Is.True);
+            Assert.That(Volet.RevientApresInterruption(false, Tiroir.Especes), Is.False);
+            Assert.That(Volet.RevientApresInterruption(true, Tiroir.Reglages), Is.False);
+            Assert.That(Volet.RevientApresInterruption(true, Tiroir.Aucun), Is.False);
         }
 
         [Test]
-        public void La_session_repart_de_l_intermediaire()
+        public void La_session_repart_des_hauteurs_d_ouverture()
         {
-            Volet.Hauteur = HauteurDuVolet.Etendu;
+            Volet.Retenir(Tiroir.Toi, HauteurDuVolet.Etendu);
             Volet.Epingle = true;
             Volet.Replie = true;
             Volet.Oublier();
-            Assert.That(Volet.Hauteur, Is.EqualTo(HauteurDuVolet.Intermediaire));
+            Assert.That(Volet.HauteurDe(Tiroir.Toi), Is.EqualTo(HauteurDuVolet.Intermediaire));
             Assert.That(Volet.Epingle, Is.False);
             Assert.That(Volet.Replie, Is.False);
         }

@@ -279,7 +279,7 @@ namespace IdlePond.Jeu.UI
                 racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
             debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.AcheterUnBonus(id));
             annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id), OuvrirLeChapitre);
-            dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir, () => VoletEpingle);
+            dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir);
             menu = new MenuDesReglages(racine.Q<VisualElement>("menu-reglages"), reglages, FormatReconnu,
                 () => Screen.fullScreen, AffichageDeLApplication.PleinEcranReglable, AffichageDeLApplication.Mobile,
                 () =>
@@ -340,7 +340,11 @@ namespace IdlePond.Jeu.UI
                 },
                 RevenirALAccueil, AffichageDeLApplication.QuitterPossible, Application.Quit,
                 () => reglages != null && reglages.Courants.MouvementReduit,
-                AfficherLesAnnonces, ChoisirLaVue);
+                () =>
+                {
+                    AfficherLesAnnonces();
+                    RouvrirLEpingle();
+                }, ChoisirLaVue);
             vues = new VuesDeLaMare(racine, vue =>
             {
                 // Les annonces attendent le retour ; revenues, elles reprennent leur file.
@@ -373,9 +377,9 @@ namespace IdlePond.Jeu.UI
             // Navigation du 2026-12-08 (#26) : la hauteur du volet, et au PC l'épingle et le repli.
             var boutons = Elements.Conteneur("volet-boutons", "volet-boutons");
             voletReduire = BoutonDuVolet(boutons, Icones.REDUIRE, "volet-reduire", E.VOLET_REDUIRE,
-                () => ChoisirLaHauteur(Volet.Moins(Volet.Hauteur)));
+                () => ChoisirLaHauteur(Volet.Moins(HauteurChoisie)));
             voletAgrandir = BoutonDuVolet(boutons, Icones.AGRANDIR, "volet-agrandir", E.VOLET_AGRANDIR,
-                () => ChoisirLaHauteur(Volet.Plus(Volet.Hauteur)));
+                () => ChoisirLaHauteur(Volet.Plus(HauteurChoisie)));
             voletReplier = BoutonDuVolet(boutons, Icones.REPLIER, "volet-replier", E.VOLET_REPLIER, () =>
             {
                 Volet.Replie = !Volet.Replie;
@@ -393,7 +397,7 @@ namespace IdlePond.Jeu.UI
             tete.Add(fermer);
             // Glisser la tête choisit la hauteur la plus proche ; la toucher passe à la suivante.
             tete.AddManipulator(new PoigneeDuVolet(() => centre, () => paysage, ChoisirLaHauteur,
-                () => ChoisirLaHauteur(Volet.Suivante(Volet.Hauteur))));
+                () => ChoisirLaHauteur(Volet.Suivante(HauteurChoisie))));
             AppliquerLeVolet();
         }
 
@@ -412,12 +416,13 @@ namespace IdlePond.Jeu.UI
         /// Navigation du 2026-12-08 (#26) : la hauteur du volet, gardée le temps de la session.
         public void ChoisirLaHauteur(HauteurDuVolet hauteur)
         {
-            Volet.Hauteur = hauteur;
+            Volet.Retenir(TiroirOuvert, hauteur);
             Volet.Replie = false;
             AppliquerLeVolet();
         }
 
-        public HauteurDuVolet HauteurChoisie => Volet.Hauteur;
+        /// La hauteur du tiroir ouvert (ou celle d'ouverture, tiroir fermé).
+        public HauteurDuVolet HauteurChoisie => Volet.HauteurDe(TiroirOuvert);
 
         /// Replier le volet en bande, ou le déplier (PC en paysage ; ailleurs, sans effet visible).
         public void ReplierLeVolet(bool replie)
@@ -435,12 +440,12 @@ namespace IdlePond.Jeu.UI
         {
             if (racine == null) return;
             foreach (var classe in Volet.CLASSES_DE_HAUTEUR)
-                racine.EnableInClassList(classe, classe == Volet.ClasseDe(Volet.Hauteur));
+                racine.EnableInClassList(classe, classe == Volet.ClasseDe(HauteurChoisie));
             racine.EnableInClassList(Volet.CLASSE_EPINGLE, VoletEpingle);
             racine.EnableInClassList(Volet.CLASSE_REPLIE, VoletReplie);
             if (voletReduire == null) return;
-            Elements.Marquer(voletReduire, "inactif", Volet.Hauteur == HauteurDuVolet.Compact);
-            Elements.Marquer(voletAgrandir, "inactif", Volet.Hauteur == HauteurDuVolet.Etendu);
+            Elements.Marquer(voletReduire, "inactif", HauteurChoisie == HauteurDuVolet.Compact);
+            Elements.Marquer(voletAgrandir, "inactif", HauteurChoisie == HauteurDuVolet.Etendu);
             Elements.Marquer(voletEpingler, "actif", VoletEpingle);
             Elements.Marquer(voletReplier, "actif", VoletReplie);
             voletEpingler.tooltip = VoletEpingle ? E.VOLET_DESEPINGLER : E.VOLET_EPINGLER;
@@ -674,6 +679,8 @@ namespace IdlePond.Jeu.UI
                 return;
             }
             reglagesDepuisLaPause = false;
+            // Un volet épinglé est rangé le temps du Menu, et revient à la reprise.
+            if (Volet.RevientApresInterruption(VoletEpingle, dock.Actif)) tiroirARouvrir = dock.Actif;
             dock.Fermer();
             pause.Ouvrir();
         }
@@ -681,6 +688,7 @@ namespace IdlePond.Jeu.UI
         /// Depuis la pause : l'écran d'accueil, avec ce qu'on sait de la partie.
         void RevenirALAccueil()
         {
+            tiroirARouvrir = Tiroir.Aucun;
             pause.Effacer();
             dock.Fermer();
             accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: false));
@@ -696,10 +704,25 @@ namespace IdlePond.Jeu.UI
             if (vues == null) return;
             if (vue != VueDeLaMare.Normale)
             {
+                if (Volet.RevientApresInterruption(VoletEpingle, dock.Actif)) tiroirARouvrir = dock.Actif;
                 if (dock.Actif != Tiroir.Aucun) dock.Fermer();
                 pause?.Effacer();
             }
             vues.Choisir(vue);
+            if (vue == VueDeLaMare.Normale) RouvrirLEpingle();
+        }
+
+        /// Le tiroir épinglé rangé par une interruption (Menu, vue réduite), à rouvrir ensuite.
+        Tiroir tiroirARouvrir = Tiroir.Aucun;
+
+        void RouvrirLEpingle()
+        {
+            var quel = tiroirARouvrir;
+            tiroirARouvrir = Tiroir.Aucun;
+            if (quel == Tiroir.Aucun || !VoletEpingle || accueil == null || accueil.Ouvert) return;
+            if (pause != null && pause.Ouverte) return;
+            if (vues != null && vues.Reduite) return;
+            if (dock.Actif == Tiroir.Aucun) dock.Choisir(quel);
         }
 
         public VueDeLaMare VueCourante => vues?.Vue ?? VueDeLaMare.Normale;
@@ -930,6 +953,8 @@ namespace IdlePond.Jeu.UI
         {
             if (racine == null) return;
             var actif = dock.Actif;
+            // Chaque tiroir s'ouvre à sa hauteur (choisie dans la session, sinon la sienne).
+            AppliquerLeVolet();
             // Le bilan d'absence ne reste pas derrière un tiroir : ouvrir un tiroir, c'est
             // reprendre (ticket #24).
             if (actif != Tiroir.Aucun) retour?.Fermer();

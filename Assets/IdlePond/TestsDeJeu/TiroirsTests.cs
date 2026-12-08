@@ -145,7 +145,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(partie.Etat.Cycle.Bonus.Count, Is.EqualTo(avant.Cycle.Bonus.Count), "rien d'acheté");
         }
 
-        [UnityTest, Description("navigation du 2026-12-08 (#26) : trois hauteurs, gardées d'un tiroir à l'autre, la mare toujours jouable")]
+        [UnityTest, Description("navigation du 2026-12-08 (#26) : trois hauteurs, gardées tiroir par tiroir, la mare toujours jouable")]
         public IEnumerator Le_volet_a_trois_hauteurs_et_s_en_souvient()
         {
             racine.Ouvrir(Tiroir.Toi);
@@ -172,6 +172,7 @@ namespace IdlePond.TestsDeJeu
             // Un autre tiroir, puis rien, puis le premier : la hauteur tient le temps de la session.
             racine.Ouvrir(Tiroir.Especes);
             yield return null;
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Intermediaire), "Tribus garde sa propre hauteur");
             racine.Ouvrir(Tiroir.Aucun);
             yield return new WaitForSecondsRealtime(0.4f);
             racine.Ouvrir(Tiroir.Toi);
