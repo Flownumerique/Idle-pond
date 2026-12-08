@@ -1053,6 +1053,10 @@ namespace IdlePond.Noyau.Donnees
             public const string PAUSE = "Pause";
             public const string PAUSE_SOUS_TITRE = "La mare continue de vivre pendant ce temps.";
             public const string REPRENDRE = "Reprendre";
+            /// Les vues de la mare (ticket #46), depuis la pause.
+            public const string CONTEMPLER_LA_MARE = "Contempler la mare";
+            public const string AFFICHAGE_MINIMAL = "Affichage minimal";
+            public const string REVENIR_A_LA_MARE = "Revenir";
             public const string ECRAN_D_ACCUEIL = "Écran d’accueil";
             public const string REGLAGES_RAPIDES = "En un geste";
             public const string SON_COUPE = "Son coupé";

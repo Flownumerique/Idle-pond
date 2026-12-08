@@ -2435,3 +2435,61 @@
 .carte-bonus {
     margin-right: 12px;
 }
+
+/* Ticket #46 : contemplation et affichage minimal. Les panneaux que les controleurs montrent
+   et cachent par style en ligne (display) se cachent ici par visibility, que le style en
+   ligne ne touche pas ; un element invisible ne recoit pas le toucher. La barre et le dock,
+   jamais caches en ligne, laissent leur place a la mare (display). */
+.vue-contemplation > .barre,
+.vue-contemplation > .dock,
+.vue-minimaliste > .dock {
+    display: none;
+}
+
+.vue-contemplation .lieu,
+.vue-contemplation .objectif,
+.vue-contemplation .visite,
+.vue-contemplation .carte-des-profondeurs,
+.vue-contemplation .retour,
+.vue-contemplation #annonces,
+.vue-contemplation .creuser,
+.vue-contemplation .tiroir,
+.vue-contemplation .voile-du-tiroir,
+.vue-minimaliste .lieu,
+.vue-minimaliste .objectif,
+.vue-minimaliste .visite,
+.vue-minimaliste .carte-des-profondeurs,
+.vue-minimaliste .retour,
+.vue-minimaliste #annonces,
+.vue-minimaliste .creuser,
+.vue-minimaliste .tiroir,
+.vue-minimaliste .voile-du-tiroir,
+.vue-minimaliste .barre-en-rentrant {
+    visibility: hidden;
+}
+
+.vue-minimaliste .barre-droite,
+.vue-minimaliste .barre-jauge,
+.vue-minimaliste .barre-jauge-libelle,
+.vue-minimaliste .barre-toucher {
+    display: none;
+}
+
+/* Le retour : discret, en haut a droite, au-dessus de tout ; hors des zones sures par la
+   marge de la racine. */
+.retour-de-vue {
+    position: absolute;
+    top: var(--marge);
+    right: var(--marge);
+    min-height: 88px;
+    padding: 18px 30px;
+    justify-content: center;
+    border-radius: 44px;
+    background-color: rgba(11, 23, 22, 0.55);
+    opacity: 0.7;
+}
+
+.vue-minimaliste > .retour-de-vue {
+    top: auto;
+    bottom: var(--marge);
+}

@@ -49,6 +49,7 @@ namespace IdlePond.Jeu.UI
 
         Barre barre;
         PagesDeLOeuf pagesDeLOeuf;
+        VuesDeLaMare vues;
 
         /// La page ouverte dans le tiroir de l'œuf (ticket #58) ; pour les tests de jeu.
         public PageDeLOeuf PageDeLOeufOuverte => pagesDeLOeuf?.Ouverte ?? PageDeLOeuf.Rentrer;
@@ -290,7 +291,12 @@ namespace IdlePond.Jeu.UI
                 },
                 RevenirALAccueil, AffichageDeLApplication.QuitterPossible, Application.Quit,
                 () => reglages != null && reglages.Courants.MouvementReduit,
-                AfficherLesAnnonces);
+                AfficherLesAnnonces, ChoisirLaVue);
+            vues = new VuesDeLaMare(racine, vue =>
+            {
+                // Les annonces attendent le retour ; revenues, elles reprennent leur file.
+                annonces?.Suspendre(vue != VueDeLaMare.Normale || dock.Actif != Tiroir.Aucun);
+            });
             ConstruireLaTeteDuTiroir(racine.Q<VisualElement>("tiroir-tete"));
             // Toucher la mare voilée referme le tiroir : on revient à la vue sans viser.
             voile.AddManipulator(new Clickable(() => dock.Fermer()));
@@ -508,10 +514,31 @@ namespace IdlePond.Jeu.UI
         }
 
         /// Échap — et le bouton Retour d'Android : recule d'un cran (`Raccourcis.Echap`).
+        /// <summary>
+        /// Ticket #46 : passer en contemplation ou en vue minimaliste, depuis la pause. La pause
+        /// et le tiroir se ferment ; la mare reste vivante derrière.
+        /// </summary>
+        public void ChoisirLaVue(VueDeLaMare vue)
+        {
+            if (vues == null) return;
+            if (vue != VueDeLaMare.Normale)
+            {
+                if (dock.Actif != Tiroir.Aucun) dock.Fermer();
+                pause?.Effacer();
+            }
+            vues.Choisir(vue);
+        }
+
+        public VueDeLaMare VueCourante => vues?.Vue ?? VueDeLaMare.Normale;
+
         void Reculer()
         {
-            switch (Raccourcis.Echap(accueil.Ouvert, pause.Ouverte, dock.Actif != Tiroir.Aucun, reglagesDepuisLaPause))
+            switch (Raccourcis.Echap(accueil.Ouvert, pause.Ouverte, dock.Actif != Tiroir.Aucun, reglagesDepuisLaPause,
+                vues != null && vues.Reduite))
             {
+                case Recul.QuitterLaVue:
+                    ChoisirLaVue(VueDeLaMare.Normale);
+                    break;
                 case Recul.FermerLeTiroir:
                 case Recul.RevenirALaPause:
                     dock.Fermer();
@@ -543,7 +570,7 @@ namespace IdlePond.Jeu.UI
             if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
                 && Raccourcis.ContinuerPermis(reglages.Courants, accueil.Ouvert, dock.Actif != Tiroir.Aucun))
                 accueil.Continuer();
-            if (!Raccourcis.Permis(reglages.Courants, accueil.Ouvert, pause.Ouverte)) return;
+            if (!Raccourcis.Permis(reglages.Courants, accueil.Ouvert, pause.Ouverte, vues != null && vues.Reduite)) return;
             if (Input.GetKeyDown(KeyCode.Space)) partie.Creuser();
             foreach (var (touche, pave, quel) in TOUCHES_DES_TIROIRS)
                 if ((Input.GetKeyDown(touche) || Input.GetKeyDown(pave)) && dock.EstMontre(quel))
