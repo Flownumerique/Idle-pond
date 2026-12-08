@@ -18,6 +18,7 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement carte;
         readonly Label texte;
         readonly Label compte;
+        readonly Label prix;
         readonly VisualElement rail;
         readonly VisualElement remplissage;
         readonly VisualElement pastille;
@@ -56,6 +57,8 @@ namespace IdlePond.Jeu.UI
             pied.Add(rail);
             compte = Elements.Texte("chiffre doux xs objectif-compte", "", "objectif-compte");
             pied.Add(compte);
+            prix = Elements.Texte("chiffre mana xs objectif-prix", "", "objectif-prix");
+            pied.Add(prix);
             carte.Add(pied);
             carte.AddManipulator(new Clickable(() =>
             {
@@ -85,6 +88,8 @@ namespace IdlePond.Jeu.UI
             if (courant.Part.HasValue) Elements.RegleLaLargeur(remplissage, courant.Part.Value);
             Elements.Montrer(compte, courant.Compte != null);
             if (courant.Compte != null) Elements.Poser(compte, courant.Compte);
+            Elements.Montrer(prix, courant.Prix.HasValue);
+            if (courant.Prix.HasValue) Elements.Poser(prix, Format.Remplir(E.OBJECTIF_PRIX, Format.Cout(courant.Prix.Value)));
         }
     }
 }

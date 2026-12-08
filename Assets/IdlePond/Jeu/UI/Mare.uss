@@ -2282,6 +2282,11 @@
     margin-left: 12px;
 }
 
+/* Complement UI/UX V2 de #40 : le prix du prochain pas. */
+.objectif-prix {
+    margin-left: 12px;
+}
+
 .objectif-pastille {
     min-height: 64px;
     justify-content: center;

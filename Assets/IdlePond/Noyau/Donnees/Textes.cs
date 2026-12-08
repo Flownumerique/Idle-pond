@@ -989,6 +989,8 @@ namespace IdlePond.Noyau.Donnees
             public const string OBJECTIF_RENAISSANCE = "La roche est hors de portée : rentrer dans l’œuf";
             public const string OBJECTIF_PIERRE = "Remplir la mare pour la dédier à la pierre";
             public const string OBJECTIF_COMPTE = "{0} / {1}";
+            /// Le prix du prochain pas (complément UI/UX V2 de #40), arrondi vers le haut.
+            public const string OBJECTIF_PRIX = "{0} mana";
             public const string OBJECTIF_OUVRIR = "Ouvrir";
             public const string OBJECTIF_REPLIER = "Replier l’objectif";
 

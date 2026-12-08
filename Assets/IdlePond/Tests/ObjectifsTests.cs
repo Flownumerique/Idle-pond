@@ -36,6 +36,7 @@ namespace IdlePond.Tests
             var o = Objectifs.Choisir(neuve, guidageEnCours: false);
             Assert.That(o.Genre, Is.EqualTo(GenreDObjectif.PremierBanc));
             Assert.That(o.Ouvrir, Is.EqualTo(Jeu.UI.Tiroir.Especes));
+            Assert.That(o.Prix.HasValue, Is.True, "le prix du banc le moins cher");
             Assert.That(Objectifs.Choisir(neuve, guidageEnCours: true), Is.Null, "le guidage #21 montre déjà le geste");
         }
 
@@ -49,6 +50,7 @@ namespace IdlePond.Tests
             Assert.That(o.Compte, Is.EqualTo($"3 / {noue.NombreDePaliers}"));
             Assert.That(o.Part, Is.EqualTo(3.0 / noue.NombreDePaliers).Within(1e-9));
             Assert.That(o.Ouvrir, Is.EqualTo(Jeu.UI.Tiroir.Aucun), "Creuser est sur la mare");
+            Assert.That(o.Prix.Value.Eq(Economie.CoutDeDescente(etat, 3)), Is.True, "le prix du creux suivant");
         }
 
         [Test]
@@ -63,9 +65,12 @@ namespace IdlePond.Tests
             Assert.That(rallier.Genre, Is.EqualTo(GenreDObjectif.Rallier));
             Assert.That(rallier.Compte, Is.EqualTo($"1 / {peuple.Length}"));
             Assert.That(rallier.Ouvrir, Is.EqualTo(Jeu.UI.Tiroir.Especes));
+            Assert.That(rallier.Prix, Is.Null, "rallier n'est pas un achat unique");
 
             var complet = Avec(percee, peuple);
-            Assert.That(Objectifs.Choisir(complet, false).Genre, Is.EqualTo(GenreDObjectif.Percer));
+            var percer = Objectifs.Choisir(complet, false);
+            Assert.That(percer.Genre, Is.EqualTo(GenreDObjectif.Percer));
+            Assert.That(percer.Prix.Value.Eq(Economie.CoutDeDescente(complet, percee)), Is.True);
         }
 
         [Test]

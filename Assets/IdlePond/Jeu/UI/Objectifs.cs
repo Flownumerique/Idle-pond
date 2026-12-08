@@ -28,7 +28,9 @@ namespace IdlePond.Jeu.UI
     {
         /// `Part` : la jauge, de 0 à 1 ; null sans jauge. `Compte` : « 3 / 6 », ou null.
         /// `Ouvrir` : le panneau où l'on agit, ou Aucun (le geste est sur la mare).
-        public sealed record Objectif(GenreDObjectif Genre, string Texte, double? Part, string Compte, Tiroir Ouvrir);
+        /// `Prix` : ce que coûte le prochain pas vers le but (le banc le moins cher, le creux
+        /// suivant), ou null quand le but n'est pas un achat.
+        public sealed record Objectif(GenreDObjectif Genre, string Texte, double? Part, string Compte, Tiroir Ouvrir, Decimal? Prix = null);
 
         /// `guidageEnCours` : le guidage #21 montre déjà le geste ; l'objectif attend qu'il finisse.
         public static Objectif Choisir(EtatJeu etat, bool guidageEnCours)
@@ -50,7 +52,7 @@ namespace IdlePond.Jeu.UI
                     if (!moinsCher.HasValue || c.Lt(moinsCher.Value)) moinsCher = c;
                 }
                 return new Objectif(GenreDObjectif.PremierBanc, E.OBJECTIF_PREMIER_BANC,
-                    moinsCher.HasValue ? Progression.Part(mana, moinsCher.Value) : (double?)null, null, Tiroir.Especes);
+                    moinsCher.HasValue ? Progression.Part(mana, moinsCher.Value) : (double?)null, null, Tiroir.Especes, moinsCher);
             }
 
             var cible = etat.Cycle.PaliersOuverts;
@@ -73,7 +75,7 @@ namespace IdlePond.Jeu.UI
             if (Economie.EstUnePercee(cible))
                 return new Objectif(GenreDObjectif.Percer,
                     Format.Remplir(E.OBJECTIF_PERCER, Format.NomDeLAssise(Assises.DuPalier(cible).Id)),
-                    Progression.Part(mana, Economie.CoutDeDescente(etat, cible)), null, Tiroir.Aucun);
+                    Progression.Part(mana, Economie.CoutDeDescente(etat, cible)), null, Tiroir.Aucun, Economie.CoutDeDescente(etat, cible));
 
             var ici = Assises.DuPalier(Math.Max(0, cible - 1));
             var maitrise = Economie.MaitriseDuLieu(etat, ici);
@@ -82,7 +84,7 @@ namespace IdlePond.Jeu.UI
             return new Objectif(GenreDObjectif.Explorer,
                 Format.Remplir(dernier ? E.OBJECTIF_EXPLORER_DERNIER : E.OBJECTIF_EXPLORER, Format.NomDeLAssise(ici.Id)),
                 maitrise / (double)Math.Max(1, ici.NombreDePaliers),
-                Format.Remplir(E.OBJECTIF_COMPTE, maitrise, ici.NombreDePaliers), Tiroir.Aucun);
+                Format.Remplir(E.OBJECTIF_COMPTE, maitrise, ici.NombreDePaliers), Tiroir.Aucun, Economie.CoutDeDescente(etat, cible));
         }
     }
 }
