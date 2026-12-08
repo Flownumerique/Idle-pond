@@ -69,6 +69,25 @@ namespace IdlePond.Jeu.UI
         public static string Debits(Apercus.Apercu apercu) =>
             Remplir(E.APERCU_DEBIT, Montant(apercu.DebitAvant), Montant(apercu.DebitApres));
 
+        /// La production d'une espèce, avec la précision des petits gains (ticket #31) : 0.04
+        /// ne doit pas s'écrire 0.0. Sous 1, jusqu'à trois décimales ; sous 10, deux ; au-delà,
+        /// l'écriture habituelle.
+        public static string Production(Decimal valeur)
+        {
+            var nombre = valeur.ToNumber();
+            if (double.IsNaN(nombre) || double.IsInfinity(nombre) || nombre >= 10 || EstEntier(nombre)) return Montant(valeur);
+            return nombre.ToString(nombre < 1 ? "0.###" : "0.##", Inv);
+        }
+
+        /// « Production : 0.3 mana/s ».
+        public static string ProductionDeLEspece(Decimal valeur) => Remplir(E.PRODUCTION_DE_L_ESPECE, Production(valeur));
+
+        /// Avant et après un achat, pour l'espèce seule : « 0.3 » 0.45 mana/s ».
+        public static string ProductionsDeLApercu(Apercus.Apercu apercu) =>
+            apercu.ProductionAvant.HasValue && apercu.ProductionApres.HasValue
+                ? Remplir(E.APERCU_PRODUCTION, Production(apercu.ProductionAvant.Value), Production(apercu.ProductionApres.Value))
+                : Debits(apercu);
+
         /// <summary>
         /// Un solde au dixième, arrondi vers le bas, tant qu'il est sous mille (ticket #18,
         /// 2026-12-07) : quand un toucher rapporte 0,1, le chiffre entier ne bougeait qu'un

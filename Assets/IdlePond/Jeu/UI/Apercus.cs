@@ -20,7 +20,10 @@ namespace IdlePond.Jeu.UI
     {
         /// `Avant` et `Apres` : les crans de l'espèce, ou, pour une descente, le creux qui s'ouvre
         /// (`Apres`, en brasses par `Format.Profondeur`). `Manque` vaut zéro si c'est payable.
-        public sealed record Apercu(Decimal Cout, Decimal Manque, Decimal DebitAvant, Decimal DebitApres, int Avant, int Apres);
+        /// `ProductionAvant` et `ProductionApres` (ticket #31) : ce que produit l'espèce seule, avant
+        /// et après l'achat ; null pour une descente.
+        public sealed record Apercu(Decimal Cout, Decimal Manque, Decimal DebitAvant, Decimal DebitApres, int Avant, int Apres,
+            Decimal? ProductionAvant = null, Decimal? ProductionApres = null);
 
         /// La prochaine descente ; null s'il n'y a plus rien à creuser ou si creuser ne ferait rien
         /// même payé (la percée attend ses tribus).
@@ -49,7 +52,8 @@ namespace IdlePond.Jeu.UI
                 var payee = Paye(etat, prix);
                 var convaincu = Reducteur.Debloquer(payee, espece.Id);
                 if (ReferenceEquals(convaincu, payee)) return null;
-                return new Apercu(prix, Manque(etat, prix), debitAvant, Economie.ProductionTotaleParSeconde(convaincu), 0, 1);
+                return new Apercu(prix, Manque(etat, prix), debitAvant, Economie.ProductionTotaleParSeconde(convaincu), 0, 1,
+                    Economie.ProductionDeLEspece(etat, espece), Economie.ProductionDeLEspece(convaincu, espece));
             }
 
             if (parLot)
@@ -60,7 +64,8 @@ namespace IdlePond.Jeu.UI
                     // Le prix : ce que le réducteur débite vraiment, cran après cran.
                     var lot = Reducteur.AmeliorerJusquAuSeuil(etat, espece.Id);
                     return new Apercu(etat.Cycle.ManaCourant.Sub(lot.Cycle.ManaCourant), Decimal.Zero, debitAvant, Economie.ProductionTotaleParSeconde(lot),
-                        vivante.Niveau, lot.Cycle.Especes[espece.Id].Niveau);
+                        vivante.Niveau, lot.Cycle.Especes[espece.Id].Niveau,
+                        Economie.ProductionDeLEspece(etat, espece), Economie.ProductionDeLEspece(lot, espece));
                 }
             }
 
@@ -69,7 +74,8 @@ namespace IdlePond.Jeu.UI
             var monte = Reducteur.Ameliorer(paye, espece.Id);
             if (ReferenceEquals(monte, paye)) return null;
             return new Apercu(cout, Manque(etat, cout), debitAvant, Economie.ProductionTotaleParSeconde(monte),
-                vivante.Niveau, monte.Cycle.Especes[espece.Id].Niveau);
+                vivante.Niveau, monte.Cycle.Especes[espece.Id].Niveau,
+                Economie.ProductionDeLEspece(etat, espece), Economie.ProductionDeLEspece(monte, espece));
         }
 
         static EtatJeu Paye(EtatJeu etat, Decimal cout) =>

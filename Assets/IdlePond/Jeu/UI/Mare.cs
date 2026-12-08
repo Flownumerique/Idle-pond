@@ -19,10 +19,10 @@ namespace IdlePond.Jeu.UI
     /// placement est fixé par l'auteur (§4.2). Il convainc, il monte des crans, il creuse.
     ///
     /// Trois états par espèce :
-    ///   - atteinte et convaincue : son nom, ses crans, son débit (qui ouvre la table de
-    ///     captation) — en pente, sans chiffre, tant que le héros ne sait pas compter les
-    ///     siens —, la barre vers le prochain seuil de jalon, et « Monter » ;
-    ///   - atteinte, pas encore convaincue : « un banc s'attarde », et « Convaincre » ;
+    ///   - atteinte et accueillie : son nom, son niveau, sa production en mana/s (ticket #31 ;
+    ///     elle ouvre la table de captation à qui sait compter les siens), la barre vers le
+    ///     prochain bonus de production, et « Améliorer » ;
+    ///   - atteinte, pas encore accueillie : « un banc s'attarde », et « Accueillir » ;
     ///   - plus bas : grisée, sans nom, avec la profondeur où on la trouvera.
     /// Sous le lieu, le suivant, verrouillé : on voit qu'il y a de la suite, pas ce qu'elle est.
     ///
@@ -210,10 +210,10 @@ namespace IdlePond.Jeu.UI
                 else
                 {
                     Elements.Poser(carte.Crans, Format.CransDeLaCarte(niveau));
+                    // Toujours chiffrée (ticket #31) : sa contribution à elle, pas le débit de la
+                    // mare. « Compter les siens » ouvre toujours la table de captation au toucher.
                     var compte = Economie.LitLesDebits(etat);
-                    Elements.Poser(carte.Production, compte
-                        ? Format.Remplir(E.DEBIT, Format.Montant(Economie.ProductionDeLEspece(etat, espece)))
-                        : Format.PenteDeLEspece(Economie.PartDeLEspece(etat, espece)));
+                    Elements.Poser(carte.Production, Format.ProductionDeLEspece(Economie.ProductionDeLEspece(etat, espece)));
                     Elements.Marquer(carte.Lien, "lien-muet", !compte);
                     var prochain = Constantes.SEUILS_DE_JALON.FirstOrDefault(s => s.Seuil > niveau);
                     Elements.RegleLaLargeur(carte.Remplissage, prochain == null ? 1 : niveau / (double)prochain.Seuil);
@@ -284,7 +284,7 @@ namespace IdlePond.Jeu.UI
             var confirme = carte.Confirmation.style.display == DisplayStyle.Flex;
             Elements.Montrer(carte.Apercu, apercu != null && !confirme);
             if (apercu == null) return;
-            var texte = Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.Debits(apercu));
+            var texte = Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.ProductionsDeLApercu(apercu));
             if (apercu.Manque.Gt(0)) texte = Format.Remplir(E.APERCU, texte, Format.Remplir(E.APERCU_MANQUE, Format.Cout(apercu.Manque)));
             Elements.Poser(carte.Apercu, texte);
         }
@@ -297,7 +297,7 @@ namespace IdlePond.Jeu.UI
             var niveau = NiveauDe(apres, carte.Espece.Id);
             if (niveau == NiveauDe(avant, carte.Espece.Id)) return;
             Elements.Poser(carte.Confirmation, Format.Remplir(E.ACHAT_CONFIRME, niveau,
-                Format.Montant(Economie.ProductionTotaleParSeconde(avant)), Format.Montant(Economie.ProductionTotaleParSeconde(apres))));
+                Format.Production(Economie.ProductionDeLEspece(avant, carte.Espece)), Format.Production(Economie.ProductionDeLEspece(apres, carte.Espece))));
             Elements.Montrer(carte.Confirmation, true);
             Elements.Montrer(carte.Apercu, false);
             carte.FinDeLaConfirmation?.Pause();
