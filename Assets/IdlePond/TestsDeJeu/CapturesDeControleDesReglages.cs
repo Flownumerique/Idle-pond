@@ -25,6 +25,7 @@ namespace IdlePond.TestsDeJeu
         static readonly (string Nom, FormatDAffichage Format, int Largeur, int Hauteur)[] CADRES =
         {
             ("telephone", FormatDAffichage.Telephone, 1080, 2340),
+            ("telephone-paysage", FormatDAffichage.Telephone, 2340, 1080),
             ("tablette-portrait", FormatDAffichage.Tablette, 1640, 2360),
             ("tablette-paysage", FormatDAffichage.Tablette, 2360, 1640),
             ("pc", FormatDAffichage.Pc, 1920, 1080),
@@ -43,6 +44,7 @@ namespace IdlePond.TestsDeJeu
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) Assert.Ignore("captures : il faut un affichage (pas -nographics)");
 
             ServicesDePartie.Oublier();
+            Volet.Oublier();
             SauvegardeDeTest.Rediriger();
             // Horloge figée : la fenêtre des dix touchers par seconde ne glisse que si on l'avance.
             var horloge = new HorlogeFigee(1_700_000_000_000L);
@@ -114,6 +116,28 @@ namespace IdlePond.TestsDeJeu
                         yield return new WaitForSeconds(0.6f);
                         Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-{nom}.png"));
                     }
+                    // Navigation du 2026-12-08 (#26) : le volet compact et étendu, et replié au PC.
+                    interfaceDeLaMare.Ouvrir(Tiroir.Especes);
+                    foreach (var (hauteur, nom) in new[] { (HauteurDuVolet.Compact, "volet-compact"), (HauteurDuVolet.Etendu, "volet-etendu") })
+                    {
+                        interfaceDeLaMare.ChoisirLaHauteur(hauteur);
+                        yield return new WaitForSeconds(0.6f);
+                        Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-{nom}.png"));
+                    }
+                    if (cadre.Format == FormatDAffichage.Pc)
+                    {
+                        interfaceDeLaMare.ReplierLeVolet(true);
+                        yield return new WaitForSeconds(0.6f);
+                        Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-volet-replie.png"));
+                    }
+                    interfaceDeLaMare.ChoisirLaHauteur(HauteurDuVolet.Intermediaire);
+                    // Navigation du 2026-12-08 (#46) : le cadrage de près, tiroir fermé.
+                    interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
+                    var scene = Object.FindAnyObjectByType<IdlePond.Jeu.Scene.SceneDeLaMare>();
+                    scene?.Choisir(IdlePond.Jeu.Scene.ModeDeCadrage.Heros);
+                    yield return new WaitForSeconds(0.6f);
+                    Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-de-pres.png"));
+                    scene?.Choisir(IdlePond.Jeu.Scene.ModeDeCadrage.Lieu);
                     interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
                     panneau.targetTexture = null;
                     Object.Destroy(rt);

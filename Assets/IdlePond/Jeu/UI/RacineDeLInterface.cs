@@ -418,6 +418,13 @@ namespace IdlePond.Jeu.UI
         }
 
         public HauteurDuVolet HauteurChoisie => Volet.Hauteur;
+
+        /// Replier le volet en bande, ou le déplier (PC en paysage ; ailleurs, sans effet visible).
+        public void ReplierLeVolet(bool replie)
+        {
+            Volet.Replie = replie;
+            AppliquerLeVolet();
+        }
         public bool VoletEpingle => Volet.Epingle && EstAuPc;
         public bool VoletReplie => Volet.Replie && EstAuPc;
         bool EstAuPc => racine != null && racine.ClassListContains(Adaptation.CLASSE_PC);
