@@ -1,0 +1,42 @@
+using IdlePond.Noyau;
+
+namespace IdlePond.Jeu
+{
+    /// <summary>
+    /// Les trois intensités de retour (guide UI/UX V2 §5, ticket #59). C'est la table unique à
+    /// laquelle les sons, les vibrations et les gerbes doivent répondre.
+    /// - **Courant** : un toucher, un achat ordinaire, un creux, un changement d'état de l'eau.
+    ///   Discret, il ne vibre jamais.
+    /// - **Seuil** : un seuil d'espèce, une tribu ralliée, le héros qui grandit, un nœud appris,
+    ///   un succès, une offrande.
+    /// - **Exceptionnel** : la percée vers un nouveau lieu, la renaissance.
+    ///
+    /// La table décrit, elle ne joue rien. `Sons`, `Vibrations` et `Gerbes` gardent leur rôle, et
+    /// les tests vérifient qu'ils restent dans l'ordre : un retour plus fort ne sonne ni ne vibre
+    /// moins qu'un plus faible.
+    /// </summary>
+    public enum IntensiteDeRetour { Courant = 0, Seuil = 1, Exceptionnel = 2 }
+
+    public static class IntensitesDeRetour
+    {
+        public static IntensiteDeRetour De(EvenementDeJeu e)
+        {
+            switch (e.Genre)
+            {
+                case GenreDEvenement.CreuxOuvert:
+                    return Economie.EstUnePercee((int)e.Valeur) ? IntensiteDeRetour.Exceptionnel : IntensiteDeRetour.Courant;
+                case GenreDEvenement.Renaissance:
+                    return IntensiteDeRetour.Exceptionnel;
+                case GenreDEvenement.SeuilFranchi:
+                case GenreDEvenement.EspeceConvaincue:
+                case GenreDEvenement.HerosGrandi:
+                case GenreDEvenement.TechniqueApprise:
+                case GenreDEvenement.SuccesObtenu:
+                case GenreDEvenement.OffrandeFaite:
+                    return IntensiteDeRetour.Seuil;
+                default:
+                    return IntensiteDeRetour.Courant;
+            }
+        }
+    }
+}

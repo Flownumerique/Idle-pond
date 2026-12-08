@@ -67,3 +67,29 @@ conserver l'ordre de révélation (#23), pour qu'un bouton qui apparaît ne dép
 - **Proposé, non appliqué.** Les familles du guide (captation / croissance / exploration /
   héritage) attendent la validation du noyau. Le rangement par portée n'invente ni bonus ni
   famille.
+
+## Retours : inventaire et intensités (ticket #59)
+
+Inventaire de ce qui existe déjà. Rien n'est refait.
+
+| Événement | Intensité | Son (`Sons`) | Vibration (`Vibrations`) | Gerbe (`Gerbes`) |
+|---|---|---|---|---|
+| Toucher la mare | courant | toucher, hauteur variée | 12 ms | onde |
+| Creux ordinaire | courant | roche | — | roche qui cède |
+| Achat (cran, bonus, amélioration) | courant | — | — | — (confirmation dans la carte, #25) |
+| Eau troublée, contenance pleine, descente bloquée/rouverte | courant | trouble (eau troublée seule) | — | vase (eau troublée seule) |
+| Seuil d'espèce | seuil | seuil | 25 ms | couronne d'or |
+| Tribu ralliée | seuil | ralliement | 40 ms | éclair d'eau claire |
+| Héros grandi, nœud appris, succès, offrande | seuil | — | — | — (annonces) |
+| Percée vers un lieu | exceptionnel | percée | 60 ms | percée contre la membrane |
+| Renaissance | exceptionnel | renaissance | 90 ms | — (éclosion, #44) |
+
+- **Appliqué.**
+  - La table `IntensitesDeRetour` est la référence.
+  - Des tests vérifient qu'un retour courant ne vibre jamais, qu'un retour exceptionnel sonne
+    et vibre, et qu'un retour plus fort ne vibre jamais moins qu'un plus faible.
+  - Le mouvement réduit, les volumes et la file d'annonces (#25) ne changent pas.
+- **À faire avec l'art et le son.** Le retour de seuil propre à chaque peuple (vague du Chœur,
+  nid de la Garde…) et le changement visuel du lieu synchronisé à l'achat. Ces nouveaux
+  éléments de DA doivent suivre la Bible et être validés (#30, #42, #44). Aucun effet générique
+  n'a été ajouté en attendant.
