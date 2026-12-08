@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace IdlePond.Jeu.Scene
@@ -29,6 +30,8 @@ namespace IdlePond.Jeu.Scene
             /// Le représentant de la tribu (Codex v1.4) : en tête de sa troupe, plus grand, quatre
             /// images de nage.
             public bool Representant;
+            /// Dessiné en grand (quatre images) : seulement quand l'alevin l'a rattrapé.
+            public bool EnGrand;
             public Sprite[] Images;
         }
 
@@ -50,6 +53,14 @@ namespace IdlePond.Jeu.Scene
 
         public int Nombre => tous.Count;
 
+        /// Les représentants posés, et combien d'entre eux en grand.
+        public int Representants => tous.Count(n => n.Representant);
+        public int RepresentantsEnGrand => tous.Count(n => n.Representant && n.EnGrand);
+
+        /// La largeur dessinée du représentant d'une tribu, ou 0 s'il ne nage pas.
+        public int LargeurDuRepresentant(string espece) =>
+            tous.FirstOrDefault(n => n.Representant && n.Espece == espece)?.Largeur ?? 0;
+
         public void Dessiner(VueDeScene vue)
         {
             Briques.Vider(racine);
@@ -66,10 +77,13 @@ namespace IdlePond.Jeu.Scene
 
                 // Le représentant d'abord : c'est lui qu'on suit des yeux (le fil des lamproies
                 // part de lui, le mirage se pose près de lui). Un seul par tribu.
-                var portraits = catalogue.ImagesDuRepresentant(p.Espece.Id);
+                // Tant que l'alevin est plus petit que lui, il nage à la taille de sa troupe
+                // (ticket #20) : c'est l'alevin qu'on doit trouver d'abord.
+                var enGrand = Gabarits.RepresentantEnGrand(vue.Heros.Stade);
+                var portraits = enGrand ? catalogue.ImagesDuRepresentant(p.Espece.Id) : images;
                 if (portraits != null && portraits.Length > 0 && portraits[0] != null)
                 {
-                    var cadreR = Gabarits.CADRE_DE_REPRESENTANT;
+                    var cadreR = enGrand ? Gabarits.CADRE_DE_REPRESENTANT : cadre;
                     // Une lamproie mère tient la paroi d'en face de la première de sa troupe.
                     var trajetR = accroche
                         ? Nage.TrajetAccroche(p.Index, 1, cadreR)
@@ -79,6 +93,7 @@ namespace IdlePond.Jeu.Scene
                         Rendu = Briques.Poser(racine, p.Espece.Id + " (représentant)", portraits[0], trajetR.X0, trajetR.Y, OrdreDeRendu.REPRESENTANTS),
                         Trajet = trajetR, Espece = p.Espece.Id, Largeur = cadreR.Largeur, Hauteur = cadreR.Hauteur, Bande = p.Index,
                         Numero = accroche ? 1 : -1, Effectif = effectif, Accroche = accroche, Representant = true, Images = portraits,
+                        EnGrand = enGrand,
                     });
                 }
 
@@ -173,10 +188,10 @@ namespace IdlePond.Jeu.Scene
                     ? ROUGE_DU_CHOEUR
                     : Color.white;
 
-                // Une lamproie accrochée ne bat pas de la queue : elle tient. Le représentant a
-                // quatre images, comme le héros.
-                var images = n.Representant ? Gabarits.IMAGES_DE_NAGE : Gabarits.IMAGES_D_ESPECE;
-                var image = n.Accroche ? 0 : (int)((secondes * (n.Representant ? 6 : 4) + n.Trajet.Phase * 3) % images);
+                // Une lamproie accrochée ne bat pas de la queue : elle tient. Le représentant en
+                // grand a quatre images, comme le héros.
+                var images = n.EnGrand ? Gabarits.IMAGES_DE_NAGE : Gabarits.IMAGES_D_ESPECE;
+                var image = n.Accroche ? 0 : (int)((secondes * (n.EnGrand ? 6 : 4) + n.Trajet.Phase * 3) % images);
                 var sprite = n.Images != null && image < n.Images.Length ? n.Images[image] : null;
                 if (sprite != null) n.Rendu.sprite = sprite;
             }

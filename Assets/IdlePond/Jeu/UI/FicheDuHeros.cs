@@ -24,6 +24,10 @@ namespace IdlePond.Jeu.UI
     public sealed class FicheDuHeros
     {
         readonly VisualElement racine;
+        readonly Func<Scene.CatalogueDArt> catalogue;
+        readonly Icone icone;
+        readonly VisualElement portrait;
+        string portraitPose;
         readonly Label libelle;
         readonly Label sejour;
         readonly Label captation;
@@ -38,13 +42,21 @@ namespace IdlePond.Jeu.UI
         readonly List<(NoeudTechnique Noeud, VisualElement Ligne)> savoirs = new List<(NoeudTechnique, VisualElement)>();
         readonly Label savoirProchain;
 
-        public FicheDuHeros(VisualElement racine)
+        /// `catalogue` : le catalogue d'art de la scène, d'où vient son portrait (ticket #20) :
+        /// le corps du stade qu'il a dans la mare, ses marques et leur teinte. Sans dessin (un
+        /// test d'interface seul), la vignette garde l'icône.
+        public FicheDuHeros(VisualElement racine, Func<Scene.CatalogueDArt> catalogue = null)
         {
             this.racine = racine;
+            this.catalogue = catalogue;
 
             var tete = Elements.Conteneur("fiche-tete");
             var vignette = Elements.Conteneur("vignette vignette-heros");
-            vignette.Add(new Icone(Icones.TOI));
+            icone = new Icone(Icones.TOI);
+            vignette.Add(icone);
+            portrait = Elements.Conteneur("portrait-du-heros", "portrait-du-heros");
+            Elements.Montrer(portrait, false);
+            vignette.Add(portrait);
             tete.Add(vignette);
             var noms = Elements.Conteneur("fiche-noms");
             noms.Add(Elements.Texte("titre lg", E.HEROS));
@@ -103,8 +115,44 @@ namespace IdlePond.Jeu.UI
             return valeur;
         }
 
+        /// Le corps du stade actuel, au repos (sa première image de nage), et par-dessus une
+        /// marque par assise traversée, comme dans la mare. Reposé seulement quand le stade,
+        /// les assises ou le catalogue changent.
+        void PoserLePortrait(EtatJeu etat)
+        {
+            var art = catalogue?.Invoke();
+            var stade = Scene.Gabarits.StadeDuNiveau(etat.Cycle.NiveauDuHeros);
+            var couches = etat.Permanent.Couches ?? Array.Empty<string>();
+            var corps = art != null ? art.CorpsDe(stade, 0) : null;
+            var clef = corps == null ? "" : stade + "|" + string.Join(",", couches);
+            if (clef == portraitPose) return;
+            portraitPose = clef;
+
+            portrait.Clear();
+            Elements.Montrer(portrait, corps != null);
+            Elements.Montrer(icone, corps == null);
+            if (corps == null) return;
+
+            Calque(portrait, corps, Scene.HerosEnPixels.TeinteDuCorps(couches));
+            foreach (var assise in couches)
+            {
+                var marque = art.MarqueDe(assise, stade);
+                if (marque == null) continue;
+                var calque = Elements.Conteneur("portrait-du-heros-marque");
+                Calque(calque, marque, UnityEngine.Color.white);
+                portrait.Add(calque);
+            }
+        }
+
+        static void Calque(VisualElement element, UnityEngine.Sprite sprite, UnityEngine.Color teinte)
+        {
+            element.style.backgroundImage = new StyleBackground(sprite);
+            element.style.unityBackgroundImageTintColor = teinte;
+        }
+
         public void Rafraichir(EtatJeu etat)
         {
+            PoserLePortrait(etat);
             var plein = Economie.EstSature(etat);
             Elements.Poser(libelle, Format.LibelleDuHeros(etat.Cycle.NiveauDuHeros));
             var acquis = (int)Math.Round(etat.Cycle.AcquisDeSejour * 100, MidpointRounding.AwayFromZero);

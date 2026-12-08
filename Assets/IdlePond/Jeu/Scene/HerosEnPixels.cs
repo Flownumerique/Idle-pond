@@ -114,23 +114,34 @@ namespace IdlePond.Jeu.Scene
 
             PoserSaLumiere(vue, bandeDuBas, cadre);
 
-            var teinte = Color.white;
             var rang = 0;
             foreach (var assise in heros.Couches ?? new string[0])
             {
                 var art = RegistreDArt.MarqueDe(assise);
                 if (art != null)
                 {
-                    if (art.Teinte.HasValue) teinte *= Briques.Couleur(art.Teinte.Value);
                     var sprite = catalogue != null ? catalogue.MarqueDe(assise, stade) : null;
                     if (sprite != null) marques.Add(Briques.Poser(racine, "Marque " + assise, sprite, 0, 0, OrdreDeRendu.MARQUES + rang));
                     if (art.Lumiere != null) lueurs.Add(Lueur(assise, art));
                 }
                 rang += 1;
             }
-            corps.color = teinte;
+            corps.color = TeinteDuCorps(heros.Couches);
             PoserSonEveil(heros.Renaissances);
             if (EnRenouveau) Montrer(false);
+        }
+
+        /// La teinte que ses marques posent sur tout son corps : la scène et sa fiche (ticket
+        /// #20) la lisent ici, pour qu'on y voie le même poisson.
+        public static Color TeinteDuCorps(IEnumerable<string> couches)
+        {
+            var teinte = Color.white;
+            foreach (var assise in couches ?? new string[0])
+            {
+                var art = RegistreDArt.MarqueDe(assise);
+                if (art != null && art.Teinte.HasValue) teinte *= Briques.Couleur(art.Teinte.Value);
+            }
+            return teinte;
         }
 
         /// Son corps, ses marques et son éveil : cachés pendant le renouveau.
@@ -285,11 +296,35 @@ namespace IdlePond.Jeu.Scene
         }
 
         /// Un toucher sur la mare : il sursaute de deux pixels, un quart de seconde (ticket #18).
-        public void Sursauter(double horloge) => debutDuSursaut = horloge;
+        /// Le premier de la séance (ticket #20), il s'allume en plus d'un éclair, sans
+        /// écailles, et bondit plus haut : c'est à lui que le doigt a parlé. Une séance qui
+        /// reprend une sauvegarde le rejoue, pour qu'on le retrouve parmi les vairons.
+        public void Sursauter(double horloge)
+        {
+            debutDuSursaut = horloge;
+            premierSursaut = false;
+            if (PremierToucherRecu || corps == null || EnRenouveau) return;
+            PremierToucherRecu = true;
+            premierSursaut = true;
+            Eclater(horloge, false);
+        }
+
+        /// Le premier toucher de la séance a eu sa réponse : l'éclair et le grand bond.
+        public bool PremierToucherRecu { get; private set; }
+        /// La hauteur du sursaut à cet instant, en pixels (0 au repos).
+        public int SursautA(double horloge)
+        {
+            var age = horloge - debutDuSursaut;
+            if (premierSursaut) return age < DUREE_DU_PREMIER_SURSAUT_S ? HAUTEUR_DU_PREMIER_SURSAUT_PX : 0;
+            return age < DUREE_DU_SURSAUT_S ? HAUTEUR_DU_SURSAUT_PX : 0;
+        }
 
         const double DUREE_DU_SURSAUT_S = 0.25;
         const int HAUTEUR_DU_SURSAUT_PX = 2;
+        const double DUREE_DU_PREMIER_SURSAUT_S = 0.4;
+        const int HAUTEUR_DU_PREMIER_SURSAUT_PX = 4;
         double debutDuSursaut = double.NegativeInfinity;
+        bool premierSursaut;
 
         public void Animer(double horloge)
         {
@@ -301,7 +336,7 @@ namespace IdlePond.Jeu.Scene
             corps.sprite = catalogue != null ? catalogue.CorpsDe(stade, image) : null;
             // Il respire d'un pixel, sur 2,2 s : jamais d'un demi-pixel.
             var monte = Mathf.Repeat(secondes, 2.2f) < 1.1f ? 1 : 0;
-            var sursaut = horloge - debutDuSursaut < DUREE_DU_SURSAUT_S ? HAUTEUR_DU_SURSAUT_PX : 0;
+            var sursaut = SursautA(horloge);
             racine.localPosition = new Vector3(x, y + monte + sursaut, 0f);
             AnimerLEveil(secondes);
             AnimerLeRenouveau(horloge);

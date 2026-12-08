@@ -196,7 +196,7 @@ namespace IdlePond.Jeu.UI
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher());
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour());
-            fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"));
+            fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene);
             heros = new Heros(racine.Q<VisualElement>("heros"), () => p.Grandir());
             captation = new Captation(racine.Q<VisualElement>("captation"), () =>
             {

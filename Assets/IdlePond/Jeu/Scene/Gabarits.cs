@@ -117,6 +117,13 @@ namespace IdlePond.Jeu.Scene
         public const int LONGUEUR_DE_REPRESENTANT = 60;
         public static readonly Cadre CADRE_DE_REPRESENTANT = new Cadre(94, 58);
 
+        /// Le représentant ne nage en grand qu'une fois l'alevin au moins aussi long que lui
+        /// (ticket #20) : avant, le Coryphée de 60 px écrasait l'alevin de 32 px à la surface, et
+        /// le joueur cherchait son poisson. Jusque-là, il nage à la taille de sa troupe, toujours
+        /// en tête ; sa fiche et la bibliothèque le montrent en grand dès sa conviction.
+        public static bool RepresentantEnGrand(int stadeDuHeros) =>
+            LONGUEURS_DU_CORPS[Math.Max(0, Math.Min(stadeDuHeros, LONGUEURS_DU_CORPS.Count - 1))] >= LONGUEUR_DE_REPRESENTANT;
+
         /// Le tronc : une ellipse. Il porte les ancrages et ne bouge pas d'une image de nage
         /// à l'autre — seule la queue bat (spec DA §3).
         public sealed record Tronc(double Cx, double Cy, double A, double B)
