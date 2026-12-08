@@ -1261,6 +1261,16 @@ namespace IdlePond.Noyau.Donnees
             public const string VUE_D_ENSEMBLE = "Ensemble";
             /// Navigation du 2026-12-08 : les trois cadrages.
             public const string CADRAGE_HEROS = "De près";
+
+            // Le volet de gestion (navigation du 2026-12-08, #26) : trois hauteurs au téléphone,
+            // trois largeurs en paysage ; épinglé et replié au PC. Ces libellés s'affichent en
+            // bulle et se lisent aux lecteurs d'écran ; les boutons portent un pictogramme.
+            public const string VOLET_AGRANDIR = "Agrandir le panneau";
+            public const string VOLET_REDUIRE = "Réduire le panneau";
+            public const string VOLET_EPINGLER = "Épingler le panneau";
+            public const string VOLET_DESEPINGLER = "Ne plus épingler";
+            public const string VOLET_REPLIER = "Replier le panneau";
+            public const string VOLET_DEPLIER = "Déplier le panneau";
             public const string CADRAGE_LIEU = "Le lieu";
             public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
             /* Ticket #41 : la carte des profondeurs découvertes. */

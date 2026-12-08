@@ -30,6 +30,7 @@ namespace IdlePond.TestsDeJeu
         public IEnumerator Preparer()
         {
             ServicesDePartie.Oublier();
+            Volet.Oublier();
             SauvegardeDeTest.Rediriger();
             ServicesDePartie.Installer(new Partie(new HorlogeFigee(1_700_000_000_000L)));
             yield return ScenePixelTests.ChargerLaMare(_ => { });
@@ -43,7 +44,11 @@ namespace IdlePond.TestsDeJeu
         }
 
         [TearDown]
-        public void Ranger() => ServicesDePartie.Oublier();
+        public void Ranger()
+        {
+            ServicesDePartie.Oublier();
+            Volet.Oublier();
+        }
 
         static bool Visible(VisualElement e) => e.resolvedStyle.display != DisplayStyle.None;
 
@@ -138,6 +143,40 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun), "le volet rend la mare");
             Assert.That(racine.CarteOuverte, Is.True);
             Assert.That(partie.Etat.Cycle.Bonus.Count, Is.EqualTo(avant.Cycle.Bonus.Count), "rien d'acheté");
+        }
+
+        [UnityTest, Description("navigation du 2026-12-08 (#26) : trois hauteurs, gardées d'un tiroir à l'autre, la mare toujours jouable")]
+        public IEnumerator Le_volet_a_trois_hauteurs_et_s_en_souvient()
+        {
+            racine.Ouvrir(Tiroir.Toi);
+            yield return new WaitForSecondsRealtime(0.5f);
+            var racineVisuelle = arbre.Q("racine");
+            Assert.That(racineVisuelle.ClassListContains(Volet.CLASSE_INTERMEDIAIRE), Is.True, "on part de l'intermédiaire");
+            var eauAvant = arbre.Q("toucher").worldBound.height;
+
+            yield return Doigt.Toucher(arbre.Q("volet-reduire"));
+            yield return new WaitForSecondsRealtime(0.1f);
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact));
+            Assert.That(racineVisuelle.ClassListContains(Volet.CLASSE_COMPACT), Is.True);
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Toi), "changer de hauteur ne ferme rien");
+
+            yield return Doigt.Toucher(arbre.Q("volet-agrandir"));
+            yield return Doigt.Toucher(arbre.Q("volet-agrandir"));
+            yield return new WaitForSecondsRealtime(0.1f);
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Etendu));
+            Assert.That(arbre.Q("volet-agrandir").ClassListContains("inactif"), Is.True, "plus haut, c'est fini");
+            var eau = arbre.Q("toucher");
+            Assert.That(eau.worldBound.height, Is.GreaterThan(0f), "la mare garde une bande d'eau");
+            Assert.That(eau.worldBound.height, Is.LessThanOrEqualTo(eauAvant), "étendu, l'eau rapetisse");
+
+            // Un autre tiroir, puis rien, puis le premier : la hauteur tient le temps de la session.
+            racine.Ouvrir(Tiroir.Especes);
+            yield return null;
+            racine.Ouvrir(Tiroir.Aucun);
+            yield return new WaitForSecondsRealtime(0.4f);
+            racine.Ouvrir(Tiroir.Toi);
+            yield return null;
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Etendu));
         }
 
         [UnityTest, Description("Codex v1.6 : l'ordre du dock est Héros, Tribus, Explorer, Carnet, L'œuf")]

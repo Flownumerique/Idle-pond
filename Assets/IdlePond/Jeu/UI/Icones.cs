@@ -113,6 +113,74 @@ namespace IdlePond.Jeu.UI
             "............",
         };
 
+        /// Le volet (#26) : l'agrandir — en paysage, la flèche tourne vers la mare.
+        public static readonly string[] AGRANDIR =
+        {
+            "............",
+            "............",
+            "............",
+            ".....##.....",
+            "....####....",
+            "...##..##...",
+            "..##....##..",
+            ".##......##.",
+            "............",
+            "............",
+            "............",
+            "............",
+        };
+
+        /// … le réduire.
+        public static readonly string[] REDUIRE =
+        {
+            "............",
+            "............",
+            "............",
+            "............",
+            ".##......##.",
+            "..##....##..",
+            "...##..##...",
+            "....####....",
+            ".....##.....",
+            "............",
+            "............",
+            "............",
+        };
+
+        /// … l'épingler, au PC.
+        public static readonly string[] EPINGLE =
+        {
+            "............",
+            "...######...",
+            "....####....",
+            "....####....",
+            "....####....",
+            "...######...",
+            "..########..",
+            ".....##.....",
+            ".....##.....",
+            ".....##.....",
+            ".....##.....",
+            "............",
+        };
+
+        /// … le replier en bande, au PC.
+        public static readonly string[] REPLIER =
+        {
+            "............",
+            ".##.........",
+            ".##.....#...",
+            ".##......#..",
+            ".##.......#.",
+            ".##.########",
+            ".##.......#.",
+            ".##......#..",
+            ".##.....#...",
+            ".##.........",
+            "............",
+            "............",
+        };
+
         /// La goutte du mana, devant son chiffre dans la barre du haut.
         public static readonly string[] GOUTTE =
         {
@@ -626,6 +694,7 @@ namespace IdlePond.Jeu.UI
             ("cadenas", CADENAS), ("croix", CROIX), ("goutte", GOUTTE), ("etincelle", ETINCELLE),
             ("engrenage", ENGRENAGE), ("baisse", BAISSE), ("sablier", SABLIER),
             ("debloquer", DEBLOQUER), ("haut-parleur", HAUT_PARLEUR), ("pile", PILE), ("vibreur", VIBREUR),
+            ("agrandir", AGRANDIR), ("reduire", REDUIRE), ("epingle", EPINGLE), ("replier", REPLIER),
         };
 
         /// Les cases pleines, en (colonne, ligne) depuis le coin haut gauche.

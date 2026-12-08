@@ -273,7 +273,7 @@ namespace IdlePond.Jeu.UI
                 racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
             debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.AcheterUnBonus(id));
             annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id), OuvrirLeChapitre);
-            dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir);
+            dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir, () => VoletEpingle);
             menu = new MenuDesReglages(racine.Q<VisualElement>("menu-reglages"), reglages, FormatReconnu,
                 () => Screen.fullScreen, AffichageDeLApplication.PleinEcranReglable, AffichageDeLApplication.Mobile,
                 () =>
@@ -360,10 +360,74 @@ namespace IdlePond.Jeu.UI
             titres.Add(titreDuTiroir);
             titres.Add(sousTitreDuTiroir);
             tete.Add(titres);
+            // Navigation du 2026-12-08 (#26) : la hauteur du volet, et au PC l'épingle et le repli.
+            var boutons = Elements.Conteneur("volet-boutons", "volet-boutons");
+            voletReduire = BoutonDuVolet(boutons, Icones.REDUIRE, "volet-reduire", E.VOLET_REDUIRE,
+                () => ChoisirLaHauteur(Volet.Moins(Volet.Hauteur)));
+            voletAgrandir = BoutonDuVolet(boutons, Icones.AGRANDIR, "volet-agrandir", E.VOLET_AGRANDIR,
+                () => ChoisirLaHauteur(Volet.Plus(Volet.Hauteur)));
+            voletReplier = BoutonDuVolet(boutons, Icones.REPLIER, "volet-replier", E.VOLET_REPLIER, () =>
+            {
+                Volet.Replie = !Volet.Replie;
+                AppliquerLeVolet();
+            });
+            voletEpingler = BoutonDuVolet(boutons, Icones.EPINGLE, "volet-epingler", E.VOLET_EPINGLER, () =>
+            {
+                Volet.Epingle = !Volet.Epingle;
+                AppliquerLeVolet();
+            });
+            tete.Add(boutons);
             var fermer = Elements.Conteneur("tiroir-fermer", "tiroir-fermer");
             fermer.Add(new Icone(Icones.CROIX));
             fermer.AddManipulator(new Clickable(() => dock.Fermer()));
             tete.Add(fermer);
+            // Glisser la tête choisit la hauteur la plus proche ; la toucher passe à la suivante.
+            tete.AddManipulator(new PoigneeDuVolet(() => centre, () => paysage, ChoisirLaHauteur,
+                () => ChoisirLaHauteur(Volet.Suivante(Volet.Hauteur))));
+            AppliquerLeVolet();
+        }
+
+        VisualElement voletReduire, voletAgrandir, voletReplier, voletEpingler;
+
+        static VisualElement BoutonDuVolet(VisualElement parent, string[] grille, string nom, string libelle, Action action)
+        {
+            var bouton = Elements.Conteneur("volet-bouton", nom);
+            bouton.Add(new Icone(grille));
+            bouton.tooltip = libelle;
+            bouton.AddManipulator(new Clickable(action));
+            parent.Add(bouton);
+            return bouton;
+        }
+
+        /// Navigation du 2026-12-08 (#26) : la hauteur du volet, gardée le temps de la session.
+        public void ChoisirLaHauteur(HauteurDuVolet hauteur)
+        {
+            Volet.Hauteur = hauteur;
+            Volet.Replie = false;
+            AppliquerLeVolet();
+        }
+
+        public HauteurDuVolet HauteurChoisie => Volet.Hauteur;
+        public bool VoletEpingle => Volet.Epingle && EstAuPc;
+        public bool VoletReplie => Volet.Replie && EstAuPc;
+        bool EstAuPc => racine != null && racine.ClassListContains(Adaptation.CLASSE_PC);
+
+        /// Les classes du volet sur la racine : le .uss en tire hauteur, largeur et repli, et la
+        /// mare se range dans ce qui reste. L'épingle et le repli ne valent qu'au PC.
+        void AppliquerLeVolet()
+        {
+            if (racine == null) return;
+            foreach (var classe in Volet.CLASSES_DE_HAUTEUR)
+                racine.EnableInClassList(classe, classe == Volet.ClasseDe(Volet.Hauteur));
+            racine.EnableInClassList(Volet.CLASSE_EPINGLE, VoletEpingle);
+            racine.EnableInClassList(Volet.CLASSE_REPLIE, VoletReplie);
+            if (voletReduire == null) return;
+            Elements.Marquer(voletReduire, "inactif", Volet.Hauteur == HauteurDuVolet.Compact);
+            Elements.Marquer(voletAgrandir, "inactif", Volet.Hauteur == HauteurDuVolet.Etendu);
+            Elements.Marquer(voletEpingler, "actif", VoletEpingle);
+            Elements.Marquer(voletReplier, "actif", VoletReplie);
+            voletEpingler.tooltip = VoletEpingle ? E.VOLET_DESEPINGLER : E.VOLET_EPINGLER;
+            voletReplier.tooltip = VoletReplie ? E.VOLET_DEPLIER : E.VOLET_REPLIER;
         }
 
         static void ConfigurerLeDefilement(ScrollView defilement)
@@ -778,6 +842,7 @@ namespace IdlePond.Jeu.UI
                     classeDeFormat = classe;
                     foreach (var autre in Adaptation.CLASSES_DE_FORMAT) racine.EnableInClassList(autre, autre == classe);
                     Echelonner(format);
+                    AppliquerLeVolet();
                 }
             }
             if (!(largeur > 0 && hauteur > 0)) return;

@@ -2833,3 +2833,182 @@
     align-self: flex-start;
     margin-bottom: 18px;
 }
+
+/* ─── Navigation du 2026-12-08 (#26) : le volet de gestion ──────────────────────────
+   Trois hauteurs au téléphone en portrait (compact, intermédiaire, étendu), les mêmes en
+   largeur en paysage ; au PC, trois colonnes — navigation | mare | gestion — et un volet
+   épinglable et repliable. Les parts sont celles de `Volet.Part` : à régler sur appareil.
+   La mare garde toujours une bande d eau jouable ; l alevin s y recadre (#scene mesurée). */
+
+.volet-boutons {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 16px;
+}
+
+.volet-bouton {
+    width: 96px;
+    height: 96px;
+    margin-left: 10px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 28px;
+    background-color: var(--couleur-surface);
+    color: var(--couleur-jour-doux);
+}
+
+.volet-bouton > .icone {
+    width: 40px;
+    height: 40px;
+}
+
+.volet-bouton.inactif {
+    opacity: 0.35;
+}
+
+.volet-bouton.actif {
+    color: var(--couleur-mana);
+}
+
+/* L épingle et le repli ne valent qu au PC. */
+.volet-bouton#volet-epingler,
+.volet-bouton#volet-replier {
+    display: none;
+}
+
+.pc .volet-bouton#volet-epingler,
+.pc.paysage .volet-bouton#volet-replier {
+    display: flex;
+}
+
+/* En paysage, les flèches tournent : agrandir, c est gagner vers la mare. */
+.paysage .volet-bouton#volet-agrandir > .icone,
+.paysage .volet-bouton#volet-reduire > .icone {
+    rotate: -90deg;
+}
+
+/* — Portrait : trois hauteurs — */
+.volet-compact .tiroir { height: 34%; }
+.volet-etendu .tiroir { height: 80%; }
+
+.volet-compact .centre.tiroir-ouvert > .scene,
+.volet-compact .centre.tiroir-ouvert > .toucher {
+    bottom: 34%;
+}
+
+.volet-etendu .centre.tiroir-ouvert > .scene,
+.volet-etendu .centre.tiroir-ouvert > .toucher {
+    bottom: 80%;
+}
+
+/* — Paysage : trois largeurs (tablette, téléphone couché, PC) — */
+.paysage.volet-compact .tiroir { height: auto; width: 34%; min-width: 480px; }
+.paysage.volet-etendu .tiroir { height: auto; width: 60%; }
+
+.paysage.volet-compact .centre.tiroir-ouvert > .scene,
+.paysage.volet-compact .centre.tiroir-ouvert > .toucher {
+    bottom: 0;
+    right: 34%;
+}
+
+.paysage.volet-etendu .centre.tiroir-ouvert > .scene,
+.paysage.volet-etendu .centre.tiroir-ouvert > .toucher {
+    bottom: 0;
+    right: 60%;
+}
+
+.paysage.volet-compact .centre.tiroir-ouvert > .creuser,
+.paysage.volet-compact .centre.tiroir-ouvert > .visite {
+    right: 36%;
+}
+
+.paysage.volet-etendu .centre.tiroir-ouvert > .creuser,
+.paysage.volet-etendu .centre.tiroir-ouvert > .visite {
+    right: 62%;
+}
+
+/* La poignée, en paysage : sur le bord gauche, on tire de côté. */
+.paysage .tiroir-poignee {
+    top: 50%;
+    left: 14px;
+    width: 11px;
+    height: 100px;
+    margin-left: 0;
+    margin-top: -50px;
+}
+
+/* — Le téléphone couché : un volet plus étroit au compact, la mare d abord — */
+.paysage.telephone.volet-compact .tiroir { min-width: 0; }
+
+/* — PC : trois colonnes. La navigation à gauche, sur toute la hauteur — */
+.pc.paysage > .dock {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 220px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 12px;
+    border-top-width: 0;
+    border-right-width: 2px;
+    border-right-color: var(--couleur-bord);
+}
+
+.pc.paysage .dock-bouton {
+    flex-grow: 0;
+    min-width: 0;
+    margin: 8px 0;
+    padding: 12px 0;
+}
+
+.pc.paysage > .barre,
+.pc.paysage > .centre {
+    margin-left: 220px;
+}
+
+.pc.paysage.vue-contemplation > .barre,
+.pc.paysage.vue-contemplation > .centre,
+.pc.paysage.vue-minimaliste > .centre {
+    margin-left: 0;
+}
+
+/* — PC : le volet replié, une bande qui garde sa tête et se déplie d un geste — */
+.pc.paysage.volet-replie .tiroir {
+    width: 168px;
+    min-width: 0;
+}
+
+.pc.paysage.volet-replie .defilement,
+.pc.paysage.volet-replie .tiroir-titres,
+.pc.paysage.volet-replie .volet-bouton#volet-agrandir,
+.pc.paysage.volet-replie .volet-bouton#volet-reduire,
+.pc.paysage.volet-replie .volet-bouton#volet-epingler {
+    display: none;
+}
+
+.pc.paysage.volet-replie .tiroir-tete {
+    flex-direction: column;
+    padding: 44px 12px 20px 12px;
+}
+
+.pc.paysage.volet-replie .volet-boutons {
+    margin-right: 0;
+    margin-bottom: 16px;
+}
+
+.pc.paysage.volet-replie .centre.tiroir-ouvert > .scene,
+.pc.paysage.volet-replie .centre.tiroir-ouvert > .toucher {
+    bottom: 0;
+    right: 168px;
+}
+
+.pc.paysage.volet-replie .centre.tiroir-ouvert > .creuser,
+.pc.paysage.volet-replie .centre.tiroir-ouvert > .visite {
+    right: 190px;
+}
+
+/* — PC : épinglé, le volet se marque d un liseré — */
+.pc.volet-epingle .tiroir {
+    border-left-color: var(--couleur-mana);
+}

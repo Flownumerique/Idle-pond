@@ -41,9 +41,13 @@ namespace IdlePond.Jeu.UI
 
         public Tiroir Actif { get; private set; } = Tiroir.Aucun;
 
-        public Dock(VisualElement racine, Action surChangement)
+        /// Navigation du 2026-12-08 (#26) : un volet épinglé ne se referme pas en retouchant son onglet.
+        readonly Func<bool> epingle;
+
+        public Dock(VisualElement racine, Action surChangement, Func<bool> epingle = null)
         {
             this.surChangement = surChangement;
+            this.epingle = epingle;
             Bouton(racine, Tiroir.Toi, Icones.TOI, E.DOCK_TOI, "dock-toi");
             Bouton(racine, Tiroir.Especes, Icones.ESPECES, E.DOCK_ESPECES, "dock-especes");
             Bouton(racine, Tiroir.Debloquer, Icones.BOUSSOLE, E.DOCK_EXPLORER, "dock-explorer");
@@ -60,7 +64,7 @@ namespace IdlePond.Jeu.UI
             var bouton = Elements.Conteneur("dock-bouton", nom);
             bouton.Add(new Icone(grille));
             bouton.Add(Elements.Texte("xs dock-libelle", libelle));
-            bouton.AddManipulator(new Clickable(() => Choisir(Actif == tiroir ? Tiroir.Aucun : tiroir)));
+            bouton.AddManipulator(new Clickable(() => Choisir(Actif == tiroir && Volet.SeFermeAuRetoucher(epingle?.Invoke() ?? false) ? Tiroir.Aucun : tiroir)));
             parent.Add(bouton);
             boutons[tiroir] = bouton;
             return bouton;
