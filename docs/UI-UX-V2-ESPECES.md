@@ -54,3 +54,7 @@ Le monde et ses peuples doivent paraître plus anciens que le héros. Vestiges e
 - Comparer deux tribus à même profondeur et plusieurs états de développement à cadrage identique ; identifier la tribu sans lire son nom. Tester un vrai seuil (vague rouge/nid existant), réouverture et renaissance, mouvement réduit, performance. Pas d'effet permanent inventé ni de doublon après reprise.
 - Vérifier les règles de révélation et le canon, les valeurs de captation et l'absence de mutation du noyau par le rendu. Tests EditMode/PlayMode et captures/vidéo en jeu ; rapport #53.
 - Tickets #30 #31 #35 #39 #42 #43 #55 #56 #57 #59. Le présent document approfondit les tickets existants, sans lancer un chantier concurrent.
+
+
+## Apport de sources Aseprite (8 décembre 2026)
+Les dix dessins fournis par l'auteur sont archivés sans modification dans [docs/da/sources/2026-12-08](da/sources/2026-12-08/README.md), avec inventaire, empreintes et suggestions de dérivation fantasy. Le [ticket #61](https://github.com/Flownumerique/Idle-pond/issues/61) couvre leur préparation et validation avant intégration Unity. Grenouille-chantre, Cour des Brochets et Carapaces sont des rattachements de conception au Codex ; le banc de sardines est une étude de composition. Les autres créatures et leurs affinités restent à arbitrer, notamment les espèces marines. Pas de changement du bestiaire producteur ni de révélation anticipée.
