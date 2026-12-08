@@ -496,6 +496,9 @@ namespace IdlePond.Jeu
         /// du code n'est pas crédité. Sinon, garder un vieux code et le recoller vaudrait une
         /// absence à volonté.
         /// </summary>
+        /// Lit un code sans rien écrire ni remplacer (revue #66) : pour montrer ce qu'il contient.
+        public Import Examiner(string code) => Persistance.Importer(code, horloge);
+
         public Import Importer(string code, string dossier)
         {
             var import = Persistance.Importer(code, horloge);

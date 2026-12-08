@@ -292,6 +292,12 @@ namespace IdlePond.Jeu.UI
                         catch (Exception) { return false; }
                     },
                     Importer = ImporterLaPartie,
+                    Examiner = code =>
+                    {
+                        var lu = partie.Examiner(code);
+                        if (!lu.Reussi) return (lu.Refus, null);
+                        return (null, ResumeDeLaPartie.De(lu.Etat, null, premiereFois: false));
+                    },
                     EnvoyerLeReleve = EnvoyerLeReleve,
                     SauvegarderMaintenant = Boucle.SauvegarderMaintenant,
                 });

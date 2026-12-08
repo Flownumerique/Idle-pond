@@ -67,6 +67,9 @@ namespace IdlePond.Jeu.UI
             /// Pose le code dans le presse-papiers ; vrai seulement si on a pu le relire (#50).
             public Func<string, bool> Copier;
             public Func<string, string> Importer;
+            /// Lit un code SANS rien écrire (#50, revue #66) : le refus, ou ce que la partie
+            /// importée contient, pour le montrer avant de remplacer quoi que ce soit.
+            public Func<string, (string Refus, ResumeDeLaPartie Resume)> Examiner;
             /// Envoyer le relevé (télémétrie, 2026-12-02) : reçoit le rappel qui pose le texte final.
             public Action<Action<string>> EnvoyerLeReleve;
             /// Sauvegarder maintenant (#50, #66) : faux si la demande est refusée (une autre attend).
@@ -345,15 +348,70 @@ namespace IdlePond.Jeu.UI
             reprendre.Add(colle);
             var refus = Elements.Texte("doux sm reglages-detail code-refus", "", "code-refus");
             Elements.Montrer(refus, false);
-            reprendre.Add(BoutonAConfirmer(E.REPRENDRE_CE_CODE, "reprendre-le-code", "bouton-danger", () =>
+            // Revue #66 : d'abord lire le code, sans rien écrire ; puis montrer ce qu'il contient,
+            // et seulement alors proposer de remplacer la partie, avec une confirmation.
+            var examen = Elements.Conteneur("carte reglages-examen", "code-examen");
+            var resume = Elements.Texte("sm reglages-detail", "", "code-resume");
+            examen.Add(Elements.Texte("titre base", E.CODE_CONTIENT));
+            examen.Add(resume);
+            examen.Add(Elements.Texte("doux sm reglages-detail", E.CODE_AVANT_DE_REMPLACER));
+            var remplacer = BoutonAConfirmer(E.REPRENDRE_CE_CODE, "reprendre-le-code", "bouton-danger", () =>
             {
                 var raison = transfert.Importer(colle.value);
                 Elements.Poser(refus, raison ?? "");
                 Elements.Montrer(refus, raison != null);
+                Elements.Montrer(examen, false);
                 if (raison == null) colle.value = "";
+            });
+            examen.Add(remplacer);
+            var annuler = Elements.Conteneur("bouton bouton-sobre reglages-action", "code-annuler");
+            annuler.Add(Elements.Texte("base titre", E.ANNULER));
+            annuler.AddManipulator(new Clickable(() =>
+            {
+                Elements.Montrer(examen, false);
+                Fermer();
             }));
+            examen.Add(annuler);
+            Elements.Montrer(examen, false);
+
+            var lire = Elements.Conteneur("bouton bouton-sobre reglages-action", "lire-le-code");
+            lire.Add(Elements.Texte("base titre", E.LIRE_CE_CODE));
+            lire.AddManipulator(new Clickable(() =>
+            {
+                Fermer();
+                if (transfert.Examiner == null)
+                {
+                    Elements.Montrer(examen, true);
+                    Elements.Poser(resume, "");
+                    return;
+                }
+                var (raison, lu) = transfert.Examiner(colle.value);
+                Elements.Poser(refus, raison ?? "");
+                Elements.Montrer(refus, raison != null);
+                Elements.Montrer(examen, raison == null);
+                if (raison == null) Elements.Poser(resume, DecrireLImport(lu));
+            }));
+            reprendre.Add(lire);
             reprendre.Add(refus);
-            colle.RegisterValueChangedCallback(_ => Elements.Montrer(refus, false));
+            reprendre.Add(examen);
+            colle.RegisterValueChangedCallback(_ =>
+            {
+                Elements.Montrer(refus, false);
+                Elements.Montrer(examen, false);
+            });
+            // Le tiroir refermé, un examen en attente ne survit pas : il faudra relire le code.
+            annulations.Add(() => Elements.Montrer(examen, false));
+        }
+
+        /// Ce que contient la partie d'un code : le lieu le plus bas, le mana, la vie s'il y en a eu plusieurs.
+        public static string DecrireLImport(ResumeDeLaPartie r)
+        {
+            if (r == null) return "";
+            var morceaux = new List<string>();
+            if (r.Lieu != null) morceaux.Add(r.Lieu);
+            if (r.Vie != null) morceaux.Add(r.Vie);
+            if (r.Mana != null) morceaux.Add(r.Mana);
+            return string.Join(" · ", morceaux);
         }
 
         /// <summary>

@@ -1073,7 +1073,12 @@ namespace IdlePond.Noyau.Donnees
             public const string A_PROPOS_COMMIT = "Commit complet";
             public const string REPRENDRE_UN_CODE = "Reprendre une partie";
             public const string REPRENDRE_DETAIL = "Colle un code ici. Il remplace ta partie ; une copie de celle-ci est gardée à côté de la sauvegarde.";
-            public const string REPRENDRE_CE_CODE = "Reprendre ce code";
+            public const string REPRENDRE_CE_CODE = "Remplacer ma partie";
+            /// #50, revue #66 : le code se lit d'abord, sans rien écrire.
+            public const string LIRE_CE_CODE = "Lire ce code";
+            public const string CODE_CONTIENT = "Ce code contient";
+            public const string CODE_AVANT_DE_REMPLACER = "Ta partie actuelle sera remplacée. Pour pouvoir y revenir ailleurs, copie d’abord son code (Emporter ta partie, juste au-dessus).";
+            public const string ANNULER = "Annuler";
             public const string ENVOYER_LE_RELEVE = "Envoyer le relevé";
             public const string ENVOYER_DETAIL = "Pour mesurer la partie : envoie au PC ce que le jeu a noté.";
             public const string ENVOI_EN_COURS = "Envoi…";

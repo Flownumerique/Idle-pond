@@ -188,6 +188,45 @@ namespace IdlePond.TestsDeJeu
             Assert.That(ServicesDePartie.Partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(etatAvant.Cycle.PaliersOuverts));
         }
 
+        IEnumerator ToucherApresDefilement(string nom)
+        {
+            var element = racine.Q<VisualElement>(nom);
+            element.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(element);
+            yield return null;
+            yield return null;
+            yield return Doigt.Toucher(element);
+        }
+
+        [UnityTest, Description("#50/#66 : un code se lit d'abord, sans rien remplacer, et s'annule")]
+        public IEnumerator Un_code_se_lit_avant_de_remplacer_la_partie()
+        {
+            DonnerDuMana();
+            var code = ServicesDePartie.Partie.Exporter();
+            var partie = ServicesDePartie.Partie;
+            partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { ManaCourant = new Decimal(42) } });
+            yield return OuvrirLaCategorie("onglet-sauvegarde");
+
+            racine.Q<TextField>("code-colle").value = code;
+            yield return ToucherApresDefilement("lire-le-code");
+            Assert.That(Visible("code-examen"), Is.True, "le contenu du code est montré");
+            Assert.That(racine.Q<Label>("code-resume").text, Does.Contain("mana"));
+            Assert.That(ServicesDePartie.Partie.Etat.Cycle.ManaCourant.ToNumber(), Is.LessThan(100), "lire ne remplace rien");
+
+            yield return ToucherApresDefilement("code-annuler");
+            Assert.That(Visible("code-examen"), Is.False);
+            Assert.That(ServicesDePartie.Partie.Etat.Cycle.ManaCourant.ToNumber(), Is.LessThan(100), "annuler ne remplace rien");
+        }
+
+        [UnityTest, Description("#50/#66 : un code abîmé est refusé à la lecture, rien n'est proposé")]
+        public IEnumerator Un_code_abime_est_refuse_a_la_lecture()
+        {
+            yield return OuvrirLaCategorie("onglet-sauvegarde");
+            racine.Q<TextField>("code-colle").value = "pas un code";
+            yield return ToucherApresDefilement("lire-le-code");
+            Assert.That(Visible("code-refus"), Is.True);
+            Assert.That(Visible("code-examen"), Is.False);
+        }
+
         [UnityTest, Description("#66 : rétablir les réglages ne touche pas la partie")]
         public IEnumerator Retablir_les_reglages_ne_touche_pas_la_partie()
         {
