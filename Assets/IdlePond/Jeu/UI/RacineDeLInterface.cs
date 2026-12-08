@@ -369,6 +369,7 @@ namespace IdlePond.Jeu.UI
 
         /// Le tiroir d'avant : quitter la Bibliothèque marque son récit comme lu.
         Tiroir tiroirPrecedent = Tiroir.Aucun;
+        readonly MemoireDeDefilement defilements = new MemoireDeDefilement();
 
         /// Le délai entre une descente et sa première annonce : le temps que le fond s'ouvre et que
         /// l'alevin y plonge (ticket #22) : le joueur voit son geste avant toute annonce.
@@ -699,6 +700,9 @@ namespace IdlePond.Jeu.UI
             annonces?.Suspendre(actif != Tiroir.Aucun);
             // Quitter la Bibliothèque : ce qu'elle racontait est lu.
             if (tiroirPrecedent == Tiroir.Journal && actif != Tiroir.Journal) succes?.RecitLu();
+            // Tickets #26, #35 : le tiroir qu'on quitte garde sa position de défilement.
+            if (tiroirPrecedent != actif) defilements.Garder(tiroirPrecedent, defilement.scrollOffset);
+            var changeDeTiroir = tiroirPrecedent != actif;
             tiroirPrecedent = actif;
             // Quitter les réglages, même pour un autre tiroir, désarme ce qui attendait une
             // confirmation : un seul toucher au retour ne doit rien effacer.
@@ -712,7 +716,17 @@ namespace IdlePond.Jeu.UI
                 Elements.Poser(titreDuTiroir, titre);
                 Elements.Poser(sousTitreDuTiroir, sousTitre);
                 foreach (var paire in contenus) Elements.Montrer(paire.Value, paire.Key == actif);
-                defilement.scrollOffset = Vector2.zero;
+                if (changeDeTiroir)
+                {
+                    // Posée tout de suite, puis après la mise en page : avant elle, la liste n'a
+                    // pas encore sa hauteur et le défilement serait ramené en haut.
+                    var position = defilements.Retrouver(actif);
+                    defilement.scrollOffset = position;
+                    defilement.schedule.Execute(() =>
+                    {
+                        if (dock.Actif == actif) defilement.scrollOffset = position;
+                    });
+                }
                 var voilee = AvecVoile(actif);
                 Elements.Montrer(voile, voilee);
                 if (!voilee) voile.RemoveFromClassList("ouvert");
@@ -778,6 +792,8 @@ namespace IdlePond.Jeu.UI
             if (debloquer == null || dock == null) return;
             debloquer.Choisir(vue);
             if (partie != null) debloquer.Rafraichir(partie.Etat);
+            // Un lien vers une entrée : le tiroir s'ouvre en haut, sur elle.
+            if (dock.Actif != Tiroir.Debloquer) defilements.ParUnLien();
             dock.Choisir(Tiroir.Debloquer);
         }
 

@@ -765,6 +765,11 @@ namespace IdlePond.Noyau.Donnees
             public const string MONTER_UN_CRAN = "1 niveau";
             public const string MONTER_JUSQU_AU_SEUIL = "jusqu’au prochain bonus";
             public const string FACON_DE_MONTER = "Améliorer de";
+            /// Ce que la liste montre (ticket #35), gardé le temps de la séance.
+            public const string FILTRE_TOUTES = "Toutes";
+            public const string FILTRE_LIEU_ACTUEL = "Lieu actuel";
+            public const string FILTRE_DISPONIBLES = "Disponibles";
+            public const string AUCUNE_DISPONIBLE = "Rien n’est à ta portée pour l’instant.";
             public const string CREUSER = "Creuser plus bas";
             /// « La file » : des creux demandés d'avance attendent leur mana.
             public const string CREUSER_EN_ATTENTE = "Creuser plus bas · {0} en attente";

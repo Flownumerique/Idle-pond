@@ -2403,3 +2403,17 @@
 .apercu-d-amelioration {
     margin-top: 2px;
 }
+
+/* Ticket #35 : filtres de la liste, lieux repliables. */
+.filtres-especes {
+    margin-bottom: 8px;
+}
+
+.entete-de-lieu.replie {
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.aucune-disponible {
+    margin: 16px 0;
+}
