@@ -23,16 +23,33 @@ namespace IdlePond.Jeu.UI
     /// coûte combien, tout vient d'`Economie`. Les rangées sont créées une fois puis mises à
     /// jour, comme celles des espèces.
     /// </summary>
+    /// Les vues du tiroir. `Creuser` et `Ameliorer` (ticket #32) : le volet compact qu'un geste
+    /// de la mare ouvre, sans les puces ; la liste complète reste à un toucher.
+    public enum VueDeDebloquer { Lieux, Bonus, Techniques, Creuser, Ameliorer }
+
     public sealed class Debloquer
     {
-        enum Vue { Lieux, Bonus, Techniques }
 
-        static readonly (Vue Vue, string Libelle)[] VUES =
+        static readonly (VueDeDebloquer Vue, string Libelle)[] VUES =
         {
-            (Vue.Lieux, E.ONGLET_LIEUX),
-            (Vue.Bonus, E.ONGLET_BONUS_DE_LIEU),
-            (Vue.Techniques, E.ONGLET_TECHNIQUES),
+            (VueDeDebloquer.Lieux, E.ONGLET_LIEUX),
+            (VueDeDebloquer.Bonus, E.ONGLET_BONUS_DE_LIEU),
+            (VueDeDebloquer.Techniques, E.ONGLET_TECHNIQUES),
         };
+
+        /// Une ligne du volet compact : nom, portée, niveau, prix, et le coût du geste avant/après.
+        sealed class Comparaison
+        {
+            public VisualElement Racine;
+            public Label Nom;
+            public Label Portee;
+            public Label Niveau;
+            public Label Effet;
+            public Label Indice;
+            public Label Max;
+            public BoutonDAchat Achat;
+            public string Id;
+        }
 
         sealed class Rangee
         {
@@ -77,7 +94,15 @@ namespace IdlePond.Jeu.UI
 
         readonly Action<string> surAchat;
         readonly List<VisualElement> puces = new List<VisualElement>();
-        readonly Dictionary<Vue, VisualElement> vues = new Dictionary<Vue, VisualElement>();
+        readonly Dictionary<VueDeDebloquer, VisualElement> vues = new Dictionary<VueDeDebloquer, VisualElement>();
+        readonly List<Comparaison> pourCreuser = new List<Comparaison>();
+        readonly List<Comparaison> pourAmeliorer = new List<Comparaison>();
+        readonly VisualElement listePourCreuser;
+        readonly VisualElement listePourAmeliorer;
+        readonly VisualElement filtres;
+        readonly VisualElement touteLaListe;
+        /// La vue montrée.
+        public VueDeDebloquer Vue { get; private set; }
         readonly List<Rangee> rangees = new List<Rangee>();
         readonly List<CarteDeLieu> cartes = new List<CarteDeLieu>();
         readonly List<GroupeDeBonus> groupes = new List<GroupeDeBonus>();
@@ -91,7 +116,7 @@ namespace IdlePond.Jeu.UI
             this.surAchat = surAchat;
             racine.AddToClassList("panneau");
 
-            var filtres = Elements.Conteneur("filtres filtres-mana", "debloquer-vues");
+            filtres = Elements.Conteneur("filtres filtres-mana", "debloquer-vues");
             for (var i = 0; i < VUES.Length; i++)
             {
                 var choisie = VUES[i].Vue;
@@ -118,7 +143,7 @@ namespace IdlePond.Jeu.UI
             aVenir.Add(Elements.Texte("doux base", E.INCONNU));
             lieux.Add(aVenir);
             racine.Add(lieux);
-            vues[Vue.Lieux] = lieux;
+            vues[VueDeDebloquer.Lieux] = lieux;
 
             /* — Les bonus de lieu ———————————————————————————————————————————————— */
             var bonus = Elements.Conteneur("debloquer-vue", "debloquer-bonus");
@@ -140,7 +165,7 @@ namespace IdlePond.Jeu.UI
                 groupes.Add(groupe);
             }
             racine.Add(bonus);
-            vues[Vue.Bonus] = bonus;
+            vues[VueDeDebloquer.Bonus] = bonus;
 
             /* — Les techniques ——————————————————————————————————————————————————— */
             var techniques = Elements.Conteneur("debloquer-vue", "debloquer-techniques");
@@ -149,15 +174,117 @@ namespace IdlePond.Jeu.UI
             foreach (var b in RegistreDesBonus.Techniques()) liste.Add(CreerRangee(b));
             techniques.Add(liste);
             racine.Add(techniques);
-            vues[Vue.Techniques] = techniques;
+            vues[VueDeDebloquer.Techniques] = techniques;
 
-            Choisir(Vue.Lieux);
+            /* — Le volet compact (ticket #32) ———————————————————————————————————— */
+            var creuser = Elements.Conteneur("debloquer-vue", "debloquer-pour-creuser");
+            creuser.Add(Elements.Texte("doux sm debloquer-explique", E.POUR_CREUSER_EXPLIQUE));
+            listePourCreuser = Elements.Conteneur("liste comparaisons");
+            creuser.Add(listePourCreuser);
+            racine.Add(creuser);
+            vues[VueDeDebloquer.Creuser] = creuser;
+
+            var ameliorer = Elements.Conteneur("debloquer-vue", "debloquer-pour-ameliorer");
+            ameliorer.Add(Elements.Texte("doux sm debloquer-explique", E.POUR_AMELIORER_EXPLIQUE));
+            listePourAmeliorer = Elements.Conteneur("liste comparaisons");
+            ameliorer.Add(listePourAmeliorer);
+            racine.Add(ameliorer);
+            vues[VueDeDebloquer.Ameliorer] = ameliorer;
+
+            // L'accès secondaire à la liste complète : comparer, retrouver une technique au maximum.
+            touteLaListe = Elements.Conteneur("lien debloquer-toute-la-liste", "debloquer-toute-la-liste");
+            touteLaListe.Add(Elements.Texte("sm", E.TOUTE_LA_LISTE));
+            touteLaListe.AddManipulator(new Clickable(() => Choisir(VueDeDebloquer.Lieux)));
+            racine.Add(touteLaListe);
+
+            Choisir(VueDeDebloquer.Lieux);
         }
 
-        void Choisir(Vue choisie)
+        public void Choisir(VueDeDebloquer choisie)
         {
+            Vue = choisie;
+            var compacte = choisie == VueDeDebloquer.Creuser || choisie == VueDeDebloquer.Ameliorer;
+            Elements.Montrer(filtres, !compacte);
+            Elements.Montrer(touteLaListe, compacte);
             for (var i = 0; i < VUES.Length; i++) Elements.Marquer(puces[i], "actif", VUES[i].Vue == choisie);
             foreach (var paire in vues) Elements.Montrer(paire.Value, paire.Key == choisie);
+        }
+
+        Comparaison CreerComparaison(Reductions.Reduction reduction)
+        {
+            var bonus = reduction.Bonus;
+            var texte = Textes.DuBonus(bonus.Id);
+            var c = new Comparaison { Id = bonus.Id };
+            c.Racine = Elements.Conteneur("rangee-espece rangee-bonus comparaison", "comparaison-" + bonus.Id);
+            var vignette = Elements.Conteneur("vignette vignette-bonus");
+            vignette.Add(new Icone(IconeDu(bonus.Genre)));
+            c.Racine.Add(vignette);
+            var infos = Elements.Conteneur("rangee-espece-infos");
+            var tete = Elements.Conteneur("rangee-bonus-tete");
+            c.Nom = Elements.Texte("titre base", texte.Nom);
+            tete.Add(c.Nom);
+            c.Portee = Elements.Texte("xs etiquette-de-genre", bonus.Assise == null
+                ? E.PORTEE_PARTOUT : Format.NomDeLAssiseCapitale(bonus.Assise));
+            tete.Add(c.Portee);
+            infos.Add(tete);
+            infos.Add(Elements.Texte("doux sm", Format.Remplir(texte.Effet, Format.Pourcent(bonus.Part))));
+            c.Niveau = Elements.Texte("chiffre doux xs");
+            infos.Add(c.Niveau);
+            c.Effet = Elements.Texte("chiffre mana sm comparaison-effet");
+            infos.Add(c.Effet);
+            c.Indice = Elements.Texte("tu xs");
+            infos.Add(c.Indice);
+            c.Racine.Add(infos);
+            var id = bonus.Id;
+            c.Achat = new BoutonDAchat("bouton-compact", E.ACHETER, () => surAchat(id));
+            c.Racine.Add(c.Achat.Racine);
+            c.Max = Elements.Texte("chiffre mana base bonus-max", E.AU_MAXIMUM);
+            c.Racine.Add(c.Max);
+            return c;
+        }
+
+        void Comparer(EtatJeu etat, IReadOnlyList<Reductions.Reduction> reductions, List<Comparaison> lignes, VisualElement liste, bool creuser)
+        {
+            // Les lignes se créent à la première rencontre d'un bonus, puis se réutilisent ;
+            // celles qui ne jouent plus (un autre lieu) se cachent.
+            foreach (var ligne in lignes) Elements.Montrer(ligne.Racine, false);
+            var mana = etat.Cycle.ManaCourant;
+            foreach (var r in reductions)
+            {
+                var c = lignes.FirstOrDefault(l => l.Id == r.Bonus.Id);
+                if (c == null)
+                {
+                    c = CreerComparaison(r);
+                    lignes.Add(c);
+                    liste.Add(c.Racine);
+                }
+                Elements.Montrer(c.Racine, true);
+                Elements.Marquer(c.Racine, "verrouillee", !r.Ouvert);
+                Elements.Poser(c.Niveau, Format.Remplir(E.REDUCTION_NIVEAU, r.Rang, r.Bonus.RangMax));
+                var change = r.Ouvert && !r.AuMaximum;
+                string effet;
+                if (creuser)
+                    effet = change ? Format.Remplir(E.REDUCTION_CREUSER, Format.Cout(r.Avant), Format.Cout(r.Apres))
+                                   : Format.Remplir(E.REDUCTION_CREUSER_ACTUEL, Format.Cout(r.Avant));
+                else
+                {
+                    var nom = Format.NomDeLEspece(r.Espece.Id);
+                    effet = change ? Format.Remplir(E.REDUCTION_AMELIORER, nom, Format.Cout(r.Avant), Format.Cout(r.Apres))
+                                   : Format.Remplir(E.REDUCTION_AMELIORER_ACTUEL, nom, Format.Cout(r.Avant));
+                }
+                Elements.Poser(c.Effet, effet);
+                Elements.Montrer(c.Indice, !r.Ouvert);
+                if (!r.Ouvert)
+                    Elements.Poser(c.Indice, r.Bonus.Assise == null
+                        ? Format.Remplir(E.TECHNIQUE_S_OUVRE_A, r.Bonus.MaitriseRequise)
+                        : Format.Remplir(E.BONUS_S_OUVRE_A, r.Bonus.MaitriseRequise));
+                Elements.Montrer(c.Max, r.Ouvert && r.AuMaximum);
+                Elements.Montrer(c.Achat.Racine, change);
+                if (!change) continue;
+                Elements.Poser(c.Achat.Cout, Format.Cout(r.Cout));
+                c.Achat.Progresser(mana, r.Cout);
+                c.Achat.Regler(mana.Gte(r.Cout));
+            }
         }
 
         /* ─── La construction ─────────────────────────────────────────────────────── */
@@ -273,6 +400,8 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             var mana = etat.Cycle.ManaCourant;
+            if (Vue == VueDeDebloquer.Creuser) Comparer(etat, Reductions.PourCreuser(etat), pourCreuser, listePourCreuser, true);
+            if (Vue == VueDeDebloquer.Ameliorer) Comparer(etat, Reductions.PourAmeliorer(etat), pourAmeliorer, listePourAmeliorer, false);
 
             foreach (var rangee in rangees)
             {
@@ -360,5 +489,43 @@ namespace IdlePond.Jeu.UI
             RegistreDesBonus.Tous.Count(b =>
                 Economie.BonusOuvert(etat, b) && !Economie.BonusAuMaximum(etat, b)
                 && etat.Cycle.ManaCourant.Gte(Economie.CoutDeBonus(etat, b)));
+    }
+}
+
+namespace IdlePond.Jeu.UI
+{
+    /// <summary>
+    /// Le lien posé près d'un geste de la mare (ticket #32) : « Creuser moins cher » sous
+    /// Creuser, « Améliorer moins cher » en tête des espèces. Il ouvre le volet compact en un
+    /// toucher, sans rien acheter ni creuser. Il ne paraît que si une réduction de ce geste est
+    /// ouverte et pas au maximum ; un point couleur mana dit qu'on peut en payer une — c'est
+    /// l'indication liée à l'action qui remplace la pastille du dock.
+    /// </summary>
+    public sealed class LienDeReduction
+    {
+        readonly VisualElement racine;
+        readonly VisualElement point;
+        readonly Func<EtatJeu, IReadOnlyList<Reductions.Reduction>> reductions;
+
+        public VisualElement Racine => racine;
+
+        public LienDeReduction(string nom, string libelle, Func<EtatJeu, IReadOnlyList<Reductions.Reduction>> reductions, Action surOuverture)
+        {
+            this.reductions = reductions;
+            racine = Elements.Conteneur("lien lien-de-reduction", nom);
+            racine.Add(Elements.Texte("xs", libelle));
+            point = Elements.Conteneur("lien-de-reduction-point");
+            racine.Add(point);
+            racine.AddManipulator(new Clickable(() => surOuverture?.Invoke()));
+            Elements.Montrer(racine, false);
+        }
+
+        public void Rafraichir(EtatJeu etat)
+        {
+            var liste = reductions(etat);
+            var utile = liste.Any(r => r.Ouvert && !r.AuMaximum);
+            Elements.Montrer(racine, utile);
+            Elements.Montrer(point, utile && Reductions.UneAchetable(liste, etat));
+        }
     }
 }

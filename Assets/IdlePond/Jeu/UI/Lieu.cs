@@ -90,7 +90,11 @@ namespace IdlePond.Jeu.UI
 
         /// `surAutreAchat` : toucher l'autre achat proposé ouvre Espèces, où il se fait.
         /// `horloge` : le temps en secondes (par défaut, celui de Unity, sans échelle).
-        public Creusement(VisualElement racine, Action surCreusement, Action surAutreAchat = null, Func<double> horloge = null)
+        readonly LienDeReduction moinsCher;
+
+        /// `surReductions` (ticket #32) : ouvre le volet qui compare ce qui rend Creuser moins cher.
+        public Creusement(VisualElement racine, Action surCreusement, Action surAutreAchat = null, Func<double> horloge = null,
+            Action surReductions = null)
         {
             this.racine = racine;
             this.horloge = horloge ?? (() => UnityEngine.Time.unscaledTimeAsDouble);
@@ -116,6 +120,8 @@ namespace IdlePond.Jeu.UI
             racine.Add(apercus);
             bouton = new BoutonDAchat("bouton-creuser", E.CREUSER, surCreusement);
             racine.Add(bouton.Racine);
+            moinsCher = new LienDeReduction("creuser-moins-cher", E.POUR_CREUSER, Reductions.PourCreuser, surReductions);
+            racine.Add(moinsCher.Racine);
         }
 
         public void Rafraichir(EtatJeu etat)
@@ -143,6 +149,7 @@ namespace IdlePond.Jeu.UI
                 libelle = demandes > 0 ? Format.Remplir(E.CREUSER_EN_ATTENTE, demandes) : E.CREUSER;
             Elements.Poser(bouton.Libelle, libelle);
             Apercevoir(etat);
+            moinsCher.Rafraichir(etat);
         }
 
         void Apercevoir(EtatJeu etat)

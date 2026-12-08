@@ -3,6 +3,7 @@ using IdlePond.Jeu;
 using IdlePond.Jeu.UI;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
+using Decimal = IdlePond.Noyau.Decimal;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -57,7 +58,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun));
             Assert.That(Visible(arbre.Q("tiroir")), Is.False);
             Assert.That(Visible(arbre.Q("voile-du-tiroir")), Is.False);
-            Assert.That(arbre.Q("dock").childCount, Is.EqualTo(5));
+            Assert.That(arbre.Q("dock").childCount, Is.EqualTo(4), "Débloquer n’est plus dans le dock (ticket #32)");
         }
 
         [UnityTest]
@@ -139,6 +140,52 @@ namespace IdlePond.TestsDeJeu
             partie.AcheterUnBonus("noue-vase");
             yield return null;
             Assert.That(Economie.RangDeBonus(partie.Etat, "noue-vase"), Is.EqualTo(1));
+        }
+
+        [UnityTest, Description("ticket #32 : à 4 brasses, Creuser ouvre en un geste le volet qui compare les réductions ; l'ouvrir n'achète ni ne creuse")]
+        public IEnumerator Creuser_moins_cher_compare_et_achete_volontairement()
+        {
+            var partie = ServicesDePartie.Partie;
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with
+            {
+                Cycle = e.Cycle with { PaliersOuverts = 4, ManaCourant = new Decimal(1e9) },
+                Permanent = e.Permanent with { ContenanceMana = new Decimal(1e12) },
+            });
+            VisualElement lien = null;
+            for (var i = 0; i < 60 && (lien == null || !Visible(lien)); i++)
+            {
+                yield return null;
+                lien = arbre.Q("creuser-moins-cher");
+            }
+            Assert.That(lien, Is.Not.Null);
+            Assert.That(Visible(lien), Is.True, "le lien paraît sous Creuser");
+            var avant = partie.Etat;
+            yield return Doigt.Toucher(lien);
+            yield return null;
+            yield return null;
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Debloquer));
+            Assert.That(Visible(arbre.Q("debloquer-pour-creuser")), Is.True, "le volet compact");
+            Assert.That(Visible(arbre.Q("debloquer-vues")), Is.False, "sans les puces de la liste complète");
+            Assert.That(Visible(arbre.Q("debloquer-toute-la-liste")), Is.True);
+            Assert.That(Visible(arbre.Q("comparaison-noue-vase")), Is.True);
+            Assert.That(Visible(arbre.Q("comparaison-technique-pelle")), Is.True);
+            Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(4), "ouvrir ne creuse pas");
+            Assert.That(partie.Etat.Cycle.Bonus.Count, Is.EqualTo(0), "ouvrir n'achète pas");
+            Assert.That(partie.Etat.Cycle.ManaCourant.Gte(avant.Cycle.ManaCourant), Is.True);
+
+            // Acheter la Pelle de nacre : le prix de descente baisse aussitôt.
+            var prix = Economie.CoutDeDescente(partie.Etat, 4);
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Doigt.Toucher(arbre.Q("comparaison-technique-pelle").Q(className: "bouton"));
+            yield return null;
+            Assert.That(Economie.RangDeBonus(partie.Etat, "technique-pelle"), Is.EqualTo(1));
+            Assert.That(Economie.CoutDeDescente(partie.Etat, 4).Lt(prix), Is.True);
+
+            // La liste complète, à un toucher.
+            yield return Doigt.Toucher(arbre.Q("debloquer-toute-la-liste"));
+            Assert.That(Visible(arbre.Q("debloquer-lieux")), Is.True);
+            Assert.That(Visible(arbre.Q("debloquer-vues")), Is.True);
         }
     }
 }

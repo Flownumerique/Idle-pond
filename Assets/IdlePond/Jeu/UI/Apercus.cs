@@ -78,7 +78,7 @@ namespace IdlePond.Jeu.UI
                 Economie.ProductionDeLEspece(etat, espece), Economie.ProductionDeLEspece(monte, espece));
         }
 
-        static EtatJeu Paye(EtatJeu etat, Decimal cout) =>
+        internal static EtatJeu Paye(EtatJeu etat, Decimal cout) =>
             etat.Cycle.ManaCourant.Gte(cout) ? etat : etat with { Cycle = etat.Cycle with { ManaCourant = cout } };
 
         static Decimal Manque(EtatJeu etat, Decimal cout) =>

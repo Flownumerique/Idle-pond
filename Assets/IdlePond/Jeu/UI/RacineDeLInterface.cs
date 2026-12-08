@@ -62,6 +62,7 @@ namespace IdlePond.Jeu.UI
         Succes succes;
         AmeliorationsDeRenaissance ameliorations;
         Debloquer debloquer;
+        LienDeReduction ameliorerMoinsCher;
         Annonces annonces;
         Accueil accueil;
         Pause pause;
@@ -192,7 +193,11 @@ namespace IdlePond.Jeu.UI
             barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
             lieu = new Lieu(racine.Q<VisualElement>("lieu"));
             creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser(),
-                () => dock?.Choisir(Tiroir.Especes));
+                () => dock?.Choisir(Tiroir.Especes), surReductions: () => OuvrirLesReductions(VueDeDebloquer.Creuser));
+            // Ticket #32 : en tête des espèces, ce qui rend Améliorer moins cher (Geste sûr).
+            ameliorerMoinsCher = new LienDeReduction("ameliorer-moins-cher", E.POUR_AMELIORER, Reductions.PourAmeliorer,
+                () => OuvrirLesReductions(VueDeDebloquer.Ameliorer));
+            racine.Q<VisualElement>("tiroir-especes")?.Insert(0, ameliorerMoinsCher.Racine);
             pierre = new OffrandeALaPierre(racine.Q<VisualElement>("pierre"), () => p.Dedier());
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
@@ -273,6 +278,7 @@ namespace IdlePond.Jeu.UI
                 barre.Rafraichir, lieu.Rafraichir, visite.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
+                ameliorerMoinsCher.Rafraichir,
             };
             AppliquerLeTiroir();
         }
@@ -744,6 +750,15 @@ namespace IdlePond.Jeu.UI
         public Tiroir TiroirOuvert => dock != null ? dock.Actif : Tiroir.Aucun;
 
         public void Ouvrir(Tiroir quel) => dock?.Choisir(quel);
+
+        /// Ticket #32 : le volet compact d'un geste de la mare. L'ouvrir n'achète ni ne creuse.
+        public void OuvrirLesReductions(VueDeDebloquer vue)
+        {
+            if (debloquer == null || dock == null) return;
+            debloquer.Choisir(vue);
+            if (partie != null) debloquer.Rafraichir(partie.Etat);
+            dock.Choisir(Tiroir.Debloquer);
+        }
 
         /// Le catalogue d'art de la scène dessinée, cherché une fois : l'interface y prend le
         /// portrait des représentants. Null sans scène (un test d'interface seul).

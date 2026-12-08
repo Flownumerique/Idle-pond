@@ -881,6 +881,18 @@ namespace IdlePond.Noyau.Donnees
             public const string ONGLET_LIEUX = "Lieux";
             public const string ONGLET_BONUS_DE_LIEU = "Bonus de lieu";
             public const string ONGLET_TECHNIQUES = "Techniques";
+            /* Ticket #32 : le volet compact ouvert depuis un geste de la mare. */
+            public const string POUR_CREUSER = "Creuser moins cher";
+            public const string POUR_AMELIORER = "Améliorer moins cher";
+            public const string POUR_CREUSER_EXPLIQUE = "Ce qui baisse le prix de la prochaine descente, côte à côte. Payé en mana ; ces achats restent ici quand tu rentres dans l’œuf.";
+            public const string POUR_AMELIORER_EXPLIQUE = "Ce qui baisse le prix d’un niveau. Payé en mana ; ces achats restent ici quand tu rentres dans l’œuf.";
+            public const string PORTEE_PARTOUT = "Tous les lieux";
+            public const string REDUCTION_NIVEAU = "Niveau {0} / {1}";
+            public const string REDUCTION_CREUSER = "Creuser : {0} » {1}";
+            public const string REDUCTION_CREUSER_ACTUEL = "Creuser : {0}";
+            public const string REDUCTION_AMELIORER = "Améliorer {0} : {1} » {2}";
+            public const string REDUCTION_AMELIORER_ACTUEL = "Améliorer {0} : {1}";
+            public const string TOUTE_LA_LISTE = "Toute la liste : lieux et techniques";
             public const string LIEUX_ATTEINTS = "{0} sur {1} atteints";
             public const string LIEU_OUVERT = "ouvert";
             public const string MAITRISE = "Maîtrise";
@@ -898,7 +910,6 @@ namespace IdlePond.Noyau.Donnees
             public const string GENRE_PRODUCTION = "captation";
             public const string GENRE_CONFORT = "absence";
             public const string GENRE_VERBE = "seul";
-            public const string DOCK_DEBLOQUER = "Débloquer";
             public const string AUCUN_BONUS_DE_LIEU = "aucun bonus de lieu";
             public const string BONUS_DE_LIEU_RANGS = "{0} rangs de bonus de lieu";
             public const string AUCUNE_RELIQUE_VISEE = "aucune relique ne la vise";
