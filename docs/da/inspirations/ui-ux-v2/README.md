@@ -59,3 +59,31 @@ Les inspirations naturelles sont un point de départ uniquement : silhouettes re
 | Esprits | mystical underwater nature spirit green golden light aquatic fantasy illustration | Ambiance, ne pas introduire l'esprit du Sel avant l'acte VIII. |
 
 La palette et les manifestations exactes suivent le Codex et la Bible du monde. Les références externes ne constituent pas une autorisation de copier des œuvres ni d'ajouter de nouveaux pouvoirs.
+
+## Revues Alevin et Exploration — 8 décembre 2026
+[Spécification Alevin](../../../UI-UX-V2-ALEVIN.md) · [Spécification Exploration](../../../UI-UX-V2-EXPLORATION.md) · [Planche originale](alevin-exploration.svg)
+
+Les références de l'auteur da-1/da-2/da-3 et les variantes pixels/hd existantes restent prioritaires. Requêtes de recherche d'ambiance, pas de copies d'assets externes.
+
+| Sujet | Requête de référence | Intention |
+|---|---|---|
+| Alevin | beautiful detailed pixel art golden juvenile freshwater fish expressive dark eye elegant fins cyan runes dark teal game portrait | Portrait animé fidèle à da-2. |
+| Croissance | detailed pixel art golden freshwater fish fry juvenile adult amber scales flowing veil tail side profile | Quatre tailles, détails visuels intermédiaires à étudier. |
+| Renouveau | translucent golden fish egg larva yolk sac underwater pixel art | Œuf, larve et retour, pas nouveaux stades jouables. |
+| Éveil | golden fish turquoise runes flowing light ribbons four pointed stars restrained halo pixel art | Calques distincts, pas de royauté, aucun spoiler. |
+| Corps | golden magical fish green gills blue fin membranes violet photophores ice crystals dorsal plates fantasy pixel art | Carte corporelle, marques et évolutions ; aucune mécanique ajoutée sans arbitrage. |
+| Carte | fantasy pixel art vertical underwater cavern cutaway magical aquatic biomes exploration map | Coupe continue issue de l'état réel. |
+| Expansion | wide panoramic fantasy pixel art freshwater cavern roots plants magical fish settlement side scrolling environment | Développement horizontal et repères stables. |
+| Noue | enchanted underwater freshwater pond golden pollen emerald vegetation pixel art | Sève. |
+| Gour | magical underwater river cavern blue currents mossy rocks pixel art | Courant. |
+| Aven | underwater fossil reef violet electrical bioluminescence pixel art | Éclat. |
+| Fosse | underwater frozen deep cavern blue silver ice crystals pixel art | Gel. |
+| Faille | underwater warm volcanic fissure orange minerals pixel art | Braise ; ne pas ajouter de lave sans validation. |
+| Saumure | ancient underwater salt cavern mother of pearl green patina forgotten ruins pixel art | Sel ; pas de temple ou rencontre anticipés. |
+
+### Références de jeux d'exploration
+- Hollow Knight : géographie lisible, curiosité par les ouvertures et les contrastes de lieux. https://store.steampowered.com/app/367520/Hollow_Knight/
+- Subnautica : mystère des profondeurs et lecture de l'environnement. https://store.steampowered.com/app/264710/Subnautica/
+- Ori and the Will of the Wisps : lumière, identité des biomes et continuité visuelle. https://store.steampowered.com/app/1057090/Ori_and_the_Will_of_the_Wisps/
+
+Ne pas reprendre leurs mécaniques de combat, cartes ou assets. Les références ne sont pas des décors validés ; respecter le Codex et les règles de révélation.
