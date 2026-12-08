@@ -2193,6 +2193,11 @@
     border-color: var(--couleur-souffle);
 }
 
+/* Revue Carnet : tenue dans cette vie (son effet agit) — un trait plus épais que la simple découverte. */
+.niche.tenue {
+    border-width: 4px;
+}
+
 .vitrine-fiche {
     margin-top: 4px;
 }

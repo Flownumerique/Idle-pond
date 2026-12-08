@@ -850,6 +850,13 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUE_A_RAPPORTER = "Une expédition vers {0} peut la rapporter.";
             /// La vitrine : le compte des reliques trouvées, et ce que dit la fiche d'une relique manquante.
             public const string VITRINE_COMPTE = "{0} / {1}";
+            /// Revue Carnet : la vitrine compte ce qui est trouvé, sans total qui trahirait le reste.
+            public const string VITRINE_TROUVEES_AUCUNE = "aucune trouvée";
+            public const string VITRINE_TROUVEES_UNE = "1 trouvée";
+            public const string VITRINE_TROUVEES = "{0} trouvées";
+            public const string RELIQUE_TENUE = "Tenue dans cette vie : son effet agit.";
+            public const string RELIQUE_PAS_TENUE = "Trouvée, mais pas tenue dans cette vie : son effet n’agit pas.";
+            public const string RELIQUE_TRIBU_INCONNUE = "une tribu pas encore rencontrée";
             public const string RELIQUE_TRIBUS = "Peut la rapporter : {0}.";
             /// Avant les expéditions : la relique d'un lieu atteint dort quelque part, sans plus.
             public const string RELIQUE_ENCORE_CACHEE = "Elle dort quelque part au fond {0}.";
