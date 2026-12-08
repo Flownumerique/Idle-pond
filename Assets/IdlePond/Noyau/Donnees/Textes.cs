@@ -942,6 +942,18 @@ namespace IdlePond.Noyau.Donnees
             public const string VERSION_LOCALE = "version {0} · build local, sans identité";
             public const string VERSION_NON_COMMITEE = "{0} · non commité";
             public const string A_PROPOS = "À propos";
+            /* Ticket #40 : l'objectif de la mare, un seul, tiré de l'état. */
+            public const string OBJECTIF = "Objectif";
+            public const string OBJECTIF_PREMIER_BANC = "Accueillir un premier banc";
+            public const string OBJECTIF_RALLIER = "Rallier {0} pour percer vers {1}";
+            public const string OBJECTIF_PERCER = "Percer vers {0}";
+            public const string OBJECTIF_EXPLORER = "Explorer {0} jusqu’au bout";
+            public const string OBJECTIF_EXPLORER_DERNIER = "Creuser {0} jusqu’au bout";
+            public const string OBJECTIF_RENAISSANCE = "La roche est hors de portée : rentrer dans l’œuf";
+            public const string OBJECTIF_PIERRE = "Remplir la mare pour la dédier à la pierre";
+            public const string OBJECTIF_COMPTE = "{0} / {1}";
+            public const string OBJECTIF_OUVRIR = "Ouvrir";
+            public const string OBJECTIF_REPLIER = "Replier l’objectif";
 
             /* — Le tiroir des réglages (spec du 2026-10-08) ———————————————————————— */
             public const string REGLAGES = "Réglages";

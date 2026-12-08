@@ -2217,3 +2217,74 @@
     align-self: center;
     margin-top: 24px;
 }
+
+/* ─── Ticket #40 : l objectif de la mare, sous le nom du lieu ───────────────────── */
+
+.objectif {
+    position: absolute;
+    left: 32px;
+    top: 124px;
+    max-width: 58%;
+}
+
+.objectif-carte {
+    padding: 12px 20px 14px 20px;
+    border-radius: 20px;
+    background-color: var(--abysse-75);
+}
+
+.objectif-carte.objectif-actionnable:hover {
+    background-color: var(--fond-95);
+}
+
+.objectif-tete {
+    flex-direction: row;
+    align-items: center;
+}
+
+.objectif-texte {
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+/* La croix : une cible de doigt d au moins 64 px, l icone au milieu. */
+.objectif-replier {
+    min-width: 64px;
+    min-height: 64px;
+    margin: -16px -14px -16px 4px;
+    justify-content: center;
+    align-items: center;
+}
+
+.objectif-pied {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.objectif-rail {
+    flex-grow: 1;
+    margin: 0;
+}
+
+.objectif-compte {
+    margin-left: 12px;
+}
+
+.objectif-pastille {
+    min-height: 64px;
+    justify-content: center;
+    padding: 0 20px;
+    border-radius: 20px;
+    background-color: var(--abysse-75);
+}
+
+/* Le bilan d absence occupe ce haut de la mare ; le volet du telephone aussi. */
+.retour-ouvert > .objectif,
+.centre.tiroir-ouvert > .objectif {
+    visibility: hidden;
+}
+
+.paysage .centre.tiroir-ouvert > .objectif {
+    visibility: visible;
+}

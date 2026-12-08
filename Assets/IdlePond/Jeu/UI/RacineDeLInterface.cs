@@ -203,6 +203,15 @@ namespace IdlePond.Jeu.UI
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
             visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee);
+            objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
+                () => reglages != null && reglages.Courants.Indications && Scene.Guidage.Lire(p.Etat) != Scene.EtapeDuGuidage.Aucune,
+                () => reglages != null && reglages.Courants.ObjectifReplie,
+                replie =>
+                {
+                    reglages?.Modifier(r => r with { ObjectifReplie = replie });
+                    objectif.Rafraichir(p.Etat);
+                },
+                quel => dock?.Choisir(quel));
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour());
             fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene);
@@ -275,7 +284,7 @@ namespace IdlePond.Jeu.UI
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, visite.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
+                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, visite.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
                 ameliorerMoinsCher.Rafraichir,
@@ -765,6 +774,7 @@ namespace IdlePond.Jeu.UI
         Scene.SceneDeLaMare sceneDessinee;
 
         Visite visite;
+        ObjectifDeLaMare objectif;
 
         Scene.SceneDeLaMare SceneDessinee()
         {
