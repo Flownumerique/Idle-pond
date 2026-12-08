@@ -2563,3 +2563,55 @@
     border-bottom-width: 1px;
     border-bottom-color: var(--couleur-bord);
 }
+
+/* Ticket #57 : la comparaison des tribus, repliée sous les filtres. */
+.comparaison {
+    margin-bottom: 8px;
+}
+
+.comparaison-bascule {
+    align-self: flex-start;
+    padding: 6px 12px;
+}
+
+.comparaison-panneau {
+    padding: 12px 16px;
+    margin-top: 4px;
+    border-radius: 24px;
+    background-color: var(--couleur-surface);
+}
+
+.comparaison-tris {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.comparaison-ligne {
+    padding: 8px 0;
+    border-bottom-width: 1px;
+    border-color: var(--couleur-bord);
+}
+
+.comparaison-ligne-tete {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.comparaison-chiffres {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.comparaison-chiffres > Label {
+    margin-right: 12px;
+}
+
+.comparaison-hors-de-portee {
+    opacity: 0.7;
+}
+
+.comparaison-hypotheses {
+    margin-top: 10px;
+    white-space: normal;
+}

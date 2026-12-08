@@ -1127,6 +1127,31 @@ namespace IdlePond.Noyau.Donnees
             public const string PENTE_PRESQUE_RIEN = "presque rien";
             public const string PENTE_RIEN_ENCORE = "rien encore";
             public const string PROCHAIN_SEUIL = "Production ×{0} au niveau {1}";
+            /// Ticket #57 : le lot payable s'arrête avant le seuil.
+            public const string LOT_EN_DECA = "{0} · ce lot s’arrête au niveau {1}";
+            /// Ticket #57 : la comparaison, optionnelle, sous les filtres des espèces.
+            public const string COMPARER = "Comparer les tribus";
+            public const string COMPARER_FERMER = "Fermer la comparaison";
+            public const string COMPARER_TRIER = "Trier par";
+            public const string TRI_PROFONDEUR = "Profondeur";
+            public const string TRI_PRODUCTION = "Production";
+            public const string TRI_NIVEAU = "Niveau";
+            public const string TRI_PRIX = "Prix";
+            public const string TRI_SEUIL = "Proche du seuil";
+            public const string TRI_AMORTISSEMENT = "Amortissement";
+            public const string COMPARER_NIVEAU = "niveau {0}";
+            public const string COMPARER_PRIX = "+1 niveau : {0}";
+            public const string COMPARER_GAIN = "+{0} mana/s";
+            public const string COMPARER_GAIN_NUL = "aucun gain";
+            public const string COMPARER_PART = "{0} % de ta production";
+            public const string COMPARER_AMORTI = "remboursé en ~{0}";
+            public const string COMPARER_SEUIL = "seuil dans {0} niveaux";
+            public const string COMPARER_SEUIL_UN = "seuil au prochain niveau";
+            public const string COMPARER_HORS_DE_PORTEE = "pas encore payable";
+            public const string COMPARER_HYPOTHESES =
+                "Un niveau à la fois, mesuré sur la mare d’à présent. L’amortissement est brut : prix divisé par le gain, " +
+                "sans la contenance qui déborde, sans le toucher, ni les creux et les bonus qui changeront la donne. " +
+                "Aucune réponse n’est la bonne pour tous : c’est un regard, pas un conseil.";
             /// Les aperçus d'achat (ticket #19, 2026-12-07) : ce qu'un achat ferait, avant de payer.
             /// Le débit est le total, celui de la barre.
             public const string APERCU_DEBIT = "+{0} » +{1} / s";

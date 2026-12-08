@@ -81,6 +81,8 @@ namespace IdlePond.Jeu.UI
 
         public FiltreDEspeces Filtre { get; private set; } = FiltreDEspeces.Toutes;
 
+        public ComparaisonDesEspeces Comparaison { get; }
+
         /// Comment « Monter » achète : un cran, ou un lot jusqu'au prochain seuil. Un choix
         /// d'écran, gardé le temps de la séance — il ne change aucune règle.
         bool parLot;
@@ -137,6 +139,8 @@ namespace IdlePond.Jeu.UI
             PuceDeFiltre(FiltreDEspeces.Disponibles, E.FILTRE_DISPONIBLES, "filtre-disponibles");
             racine.Add(filtres);
             Filtrer(FiltreDEspeces.Toutes);
+            // Ticket #57 : la comparaison, repliée ; la liste simple reste dans son ordre.
+            Comparaison = new ComparaisonDesEspeces(racine);
             aucune = Elements.Texte("doux sm aucune-disponible", E.AUCUNE_DISPONIBLE, "aucune-disponible");
             Elements.Montrer(aucune, false);
             racine.Add(aucune);
@@ -220,6 +224,10 @@ namespace IdlePond.Jeu.UI
             }
         }
 
+        /// Ticket #57 : un lot payable qui s'arrête avant le seuil visé (faute de mana).
+        public static bool LotEnDeca(int niveau, int crans) =>
+            niveau > 0 && crans > 0 && niveau + crans < Economie.ProchainSeuilDeNiveau(niveau);
+
         void ChoisirLaFacon(bool lot)
         {
             parLot = lot;
@@ -257,6 +265,8 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(facon, accueillie);
             // Les filtres servent dès qu'il y a de quoi trier : une tribu accueillie.
             Elements.Montrer(filtres, accueillie);
+            Elements.Montrer(Comparaison.Racine, accueillie);
+            Comparaison.Rafraichir(etat);
             if (!accueillie && Filtre != FiltreDEspeces.Toutes) Filtrer(FiltreDEspeces.Toutes);
             var prochaine = ProchaineRencontre(etat);
             var retenues = new HashSet<Carte>(cartes.Where(c => Retenue(Filtre, etat, c.Espece)));
@@ -287,6 +297,7 @@ namespace IdlePond.Jeu.UI
                 var cout = niveau == 0 ? Economie.CoutDeDeblocage(etat, espece) : Economie.CoutDeNiveau(etat, espece, niveau);
                 Elements.Poser(carte.Nom, niveau == 0 ? E.ESPECE_QUI_S_ATTARDE : Format.NomDeLEspece(espece.Id));
                 Elements.Marquer(carte.Nom, "tu", niveau == 0);
+                string texteDuSeuil = null;
                 if (niveau == 0) Elements.Poser(carte.Indice, Format.ALaProfondeur(espece.Palier));
                 else
                 {
@@ -298,9 +309,9 @@ namespace IdlePond.Jeu.UI
                     Elements.Marquer(carte.Lien, "lien-muet", !compte);
                     var prochain = Constantes.SEUILS_DE_JALON.FirstOrDefault(s => s.Seuil > niveau);
                     Elements.RegleLaLargeur(carte.Remplissage, prochain == null ? 1 : niveau / (double)prochain.Seuil);
-                    Elements.Poser(carte.Seuil, prochain == null
+                    texteDuSeuil = prochain == null
                         ? E.TOUS_LES_SEUILS
-                        : Format.Remplir(E.PROCHAIN_SEUIL, prochain.MultiplicateurCumule.ToString("0", CultureInfo.InvariantCulture), prochain.Seuil));
+                        : Format.Remplir(E.PROCHAIN_SEUIL, prochain.MultiplicateurCumule.ToString("0", CultureInfo.InvariantCulture), prochain.Seuil);
                 }
                 var libelle = niveau == 0 ? E.VERBE_DEBLOQUER : E.MONTER;
                 if (parLot && niveau > 0)
@@ -310,7 +321,11 @@ namespace IdlePond.Jeu.UI
                     var lot = Economie.LotDeNiveaux(etat, espece);
                     cout = lot.Cout;
                     if (lot.Crans > 1) libelle = Format.Remplir(E.MONTER_PLUSIEURS, lot.Crans);
+                    // Ticket #57 : un lot que le mana arrête avant le seuil le dit.
+                    if (LotEnDeca(niveau, lot.Crans) && texteDuSeuil != null)
+                        texteDuSeuil = Format.Remplir(E.LOT_EN_DECA, texteDuSeuil, niveau + lot.Crans);
                 }
+                if (texteDuSeuil != null) Elements.Poser(carte.Seuil, texteDuSeuil);
                 Elements.Poser(carte.Achat.Libelle, libelle);
                 Elements.Poser(carte.Achat.Cout, Format.Cout(cout));
                 // Ticket #56 : payable, ou pourquoi pas — manque et attente, contenance.
