@@ -52,7 +52,7 @@ namespace IdlePond.TestsDeJeu
         IEnumerator OuvrirLeJournal(EtatJeu etat)
         {
             partie.Remplacer(etat);
-            racine.Ouvrir(Tiroir.Journal);
+            racine.OuvrirLaBibliotheque(RayonDeLaBibliotheque.Reliques);
             yield return new WaitForSecondsRealtime(0.5f);
         }
 

@@ -817,6 +817,11 @@ namespace IdlePond.Noyau.Donnees
             public const string BIBLIOTHEQUE_TRIBUS = "Ceux qu’il a rencontrés";
             public const string BIBLIOTHEQUE_SAVOIR = "Ce qu’il sait";
             public const string BIBLIOTHEQUE_FAUNE = "Ce qui vit autour";
+            /// Le sommaire de la Bibliothèque (ticket #39) : un rayon par accès, et le retour.
+            public const string BIBLIOTHEQUE_RETOUR = "‹ Bibliothèque";
+            public const string RAYON_CHAPITRES_UN = "1 chapitre";
+            public const string RAYON_CHAPITRES = "{0} chapitres";
+            public const string RAYON_NOUVEAUX = "{0} · {1} à lire";
             /// Une bête d'un lieu atteint qu'on n'a pas encore vue.
             public const string FAUNE_APERCUE = "Quelque chose bouge, qu’on n’a pas encore vu."; 
             /// Une tribu d'un lieu atteint, pas encore convaincue : sa silhouette, rien d'autre.

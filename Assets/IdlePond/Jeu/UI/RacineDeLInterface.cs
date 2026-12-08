@@ -256,6 +256,8 @@ namespace IdlePond.Jeu.UI
                     var images = CatalogueDeLaScene()?.ImagesDeLaFaune(nom);
                     return images != null && image < images.Length ? images[image] : null;
                 });
+            // Un autre rayon se lit depuis son début.
+            succes.SurRayon = _ => { if (defilement != null) defilement.scrollOffset = Vector2.zero; };
             ameliorations = new AmeliorationsDeRenaissance(racine.Q<VisualElement>("ameliorations"), id => p.AcheterUneAmelioration(id), () => p.ToutAmeliorer());
             // Ticket #58 : préparer la renaissance d'un côté, dépenser le Souffle de l'autre.
             pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
@@ -385,9 +387,21 @@ namespace IdlePond.Jeu.UI
         static long RETENUE_APRES_UNE_DESCENTE_MS => Scene.Plongee.DureeMs;
 
         /// L'annonce d'un chapitre touchée : la Bibliothèque s'ouvre, sur ce chapitre.
+        /// Ticket #39 : ouvre la Bibliothèque sur un rayon (ou son sommaire).
+        public void OuvrirLaBibliotheque(RayonDeLaBibliotheque rayon)
+        {
+            if (dock == null) return;
+            succes?.Ouvrir(rayon);
+            dock.Choisir(Tiroir.Journal);
+        }
+
+        /// Le rayon de la Bibliothèque ouvert (pour les tests et les captures).
+        public RayonDeLaBibliotheque RayonOuvert => succes?.Rayon ?? RayonDeLaBibliotheque.Sommaire;
+
         void OuvrirLeChapitre(string chapitre)
         {
             if (dock == null) return;
+            succes?.Ouvrir(RayonDeLaBibliotheque.Recit);
             dock.Choisir(Tiroir.Journal);
             // Une fois le tiroir posé : la carte a sa place, on peut y descendre.
             defilement.schedule.Execute(() =>

@@ -27,6 +27,10 @@ namespace IdlePond.Jeu.UI
         HashSet<string> lus;
         EtatJeu dernier;
 
+        /// Les chapitres ouverts, et ceux pas encore lus (ticket #39 : le sommaire les compte).
+        public int Ouverts { get; private set; }
+        public int Nouveaux { get; private set; }
+
         public JournalDuRecit(VisualElement parent)
         {
             parent.Add(Elements.Texte("titre base bibliotheque-titre", E.JOURNAL_RECIT));
@@ -44,6 +48,8 @@ namespace IdlePond.Jeu.UI
             signature = etat.Permanent.Chapitres;
             liste.Clear();
             var ouverts = Recit.Ouverts(etat);
+            Ouverts = ouverts.Count;
+            Nouveaux = ouverts.Count(c => !lus.Contains(c.Id));
             Elements.Montrer(vide, ouverts.Count == 0);
             foreach (var chapitre in ouverts.Reverse())
             {

@@ -1958,6 +1958,39 @@
     margin-top: 16px;
 }
 
+/* Ticket #39 : le sommaire de la Bibliothèque, un accès par rayon, et le retour. */
+.bibliotheque-sommaire {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.bibliotheque-acces {
+    width: 48%;
+    min-height: 96px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 28px;
+    background-color: var(--couleur-surface);
+    justify-content: space-between;
+}
+
+.bibliotheque-acces-nouveau {
+    border-width: 2px;
+    border-color: var(--couleur-souffle-bord);
+}
+
+.bibliotheque-acces-compte {
+    margin-top: 8px;
+}
+
+.bibliotheque-retour {
+    align-self: flex-start;
+    padding: 8px 12px;
+    margin-top: 4px;
+}
+
 /* La bibliothèque (GDD §14.8) : ceux qu'il a rencontrés, puis ce qu'il sait. */
 .bibliotheque-titre {
     margin-top: 24px;

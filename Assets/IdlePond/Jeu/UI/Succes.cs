@@ -7,6 +7,9 @@ using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
 {
+    /// Les rayons de la Bibliothèque (ticket #39) : le sommaire, puis un rayon par accès.
+    public enum RayonDeLaBibliotheque { Sommaire, Recit, Tribus, Faune, Reliques, Savoir }
+
     /// <summary>
     /// La Bibliothèque (GDD §14.8 ; tiroir « Journal » jusqu'au 2026-11-24, renommé au choix de
     /// l'auteur — le journal qui raconte viendra avec le récit). Deux parties :
@@ -61,6 +64,12 @@ namespace IdlePond.Jeu.UI
             new List<(SuccesAffichable, VisualElement)>();
         readonly Dictionary<VisualElement, float> largeurs = new Dictionary<VisualElement, float>();
         readonly Label nomDuLieu;
+        readonly Dictionary<RayonDeLaBibliotheque, VisualElement> rayons = new Dictionary<RayonDeLaBibliotheque, VisualElement>();
+        readonly Dictionary<RayonDeLaBibliotheque, Label> comptesDuSommaire = new Dictionary<RayonDeLaBibliotheque, Label>();
+        readonly VisualElement retourAuSommaire;
+
+        /// Le rayon ouvert ; il le reste d'une ouverture du tiroir à l'autre (le contexte).
+        public RayonDeLaBibliotheque Rayon { get; private set; } = RayonDeLaBibliotheque.Sommaire;
 
         object signature;
         int filtre;
@@ -95,20 +104,39 @@ namespace IdlePond.Jeu.UI
             this.portraitDe = portraitDe;
             this.imageDeFaune = imageDeFaune;
 
-            // Le journal qui raconte, d'abord (2026-12-01) ; puis ce que la Bibliothèque inventorie.
-            recit = new JournalDuRecit(racine);
-            racine.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_TRIBUS));
+            // Ticket #39 : un sommaire de cinq rayons, chacun ouvert seul, avec son retour.
+            var sommaire = Elements.Conteneur("bibliotheque-sommaire", "bibliotheque-sommaire");
+            racine.Add(sommaire);
+            rayons[RayonDeLaBibliotheque.Sommaire] = sommaire;
+            retourAuSommaire = Elements.Conteneur("lien bibliotheque-retour", "bibliotheque-retour");
+            retourAuSommaire.Add(Elements.Texte("sm", E.BIBLIOTHEQUE_RETOUR));
+            retourAuSommaire.AddManipulator(new Clickable(() => Ouvrir(RayonDeLaBibliotheque.Sommaire)));
+            racine.Add(retourAuSommaire);
+            Acces(sommaire, RayonDeLaBibliotheque.Recit, E.JOURNAL_RECIT, "rayon-recit");
+            Acces(sommaire, RayonDeLaBibliotheque.Tribus, E.BIBLIOTHEQUE_TRIBUS, "rayon-tribus");
+            Acces(sommaire, RayonDeLaBibliotheque.Faune, E.BIBLIOTHEQUE_FAUNE, "rayon-faune");
+            Acces(sommaire, RayonDeLaBibliotheque.Reliques, E.BIBLIOTHEQUE_RELIQUES, "rayon-reliques");
+            Acces(sommaire, RayonDeLaBibliotheque.Savoir, E.BIBLIOTHEQUE_SAVOIR, "rayon-savoir");
+
+            // Le journal qui raconte (2026-12-01) ; puis ce que la Bibliothèque inventorie.
+            recit = new JournalDuRecit(CreerLeRayon(racine, RayonDeLaBibliotheque.Recit));
+            var rayonDesTribus = CreerLeRayon(racine, RayonDeLaBibliotheque.Tribus);
+            rayonDesTribus.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_TRIBUS));
             tribus = Elements.Conteneur("liste bibliotheque-tribus");
-            racine.Add(tribus);
-            racine.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_FAUNE));
+            rayonDesTribus.Add(tribus);
+            var rayonDeLaFaune = CreerLeRayon(racine, RayonDeLaBibliotheque.Faune);
+            rayonDeLaFaune.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_FAUNE));
             faune = Elements.Conteneur("liste bibliotheque-faune");
-            racine.Add(faune);
+            rayonDeLaFaune.Add(faune);
+            var rayonDesReliques = CreerLeRayon(racine, RayonDeLaBibliotheque.Reliques);
             var enteteDesReliques = Elements.Conteneur("vitrine-entete");
             enteteDesReliques.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_RELIQUES));
             compteDesReliques = Elements.Texte("chiffre souffle sm", "", "vitrine-compte");
             enteteDesReliques.Add(compteDesReliques);
-            racine.Add(enteteDesReliques);
-            racine.Add(CreerLaVitrine(out ficheDeRelique));
+            rayonDesReliques.Add(enteteDesReliques);
+            rayonDesReliques.Add(CreerLaVitrine(out ficheDeRelique));
+            var rayonDuSavoir = CreerLeRayon(racine, RayonDeLaBibliotheque.Savoir);
+            racine = rayonDuSavoir;
             racine.Add(Elements.Texte("titre base bibliotheque-titre", E.BIBLIOTHEQUE_SAVOIR));
 
             var resume = Elements.Conteneur("carte carte-souffle journal-resume");
@@ -140,6 +168,62 @@ namespace IdlePond.Jeu.UI
             grille = Elements.Conteneur("grille-de-succes");
             racine.Add(grille);
             MarquerLeFiltre();
+            Ouvrir(RayonDeLaBibliotheque.Sommaire);
+        }
+
+        VisualElement CreerLeRayon(VisualElement racine, RayonDeLaBibliotheque rayon)
+        {
+            var conteneur = Elements.Conteneur("bibliotheque-rayon", "rayon-" + rayon.ToString().ToLowerInvariant() + "-contenu");
+            racine.Add(conteneur);
+            rayons[rayon] = conteneur;
+            return conteneur;
+        }
+
+        void Acces(VisualElement sommaire, RayonDeLaBibliotheque rayon, string titre, string nom)
+        {
+            var tuile = Elements.Conteneur("carte bibliotheque-acces", nom);
+            tuile.Add(Elements.Texte("titre base", titre));
+            var compte = Elements.Texte("doux xs bibliotheque-acces-compte");
+            Elements.Montrer(compte, false);
+            tuile.Add(compte);
+            tuile.AddManipulator(new Clickable(() => Ouvrir(rayon)));
+            sommaire.Add(tuile);
+            comptesDuSommaire[rayon] = compte;
+        }
+
+        /// Ouvre un rayon (ou le sommaire) ; les autres se cachent. Le rayon reste choisi.
+        public void Ouvrir(RayonDeLaBibliotheque rayon)
+        {
+            var change = Rayon != rayon;
+            Rayon = rayon;
+            foreach (var paire in rayons) Elements.Montrer(paire.Value, paire.Key == rayon);
+            Elements.Montrer(retourAuSommaire, rayon != RayonDeLaBibliotheque.Sommaire);
+            if (change) SurRayon?.Invoke(rayon);
+        }
+
+        /// Prévenu quand le rayon change : la racine remonte alors le tiroir en haut.
+        public System.Action<RayonDeLaBibliotheque> SurRayon;
+
+        /// <summary>
+        /// Les comptes du sommaire : seulement ceux que les règles laissent lire — les chapitres
+        /// ouverts et ceux à lire, les reliques et les succès des lieux atteints, déjà comptés
+        /// dans leurs rayons. Tribus et faune n'ont pas de compte : un total trahirait ce qui reste.
+        /// </summary>
+        void RafraichirLeSommaire()
+        {
+            var chapitres = recit.Ouverts == 1 ? E.RAYON_CHAPITRES_UN : Format.Remplir(E.RAYON_CHAPITRES, recit.Ouverts);
+            PoserLeCompte(RayonDeLaBibliotheque.Recit, recit.Ouverts == 0 ? null
+                : recit.Nouveaux > 0 ? Format.Remplir(E.RAYON_NOUVEAUX, chapitres, recit.Nouveaux) : chapitres);
+            Elements.Marquer(comptesDuSommaire[RayonDeLaBibliotheque.Recit].parent, "bibliotheque-acces-nouveau", recit.Nouveaux > 0);
+            PoserLeCompte(RayonDeLaBibliotheque.Reliques, compteDesReliques.text);
+            PoserLeCompte(RayonDeLaBibliotheque.Savoir, compte.text);
+        }
+
+        void PoserLeCompte(RayonDeLaBibliotheque rayon, string texte)
+        {
+            var label = comptesDuSommaire[rayon];
+            Elements.Montrer(label, !string.IsNullOrEmpty(texte));
+            if (!string.IsNullOrEmpty(texte)) Elements.Poser(label, texte);
         }
 
         void Filtrer(int indice)
@@ -169,6 +253,7 @@ namespace IdlePond.Jeu.UI
                 signature = etat.Permanent.Succes;
                 Reconstruire(etat);
             }
+            RafraichirLeSommaire();
             foreach (var (entree, barre) in enCours)
             {
                 var progression = RegleDesSucces.ProgressionVersLeSucces(etat, entree.Succes);
