@@ -13,7 +13,7 @@ Voir [bibliothèque d'inspirations UI](da/inspirations/ui-ux-v2/README.md) et [p
 - Montrer une amélioration pertinente et la prochaine descente sur la mare, sans empiler les cartes. Prix, effet, état et progression d'accès lisibles ; objectif contextuel unique repliable (#40), jamais un ordre imposé. Accès direct à la fiche du poisson, aux bancs et à l'amélioration pertinente. Pas de dépense en consultant.
 - Portrait : HUD compact, scène centrale majoritaire (viser au moins 50 % de l'écran de jeu normal), actions proches du bas, dock stable. Volets non modaux à hauteurs compacte/intermédiaire/étendue, avec zone d'eau interactive tant qu'un volet de gestion est ouvert. Plein écran possible pour lecture volontaire. Éviter les superpositions sur le poisson et les contrôles.
 - Paysage/PC : pas un mobile agrandi ; colonne de gestion indépendante et redimensionnement de la scène, navigation latérale envisageable, panneau ouvert durablement sans empêcher de jouer. Tablette selon espace réellement disponible. Retour clavier/Échap et tactile ; conserver filtres/position de défilement par vue, sauf lien explicite vers une entrée.
-- Proposition de dock avancé : Alevin | Espèces | Explorer | Carnet | Œuf ; réglages via roue. Alternatives Poisson, Compagnons, Profondeurs, Mémoires, Renaissance, Héritage. Les noms ne sont pas figés : valider compréhension et lexique Codex avant renommage, éviter « zone », « palier », « assise » dans les textes de jeu. Révéler les entrées au besoin sans déplacer sans cesse les repères ; aucune nouvelle entrée principale pour chaque sous-écran.
+- Dock cible validé le 2026-12-08 : **Héros | Tribus | Explorer | Carnet | L'œuf** ; Réglages via roue/Menu, Succès dans Carnet. Conserver les règles de révélation et repères stables ; aucune entrée principale par sous-écran. La disposition et la règle propre à Explorer restent à préciser. Les libellés n'impliquent ni nouveau verbe d'achat ni migration.
 
 ## 4. La mare et son évolution (pilier prioritaire)
 Le monde raconte ce que le joueur a construit. À la même profondeur, des investissements différents doivent être perceptibles si les règles existantes permettent des différences d'état. Le décor n'est pas un arrière-plan répétitif.
@@ -27,8 +27,8 @@ Le monde raconte ce que le joueur a construit. À la même profondeur, des inves
 ## 5. Écrans fonctionnels
 | Écran | Structure et comportement | Tickets |
 |---|---|---|
-| Alevin (Toi) | Portrait animé du sprite actuel ; croissance (4 tailles) distincte de l'éveil permanent ; niveau, mana/toucher, contenance, renaissances selon révélation ; action Faire grandir et aperçu ; formes découvertes seulement ; bonus et historique repliés. | #20 #47 #45 |
-| Espèces | Liste compacte découverte, prochain indice unique, niveau et production autorisée, achat direct, progression vers le seuil, filtres profondeur/contribution/niveau/disponibilité et position mémorisée ; détails volontaires. | #31 #35 #42 |
+| Héros | Portrait animé du sprite actuel ; croissance (4 tailles) distincte de l'éveil permanent ; niveau, mana/toucher, contenance, renaissances selon révélation ; action Faire grandir et aperçu ; formes découvertes seulement ; bonus et historique repliés. | #20 #47 #45 |
+| Tribus | Liste compacte découverte, prochain indice unique, niveau et production autorisée, achat direct, progression vers le seuil, filtres profondeur/contribution/niveau/disponibilité et position mémorisée ; détails volontaires. | #31 #35 #42 |
 | Fiche espèce | Portrait du banc, habitat, niveau, contribution réelle, prochain multiplicateur et progression, prix/effet avant-après, retrouver l'habitat, expédition. Pas de chiffres non autorisés par les connaissances. | #31 #42 #43 |
 | Explorer | Carte verticale sans spoiler, profondeur actuelle/max, sélection d'étage, retour au fond, lieux découverts/maîtrise et améliorations locales ; accès à la scène réelle, pas un simple catalogue. | #28 #29 #30 #32 #41 |
 | Œuf | Préparer la renaissance séparément des achats de Souffle : gain réel lorsque lisible, acquis/pertes exacts, choix des reliques, confirmation et retour ; éclosion non bloquante/passable. | #44 #45 |
@@ -52,13 +52,13 @@ Cibles proposées à mesurer : solde/revenu/prochaine action compris en 5 s ; ac
 P0 : design system/HUD, achats et attente. P1 : environnement (incluant #30), vue lieu/ensemble, responsive, fiches et carnet, feedback. P2 : achats avancés et observatoire. Réutiliser les tickets existants, ne pas refaire les éléments livrés ; la PR #54 est fusionnée mais indiquait que les suites Unity n'avaient pas été exécutées et que #30 et lieux/maîtrise dans #32 restaient incomplets. Recette #53 requise, identifier le SHA déployé #48. Tester partie neuve/avancée, petit mobile/PC/tablette, clavier/tactile, sauvegarde/reprise, saturation, absence, renaissance, règles de révélation et performances. Joindre captures/mesures et distinguer tests réels et émulation. 
 
 
-## 9. Revue écran Espèces — direction confirmée le 2026-12-08
+## 9. Revue écran Tribus — direction confirmée le 2026-12-08
 Voir [revue détaillée Espèces et tribus magiques](UI-UX-V2-ESPECES.md). L'auteur confirme la direction de l'écran Espèces et rappelle que le monde est fantasy : les espèces sont des peuples magiques, non une simple faune réaliste. Le merveilleux grandit avec la profondeur, les tribus ont une identité et une empreinte environnementale propres. Gestion compacte, observation dans la mare et connaissance dans le Carnet constituent trois usages reliés. Les six magies et les représentants canoniques guident le rendu ; les événements lumineux restent ponctuels. Les dieux et esprits respectent le calendrier du récit. Aucun pouvoir ou bonus nouveau n'est validé. La revue Alevin est approfondie au §10.
 
 
 ## 10. Revues Alevin et Exploration — direction approuvée le 2026-12-08
 - [Alevin et développement corporel](UI-UX-V2-ALEVIN.md) : grand portrait, trois axes indépendants (croissance, éveil, marques), corps comme carte interactive, transformations visibles dans la mare. Historique facultatif en statistiques avancées (P2), conserver l'existant sans en faire une dépendance. Piste de mutations fonctionnelles : d'abord rattacher les effets existants, puis étudier tout nouveau système et faire arbitrer avant modification du noyau ; les effets, coûts, rangs et resets ne sont pas validés.
-- [Exploration et développement des lieux](UI-UX-V2-EXPLORATION.md) : carte illustrée projetée sur l'état réel, trois cadrages, extension horizontale, fiches de lieux et achats contextuels, six identités magiques, indices sans spoilers. Préserver la navigation, maîtrise, carte textuelle et disponibilité de #54/#62 ; compléter, pas refaire. Les noms d'onglets restent à arbitrer. Les tests Unity et appareils réels restent nécessaires.
+- [Exploration et développement des lieux](UI-UX-V2-EXPLORATION.md) : carte illustrée projetée sur l'état réel, trois cadrages, extension horizontale, fiches de lieux et achats contextuels, six identités magiques, indices sans spoilers. Préserver la navigation, maîtrise, carte textuelle et disponibilité de #54/#62 ; compléter, pas refaire. Noms de navigation validés au §15. Les tests Unity et appareils réels restent nécessaires.
 - [Planche originale](da/inspirations/ui-ux-v2/alevin-exploration.svg) et [inspirations](da/inspirations/ui-ux-v2/README.md).
 
 
@@ -67,7 +67,7 @@ Voir [spécification Renaissance](UI-UX-V2-RENAISSANCE.md) et [maquette](da/insp
 
 
 ## 12. Revue Carnet — onze propositions validées le 2026-12-08
-Voir [spécification Carnet](UI-UX-V2-CARNET.md) et [planche](da/inspirations/ui-ux-v2/carnet.svg). Préserver les cinq rayons de #62 ; accueil dernier chapitre, lecteur chronologique et lecture individuelle, bestiaire fantastique par lieu/magie, fiches culturelles, variantes de faune réellement observées, état découvert/possédé/garde des reliques, succès avec effets réels, liens entre écrans et aucun spoiler. Pas de total global, récompense de collection ou nouvelle économie. Historique facultatif. Noms des onglets à arbitrer ; tests Unity nécessaires.
+Voir [spécification Carnet](UI-UX-V2-CARNET.md) et [planche](da/inspirations/ui-ux-v2/carnet.svg). Préserver les cinq rayons de #62 ; accueil dernier chapitre, lecteur chronologique et lecture individuelle, bestiaire fantastique par lieu/magie, fiches culturelles, variantes de faune réellement observées, état découvert/possédé/garde des reliques, succès avec effets réels, liens entre écrans et aucun spoiler. Pas de total global, récompense de collection ou nouvelle économie. Historique facultatif. Noms de navigation validés au §15 ; tests Unity nécessaires.
 
 
 ## 13. Revue Expéditions — direction approuvée le 2026-12-08
@@ -75,4 +75,13 @@ Voir [spécification Expéditions](UI-UX-V2-EXPEDITIONS.md) et [planche](da/insp
 
 
 ## 14. Revue Accueil, réglages et démarrage — treize propositions validées le 2026-12-08
-Voir [spécification complète](UI-UX-V2-ACCUEIL-REGLAGES.md) et [planche](da/inspirations/ui-ux-v2/accueil-reglages.svg). Accueil sur vraie mare, nouvelle partie dans gestion de sauvegarde, chargement fiable, préambule et gestes réels sans esprit anticipé, bilan d'absence et menu sans pause économique, modes normal/minimal/contemplation, six catégories, aperçu accessibilité, profils à mesurer, sauvegarde confirmée et export de secours, diagnostic volontaire et crédits. Préserver acquis #21/#22/#24/#40/#46/#48/#49/#50. Aucun changement de noyau ; noms à arbitrer. Les huit revues sont désormais documentées ; reste la terminologie/navigation, l'ordre de développement et la recette.
+Voir [spécification complète](UI-UX-V2-ACCUEIL-REGLAGES.md) et [planche](da/inspirations/ui-ux-v2/accueil-reglages.svg). Accueil sur vraie mare, nouvelle partie dans gestion de sauvegarde, chargement fiable, préambule et gestes réels sans esprit anticipé, bilan d'absence et menu sans pause économique, modes normal/minimal/contemplation, six catégories, aperçu accessibilité, profils à mesurer, sauvegarde confirmée et export de secours, diagnostic volontaire et crédits. Préserver acquis #21/#22/#24/#40/#46/#48/#49/#50. Aucun changement de noyau ; noms de navigation validés au §15. Les huit revues sont désormais documentées ; reste la navigation globale, l'ordre de développement et la recette.
+
+
+## 15. Terminologie de navigation — validée par l'auteur le 2026-12-08
+**Terminologie validée le 2026-12-08** : Héros · Tribus · Explorer · Carnet · L'œuf ; Menu en jeu ; Succès dans le Carnet. Réglages reste Réglages. Voir [Codex §5](CODEX.md#5-le-lexique-intégral) et [arbitrages](UI-UX-V2-ARBITRAGES.md). Ces libellés de navigation priment sur les anciens noms d'écran et les planches antérieures ; les identifiants du code, les mots du récit, les verbes d'achat et les règles de révélation ne changent pas.
+Le Codex v1.6 distingue la navigation de la voix narrative. Les huit spécifications sont harmonisées sans modifier leurs mécanismes. Les anciens wireframes restent des traces datées, leurs libellés sont supplantés par ce paragraphe. Sous-libellés, verbes et arbitrages économiques non validés restent en attente. L'intégration de la nouvelle entrée Explorer, l'ordre spatial, la navigation responsive et la recette constituent la prochaine revue ; ne pas remettre Débloquer dans le dock.
+
+
+## 16. Navigation globale — douze propositions validées le 2026-12-08
+Voir [spécification Navigation](UI-UX-V2-NAVIGATION.md) et [planche](da/inspirations/ui-ux-v2/navigation.svg). Cinq entrées, trois hauteurs mobiles, PC trois colonnes et panneau repliable/ajustable, adaptation tablettes/paysage, accès directs, retour avec contexte, caméra indépendante, révélation et repères stables, retour rapide sans pause ni dépense. Réutiliser Dock/Revelation/Adaptation et les panneaux actuels. La règle propre à Explorer et les seuils de disposition restent à préciser/mesurer ; aucun changement du noyau. La direction artistique globale et la roadmap restent à revoir.

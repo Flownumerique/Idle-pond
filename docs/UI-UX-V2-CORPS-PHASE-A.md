@@ -1,5 +1,7 @@
 # #63 — Phase A : ce que le corps peut déjà raconter
 
+**Terminologie validée le 2026-12-08** : Héros · Tribus · Explorer · Carnet · L'œuf ; Menu en jeu ; Succès dans le Carnet. Réglages inchangé. Voir [Codex §5](CODEX.md#5-le-lexique-intégral) et [guide §15](UI-UX-V2.md). Les anciens noms et wireframes datés décrivent l'état antérieur, non la cible. Identifiants, récit, verbes d'achat et règles de révélation inchangés.
+
 Cartographie des effets **existants** du noyau, pour décider lesquels le corps de l'alevin peut
 montrer sans rien ajouter à l'économie. Relevée dans le code de `main` le 8 décembre 2026 ; chaque
 ligne renvoie à sa source de vérité. Les colonnes « Traduction possible » sont des **propositions

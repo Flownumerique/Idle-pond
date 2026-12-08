@@ -1,4 +1,6 @@
-# Revue UI/UX V2 — L'alevin, sa croissance et son corps
+# Revue UI/UX V2 — Héros, croissance et corps
+
+**Terminologie validée le 2026-12-08** : Héros · Tribus · Explorer · Carnet · L'œuf ; Menu en jeu ; Succès dans le Carnet. Réglages inchangé. Voir [Codex §5](CODEX.md#5-le-lexique-intégral) et [guide §15](UI-UX-V2.md). Les anciens noms et wireframes datés décrivent l'état antérieur, non la cible. Identifiants, récit, verbes d'achat et règles de révélation inchangés.
 
 Décision de l'auteur — 8 décembre 2026 : direction de la revue approuvée ; l'historique des vies est intéressant dans les statistiques mais facultatif, non prioritaire. Le corps comme carte du voyage est retenu, avec la piste d'améliorer des parties du corps pour un développement à la fois visible et fonctionnel. La direction est validée, **pas une nouvelle économie**. Les exemples de rangs, coûts, effets et visuels ne sont pas des constantes. Voir [guide V2](UI-UX-V2.md), [Codex](CODEX.md), [Bible](BIBLE-DU-MONDE.md), [arbitrages](UI-UX-V2-ARBITRAGES.md) et [maquette](da/inspirations/ui-ux-v2/alevin-exploration.svg).
 
@@ -12,7 +14,7 @@ L'alevin est le personnage de l'histoire, pas un simple générateur. Son visage
 - Les quatre tailles de croissance, la séquence de renouveau et les éveils sont déjà prototypés. La Bible v0.4 garde certains seuils/choix graphiques à confirmer. Préserver les valeurs du code tant que l'auteur n'a pas tranché explicitement.
 
 ## 3. Fiche principale : hiérarchie et comportement
-1. En-tête court (Toi aujourd'hui ; Alevin/Poisson restent des propositions de vocabulaire). Portrait animé large, cadré pour laisser les nageoires, rubans et aura visibles ; fond sobre, pas de décor qui masque le corps. Stade, niveau, vie actuelle et éveil seulement si connus. Pas d'étiquettes permanentes sur chaque organe dans la vue normale.
+1. En-tête Héros (validé), à tous les stades du personnage. Portrait animé large, cadré pour laisser les nageoires, rubans et aura visibles ; fond sobre, pas de décor qui masque le corps. Stade, niveau, vie actuelle et éveil seulement si connus. Pas d'étiquettes permanentes sur chaque organe dans la vue normale.
 2. Essentiel en grille compacte : mana par toucher, contenance, multiplicateur global du héros et renaissances lorsqu'elles sont pertinentes. Production globale effective visible et distincte de la production du héros ; saturation expliquée. Ne pas perdre les valeurs de séjour par toucher et l'acquis de séjour : résumé clair ou détail accessible, avec leur portée et le moment réel de fixation à la renaissance. Ne pas présenter un acquis de cette vie comme déjà permanent.
 3. Action Grandir : prix exact, niveau actuel/cible, bénéfice marginal au toucher et effet global avant/après calculés par le noyau, cause de blocage/attente selon Disponibilites ; indication du prochain changement physique si révélable. Progression vers ce seuil, non une nouvelle jauge ou monnaie. Préserver les conditions et le comportement de l'action existante.
 4. Entrées secondaires : Évolution et éveil, Marques/développement corporel, Connaissances acquises, Bonus et acquis de séjour. Statistiques avancées facultatives (dont Tes vies si disponibles). Pas de nouvelle entrée principale Historique.
