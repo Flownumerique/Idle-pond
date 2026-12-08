@@ -111,3 +111,10 @@ Références d'ambiance uniquement. Or permanent, turquoise mana, pas d'aura roy
 - `fantasy pixel art magical small fish school returning to underwater village carrying glowing amber ancient relic` — retour réel, objet uniquement si obtenu.
 - `fantasy pixel art underwater fish civilization woven roots village gathering area` — rassemblement et exposition de reliques possédées, concepts à valider.
 Signatures des tribus selon Codex, pas de nouveau pouvoir. La planche illustre la plage 95–125 % souhaitée, résultat brut/ crédité/expiré, chiffres fictifs. Pas d'asset externe importé ni de simulation Unity.
+
+## Revue Accueil et Réglages — 8 décembre 2026
+[Spécification](../../../UI-UX-V2-ACCUEIL-REGLAGES.md) · [Planche originale](accueil-reglages.svg).
+- `cozy fantasy pixel art enchanted freshwater pond underwater cross section golden tiny fish lily pads roots sunlight game title screen` : accueil vivant, vraie mare et voile léger, non image fixe.
+- `minimal atmospheric fantasy pixel art golden translucent fish egg underwater roots gentle magical green light dark teal background` : écran de chargement, continuité vers la mare.
+- `cozy magical freshwater pond thriving underwater plants schools of tiny fantasy fish golden sunlight pixel art` : retour d'absence et contemplation.
+- Traitement UI : cartes sobres, état explicite des réglages, aperçu HUD/contraste, sauvegarde et danger séparés. Réutiliser palette Abysse, Nunito, assets et sons existants. Aucun asset externe importé ; valeurs et dessins indicatifs. Le tutoriel se fonde sur les gestes et le récit autorisé, sans guide-personnage.
