@@ -801,6 +801,8 @@ namespace IdlePond.Noyau.Donnees
             public const string GENERIQUE_TEXTE_3 = "Il n’a pas gagné un trône. Il a obtenu un aller-retour.";
             public const string GENERIQUE_MERCI = "Merci d’avoir joué.";
             public const string GENERIQUE_CONTINUER = "La mare continue";
+            /// Le préambule (2026-12-08) : son seul texte propre ; le reste est le premier chapitre.
+            public const string PREAMBULE_ENTRER = "Entrer dans la mare";
             public const string PLUS_DE_ROCHE = "Il n’y a plus de roche à ouvrir ici";
             /// La percée (2026-11-25) : le creux qui ouvre un nouveau lieu.
             public const string PERCER_VERS = "Percer vers {0}";

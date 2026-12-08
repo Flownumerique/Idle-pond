@@ -109,6 +109,34 @@ namespace IdlePond.TestsDeJeu
             Assert.That(AccueilVisible, Is.False);
         }
 
+        [UnityTest, Description("navigation du 2026-12-08 : à la première entrée, le premier chapitre en préambule, une fois, passable")]
+        public IEnumerator A_la_premiere_entree_le_preambule_se_lit_une_fois()
+        {
+            yield return Charger(accueil: true, premiereFois: true);
+            yield return Doigt.Toucher(racine.Q<VisualElement>("accueil-principal"));
+            yield return new WaitForSeconds(0.6f);
+            Assert.That(interfaceDeLaMare.PreambuleOuvert, Is.True);
+            Assert.That(racine.Q<VisualElement>("preambule").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(racine.Q<Label>("preambule-titre").text,
+                Is.EqualTo(IdlePond.Noyau.Donnees.Textes.DuChapitre(Preambule.CHAPITRE).Titre), "le texte est celui du récit");
+            Assert.That(ServicesDePartie.Partie.AAnnoncer, Has.No.Member(Preambule.ANNONCE), "il remplace l'annonce, sans doublon");
+            var mana = Mana;
+            yield return Doigt.Toucher(racine.Q<VisualElement>("preambule-entrer"));
+            yield return new WaitForSeconds(0.4f);
+            Assert.That(interfaceDeLaMare.PreambuleOuvert, Is.False);
+            Assert.That(racine.Q<VisualElement>("preambule").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(Mana, Is.GreaterThanOrEqualTo(mana), "passer ne coûte rien");
+        }
+
+        [UnityTest, Description("une partie reprise ne rejoue pas le préambule")]
+        public IEnumerator Une_partie_reprise_n_a_pas_de_preambule()
+        {
+            yield return Charger(accueil: true, premiereFois: false);
+            yield return Doigt.Toucher(racine.Q<VisualElement>("accueil-principal"));
+            yield return new WaitForSeconds(0.6f);
+            Assert.That(interfaceDeLaMare.PreambuleOuvert, Is.False);
+        }
+
         [UnityTest]
         public IEnumerator A_la_premiere_partie_commencer_seul()
         {

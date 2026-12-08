@@ -16,11 +16,18 @@ namespace IdlePond.Tests
             Cycle = e.Cycle with { Especes = new Dictionary<string, EtatEspece>(e.Cycle.Especes) { ["vairon"] = new EtatEspece(true, 1) } },
         };
 
-        [Test, Description("une partie neuve n'a rien à montrer : l'onde du toucher suffit")]
-        public void Une_partie_neuve_n_a_pas_d_indication()
+        [Test, Description("navigation du 2026-12-08 : une partie neuve invite à toucher l'eau autour de l'alevin, sans taire l'objectif")]
+        public void Une_partie_neuve_invite_a_toucher()
         {
-            Assert.That(Guidage.Lire(Neuve()), Is.EqualTo(EtapeDuGuidage.Aucune));
+            Assert.That(Guidage.Lire(Neuve()), Is.EqualTo(EtapeDuGuidage.Toucher));
             Assert.That(Guidage.Lire(null), Is.EqualTo(EtapeDuGuidage.Aucune));
+            Assert.That(Guidage.TaitLObjectif(EtapeDuGuidage.Toucher), Is.False, "l'objectif dit déjà le premier compagnon");
+            Assert.That(Guidage.TaitLObjectif(EtapeDuGuidage.Observer), Is.True);
+            Assert.That(Guidage.TaitLObjectif(EtapeDuGuidage.Creuser), Is.True);
+            var onde = Guidage.GerbeDe(EtapeDuGuidage.Toucher, 1.0, new Pixel(225, -40), null, 1);
+            Assert.That(onde.Genre, Is.EqualTo(GenreDeGerbe.Onde));
+            Assert.That(Guidage.GerbeDe(EtapeDuGuidage.Toucher, 1.0, null, null, 1), Is.Null, "sans alevin, rien");
+            Assert.That(Guidage.EcartDe(EtapeDuGuidage.Toucher), Is.GreaterThan(0));
         }
 
         [Test, Description("le premier compagnon accueilli : on observe ce qu'il apporte")]

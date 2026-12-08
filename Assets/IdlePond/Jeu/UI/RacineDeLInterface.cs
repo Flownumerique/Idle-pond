@@ -58,6 +58,9 @@ namespace IdlePond.Jeu.UI
         Creusement creusement;
         OffrandeALaPierre pierre;
         Generique generique;
+        Preambule preambule;
+        /// Le préambule attend l'entrée : l'accueil d'une première partie s'est ouvert.
+        bool preambuleAttendu;
         Dock dock;
         Retour retour;
         FicheDuHeros fiche;
@@ -147,6 +150,7 @@ namespace IdlePond.Jeu.UI
             if (ServicesDePartie.AccueilDemande)
             {
                 ServicesDePartie.ConsommerLAccueil();
+                preambuleAttendu = ServicesDePartie.PremiereFois;
                 accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, partie.Retour, ServicesDePartie.PremiereFois, partie.Lecture));
             }
         }
@@ -207,6 +211,8 @@ namespace IdlePond.Jeu.UI
             pierre = new OffrandeALaPierre(racine.Q<VisualElement>("pierre"), () => p.Dedier());
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
+            preambule = new Preambule(racine.Q<VisualElement>("preambule"),
+                () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
             carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee,
                 OuvrirLesBonusDuLieu);
@@ -224,7 +230,7 @@ namespace IdlePond.Jeu.UI
             // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
             voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
             objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
-                () => reglages != null && reglages.Courants.Indications && Scene.Guidage.Lire(p.Etat) != Scene.EtapeDuGuidage.Aucune,
+                () => reglages != null && reglages.Courants.Indications && Scene.Guidage.TaitLObjectif(Scene.Guidage.Lire(p.Etat)),
                 () => reglages != null && reglages.Courants.ObjectifReplie,
                 replie =>
                 {
@@ -281,7 +287,11 @@ namespace IdlePond.Jeu.UI
                     EffacerLaPartie();
                     // Effacée depuis les réglages ouverts sur l'accueil : l'accueil qui revient
                     // parle de la nouvelle partie, pas de celle qui vient de partir.
-                    if (accueil.Ouvert) accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: true));
+                    if (accueil.Ouvert)
+                    {
+                        preambuleAttendu = true;
+                        accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: true));
+                    }
                     dock.Fermer();
                 },
                 new MenuDesReglages.Transfert
@@ -559,6 +569,19 @@ namespace IdlePond.Jeu.UI
             if (pause != null && pause.Ouverte) return;
             // « Franchir » (2026-12-02) : pas une ligne, le générique. Les autres annonces attendent
             // qu'il se referme.
+            // Le préambule (2026-12-08) : à la première entrée, le premier chapitre en grand, une
+            // fois, à la place de son annonce.
+            if (preambule != null)
+            {
+                if (preambule.Ouvert) return;
+                if (Preambule.AOuvrir(preambuleAttendu, partie.AAnnoncer))
+                {
+                    preambuleAttendu = false;
+                    partie.OublierAnnonce(Preambule.ANNONCE);
+                    preambule.Ouvrir();
+                    return;
+                }
+            }
             if (generique != null)
             {
                 if (generique.Ouvert) return;
@@ -735,6 +758,12 @@ namespace IdlePond.Jeu.UI
             if (racine == null || pause == null || accueil == null || reglages == null) return;
             // On écrit dans un champ (le code d'une partie) : le clavier est à lui.
             if (SaisieEnCours()) return;
+            if (preambule != null && preambule.Ouvert)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                    preambule.Fermer();
+                return;
+            }
             if (Input.GetKeyDown(KeyCode.Escape)) Reculer();
             if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
                 && Raccourcis.ContinuerPermis(reglages.Courants, accueil.Ouvert, dock.Actif != Tiroir.Aucun))
@@ -754,6 +783,9 @@ namespace IdlePond.Jeu.UI
 
         /// La pause ouverte, pour les tests.
         public bool PauseOuverte => pause != null && pause.Ouverte;
+
+        /// Le préambule ouvert, pour les tests.
+        public bool PreambuleOuvert => preambule != null && preambule.Ouvert;
 
         /* ─── Les réglages ─────────────────────────────────────────────────────────── */
 
