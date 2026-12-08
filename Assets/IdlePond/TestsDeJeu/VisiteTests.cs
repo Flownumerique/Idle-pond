@@ -3,6 +3,7 @@ using IdlePond.Jeu;
 using IdlePond.Jeu.Scene;
 using IdlePond.Jeu.UI;
 using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -131,5 +132,35 @@ namespace IdlePond.TestsDeJeu
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant), "rien ne se paie, rien ne se récolte");
             Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(5));
         }
-    }
+    
+        [UnityTest, Description("revue Exploration : « Bonus du lieu » vise le lieu de la rangée, sans rien acheter")]
+        public IEnumerator Le_lien_des_bonus_vise_le_lieu_de_sa_rangee()
+        {
+            var second = Assises.Toutes[1];
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = second.IndexPremierPalier + 1 } });
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            RacineDeLInterface racine = null;
+            for (var i = 0; i < 120 && (racine == null || Racine()?.Q("visite-ensemble") == null); i++)
+            {
+                yield return null;
+                racine = Object.FindAnyObjectByType<RacineDeLInterface>();
+            }
+            scene.MontrerLEnsemble(true);
+            yield return new WaitForSecondsRealtime(0.3f);
+            yield return Doigt.Toucher(Racine().Q("visite-carte"));
+            yield return null;
+            var avant = partie.Etat;
+            var lien = Racine().Q("carte-vers-les-bonus-" + second.IndexPremierPalier);
+            Assert.That(lien, Is.Not.Null, "le second lieu a son lien");
+            yield return Doigt.Toucher(lien);
+            yield return null;
+            Assert.That(racine.LieuVise, Is.EqualTo(second.Id));
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Debloquer));
+            Assert.That(Racine().Q("lieu-" + second.Id).ClassListContains("lieu-vise"), Is.True, "sa carte se signale");
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant), "rien ne se paie");
+            Assert.That(partie.Etat.Cycle.Bonus, Is.EqualTo(avant.Cycle.Bonus), "aucun bonus acheté");
+        }
+}
 }

@@ -85,6 +85,8 @@ namespace IdlePond.Jeu.UI
             public Label Faune;
             public Label Marque;
             public int Bande;
+            /// Le lieu de la rangée, posé à chaque rafraîchissement : le lien des bonus le vise.
+            public string LieuId;
         }
 
         readonly VisualElement racine;
@@ -92,11 +94,12 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement aVenir;
         readonly List<Rangee> rangees = new List<Rangee>();
         readonly Func<Scene.SceneDeLaMare> scene;
-        readonly Action surBonus;
+        readonly Action<string> surBonus;
         public bool Ouverte { get; private set; }
 
-        /// `surBonus` : ouvre les bonus de lieu (ticket #32), sans rien acheter.
-        public CarteDesProfondeurs(VisualElement racine, Func<Scene.SceneDeLaMare> scene, Action surBonus = null)
+        /// `surBonus` : ouvre les bonus du lieu de la rangée (ticket #32 ; revue Exploration :
+        /// le lien vise ce lieu-là, pas la liste en général), sans rien acheter.
+        public CarteDesProfondeurs(VisualElement racine, Func<Scene.SceneDeLaMare> scene, Action<string> surBonus = null)
         {
             this.surBonus = surBonus;
             this.racine = racine;
@@ -161,7 +164,7 @@ namespace IdlePond.Jeu.UI
                 {
                     Ouvrir(false);
                     scene()?.MontrerLEnsemble(false);
-                    surBonus();
+                    if (r.LieuId != null) surBonus(r.LieuId);
                     evt.StopPropagation();
                 }));
                 r.Lieu.Add(lien);
@@ -196,6 +199,7 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(r.Racine, visible);
                 if (!visible) continue;
                 var l = lignes[i];
+                r.LieuId = l.Lieu;
                 Elements.Montrer(r.EnTete, l.Lieu != null);
                 Elements.Montrer(r.Lieu, l.Lieu != null);
                 if (l.Lieu != null)

@@ -2615,3 +2615,9 @@
     margin-top: 10px;
     white-space: normal;
 }
+
+/* Revue Exploration : la carte de lieu visée depuis la carte des profondeurs se signale. */
+.lieu-vise {
+    border-width: 2px;
+    border-color: var(--couleur-souffle-bord);
+}
