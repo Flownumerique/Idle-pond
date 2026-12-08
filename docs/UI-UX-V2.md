@@ -68,3 +68,7 @@ Voir [spécification Renaissance](UI-UX-V2-RENAISSANCE.md) et [maquette](da/insp
 
 ## 12. Revue Carnet — onze propositions validées le 2026-12-08
 Voir [spécification Carnet](UI-UX-V2-CARNET.md) et [planche](da/inspirations/ui-ux-v2/carnet.svg). Préserver les cinq rayons de #62 ; accueil dernier chapitre, lecteur chronologique et lecture individuelle, bestiaire fantastique par lieu/magie, fiches culturelles, variantes de faune réellement observées, état découvert/possédé/garde des reliques, succès avec effets réels, liens entre écrans et aucun spoiler. Pas de total global, récompense de collection ou nouvelle économie. Historique facultatif. Noms des onglets à arbitrer ; tests Unity nécessaires.
+
+
+## 13. Revue Expéditions — direction approuvée le 2026-12-08
+Voir [spécification Expéditions](UI-UX-V2-EXPEDITIONS.md) et [planche](da/inspirations/ui-ux-v2/expeditions.svg). Centre compact, préparation tribu/destination, comparaison économique, départ/retour visibles, widget et carte, retour exact et Carnet. L'auteur souhaite un rendement variable d'environ 95–125 % du débit de départ × durée, au lieu de 120 % fixe. Étude #65 distincte : distribution, RNG, migration et équilibre à arbitrer avant code ; rendement exact proposé au retour, crédit limité par contenance. Une seule expédition, durées et chances de reliques inchangées. Simultanéité/automatisation futures non validées.
