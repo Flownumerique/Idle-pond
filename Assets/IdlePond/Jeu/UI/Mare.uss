@@ -2621,3 +2621,29 @@
     border-width: 2px;
     border-color: var(--couleur-souffle-bord);
 }
+
+/* Revue Renaissance : l'aperçu de « Tout améliorer ». */
+.apercu-de-tout {
+    padding: 12px 16px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    border-radius: 24px;
+    background-color: var(--couleur-souffle-fond);
+}
+
+.apercu-de-tout-ligne {
+    padding: 2px 0;
+}
+
+.apercu-de-tout-bilan {
+    margin-top: 8px;
+}
+
+.apercu-de-tout-boutons {
+    margin-top: 10px;
+}
+
+.apercu-de-tout-boutons > .bouton {
+    flex-grow: 1;
+    margin-right: 8px;
+}

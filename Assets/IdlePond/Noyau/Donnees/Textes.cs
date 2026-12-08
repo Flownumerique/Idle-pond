@@ -881,6 +881,15 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUFFLE_EN_RESERVE = "{0} de Souffle";
             public const string AMELIORER = "Améliorer";
             public const string TOUT_AMELIORER = "Tout améliorer";
+            /// Revue Renaissance : l'aperçu de « Tout améliorer », lu avant de dépenser.
+            public const string APERCU_TOUT_TITRE = "Ce que « Tout améliorer » ferait";
+            public const string APERCU_TOUT_RANGS = "{0} → {1}";
+            public const string APERCU_TOUT_BILAN = "{0} de Souffle dépensé · {1} restant";
+            public const string APERCU_TOUT_RIEN = "Rien n’est payable pour l’instant.";
+            public const string APERCU_TOUT_A_CHANGE = "La réserve ou les prix ont changé : voici l’aperçu à jour.";
+            public const string APERCU_TOUT_CONFIRMER = "Tout améliorer";
+            public const string APERCU_TOUT_ANNULER = "Annuler";
+            public const string APERCU_TOUT_TRIBU_A_VENIR = "Une tribu pas encore rencontrée";
             /* — L'œuf en deux pages (ticket #58) ———————————————————————————————————— */
             public const string PAGE_DE_L_OEUF_RENTRER = "Préparer la renaissance";
             public const string PAGE_DE_L_OEUF_SOUFFLE = "Dépenser le Souffle";
