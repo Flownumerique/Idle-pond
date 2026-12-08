@@ -339,8 +339,9 @@ namespace IdlePond.Jeu.UI
         /// Le tiroir d'avant : quitter la Bibliothèque marque son récit comme lu.
         Tiroir tiroirPrecedent = Tiroir.Aucun;
 
-        /// Le délai entre une descente et sa première annonce : le décor paraît d'abord.
-        const long RETENUE_APRES_UNE_DESCENTE_MS = 1500;
+        /// Le délai entre une descente et sa première annonce : le temps que le fond s'ouvre et que
+        /// l'alevin y plonge (ticket #22) : le joueur voit son geste avant toute annonce.
+        static long RETENUE_APRES_UNE_DESCENTE_MS => Scene.Plongee.DureeMs;
 
         /// L'annonce d'un chapitre touchée : la Bibliothèque s'ouvre, sur ce chapitre.
         void OuvrirLeChapitre(string chapitre)

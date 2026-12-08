@@ -69,6 +69,18 @@ namespace IdlePond.Jeu.Scene
         }
 
         public int? StadeAffiche { get; private set; }
+        /// La bande où il vit à l'écran, et les plongées jouées (ticket #22).
+        public int? BandeAffichee { get; private set; }
+        public int PlongeesJouees { get; private set; }
+        int chuteDeLaPlongee;
+        bool plongeePendante;
+        double debutDeLaPlongee = double.NegativeInfinity;
+
+        /// Combien de pixels au-dessus de sa place il est encore : la caméra le suit.
+        public int DecalageDePlongee(double horloge) => Plongee.Decalage(horloge - debutDeLaPlongee, chuteDeLaPlongee);
+        /// La chute de la plongée en cours (0 sans plongée).
+        public int ChuteDeLaPlongee => chuteDeLaPlongee;
+        public bool EnPlongee(double horloge) => chuteDeLaPlongee > 0 && horloge - debutDeLaPlongee < Plongee.DUREE;
         public int MuesJouees { get; private set; }
         public int? RenaissancesAffichees { get; private set; }
         public int RenouveauxJoues { get; private set; }
@@ -119,6 +131,16 @@ namespace IdlePond.Jeu.Scene
             // Dans la bande la plus basse, centré verticalement : c'est là qu'il vit.
             var cadre = Gabarits.CadreDuCorps(stade);
             var bandeDuBas = Mathf.Max(0, vue.Paliers.Count - 1);
+            // Une bande de plus pendant qu'on regarde : il y plonge (ticket #22). Pas au
+            // chargement (aucune bande affichée), pas en renaissant (le nombre baisse).
+            if (BandeAffichee.HasValue && bandeDuBas > BandeAffichee.Value && !EnRenouveau)
+            {
+                chuteDeLaPlongee = (bandeDuBas - BandeAffichee.Value) * Gabarits.HAUTEUR_DE_BANDE;
+                plongeePendante = true;
+                PlongeesJouees += 1;
+            }
+            else if (BandeAffichee.HasValue && bandeDuBas < BandeAffichee.Value) chuteDeLaPlongee = 0;
+            BandeAffichee = bandeDuBas;
             x = Gabarits.X_DU_HEROS - cadre.Largeur / 2;
             y = -(bandeDuBas + 1) * Gabarits.HAUTEUR_DE_BANDE + (Gabarits.HAUTEUR_DE_BANDE - cadre.Hauteur) / 2;
 
@@ -347,7 +369,14 @@ namespace IdlePond.Jeu.Scene
             // Il respire d'un pixel, sur 2,2 s : jamais d'un demi-pixel.
             var monte = Mathf.Repeat(secondes, 2.2f) < 1.1f ? 1 : 0;
             var sursaut = SursautA(horloge);
-            racine.localPosition = new Vector3(x, y + monte + sursaut, 0f);
+            if (plongeePendante)
+            {
+                plongeePendante = false;
+                debutDeLaPlongee = horloge;
+            }
+            var plongee = DecalageDePlongee(horloge);
+            if (plongee == 0 && chuteDeLaPlongee > 0 && horloge - debutDeLaPlongee >= Plongee.DUREE) chuteDeLaPlongee = 0;
+            racine.localPosition = new Vector3(x, y + monte + sursaut + plongee, 0f);
             AnimerLEveil(secondes);
             AnimerLeRenouveau(horloge);
             AnimerLaMue(horloge);

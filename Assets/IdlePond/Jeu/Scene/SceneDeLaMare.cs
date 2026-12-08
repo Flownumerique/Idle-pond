@@ -113,6 +113,19 @@ namespace IdlePond.Jeu.Scene
         public EtapeDuGuidage EtapeDuGuidage { get; private set; }
         double prochaineIndication;
 
+        /// La caméra suit l'alevin qui plonge (ticket #22) ; à la fin, le cadrage se refait.
+        int reculDeLaCamera;
+
+        void Suivre(double horloge)
+        {
+            if (reculDeLaCamera <= 0 || Heros == null || Rendu == null) return;
+            var age = Heros.EnPlongee(horloge) ? Heros.DecalageDePlongee(horloge) : 0;
+            Rendu.Decaler(Mathf.Min(age, reculDeLaCamera));
+            if (age > 0) return;
+            reculDeLaCamera = 0;
+            cadrageBandes = -1;
+        }
+
         static bool IndicationsPermises() =>
             !ServicesDePartie.EstInstallee || Boucle.ObtenirOuCreerLesReglages().Courants.Indications;
 
@@ -141,6 +154,7 @@ namespace IdlePond.Jeu.Scene
             Tribus?.Animer(horloge, Reactions.EnCours, Nageurs);
             FauneDAmbiance?.Animer(horloge, premiereVisible, derniereVisible, Reactions.EnCours);
             Guider(horloge);
+            Suivre(horloge);
             RetoursVisuels?.Animer(horloge);
             decor?.Animer(horloge);
             Passages?.Animer(horloge, Rendu?.Champ);
@@ -230,13 +244,20 @@ namespace IdlePond.Jeu.Scene
             var roches = Vue != null ? Vue.Roches.Count : 0;
             if (cadrageDe != Rendu.Dimensions || cadrageBandes != bandes || cadrageRoches != roches)
             {
+                var hautAvant = Rendu.Champ != null && cadrageDe == Rendu.Dimensions ? Rendu.Champ.Haut : (int?)null;
                 cadrageDe = Rendu.Dimensions;
                 cadrageBandes = bandes;
                 cadrageRoches = roches;
                 // La roche est dessinée, mais n'a ni lumière ni nageur : seules les bandes
                 // d'eau comptent pour ce qui s'allume.
                 Rendu.Cadrer(bandes, bandes + roches);
-                (premiereVisible, derniereVisible) = Cadrage.BandesVisibles(Rendu.Champ, bandes);
+                // Une plongée (ticket #22) : la caméra part d'où elle était, et ce qui s'allume
+                // couvre le chemin, de l'ancien champ au nouveau.
+                reculDeLaCamera = Heros != null && Heros.ChuteDeLaPlongee > 0 && hautAvant.HasValue ? Mathf.Max(0, hautAvant.Value - Rendu.Champ.Haut) : 0;
+                var champ = Rendu.Champ;
+                if (reculDeLaCamera > 0) champ = champ with { Haut = champ.Haut + reculDeLaCamera, Hauteur = champ.Hauteur + reculDeLaCamera };
+                (premiereVisible, derniereVisible) = Cadrage.BandesVisibles(champ, bandes);
+                if (reculDeLaCamera > 0) Rendu.Decaler(reculDeLaCamera);
                 Eclairage.Activer(premiereVisible, derniereVisible);
                 Voile.Couvrir(Rendu.Champ);
             }
