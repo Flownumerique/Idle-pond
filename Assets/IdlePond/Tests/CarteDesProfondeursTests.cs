@@ -63,5 +63,25 @@ namespace IdlePond.Tests
             Assert.That(LectureDeLaCarte.RocheAVenir(Avec(3)), Is.True);
             Assert.That(LectureDeLaCarte.RocheAVenir(Avec(Constantes.NOMBRE_DE_PALIERS)), Is.False);
         }
+        [Test, Description("tickets #41, #32 : la maîtrise et les bonus de chaque lieu, en comptes")]
+        public void Chaque_lieu_dit_sa_maitrise_et_ses_bonus()
+        {
+            foreach (var paliers in new[] { 1, 3, Constantes.NOMBRE_DE_PALIERS })
+            {
+                var etat = Avec(paliers);
+                foreach (var lieu in LectureDeLaCarte.Lire(etat, null).Where(l => l.Lieu != null).Select(l => l.Lieu))
+                {
+                    var assise = Assises.ParId(lieu);
+                    var d = LectureDeLaCarte.DuLieu(etat, lieu);
+                    Assert.That(d.Maitrise, Is.EqualTo(Economie.MaitriseDuLieu(etat, assise)), lieu);
+                    Assert.That(d.Creux, Is.EqualTo(assise.NombreDePaliers), lieu);
+                    var tous = RegistreDesBonus.DuLieu(lieu);
+                    var ouverts = tous.Count(b => Economie.BonusOuvert(etat, b));
+                    Assert.That(d.BonusAPrendre, Is.EqualTo(tous.Count(b => Economie.BonusOuvert(etat, b) && !Economie.BonusAuMaximum(etat, b))), lieu);
+                    Assert.That(d.ProchaineMaitrise.HasValue, Is.EqualTo(ouverts < tous.Count), lieu);
+                    if (d.ProchaineMaitrise.HasValue) Assert.That(d.ProchaineMaitrise.Value, Is.GreaterThan(d.Maitrise), lieu);
+                }
+            }
+        }
     }
 }

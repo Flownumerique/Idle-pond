@@ -2417,3 +2417,16 @@
 .aucune-disponible {
     margin: 16px 0;
 }
+
+/* Tickets #41, #32 : la maitrise et les bonus de chaque lieu, sur la carte. */
+.carte-etat-du-lieu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.carte-maitrise,
+.carte-bonus {
+    margin-right: 12px;
+}

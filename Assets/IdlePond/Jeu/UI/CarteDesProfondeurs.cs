@@ -40,6 +40,34 @@ namespace IdlePond.Jeu.UI
             return lignes;
         }
 
+        /// <summary>
+        /// Où en est un lieu atteint (tickets #41, #32) : sa maîtrise dans cette vie, combien de
+        /// ses bonus sont à prendre (ouverts, pas au maximum), et la maîtrise qui ouvre le
+        /// prochain. Des comptes, pas des noms : la carte ne dit rien des bonus qu'on n'a pas vus.
+        /// </summary>
+        public sealed record EtatDuLieu(int Maitrise, int Creux, int BonusAPrendre, int? ProchaineMaitrise);
+
+        public static EtatDuLieu DuLieu(EtatJeu etat, string lieu)
+        {
+            var assise = Assises.ParId(lieu);
+            var bonus = RegistreDesBonus.DuLieu(lieu);
+            var aPrendre = 0;
+            int? prochaine = null;
+            foreach (var b in bonus)
+            {
+                if (Economie.BonusOuvert(etat, b))
+                {
+                    if (!Economie.BonusAuMaximum(etat, b)) aPrendre++;
+                }
+                else
+                {
+                    var requise = Math.Max(1, b.MaitriseRequise);
+                    if (!prochaine.HasValue || requise < prochaine.Value) prochaine = requise;
+                }
+            }
+            return new EtatDuLieu(Economie.MaitriseDuLieu(etat, assise), assise.NombreDePaliers, aPrendre, prochaine);
+        }
+
         /// Reste-t-il de la roche sous le fond ? Elle se dit « ??? », sans nom ni faune.
         public static bool RocheAVenir(EtatJeu etat) => !Economie.ToutEstCreuse(etat);
     }
@@ -50,6 +78,9 @@ namespace IdlePond.Jeu.UI
         {
             public VisualElement Racine;
             public Label EnTete;
+            public VisualElement Lieu;
+            public Label Maitrise;
+            public Label Bonus;
             public Label Profondeur;
             public Label Faune;
             public Label Marque;
@@ -61,10 +92,13 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement aVenir;
         readonly List<Rangee> rangees = new List<Rangee>();
         readonly Func<Scene.SceneDeLaMare> scene;
+        readonly Action surBonus;
         public bool Ouverte { get; private set; }
 
-        public CarteDesProfondeurs(VisualElement racine, Func<Scene.SceneDeLaMare> scene)
+        /// `surBonus` : ouvre les bonus de lieu (ticket #32), sans rien acheter.
+        public CarteDesProfondeurs(VisualElement racine, Func<Scene.SceneDeLaMare> scene, Action surBonus = null)
         {
+            this.surBonus = surBonus;
             this.racine = racine;
             this.scene = scene;
             racine.AddToClassList("carte-des-profondeurs");
@@ -113,6 +147,26 @@ namespace IdlePond.Jeu.UI
             r.Faune = Elements.Texte("sm carte-faune");
             r.Marque = Elements.Texte("xs carte-marque");
             r.Racine.Add(r.EnTete);
+            // Sous le nom du lieu : sa maîtrise, ses bonus à prendre, et le lien vers eux.
+            r.Lieu = Elements.Conteneur("carte-etat-du-lieu");
+            r.Maitrise = Elements.Texte("doux xs carte-maitrise", "", "carte-maitrise-" + index);
+            r.Bonus = Elements.Texte("souffle-doux xs carte-bonus", "", "carte-bonus-" + index);
+            r.Lieu.Add(r.Maitrise);
+            r.Lieu.Add(r.Bonus);
+            if (surBonus != null)
+            {
+                var lien = Elements.Conteneur("lien carte-vers-les-bonus", "carte-vers-les-bonus-" + index);
+                lien.Add(Elements.Texte("xs", E.CARTE_BONUS_DU_LIEU));
+                lien.AddManipulator(new Clickable(evt =>
+                {
+                    Ouvrir(false);
+                    scene()?.MontrerLEnsemble(false);
+                    surBonus();
+                    evt.StopPropagation();
+                }));
+                r.Lieu.Add(lien);
+            }
+            r.Racine.Add(r.Lieu);
             var ligne = Elements.Conteneur("carte-ligne-corps");
             ligne.Add(r.Profondeur);
             ligne.Add(r.Faune);
@@ -143,7 +197,19 @@ namespace IdlePond.Jeu.UI
                 if (!visible) continue;
                 var l = lignes[i];
                 Elements.Montrer(r.EnTete, l.Lieu != null);
-                if (l.Lieu != null) Elements.Poser(r.EnTete, Format.NomDeLAssiseCapitale(l.Lieu));
+                Elements.Montrer(r.Lieu, l.Lieu != null);
+                if (l.Lieu != null)
+                {
+                    Elements.Poser(r.EnTete, Format.NomDeLAssiseCapitale(l.Lieu));
+                    var lieu = LectureDeLaCarte.DuLieu(etat, l.Lieu);
+                    Elements.Poser(r.Maitrise, Format.Remplir(E.CARTE_MAITRISE, lieu.Maitrise, lieu.Creux));
+                    var bonus = lieu.BonusAPrendre > 1 ? Format.Remplir(E.CARTE_BONUS_A_PRENDRE, lieu.BonusAPrendre)
+                        : lieu.BonusAPrendre == 1 ? E.CARTE_UN_BONUS_A_PRENDRE
+                        : lieu.ProchaineMaitrise.HasValue ? Format.Remplir(E.CARTE_BONUS_S_OUVRE, lieu.ProchaineMaitrise.Value)
+                        : null;
+                    Elements.Montrer(r.Bonus, bonus != null);
+                    if (bonus != null) Elements.Poser(r.Bonus, bonus);
+                }
                 Elements.Poser(r.Profondeur, Format.Profondeur(l.Bande));
                 Elements.Poser(r.Faune, l.Espece == null ? "" : l.Accueillie ? Format.Capitale(Format.NomDeLEspece(l.Espece)) : E.TRIBU_INCONNUE);
                 Elements.Poser(r.Marque, l.Fond ? E.CARTE_FOND : l.Observee ? E.CARTE_ICI : "");

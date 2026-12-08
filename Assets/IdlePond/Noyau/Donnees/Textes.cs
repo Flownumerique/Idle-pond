@@ -1129,6 +1129,12 @@ namespace IdlePond.Noyau.Donnees
             public const string TRIBU_INCONNUE = "un banc pas encore accueilli";
             public const string CARTE_FOND = "le fond · l’alevin";
             public const string CARTE_ICI = "on regarde ici";
+            /// La maîtrise et les bonus de chaque lieu, sur la carte (tickets #41, #32).
+            public const string CARTE_MAITRISE = "Maîtrise {0} / {1}";
+            public const string CARTE_UN_BONUS_A_PRENDRE = "1 bonus à prendre";
+            public const string CARTE_BONUS_A_PRENDRE = "{0} bonus à prendre";
+            public const string CARTE_BONUS_S_OUVRE = "un bonus s’ouvre à la maîtrise {0}";
+            public const string CARTE_BONUS_DU_LIEU = "Bonus du lieu";
             public const string INCONNU = "???";
             public const string PLUS_BAS_QUE = "plus bas que {0}";
 

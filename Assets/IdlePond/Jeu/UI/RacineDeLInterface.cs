@@ -206,7 +206,8 @@ namespace IdlePond.Jeu.UI
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
-            carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee);
+            carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee,
+                () => OuvrirLesReductions(VueDeDebloquer.Lieux));
             visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee, () =>
             {
                 carteDesProfondeurs.Ouvrir(true);
