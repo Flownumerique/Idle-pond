@@ -231,6 +231,13 @@ namespace IdlePond.Jeu.UI
             OuiNon(page, E.CONFIRMER_LA_RENAISSANCE, E.CONFIRMER_LA_RENAISSANCE_DETAIL, "confirmer-renaissance",
                 r => r.ConfirmerLaRenaissance, (r, v) => r with { ConfirmerLaRenaissance = v });
             if (!mobile) ConstruireLesRaccourcis(page);
+
+            // Revue #66 : l'aide courte se relit ici, sans rejouer le guidage ni rien réinitialiser.
+            var aide = Ligne(page, E.AIDE_COURTE, null);
+            var liste = Elements.Conteneur("reglages-aide", "aide-courte");
+            foreach (var phrase in new[] { E.AIDE_TOUCHER, E.AIDE_COMPAGNONS, E.AIDE_CREUSER, E.AIDE_MENU })
+                liste.Add(Elements.Texte("sm reglages-detail", "· " + phrase));
+            aide.Add(liste);
         }
 
         /// <summary>

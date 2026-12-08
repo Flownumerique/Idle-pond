@@ -177,6 +177,17 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.Q<Label>("apercu-accessibilite-chiffre").text, Does.Contain("1,25"));
         }
 
+        [UnityTest, Description("#66 : l'aide courte se relit dans Expérience de jeu, sans rien rejouer")]
+        public IEnumerator L_aide_courte_est_dans_l_experience_de_jeu()
+        {
+            var etatAvant = ServicesDePartie.Partie.Etat;
+            yield return OuvrirLaCategorie("onglet-jeu");
+            var aide = racine.Q<VisualElement>("reglages-page-jeu").Q<VisualElement>("aide-courte");
+            Assert.That(aide, Is.Not.Null);
+            Assert.That(aide.childCount, Is.EqualTo(4));
+            Assert.That(ServicesDePartie.Partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(etatAvant.Cycle.PaliersOuverts));
+        }
+
         [UnityTest, Description("#66 : rétablir les réglages ne touche pas la partie")]
         public IEnumerator Retablir_les_reglages_ne_touche_pas_la_partie()
         {

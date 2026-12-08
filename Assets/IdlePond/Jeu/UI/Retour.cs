@@ -42,9 +42,12 @@ namespace IdlePond.Jeu.UI
         readonly Label[] tranchePart;
         readonly Label contenance;
         readonly Label plafonne;
+        readonly VisualElement versLaBibliotheque;
         bool detailOuvert;
 
-        public Retour(VisualElement racine, Action surFermeture)
+        /// `surBibliotheque` (revue #66, §5) : ouvre la Bibliothèque, où les succès et les
+        /// reliques de l'absence sont rangés. Ouvrir un tiroir ferme la carte, comme toujours.
+        public Retour(VisualElement racine, Action surFermeture, Action surBibliotheque = null)
         {
             this.racine = racine;
             this.surFermeture = surFermeture;
@@ -69,11 +72,20 @@ namespace IdlePond.Jeu.UI
             // ligne par chose, sous un titre. Seulement avec le nœud.
             titreDesMouvements = Elements.Texte("gras sm retour-ligne-detail retour-bouge-titre", E.RETOUR_BOUGE, "retour-bouge-titre");
             mouvements = Elements.Texte("sm retour-ligne-detail", "", "retour-bouge");
-            foreach (var evenement in new VisualElement[] { mana, plein, succes, expeditions, exploits, titreDesMouvements, mouvements })
+            // Le plafond se dit en avant (revue #66) : la durée créditée n'est pas celle de l'absence.
+            plafonne = Elements.Texte("doux sm retour-ligne-detail", "", "retour-plafonne");
+            foreach (var evenement in new VisualElement[] { mana, plafonne, plein, succes, expeditions, exploits, titreDesMouvements, mouvements })
             {
                 Elements.Montrer(evenement, false);
                 if (evenement != mana) carte.Add(evenement);
             }
+
+            // Un lien vers la Bibliothèque, seulement quand il y a de quoi y lire.
+            versLaBibliotheque = Elements.Conteneur("lien retour-voir-detail", "retour-bibliotheque");
+            versLaBibliotheque.Add(Elements.Texte("sm", E.RETOUR_VOIR_LA_BIBLIOTHEQUE));
+            if (surBibliotheque != null) versLaBibliotheque.AddManipulator(new Clickable(surBibliotheque));
+            Elements.Montrer(versLaBibliotheque, false);
+            if (surBibliotheque != null) carte.Add(versLaBibliotheque);
 
             // Le comment, replié : on le déplie d'un toucher, sans fermer la carte.
             // Un conteneur porte le toucher : les libellés n'en reçoivent jamais (`Elements.Texte`).
@@ -106,8 +118,7 @@ namespace IdlePond.Jeu.UI
             tranches.Add(rangee);
             tranches.Add(Elements.Texte("doux xs", E.RETOUR_TRANCHES));
             contenance = Elements.Texte("sm retour-ligne-detail", "", "retour-contenance");
-            plafonne = Elements.Texte("doux xs retour-ligne-detail", "", "retour-plafonne");
-            foreach (var partie in new VisualElement[] { sejour, tranches, contenance, plafonne })
+            foreach (var partie in new VisualElement[] { sejour, tranches, contenance })
             {
                 Elements.Montrer(partie, false);
                 detail.Add(partie);
@@ -181,7 +192,10 @@ namespace IdlePond.Jeu.UI
             Ligne(plafonne, plafonnee,
                 () => Format.Remplir(E.RETOUR_PLAFONNE, Format.Duree(rapport.SecondesAbsentes), Format.Duree(rapport.SecondesCreditees)));
             // Rien à déplier : pas de lien.
-            Elements.Montrer(voirLeDetail, aDuSejour || aDeLaContenance || plafonnee);
+            Elements.Montrer(voirLeDetail, aDuSejour || aDeLaContenance);
+            var aLire = rapport != null && (rapport.Succes.Count > 0 || rapport.Exploits.Count > 0
+                || rapport.Expeditions.Any(x => !string.IsNullOrEmpty(x.Relique)));
+            Elements.Montrer(versLaBibliotheque, aLire);
         }
 
         /// Une tranche par part, large comme sa durée ; celles au-delà du plafond se cachent.

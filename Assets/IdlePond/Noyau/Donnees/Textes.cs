@@ -708,6 +708,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_REPRENDRE = "Reprendre";
             public const string RETOUR_VOIR_DETAIL = "Voir le détail";
             public const string RETOUR_MASQUER_DETAIL = "Masquer le détail";
+            /// Revue #66, §5 : ce qui a été consigné pendant l'absence se lit dans la Bibliothèque.
+            public const string RETOUR_VOIR_LA_BIBLIOTHEQUE = "Lire dans la Bibliothèque";
             /* « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul. */
             public const string RETOUR_BOUGE = "Ce qui a bougé";
             /* Le journal qui raconte (2026-12-01). */
@@ -1085,6 +1087,13 @@ namespace IdlePond.Noyau.Donnees
             public const string PARTIE_REPRISE_DU_CODE = "La partie reprend du code collé.";
             public const string PARTIE_REPRISE_DU_SECOURS = "Ta sauvegarde ne se lisait plus : la partie reprend de sa dernière copie.";
             public const string RETABLIR_LES_REGLAGES = "Rétablir les réglages";
+            /// Revue #66, §4 et §7 : une aide courte, consultable sans rien rejouer. Les premiers
+            /// gestes seulement, rien de ce que la mare n'a pas encore montré.
+            public const string AIDE_COURTE = "Aide courte";
+            public const string AIDE_TOUCHER = "Touche l’eau : chaque toucher donne du mana.";
+            public const string AIDE_COMPAGNONS = "Les espèces que tu accueilles produisent du mana seules, même quand tu es loin.";
+            public const string AIDE_CREUSER = "Quand le mana suffit, creuser ouvre le fond de la mare.";
+            public const string AIDE_MENU = "La roue ouvre le menu : les réglages, et d’autres façons de regarder la mare.";
             public const string RETABLIR_DETAIL = "Le son, l’écran et l’aide reviennent à leurs valeurs d’origine. Ta partie n’est pas touchée.";
 
             /* — Les six catégories des réglages (revue Accueil et réglages, #66) ———————— */
