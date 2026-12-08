@@ -16,7 +16,7 @@ namespace IdlePond.Tests
         static IEnumerable<EvenementDeJeu> TousLesGenres()
         {
             var percee = Enumerable.Range(1, 200).First(Economie.EstUnePercee);
-            var creux = Enumerable.Range(1, 200).First(c => !Economie.EstUnePercee(c));
+            var creux = Enumerable.Range(2, 200).First(c => !Economie.EstUnePercee(c));
             foreach (GenreDEvenement genre in Enum.GetValues(typeof(GenreDEvenement)))
             {
                 if (genre == GenreDEvenement.CreuxOuvert)
@@ -55,6 +55,14 @@ namespace IdlePond.Tests
             foreach (var b in vibrants)
                 if (IntensitesDeRetour.De(a) < IntensitesDeRetour.De(b))
                     Assert.That(Vibrations.DureeMs(a), Is.LessThan(Vibrations.DureeMs(b)), $"{a.Genre} contre {b.Genre}");
+        }
+
+        [Test, Description("#22 : la première brasse est un seuil, pas un creux ordinaire")]
+        public void La_premiere_brasse_est_un_seuil()
+        {
+            Assume.That(Economie.EstUnePercee(IntensitesDeRetour.PREMIERE_BRASSE), Is.False);
+            var e = new EvenementDeJeu(GenreDEvenement.CreuxOuvert, Valeur: IntensitesDeRetour.PREMIERE_BRASSE);
+            Assert.That(IntensitesDeRetour.De(e), Is.EqualTo(IntensiteDeRetour.Seuil));
         }
 
         [Test]

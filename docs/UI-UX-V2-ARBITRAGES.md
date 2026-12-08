@@ -76,6 +76,7 @@ Inventaire de ce qui existe déjà. Rien n'est refait.
 |---|---|---|---|---|
 | Toucher la mare | courant | toucher, hauteur variée | 12 ms | onde |
 | Creux ordinaire | courant | roche | — | roche qui cède |
+| Première brasse (#22) | seuil | roche | — | roche qui cède, plongée suivie par la caméra |
 | Achat (cran, bonus, amélioration) | courant | — | — | — (confirmation dans la carte, #25) |
 | Eau troublée, contenance pleine, descente bloquée/rouverte | courant | trouble (eau troublée seule) | — | vase (eau troublée seule) |
 | Seuil d'espèce | seuil | seuil | 25 ms | couronne d'or |
@@ -93,3 +94,25 @@ Inventaire de ce qui existe déjà. Rien n'est refait.
   nid de la Garde…) et le changement visuel du lieu synchronisé à l'achat. Ces nouveaux
   éléments de DA doivent suivre la Bible et être validés (#30, #42, #44). Aucun effet générique
   n'a été ajouté en attendant.
+
+## Revue des compléments du 2026-12-08
+
+Les tickets ont reçu un « Complément UI/UX V2 », et certains une « Revue Espèces — fantasy ».
+Voici ce qui est traité dans le code, et ce qui attend l'art, l'auteur ou un appareil réel.
+Rien de cela n'a encore été compilé ni joué dans Unity.
+
+| Ticket | Traité dans le code | En attente |
+|---|---|---|
+| #22 | La première brasse est un retour de seuil (`IntensitesDeRetour`). La plongée, la caméra et l'anti-double-achat de #54 sont gardés. | Validation sur un build. |
+| #26 | Chaque tiroir retrouve sa position de défilement ; un lien explicite repart du haut. | Volet compact/intermédiaire/étendu, vraie disposition PC en paysage, tests de rotation sur appareil. |
+| #27 | Virgule décimale, raisons d'indisponibilité lisibles sans survol (#56). | Contraste et glyphes à vérifier en jeu. |
+| #28 #29 #34 | La profondeur observée est distinguée du fond atteint (HUD) ; la navigation de #54 est réutilisée. | Pan horizontal et trois cadrages : ils dépendent des habitats élargis (#30). |
+| #31 | Arbitrage « Compter les siens » consigné ci-dessus. | Fiche complète de la tribu (sprite, magie, histoire) : contenu canonique à fournir. |
+| #32 #41 | La carte dit la maîtrise, les bonus à prendre ou la maîtrise qui ouvre le prochain, avec un lien vers les bonus du lieu. | Onglet Explorer (renommage à valider) ; aperçu visuel avant/après, qui attend #30. |
+| #35 | Filtres Toutes / Lieu actuel / Disponibles, lieux repliables, défilement gardé. | Vue compacte/détaillée mémorisée ; le tri par production attend l'arbitrage de #31. |
+| #40 | L'objectif dit le prix du prochain pas, à côté de sa jauge. | — |
+| #44 | Préparer la renaissance est séparé du Souffle (#58). | Animation d'éclosion (art). |
+| #55 #56 #58 #59 | Voir les sections plus haut. | Retours propres à chaque peuple (art). |
+| #30 #42 | — | Art et validation par l'auteur (habitats, signatures des six peuples). |
+| #39 #43 #45 #46 #47 #57 | — | Pas commencés après la revue. |
+| #51 #52 #53 | — | Appareils réels, recette. |
