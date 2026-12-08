@@ -32,6 +32,7 @@ namespace IdlePond.Tests
             var r = Reglages.ParDefaut with
             {
                 Vibrations = false, EcranAllume = true, Raccourcis = false, ConfirmerLaRenaissance = false, EconomieDEnergie = true,
+                Indications = false,
             };
             var relu = Reglages.Deserialiser(Reglages.Serialiser(r), out var lisible);
             Assert.That(lisible, Is.True);
@@ -48,6 +49,7 @@ namespace IdlePond.Tests
             Assert.That(relu.Vibrations, Is.True);
             Assert.That(relu.ConfirmerLaRenaissance, Is.True);
             Assert.That(relu.EconomieDEnergie, Is.False);
+            Assert.That(relu.Indications, Is.True, "les indications sont là par défaut");
         }
 
         /* ─── L'énergie ─────────────────────────────────────────────────────────────── */

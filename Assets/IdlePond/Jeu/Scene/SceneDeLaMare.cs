@@ -99,12 +99,33 @@ namespace IdlePond.Jeu.Scene
         {
             JoueurDeSons?.Toucher(Time.timeAsDouble);
             Heros?.Sursauter(Time.timeAsDouble);
+            // L'eau réagit au toucher (ticket #21) : une onde autour de l'alevin.
+            if (Heros != null && Vue != null) RetoursVisuels?.Ajouter(new Gerbe(GenreDeGerbe.Onde, Heros.Centre, Time.timeAsDouble));
             if (VibrationsPermises()) Vibreur.Vibrer(Vibrations.TOUCHER_MS);
         }
 
         /// Le réglage du joueur (2026-12-01) ; sans magasin de réglages (un test), rien ne vibre.
         static bool VibrationsPermises() =>
             ServicesDePartie.EstInstallee && Boucle.ObtenirOuCreerLesReglages().Courants.Vibrations;
+
+        /// Le guidage des premiers gestes (ticket #21) : l'étape, lue à chaque changement d'état,
+        /// et l'instant de sa prochaine gerbe. Sans magasin de réglages (un test), il est actif.
+        public EtapeDuGuidage EtapeDuGuidage { get; private set; }
+        double prochaineIndication;
+
+        static bool IndicationsPermises() =>
+            !ServicesDePartie.EstInstallee || Boucle.ObtenirOuCreerLesReglages().Courants.Indications;
+
+        void Guider(double horloge)
+        {
+            if (EtapeDuGuidage == EtapeDuGuidage.Aucune || horloge < prochaineIndication || partie == null) return;
+            prochaineIndication = horloge + Guidage.EcartDe(EtapeDuGuidage);
+            if (!IndicationsPermises()) return;
+            var compagnon = Guidage.PremierCompagnon(partie.Etat);
+            var gerbe = Guidage.GerbeDe(EtapeDuGuidage, horloge, Heros?.Centre,
+                compagnon != null ? Nageurs?.CentreDuPremier(compagnon) : null, Vue != null ? Vue.Paliers.Count : 1);
+            RetoursVisuels?.Ajouter(gerbe);
+        }
 
         void OnDestroy()
         {
@@ -119,6 +140,7 @@ namespace IdlePond.Jeu.Scene
             Nageurs?.Animer(horloge, premiereVisible, derniereVisible, EtatDesTribus, Reactions);
             Tribus?.Animer(horloge, Reactions.EnCours, Nageurs);
             FauneDAmbiance?.Animer(horloge, premiereVisible, derniereVisible, Reactions.EnCours);
+            Guider(horloge);
             RetoursVisuels?.Animer(horloge);
             decor?.Animer(horloge);
             Passages?.Animer(horloge, Rendu?.Champ);
@@ -131,6 +153,10 @@ namespace IdlePond.Jeu.Scene
         void SurEtatChange(EtatJeu etat)
         {
             vueAJour = false;
+            // Une nouvelle étape se montre tout de suite ; la même garde son rythme.
+            var etape = Guidage.Lire(etat);
+            if (etape != EtapeDuGuidage) prochaineIndication = 0;
+            EtapeDuGuidage = etape;
             var tribus = Scene.Tribus.Lire(etat);
             if (tribus == EtatDesTribus) return;
             EtatDesTribus = tribus;

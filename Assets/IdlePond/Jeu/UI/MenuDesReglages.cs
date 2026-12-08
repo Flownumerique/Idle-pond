@@ -165,6 +165,7 @@ namespace IdlePond.Jeu.UI
                 Option("12.5e+6", "notation-ingenieur", r => r.Notation == Notation.Ingenieur, r => r with { Notation = Notation.Ingenieur }),
             });
             OuiNon(page, E.ANNONCES_DE_SUCCES, E.ANNONCES_DETAIL, "annonces-affichees", r => r.AnnoncesAffichees, (r, v) => r with { AnnoncesAffichees = v });
+            OuiNon(page, E.INDICATIONS, E.INDICATIONS_DETAIL, "indications", r => r.Indications, (r, v) => r with { Indications = v });
 
             var ligne = Ligne(page, E.EFFACER_LA_PARTIE, E.EFFACER_DETAIL);
             ligne.Add(BoutonAConfirmer(E.EFFACER_LA_PARTIE, "reinitialiser", "bouton-danger", effacerLaPartie));

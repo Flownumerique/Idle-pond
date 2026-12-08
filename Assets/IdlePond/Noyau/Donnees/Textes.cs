@@ -957,6 +957,9 @@ namespace IdlePond.Noyau.Donnees
             public const string NOTATION = "Les grands nombres";
             public const string ANNONCES_DE_SUCCES = "Annoncer les succès";
             public const string ANNONCES_DETAIL = "Ils arrivent toujours dans le Journal.";
+            /// Ticket #21 : le guidage des premiers gestes, visuel, qu'on peut couper et rallumer.
+            public const string INDICATIONS = "Indications des premiers gestes";
+            public const string INDICATIONS_DETAIL = "Des lueurs montrent ce qui se passe et où aller, jusqu’à la première descente.";
             public const string EFFACER_LA_PARTIE = "Effacer la partie";
             public const string EFFACER_DETAIL = "Tout recommence. Une copie de ta partie est gardée à côté de la sauvegarde.";
             public const string EMPORTER_LA_PARTIE = "Emporter ta partie";

@@ -58,6 +58,16 @@ namespace IdlePond.Jeu.Scene
         int stade;
         int x, y;
 
+        /// Son milieu, en pixels de la scène : d'où part l'onde d'un toucher (ticket #21).
+        public Pixel Centre
+        {
+            get
+            {
+                var c = Gabarits.CadreDuCorps(stade);
+                return new Pixel(x + c.Largeur / 2, y + c.Hauteur / 2);
+            }
+        }
+
         public int? StadeAffiche { get; private set; }
         public int MuesJouees { get; private set; }
         public int? RenaissancesAffichees { get; private set; }

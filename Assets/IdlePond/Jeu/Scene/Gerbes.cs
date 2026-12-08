@@ -18,6 +18,12 @@ namespace IdlePond.Jeu.Scene
         /// La percée vers un nouveau lieu (2026-11-25) : la roche cède contre la membrane de mana
         /// du lieu (2026-11-26), qui tient ; l'écume en jaillit, avec des éclats de roche.
         Percee,
+        /// Un toucher (ticket #21) : l'eau ondule autour de l'alevin, un anneau qui s'écarte.
+        Onde,
+        /// Le premier compagnon apporte (ticket #21) : des grains de mana montent de lui.
+        Apport,
+        /// Creuser est possible (ticket #21) : des particules glissent vers le fond.
+        Pente,
     }
 
     /// `Origine` : d'où elle jaillit, en pixels de la scène ; `Debut` : l'instant de la scène.
@@ -40,6 +46,9 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Seuil => 0.8,
             GenreDeGerbe.Ralliement => 1.0,
             GenreDeGerbe.Percee => 2.2,
+            GenreDeGerbe.Onde => 0.6,
+            GenreDeGerbe.Apport => 1.4,
+            GenreDeGerbe.Pente => 2.0,
             _ => 1.6,
         };
 
@@ -49,6 +58,9 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Seuil => 12,
             GenreDeGerbe.Ralliement => 14,
             GenreDeGerbe.Percee => 40,
+            GenreDeGerbe.Onde => 10,
+            GenreDeGerbe.Apport => 5,
+            GenreDeGerbe.Pente => 9,
             _ => 18,
         };
 
@@ -60,6 +72,9 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Seuil => new[] { 0xFFE070, 0xFFFBEA },
             GenreDeGerbe.Ralliement => new[] { 0xD8FFF0, 0xFFE070, 0x7FE6E8 },
             GenreDeGerbe.Percee => new[] { 0xE6F8FF, 0xBFEAFF, 0xD8FFF0, RegistreDArt.DecorDe("noue").Roche[1] },
+            GenreDeGerbe.Onde => new[] { 0xD8FFF0, 0xBFEAFF },
+            GenreDeGerbe.Apport => new[] { 0xFFE070, 0xFFFBEA },
+            GenreDeGerbe.Pente => new[] { 0xFFE070, 0xD8FFF0 },
             _ => new[] { 0x4A3424, 0x6A4C30 },
         };
 
@@ -72,7 +87,7 @@ namespace IdlePond.Jeu.Scene
         public static bool Brille(GenreDeGerbe genre, int couleur) => genre switch
         {
             GenreDeGerbe.Percee => couleur < 3,
-            GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement => true,
+            GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente => true,
             _ => false,
         };
 
@@ -121,6 +136,23 @@ namespace IdlePond.Jeu.Scene
                         var rayon = (gerbe.Genre == GenreDeGerbe.Seuil ? 26 : 40) * Math.Sqrt(a) + 4;
                         dx = Math.Cos(angle) * rayon;
                         dy = Math.Sin(angle) * rayon * 0.6;
+                        break;
+                    case GenreDeGerbe.Onde:
+                        // Un anneau d'eau qui s'écarte, aplati comme une surface.
+                        var angleDOnde = 2 * Math.PI * i / NombreDe(gerbe.Genre);
+                        var rayonDOnde = 6 + 22 * a;
+                        dx = Math.Cos(angleDOnde) * rayonDOnde;
+                        dy = Math.Sin(angleDOnde) * rayonDOnde * 0.35;
+                        break;
+                    case GenreDeGerbe.Apport:
+                        // Des grains qui montent en ondulant, de la tribu vers la surface.
+                        dx = (u - 0.5) * 10 + Math.Sin(age * 5 + i) * 2;
+                        dy = 8 + v * 6 + 34 * a;
+                        break;
+                    case GenreDeGerbe.Pente:
+                        // Des particules qui glissent vers le fond, en un filet.
+                        dx = (u - 0.5) * 18;
+                        dy = -(4 + v * 6 + 34 * a);
                         break;
                     case GenreDeGerbe.Percee:
                         // Une gerbe d'eau qui jaillit par la brèche et retombe en éventail.
