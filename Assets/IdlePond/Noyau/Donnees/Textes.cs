@@ -1051,6 +1051,14 @@ namespace IdlePond.Noyau.Donnees
             public const string CONVAINCUS_SUR = "{0} / {1}";
             public const string JUSQU_A = "jusqu’à {0}";
             public const string A_PROFONDEUR = "à {0}";
+            /* — Revisiter ce qu’on a creusé (tickets #28, #29) ———————————————————— */
+            public const string VISITE_PLUS_HAUT = "Remonter voir";
+            public const string VISITE_PLUS_BAS = "Redescendre";
+            public const string VISITE_AU_FOND = "Revenir au fond";
+            public const string VISITE_ICI = "On regarde à {0}";
+            public const string VUE_D_ENSEMBLE = "Vue d’ensemble";
+            public const string VUE_DE_PRES = "Revenir de près";
+            public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
             public const string INCONNU = "???";
             public const string PLUS_BAS_QUE = "plus bas que {0}";
 

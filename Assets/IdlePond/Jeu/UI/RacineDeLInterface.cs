@@ -194,7 +194,8 @@ namespace IdlePond.Jeu.UI
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
-            _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher());
+            visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee);
+            _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour());
             fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene);
             heros = new Heros(racine.Q<VisualElement>("heros"), () => p.Grandir());
@@ -266,7 +267,7 @@ namespace IdlePond.Jeu.UI
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
+                barre.Rafraichir, lieu.Rafraichir, visite.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
             };
@@ -732,10 +733,18 @@ namespace IdlePond.Jeu.UI
         /// portrait des représentants. Null sans scène (un test d'interface seul).
         Scene.SceneDeLaMare sceneDessinee;
 
-        Scene.CatalogueDArt CatalogueDeLaScene()
+        Visite visite;
+
+        Scene.SceneDeLaMare SceneDessinee()
         {
             if (sceneDessinee == null) sceneDessinee = FindAnyObjectByType<Scene.SceneDeLaMare>();
-            return sceneDessinee != null ? sceneDessinee.Catalogue : null;
+            return sceneDessinee;
+        }
+
+        Scene.CatalogueDArt CatalogueDeLaScene()
+        {
+            var scene = SceneDessinee();
+            return scene != null ? scene.Catalogue : null;
         }
     }
 }

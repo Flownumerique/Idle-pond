@@ -29,9 +29,11 @@ namespace IdlePond.Jeu.Scene
         }
 
         /// Vrai si la taille a changé (la texture a été recréée, sauf sans affichage).
-        public bool Redimensionner(int largeurPx, int hauteurPx)
+        public bool Redimensionner(int largeurPx, int hauteurPx) => Redimensionner(Cadrage.Dimensions(largeurPx, hauteurPx));
+
+        /// Avec des dimensions déjà calculées : la vue d'ensemble a les siennes (ticket #29).
+        public bool Redimensionner(DimensionsDuRendu d)
         {
-            var d = Cadrage.Dimensions(largeurPx, hauteurPx);
             if (d == null || d == Dimensions) return false;
             Liberer();
             Dimensions = d;
@@ -54,10 +56,10 @@ namespace IdlePond.Jeu.Scene
 
         /// La position de la caméra suit le champ : des demi-pixels seulement quand une
         /// dimension est impaire, ce qui laisse les bords du champ sur la grille.
-        public void Cadrer(int bandesOuvertes, int bandesDessinees)
+        public void Cadrer(int bandesOuvertes, int bandesDessinees, int? bandeObservee = null)
         {
             if (Dimensions == null) return;
-            Champ = Cadrage.Cadrer(Dimensions, bandesOuvertes, bandesDessinees);
+            Champ = Cadrage.CadrerSur(Dimensions, bandeObservee, bandesOuvertes, bandesDessinees);
             Camera.transform.position = new Vector3(Champ.Gauche + Champ.Largeur / 2f, Champ.Haut - Champ.Hauteur / 2f, -10f);
         }
 

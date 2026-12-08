@@ -92,6 +92,44 @@ namespace IdlePond.Jeu.Scene
             return new ChampDeCamera(gauche, haut, d.Largeur, d.Hauteur);
         }
 
+        /// <summary>
+        /// Revisiter une bande découverte (ticket #28) : la caméra la centre, sans monter plus
+        /// haut que la surface ni descendre plus bas que le champ du fond. Null : le fond, le
+        /// cadrage ordinaire. La visite ne change que la caméra : l'alevin reste au fond.
+        /// </summary>
+        public static ChampDeCamera CadrerSur(DimensionsDuRendu d, int? bande, int bandesOuvertes, int bandesDessinees)
+        {
+            var fond = Cadrer(d, bandesOuvertes, bandesDessinees);
+            if (!bande.HasValue || bandesOuvertes <= 0) return fond;
+            var b = Math.Max(0, Math.Min(bande.Value, bandesOuvertes - 1));
+            var haut = -b * Gabarits.HAUTEUR_DE_BANDE + (d.Hauteur - Gabarits.HAUTEUR_DE_BANDE) / 2;
+            return fond with { Haut = Math.Min(0, Math.Max(fond.Haut, haut)) };
+        }
+
+        /// <summary>
+        /// La vue d'ensemble (ticket #29) : toute la largeur visée, et toutes les bandes ouvertes
+        /// avec leur rive si elles tiennent, au plus grand k entier qui le permet ; au moins 1.
+        /// Au-delà (beaucoup de bandes), elle reste à k = 1 et se parcourt comme une visite.
+        /// </summary>
+        public static DimensionsDuRendu DimensionsDEnsemble(int largeurPx, int hauteurPx, int bandesOuvertes)
+        {
+            if (largeurPx < 1 || hauteurPx < 1) return null;
+            var haut = Math.Max(1, bandesOuvertes) * Gabarits.HAUTEUR_DE_BANDE + RIVE_DE_ROCHE;
+            var k = Math.Max(1, Math.Min(largeurPx / Gabarits.LARGEUR_VISEE, hauteurPx / haut));
+            return new DimensionsDuRendu(k, Math.Max(1, largeurPx / k), Math.Max(1, hauteurPx / k));
+        }
+
+        /// La bande ouverte sous un point du champ, `y` compté en pixels du dessin depuis le haut
+        /// du champ ; null hors de l'eau ouverte (ticket #29 : toucher une bande pour y aller).
+        public static int? BandeAuPoint(ChampDeCamera champ, int y, int bandesOuvertes)
+        {
+            if (champ == null || y < 0 || y >= champ.Hauteur) return null;
+            var monde = champ.Haut - y;
+            if (monde > 0) return null;
+            var bande = (-monde) / Gabarits.HAUTEUR_DE_BANDE;
+            return bande < bandesOuvertes ? bande : (int?)null;
+        }
+
         public static (int Premiere, int Derniere) BandesVisibles(ChampDeCamera champ, int nombreDeBandes)
         {
             if (nombreDeBandes <= 0) return (0, -1);

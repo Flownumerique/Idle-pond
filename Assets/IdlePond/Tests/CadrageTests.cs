@@ -101,5 +101,46 @@ namespace IdlePond.Tests
             Assert.That(profond.Bas, Is.EqualTo(-4 * Gabarits.HAUTEUR_DE_BANDE - Cadrage.RIVE_DE_ROCHE));
             Assert.That(profond.Haut, Is.GreaterThanOrEqualTo(-3 * Gabarits.HAUTEUR_DE_BANDE), "sa bande entière");
         }
+
+        [Test, Description("ticket #28 : visiter une bande ouverte la centre, sans sortir de l'eau ni passer le fond")]
+        public void Visiter_une_bande_la_centre_dans_les_bornes()
+        {
+            var portrait = new DimensionsDuRendu(3, 360, 256);
+            // Sans visite, le cadrage du fond.
+            Assert.That(Cadrage.CadrerSur(portrait, null, 6, 6), Is.EqualTo(Cadrage.Cadrer(portrait, 6, 6)));
+            // La bande 3 au milieu du cadre : (256 - 84) / 2 = 86 px au-dessus d'elle.
+            Assert.That(Cadrage.CadrerSur(portrait, 3, 6, 6).Haut, Is.EqualTo(-3 * 84 + 86));
+            // La première ne remonte pas au-dessus de la surface.
+            Assert.That(Cadrage.CadrerSur(portrait, 0, 6, 6).Haut, Is.EqualTo(0));
+            // Le fond (ou plus bas) : pas plus bas que le cadrage du fond.
+            Assert.That(Cadrage.CadrerSur(portrait, 5, 6, 6), Is.EqualTo(Cadrage.Cadrer(portrait, 6, 6)));
+            Assert.That(Cadrage.CadrerSur(portrait, 40, 6, 6), Is.EqualTo(Cadrage.Cadrer(portrait, 6, 6)));
+            Assert.That(Cadrage.CadrerSur(portrait, -3, 6, 6).Haut, Is.EqualTo(0));
+        }
+
+        [Test, Description("ticket #29 : la vue d'ensemble prend le plus grand k entier où toutes les bandes ouvertes tiennent")]
+        public void La_vue_d_ensemble_fait_tenir_toutes_les_bandes()
+        {
+            // 6 bandes + la rive : 546 px ; 768 px de haut n'en tiennent qu'à k = 1.
+            Assert.That(Cadrage.DimensionsDEnsemble(1080, 768, 6), Is.EqualTo(new DimensionsDuRendu(1, 1080, 768)));
+            // Un téléphone haut : k = 3, et toute l'eau creusée tient.
+            var haut = Cadrage.DimensionsDEnsemble(1080, 2400, 6);
+            Assert.That(haut, Is.EqualTo(new DimensionsDuRendu(3, 360, 800)));
+            Assert.That(haut.Hauteur, Is.GreaterThanOrEqualTo(6 * Gabarits.HAUTEUR_DE_BANDE));
+            Assert.That(Cadrage.DimensionsDEnsemble(0, 100, 3), Is.Null);
+        }
+
+        [Test, Description("ticket #29 : un point du cadre dit la bande ouverte qu'il montre, ou rien")]
+        public void Un_point_dit_sa_bande()
+        {
+            var champ = new ChampDeCamera(0, -166, 360, 256);
+            Assert.That(Cadrage.BandeAuPoint(champ, 0, 6), Is.EqualTo(1));
+            Assert.That(Cadrage.BandeAuPoint(champ, 100, 6), Is.EqualTo(3));
+            Assert.That(Cadrage.BandeAuPoint(champ, 100, 3), Is.Null, "sous l'eau creusée : la roche");
+            Assert.That(Cadrage.BandeAuPoint(champ, 256, 6), Is.Null, "hors du cadre");
+            Assert.That(Cadrage.BandeAuPoint(champ, -1, 6), Is.Null);
+            Assert.That(Cadrage.BandeAuPoint(new ChampDeCamera(0, 20, 360, 256), 5, 6), Is.Null, "au-dessus de la surface");
+            Assert.That(Cadrage.BandeAuPoint(new ChampDeCamera(0, 0, 360, 256), 10, 6), Is.EqualTo(0));
+        }
     }
 }

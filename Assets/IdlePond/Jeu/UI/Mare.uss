@@ -233,6 +233,35 @@
     margin-left: 16px;
 }
 
+/* Tickets #28, #29 : revisiter les profondeurs, la vue d ensemble. En haut a droite, face
+   au nom du lieu ; des gestes discrets, qui ne cachent pas l eau. */
+.visite {
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    align-items: flex-end;
+}
+
+.visite-geste {
+    min-height: 64px;
+    justify-content: center;
+    margin-bottom: 10px;
+    padding: 0 24px;
+    border-radius: 20px;
+    background-color: var(--abysse-75);
+}
+
+.visite-geste:hover {
+    background-color: var(--fond-95);
+}
+
+.visite-ici,
+.visite-aide {
+    padding: 6px 14px;
+    border-radius: 14px;
+    background-color: var(--abysse-75);
+}
+
 .retour {
     position: absolute;
     left: var(--marge);
