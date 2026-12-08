@@ -241,7 +241,8 @@ namespace IdlePond.Jeu.UI
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
                 () => OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire));
-            fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene);
+            fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene,
+                () => reglages != null && reglages.Courants.MouvementReduit);
             heros = new Heros(racine.Q<VisualElement>("heros"), () => p.Grandir());
             captation = new Captation(racine.Q<VisualElement>("captation"), () =>
             {

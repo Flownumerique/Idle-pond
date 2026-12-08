@@ -1051,25 +1051,25 @@
 
 /* Le portrait du héros (ticket #20) : le corps du stade qu'il a dans la mare, puis ses
    marques, calques de même cadre posés l'un sur l'autre. */
-.portrait-du-heros,
-.portrait-du-heros-marque {
+.portrait-du-heros {
     position: absolute;
     left: 16px;
     right: 16px;
     top: 16px;
     bottom: 16px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position-x: center;
-    background-position-y: center;
 }
 
-.portrait-du-heros-marque {
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
+/* Ticket #20 : une toile de pixels, chaque calque à sa place (PortraitDuHeros). */
+.portrait-toile {
+    position: absolute;
 }
+
+.portrait-calque {
+    position: absolute;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
 
 .vignette-oeuf {
     width: 176px;
