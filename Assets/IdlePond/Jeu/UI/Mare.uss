@@ -1492,8 +1492,69 @@
 
 /* ─── Le tiroir des réglages (spec du 2026-10-08) ─────────────────────────────────── */
 
-.reglages-onglets {
+/* Revue #66 : un sommaire en liste, puis une page par catégorie, avec son retour. */
+.reglages-sommaire {
+    padding-top: 8px;
+}
+
+.reglages-categorie {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding: 26px 32px;
+}
+
+.reglages-categorie:hover {
+    border-color: var(--couleur-mana);
+}
+
+.reglages-categorie-textes {
+    flex-shrink: 1;
+    flex-grow: 1;
+    margin-right: 18px;
+}
+
+.reglages-tete {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
     margin-bottom: 8px;
+}
+
+.reglages-retour {
+    margin-right: 24px;
+}
+
+.reglages-titre {
+    flex-shrink: 1;
+}
+
+.reglages-action {
+    align-self: flex-start;
+    margin-top: 18px;
+}
+
+/* Recommencer, à part : un cadre d'alerte, en bas de Sauvegarde et données. */
+.reglages-danger {
+    margin-top: 36px;
+    padding: 26px 32px 0 32px;
+    border-width: 1px;
+    border-radius: 28px;
+    border-color: var(--couleur-alerte);
+}
+
+.reglages-danger > .reglages-ligne {
+    border-bottom-width: 0;
+}
+
+.reglages-apercu {
+    margin-top: 26px;
+    padding: 26px 32px;
+}
+
+.reglages-apercu > .chiffre {
+    margin: 10px 0;
 }
 
 /* Le code d'une partie (lot 6) : un champ d'une ligne, à la manière des cartes du tiroir. */
@@ -1790,6 +1851,20 @@
 .pause-rapides {
     margin-top: 36px;
     padding: 26px 32px;
+}
+
+.pause-sauvegarde {
+    margin-top: 18px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* Revue #66 : une sauvegarde illisible se dit sur l'accueil, avant tout geste. */
+.accueil-avertissement {
+    margin-top: 18px;
+    padding: 22px 28px;
+    border-color: var(--couleur-alerte);
+    white-space: normal;
 }
 
 .pause-puces {

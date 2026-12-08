@@ -992,7 +992,6 @@ namespace IdlePond.Noyau.Donnees
             public const string ACCUEIL_SOUS_TITRE = "Une mare, un poisson, et tout le temps du monde";
             public const string COMMENCER = "Commencer";
             public const string CONTINUER = "Continuer";
-            public const string NOUVELLE_PARTIE = "Nouvelle partie";
             public const string QUITTER = "Quitter";
             public const string ACCUEIL_MANA = "{0} de mana";
             public const string ACCUEIL_ABSENT = "absent {0}";
@@ -1035,10 +1034,6 @@ namespace IdlePond.Noyau.Donnees
             /* — Le tiroir des réglages (spec du 2026-10-08) ———————————————————————— */
             public const string REGLAGES = "Réglages";
             public const string SOUS_TITRE_REGLAGES = "Le son, l’écran, et ce qui t’aide à jouer";
-            public const string ONGLET_SON = "Son";
-            public const string ONGLET_AFFICHAGE = "Affichage";
-            public const string ONGLET_JEU = "Jeu";
-            public const string ONGLET_ACCESSIBILITE = "Accessibilité";
             public const string OUI = "Oui";
             public const string NON = "Non";
             public const string POURCENT_DU_REGLAGE = "{0} %";
@@ -1086,6 +1081,37 @@ namespace IdlePond.Noyau.Donnees
             public const string PARTIE_REPRISE_DU_CODE = "La partie reprend du code collé.";
             public const string PARTIE_REPRISE_DU_SECOURS = "Ta sauvegarde ne se lisait plus : la partie reprend de sa dernière copie.";
             public const string RETABLIR_LES_REGLAGES = "Rétablir les réglages";
+            public const string RETABLIR_DETAIL = "Le son, l’écran et l’aide reviennent à leurs valeurs d’origine. Ta partie n’est pas touchée.";
+
+            /* — Les six catégories des réglages (revue Accueil et réglages, #66) ———————— */
+            public const string CATEGORIE_SON = "Son et vibrations";
+            public const string CATEGORIE_SON_DETAIL = "Volumes, silence, vibrations";
+            public const string CATEGORIE_AFFICHAGE = "Affichage et performances";
+            public const string CATEGORIE_AFFICHAGE_DETAIL = "Format de l’écran, images par seconde, énergie";
+            public const string CATEGORIE_EXPERIENCE = "Expérience de jeu";
+            public const string CATEGORIE_EXPERIENCE_DETAIL = "Grands nombres, annonces, indications, confirmations";
+            public const string CATEGORIE_ACCESSIBILITE = "Accessibilité";
+            public const string CATEGORIE_ACCESSIBILITE_DETAIL = "Taille de l’interface, contraste, mouvement";
+            public const string CATEGORIE_SAUVEGARDE = "Sauvegarde et données";
+            public const string CATEGORIE_SAUVEGARDE_DETAIL = "État de la sauvegarde, code de partie, nouvelle partie";
+            public const string CATEGORIE_A_PROPOS = "À propos";
+            public const string CATEGORIE_A_PROPOS_DETAIL = "Version du jeu, relevé pour le diagnostic";
+            public const string REGLAGES_RETOUR = "‹ Tous les réglages";
+            /// L'aperçu de l'accessibilité : des valeurs d'exemple, dites comme telles.
+            public const string APERCU_ACCESSIBILITE = "Aperçu, avec des valeurs d’exemple";
+            public const string APERCU_TEXTE = "Un texte de l’interface, à cette taille et à ce contraste.";
+            /// Ticket #50 : sauvegarder sur demande, et ce que « sur cet appareil » veut dire.
+            public const string SAUVEGARDER_MAINTENANT = "Sauvegarder maintenant";
+            public const string SAUVEGARDE_EN_COURS_BOUTON = "Sauvegarde…";
+            public const string SAUVEGARDE_STOCKAGE = "Ta partie est gardée sur cet appareil, dans ce jeu ou ce navigateur. Effacer les données du site ou de l’application l’efface aussi : emporte son code pour la garder ailleurs.";
+            public const string RECOMMENCER = "Recommencer";
+            public const string EFFACER_AVANT = "Avant d’effacer, copie le code de ta partie si tu veux pouvoir la reprendre : la copie gardée à côté reste sur cet appareil.";
+            public const string ENVOYER_CONTENU = "Le relevé contient ta partie et ce que le jeu a noté pendant tes séances. Il ne part que quand tu touches ce bouton.";
+            /// L'accueil (#66) : la gestion de la partie, à l'écart du bouton principal.
+            public const string ACCUEIL_GERER_LA_PARTIE = "Sauvegarde et données";
+            public const string ACCUEIL_ILLISIBLE = "Ta sauvegarde n’a pas pu être lue. Elle est mise de côté, intacte : rien n’a été effacé. Tu peux reprendre une partie par son code dans Sauvegarde et données.";
+            /// Le menu (#66) : l'état d'un réglage rapide se lit, pas seulement sa couleur.
+            public const string BASCULE_ETAT = "{0} : {1}";
 
             /* — Le menu pause et ses réglages (2026-12-01) ——————————————————————————— */
             public const string PAUSE = "Pause";

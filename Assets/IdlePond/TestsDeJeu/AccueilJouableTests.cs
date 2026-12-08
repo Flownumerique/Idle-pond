@@ -78,32 +78,19 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Mana, Is.GreaterThanOrEqualTo(5e5), "continuer n'efface rien");
         }
 
-        [UnityTest]
-        public IEnumerator Nouvelle_partie_demande_deux_touchers()
+        [UnityTest, Description("#66 : aucune action destructive sur l'accueil ; recommencer vit dans Sauvegarde et données")]
+        public IEnumerator L_accueil_n_a_pas_de_nouvelle_partie_et_mene_a_la_sauvegarde()
         {
             yield return Charger(accueil: true);
-            var nouvelle = racine.Q<VisualElement>("accueil-nouvelle");
+            Assert.That(racine.Q<VisualElement>("accueil-nouvelle"), Is.Null);
+            yield return Doigt.Toucher(racine.Q<VisualElement>("accueil-partie"));
+            Assert.That(interfaceDeLaMare.TiroirOuvert, Is.EqualTo(Tiroir.Reglages));
+            Assert.That(interfaceDeLaMare.CategorieDesReglages, Is.EqualTo(CategorieDeReglages.Sauvegarde));
+            Assert.That(Mana, Is.GreaterThanOrEqualTo(5e5), "ouvrir la gestion n'efface rien");
 
-            yield return Doigt.Toucher(nouvelle);
-            Assert.That(Mana, Is.GreaterThanOrEqualTo(5e5), "un seul toucher ne fait rien");
-            Assert.That(AccueilVisible, Is.True);
-
-            yield return Doigt.Toucher(nouvelle);
-            yield return new WaitForSeconds(0.6f);
-            Assert.That(Mana, Is.LessThan(1e3), "deux touchers recommencent");
-            Assert.That(AccueilVisible, Is.False);
-            foreach (var copie in Directory.GetFiles(Boucle.DossierDeSauvegarde(), "idlepond.avant-reinitialisation-*.json"))
-                File.Delete(copie);
-        }
-
-        [UnityTest]
-        public IEnumerator Une_nouvelle_partie_armee_puis_continuer_n_efface_rien()
-        {
-            yield return Charger(accueil: true);
-            yield return Doigt.Toucher(racine.Q<VisualElement>("accueil-nouvelle"));
-            yield return Doigt.Toucher(racine.Q<VisualElement>("accueil-principal"));
-            yield return new WaitForSeconds(0.6f);
-            Assert.That(Mana, Is.GreaterThanOrEqualTo(5e5));
+            interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(AccueilVisible, Is.True, "refermer ramène à l'accueil");
         }
 
         [UnityTest]
@@ -127,8 +114,8 @@ namespace IdlePond.TestsDeJeu
         {
             yield return Charger(accueil: true, premiereFois: true);
             Assert.That(racine.Q<Label>("accueil-principal-libelle").text, Is.EqualTo(E.COMMENCER));
-            Assert.That(racine.Q<VisualElement>("accueil-nouvelle").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
             Assert.That(racine.Q<VisualElement>("accueil-resume").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(racine.Q<VisualElement>("accueil-avertissement").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
         }
     
         [UnityTest]
@@ -154,8 +141,11 @@ namespace IdlePond.TestsDeJeu
             yield return Charger(accueil: true);
             yield return Doigt.Toucher(racine.Q<VisualElement>("accueil-reglages"));
             yield return new WaitForSeconds(0.5f);
-            yield return Doigt.Toucher(racine.Q<VisualElement>("onglet-jeu"));
+            yield return Doigt.Toucher(racine.Q<VisualElement>("onglet-sauvegarde"));
             var effacer = racine.Q<VisualElement>("reinitialiser");
+            effacer.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(effacer);
+            yield return null;
+            yield return null;
             yield return Doigt.Toucher(effacer);
             yield return Doigt.Toucher(effacer);
             yield return new WaitForSeconds(0.5f);
@@ -163,7 +153,6 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Mana, Is.LessThan(1e3));
             Assert.That(AccueilVisible, Is.True);
             Assert.That(racine.Q<Label>("accueil-principal-libelle").text, Is.EqualTo(E.COMMENCER));
-            Assert.That(racine.Q<VisualElement>("accueil-nouvelle").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
             foreach (var copie in Directory.GetFiles(Boucle.DossierDeSauvegarde(), "idlepond.avant-reinitialisation-*.json"))
                 File.Delete(copie);
         }

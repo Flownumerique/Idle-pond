@@ -146,7 +146,7 @@ namespace IdlePond.Jeu.UI
             if (ServicesDePartie.AccueilDemande)
             {
                 ServicesDePartie.ConsommerLAccueil();
-                accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, partie.Retour, ServicesDePartie.PremiereFois));
+                accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, partie.Retour, ServicesDePartie.PremiereFois, partie.Lecture));
             }
         }
 
@@ -282,8 +282,18 @@ namespace IdlePond.Jeu.UI
                     Copier = code => GUIUtility.systemCopyBuffer = code,
                     Importer = ImporterLaPartie,
                     EnvoyerLeReleve = EnvoyerLeReleve,
+                    SauvegarderMaintenant = Boucle.SauvegarderMaintenant,
                 });
-            accueil = new Accueil(racine.Q<VisualElement>("accueil"), EffacerLaPartie,
+            // Une autre catégorie se lit depuis son début.
+            menu.SurCategorie = _ => { if (defilement != null) defilement.scrollOffset = Vector2.zero; };
+            // Revue #66 : depuis l'accueil, la gestion de la partie ouvre Sauvegarde et données ;
+            // Réglages ouvre le tiroir là où on l'avait laissé.
+            accueil = new Accueil(racine.Q<VisualElement>("accueil"),
+                () =>
+                {
+                    menu.Ouvrir(CategorieDeReglages.Sauvegarde);
+                    dock.Choisir(Tiroir.Reglages);
+                },
                 () => dock.Choisir(Tiroir.Reglages),
                 AffichageDeLApplication.QuitterPossible, Application.Quit, Format.Identite(IdentiteDuBuild.DuJeu()),
                 () => reglages != null && reglages.Courants.MouvementReduit,
@@ -398,6 +408,17 @@ namespace IdlePond.Jeu.UI
 
         /// Le rayon de la Bibliothèque ouvert (pour les tests et les captures).
         public RayonDeLaBibliotheque RayonOuvert => succes?.Rayon ?? RayonDeLaBibliotheque.Sommaire;
+
+        /// Revue #66 : ouvre les réglages sur une catégorie (ou leur sommaire).
+        public void OuvrirLesReglages(CategorieDeReglages categorie)
+        {
+            if (dock == null) return;
+            menu?.Ouvrir(categorie);
+            dock.Choisir(Tiroir.Reglages);
+        }
+
+        /// La catégorie des réglages ouverte (pour les tests et les captures).
+        public CategorieDeReglages CategorieDesReglages => menu?.Categorie ?? CategorieDeReglages.Sommaire;
 
         /// Revue Carnet : l'annonce d'un chapitre (#25) ouvre CE chapitre dans le lecteur.
         void OuvrirLeChapitre(string chapitre)

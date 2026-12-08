@@ -23,7 +23,8 @@ namespace IdlePond.Tests
         {
             var r = ResumeDeLaPartie.De(Neuf, null, premiereFois: true);
             Assert.That(r.Principal, Is.EqualTo(E.COMMENCER));
-            Assert.That(r.NouvellePartiePossible, Is.False);
+            Assert.That(r.Vie, Is.Null);
+            Assert.That(r.Avertissement, Is.Null);
             Assert.That(r.Lieu, Is.Null);
             Assert.That(r.Mana, Is.Null);
             Assert.That(r.Absence, Is.Null);
@@ -35,7 +36,8 @@ namespace IdlePond.Tests
             var etat = Neuf with { Cycle = Neuf.Cycle with { ManaCourant = new Decimal(1.5e6) } };
             var r = ResumeDeLaPartie.De(etat, null, premiereFois: false);
             Assert.That(r.Principal, Is.EqualTo(E.CONTINUER));
-            Assert.That(r.NouvellePartiePossible, Is.True);
+            Assert.That(r.Vie, Is.Null, "pas de vie à nommer tant qu'aucune renaissance n'a eu lieu");
+            Assert.That(r.Avertissement, Is.Null);
             Assert.That(r.Lieu, Is.EqualTo(Format.NomDeLAssiseCapitale(Assises.DuPalier(0).Id)));
             Assert.That(r.Mana, Does.Contain("1,50 M"));
             Assert.That(r.Absence, Is.Null);
@@ -46,6 +48,33 @@ namespace IdlePond.Tests
         {
             var r = ResumeDeLaPartie.De(Neuf, new AbsenceCreditee(3 * 3600), premiereFois: false);
             Assert.That(r.Absence, Does.Contain(Format.Duree(3 * 3600)));
+        }
+
+        [Test, Description("#66 : après une renaissance, l'accueil dit la vie en cours")]
+        public void Apres_une_renaissance_la_vie_se_dit()
+        {
+            var etat = Neuf with { Permanent = Neuf.Permanent with { NombreDeRenaissances = 2 } };
+            var r = ResumeDeLaPartie.De(etat, null, premiereFois: false);
+            Assert.That(r.Vie, Is.EqualTo(Format.Remplir(E.VIE_NUMERO, 3)));
+        }
+
+        [Test, Description("#66 : une sauvegarde illisible n'est pas présentée comme une partie à continuer")]
+        public void Une_sauvegarde_illisible_se_dit_et_ne_se_resume_pas()
+        {
+            var r = ResumeDeLaPartie.De(Neuf, null, premiereFois: false, LectureDeLaSauvegarde.Illisible);
+            Assert.That(r.Principal, Is.EqualTo(E.COMMENCER));
+            Assert.That(r.Avertissement, Is.EqualTo(E.ACCUEIL_ILLISIBLE));
+            Assert.That(r.Lieu, Is.Null);
+            Assert.That(r.Mana, Is.Null);
+        }
+
+        [Test, Description("#66 : reprise d'une copie de secours : le résumé, et l'avertissement")]
+        public void Une_reprise_du_secours_se_resume_et_se_dit()
+        {
+            var r = ResumeDeLaPartie.De(Neuf, null, premiereFois: false, LectureDeLaSauvegarde.RepriseDuSecours);
+            Assert.That(r.Principal, Is.EqualTo(E.CONTINUER));
+            Assert.That(r.Lieu, Is.Not.Null);
+            Assert.That(r.Avertissement, Is.EqualTo(E.PARTIE_REPRISE_DU_SECOURS));
         }
     }
 }

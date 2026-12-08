@@ -144,6 +144,10 @@ namespace IdlePond.Jeu
     /// MÊME état, sans exception, et n'émet rien : c'est au-dessus du noyau de ne pas le
     /// proposer.
     /// </summary>
+    /// Ce que l'ouverture a trouvé : aucune sauvegarde, une sauvegarde lue, une illisible mise
+    /// de côté (la partie repart de zéro), ou une illisible remplacée par une copie de secours.
+    public enum LectureDeLaSauvegarde { Lue, Absente, Illisible, RepriseDuSecours }
+
     public sealed class Partie
     {
         readonly IHorloge horloge;
@@ -155,6 +159,12 @@ namespace IdlePond.Jeu
             Etat = etat ?? NouvelEtat(horloge);
             DernierInstantMs = dernierInstantMs ?? horloge.MaintenantMs();
         }
+
+        /// <summary>
+        /// Ce que l'ouverture a trouvé (revue Accueil et réglages, #66) : l'accueil ne présente
+        /// pas une sauvegarde illisible comme une partie neuve. Lue hors de `Ouvrir`.
+        /// </summary>
+        public LectureDeLaSauvegarde Lecture { get; private set; } = LectureDeLaSauvegarde.Lue;
 
         public EtatJeu Etat { get; private set; }
 
@@ -288,6 +298,10 @@ namespace IdlePond.Jeu
             partie.SuccesDeclenches = null;
             if (mesuree != null) partie.ouverture = new OuvertureMesuree(mesuree, lieux, succes);
             if (chargement.RepriseDe != null) partie.aAnnoncer.Add(ANNONCE_DE_SECOURS);
+            partie.Lecture = chargement.RepriseDe != null ? LectureDeLaSauvegarde.RepriseDuSecours
+                : chargement.NouvellePartie && chargement.FichierMisDeCote != null ? LectureDeLaSauvegarde.Illisible
+                : chargement.NouvellePartie ? LectureDeLaSauvegarde.Absente
+                : LectureDeLaSauvegarde.Lue;
             return partie;
         }
 

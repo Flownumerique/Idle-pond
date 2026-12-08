@@ -93,6 +93,7 @@ namespace IdlePond.Jeu
             renaissancesRelevees = partie.Etat.Permanent.NombreDeRenaissances;
             journal = new Journal(new HorlogeSysteme());
             JournalCourant = journal;
+            active = this;
             partie.Touchee += NoterLeToucher;
             partie.EvenementsDeJeu += NoterLesEvenements;
             partie.SuccesDeclenches += NoterLesSucces;
@@ -120,6 +121,7 @@ namespace IdlePond.Jeu
                 partie.LieuAtteint -= NoterLeLieu;
             }
             if (ReferenceEquals(JournalCourant, journal)) JournalCourant = null;
+            if (active == this) active = null;
         }
 
         /* ─── Le journal (télémétrie, 2026-12-02) ───────────────────────────────────── */
@@ -242,6 +244,22 @@ namespace IdlePond.Jeu
             if (partie != null && !sauvegardeAJour) Sauvegarder();
             else if (partie != null) ViderLeJournal();
             Proteger(() => reglages?.Enregistrer());
+        }
+
+        static Boucle active;
+
+        /// <summary>
+        /// « Sauvegarder maintenant » (ticket #50, revue #66) : le même chemin que la sauvegarde
+        /// périodique. Refusé (faux) sans boucle, ou tant que le navigateur n'a pas répondu à la
+        /// précédente : deux demandes ne se croisent pas. Ce qui est confirmé se lit ensuite
+        /// dans `SuiviDeSauvegarde`, jamais ici.
+        /// </summary>
+        public static bool SauvegarderMaintenant()
+        {
+            if (active == null || active.partie == null) return false;
+            if (SuiviDeSauvegarde.DeLaSeance.Courant == SuiviDeSauvegarde.Etat.EnCoursDEnregistrement) return false;
+            active.Sauvegarder();
+            return true;
         }
 
         void Sauvegarder()

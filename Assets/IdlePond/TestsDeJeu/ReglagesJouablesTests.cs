@@ -55,7 +55,8 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             Assert.That(interfaceDeLaMare.TiroirOuvert, Is.EqualTo(Tiroir.Reglages));
             Assert.That(racine.Q<VisualElement>("tiroir-reglages").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-            foreach (var nom in new[] { "onglet-son", "onglet-affichage", "onglet-jeu", "onglet-accessibilite", "reinitialiser" })
+            foreach (var nom in new[] { "onglet-son", "onglet-affichage", "onglet-jeu", "onglet-accessibilite",
+                         "onglet-sauvegarde", "onglet-a-propos", "reinitialiser" })
                 Assert.That(racine.Q<VisualElement>(nom), Is.Not.Null, nom);
         }
 
@@ -127,12 +128,83 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.Q<VisualElement>("annonces").childCount, Is.EqualTo(0));
         }
     
-        IEnumerator OuvrirLOngletJeu()
+        /// Le tiroir ouvert sur le sommaire, puis la catégorie touchée au doigt.
+        IEnumerator OuvrirLaCategorie(string entree)
         {
-            interfaceDeLaMare.Ouvrir(Tiroir.Reglages);
+            interfaceDeLaMare.OuvrirLesReglages(CategorieDeReglages.Sommaire);
             // Le tiroir glisse en 0,26 s : on touche une fois qu'il est arrivé.
             yield return new WaitForSeconds(0.5f);
-            yield return Doigt.Toucher(racine.Q<VisualElement>("onglet-jeu"));
+            yield return Doigt.Toucher(racine.Q<VisualElement>(entree));
+        }
+
+        bool Visible(string nom) => racine.Q<VisualElement>(nom).resolvedStyle.display == DisplayStyle.Flex;
+
+        [UnityTest, Description("#66 : un sommaire de six catégories, une page, un retour")]
+        public IEnumerator Le_sommaire_ouvre_une_categorie_et_le_retour_y_ramene()
+        {
+            yield return OuvrirLaCategorie("onglet-son");
+            Assert.That(interfaceDeLaMare.CategorieDesReglages, Is.EqualTo(CategorieDeReglages.Son));
+            Assert.That(Visible("reglages-sommaire"), Is.False);
+            Assert.That(Visible("reglages-page-son"), Is.True);
+            Assert.That(Visible("reglages-page-affichage"), Is.False);
+
+            yield return Doigt.Toucher(racine.Q<VisualElement>("reglages-retour"));
+            Assert.That(interfaceDeLaMare.CategorieDesReglages, Is.EqualTo(CategorieDeReglages.Sommaire));
+            Assert.That(Visible("reglages-sommaire"), Is.True);
+            Assert.That(Visible("reglages-page-son"), Is.False);
+        }
+
+        [UnityTest, Description("#66 : la catégorie ouverte l'est encore au retour du tiroir")]
+        public IEnumerator La_categorie_se_retrouve_a_la_reouverture()
+        {
+            yield return OuvrirLaCategorie("onglet-accessibilite");
+            interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
+            yield return new WaitForSeconds(0.4f);
+            interfaceDeLaMare.Ouvrir(Tiroir.Reglages);
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(interfaceDeLaMare.CategorieDesReglages, Is.EqualTo(CategorieDeReglages.Accessibilite));
+            Assert.That(Visible("reglages-page-accessibilite"), Is.True);
+        }
+
+        [UnityTest, Description("#66 : la taille de l'interface n'a qu'une place, Accessibilité, avec son aperçu")]
+        public IEnumerator La_taille_est_dans_l_accessibilite_avec_un_apercu()
+        {
+            yield return OuvrirLaCategorie("onglet-accessibilite");
+            var page = racine.Q<VisualElement>("reglages-page-accessibilite");
+            Assert.That(page.Q<VisualElement>("taille-interface"), Is.Not.Null);
+            Assert.That(racine.Query<VisualElement>("taille-interface").ToList().Count, Is.EqualTo(1));
+            Assert.That(page.Q<VisualElement>("apercu-accessibilite"), Is.Not.Null);
+            Assert.That(racine.Q<Label>("apercu-accessibilite-chiffre").text, Does.Contain("1,25"));
+        }
+
+        [UnityTest, Description("#66 : rétablir les réglages ne touche pas la partie")]
+        public IEnumerator Retablir_les_reglages_ne_touche_pas_la_partie()
+        {
+            DonnerDuMana();
+            magasin.Modifier(r => r with { ContrasteRenforce = true });
+            interfaceDeLaMare.OuvrirLesReglages(CategorieDeReglages.Sommaire);
+            yield return new WaitForSeconds(0.5f);
+            var bouton = racine.Q<VisualElement>("retablir-reglages");
+            bouton.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(bouton);
+            yield return null;
+            yield return null;
+            yield return Doigt.Toucher(bouton);
+            yield return Doigt.Toucher(bouton);
+            Assert.That(magasin.Courants.ContrasteRenforce, Is.False, "les réglages sont rétablis");
+            Assert.That(ServicesDePartie.Partie.Etat.Cycle.ManaCourant.ToNumber(), Is.GreaterThanOrEqualTo(5e5), "la partie est intacte");
+        }
+
+        [UnityTest, Description("#50/#66 : sauvegarder maintenant passe par le pipeline, et l'état le dit")]
+        public IEnumerator Sauvegarder_maintenant_ecrit_et_le_dit()
+        {
+            SuiviDeSauvegarde.Oublier();
+            yield return OuvrirLaCategorie("onglet-sauvegarde");
+            yield return Doigt.Toucher(racine.Q<VisualElement>("sauvegarder-maintenant"));
+            yield return null;
+            // Hors navigateur, l'écriture locale est durable : confirmée tout de suite.
+            Assert.That(SuiviDeSauvegarde.DeLaSeance.Courant, Is.EqualTo(SuiviDeSauvegarde.Etat.Enregistree));
+            Assert.That(racine.Q<Label>("etat-de-la-sauvegarde").text, Does.StartWith("Enregistrée à "));
+            Assert.That(File.Exists(Persistance.CheminDeLaSauvegarde(Boucle.DossierDeSauvegarde())), Is.True);
         }
 
         void DonnerDuMana()
@@ -148,9 +220,9 @@ namespace IdlePond.TestsDeJeu
         [UnityTest]
         public IEnumerator Envoyer_le_releve_l_ecrit_a_cote_de_la_partie_hors_navigateur()
         {
-            yield return OuvrirLOngletJeu();
+            yield return OuvrirLaCategorie("onglet-a-propos");
             var bouton = racine.Q<VisualElement>("envoyer-le-releve");
-            Assert.That(bouton, Is.Not.Null, "le bouton est dans l'onglet Jeu");
+            Assert.That(bouton, Is.Not.Null, "le bouton est dans À propos");
             // Il est en bas de l'onglet : le doigt touche à l'écran, on y fait d'abord défiler.
             bouton.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(bouton);
             yield return null;
@@ -172,8 +244,11 @@ namespace IdlePond.TestsDeJeu
         public IEnumerator Effacer_demande_deux_touchers_puis_rend_une_partie_neuve_et_une_copie()
         {
             DonnerDuMana();
-            yield return OuvrirLOngletJeu();
+            yield return OuvrirLaCategorie("onglet-sauvegarde");
             var bouton = racine.Q<VisualElement>("reinitialiser");
+            bouton.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(bouton);
+            yield return null;
+            yield return null;
 
             yield return Doigt.Toucher(bouton);
             Assert.That(ServicesDePartie.Partie.Etat.Cycle.ManaCourant.ToNumber(), Is.GreaterThanOrEqualTo(5e5), "un seul toucher ne fait rien");
@@ -190,14 +265,21 @@ namespace IdlePond.TestsDeJeu
         public IEnumerator Une_confirmation_armee_ne_survit_pas_a_un_autre_tiroir()
         {
             DonnerDuMana();
-            yield return OuvrirLOngletJeu();
-            yield return Doigt.Toucher(racine.Q<VisualElement>("reinitialiser"));
+            yield return OuvrirLaCategorie("onglet-sauvegarde");
+            var bouton = racine.Q<VisualElement>("reinitialiser");
+            bouton.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(bouton);
+            yield return null;
+            yield return null;
+            yield return Doigt.Toucher(bouton);
 
             interfaceDeLaMare.Ouvrir(Tiroir.Toi);
             yield return null;
             interfaceDeLaMare.Ouvrir(Tiroir.Reglages);
             yield return new WaitForSeconds(0.5f);
-            yield return Doigt.Toucher(racine.Q<VisualElement>("reinitialiser"));
+            bouton.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(bouton);
+            yield return null;
+            yield return null;
+            yield return Doigt.Toucher(bouton);
             Assert.That(ServicesDePartie.Partie.Etat.Cycle.ManaCourant.ToNumber(), Is.GreaterThanOrEqualTo(5e5));
         }
     }

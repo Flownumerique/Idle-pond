@@ -100,11 +100,21 @@ namespace IdlePond.TestsDeJeu
                     {
                         // Ticket #39 : la Bibliothèque se montre par son sommaire.
                         if (vue.Tiroir == Tiroir.Journal) interfaceDeLaMare.OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire);
+                        // Revue #66 : les réglages se montrent par leur sommaire.
+                        else if (vue.Tiroir == Tiroir.Reglages) interfaceDeLaMare.OuvrirLesReglages(CategorieDeReglages.Sommaire);
                         else interfaceDeLaMare.Ouvrir(vue.Tiroir);
                         yield return new WaitForSeconds(0.6f);
                         Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-{vue.Nom}.png"));
                         if (vue.Tiroir == Tiroir.Aucun) yield return CapturerUnToucher(document, horloge, rt, Path.Combine(dossier, $"ui-{cadre.Nom}-toucher.png"));
                     }
+                    // Revue #66 : deux pages de réglages, les plus denses.
+                    foreach (var (categorie, nom) in new[] { (CategorieDeReglages.Accessibilite, "reglages-accessibilite"), (CategorieDeReglages.Sauvegarde, "reglages-sauvegarde") })
+                    {
+                        interfaceDeLaMare.OuvrirLesReglages(categorie);
+                        yield return new WaitForSeconds(0.6f);
+                        Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-{nom}.png"));
+                    }
+                    interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
                     panneau.targetTexture = null;
                     Object.Destroy(rt);
                 }
