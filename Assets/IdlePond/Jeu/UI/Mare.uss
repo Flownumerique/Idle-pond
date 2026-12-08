@@ -2696,6 +2696,16 @@
     margin: 6px 0 16px 0;
 }
 
+/* Ticket #47 : les phrases du détail passent à la ligne. */
+.explications-corps > .tu {
+    white-space: normal;
+    margin: 4px 0;
+}
+
+.explications-saturee {
+    color: var(--couleur-souffle);
+}
+
 /* Ticket #43 : le voyage en cours, sur la mare, seulement pendant qu il dure. */
 .voyage-carte {
     margin-top: 10px;

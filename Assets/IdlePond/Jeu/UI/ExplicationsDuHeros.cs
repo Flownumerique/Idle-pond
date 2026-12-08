@@ -8,7 +8,8 @@ namespace IdlePond.Jeu.UI
 {
     /// <summary>
     /// D'où viennent les chiffres de la fiche (ticket #47) : le toucher et la capacité, terme à
-    /// terme, avec la source de chacun. Ce sont les lignes du noyau, sans nouveau calcul :
+    /// terme, avec la source de chacun ; puis le multiplicateur global du héros, la production
+    /// effective de toute la mare et, si la capacité est pleine, ce qui se perd. Ce sont les lignes du noyau, sans nouveau calcul :
     /// `Economie.DetailDuToucher` pour le toucher, et pour la capacité les trois facteurs de
     /// `Economie.Contenance`. Le produit des lignes redonne la valeur affichée.
     ///
@@ -48,6 +49,16 @@ namespace IdlePond.Jeu.UI
             return lignes;
         }
 
+        /// Le multiplicateur global du héros (`Economie.DetailDuHeros`) : il porte sur toute la
+        /// production, il n'en est pas une.
+        public static IReadOnlyList<Ligne> LignesDuHeros(EtatJeu etat)
+        {
+            var lignes = new List<Ligne>();
+            foreach (var l in Economie.DetailDuHeros(etat))
+                lignes.Add(new Ligne(Termes.Identifiant(l.Terme), Format.Terme(l.Valeur), Format.SourceDuTerme(l.Source)));
+            return lignes;
+        }
+
         /// La section se montre-t-elle ? Le savoir de « Compter les siens ».
         public static bool Lisible(EtatJeu etat) => Economie.LitLesDebits(etat);
     }
@@ -59,8 +70,11 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement corps;
         readonly VisualElement tableDuToucher;
         readonly VisualElement tableDeLaContenance;
+        readonly VisualElement tableDuHeros;
         readonly Label totalDuToucher;
         readonly Label totalDeLaContenance;
+        readonly Label totalDeLaCaptation;
+        readonly Label saturee;
         bool ouverte;
 
         public ExplicationsDuHeros(VisualElement parent)
@@ -85,6 +99,14 @@ namespace IdlePond.Jeu.UI
             corps.Add(tableDeLaContenance);
             totalDeLaContenance = Elements.Texte("chiffre mana base explications-total");
             corps.Add(totalDeLaContenance);
+            corps.Add(Elements.Texte("doux sm", E.FICHE_CAPTATION));
+            corps.Add(Elements.Texte("tu sm", E.EXPLICATIONS_HEROS_MULTIPLIE));
+            tableDuHeros = Elements.Conteneur("table");
+            corps.Add(tableDuHeros);
+            totalDeLaCaptation = Elements.Texte("chiffre mana base explications-total", "", "explications-captation");
+            corps.Add(totalDeLaCaptation);
+            saturee = Elements.Texte("tu sm explications-saturee", E.EXPLICATIONS_SATUREE, "explications-saturee");
+            corps.Add(saturee);
             racine.Add(corps);
             Elements.Montrer(corps, false);
             parent.Add(racine);
@@ -99,6 +121,10 @@ namespace IdlePond.Jeu.UI
             Elements.Poser(totalDuToucher, Format.Remplir(E.EXPLICATIONS_TOTAL, Format.Montant(Economie.ValeurDuToucher(etat))));
             Remplir(tableDeLaContenance, LectureDesExplications.LignesDeLaContenance(etat));
             Elements.Poser(totalDeLaContenance, Format.Remplir(E.EXPLICATIONS_TOTAL, Format.Montant(Economie.Contenance(etat))));
+            Remplir(tableDuHeros, LectureDesExplications.LignesDuHeros(etat));
+            Elements.Poser(totalDeLaCaptation, Format.Remplir(E.EXPLICATIONS_TOTAL_PAR_SECONDE,
+                Format.Montant(Economie.ProductionTotaleParSeconde(etat))));
+            Elements.Montrer(saturee, Economie.EstSature(etat));
         }
 
         static void Remplir(VisualElement table, IReadOnlyList<LectureDesExplications.Ligne> lignes)

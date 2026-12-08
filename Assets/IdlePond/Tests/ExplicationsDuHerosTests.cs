@@ -34,6 +34,15 @@ namespace IdlePond.Tests
             Assert.That(lignes.Count, Is.EqualTo(f.Savoir == 1 ? 2 : 3), "un facteur neutre ne s'écrit pas");
         }
 
+        [Test, Description("revue Alevin : le héros multiplie, il ne produit pas ; la ligne est celle du noyau")]
+        public void Le_multiplicateur_du_heros_est_celui_du_noyau()
+        {
+            var etat = EtatDeTravail.Creer();
+            var lignes = LectureDesExplications.LignesDuHeros(etat);
+            Assert.That(lignes.Count, Is.EqualTo(Economie.DetailDuHeros(etat).Count));
+            Assert.That(lignes[0].Valeur, Is.EqualTo(Format.Terme(Economie.MultiplicateurDuHeros(etat))));
+        }
+
         [Test]
         public void Le_detail_suit_le_savoir_de_compter_les_siens()
         {

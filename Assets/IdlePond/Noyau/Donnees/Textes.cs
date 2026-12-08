@@ -1198,6 +1198,10 @@ namespace IdlePond.Noyau.Donnees
             public const string VIES_SANS_RELEVE = "{0} vies plus anciennes n’ont pas laissé de relevé.";
             public const string VIES_NON_MONTREES = "Et {0} vies plus anciennes, gardées mais non montrées ici.";
             public const string EXPLICATIONS_TOTAL = "= {0}";
+            /// Ticket #47 (revue Alevin) : le multiplicateur global du héros et la production effective.
+            public const string EXPLICATIONS_TOTAL_PAR_SECONDE = "= {0} par seconde, tribus et eau comprises";
+            public const string EXPLICATIONS_HEROS_MULTIPLIE = "Le héros ne produit rien lui-même : son niveau multiplie tout ce que captent les tribus et l’eau.";
+            public const string EXPLICATIONS_SATUREE = "Capacité pleine : ce qui arrive en plus se perd dans l’eau, jusqu’à ce que tu dépenses.";
             public const string TERME_CONTENANCE_GARDEE = "contenance_gardee";
             public const string TERME_ACQUIS_DE_SEJOUR = "acquis_de_sejour";
             public const string SOURCE_RENAISSANCES = "fixée à ta dernière renaissance";
