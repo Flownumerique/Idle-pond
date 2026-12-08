@@ -52,3 +52,6 @@ production, et « Réputation » est à réécrire en réduction de coût.
 
 La justification longue est dans
 `docs/superpowers/specs/2026-09-08-roadmap-noyau-v1-design.md`.
+
+
+**Ajouté le 2026-12-08 — UI/UX V2.** [UI-UX-V2.md](UI-UX-V2.md) fixe la direction de refonte de l'interface et de la mare vivante, en complément des anciennes spécifications UI. Il ne prévaut ni sur le noyau et ses amendements, ni sur le Codex et la Bible du monde. Les propositions de noms, valeurs, familles et visuels ne constituent pas une modification mécanique ou canonique. Les références et maquettes sont conservées dans [da/inspirations/ui-ux-v2](da/inspirations/ui-ux-v2/README.md).
