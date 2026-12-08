@@ -103,3 +103,11 @@ Références d'ambiance uniquement. Or permanent, turquoise mana, pas d'aura roy
 - Subnautica : encyclopédie des rencontres et habitats, https://store.steampowered.com/app/264710/Subnautica/
 - Légendes Pokémon : Arceus : plaisir de collectionner et découvrir les créatures, sans copier les tâches répétitives.
 - Requêtes d'ambiance : `fantasy illustrated naturalist field journal magical freshwater fish pixel art`, `ancient parchment fantasy storybook underwater golden fish`, `fantasy pixel art magical aquatic fauna dragonfly frog underwater gardens`, `underwater ancient engraved relics artifacts pixel art inventory`, `gold engraved achievement medallion fantasy pixel art`. Priorité aux portraits et assets canoniques existants, sources Aseprite #61 seulement après validation. Aucun asset externe importé ; la planche est un wireframe, pas un rendu du jeu.
+
+## Revue Expéditions — 8 décembre 2026
+[Spécification](../../../UI-UX-V2-EXPEDITIONS.md) · [Planche originale](expeditions.svg).
+- `fantasy pixel art small school of magical fish exploring mysterious underwater cavern roots and ancient stones` — départ en formation et voyage symbolique sur carte.
+- `enchanted freshwater underwater cavern green golden plants ancient roots magical hidden treasure pixel art` — fiche destination, uniquement lieux connus.
+- `fantasy pixel art magical small fish school returning to underwater village carrying glowing amber ancient relic` — retour réel, objet uniquement si obtenu.
+- `fantasy pixel art underwater fish civilization woven roots village gathering area` — rassemblement et exposition de reliques possédées, concepts à valider.
+Signatures des tribus selon Codex, pas de nouveau pouvoir. La planche illustre la plage 95–125 % souhaitée, résultat brut/ crédité/expiré, chiffres fictifs. Pas d'asset externe importé ni de simulation Unity.
