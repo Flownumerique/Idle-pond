@@ -1,0 +1,160 @@
+using System;
+using System.Collections.Generic;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
+using UnityEngine.UIElements;
+using E = IdlePond.Noyau.Donnees.Textes.Ecran;
+
+namespace IdlePond.Jeu.UI
+{
+    /// <summary>
+    /// La carte verticale des profondeurs découvertes (ticket #41), ouverte depuis la vue
+    /// d'ensemble (#29). Une ligne par creux ouvert, regroupés par lieu : sa profondeur, le banc
+    /// qui y vit (nommé s'il est accueilli, sinon « banc inconnu »), où regarde la caméra et où
+    /// est le fond. Toucher une ligne y va (le même état que la visite, #28) ; « Revenir au
+    /// fond » ramène à l'alevin. Sous le fond, un seul lieu à venir, anonyme.
+    ///
+    /// Rien que la caméra : consulter ou choisir ne coûte rien, ne récolte rien, ne découvre rien.
+    /// </summary>
+    public static class LectureDeLaCarte
+    {
+        /// `Lieu` : l'id du lieu, posé sur la première ligne de chaque lieu (son en-tête) ;
+        /// null sur les suivantes. `Espece` : l'id du banc du creux ; `Accueillie` : on peut le nommer.
+        public sealed record Ligne(int Bande, string Lieu, string Espece, bool Accueillie, bool Fond, bool Observee);
+
+        public static IReadOnlyList<Ligne> Lire(EtatJeu etat, int? observee)
+        {
+            var lignes = new List<Ligne>();
+            var ouvertes = Math.Min(etat.Cycle.PaliersOuverts, Constantes.NOMBRE_DE_PALIERS);
+            var fond = ouvertes - 1;
+            var regardee = observee ?? fond;
+            string lieuPrecedent = null;
+            for (var b = 0; b < ouvertes; b++)
+            {
+                var lieu = Assises.DuPalier(b).Id;
+                var espece = Paliers.EspeceDuPalier(b);
+                var accueillie = espece != null && etat.Cycle.Especes.TryGetValue(espece.Id, out var v) && v.Debloquee;
+                lignes.Add(new Ligne(b, lieu != lieuPrecedent ? lieu : null, espece?.Id, accueillie, b == fond, b == regardee));
+                lieuPrecedent = lieu;
+            }
+            return lignes;
+        }
+
+        /// Reste-t-il de la roche sous le fond ? Elle se dit « ??? », sans nom ni faune.
+        public static bool RocheAVenir(EtatJeu etat) => !Economie.ToutEstCreuse(etat);
+    }
+
+    public sealed class CarteDesProfondeurs
+    {
+        sealed class Rangee
+        {
+            public VisualElement Racine;
+            public Label EnTete;
+            public Label Profondeur;
+            public Label Faune;
+            public Label Marque;
+            public int Bande;
+        }
+
+        readonly VisualElement racine;
+        readonly ScrollView liste;
+        readonly VisualElement aVenir;
+        readonly List<Rangee> rangees = new List<Rangee>();
+        readonly Func<Scene.SceneDeLaMare> scene;
+        public bool Ouverte { get; private set; }
+
+        public CarteDesProfondeurs(VisualElement racine, Func<Scene.SceneDeLaMare> scene)
+        {
+            this.racine = racine;
+            this.scene = scene;
+            racine.AddToClassList("carte-des-profondeurs");
+            var tete = Elements.Conteneur("carte-des-profondeurs-tete");
+            tete.Add(Elements.Texte("titre base", E.CARTE_DES_PROFONDEURS));
+            var fermer = Elements.Conteneur("carte-des-profondeurs-fermer", "carte-fermer");
+            fermer.Add(new Icone(Icones.CROIX));
+            fermer.AddManipulator(new Clickable(() => Ouvrir(false)));
+            tete.Add(fermer);
+            racine.Add(tete);
+            liste = new ScrollView(ScrollViewMode.Vertical) { name = "carte-liste" };
+            liste.AddToClassList("carte-des-profondeurs-liste");
+            liste.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            liste.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            racine.Add(liste);
+            aVenir = Elements.Conteneur("carte-ligne carte-a-venir", "carte-a-venir");
+            aVenir.Add(Elements.Texte("doux sm", E.INCONNU));
+            var auFond = Elements.Conteneur("lien carte-au-fond", "carte-au-fond");
+            auFond.Add(Elements.Texte("sm", E.VISITE_AU_FOND));
+            auFond.AddManipulator(new Clickable(() => Aller(null)));
+            racine.Add(auFond);
+            Elements.Montrer(racine, false);
+        }
+
+        public void Ouvrir(bool ouvrir)
+        {
+            Ouverte = ouvrir;
+            Elements.Montrer(racine, ouvrir);
+        }
+
+        void Aller(int? bande)
+        {
+            var s = scene();
+            if (s == null) return;
+            s.Observer(bande);
+            s.MontrerLEnsemble(false);
+            Ouvrir(false);
+        }
+
+        Rangee Creer(int index)
+        {
+            var r = new Rangee { Bande = index };
+            r.Racine = Elements.Conteneur("carte-ligne", "carte-bande-" + index);
+            r.EnTete = Elements.Texte("titre sm carte-lieu");
+            r.Profondeur = Elements.Texte("chiffre doux xs carte-profondeur");
+            r.Faune = Elements.Texte("sm carte-faune");
+            r.Marque = Elements.Texte("xs carte-marque");
+            r.Racine.Add(r.EnTete);
+            var ligne = Elements.Conteneur("carte-ligne-corps");
+            ligne.Add(r.Profondeur);
+            ligne.Add(r.Faune);
+            ligne.Add(r.Marque);
+            r.Racine.Add(ligne);
+            r.Racine.AddManipulator(new Clickable(() => Aller(r.Bande)));
+            return r;
+        }
+
+        public void Rafraichir(EtatJeu etat)
+        {
+            var s = scene();
+            // La carte vit avec la vue d'ensemble : la quitter la referme.
+            if (Ouverte && (s == null || !s.VueDEnsemble || etat.Cycle.PaliersOuverts <= 1)) Ouvrir(false);
+            if (!Ouverte) return;
+            var lignes = LectureDeLaCarte.Lire(etat, s.BandeObservee);
+            while (rangees.Count < lignes.Count)
+            {
+                var r = Creer(rangees.Count);
+                rangees.Add(r);
+                liste.Add(r.Racine);
+            }
+            for (var i = 0; i < rangees.Count; i++)
+            {
+                var r = rangees[i];
+                var visible = i < lignes.Count;
+                Elements.Montrer(r.Racine, visible);
+                if (!visible) continue;
+                var l = lignes[i];
+                Elements.Montrer(r.EnTete, l.Lieu != null);
+                if (l.Lieu != null) Elements.Poser(r.EnTete, Format.NomDeLAssiseCapitale(l.Lieu));
+                Elements.Poser(r.Profondeur, Format.Profondeur(l.Bande));
+                Elements.Poser(r.Faune, l.Espece == null ? "" : l.Accueillie ? Format.Capitale(Format.NomDeLEspece(l.Espece)) : E.TRIBU_INCONNUE);
+                Elements.Poser(r.Marque, l.Fond ? E.CARTE_FOND : l.Observee ? E.CARTE_ICI : "");
+                Elements.Marquer(r.Racine, "carte-observee", l.Observee);
+            }
+            if (LectureDeLaCarte.RocheAVenir(etat))
+            {
+                if (aVenir.parent != liste) liste.Add(aVenir);
+                aVenir.BringToFront();
+            }
+            else aVenir.RemoveFromHierarchy();
+        }
+    }
+}

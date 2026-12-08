@@ -202,7 +202,12 @@ namespace IdlePond.Jeu.UI
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
-            visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee);
+            carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee);
+            visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee, () =>
+            {
+                carteDesProfondeurs.Ouvrir(true);
+                carteDesProfondeurs.Rafraichir(p.Etat);
+            });
             objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
                 () => reglages != null && reglages.Courants.Indications && Scene.Guidage.Lire(p.Etat) != Scene.EtapeDuGuidage.Aucune,
                 () => reglages != null && reglages.Courants.ObjectifReplie,
@@ -284,7 +289,7 @@ namespace IdlePond.Jeu.UI
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, visite.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
+                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
                 ameliorerMoinsCher.Rafraichir,
@@ -775,6 +780,7 @@ namespace IdlePond.Jeu.UI
 
         Visite visite;
         ObjectifDeLaMare objectif;
+        CarteDesProfondeurs carteDesProfondeurs;
 
         Scene.SceneDeLaMare SceneDessinee()
         {

@@ -2281,10 +2281,87 @@
 
 /* Le bilan d absence occupe ce haut de la mare ; le volet du telephone aussi. */
 .retour-ouvert > .objectif,
-.centre.tiroir-ouvert > .objectif {
+.centre.tiroir-ouvert > .objectif,
+.centre.tiroir-ouvert > .carte-des-profondeurs {
     visibility: hidden;
 }
 
 .paysage .centre.tiroir-ouvert > .objectif {
     visibility: visible;
+}
+
+/* ─── Ticket #41 : la carte des profondeurs, depuis la vue d ensemble ───────────── */
+
+.carte-des-profondeurs {
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    bottom: 32px;
+    width: 52%;
+    min-width: 420px;
+    padding: 18px 22px;
+    border-width: 2px;
+    border-color: var(--couleur-bord);
+    border-radius: 24px;
+    background-color: var(--fond-95);
+}
+
+.carte-des-profondeurs-tete {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.carte-des-profondeurs-fermer {
+    min-width: 64px;
+    min-height: 64px;
+    justify-content: center;
+    align-items: center;
+}
+
+.carte-des-profondeurs-liste {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-top: 8px;
+}
+
+/* Une ligne par creux : au moins 64 px de haut, une cible de doigt. */
+.carte-ligne {
+    min-height: 64px;
+    justify-content: center;
+    padding: 6px 12px;
+    border-left-width: 4px;
+    border-left-color: var(--couleur-bord);
+}
+
+.carte-ligne.carte-observee {
+    border-left-color: var(--couleur-mana);
+    background-color: var(--abysse-75);
+}
+
+.carte-lieu {
+    margin-top: 10px;
+}
+
+.carte-ligne-corps {
+    flex-direction: row;
+    align-items: center;
+}
+
+.carte-profondeur {
+    min-width: 130px;
+}
+
+.carte-faune {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.carte-marque {
+    color: var(--couleur-mana);
+}
+
+.carte-au-fond {
+    align-self: center;
+    margin-top: 10px;
 }

@@ -22,16 +22,19 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement plusBas;
         readonly VisualElement auFond;
         readonly VisualElement ensemble;
+        readonly VisualElement carte;
         readonly Label libelleDeLEnsemble;
         readonly Label ici;
         readonly Label aide;
 
-        public Visite(VisualElement racine, Func<Scene.SceneDeLaMare> scene)
+        /// `ouvrirLaCarte` (ticket #41) : dans la vue d'ensemble, la carte des profondeurs.
+        public Visite(VisualElement racine, Func<Scene.SceneDeLaMare> scene, Action ouvrirLaCarte = null)
         {
             this.racine = racine;
             this.scene = scene;
             racine.AddToClassList("visite");
             ensemble = Geste(E.VUE_D_ENSEMBLE, "visite-ensemble", BasculerLEnsemble, out libelleDeLEnsemble);
+            carte = Geste(E.OUVRIR_LA_CARTE, "visite-carte", () => ouvrirLaCarte?.Invoke(), out _);
             plusHaut = Geste(E.VISITE_PLUS_HAUT, "visite-plus-haut", () => Aller(-1), out _);
             plusBas = Geste(E.VISITE_PLUS_BAS, "visite-plus-bas", () => Aller(+1), out _);
             auFond = Geste(E.VISITE_AU_FOND, "visite-au-fond", () => scene()?.Observer(null), out _);
@@ -95,6 +98,7 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(ici, !vueDEnsemble && regardee < fond);
             Elements.Poser(ici, Format.Remplir(E.VISITE_ICI, Format.Profondeur(regardee)));
             Elements.Montrer(aide, vueDEnsemble);
+            Elements.Montrer(carte, vueDEnsemble);
         }
     }
 }

@@ -1086,6 +1086,12 @@ namespace IdlePond.Noyau.Donnees
             public const string VUE_D_ENSEMBLE = "Vue d’ensemble";
             public const string VUE_DE_PRES = "Revenir de près";
             public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
+            /* Ticket #41 : la carte des profondeurs découvertes. */
+            public const string CARTE_DES_PROFONDEURS = "Carte des profondeurs";
+            public const string OUVRIR_LA_CARTE = "Carte";
+            public const string TRIBU_INCONNUE = "un banc pas encore accueilli";
+            public const string CARTE_FOND = "le fond · l’alevin";
+            public const string CARTE_ICI = "on regarde ici";
             public const string INCONNU = "???";
             public const string PLUS_BAS_QUE = "plus bas que {0}";
 
