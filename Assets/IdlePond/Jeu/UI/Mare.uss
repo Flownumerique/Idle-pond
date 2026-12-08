@@ -1857,6 +1857,26 @@
     padding: 26px 32px;
 }
 
+.pause-bascule {
+    flex-direction: row;
+    align-items: center;
+}
+
+.pause-bascule > .icone {
+    width: 36px;
+    height: 36px;
+    margin-right: 12px;
+}
+
+/* Le pictogramme prend la couleur du libelle, eteint comme allume. */
+.pause-bascule > .icone {
+    color: var(--couleur-jour);
+}
+
+.pause-bascule.actif > .icone {
+    color: var(--couleur-souffle-fond);
+}
+
 .pause-sauvegarde {
     margin-top: 18px;
     -unity-text-align: middle-center;

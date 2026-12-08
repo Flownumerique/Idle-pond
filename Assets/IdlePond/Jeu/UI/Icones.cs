@@ -164,6 +164,55 @@ namespace IdlePond.Jeu.UI
             ".....##.....",
         };
 
+        /// Revue #66 / #55 : les réglages rapides du menu portent un pictogramme ET leur état écrit.
+        public static readonly string[] HAUT_PARLEUR =
+        {
+            "............",
+            "......#.....",
+            ".....##..#..",
+            "....###...#.",
+            "#######.#..#",
+            "#######..#.#",
+            "#######..#.#",
+            "#######.#..#",
+            "....###...#.",
+            ".....##..#..",
+            "......#.....",
+            "............",
+        };
+
+        public static readonly string[] PILE =
+        {
+            "............",
+            "....####....",
+            "..########..",
+            "..#......#..",
+            "..#......#..",
+            "..#.####.#..",
+            "..#.####.#..",
+            "..#.####.#..",
+            "..#.####.#..",
+            "..#......#..",
+            "..########..",
+            "............",
+        };
+
+        public static readonly string[] VIBREUR =
+        {
+            "............",
+            "...######...",
+            "...#....#...",
+            "#..#....#..#",
+            "#..#....#..#",
+            ".#.#....#.#.",
+            ".#.#....#.#.",
+            "#..#....#..#",
+            "#..#....#..#",
+            "...#.##.#...",
+            "...######...",
+            "............",
+        };
+
         /// La clef de l'onglet « Débloquer » (spec du 2026-10-10).
         public static readonly string[] DEBLOQUER =
         {
@@ -559,6 +608,7 @@ namespace IdlePond.Jeu.UI
         {
             ("cadenas", CADENAS), ("croix", CROIX), ("goutte", GOUTTE), ("etincelle", ETINCELLE),
             ("engrenage", ENGRENAGE), ("baisse", BAISSE), ("sablier", SABLIER),
+            ("haut-parleur", HAUT_PARLEUR), ("pile", PILE), ("vibreur", VIBREUR),
         };
 
         /// Les cases pleines, en (colonne, ligne) depuis le coin haut gauche.
