@@ -164,6 +164,23 @@ namespace IdlePond.Jeu.UI
             ".....##.....",
         };
 
+        /// Explorer (navigation du 2026-12-08) : une boussole.
+        public static readonly string[] BOUSSOLE =
+        {
+            "....####....",
+            "..##....##..",
+            ".#...#....#.",
+            ".#..###...#.",
+            "#...###....#",
+            "#..#####...#",
+            "#...#.#....#",
+            "#....#.....#",
+            ".#...#....#.",
+            ".#........#.",
+            "..##....##..",
+            "....####....",
+        };
+
         /// Revue #66 / #55 : les réglages rapides du menu portent un pictogramme ET leur état écrit.
         public static readonly string[] HAUT_PARLEUR =
         {
@@ -600,7 +617,7 @@ namespace IdlePond.Jeu.UI
         /// Les cinq icônes du dock, dans son ordre.
         public static readonly IReadOnlyList<(string Nom, string[] Grille)> Toutes = new[]
         {
-            ("toi", TOI), ("especes", ESPECES), ("debloquer", DEBLOQUER), ("oeuf", OEUF), ("journal", JOURNAL),
+            ("toi", TOI), ("especes", ESPECES), ("explorer", BOUSSOLE), ("journal", JOURNAL), ("oeuf", OEUF),
         };
 
         /// Les icônes qui ne sont pas au dock mais se dessinent de même : à vérifier aussi.
@@ -608,7 +625,7 @@ namespace IdlePond.Jeu.UI
         {
             ("cadenas", CADENAS), ("croix", CROIX), ("goutte", GOUTTE), ("etincelle", ETINCELLE),
             ("engrenage", ENGRENAGE), ("baisse", BAISSE), ("sablier", SABLIER),
-            ("haut-parleur", HAUT_PARLEUR), ("pile", PILE), ("vibreur", VIBREUR),
+            ("debloquer", DEBLOQUER), ("haut-parleur", HAUT_PARLEUR), ("pile", PILE), ("vibreur", VIBREUR),
         };
 
         /// Les cases pleines, en (colonne, ligne) depuis le coin haut gauche.

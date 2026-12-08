@@ -2808,3 +2808,9 @@
 .journal-navigation {
     margin-top: 20px;
 }
+
+/* Navigation du 2026-12-08 : Explorer mene a la carte, en tete de son volet. */
+.explorer-carte {
+    align-self: flex-start;
+    margin-bottom: 18px;
+}

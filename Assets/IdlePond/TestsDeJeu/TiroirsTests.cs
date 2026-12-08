@@ -115,6 +115,40 @@ namespace IdlePond.TestsDeJeu
             Assert.That(arbre.Q("lieu").Q<Label>().text, Is.Not.Empty, "le lieu porte son nom");
         }
 
+        [UnityTest, Description("navigation du 2026-12-08 : Explorer paraît au dock à la première descente, et mène à la carte sans rien acheter")]
+        public IEnumerator Explorer_parait_a_la_premiere_descente_et_mene_a_la_carte()
+        {
+            var bouton = arbre.Q("dock-explorer");
+            Assert.That(bouton, Is.Not.Null);
+            // La règle « pas encore » se vérifie sur l'état seul (RevelationTests) : ici, la
+            // charge de départ peut déjà payer un bonus, et la mémoire de séance le garderait.
+            var partie = ServicesDePartie.Partie;
+            var e = partie.Etat;
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 2 } });
+            yield return null;
+            yield return null;
+            Assert.That(Visible(bouton), Is.True, "la première descente le révèle");
+            Assert.That(bouton.Q<Label>().text, Is.EqualTo(Textes.Ecran.DOCK_EXPLORER));
+
+            racine.Ouvrir(Tiroir.Debloquer);
+            yield return new WaitForSecondsRealtime(0.5f);
+            var avant = partie.Etat;
+            yield return Doigt.Toucher(arbre.Q("explorer-carte"));
+            yield return null;
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun), "le volet rend la mare");
+            Assert.That(racine.CarteOuverte, Is.True);
+            Assert.That(partie.Etat.Cycle.Bonus.Count, Is.EqualTo(avant.Cycle.Bonus.Count), "rien d'acheté");
+        }
+
+        [UnityTest, Description("Codex v1.6 : l'ordre du dock est Héros, Tribus, Explorer, Carnet, L'œuf")]
+        public IEnumerator Le_dock_suit_l_ordre_valide()
+        {
+            yield return null;
+            var noms = new System.Collections.Generic.List<string>();
+            foreach (var enfant in arbre.Q("dock").Children()) if (enfant.name.StartsWith("dock-") && enfant.name != "dock-pastille") noms.Add(enfant.name);
+            Assert.That(noms, Is.EqualTo(new[] { "dock-toi", "dock-especes", "dock-explorer", "dock-journal", "dock-oeuf" }));
+        }
+
         [UnityTest]
         public IEnumerator Debloquer_montre_une_vue_a_la_fois_et_achete_un_bonus()
         {

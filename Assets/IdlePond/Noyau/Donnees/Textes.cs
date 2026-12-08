@@ -709,7 +709,7 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_VOIR_DETAIL = "Voir le détail";
             public const string RETOUR_MASQUER_DETAIL = "Masquer le détail";
             /// Revue #66, §5 : ce qui a été consigné pendant l'absence se lit dans la Bibliothèque.
-            public const string RETOUR_VOIR_LA_BIBLIOTHEQUE = "Lire dans la Bibliothèque";
+            public const string RETOUR_VOIR_LA_BIBLIOTHEQUE = "Lire dans le Carnet";
             /* « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul. */
             public const string RETOUR_BOUGE = "Ce qui a bougé";
             /* Le journal qui raconte (2026-12-01). */
@@ -834,7 +834,7 @@ namespace IdlePond.Noyau.Donnees
             public const string BIBLIOTHEQUE_SAVOIR = "Ce qu’il sait";
             public const string BIBLIOTHEQUE_FAUNE = "Ce qui vit autour";
             /// Le sommaire de la Bibliothèque (ticket #39) : un rayon par accès, et le retour.
-            public const string BIBLIOTHEQUE_RETOUR = "‹ Bibliothèque";
+            public const string BIBLIOTHEQUE_RETOUR = "‹ Carnet";
             public const string RAYON_CHAPITRES_UN = "1 chapitre";
             public const string RAYON_CHAPITRES = "{0} chapitres";
             public const string RAYON_NOUVEAUX = "{0} · {1} à lire";
@@ -938,7 +938,7 @@ namespace IdlePond.Noyau.Donnees
 
             /* — L’onglet Débloquer : lieux, bonus de lieu, techniques (spec du 2026-10-10) */
             public const string DEBLOQUER = "Débloquer";
-            public const string SOUS_TITRE_DEBLOQUER = "Ce que tu peux encore ouvrir, ici et partout";
+            public const string SOUS_TITRE_DEBLOQUER = "La carte, les lieux ouverts, et ce que tu peux encore y ouvrir";
             public const string ONGLET_LIEUX = "Lieux";
             public const string ONGLET_BONUS_DE_LIEU = "Bonus de lieu";
             public const string ONGLET_TECHNIQUES = "Techniques";
@@ -979,9 +979,13 @@ namespace IdlePond.Noyau.Donnees
             public const string EN_VOYAGE_NE_CAPTE_RIEN = "en voyage, elle ne capte rien";
 
             /* — Le dock : un mot sous chaque icône, qui tient sous le pouce ————————— */
-            public const string DOCK_TOI = "Toi";
-            public const string DOCK_ESPECES = "Espèces";
-            public const string DOCK_JOURNAL = "Bibliothèque";
+            /* Codex v1.6 (2026-12-08) : les libellés de navigation validés. Les identifiants
+               internes (Tiroir.Toi, Especes, Journal, Debloquer, Pause) ne changent pas. */
+            public const string DOCK_TOI = "Héros";
+            public const string DOCK_ESPECES = "Tribus";
+            public const string DOCK_EXPLORER = "Explorer";
+            public const string EXPLORER_LA_CARTE = "Voir la carte des profondeurs";
+            public const string DOCK_JOURNAL = "Carnet";
             public const string DOCK_OEUF = "L’œuf";
 
             /* — Ce qu'un tiroir dit sous son titre ————————————————————————————————— */
@@ -1132,7 +1136,7 @@ namespace IdlePond.Noyau.Donnees
             public const string BASCULE_ETAT = "{0} : {1}";
 
             /* — Le menu pause et ses réglages (2026-12-01) ——————————————————————————— */
-            public const string PAUSE = "Pause";
+            public const string PAUSE = "Menu";
             public const string PAUSE_SOUS_TITRE = "La mare continue de vivre pendant ce temps.";
             public const string REPRENDRE = "Reprendre";
             /// Les vues de la mare (ticket #46), depuis la pause.
@@ -1155,7 +1159,7 @@ namespace IdlePond.Noyau.Donnees
             public const string CONFIRMER_LA_RENAISSANCE_DETAIL = "Sans, un seul toucher suffit pour renaître.";
             public const string RACCOURCIS_CLAVIER = "Raccourcis clavier";
             public const string RACCOURCIS_DETAIL = "Échap répond toujours : il ouvre la pause et referme ce qui est ouvert.";
-            public const string RACCOURCI_PAUSE = "Pause, ou fermer";
+            public const string RACCOURCI_PAUSE = "Menu, ou fermer";
             public const string RACCOURCI_CREUSER = "Creuser plus bas";
             public const string TOUCHE_ECHAP = "Échap";
             public const string TOUCHE_ESPACE = "Espace";

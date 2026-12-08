@@ -14,7 +14,9 @@ namespace IdlePond.Jeu.UI
     ///   - Toi, toujours : c'est le héros ;
     ///   - Espèces, dès qu'un banc est payable, ou qu'une tribu est ralliée ;
     ///   - la Bibliothèque, à la première découverte : un succès, ou un second creux ouvert ;
-    ///   - Débloquer, au premier bonus payable, ou dès qu'un bonus a été acheté ;
+    ///   - Explorer (tiroir `Debloquer`, navigation validée le 2026-12-08), dès la première
+    ///     descente (un second creux ouvert), au premier bonus payable, ou dès qu'un bonus a été
+    ///     acheté — la carte des profondeurs n'a de sens qu'à deux profondeurs ;
     ///   - l'œuf et le Souffle, à l'approche d'une renaissance : la roche hors de portée, du
     ///     Souffle à gagner en rentrant, ou du Souffle déjà en poche.
     /// Après une première renaissance, tout reste montré.
@@ -33,7 +35,7 @@ namespace IdlePond.Jeu.UI
             {
                 case Tiroir.Especes: return EspecesUtiles(etat);
                 case Tiroir.Journal: return etat.Permanent.Succes.Count > 0 || etat.Cycle.PaliersOuverts > 1;
-                case Tiroir.Debloquer: return etat.Cycle.Bonus.Count > 0 || Debloquer.Achetables(etat) > 0;
+                case Tiroir.Debloquer: return ExplorerUtile(etat);
                 case Tiroir.Oeuf: return SouffleUtile(etat);
                 default: return true;
             }
@@ -45,6 +47,10 @@ namespace IdlePond.Jeu.UI
             || etat.Permanent.Souffle.Gt(0)
             || Economie.EstBloque(etat)
             || NoyauRenaissance.GainDeSoufflePrevu(etat).Gt(0);
+
+        /// Explorer : la première descente faite, ou les améliorations locales devenues pertinentes.
+        public static bool ExplorerUtile(EtatJeu etat) =>
+            etat.Cycle.PaliersOuverts > 1 || etat.Cycle.Bonus.Count > 0 || Debloquer.Achetables(etat) > 0;
 
         static bool EspecesUtiles(EtatJeu etat)
         {

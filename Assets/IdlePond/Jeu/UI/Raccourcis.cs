@@ -34,9 +34,9 @@ namespace IdlePond.Jeu.UI
             (Geste.Creuser, E.TOUCHE_ESPACE, E.RACCOURCI_CREUSER),
             (Geste.Toi, "1", E.DOCK_TOI),
             (Geste.Especes, "2", E.DOCK_ESPECES),
-            (Geste.Debloquer, "3", E.DEBLOQUER),
-            (Geste.Oeuf, "4", E.DOCK_OEUF),
-            (Geste.Bibliotheque, "5", E.DOCK_JOURNAL),
+            (Geste.Debloquer, "3", E.DOCK_EXPLORER),
+            (Geste.Bibliotheque, "4", E.DOCK_JOURNAL),
+            (Geste.Oeuf, "5", E.DOCK_OEUF),
         };
 
         /// `vueReduite` : la mare est en contemplation ou minimaliste (ticket #46) ; Échap y revient.

@@ -42,6 +42,7 @@ namespace IdlePond.Jeu.UI
         string classeDeFormat;
         MagasinDeReglages reglages;
         MenuDesReglages menu;
+        VisualElement versLaCarte;
         Notation notationPosee = Notation.Suffixes;
         Reglages reglagesAppliques;
         PanelSettings panneau;
@@ -214,6 +215,12 @@ namespace IdlePond.Jeu.UI
                 carteDesProfondeurs.Ouvrir(true);
                 carteDesProfondeurs.Rafraichir(p.Etat);
             });
+            // Navigation du 2026-12-08 : Explorer mène à la carte, dès deux profondeurs ouvertes.
+            versLaCarte = Elements.Conteneur("bouton bouton-sobre explorer-carte", "explorer-carte");
+            versLaCarte.Add(Elements.Texte("base titre", E.EXPLORER_LA_CARTE));
+            versLaCarte.AddManipulator(new Clickable(OuvrirLaCarte));
+            racine.Q<VisualElement>("tiroir-debloquer")?.Insert(0, versLaCarte);
+
             // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
             voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
             objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
@@ -338,7 +345,7 @@ namespace IdlePond.Jeu.UI
                 barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
-                ameliorerMoinsCher.Rafraichir, vues.Rafraichir,
+                ameliorerMoinsCher.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
             };
             AppliquerLeTiroir();
         }
@@ -425,6 +432,23 @@ namespace IdlePond.Jeu.UI
 
         /// Le rayon de la Bibliothèque ouvert (pour les tests et les captures).
         public RayonDeLaBibliotheque RayonOuvert => succes?.Rayon ?? RayonDeLaBibliotheque.Sommaire;
+
+        /// <summary>
+        /// La carte des profondeurs depuis Explorer (navigation du 2026-12-08) : le volet se
+        /// ferme pour rendre la mare, qui passe en vue d'ensemble, et la carte s'y pose.
+        /// Rien que la caméra : ni achat, ni récolte.
+        /// </summary>
+        public void OuvrirLaCarte()
+        {
+            if (partie == null || partie.Etat.Cycle.PaliersOuverts <= 1) return;
+            dock?.Fermer();
+            SceneDessinee()?.MontrerLEnsemble(true);
+            carteDesProfondeurs.Ouvrir(true);
+            carteDesProfondeurs.Rafraichir(partie.Etat);
+        }
+
+        /// La carte des profondeurs est-elle ouverte ? (tests)
+        public bool CarteOuverte => carteDesProfondeurs != null && carteDesProfondeurs.Ouverte;
 
         /// Revue #66 : ouvre les réglages sur une catégorie (ou leur sommaire).
         public void OuvrirLesReglages(CategorieDeReglages categorie)
@@ -637,8 +661,9 @@ namespace IdlePond.Jeu.UI
             (KeyCode.Alpha1, KeyCode.Keypad1, Tiroir.Toi),
             (KeyCode.Alpha2, KeyCode.Keypad2, Tiroir.Especes),
             (KeyCode.Alpha3, KeyCode.Keypad3, Tiroir.Debloquer),
-            (KeyCode.Alpha4, KeyCode.Keypad4, Tiroir.Oeuf),
-            (KeyCode.Alpha5, KeyCode.Keypad5, Tiroir.Journal),
+            // Codex v1.6 : l'ordre du dock, Héros | Tribus | Explorer | Carnet | L'œuf.
+            (KeyCode.Alpha4, KeyCode.Keypad4, Tiroir.Journal),
+            (KeyCode.Alpha5, KeyCode.Keypad5, Tiroir.Oeuf),
         };
 
         void Update()
@@ -880,7 +905,7 @@ namespace IdlePond.Jeu.UI
             {
                 case Tiroir.Toi: return (E.DOCK_TOI, E.SOUS_TITRE_TOI);
                 case Tiroir.Especes: return (E.DOCK_ESPECES, E.SOUS_TITRE_ESPECES);
-                case Tiroir.Debloquer: return (E.DEBLOQUER, E.SOUS_TITRE_DEBLOQUER);
+                case Tiroir.Debloquer: return (E.DOCK_EXPLORER, E.SOUS_TITRE_DEBLOQUER);
                 case Tiroir.Oeuf: return (E.DOCK_OEUF, E.SOUS_TITRE_OEUF);
                 case Tiroir.Journal: return (E.DOCK_JOURNAL, E.SOUS_TITRE_JOURNAL);
                 case Tiroir.Reglages: return (E.REGLAGES, E.SOUS_TITRE_REGLAGES);

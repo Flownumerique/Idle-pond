@@ -11,10 +11,11 @@ namespace IdlePond.Jeu.UI
     public enum Tiroir { Aucun, Toi, Especes, Oeuf, Journal, Reglages, Debloquer }
 
     /// <summary>
-    /// Le dock, en bas de l'écran (spec du 2026-10-07, §1) : quatre boutons, un tiroir chacun.
-    /// « Débloquer » n'y est plus (ticket #32, 2026-12-08) : ses achats s'ouvrent depuis le geste
-    /// qu'ils rendent moins cher (`LienDeReduction`), et la liste complète reste à un toucher
-    /// dans ce volet. Son raccourci clavier mène toujours au tiroir, une fois révélé.
+    /// Le dock, en bas de l'écran (spec du 2026-10-07, §1 ; navigation validée le 2026-12-08,
+    /// Codex v1.6) : cinq entrées, Héros | Tribus | Explorer | Carnet | L'œuf, un tiroir chacune.
+    /// Explorer ouvre le tiroir historique `Debloquer` (lieux, améliorations locales, techniques)
+    /// et mène à la carte des profondeurs ; ses achats s'ouvrent aussi depuis le geste qu'ils
+    /// rendent moins cher (`LienDeReduction`). Les identifiants internes ne changent pas.
     /// Les améliorations vivent dans le tiroir de l'œuf : elles se paient en Souffle, et le
     /// Souffle se gagne en y rentrant.
     /// Toucher le bouton du tiroir ouvert le referme — on revient à la mare sans viser une
@@ -45,8 +46,9 @@ namespace IdlePond.Jeu.UI
             this.surChangement = surChangement;
             Bouton(racine, Tiroir.Toi, Icones.TOI, E.DOCK_TOI, "dock-toi");
             Bouton(racine, Tiroir.Especes, Icones.ESPECES, E.DOCK_ESPECES, "dock-especes");
-            Bouton(racine, Tiroir.Oeuf, Icones.OEUF, E.DOCK_OEUF, "dock-oeuf").AddToClassList("dock-dore");
+            Bouton(racine, Tiroir.Debloquer, Icones.BOUSSOLE, E.DOCK_EXPLORER, "dock-explorer");
             var journal = Bouton(racine, Tiroir.Journal, Icones.JOURNAL, E.DOCK_JOURNAL, "dock-journal");
+            Bouton(racine, Tiroir.Oeuf, Icones.OEUF, E.DOCK_OEUF, "dock-oeuf").AddToClassList("dock-dore");
 
             pastille = Elements.Texte("chiffre xs dock-pastille", "", "dock-pastille");
             journal.Add(pastille);
@@ -88,8 +90,6 @@ namespace IdlePond.Jeu.UI
             if (succesVus < 0) succesVus = succesConnus;
             if (Actif == Tiroir.Journal) succesVus = succesConnus;
             MettreLaPastille();
-            // Débloquer n'a plus de bouton : il est « montré » dès qu'il serait paru.
-            if (revelees.Montre(etat, Tiroir.Debloquer)) montres.Add(Tiroir.Debloquer);
         }
 
         void MettreLaPastille()
