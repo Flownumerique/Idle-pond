@@ -580,11 +580,36 @@ namespace IdlePond.Jeu.UI
 
         public VueDeLaMare VueCourante => vues?.Vue ?? VueDeLaMare.Normale;
 
+        /// Revue #66 : le tiroir ouvert montre-t-il une page sous son sommaire ?
+        bool SousPageOuverte()
+        {
+            switch (dock.Actif)
+            {
+                case Tiroir.Reglages:
+                    return menu != null && menu.Categorie != CategorieDeReglages.Sommaire;
+                case Tiroir.Journal:
+                    return succes != null && (succes.ChapitreEnLecture != null || succes.Rayon != RayonDeLaBibliotheque.Sommaire);
+                default:
+                    return false;
+            }
+        }
+
+        /// Une page plus haut : le chapitre rend le récit, le rayon ou la catégorie leur sommaire.
+        void RemonterDansLeTiroir()
+        {
+            if (dock.Actif == Tiroir.Reglages) menu.Ouvrir(CategorieDeReglages.Sommaire);
+            else if (succes.ChapitreEnLecture != null) succes.Recit.Lire(null);
+            else succes.Ouvrir(RayonDeLaBibliotheque.Sommaire);
+        }
+
         void Reculer()
         {
             switch (Raccourcis.Echap(accueil.Ouvert, pause.Ouverte, dock.Actif != Tiroir.Aucun, reglagesDepuisLaPause,
-                vues != null && vues.Reduite))
+                vues != null && vues.Reduite, SousPageOuverte()))
             {
+                case Recul.RemonterDansLeTiroir:
+                    RemonterDansLeTiroir();
+                    break;
                 case Recul.QuitterLaVue:
                     ChoisirLaVue(VueDeLaMare.Normale);
                     break;
