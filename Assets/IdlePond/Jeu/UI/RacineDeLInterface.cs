@@ -214,6 +214,8 @@ namespace IdlePond.Jeu.UI
                 carteDesProfondeurs.Ouvrir(true);
                 carteDesProfondeurs.Rafraichir(p.Etat);
             });
+            // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
+            voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
             objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
                 () => reglages != null && reglages.Courants.Indications && Scene.Guidage.Lire(p.Etat) != Scene.EtapeDuGuidage.Aucune,
                 () => reglages != null && reglages.Courants.ObjectifReplie,
@@ -303,7 +305,7 @@ namespace IdlePond.Jeu.UI
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
+                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
                 ameliorerMoinsCher.Rafraichir,
@@ -831,6 +833,25 @@ namespace IdlePond.Jeu.UI
 
         Visite visite;
         ObjectifDeLaMare objectif;
+        VoyageSurLaMare voyage;
+
+        /// <summary>
+        /// Ouvre Espèces sur la fiche d'une tribu (ticket #43) : un lien explicite, donc sans
+        /// filtre qui la cacherait ; on y défile une fois la liste mise en page.
+        /// </summary>
+        public void OuvrirLaFicheDeLEspece(string espece)
+        {
+            if (dock == null || racine == null) return;
+            mare?.Filtrer(FiltreDEspeces.Toutes);
+            if (partie != null) mare?.Rafraichir(partie.Etat);
+            if (dock.Actif != Tiroir.Especes) defilements.ParUnLien();
+            dock.Choisir(Tiroir.Especes);
+            var fiche = racine.Q<VisualElement>("espece-" + espece);
+            if (fiche != null) defilement.schedule.Execute(() =>
+            {
+                if (dock.Actif == Tiroir.Especes) defilement.ScrollTo(fiche);
+            }).StartingIn(50);
+        }
         CarteDesProfondeurs carteDesProfondeurs;
 
         Scene.SceneDeLaMare SceneDessinee()

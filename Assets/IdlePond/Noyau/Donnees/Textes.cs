@@ -850,6 +850,9 @@ namespace IdlePond.Noyau.Donnees
             public const string PARTIR_VERS = "Partir vers {0} · {1}";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
             public const string UNE_TRIBU_EN_VOYAGE = "{0} est en voyage : une seule tribu part à la fois.";
+            /// Le voyage en cours, sur la mare (ticket #43) : « Vairon › le Gour · 3 min ».
+            public const string VOYAGE_SUR_LA_MARE = "{0} › {1}";
+            public const string VOYAGE_RESTE = "revient dans {0}";
             public const string PEUT_RAPPORTER = "peut rapporter :";
             /// Une relique pas encore tenue dans cette vie : sa silhouette.
             public const string RELIQUE_EN_SILHOUETTE = "?";

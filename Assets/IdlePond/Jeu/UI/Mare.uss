@@ -2231,11 +2231,16 @@
 
 /* ─── Ticket #40 : l objectif de la mare, sous le nom du lieu ───────────────────── */
 
-.objectif {
+/* Ticket #43 : l'objectif et le voyage en cours partagent la colonne sous le lieu. */
+.colonne-de-la-mare {
     position: absolute;
     left: 32px;
     top: 124px;
     max-width: 58%;
+}
+
+.objectif {
+    align-items: flex-start;
 }
 
 .objectif-carte {
@@ -2296,13 +2301,13 @@
 }
 
 /* Le bilan d absence occupe ce haut de la mare ; le volet du telephone aussi. */
-.retour-ouvert > .objectif,
-.centre.tiroir-ouvert > .objectif,
+.retour-ouvert .colonne-de-la-mare,
+.centre.tiroir-ouvert > .colonne-de-la-mare,
 .centre.tiroir-ouvert > .carte-des-profondeurs {
     visibility: hidden;
 }
 
-.paysage .centre.tiroir-ouvert > .objectif {
+.paysage .centre.tiroir-ouvert > .colonne-de-la-mare {
     visibility: visible;
 }
 
@@ -2448,6 +2453,7 @@
 
 .vue-contemplation .lieu,
 .vue-contemplation .objectif,
+.vue-contemplation .voyage,
 .vue-contemplation .visite,
 .vue-contemplation .carte-des-profondeurs,
 .vue-contemplation .retour,
@@ -2457,6 +2463,7 @@
 .vue-contemplation .voile-du-tiroir,
 .vue-minimaliste .lieu,
 .vue-minimaliste .objectif,
+.vue-minimaliste .voyage,
 .vue-minimaliste .visite,
 .vue-minimaliste .carte-des-profondeurs,
 .vue-minimaliste .retour,
@@ -2502,4 +2509,17 @@
 .explications-total {
     align-self: flex-end;
     margin: 6px 0 16px 0;
+}
+
+/* Ticket #43 : le voyage en cours, sur la mare, seulement pendant qu il dure. */
+.voyage-carte {
+    margin-top: 10px;
+    padding: 12px 20px 14px 20px;
+    border-radius: 20px;
+    background-color: var(--abysse-75);
+    min-height: 88px;
+}
+
+.voyage-rail {
+    margin-top: 8px;
 }
