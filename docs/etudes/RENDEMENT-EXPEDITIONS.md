@@ -30,9 +30,10 @@ Aujourd'hui K vaut 1,20 pour toutes les expéditions.
 ## Ce que cette étude ne mesure pas
 
 - L'effet sur le rythme de la partie (early/mid/late, renaissances, Souffle) : il faut faire tourner
-  le simulateur du noyau dans Unity avec chaque modèle. Le simulateur n'envoie aujourd'hui aucune
-  expédition, donc les références de parité ne les voient pas : le changement de K ne déplacerait
-  pas les références, mais ne serait pas non plus mesuré par elles.
+  le simulateur (`Simulateur/Simulateur.cs`) dans Unity avec chaque modèle. Sa politique par défaut
+  n'envoie pas d'expédition ; l'option `PartirEnExpedition` le fait et sert de banc d'essai. Les
+  références tournent avec la politique par défaut : le changement de K ne les déplacerait pas,
+  mais ne serait pas non plus mesuré par elles.
 - La saturation : le retour est plafonné par la contenance libre à l'arrivée, quel que soit K.
 
 ## À arbitrer avant tout code
