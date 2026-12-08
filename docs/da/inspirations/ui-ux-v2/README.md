@@ -118,3 +118,10 @@ Signatures des tribus selon Codex, pas de nouveau pouvoir. La planche illustre l
 - `minimal atmospheric fantasy pixel art golden translucent fish egg underwater roots gentle magical green light dark teal background` : écran de chargement, continuité vers la mare.
 - `cozy magical freshwater pond thriving underwater plants schools of tiny fantasy fish golden sunlight pixel art` : retour d'absence et contemplation.
 - Traitement UI : cartes sobres, état explicite des réglages, aperçu HUD/contraste, sauvegarde et danger séparés. Réutiliser palette Abysse, Nunito, assets et sons existants. Aucun asset externe importé ; valeurs et dessins indicatifs. Le tutoriel se fonde sur les gestes et le récit autorisé, sans guide-personnage.
+
+## Navigation globale — 8 décembre 2026
+[Spécification](../../../UI-UX-V2-NAVIGATION.md) · [Planche originale](navigation.svg).
+- Rusty's Retirement : monde vivant et interface discrète, espace de scène préservé.
+- (the) Gnorp Apologue : conséquences physiques des achats.
+- Kingdom Two Crowns : progression exprimée par l'environnement, commandes sobres.
+- Wireframes : trois hauteurs mobiles et PC trois colonnes, noms validés, parcours et retours. Pas de capture Unity, pas d'assets externes repris ; proportions à tester. Révélation actuelle préservée, nouvelle entrée Explorer à arbitrer précisément.
