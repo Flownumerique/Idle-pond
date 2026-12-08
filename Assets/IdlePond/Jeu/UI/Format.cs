@@ -341,6 +341,17 @@ namespace IdlePond.Jeu.UI
         /// Remplit les trous `{0}`, `{1}` d'une phrase de `Textes.Ecran`.
         public static string Remplir(string phrase, params object[] valeurs) => string.Format(Inv, phrase, valeurs);
 
+        /// Ticket #48 : « version 1.0 · 4a8efc3 · 2026-12-08 14:03 UTC », ou le build local.
+        public static string Identite(IdentiteDuBuild identite)
+        {
+            if (identite == null || !identite.Connue) return Remplir(E.VERSION_LOCALE, identite?.version ?? "");
+            var date = identite.date_utc ?? "";
+            // 2026-12-08T14:03:27Z → 2026-12-08 14:03
+            if (date.Length >= 16 && date[10] == 'T') date = date.Substring(0, 10) + " " + date.Substring(11, 5);
+            var texte = Remplir(E.VERSION_DU_BUILD, identite.version, identite.CommitCourt, date);
+            return identite.arbre_modifie ? Remplir(E.VERSION_NON_COMMITEE, texte) : texte;
+        }
+
         static bool EstEntier(double x) => Math.Floor(x) == x;
 
         /// <summary>

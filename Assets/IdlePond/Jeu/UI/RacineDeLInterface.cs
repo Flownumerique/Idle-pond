@@ -257,7 +257,7 @@ namespace IdlePond.Jeu.UI
                 });
             accueil = new Accueil(racine.Q<VisualElement>("accueil"), EffacerLaPartie,
                 () => dock.Choisir(Tiroir.Reglages),
-                AffichageDeLApplication.QuitterPossible, Application.Quit, Application.version,
+                AffichageDeLApplication.QuitterPossible, Application.Quit, Format.Identite(IdentiteDuBuild.DuJeu()),
                 () => reglages != null && reglages.Courants.MouvementReduit,
                 AfficherLesAnnonces);
             pause = new Pause(racine.Q<VisualElement>("pause"), reglages, AffichageDeLApplication.Mobile,

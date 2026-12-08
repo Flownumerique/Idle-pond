@@ -937,7 +937,11 @@ namespace IdlePond.Noyau.Donnees
             public const string QUITTER = "Quitter";
             public const string ACCUEIL_MANA = "{0} de mana";
             public const string ACCUEIL_ABSENT = "absent {0}";
-            public const string VERSION = "version {0}";
+            /* Ticket #48 : quel build tourne. */
+            public const string VERSION_DU_BUILD = "version {0} · {1} · {2} UTC";
+            public const string VERSION_LOCALE = "version {0} · build local, sans identité";
+            public const string VERSION_NON_COMMITEE = "{0} · non commité";
+            public const string A_PROPOS = "À propos";
 
             /* — Le tiroir des réglages (spec du 2026-10-08) ———————————————————————— */
             public const string REGLAGES = "Réglages";

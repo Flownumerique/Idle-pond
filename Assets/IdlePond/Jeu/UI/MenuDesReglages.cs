@@ -180,6 +180,10 @@ namespace IdlePond.Jeu.UI
             var pied = Ligne(page, E.RETABLIR_LES_REGLAGES, null);
             pied.Add(BoutonAConfirmer(E.RETABLIR_LES_REGLAGES, "retablir-reglages", "bouton-sobre",
                 () => magasin.Modifier(_ => Reglages.ParDefaut)));
+
+            // Ticket #48 : quel build tourne, pour une recette ou un signalement.
+            var aPropos = Ligne(page, E.A_PROPOS, null);
+            aPropos.Add(Elements.Texte("chiffre doux sm reglages-detail", Format.Identite(IdentiteDuBuild.DuJeu()), "a-propos-version"));
         }
 
         /// <summary>

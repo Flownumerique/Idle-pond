@@ -16,6 +16,39 @@ publier-webgl.sh ─► outils/unity.sh build webgl (Unity en batch) → Build/w
 Le script refuse de publier tant que des modifications ne sont pas commitées : ce qui est en
 ligne correspond toujours à un commit, qu'il affiche à la fin.
 
+## Quelle version est en ligne (ticket #48)
+
+Le constructeur (`Assets/IdlePond/Editeur/Constructeur.cs`) écrit **une seule fois** l'identité
+du build : version du jeu (`bundleVersion`), SHA complet du commit construit, date de
+compilation UTC, et si l'arbre avait des modifications non commitées. Il l'embarque dans le
+build (`Resources/identite-du-build.json`, généré puis effacé, jamais versionné) et la pose à
+côté d'`index.html` sous le nom `version.json`. Rien d'autre n'y entre : ni identifiant Vercel,
+ni chemin, ni secret.
+
+```json
+{
+    "version": "1.0",
+    "commit": "4a8efc31106b5066aa8603b98a83ac1b540314ce",
+    "date_utc": "2026-12-08T14:03:27Z",
+    "arbre_modifie": false
+}
+```
+
+`publier-webgl.sh` passe le SHA (`IDLEPOND_COMMIT`) au constructeur et refuse d'envoyer un
+build dont `version.json` ne porte pas ce SHA.
+
+Pour vérifier la production :
+
+1. `curl -s https://<le-domaine>/version.json` : le SHA et la date. Le fichier est servi en
+   `no-cache` (`outils/vercel.json`) : on lit toujours celui du dernier déploiement.
+2. Dans le jeu : l'écran d'accueil (en bas) et **Réglages ▸ Jeu ▸ À propos** affichent
+   `version 1.0 · 4a8efc3 · 2026-12-08 14:03 UTC`. Ce texte vient de la copie embarquée : il dit
+   le build qui tourne vraiment, même si le navigateur a gardé un ancien build en cache.
+3. Comparer avec `git log -1 --format=%H` sur le commit publié.
+
+Dans l'éditeur ou un build fait sans le constructeur, l'écran dit « build local, sans
+identité ». Un build `--sans-envoi` depuis un arbre modifié porte la mention « non commité ».
+
 ## Pourquoi pas un serveur de build
 
 Un essai le 2026-12-07 (Unity dans Docker sur un serveur Linux, images GameCI) a échoué sur la
@@ -60,7 +93,7 @@ commande, `-serial`) ou Unity Hub ouvert sur le serveur. Le PC, lui, a déjà la
 |---|---|
 | `outils/publier-webgl.sh` | build puis envoi ; `--sans-envoi` pour builder seulement |
 | `outils/unity.sh` | Unity en batch (`build webgl` appelle `Constructeur.WebGL`) |
-| `outils/vercel.json` | copié dans le build : les en-têtes gzip des `.unityweb` |
+| `outils/vercel.json` | copié dans le build : les en-têtes gzip des `.unityweb`, `version.json` sans cache |
 | `outils/publier.env.exemple` | le modèle des réglages secrets |
 
 ## En cas de problème
