@@ -42,6 +42,7 @@ namespace IdlePond.Jeu.UI
         readonly List<(NoeudTechnique Noeud, VisualElement Ligne)> savoirs = new List<(NoeudTechnique, VisualElement)>();
         readonly Label savoirProchain;
         readonly ExplicationsDuHeros explications;
+        readonly HistoriqueDesVies historique;
 
         /// `catalogue` : le catalogue d'art de la scène, d'où vient son portrait (ticket #20) :
         /// le corps du stade qu'il a dans la mare, ses marques et leur teinte. Sans dessin (un
@@ -90,6 +91,8 @@ namespace IdlePond.Jeu.UI
             racine.Add(bloque);
             // Ticket #47 : le détail du toucher et de la capacité, replié, pour qui sait compter.
             explications = new ExplicationsDuHeros(racine);
+            // Ticket #45 : les vies précédentes, et celle-ci à côté.
+            historique = new HistoriqueDesVies(racine);
 
             var savoir = Elements.Conteneur("carte", "savoir");
             savoir.Add(Elements.Texte("titre doux base", E.SAVOIR_TITRE));
@@ -169,6 +172,7 @@ namespace IdlePond.Jeu.UI
             Elements.Marquer(racine, "eau-trouble", Economie.EauTroublee(etat));
             Elements.Montrer(bloque, Economie.EstBloque(etat));
             explications.Rafraichir(etat);
+            historique.Rafraichir(etat);
 
             var appris = 0;
             foreach (var (noeud, ligneDeSavoir) in savoirs)

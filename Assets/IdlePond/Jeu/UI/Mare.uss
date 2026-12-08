@@ -2523,3 +2523,10 @@
 .voyage-rail {
     margin-top: 8px;
 }
+
+/* Ticket #45 : l historique des vies, dans la fiche. */
+.historique-ligne {
+    padding: 10px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--couleur-bord);
+}

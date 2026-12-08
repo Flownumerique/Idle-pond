@@ -1095,6 +1095,16 @@ namespace IdlePond.Noyau.Donnees
             public const string FICHE_RETOURS = "Retours dans l’œuf";
             /// D'où viennent les chiffres de la fiche (ticket #47) : les termes du noyau.
             public const string EXPLICATIONS_TITRE = "D’où viennent tes chiffres";
+            /// L'historique des vies (ticket #45), lu sur les relevés de la renaissance.
+            public const string VIES_TITRE = "Tes vies";
+            public const string VIE_ACTUELLE = "Cette vie";
+            public const string VIE_NUMERO = "Vie n° {0}";
+            public const string VIE_DETAIL = "{0} · {1} · au plus fort {2} / s";
+            public const string VIE_SOUFFLE = "+{0} de Souffle";
+            public const string VIES_NOTE = "Temps de jeu de chaque vie, absences créditées comprises.";
+            public const string VIES_SANS_RELEVE_UNE = "Une vie plus ancienne n’a pas laissé de relevé.";
+            public const string VIES_SANS_RELEVE = "{0} vies plus anciennes n’ont pas laissé de relevé.";
+            public const string VIES_NON_MONTREES = "Et {0} vies plus anciennes, gardées mais non montrées ici.";
             public const string EXPLICATIONS_TOTAL = "= {0}";
             public const string TERME_CONTENANCE_GARDEE = "contenance_gardee";
             public const string TERME_ACQUIS_DE_SEJOUR = "acquis_de_sejour";

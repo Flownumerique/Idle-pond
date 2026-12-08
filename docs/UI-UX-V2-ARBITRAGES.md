@@ -116,5 +116,7 @@ Rien de cela n'a encore été compilé ni joué dans Unity.
 | #30 #42 | — | Art et validation par l'auteur (habitats, signatures des six peuples). |
 | #46 | Contemplation et affichage minimal, depuis la pause ; Échap ou « Revenir » en sortent ; raccourcis coupés, annonces suspendues ; jamais au lancement. | Pan dans un habitat étendu (#30) ; essais sur tablette et en rotation. |
 | #47 | Section repliable « D’où viennent tes chiffres » dans la fiche : toucher et capacité terme à terme, avec leur source, lus sur le noyau ; seulement avec « Compter les siens ». | Coûts et absence ; observatoire complet (#57). |
-| #39 #43 #45 #57 | — | Pas commencés après la revue. |
+| #43 | Widget du voyage en cours sous l’objectif (tribu, lieu, temps, part faite), qui ouvre la fiche de la tribu ; retour par les annonces et le bilan existants. | Animation discrète du retour (art). |
+| #45 | « Tes vies » dans la fiche : vies relevées à la renaissance (durée, profondeur, débit au plus fort, Souffle), la vie en cours à côté ; vieilles parties « sans relevé ». Schéma de sauvegarde inchangé. | Espèces rencontrées et mana cumulé : non relevés par le noyau, à décider avant d’ajouter un champ. Accès depuis le Carnet (#39). |
+| #39 #57 | — | En cours. |
 | #51 #52 #53 | — | Appareils réels, recette. |
