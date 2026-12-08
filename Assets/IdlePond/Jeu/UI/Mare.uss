@@ -170,8 +170,19 @@
     margin-right: 20px;
 }
 
+.barre-revenus {
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-bottom: 4px;
+}
+
 .barre-debit {
-    margin-bottom: 6px;
+    margin-bottom: 0;
+}
+
+/* Ticket #55 : le gain d un toucher, sous le debit, plus discret que lui. */
+.barre-toucher {
+    margin-top: -2px;
 }
 
 .pastille-souffle {

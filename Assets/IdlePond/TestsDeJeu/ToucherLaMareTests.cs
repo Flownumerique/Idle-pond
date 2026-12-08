@@ -111,7 +111,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(envols, Has.Count.EqualTo(1), "rien ne dit ce que le toucher a fait porter");
             var suffixe = Noyau.Donnees.Textes.Ecran.GAIN_A_PORTER.Substring(Noyau.Donnees.Textes.Ecran.GAIN_A_PORTER.IndexOf('}') + 1);
             Assert.That(envols[0].text, Does.StartWith("+").And.EndWith(suffixe));
-            Assert.That(envols[0].text, Does.Not.StartWith("+0.0").And.Not.StartWith("+0 "), "un zéro s'envole");
+            Assert.That(envols[0].text, Does.Not.StartWith("+0,0").And.Not.StartWith("+0 "), "un zéro s'envole");
         }
 
         [UnityTest]

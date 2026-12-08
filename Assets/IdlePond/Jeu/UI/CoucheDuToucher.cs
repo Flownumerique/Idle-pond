@@ -80,14 +80,14 @@ namespace IdlePond.Jeu.UI
         /// <summary>
         /// Ce que dit l'envol d'un toucher, ou null. Mare pleine, ce qui compte est la place que
         /// le toucher a faite, pas le peu de mana qui l'a remplie : c'est elle qu'on dit. Sinon
-        /// le mana. Un montant qui s'écrirait zéro (« 0.0 », acquis presque saturé) ne s'envole pas.
+        /// le mana. Un montant qui s'écrirait zéro (« 0,0 », acquis presque saturé) ne s'envole pas.
         /// </summary>
         public static string TexteDeLEnvol(GainDuToucher gain)
         {
             var montant = gain.Plein ? gain.APorter : gain.Mana;
             if (!montant.Gt(0)) return null;
             var ecrit = Format.Montant(montant);
-            if (double.TryParse(ecrit, NumberStyles.Float, CultureInfo.InvariantCulture, out var lu) && lu == 0) return null;
+            if (double.TryParse(ecrit, NumberStyles.Float, Format.Chiffres, out var lu) && lu == 0) return null;
             return Format.Remplir(gain.Plein ? E.GAIN_A_PORTER : E.GAIN_DU_TOUCHER, ecrit);
         }
 

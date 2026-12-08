@@ -727,6 +727,8 @@ namespace IdlePond.Noyau.Donnees
 
             /* — Contenance ———————————————————————————————————————————————————————— */
             public const string DEBIT = "+{0} / s";
+            /// Le gain d’un toucher, dans la barre du haut (guide UI/UX V2 §3, ticket #55).
+            public const string PAR_TOUCHER = "+{0} par toucher";
             public const string DONT_DEBIT = "dont +{0} / s";
             public const string SUR_LA_CONTENANCE = "sur {0}";
             public const string CAPTATION_ARRETEE = "tu ne captes plus rien";

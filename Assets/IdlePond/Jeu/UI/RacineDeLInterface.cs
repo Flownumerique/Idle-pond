@@ -191,7 +191,7 @@ namespace IdlePond.Jeu.UI
 
             // La roue ouvre la pause (2026-12-01) ; les réglages sont un geste de la pause.
             barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
-            lieu = new Lieu(racine.Q<VisualElement>("lieu"));
+            lieu = new Lieu(racine.Q<VisualElement>("lieu"), SceneDessinee);
             creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser(),
                 () => dock?.Choisir(Tiroir.Especes), surReductions: () => OuvrirLesReductions(VueDeDebloquer.Creuser));
             // Ticket #32 : en tête des espèces, ce qui rend Améliorer moins cher (Geste sûr).
