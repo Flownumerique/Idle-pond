@@ -753,6 +753,9 @@ namespace IdlePond.Noyau.Donnees
             public const string BONUS_DU_HEROS = "et chaque espèce accueillie produit +{0} %";
             public const string GRANDIR = "Grandir";
             public const string PAR_TOUCHER_AU_PROCHAIN = "+{0} par toucher en grandissant";
+            /// Ticket #56 (revue Alevin) : le niveau visé, et l'effet de grandir sur toute la mare.
+            public const string GRANDIR_VERS = "Niveau {0} → {1}";
+            public const string GRANDIR_EFFET_GLOBAL = "+{0} par seconde pour toute la mare";
             /// Le chiffre qui s'envole quand on touche la mare.
             public const string GAIN_DU_TOUCHER = "+{0}";
             /// Mare pleine : ce que le toucher a ajouté à ce qu'on peut porter (2026-11-14).

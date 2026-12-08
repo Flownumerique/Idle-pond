@@ -17,6 +17,8 @@ namespace IdlePond.Jeu.UI
     {
         readonly Label production;
         readonly Label bonus;
+        readonly Label cible;
+        readonly Label global;
         readonly BoutonDAchat grandir;
 
         public Heros(VisualElement racine, Action surCroissance)
@@ -26,12 +28,16 @@ namespace IdlePond.Jeu.UI
 
             // Le nom et la taille du héros sont dans la fiche, juste au-dessus : la carte ne
             // porte que ce qu'il capte et de quoi grandir.
+            cible = Elements.Texte("doux sm heros-cible", "", "heros-cible");
+            racine.Add(cible);
             var milieu = Elements.Conteneur("rangee wrap");
             production = Elements.Texte("chiffre mana base");
             bonus = Elements.Texte("chiffre tu sm heros-bonus");
             milieu.Add(production);
             milieu.Add(bonus);
             racine.Add(milieu);
+            global = Elements.Texte("chiffre tu sm heros-global", "", "heros-global");
+            racine.Add(global);
 
             grandir = new BoutonDAchat("bouton-souffle", E.GRANDIR, surCroissance);
             racine.Add(grandir.Racine);
@@ -47,6 +53,12 @@ namespace IdlePond.Jeu.UI
             var grandi = etat with { Cycle = etat.Cycle with { NiveauDuHeros = niveauDuHeros + 1 } };
             var ajout = Economie.ValeurDuToucher(grandi).Sub(Economie.ValeurDuToucher(etat));
             Elements.Poser(production, Format.Remplir(E.PAR_TOUCHER_AU_PROCHAIN, Format.Montant(ajout)));
+            Elements.Poser(cible, Format.Remplir(E.GRANDIR_VERS, niveauDuHeros, niveauDuHeros + 1));
+            // Le niveau multiplie toute la production (`MultiplicateurDuHeros`) : ce qu'il ajoute
+            // à la mare entière, par le même calcul que la barre. Rien tant que rien ne produit.
+            var enPlus = Economie.ProductionTotaleParSeconde(grandi).Sub(Economie.ProductionTotaleParSeconde(etat));
+            Elements.Montrer(global, enPlus.Gt(0));
+            if (enPlus.Gt(0)) Elements.Poser(global, Format.Remplir(E.GRANDIR_EFFET_GLOBAL, Format.Montant(enPlus)));
             Elements.Montrer(bonus, pourcentage > 0);
             if (pourcentage > 0) Elements.Poser(bonus, Format.Remplir(E.BONUS_DU_HEROS, pourcentage));
             Elements.Poser(grandir.Cout, Format.Cout(prix));
