@@ -69,7 +69,10 @@ namespace IdlePond.TestsDeJeu
                 yield return null;
                 yield return null;
                 Assert.That(Ouvert(arbre.Q("tiroir")), Is.True, nom);
-                Assert.That(Ouvert(arbre.Q("voile-du-tiroir")), Is.True, nom);
+                // Ticket #26 : les panneaux de jeu laissent la mare jouable, sans voile.
+                Assert.That(Ouvert(arbre.Q("voile-du-tiroir")), Is.EqualTo(RacineDeLInterface.AvecVoile(quel)), nom);
+                Assert.That(arbre.Q("voile-du-tiroir").pickingMode == PickingMode.Position, Is.EqualTo(RacineDeLInterface.AvecVoile(quel)), nom);
+                Assert.That(arbre.Q("centre").ClassListContains(RacineDeLInterface.CLASSE_TIROIR_OUVERT), Is.True, nom);
                 Assert.That(arbre.Q<Label>("tiroir-titre").text, Is.Not.Empty, nom + " a un titre");
                 Assert.That(arbre.Q<Label>("tiroir-sous-titre").text, Is.Not.Empty, nom + " a un sous-titre");
                 foreach (var (autre, autreNom) in TIROIRS)
@@ -83,6 +86,22 @@ namespace IdlePond.TestsDeJeu
             yield return new WaitForSecondsRealtime(0.5f);
             Assert.That(Visible(arbre.Q("tiroir")), Is.False);
             Assert.That(Visible(arbre.Q("voile-du-tiroir")), Is.False);
+        }
+
+        [UnityTest, Description("ticket #26 : Espèces ouvert, toucher l'eau qui reste récolte et laisse le panneau ouvert")]
+        public IEnumerator La_mare_reste_jouable_pendant_un_panneau()
+        {
+            racine.Ouvrir(Tiroir.Especes);
+            yield return null;
+            yield return null;
+            var eau = arbre.Q("toucher");
+            var b = eau.worldBound;
+            Assert.That(b.height, Is.GreaterThan(0f), "il reste de l'eau à toucher");
+            var partie = ServicesDePartie.Partie;
+            var mana = partie.Etat.Cycle.ManaCourant;
+            yield return Doigt.ToucherEn(eau, new Vector2(b.center.x, b.y + b.height * 0.5f));
+            Assert.That(partie.Etat.Cycle.ManaCourant.Gt(mana), Is.True, "le toucher récolte");
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "sans fermer le panneau");
         }
 
         [UnityTest]

@@ -31,6 +31,8 @@ namespace IdlePond.Jeu.UI
         VisualElement racine;
         VisualElement voile;
         VisualElement tiroir;
+        /// La mare : tiroir ouvert, elle se range à côté de lui (ticket #26) au lieu de passer dessous.
+        VisualElement centre;
         ScrollView defilement;
         Label titreDuTiroir;
         Label sousTitreDuTiroir;
@@ -177,6 +179,7 @@ namespace IdlePond.Jeu.UI
             ConfigurerLeDefilement(defilement);
             voile = racine.Q<VisualElement>("voile-du-tiroir");
             tiroir = racine.Q<VisualElement>("tiroir");
+            centre = racine.Q<VisualElement>("centre");
             contenus.Clear();
             contenus[Tiroir.Toi] = racine.Q<VisualElement>("tiroir-toi");
             contenus[Tiroir.Especes] = racine.Q<VisualElement>("tiroir-especes");
@@ -646,8 +649,11 @@ namespace IdlePond.Jeu.UI
         const long DUREE_DU_TIROIR_MS = 260;
 
         /// <summary>
-        /// Un seul tiroir à la fois. Fermé, la mare est entière ; ouvert, elle reste visible
-        /// derrière le voile. Changer de tiroir remet le défilement en haut : on ouvre un
+        /// Un seul tiroir à la fois. Fermé, la mare est entière ; ouvert, elle reste vivante et
+        /// jouable à côté de lui (ticket #26) : pas de voile, la scène se cadre dans l'eau qui
+        /// reste (au-dessus du volet en portrait, à gauche de la colonne en paysage), et un toucher
+        /// sur l'eau récolte sans fermer le panneau. Seuls les réglages, un geste de la pause,
+        /// gardent le voile. Changer de tiroir remet le défilement en haut : on ouvre un
         /// panneau par son titre, pas au milieu de la liste du précédent.
         ///
         /// Le tiroir glisse : la classe `ouvert` porte la position, le .uss la transition. Il
@@ -680,18 +686,22 @@ namespace IdlePond.Jeu.UI
                 Elements.Poser(sousTitreDuTiroir, sousTitre);
                 foreach (var paire in contenus) Elements.Montrer(paire.Value, paire.Key == actif);
                 defilement.scrollOffset = Vector2.zero;
-                Elements.Montrer(voile, true);
+                var voilee = AvecVoile(actif);
+                Elements.Montrer(voile, voilee);
+                if (!voilee) voile.RemoveFromClassList("ouvert");
                 Elements.Montrer(tiroir, true);
-                voile.pickingMode = PickingMode.Position;
+                voile.pickingMode = voilee ? PickingMode.Position : PickingMode.Ignore;
+                centre?.AddToClassList(CLASSE_TIROIR_OUVERT);
                 tiroir.schedule.Execute(() =>
                 {
                     if (dock.Actif == Tiroir.Aucun) return;
                     tiroir.AddToClassList("ouvert");
-                    voile.AddToClassList("ouvert");
+                    if (AvecVoile(dock.Actif)) voile.AddToClassList("ouvert");
                 });
                 return;
             }
 
+            centre?.RemoveFromClassList(CLASSE_TIROIR_OUVERT);
             var etaitOuvert = tiroir.ClassListContains("ouvert");
             tiroir.RemoveFromClassList("ouvert");
             voile.RemoveFromClassList("ouvert");
@@ -709,6 +719,12 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(tiroir, false);
             }).StartingIn(reglages != null && reglages.Courants.MouvementReduit ? 0 : DUREE_DU_TIROIR_MS);
         }
+
+        public const string CLASSE_TIROIR_OUVERT = "tiroir-ouvert";
+
+        /// Ticket #26 : les panneaux de jeu laissent la mare jouable ; seuls les réglages (un
+        /// geste de la pause) la voilent.
+        public static bool AvecVoile(Tiroir tiroir) => tiroir == Tiroir.Reglages;
 
         static (string Titre, string SousTitre) TitresDu(Tiroir tiroir)
         {

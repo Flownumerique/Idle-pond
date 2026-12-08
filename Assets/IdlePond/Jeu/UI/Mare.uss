@@ -438,7 +438,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 78%;
+    height: 58%;
     background-color: var(--couleur-fond);
     border-top-width: 2px;
     border-top-color: var(--couleur-bord);
@@ -453,6 +453,35 @@
 
 .tiroir.ouvert {
     translate: 0 0;
+}
+
+/* Ticket #26 : tiroir ouvert, la mare se range à côté de lui, sans voile. La scène et la
+   couche du toucher se reduisent a l eau qui reste : la camera s y recadre (SceneDeLaMare
+   mesure #scene), l alevin reste en vue et un toucher sur l eau recolte. En portrait, un
+   volet de 58 % laisse le haut de la mare ; en paysage, une colonne a droite. */
+.centre.tiroir-ouvert > .scene,
+.centre.tiroir-ouvert > .toucher {
+    bottom: 58%;
+}
+
+.paysage .centre.tiroir-ouvert > .scene,
+.paysage .centre.tiroir-ouvert > .toucher {
+    bottom: 0;
+    right: 46%;
+}
+
+/* Ce qui est pose sur la mare et que le volet couvrirait : on le retire le temps du panneau. */
+.centre.tiroir-ouvert > .visite,
+.centre.tiroir-ouvert > .creuser,
+.centre.tiroir-ouvert > .pierre {
+    visibility: hidden;
+}
+
+/* En paysage, Creuser et la visite restent sur l eau, a gauche de la colonne. */
+.paysage .centre.tiroir-ouvert > .creuser,
+.paysage .centre.tiroir-ouvert > .visite {
+    visibility: visible;
+    right: 48%;
 }
 
 /* En paysage, le tiroir s'ouvre à droite, sur toute la hauteur de la mare. */
