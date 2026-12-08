@@ -1,6 +1,6 @@
 # Sources artistiques — apport de l'auteur, 8 décembre 2026
 
-10 fichiers Aseprite originaux, conservés octet pour octet (SHA Git comparés aux fichiers reçus), noms de destination normalisés en ASCII pour faciliter l'outillage. Un frame par fichier, calques originaux conservés. Ressources de conception **hors Assets Unity**, pas des sprites de production, pas de changement du noyau ou du Codex. L'origine/licence n'a pas été documentée dans les fichiers fournis : confirmer les droits d'exploitation avant diffusion dans un build commercial. Voir [revue Espèces](../../UI-UX-V2-ESPECES.md), [Codex](../../CODEX.md), [Bible du monde](../../BIBLE-DU-MONDE.md) et [gabarits](../gabarits.md).
+10 fichiers Aseprite originaux, conservés octet pour octet (SHA Git comparés aux fichiers reçus), noms de destination normalisés en ASCII pour faciliter l'outillage. Un frame par fichier, calques originaux conservés. Ressources de conception **hors Assets Unity**, pas des sprites de production, pas de changement du noyau ou du Codex. L'origine/licence n'a pas été documentée dans les fichiers fournis : confirmer les droits d'exploitation avant diffusion dans un build commercial. Voir [revue Espèces](../../../UI-UX-V2-ESPECES.md), [Codex](../../../CODEX.md), [Bible du monde](../../../BIBLE-DU-MONDE.md) et [gabarits](../../gabarits.md).
 
 ## Inventaire vérifié
 
