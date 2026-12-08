@@ -37,6 +37,9 @@ if [ $ENVOYER -eq 1 ]; then
 fi
 
 COMMIT="$(git -C "$RACINE" rev-parse --short HEAD)"
+# Ticket #48 : le constructeur écrit ce SHA dans le build et dans Build/webgl/version.json.
+IDLEPOND_COMMIT="$(git -C "$RACINE" rev-parse HEAD)"
+export IDLEPOND_COMMIT
 
 # Le lien Vercel survit au build, qui repart d'un dossier vide.
 LIEN=""
@@ -59,6 +62,15 @@ bash "$RACINE/outils/unity.sh" build webgl || {
   exit 1
 }
 [ -f "$SORTIE/index.html" ] || { echo "Pas d'index.html dans Build/webgl/" >&2; exit 1; }
+# Le build doit dire le commit qu'on vient de construire, sinon on ne publie pas.
+[ -f "$SORTIE/version.json" ] || { echo "Pas de version.json dans Build/webgl/" >&2; exit 1; }
+grep -q "\"commit\": *\"$IDLEPOND_COMMIT\"" "$SORTIE/version.json" || {
+  echo "version.json ne porte pas le commit $IDLEPOND_COMMIT :" >&2
+  cat "$SORTIE/version.json" >&2
+  exit 1
+}
+echo "== Identité du build :"
+cat "$SORTIE/version.json"
 remettre_le_lien
 
 [ $ENVOYER -eq 0 ] && { echo "== Build prêt dans Build/webgl/ (non envoyé)"; exit 0; }

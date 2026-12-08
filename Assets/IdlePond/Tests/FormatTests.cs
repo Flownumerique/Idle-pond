@@ -21,10 +21,10 @@ namespace IdlePond.Tests
         {
             Format.Notation = Notation.Scientifique;
             Assert.That(Format.Montant(new Decimal(999)), Is.EqualTo("999"));
-            Assert.That(Format.Montant(new Decimal(1000)), Is.EqualTo("1.00e+3"));
-            Assert.That(Format.Montant(new Decimal(12345)), Is.EqualTo("1.23e+4"));
-            Assert.That(Format.Montant(new Decimal(1.5e6)), Is.EqualTo("1.50e+6"));
-            Assert.That(Format.Cout(new Decimal(1.5e6)), Is.EqualTo("1.50e+6"));
+            Assert.That(Format.Montant(new Decimal(1000)), Is.EqualTo("1,00e+3"));
+            Assert.That(Format.Montant(new Decimal(12345)), Is.EqualTo("1,23e+4"));
+            Assert.That(Format.Montant(new Decimal(1.5e6)), Is.EqualTo("1,50e+6"));
+            Assert.That(Format.Cout(new Decimal(1.5e6)), Is.EqualTo("1,50e+6"));
         }
 
         [Test, Description("en notation ingénieur, l'exposant est un multiple de 3, trois chiffres significatifs")]
@@ -32,18 +32,18 @@ namespace IdlePond.Tests
         {
             Format.Notation = Notation.Ingenieur;
             Assert.That(Format.Montant(new Decimal(999)), Is.EqualTo("999"));
-            Assert.That(Format.Montant(new Decimal(12345)), Is.EqualTo("12.3e+3"));
-            Assert.That(Format.Montant(new Decimal(1.25e6)), Is.EqualTo("1.25e+6"));
-            Assert.That(Format.Montant(new Decimal(1.25e7)), Is.EqualTo("12.5e+6"));
+            Assert.That(Format.Montant(new Decimal(12345)), Is.EqualTo("12,3e+3"));
+            Assert.That(Format.Montant(new Decimal(1.25e6)), Is.EqualTo("1,25e+6"));
+            Assert.That(Format.Montant(new Decimal(1.25e7)), Is.EqualTo("12,5e+6"));
             Assert.That(Format.Montant(new Decimal(1.25e8)), Is.EqualTo("125e+6"));
-            Assert.That(Format.Montant(Decimal.Pow10(400)), Is.EqualTo("10.0e+399"));
+            Assert.That(Format.Montant(Decimal.Pow10(400)), Is.EqualTo("10,0e+399"));
         }
 
         [Test, Description("en notation ingénieur, la retenue de l'arrondi passe au multiple de 3 suivant")]
         public void La_retenue_en_notation_ingenieur()
         {
             Format.Notation = Notation.Ingenieur;
-            Assert.That(Format.Montant(new Decimal(9.996e8)), Is.EqualTo("1.00e+9"));
+            Assert.That(Format.Montant(new Decimal(9.996e8)), Is.EqualTo("1,00e+9"));
             Assert.That(Format.Montant(new Decimal(99.96e3)), Is.EqualTo("100e+3"));
         }
 
@@ -54,13 +54,13 @@ namespace IdlePond.Tests
             {
                 (0.0, "0"),
                 (5.0, "5"),
-                (5.43, "5.4"),
+                (5.43, "5,4"),
                 (12.7, "12"),
                 (999.0, "999"),
-                (1000.0, "1.00 k"),
-                (12345.0, "12.3 k"),
-                (1.5e6, "1.50 M"),
-                (2.5e9, "2.50 G"),
+                (1000.0, "1,00 k"),
+                (12345.0, "12,3 k"),
+                (1.5e6, "1,50 M"),
+                (2.5e9, "2,50 G"),
             })
                 Assert.That(Format.Montant(new Decimal(v)), Is.EqualTo(attendu), $"{v}");
         }
@@ -68,10 +68,10 @@ namespace IdlePond.Tests
         [Test, Description("au-delà du dernier suffixe, un montant passe en écriture exponentielle")]
         public void Au_dela_du_dernier_suffixe_un_montant_passe_en_exponentielle()
         {
-            Assert.That(Format.Montant(Decimal.Pow10(21)), Is.EqualTo("1.00e+21"));
-            Assert.That(Format.Montant(Decimal.Pow10(400)), Is.EqualTo("1.00e+400"));
+            Assert.That(Format.Montant(Decimal.Pow10(21)), Is.EqualTo("1,00e+21"));
+            Assert.That(Format.Montant(Decimal.Pow10(400)), Is.EqualTo("1,00e+400"));
             // 9,996e400 s'arrondit à 10,00 : la retenue passe dans l'exposant.
-            Assert.That(Format.Montant(new Decimal(9.996).Mul(Decimal.Pow10(400))), Is.EqualTo("1.00e+401"));
+            Assert.That(Format.Montant(new Decimal(9.996).Mul(Decimal.Pow10(400))), Is.EqualTo("1,00e+401"));
         }
 
         [Test, Description("un coût s'arrondit vers le haut : jamais un bouton grisé sans raison visible")]
@@ -81,9 +81,9 @@ namespace IdlePond.Tests
             {
                 (58.8, "59"),
                 (58.0, "58"),
-                (5.04, "5.0"),
+                (5.04, "5,0"),
                 (999.1, "1000"),
-                (1500.0, "1.50 k"),
+                (1500.0, "1,50 k"),
             })
                 Assert.That(Format.Cout(new Decimal(v)), Is.EqualTo(attendu), $"{v}");
         }
@@ -98,8 +98,8 @@ namespace IdlePond.Tests
                 (89.4, "89 s"),
                 (90.0, "2 min"),
                 (3600.0, "60 min"),
-                (5400.0, "1.5 h"),
-                (43200.0, "12.0 h"),
+                (5400.0, "1,5 h"),
+                (43200.0, "12,0 h"),
                 (86400.0, "1 j"),
                 (-1.0, "—"),
                 (double.NaN, "—"),
@@ -146,7 +146,7 @@ namespace IdlePond.Tests
         [Test, Description("l'envol d'un toucher : mare pleine la place faite, sinon le mana ; jamais un zéro affiché")]
         public void L_envol_d_un_toucher_ne_dit_jamais_zero()
         {
-            Assert.That(CoucheDuToucher.TexteDeLEnvol(new GainDuToucher(new Decimal(0.1), new Decimal(10), plein: false)), Is.EqualTo("+0.1"));
+            Assert.That(CoucheDuToucher.TexteDeLEnvol(new GainDuToucher(new Decimal(0.1), new Decimal(10), plein: false)), Is.EqualTo("+0,1"));
             Assert.That(CoucheDuToucher.TexteDeLEnvol(new GainDuToucher(new Decimal(0.1), new Decimal(10), plein: true)), Is.EqualTo("+10 à porter"));
             // Acquis presque saturé : la place faite s'écrirait « 0.0 ».
             Assert.That(CoucheDuToucher.TexteDeLEnvol(new GainDuToucher(new Decimal(0.001), new Decimal(0.001), plein: true)), Is.Null);
@@ -157,9 +157,9 @@ namespace IdlePond.Tests
         [Test, Description("des secondes courtes, deux décimales au plus")]
         public void Des_secondes_courtes()
         {
-            Assert.That(Format.Secondes(0.25), Is.EqualTo("0.25"));
-            Assert.That(Format.Secondes(0.5), Is.EqualTo("0.5"));
-            Assert.That(Format.Secondes(0.325), Is.EqualTo("0.33"));
+            Assert.That(Format.Secondes(0.25), Is.EqualTo("0,25"));
+            Assert.That(Format.Secondes(0.5), Is.EqualTo("0,5"));
+            Assert.That(Format.Secondes(0.325), Is.EqualTo("0,33"));
         }
 
         [Test, Description("une carte d'espèce dit son niveau")]
@@ -182,7 +182,7 @@ namespace IdlePond.Tests
             // `paliersOuverts` compte les creux ; la profondeur est celle du dernier.
             Assert.That(Format.SourceDuTerme(new SourceDeTerme(QuoiSource.Profondeur, 1)), Is.EqualTo("à fleur d’eau"));
             Assert.That(Format.SourceDuTerme(new SourceDeTerme(QuoiSource.Densite, 0)), Is.EqualTo("eau neutre"));
-            Assert.That(Format.SourceDuTerme(new SourceDeTerme(QuoiSource.Densite, 1.26)), Is.EqualTo("eau à 1.3 de densité"));
+            Assert.That(Format.SourceDuTerme(new SourceDeTerme(QuoiSource.Densite, 1.26)), Is.EqualTo("eau à 1,3 de densité"));
             Assert.That(Format.SourceDuTerme(new SourceDeTerme(QuoiSource.Heros, 1)), Is.EqualTo("toi, qui captes seul"));
             Assert.That(Format.SourceDuTerme(new SourceDeTerme(QuoiSource.Heros, 4)), Is.EqualTo("toi, grandi 3 fois"));
             Assert.That(Format.SourceDuTerme(new SourceDeTerme(QuoiSource.AmeliorationDeRenaissance, 0)), Is.EqualTo("aucune amélioration"));
@@ -207,15 +207,20 @@ namespace IdlePond.Tests
             Assert.That(Format.LibelleDuHeros(5), Is.EqualTo("grandi 4 fois"));
         }
 
-        [Test, Description("le séparateur décimal ne dépend pas de la culture de la machine")]
+        [Test, Description("ticket #55 : la virgule décimale, quelle que soit la culture de la machine")]
         public void Le_separateur_decimal_ne_depend_pas_de_la_culture()
         {
             var avant = System.Threading.Thread.CurrentThread.CurrentCulture;
             try
             {
-                System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo("fr-FR");
-                Assert.That(Format.Montant(new Decimal(5.43)), Is.EqualTo("5.4"));
-                Assert.That(Format.Terme(1.5), Is.EqualTo("1.500"));
+                foreach (var culture in new[] { "fr-FR", "en-US" })
+                {
+                    System.Threading.Thread.CurrentThread.CurrentCulture = new System.Globalization.CultureInfo(culture);
+                    Assert.That(Format.Montant(new Decimal(5.43)), Is.EqualTo("5,4"), culture);
+                    Assert.That(Format.Terme(1.5), Is.EqualTo("1,500"), culture);
+                    Assert.That(Format.Montant(new Decimal(1.25e6)), Is.EqualTo("1,25 M"), culture);
+                    Assert.That(Format.Remplir("{0}", 0.5), Is.EqualTo("0,5"), culture);
+                }
             }
             finally { System.Threading.Thread.CurrentThread.CurrentCulture = avant; }
         }

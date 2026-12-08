@@ -187,5 +187,38 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("debloquer-lieux")), Is.True);
             Assert.That(Visible(arbre.Q("debloquer-vues")), Is.True);
         }
+
+        [UnityTest, Description("ticket #40 : l'objectif ouvre son panneau, se replie en pastille et se rouvre")]
+        public IEnumerator L_objectif_ouvre_son_panneau_et_se_replie()
+        {
+            var partie = ServicesDePartie.Partie;
+            var e = Reducteur.EtatInitial(1);
+            // Deux creux, aucun banc : le guidage s'est tu, l'objectif dit le premier banc.
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 2 } });
+            VisualElement carte = null;
+            for (var i = 0; i < 60 && (carte == null || !Visible(carte)); i++)
+            {
+                yield return null;
+                carte = arbre.Q("objectif-carte");
+            }
+            Assert.That(Visible(carte), Is.True);
+            Assert.That(arbre.Q<Label>("objectif-texte").text, Is.EqualTo(Textes.Ecran.OBJECTIF_PREMIER_BANC));
+            var mana = partie.Etat.Cycle.ManaCourant;
+            yield return Doigt.Toucher(arbre.Q<Label>("objectif-texte"));
+            yield return null;
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "le toucher ouvre où l'on agit");
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(mana), "et ne récolte rien");
+            racine.Ouvrir(Tiroir.Aucun);
+            yield return new WaitForSecondsRealtime(0.5f);
+
+            yield return Doigt.Toucher(arbre.Q("objectif-replier"));
+            yield return null;
+            Assert.That(Visible(arbre.Q("objectif-carte")), Is.False);
+            Assert.That(Visible(arbre.Q("objectif-pastille")), Is.True);
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun), "replier n'ouvre rien");
+            yield return Doigt.Toucher(arbre.Q("objectif-pastille"));
+            yield return null;
+            Assert.That(Visible(arbre.Q("objectif-carte")), Is.True);
+        }
     }
 }

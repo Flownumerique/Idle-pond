@@ -170,8 +170,19 @@
     margin-right: 20px;
 }
 
+.barre-revenus {
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-bottom: 4px;
+}
+
 .barre-debit {
-    margin-bottom: 6px;
+    margin-bottom: 0;
+}
+
+/* Ticket #55 : le gain d un toucher, sous le debit, plus discret que lui. */
+.barre-toucher {
+    margin-top: -2px;
 }
 
 .pastille-souffle {
@@ -2216,4 +2227,211 @@
 .debloquer-toute-la-liste {
     align-self: center;
     margin-top: 24px;
+}
+
+/* ─── Ticket #40 : l objectif de la mare, sous le nom du lieu ───────────────────── */
+
+.objectif {
+    position: absolute;
+    left: 32px;
+    top: 124px;
+    max-width: 58%;
+}
+
+.objectif-carte {
+    padding: 12px 20px 14px 20px;
+    border-radius: 20px;
+    background-color: var(--abysse-75);
+}
+
+.objectif-carte.objectif-actionnable:hover {
+    background-color: var(--fond-95);
+}
+
+.objectif-tete {
+    flex-direction: row;
+    align-items: center;
+}
+
+.objectif-texte {
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+/* La croix : une cible de doigt d au moins 64 px, l icone au milieu. */
+.objectif-replier {
+    min-width: 64px;
+    min-height: 64px;
+    margin: -16px -14px -16px 4px;
+    justify-content: center;
+    align-items: center;
+}
+
+.objectif-pied {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.objectif-rail {
+    flex-grow: 1;
+    margin: 0;
+}
+
+.objectif-compte {
+    margin-left: 12px;
+}
+
+/* Complement UI/UX V2 de #40 : le prix du prochain pas. */
+.objectif-prix {
+    margin-left: 12px;
+}
+
+.objectif-pastille {
+    min-height: 64px;
+    justify-content: center;
+    padding: 0 20px;
+    border-radius: 20px;
+    background-color: var(--abysse-75);
+}
+
+/* Le bilan d absence occupe ce haut de la mare ; le volet du telephone aussi. */
+.retour-ouvert > .objectif,
+.centre.tiroir-ouvert > .objectif,
+.centre.tiroir-ouvert > .carte-des-profondeurs {
+    visibility: hidden;
+}
+
+.paysage .centre.tiroir-ouvert > .objectif {
+    visibility: visible;
+}
+
+/* ─── Ticket #41 : la carte des profondeurs, depuis la vue d ensemble ───────────── */
+
+.carte-des-profondeurs {
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    bottom: 32px;
+    width: 52%;
+    min-width: 420px;
+    padding: 18px 22px;
+    border-width: 2px;
+    border-color: var(--couleur-bord);
+    border-radius: 24px;
+    background-color: var(--fond-95);
+}
+
+.carte-des-profondeurs-tete {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.carte-des-profondeurs-fermer {
+    min-width: 64px;
+    min-height: 64px;
+    justify-content: center;
+    align-items: center;
+}
+
+.carte-des-profondeurs-liste {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-top: 8px;
+}
+
+/* Une ligne par creux : au moins 64 px de haut, une cible de doigt. */
+.carte-ligne {
+    min-height: 64px;
+    justify-content: center;
+    padding: 6px 12px;
+    border-left-width: 4px;
+    border-left-color: var(--couleur-bord);
+}
+
+.carte-ligne.carte-observee {
+    border-left-color: var(--couleur-mana);
+    background-color: var(--abysse-75);
+}
+
+.carte-lieu {
+    margin-top: 10px;
+}
+
+.carte-ligne-corps {
+    flex-direction: row;
+    align-items: center;
+}
+
+.carte-profondeur {
+    min-width: 130px;
+}
+
+.carte-faune {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.carte-marque {
+    color: var(--couleur-mana);
+}
+
+.carte-au-fond {
+    align-self: center;
+    margin-top: 10px;
+}
+
+/* ─── Ticket #56 : pourquoi un achat attend, sous son bouton, sans survol ──────── */
+
+.raison-d-achat {
+    margin-top: 4px;
+    white-space: normal;
+}
+
+/* Attendre n'y mène pas (contenance, rien ne produit) : la ligne se lit comme une alerte
+   douce, avec son texte — jamais la couleur seule. */
+.raison-d-achat.raison-bloquante {
+    color: var(--couleur-souffle-doux);
+}
+
+/* Ticket #58 : l oeuf en deux pages, et les ameliorations rangees par ce qu elles touchent. */
+.pages-de-l-oeuf {
+    margin-bottom: 8px;
+}
+
+.groupe-d-ameliorations {
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.apercu-d-amelioration {
+    margin-top: 2px;
+}
+
+/* Ticket #35 : filtres de la liste, lieux repliables. */
+.filtres-especes {
+    margin-bottom: 8px;
+}
+
+.entete-de-lieu.replie {
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.aucune-disponible {
+    margin: 16px 0;
+}
+
+/* Tickets #41, #32 : la maitrise et les bonus de chaque lieu, sur la carte. */
+.carte-etat-du-lieu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.carte-maitrise,
+.carte-bonus {
+    margin-right: 12px;
 }

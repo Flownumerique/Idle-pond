@@ -48,3 +48,7 @@ dist-ssr
 
 # Python
 __pycache__/
+
+# Ticket #48 : l identite du build, generee par le constructeur, jamais versionnee
+/Assets/IdlePond/Jeu/Resources/identite-du-build.json
+/Assets/IdlePond/Jeu/Resources/identite-du-build.json.meta

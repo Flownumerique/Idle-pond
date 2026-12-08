@@ -10,6 +10,9 @@ using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
 {
+    /// Ce que la liste des espèces montre (ticket #35).
+    public enum FiltreDEspeces { Toutes, LieuActuel, Disponibles }
+
     /// <summary>
     /// Le tiroir « Espèces » : ceux qui vivent ici, lieu par lieu (maquette du 2026-10-07,
     /// révision 2).
@@ -70,6 +73,13 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement puceAuSeuil;
         readonly VisualElement facon;
         readonly VisualElement plusLoin;
+        readonly VisualElement filtres;
+        readonly Dictionary<FiltreDEspeces, VisualElement> pucesDeFiltre = new Dictionary<FiltreDEspeces, VisualElement>();
+        readonly Label aucune;
+        /// Les lieux repliés d'un toucher sur leur en-tête (ticket #35) : le temps de la séance.
+        readonly HashSet<string> lieuxReplies = new HashSet<string>();
+
+        public FiltreDEspeces Filtre { get; private set; } = FiltreDEspeces.Toutes;
 
         /// Comment « Monter » achète : un cran, ou un lot jusqu'au prochain seuil. Un choix
         /// d'écran, gardé le temps de la séance — il ne change aucune règle.
@@ -120,11 +130,28 @@ namespace IdlePond.Jeu.UI
             racine.Add(facon);
             ChoisirLaFacon(false);
 
+            // Ticket #35 : toutes, celles du lieu où l'on est, celles qu'on peut payer.
+            filtres = Elements.Conteneur("filtres filtres-especes", "filtres-especes");
+            PuceDeFiltre(FiltreDEspeces.Toutes, E.FILTRE_TOUTES, "filtre-toutes");
+            PuceDeFiltre(FiltreDEspeces.LieuActuel, E.FILTRE_LIEU_ACTUEL, "filtre-lieu-actuel");
+            PuceDeFiltre(FiltreDEspeces.Disponibles, E.FILTRE_DISPONIBLES, "filtre-disponibles");
+            racine.Add(filtres);
+            Filtrer(FiltreDEspeces.Toutes);
+            aucune = Elements.Texte("doux sm aucune-disponible", E.AUCUNE_DISPONIBLE, "aucune-disponible");
+            Elements.Montrer(aucune, false);
+            racine.Add(aucune);
+
             // Un groupe par lieu que le jeu livre. Seuls les lieux atteints, et le premier
             // qu'on n'atteint pas encore, se montrent ; au-delà de ce qui est livré, « ??? ».
             foreach (var lieu in Assises.Toutes.Where(a => a.IndexPremierPalier < Assises.PALIERS_LIVRES))
             {
                 var groupe = EnTeteDeLieu(lieu);
+                var id = lieu.Id;
+                groupe.Tete.AddManipulator(new Clickable(() =>
+                {
+                    if (!lieuxReplies.Remove(id)) lieuxReplies.Add(id);
+                    if (dernier != null) Rafraichir(dernier);
+                }));
                 racine.Add(groupe.Tete);
                 foreach (var espece in Especes.DeLAssise(lieu.Id)) Creer(espece, groupe);
                 racine.Add(groupe.Liste);
@@ -149,6 +176,48 @@ namespace IdlePond.Jeu.UI
                 if (dernier != null) Rafraichir(dernier);
             }));
             return puce;
+        }
+
+        void PuceDeFiltre(FiltreDEspeces filtre, string libelle, string nom)
+        {
+            var puce = Elements.Conteneur("filtre", nom);
+            puce.Add(Elements.Texte("sm", libelle));
+            puce.AddManipulator(new Clickable(() =>
+            {
+                Filtrer(filtre);
+                if (dernier != null) Rafraichir(dernier);
+            }));
+            filtres.Add(puce);
+            pucesDeFiltre[filtre] = puce;
+        }
+
+        public void Filtrer(FiltreDEspeces filtre)
+        {
+            Filtre = filtre;
+            foreach (var paire in pucesDeFiltre) Elements.Marquer(paire.Value, "actif", paire.Key == filtre);
+        }
+
+        /// <summary>
+        /// Une espèce passe-t-elle le filtre (ticket #35) ? Le lieu actuel est celui du fond
+        /// ouvert ; « disponible », une espèce atteinte dont le prochain achat — l'accueillir,
+        /// ou un niveau — est payable à l'instant (`Disponibilites`). Le filtre ne révèle rien :
+        /// les règles de visibilité de la liste s'appliquent en plus.
+        /// </summary>
+        public static bool Retenue(FiltreDEspeces filtre, EtatJeu etat, Espece espece)
+        {
+            switch (filtre)
+            {
+                case FiltreDEspeces.LieuActuel:
+                    var fond = Math.Max(0, etat.Cycle.PaliersOuverts - 1);
+                    return Assises.DuPalier(espece.Palier).Id == Assises.DuPalier(fond).Id;
+                case FiltreDEspeces.Disponibles:
+                    if (espece.Palier >= etat.Cycle.PaliersOuverts) return false;
+                    var niveau = NiveauDe(etat, espece.Id);
+                    var cout = niveau == 0 ? Economie.CoutDeDeblocage(etat, espece) : Economie.CoutDeNiveau(etat, espece, niveau);
+                    return Disponibilites.EnMana(etat, cout).Payable;
+                default:
+                    return true;
+            }
         }
 
         void ChoisirLaFacon(bool lot)
@@ -180,21 +249,24 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             dernier = etat;
-            var mana = etat.Cycle.ManaCourant;
-            var limite = Economie.Contenance(etat);
 
             // Ticket #35 : la façon d'améliorer ne sert qu'une fois une espèce accueillie ; des
             // espèces encore hors d'atteinte, une seule se montre, l'indice de la prochaine
             // rencontre. Le catalogue complet reste dans la Bibliothèque.
-            Elements.Montrer(facon, cartes.Any(c => NiveauDe(etat, c.Espece.Id) > 0));
+            var accueillie = cartes.Any(c => NiveauDe(etat, c.Espece.Id) > 0);
+            Elements.Montrer(facon, accueillie);
+            // Les filtres servent dès qu'il y a de quoi trier : une tribu accueillie.
+            Elements.Montrer(filtres, accueillie);
+            if (!accueillie && Filtre != FiltreDEspeces.Toutes) Filtrer(FiltreDEspeces.Toutes);
             var prochaine = ProchaineRencontre(etat);
+            var retenues = new HashSet<Carte>(cartes.Where(c => Retenue(Filtre, etat, c.Espece)));
 
             foreach (var carte in cartes)
             {
                 var espece = carte.Espece;
                 var atteinte = espece.Palier < etat.Cycle.PaliersOuverts;
                 var niveau = NiveauDe(etat, espece.Id);
-                Elements.Montrer(carte.Racine, atteinte || ReferenceEquals(carte, prochaine));
+                Elements.Montrer(carte.Racine, (atteinte || ReferenceEquals(carte, prochaine)) && retenues.Contains(carte));
 
                 Elements.Marquer(carte.Racine, "verrouillee", !atteinte);
                 // Inatteinte, sa vignette est grise (celle du .uss) : sa couleur la trahirait.
@@ -203,7 +275,7 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(carte.Detail, atteinte && niveau > 0);
                 PoserLePortrait(carte, atteinte && niveau > 0 ? portraitDe?.Invoke(espece.Id) : null);
                 Elements.Montrer(carte.Indice, !(atteinte && niveau > 0));
-                Elements.Marquer(carte.Racine, "avec-expedition", carte.Expedition.Rafraichir(etat, atteinte && niveau > 0));
+                Elements.Marquer(carte.Racine, "avec-expedition", carte.Expedition.Rafraichir(etat, atteinte && niveau > 0 && retenues.Contains(carte)));
                 if (!atteinte)
                 {
                     Elements.Poser(carte.Nom, E.INCONNU);
@@ -241,13 +313,14 @@ namespace IdlePond.Jeu.UI
                 }
                 Elements.Poser(carte.Achat.Libelle, libelle);
                 Elements.Poser(carte.Achat.Cout, Format.Cout(cout));
-                carte.Achat.Progresser(mana, cout);
-                carte.Achat.Regler(mana.Gte(cout) && cout.Lte(limite));
+                // Ticket #56 : payable, ou pourquoi pas — manque et attente, contenance.
+                carte.Achat.Expliquer(Disponibilites.EnMana(etat, cout));
                 Apercevoir(carte, etat);
             }
 
             Assise precedent = null;
             var toutAtteint = true;
+            var unLieuVisible = false;
             foreach (var groupe in groupes)
             {
                 var lieu = groupe.Lieu;
@@ -256,8 +329,14 @@ namespace IdlePond.Jeu.UI
                 // Un lieu qu'on n'atteint pas reste replié, sauf s'il garde la prochaine
                 // rencontre (ticket #35) : alors son en-tête la situe, verrouillé.
                 var visible = atteint || (prochaine != null && groupe.Cartes.Contains(prochaine));
+                // Filtrée, la liste ne garde que les lieux où une carte reste à voir.
+                if (Filtre != FiltreDEspeces.Toutes)
+                    visible &= groupe.Cartes.Any(c => retenues.Contains(c) && (c.Espece.Palier < etat.Cycle.PaliersOuverts || ReferenceEquals(c, prochaine)));
+                if (visible) unLieuVisible = true;
+                var replie = lieuxReplies.Contains(lieu.Id);
                 Elements.Montrer(groupe.Tete, visible);
-                Elements.Montrer(groupe.Liste, visible);
+                Elements.Montrer(groupe.Liste, visible && !replie);
+                Elements.Marquer(groupe.Tete, "replie", replie);
                 Elements.Marquer(groupe.Tete, "verrouillee", !atteint);
                 Elements.Montrer(groupe.Ouvert, atteint);
                 Elements.Montrer(groupe.Ferme, !atteint);
@@ -274,7 +353,8 @@ namespace IdlePond.Jeu.UI
                 precedent = lieu;
             }
             // « ??? » au-delà de ce qui est livré : seulement quand tout le reste est atteint.
-            if (plusLoin != null) Elements.Montrer(plusLoin, toutAtteint);
+            if (plusLoin != null) Elements.Montrer(plusLoin, toutAtteint && Filtre == FiltreDEspeces.Toutes);
+            Elements.Montrer(aucune, !unLieuVisible && Filtre != FiltreDEspeces.Toutes);
         }
 
         /// La prochaine rencontre (ticket #35) : la carte de l'espèce la moins profonde qu'on
@@ -303,7 +383,7 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(carte.Apercu, apercu != null && !confirme);
             if (apercu == null) return;
             var texte = Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.ProductionsDeLApercu(apercu));
-            if (apercu.Manque.Gt(0)) texte = Format.Remplir(E.APERCU, texte, Format.Remplir(E.APERCU_MANQUE, Format.Cout(apercu.Manque)));
+            // Ce qui manque est dit sous le bouton, avec l'attente (ticket #56) : pas deux fois.
             Elements.Poser(carte.Apercu, texte);
         }
 
@@ -394,6 +474,7 @@ namespace IdlePond.Jeu.UI
                 Confirmer(carte, avant, dernier);
             });
             carte.Racine.Add(carte.Achat.Racine);
+            carte.Achat.PoserLaRaisonDans(infos);
             groupe.Liste.Add(carte.Racine);
 
             carte.Expedition = new Expedition(espece, (tribu, lieu) => surExpedition(tribu, lieu));

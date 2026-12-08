@@ -1,0 +1,120 @@
+// Ticket #49 : le gabarit WebGL (Assets/WebGLTemplates/IdlePond/index.html) face aux pannes.
+// Lance Chromium (Playwright) sur le gabarit, rempli comme Unity le remplit, avec un faux loader.
+//
+//   node outils/test_gabarit_webgl.js
+//
+// Sans Playwright, le test se déclare sauté (code 0) : il demande `require('playwright')`.
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const http = require("http");
+
+let playwright;
+try { playwright = require("playwright"); } catch (e) {
+  console.log("SAUTÉ : Playwright n'est pas installé (npm i -D playwright).");
+  process.exit(0);
+}
+
+const RACINE = path.resolve(__dirname, "..");
+const GABARIT = fs.readFileSync(path.join(RACINE, "Assets/WebGLTemplates/IdlePond/index.html"), "utf8");
+
+/** Remplit le gabarit comme Unity : variables {{{ }}} et blocs #if. */
+function remplir(gabarit) {
+  const valeurs = {
+    PRODUCT_NAME: "IdlePond", PRODUCT_VERSION: "1.0", COMPANY_NAME: "Flownumerique",
+    DATA_FILENAME: "j.data", FRAMEWORK_FILENAME: "j.framework.js", CODE_FILENAME: "j.wasm",
+    LOADER_FILENAME: "j.loader.js",
+  };
+  return gabarit
+    .replace(/^#if [A-Z_]+\n[\s\S]*?^#endif\n/gm, "")
+    .replace(/\{\{\{ JSON\.stringify\(([A-Z_]+)\) \}\}\}/g, (_, k) => JSON.stringify(valeurs[k]))
+    .replace(/\{\{\{ ([A-Z_]+) \}\}\}/g, (_, k) => valeurs[k]);
+}
+
+const LOADERS = {
+  ok: `window.createUnityInstance = function (c, conf, p) {
+         p(0.3); return new Promise(function (r) { setTimeout(function () { p(1); r({}); }, 200); }); };`,
+  rejet: `window.createUnityInstance = function () { return Promise.reject("Error: wasm trace at 0x1234 /secret/path"); };`,
+  banniere: `window.createUnityInstance = function (c, conf) {
+               conf.showBanner("Unable to parse Build/j.framework.js.gz!", "error"); return new Promise(function () {}); };`,
+};
+
+async function servir(cas) {
+  const dossier = fs.mkdtempSync(path.join(os.tmpdir(), "gabarit-"));
+  fs.writeFileSync(path.join(dossier, "index.html"), remplir(GABARIT));
+  fs.mkdirSync(path.join(dossier, "Build"));
+  if (LOADERS[cas]) fs.writeFileSync(path.join(dossier, "Build", "j.loader.js"), LOADERS[cas]);
+  const serveur = http.createServer((req, res) => {
+    const fichier = path.join(dossier, decodeURIComponent(req.url.split("?")[0]).replace(/^\/$/, "/index.html"));
+    if (!fichier.startsWith(dossier) || !fs.existsSync(fichier)) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { "Content-Type": fichier.endsWith(".html") ? "text/html; charset=utf-8" : "application/javascript" });
+    res.end(fs.readFileSync(fichier));
+  });
+  await new Promise((r) => serveur.listen(0, "127.0.0.1", r));
+  return { url: `http://127.0.0.1:${serveur.address().port}/`, fermer: () => serveur.close() };
+}
+
+async function lire(page) {
+  return page.evaluate(() => ({
+    chargement: getComputedStyle(document.getElementById("chargement")).display,
+    erreur: document.getElementById("erreur").textContent,
+    erreurVisible: getComputedStyle(document.getElementById("erreur")).display !== "none",
+    reessayer: getComputedStyle(document.getElementById("reessayer")).display !== "none",
+  }));
+}
+
+const echecs = [];
+function verifier(nom, condition) { if (!condition) echecs.push(nom); console.log((condition ? "ok   " : "ÉCHEC ") + nom); }
+
+(async () => {
+  const navigateur = await playwright.chromium.launch();
+  try {
+    for (const cas of ["ok", "absent", "rejet", "banniere", "sansWebgl"]) {
+      const site = await servir(cas === "sansWebgl" ? "ok" : cas);
+      const page = await navigateur.newPage();
+      if (cas === "sansWebgl")
+        await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = function () { return null; }; });
+      await page.goto(site.url);
+      await page.waitForTimeout(600);
+      const l = await lire(page);
+      if (cas === "ok") {
+        verifier("chargement normal : l'écran de chargement s'efface", l.chargement === "none");
+        verifier("chargement normal : ni erreur ni Réessayer", !l.erreurVisible && !l.reessayer);
+      } else if (cas === "absent") {
+        verifier("loader introuvable : un message", l.erreurVisible && /télécharg/.test(l.erreur));
+        verifier("loader introuvable : Réessayer", l.reessayer);
+        // Réessayer recharge la page, et l'IndexedDB reste intacte.
+        await page.evaluate(() => new Promise((r) => {
+          const o = indexedDB.open("/idbfs", 1);
+          o.onupgradeneeded = () => o.result.createObjectStore("FILE_DATA");
+          o.onsuccess = () => { const t = o.result.transaction("FILE_DATA", "readwrite");
+            t.objectStore("FILE_DATA").put("partie", "save"); t.oncomplete = () => { o.result.close(); r(); }; };
+        }));
+        await Promise.all([page.waitForNavigation(), page.click("#reessayer")]);
+        await page.waitForTimeout(300);
+        const garde = await page.evaluate(() => new Promise((r) => {
+          const o = indexedDB.open("/idbfs");
+          o.onsuccess = () => { const q = o.result.transaction("FILE_DATA").objectStore("FILE_DATA").get("save");
+            q.onsuccess = () => r(q.result); };
+        }));
+        verifier("Réessayer recharge sans toucher à la sauvegarde", garde === "partie");
+      } else if (cas === "rejet") {
+        verifier("démarrage raté : un message français", l.erreurVisible && /pas pu démarrer/.test(l.erreur));
+        verifier("démarrage raté : pas de trace à l'écran", !/0x1234|secret/.test(l.erreur));
+        verifier("démarrage raté : Réessayer", l.reessayer);
+      } else if (cas === "banniere") {
+        verifier("bannière d'erreur Unity : un message français", l.erreurVisible && /pas pu démarrer/.test(l.erreur));
+        verifier("bannière d'erreur Unity : Réessayer", l.reessayer);
+      } else if (cas === "sansWebgl") {
+        verifier("sans WebGL : le dire", l.erreurVisible && /WebGL/.test(l.erreur));
+        verifier("sans WebGL : pas de Réessayer inutile", !l.reessayer);
+      }
+      await page.close();
+      site.fermer();
+    }
+  } finally {
+    await navigateur.close();
+  }
+  if (echecs.length) { console.log(`${echecs.length} échec(s)`); process.exit(1); }
+  console.log("tout passe");
+})();

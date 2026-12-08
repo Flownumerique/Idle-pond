@@ -30,7 +30,21 @@ namespace IdlePond.Jeu.UI
     {
         static readonly string[] SUFFIXES = { "", " k", " M", " G", " T", " P", " E" };
 
-        static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
+        /// <summary>
+        /// Les chiffres à la française (guide UI/UX V2, §5, ticket #55) : virgule décimale,
+        /// « 1,25 M », « 0,3 mana/s ». Tout ce que l'écran écrit passe par elle ; ce qui se
+        /// sauvegarde ou se relève garde l'invariant, ailleurs. Le reste de la culture est
+        /// l'invariante : heures « 14:05:09 », exposants « e+6 ».
+        /// </summary>
+        public static readonly CultureInfo Chiffres = Francaise();
+
+        static CultureInfo Francaise()
+        {
+            var culture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+            culture.NumberFormat.NumberDecimalSeparator = ",";
+            culture.NumberFormat.PercentDecimalSeparator = ",";
+            return CultureInfo.ReadOnly(culture);
+        }
 
         /// <summary>
         /// L'écriture des grands nombres, choisie dans les réglages. Posée par
@@ -48,8 +62,8 @@ namespace IdlePond.Jeu.UI
                 return Notation == Notation.Ingenieur ? Ingenieur(valeur) : Exponentielle(valeur, 2);
             if (nombre < 1000)
             {
-                if (EstEntier(nombre)) return nombre.ToString("0", Inv);
-                return nombre < 10 ? nombre.ToString("F1", Inv) : Math.Floor(nombre).ToString("0", Inv);
+                if (EstEntier(nombre)) return nombre.ToString("0", Chiffres);
+                return nombre < 10 ? nombre.ToString("F1", Chiffres) : Math.Floor(nombre).ToString("0", Chiffres);
             }
             if (Notation == Notation.Scientifique) return Exponentielle(valeur, 2);
             if (Notation == Notation.Ingenieur) return Ingenieur(valeur);
@@ -62,7 +76,7 @@ namespace IdlePond.Jeu.UI
                 rang += 1;
             }
             if (rang == SUFFIXES.Length - 1 && reste >= 1000) return Exponentielle(valeur, 2);
-            return reste.ToString(reste < 10 ? "F2" : "F1", Inv) + SUFFIXES[rang];
+            return reste.ToString(reste < 10 ? "F2" : "F1", Chiffres) + SUFFIXES[rang];
         }
 
         /// Le débit total avant et après un achat (`Apercus`, ticket #19) : « +0.3 → +0.4 / s ».
@@ -76,7 +90,7 @@ namespace IdlePond.Jeu.UI
         {
             var nombre = valeur.ToNumber();
             if (double.IsNaN(nombre) || double.IsInfinity(nombre) || nombre >= 10 || EstEntier(nombre)) return Montant(valeur);
-            return nombre.ToString(nombre < 1 ? "0.###" : "0.##", Inv);
+            return nombre.ToString(nombre < 1 ? "0.###" : "0.##", Chiffres);
         }
 
         /// « Production : 0.3 mana/s ».
@@ -98,7 +112,7 @@ namespace IdlePond.Jeu.UI
             var nombre = valeur.ToNumber();
             if (double.IsNaN(nombre) || double.IsInfinity(nombre) || nombre >= 1000) return Montant(valeur);
             // Le petit epsilon : 41,3 s'écrit 41,299999… en double, et ne doit pas tomber à 41,2.
-            return (Math.Floor(nombre * 10 + 1e-9) / 10).ToString("F1", Inv);
+            return (Math.Floor(nombre * 10 + 1e-9) / 10).ToString("F1", Chiffres);
         }
 
         /// <summary>
@@ -123,14 +137,14 @@ namespace IdlePond.Jeu.UI
         {
             var nombre = valeur.ToNumber();
             if (!double.IsNaN(nombre) && !double.IsInfinity(nombre) && nombre < 1000)
-                return nombre < 10 ? nombre.ToString("F1", Inv) : Math.Ceiling(nombre).ToString("0", Inv);
+                return nombre < 10 ? nombre.ToString("F1", Chiffres) : Math.Ceiling(nombre).ToString("0", Chiffres);
             return Montant(valeur);
         }
 
         /// Un entier, par tranches de trois chiffres séparées d'une espace fine insécable.
         public static string Entier(double valeur)
         {
-            var chiffres = Math.Floor(Math.Abs(valeur)).ToString("0", Inv);
+            var chiffres = Math.Floor(Math.Abs(valeur)).ToString("0", Chiffres);
             var sortie = new StringBuilder();
             for (var i = 0; i < chiffres.Length; i++)
             {
@@ -143,12 +157,12 @@ namespace IdlePond.Jeu.UI
         public static string Duree(double secondes)
         {
             if (double.IsNaN(secondes) || double.IsInfinity(secondes) || secondes < 0) return E.DUREE_INCONNUE;
-            if (secondes < 90) return Decimal.JsRound(secondes).ToString("0", Inv) + " s";
-            if (secondes < 5400) return Decimal.JsRound(secondes / 60).ToString("0", Inv) + " min";
+            if (secondes < 90) return Decimal.JsRound(secondes).ToString("0", Chiffres) + " s";
+            if (secondes < 5400) return Decimal.JsRound(secondes / 60).ToString("0", Chiffres) + " min";
             var heures = secondes / 3600;
             return heures < 24
-                ? heures.ToString("F1", Inv) + " h"
-                : Decimal.JsRound(heures / 24).ToString("0", Inv) + " j";
+                ? heures.ToString("F1", Chiffres) + " h"
+                : Decimal.JsRound(heures / 24).ToString("0", Chiffres) + " j";
         }
 
         /// <summary>
@@ -207,7 +221,7 @@ namespace IdlePond.Jeu.UI
         /// Ce que fait une relique, chiffré : « ×1.20 sur ce que capte le vairon ».
         public static string EffetDeRelique(Relique relique)
         {
-            var facteur = Remplir(E.RELIQUE_MULTIPLICATEUR, relique.Multiplicateur.ToString("0.00", Inv));
+            var facteur = Remplir(E.RELIQUE_MULTIPLICATEUR, relique.Multiplicateur.ToString("0.00", Chiffres));
             switch (relique.Portee)
             {
                 case PorteeDeRelique.Tribu: return Remplir(E.RELIQUE_EFFET_TRIBU, facteur, NomDeLEspece(relique.Cible));
@@ -290,7 +304,7 @@ namespace IdlePond.Jeu.UI
         }
 
         /// Des secondes courtes (le séjour d'un toucher) : deux décimales au plus, « 0.25 ».
-        public static string Secondes(double secondes) => secondes.ToString("0.##", Inv);
+        public static string Secondes(double secondes) => secondes.ToString("0.##", Chiffres);
 
         /// Les crans d'une carte d'espèce, avant son débit : « 1 cran · », « 12 crans · ».
         public static string CransDeLaCarte(int niveau) =>
@@ -313,7 +327,7 @@ namespace IdlePond.Jeu.UI
                 case QuoiSource.Profondeur:
                     return Profondeur(Math.Max(0, valeur - 1));
                 case QuoiSource.Densite:
-                    return source.Valeur <= 0 ? E.EAU_NEUTRE : Remplir(E.EAU_A_DENSITE, source.Valeur.ToString("F1", Inv));
+                    return source.Valeur <= 0 ? E.EAU_NEUTRE : Remplir(E.EAU_A_DENSITE, source.Valeur.ToString("F1", Chiffres));
                 case QuoiSource.Heros:
                     return valeur <= 1 ? E.TOI_QUI_CAPTES_SEUL : Remplir(E.TOI_GRANDI, valeur - 1);
                 case QuoiSource.AmeliorationDeRenaissance:
@@ -330,16 +344,75 @@ namespace IdlePond.Jeu.UI
         }
 
         /// La part d'un rang de bonus, en pour cent, sans décimale inutile : 0,08 → « 8 », 0,5 → « 50 ».
-        public static string Pourcent(double part) => (part * 100).ToString("0.#", Inv);
+        public static string Pourcent(double part) => (part * 100).ToString("0.#", Chiffres);
 
         /// <summary>
         /// Le nombre d'une ligne de captation : trois décimales sous dix, une au-dessus —
         /// les termes de la table sont des facteurs proches de 1, que « 1,0 » écraserait.
         /// </summary>
-        public static string Terme(double valeur) => valeur < 10 ? valeur.ToString("F3", Inv) : valeur.ToString("F1", Inv);
+        public static string Terme(double valeur) => valeur < 10 ? valeur.ToString("F3", Chiffres) : valeur.ToString("F1", Chiffres);
 
         /// Remplit les trous `{0}`, `{1}` d'une phrase de `Textes.Ecran`.
-        public static string Remplir(string phrase, params object[] valeurs) => string.Format(Inv, phrase, valeurs);
+        public static string Remplir(string phrase, params object[] valeurs) => string.Format(Chiffres, phrase, valeurs);
+
+        /// Ticket #56 : la cause d'un achat qui attend, en une ligne ; null s'il est payable.
+        public static string RaisonDeBlocage(Disponibilite d)
+        {
+            if (d == null || d.Payable) return null;
+            switch (d.Cause)
+            {
+                case CauseDeBlocage.ManqueDeMana:
+                    return d.AttenteSecondes.HasValue
+                        ? Remplir(E.RAISON_MANQUE_ATTENTE, Cout(d.Manque), Duree(Math.Max(1, d.AttenteSecondes.Value)))
+                        : Remplir(E.RAISON_MANQUE_TRES_LONG, Cout(d.Manque));
+                case CauseDeBlocage.ProductionNulle: return Remplir(E.RAISON_PRODUCTION_NULLE, Cout(d.Manque));
+                case CauseDeBlocage.Contenance: return E.RAISON_CONTENANCE;
+                case CauseDeBlocage.ManqueDeSouffle: return Remplir(E.RAISON_SOUFFLE, Cout(d.Manque));
+                case CauseDeBlocage.Maximum: return E.RAISON_MAXIMUM;
+                default: return d.Condition;
+            }
+        }
+
+        /// Ticket #50 : l'état de la sauvegarde, sans annoncer un succès non confirmé. `heure` met
+        /// un instant UTC à l'heure de l'appareil.
+        public static string EtatDeSauvegarde(SuiviDeSauvegarde suivi, Func<DateTime, string> heure)
+        {
+            if (suivi == null || suivi.Courant == SuiviDeSauvegarde.Etat.Aucune) return E.SAUVEGARDE_AUCUNE;
+            var tentative = suivi.DerniereTentative.HasValue ? heure(suivi.DerniereTentative.Value) : "";
+            string texte;
+            switch (suivi.Courant)
+            {
+                case SuiviDeSauvegarde.Etat.Enregistree:
+                    return Remplir(E.SAUVEGARDE_ENREGISTREE, heure(suivi.DerniereConfirmee.Value));
+                case SuiviDeSauvegarde.Etat.EnCoursDEnregistrement:
+                case SuiviDeSauvegarde.Etat.Ecrite:
+                    texte = Remplir(E.SAUVEGARDE_EN_COURS, tentative);
+                    break;
+                case SuiviDeSauvegarde.Etat.EchecDEcriture:
+                    texte = Remplir(E.SAUVEGARDE_ECHEC_ECRITURE, tentative);
+                    break;
+                default:
+                    texte = Remplir(E.SAUVEGARDE_ECHEC_NAVIGATEUR, tentative);
+                    break;
+            }
+            return suivi.DerniereConfirmee.HasValue
+                ? Remplir(E.SAUVEGARDE_DERNIERE_SURE, texte, heure(suivi.DerniereConfirmee.Value))
+                : texte;
+        }
+
+        /// L'heure de l'appareil, à la seconde.
+        public static string HeureLocale(DateTime utc) => utc.ToLocalTime().ToString("HH:mm:ss", Chiffres);
+
+        /// Ticket #48 : « version 1.0 · 4a8efc3 · 2026-12-08 14:03 UTC », ou le build local.
+        public static string Identite(IdentiteDuBuild identite)
+        {
+            if (identite == null || !identite.Connue) return Remplir(E.VERSION_LOCALE, identite?.version ?? "");
+            var date = identite.date_utc ?? "";
+            // 2026-12-08T14:03:27Z → 2026-12-08 14:03
+            if (date.Length >= 16 && date[10] == 'T') date = date.Substring(0, 10) + " " + date.Substring(11, 5);
+            var texte = Remplir(E.VERSION_DU_BUILD, identite.version, identite.CommitCourt, date);
+            return identite.arbre_modifie ? Remplir(E.VERSION_NON_COMMITEE, texte) : texte;
+        }
 
         static bool EstEntier(double x) => Math.Floor(x) == x;
 
@@ -358,8 +431,8 @@ namespace IdlePond.Jeu.UI
             var decalage = (int)(((exposant % 3) + 3) % 3);
             var mantisse = arrondie * Math.Pow(10, decalage);
             exposant -= decalage;
-            return (valeur.Mantisse < 0 ? "-" : "") + mantisse.ToString("F" + (2 - decalage), Inv)
-                + "e" + (exposant >= 0 ? "+" : "-") + Math.Abs(exposant).ToString("0", Inv);
+            return (valeur.Mantisse < 0 ? "-" : "") + mantisse.ToString("F" + (2 - decalage), Chiffres)
+                + "e" + (exposant >= 0 ? "+" : "-") + Math.Abs(exposant).ToString("0", Chiffres);
         }
 
         /// <summary>
@@ -369,14 +442,14 @@ namespace IdlePond.Jeu.UI
         static string Exponentielle(Decimal valeur, int decimales)
         {
             if (double.IsNaN(valeur.Mantisse) || double.IsNaN(valeur.Exposant)) return "NaN";
-            if (valeur.Mantisse == 0) return (0.0).ToString("F" + decimales, Inv) + "e+0";
+            if (valeur.Mantisse == 0) return (0.0).ToString("F" + decimales, Chiffres) + "e+0";
             var mantisse = valeur.Mantisse;
             var exposant = valeur.Exposant;
             var arrondie = Math.Round(Math.Abs(mantisse), decimales, MidpointRounding.AwayFromZero);
             // 9,999 s'arrondit à 10,00 : la retenue passe dans l'exposant.
             if (arrondie >= 10) { arrondie /= 10; exposant += 1; }
-            return (mantisse < 0 ? "-" : "") + arrondie.ToString("F" + decimales, Inv)
-                + "e" + (exposant >= 0 ? "+" : "-") + Math.Abs(exposant).ToString("0", Inv);
+            return (mantisse < 0 ? "-" : "") + arrondie.ToString("F" + decimales, Chiffres)
+                + "e" + (exposant >= 0 ? "+" : "-") + Math.Abs(exposant).ToString("0", Chiffres);
         }
     }
 }

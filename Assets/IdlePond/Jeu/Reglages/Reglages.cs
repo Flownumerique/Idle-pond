@@ -71,6 +71,8 @@ namespace IdlePond.Jeu
         /// Les indications des premiers gestes (ticket #21) : l'apport du premier compagnon, la
         /// pente vers le fond. Ajouté le 2026-12-08, défaut comme les autres.
         public bool Indications { get; init; } = true;
+        /// L'objectif de la mare (ticket #40) replié en une pastille : on le rouvre d'un toucher.
+        public bool ObjectifReplie { get; init; }
 
         public static readonly Reglages ParDefaut = new Reglages();
 
@@ -123,6 +125,7 @@ namespace IdlePond.Jeu
             ["confirmerLaRenaissance"] = r.ConfirmerLaRenaissance,
             ["economieDEnergie"] = r.EconomieDEnergie,
             ["indications"] = r.Indications,
+            ["objectifReplie"] = r.ObjectifReplie,
         }.ToString(Formatting.Indented);
 
         /// <summary>
@@ -173,6 +176,7 @@ namespace IdlePond.Jeu
                 ConfirmerLaRenaissance = Booleen(o["confirmerLaRenaissance"], d.ConfirmerLaRenaissance),
                 EconomieDEnergie = Booleen(o["economieDEnergie"], d.EconomieDEnergie),
                 Indications = Booleen(o["indications"], d.Indications),
+                ObjectifReplie = Booleen(o["objectifReplie"], d.ObjectifReplie),
             }.Borner();
         }
 

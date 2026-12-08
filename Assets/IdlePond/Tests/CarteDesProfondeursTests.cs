@@ -1,0 +1,87 @@
+using System.Collections.Generic;
+using System.Linq;
+using IdlePond.Jeu.UI;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
+using NUnit.Framework;
+
+namespace IdlePond.Tests
+{
+    /// <summary>
+    /// La carte des profondeurs (ticket #41) : les creux ouverts, regroupés par lieu, le fond et
+    /// la position regardée ; rien de ce qui n'est pas découvert.
+    /// </summary>
+    public class CarteDesProfondeursTests
+    {
+        static EtatJeu Avec(int paliers, params string[] accueillies)
+        {
+            var e = Reducteur.EtatInitial(1);
+            var especes = new Dictionary<string, EtatEspece>(e.Cycle.Especes);
+            foreach (var id in accueillies) especes[id] = new EtatEspece(true, 1);
+            return e with { Cycle = e.Cycle with { PaliersOuverts = paliers, Especes = especes } };
+        }
+
+        [Test]
+        public void Une_ligne_par_creux_ouvert_et_rien_au_dela()
+        {
+            var percee = Assises.Toutes[1].IndexPremierPalier;
+            var lignes = LectureDeLaCarte.Lire(Avec(percee + 2), null);
+            Assert.That(lignes.Count, Is.EqualTo(percee + 2));
+            Assert.That(lignes.Select(l => l.Bande), Is.EqualTo(Enumerable.Range(0, percee + 2)));
+            // Un en-tête par lieu, sur sa première ligne.
+            Assert.That(lignes[0].Lieu, Is.EqualTo(Assises.Toutes[0].Id));
+            Assert.That(lignes[percee].Lieu, Is.EqualTo(Assises.Toutes[1].Id));
+            Assert.That(lignes.Count(l => l.Lieu != null), Is.EqualTo(2));
+            // Aucun lieu non atteint n'est nommé.
+            Assert.That(lignes.Where(l => l.Lieu != null).Select(l => l.Lieu), Has.None.EqualTo(Assises.Toutes[2].Id));
+        }
+
+        [Test]
+        public void Le_fond_et_la_bande_regardee()
+        {
+            var etat = Avec(4);
+            var auFond = LectureDeLaCarte.Lire(etat, null);
+            Assert.That(auFond.Single(l => l.Fond).Bande, Is.EqualTo(3));
+            Assert.That(auFond.Single(l => l.Observee).Bande, Is.EqualTo(3), "sans visite, on regarde le fond");
+            var enVisite = LectureDeLaCarte.Lire(etat, 1);
+            Assert.That(enVisite.Single(l => l.Observee).Bande, Is.EqualTo(1));
+            Assert.That(enVisite.Single(l => l.Fond).Bande, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void Un_banc_n_est_nomme_qu_une_fois_accueilli()
+        {
+            var espece = Paliers.EspeceDuPalier(0);
+            Assume.That(espece, Is.Not.Null);
+            Assert.That(LectureDeLaCarte.Lire(Avec(2), null)[0].Accueillie, Is.False);
+            Assert.That(LectureDeLaCarte.Lire(Avec(2, espece.Id), null)[0].Accueillie, Is.True);
+        }
+
+        [Test]
+        public void La_roche_a_venir_reste_anonyme_et_finit_avec_la_roche()
+        {
+            Assert.That(LectureDeLaCarte.RocheAVenir(Avec(3)), Is.True);
+            Assert.That(LectureDeLaCarte.RocheAVenir(Avec(Constantes.NOMBRE_DE_PALIERS)), Is.False);
+        }
+        [Test, Description("tickets #41, #32 : la maîtrise et les bonus de chaque lieu, en comptes")]
+        public void Chaque_lieu_dit_sa_maitrise_et_ses_bonus()
+        {
+            foreach (var paliers in new[] { 1, 3, Constantes.NOMBRE_DE_PALIERS })
+            {
+                var etat = Avec(paliers);
+                foreach (var lieu in LectureDeLaCarte.Lire(etat, null).Where(l => l.Lieu != null).Select(l => l.Lieu))
+                {
+                    var assise = Assises.ParId(lieu);
+                    var d = LectureDeLaCarte.DuLieu(etat, lieu);
+                    Assert.That(d.Maitrise, Is.EqualTo(Economie.MaitriseDuLieu(etat, assise)), lieu);
+                    Assert.That(d.Creux, Is.EqualTo(assise.NombreDePaliers), lieu);
+                    var tous = RegistreDesBonus.DuLieu(lieu);
+                    var ouverts = tous.Count(b => Economie.BonusOuvert(etat, b));
+                    Assert.That(d.BonusAPrendre, Is.EqualTo(tous.Count(b => Economie.BonusOuvert(etat, b) && !Economie.BonusAuMaximum(etat, b))), lieu);
+                    Assert.That(d.ProchaineMaitrise.HasValue, Is.EqualTo(ouverts < tous.Count), lieu);
+                    if (d.ProchaineMaitrise.HasValue) Assert.That(d.ProchaineMaitrise.Value, Is.GreaterThan(d.Maitrise), lieu);
+                }
+            }
+        }
+    }
+}

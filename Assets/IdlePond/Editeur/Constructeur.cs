@@ -1,9 +1,11 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 namespace IdlePond.Editeur
 {
@@ -31,7 +33,8 @@ namespace IdlePond.Editeur
             // fenêtre, sans zoom ni défilement, comme sur un téléphone.
             PlayerSettings.WebGL.template = "PROJECT:IdlePond";
             PlayerSettings.defaultWebScreenWidth = 540;
-            PlayerSettings.defaultWebScreenHeight = 960;            Construire(BuildTarget.WebGL, BuildTargetGroup.WebGL, Path.Combine(RACINE, "webgl"));
+            PlayerSettings.defaultWebScreenHeight = 960;
+            Construire(BuildTarget.WebGL, BuildTargetGroup.WebGL, Path.Combine(RACINE, "webgl"));
         }
 
         [MenuItem("IdlePond/Build/Windows")]
@@ -55,19 +58,77 @@ namespace IdlePond.Editeur
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             if (scenes.Length == 0) Echouer("Aucune scène dans les Build Settings : lancer « IdlePond ▸ Générer les scènes ».");
 
-            var rapport = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            // Ticket #48 : l'identité du build, écrite une fois, embarquée et publiée telle quelle.
+            var identite = IdlePond.Jeu.IdentiteDuBuild.Creer(PlayerSettings.bundleVersion, LeCommit(out var modifie), DateTime.UtcNow, modifie);
+            var json = identite.EnJson();
+            var ressource = Path.Combine(DOSSIER_DES_RESSOURCES, IdlePond.Jeu.IdentiteDuBuild.RESSOURCE + ".json");
+            var dossierNeuf = !Directory.Exists(DOSSIER_DES_RESSOURCES);
+            Directory.CreateDirectory(DOSSIER_DES_RESSOURCES);
+            File.WriteAllText(ressource, json);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+            BuildReport rapport;
+            try
             {
-                scenes = scenes,
-                locationPathName = sortie,
-                target = cible,
-                targetGroup = groupe,
-                options = BuildOptions.None,
-            });
+                rapport = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = scenes,
+                    locationPathName = sortie,
+                    target = cible,
+                    targetGroup = groupe,
+                    options = BuildOptions.None,
+                });
+            }
+            finally
+            {
+                // Hors build, l'identité est inconnue : l'éditeur ne prétend pas être un build publié.
+                AssetDatabase.DeleteAsset(ressource);
+                if (dossierNeuf) AssetDatabase.DeleteAsset(DOSSIER_DES_RESSOURCES);
+            }
+            if (rapport.summary.result == BuildResult.Succeeded)
+            {
+                var dossier = Path.HasExtension(sortie) ? Path.GetDirectoryName(sortie) : sortie;
+                File.WriteAllText(Path.Combine(dossier, IdlePond.Jeu.IdentiteDuBuild.FICHIER_PUBLIC), json);
+                Debug.Log($"[Constructeur] identité : {identite.version} · {identite.commit} · {identite.date_utc}" +
+                          (modifie ? " (arbre modifié)" : ""));
+            }
 
             var resume = rapport.summary;
             Debug.Log($"[Constructeur] {cible} : {resume.result} — {resume.totalSize / (1024 * 1024)} Mo, " +
                       $"{resume.totalErrors} erreur(s), {resume.totalTime.TotalSeconds:F0} s → {sortie}");
             if (resume.result != BuildResult.Succeeded) Echouer($"Le build {cible} a échoué ({resume.result}).");
+        }
+
+        const string DOSSIER_DES_RESSOURCES = "Assets/IdlePond/Jeu/Resources";
+
+        /// Le SHA complet construit : `IDLEPOND_COMMIT` (posé par outils/publier-webgl.sh), sinon
+        /// `git rev-parse HEAD`. `modifie` : l'arbre a des changements non commités. Sans git,
+        /// une chaîne vide : l'identité reste « inconnue ».
+        static string LeCommit(out bool modifie)
+        {
+            var etat = Git("status --porcelain");
+            modifie = !string.IsNullOrWhiteSpace(etat);
+            var impose = Environment.GetEnvironmentVariable("IDLEPOND_COMMIT");
+            if (!string.IsNullOrWhiteSpace(impose)) return impose.Trim();
+            return (Git("rev-parse HEAD") ?? "").Trim();
+        }
+
+        static string Git(string arguments)
+        {
+            try
+            {
+                var info = new ProcessStartInfo("git", arguments)
+                {
+                    RedirectStandardOutput = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    WorkingDirectory = Directory.GetCurrentDirectory(),
+                };
+                using var processus = Process.Start(info);
+                var sortie = processus.StandardOutput.ReadToEnd();
+                processus.WaitForExit(10000);
+                return processus.ExitCode == 0 ? sortie : null;
+            }
+            catch (Exception) { return null; }
         }
 
         /// En batch, un code de sortie non nul ; dans l'éditeur, une exception lisible.

@@ -727,6 +727,8 @@ namespace IdlePond.Noyau.Donnees
 
             /* — Contenance ———————————————————————————————————————————————————————— */
             public const string DEBIT = "+{0} / s";
+            /// Le gain d’un toucher, dans la barre du haut (guide UI/UX V2 §3, ticket #55).
+            public const string PAR_TOUCHER = "+{0} par toucher";
             public const string DONT_DEBIT = "dont +{0} / s";
             public const string SUR_LA_CONTENANCE = "sur {0}";
             public const string CAPTATION_ARRETEE = "tu ne captes plus rien";
@@ -763,6 +765,11 @@ namespace IdlePond.Noyau.Donnees
             public const string MONTER_UN_CRAN = "1 niveau";
             public const string MONTER_JUSQU_AU_SEUIL = "jusqu’au prochain bonus";
             public const string FACON_DE_MONTER = "Améliorer de";
+            /// Ce que la liste montre (ticket #35), gardé le temps de la séance.
+            public const string FILTRE_TOUTES = "Toutes";
+            public const string FILTRE_LIEU_ACTUEL = "Lieu actuel";
+            public const string FILTRE_DISPONIBLES = "Disponibles";
+            public const string AUCUNE_DISPONIBLE = "Rien n’est à ta portée pour l’instant.";
             public const string CREUSER = "Creuser plus bas";
             /// « La file » : des creux demandés d'avance attendent leur mana.
             public const string CREUSER_EN_ATTENTE = "Creuser plus bas · {0} en attente";
@@ -866,6 +873,20 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUFFLE_EN_RESERVE = "{0} de Souffle";
             public const string AMELIORER = "Améliorer";
             public const string TOUT_AMELIORER = "Tout améliorer";
+            /* — L'œuf en deux pages (ticket #58) ———————————————————————————————————— */
+            public const string PAGE_DE_L_OEUF_RENTRER = "Préparer la renaissance";
+            public const string PAGE_DE_L_OEUF_SOUFFLE = "Dépenser le Souffle";
+            /// Les améliorations, rangées selon ce qu'elles touchent vraiment (leur portée au noyau).
+            public const string GROUPE_TOUTE_LA_MARE = "Toute la mare";
+            public const string GROUPE_UNE_ESPECE = "Une espèce à la fois";
+            public const string GROUPE_TON_TOUCHER = "Ton toucher";
+            public const string GROUPE_TON_SEJOUR = "Ton séjour";
+            public const string GROUPE_TES_RELIQUES = "Tes reliques";
+            /// L'effet réel d'un rang de plus, lu sur une copie de la partie.
+            public const string APERCU_TOUCHER = "+{0} » +{1} par toucher";
+            public const string APERCU_SEJOUR = "te faire à l’eau : {0} % » {1} % du temps";
+            public const string APERCU_RELIQUES = "reliques gardées : {0} » {1}";
+            public const string TOUTES = "toutes";
             /// Le tiroir « Toi » : ce que le héros a appris, et ce qui vient ensuite.
             public const string SAVOIR_TITRE = "Ce que tu sais";
             public const string SAVOIR_RIEN_ENCORE = "Rien encore. Ça vient en faisant.";
@@ -937,7 +958,41 @@ namespace IdlePond.Noyau.Donnees
             public const string QUITTER = "Quitter";
             public const string ACCUEIL_MANA = "{0} de mana";
             public const string ACCUEIL_ABSENT = "absent {0}";
-            public const string VERSION = "version {0}";
+            /* Ticket #48 : quel build tourne. */
+            public const string VERSION_DU_BUILD = "version {0} · {1} · {2} UTC";
+            public const string VERSION_LOCALE = "version {0} · build local, sans identité";
+            public const string VERSION_NON_COMMITEE = "{0} · non commité";
+            public const string A_PROPOS = "À propos";
+            /* Ticket #56 : pourquoi un achat attend, sans survol ni bouton gris muet. */
+            public const string RAISON_MANQUE_ATTENTE = "Manque {0} · environ {1}";
+            public const string RAISON_MANQUE_TRES_LONG = "Manque {0} · plus d’un mois d’attente";
+            public const string RAISON_PRODUCTION_NULLE = "Manque {0} · rien ne produit encore : touche l’eau ou accueille un banc";
+            public const string RAISON_CONTENANCE = "Plus que la mare ne peut contenir dans cette vie : la renaissance l’agrandit";
+            public const string RAISON_SOUFFLE = "Manque {0} · le Souffle se gagne en rentrant dans l’œuf";
+            public const string RAISON_MAXIMUM = "Au maximum";
+            /* Ticket #50 : ce qu’on sait de la dernière sauvegarde, et rien de plus. */
+            public const string SAUVEGARDE = "Sauvegarde";
+            public const string SAUVEGARDE_DETAIL = "La partie s’enregistre d’elle-même, souvent, et quand tu quittes l’écran.";
+            public const string SAUVEGARDE_AUCUNE = "Pas encore enregistrée pendant cette séance.";
+            public const string SAUVEGARDE_EN_COURS = "Écrite à {0}, enregistrement dans le navigateur en cours…";
+            public const string SAUVEGARDE_ENREGISTREE = "Enregistrée à {0}.";
+            public const string SAUVEGARDE_ECHEC_ECRITURE = "L’écriture a échoué à {0} : la sauvegarde précédente est intacte, nouvel essai sous peu.";
+            public const string SAUVEGARDE_ECHEC_NAVIGATEUR = "Écrite à {0}, mais le navigateur ne l’a pas confirmée (stockage plein, navigation privée ou bloquée ?).";
+            public const string SAUVEGARDE_DERNIERE_SURE = "{0} Dernière confirmée à {1}.";
+            /* Ticket #40 : l'objectif de la mare, un seul, tiré de l'état. */
+            public const string OBJECTIF = "Objectif";
+            public const string OBJECTIF_PREMIER_BANC = "Accueillir un premier banc";
+            public const string OBJECTIF_RALLIER = "Rallier {0} pour percer vers {1}";
+            public const string OBJECTIF_PERCER = "Percer vers {0}";
+            public const string OBJECTIF_EXPLORER = "Explorer {0} jusqu’au bout";
+            public const string OBJECTIF_EXPLORER_DERNIER = "Creuser {0} jusqu’au bout";
+            public const string OBJECTIF_RENAISSANCE = "La roche est hors de portée : rentrer dans l’œuf";
+            public const string OBJECTIF_PIERRE = "Remplir la mare pour la dédier à la pierre";
+            public const string OBJECTIF_COMPTE = "{0} / {1}";
+            /// Le prix du prochain pas (complément UI/UX V2 de #40), arrondi vers le haut.
+            public const string OBJECTIF_PRIX = "{0} mana";
+            public const string OBJECTIF_OUVRIR = "Ouvrir";
+            public const string OBJECTIF_REPLIER = "Replier l’objectif";
 
             /* — Le tiroir des réglages (spec du 2026-10-08) ———————————————————————— */
             public const string REGLAGES = "Réglages";
@@ -1070,6 +1125,18 @@ namespace IdlePond.Noyau.Donnees
             public const string VUE_D_ENSEMBLE = "Vue d’ensemble";
             public const string VUE_DE_PRES = "Revenir de près";
             public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
+            /* Ticket #41 : la carte des profondeurs découvertes. */
+            public const string CARTE_DES_PROFONDEURS = "Carte des profondeurs";
+            public const string OUVRIR_LA_CARTE = "Carte";
+            public const string TRIBU_INCONNUE = "un banc pas encore accueilli";
+            public const string CARTE_FOND = "le fond · l’alevin";
+            public const string CARTE_ICI = "on regarde ici";
+            /// La maîtrise et les bonus de chaque lieu, sur la carte (tickets #41, #32).
+            public const string CARTE_MAITRISE = "Maîtrise {0} / {1}";
+            public const string CARTE_UN_BONUS_A_PRENDRE = "1 bonus à prendre";
+            public const string CARTE_BONUS_A_PRENDRE = "{0} bonus à prendre";
+            public const string CARTE_BONUS_S_OUVRE = "un bonus s’ouvre à la maîtrise {0}";
+            public const string CARTE_BONUS_DU_LIEU = "Bonus du lieu";
             public const string INCONNU = "???";
             public const string PLUS_BAS_QUE = "plus bas que {0}";
 

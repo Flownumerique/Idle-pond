@@ -37,7 +37,7 @@ namespace IdlePond.Tests
             Assert.That(r.Principal, Is.EqualTo(E.CONTINUER));
             Assert.That(r.NouvellePartiePossible, Is.True);
             Assert.That(r.Lieu, Is.EqualTo(Format.NomDeLAssiseCapitale(Assises.DuPalier(0).Id)));
-            Assert.That(r.Mana, Does.Contain("1.50 M"));
+            Assert.That(r.Mana, Does.Contain("1,50 M"));
             Assert.That(r.Absence, Is.Null);
         }
 

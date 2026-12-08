@@ -15,20 +15,32 @@ namespace IdlePond.Jeu.UI
     {
         readonly Label nom;
         readonly Label profondeur;
+        readonly Func<Scene.SceneDeLaMare> scene;
 
-        public Lieu(VisualElement racine)
+        /// `scene` : celle qu'on regarde (tickets #28, #55). Le HUD dit le lieu OBSERVÉ, pas le
+        /// plus bas atteint : remonté voir la surface, on lit « à fleur d'eau ».
+        public Lieu(VisualElement racine, Func<Scene.SceneDeLaMare> scene = null)
         {
-            nom = Elements.Texte("titre base");
-            profondeur = Elements.Texte("doux sm lieu-profondeur");
+            this.scene = scene;
+            nom = Elements.Texte("titre base", "", "lieu-nom");
+            profondeur = Elements.Texte("doux sm lieu-profondeur", "", "lieu-profondeur");
             racine.Add(nom);
             racine.Add(profondeur);
         }
 
+        /// La profondeur que l'étiquette décrit : celle qu'on observe, bornée aux creux
+        /// ouverts ; à défaut, le fond.
+        public static int ProfondeurLue(EtatJeu etat, int? observee)
+        {
+            var fond = Math.Max(0, etat.Cycle.PaliersOuverts - 1);
+            return observee.HasValue ? Math.Max(0, Math.Min(fond, observee.Value)) : fond;
+        }
+
         public void Rafraichir(EtatJeu etat)
         {
-            var plusBas = Math.Max(0, etat.Cycle.PaliersOuverts - 1);
-            Elements.Poser(nom, Format.NomDeLAssiseCapitale(Assises.DuPalier(plusBas).Id));
-            Elements.Poser(profondeur, Format.Profondeur(plusBas));
+            var lue = ProfondeurLue(etat, scene?.Invoke()?.BandeObservee);
+            Elements.Poser(nom, Format.NomDeLAssiseCapitale(Assises.DuPalier(lue).Id));
+            Elements.Poser(profondeur, Format.Profondeur(lue));
         }
     }
 
@@ -131,15 +143,17 @@ namespace IdlePond.Jeu.UI
             if (toutEstCreuse) return;
             var cout = Economie.CoutDeDescente(etat, etat.Cycle.PaliersOuverts);
             Elements.Poser(bouton.Cout, Format.Cout(cout));
-            bouton.Progresser(etat.Cycle.ManaCourant, cout);
-            // Allumé quand le geste fait quelque chose : creuser, ou, avec « La file », demander
-            // le creux d'avance. Le réducteur tranche, l'écran ne recopie pas sa règle.
-            bouton.Regler(!ReferenceEquals(Reducteur.DemanderUnCreux(etat), etat));
-            var demandes = etat.Cycle.CreuxDemandes;
             // La percée (2026-11-25) : le bouton dit vers quel lieu on perce, ou quelles tribus
             // il faut encore rallier pour qu'elles suivent.
             var cible = etat.Cycle.PaliersOuverts;
             var manquent = Economie.TribusARallierPourPercer(etat);
+            // Ticket #56 : la cause, sous le bouton. Le libellé dit déjà les tribus à rallier.
+            // Allumé quand le geste fait quelque chose : creuser, ou, avec « La file », demander
+            // le creux d'avance. Le réducteur tranche, l'écran ne recopie pas sa règle.
+            var disponibilite = manquent.Count > 0 ? Disponibilites.SousCondition(cout, null) : Disponibilites.EnMana(etat, cout);
+            if (!ReferenceEquals(Reducteur.DemanderUnCreux(etat), etat)) disponibilite = disponibilite with { Cause = CauseDeBlocage.Aucune };
+            bouton.Expliquer(disponibilite);
+            var demandes = etat.Cycle.CreuxDemandes;
             string libelle;
             if (manquent.Count > 0)
                 libelle = Format.Remplir(E.RALLIER_POUR_PERCER, string.Join(E.ET, manquent.Select(e => Format.NomDeLEspece(e.Id))));
@@ -159,7 +173,7 @@ namespace IdlePond.Jeu.UI
             if (descente != null)
             {
                 var texte = Format.Remplir(E.APERCU, Format.Profondeur(descente.Apres), Format.Debits(descente));
-                if (descente.Manque.Gt(0)) texte = Format.Remplir(E.APERCU, texte, Format.Remplir(E.APERCU_MANQUE, Format.Cout(descente.Manque)));
+                // Ce qui manque est dit sous le bouton, avec l'attente (ticket #56) : pas deux fois.
                 Elements.Poser(apercu, texte);
             }
 

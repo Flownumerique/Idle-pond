@@ -117,6 +117,30 @@ namespace IdlePond.Jeu.UI
         public void Progresser(Decimal reserve, Decimal prix) =>
             Elements.RegleLaLargeur(remplissage, Progression.Part(reserve, prix));
 
+        /// <summary>
+        /// Ticket #56 : l'état commun. Règle le bouton, la part réunie, et dit sous lui pourquoi
+        /// il attend — manque et attente estimée, contenance, Souffle, condition, maximum —
+        /// sans survol. La ligne se pose juste après le bouton, à la première explication.
+        /// </summary>
+        public void Expliquer(Disponibilite d)
+        {
+            Progresser(d.Payable ? d.Prix : d.Prix.Sub(d.Manque), d.Prix);
+            if (d.Cause == CauseDeBlocage.Maximum || d.Cause == CauseDeBlocage.Condition) Elements.RegleLaLargeur(remplissage, d.Part);
+            Regler(d.Payable);
+            var raison = Format.RaisonDeBlocage(d);
+            if (raison != null && Raison.parent == null && Racine.parent != null)
+                Racine.parent.Insert(Racine.parent.IndexOf(Racine) + 1, Raison);
+            Elements.Montrer(Raison, raison != null);
+            if (raison != null) Elements.Poser(Raison, raison);
+            Elements.Marquer(Raison, "raison-bloquante", d.Cause == CauseDeBlocage.Contenance || d.Cause == CauseDeBlocage.ProductionNulle);
+        }
+
+        /// Dans une rangée (bouton à droite), la cause va sous les infos, pas à côté du bouton.
+        public void PoserLaRaisonDans(VisualElement conteneur) => conteneur.Add(Raison);
+
+        /// La ligne de cause, sous le bouton (ticket #56). Détachée tant qu'elle n'a rien à dire.
+        public readonly Label Raison = Elements.Texte("doux xs raison-d-achat");
+
         public void Regler(bool payable)
         {
             if (actif == payable) return;

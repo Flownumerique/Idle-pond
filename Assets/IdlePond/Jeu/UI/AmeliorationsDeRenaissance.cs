@@ -6,6 +6,7 @@ using IdlePond.Noyau.Donnees;
 using UnityEngine.UIElements;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 using Registre = IdlePond.Noyau.Donnees.AmeliorationsDeRenaissance;
+using NoyauRenaissance = IdlePond.Noyau.Renaissance;
 
 namespace IdlePond.Jeu.UI
 {
@@ -28,6 +29,7 @@ namespace IdlePond.Jeu.UI
         {
             public AmeliorationDeRenaissance AmeliorationDeRenaissance;
             public Label Rang;
+            public Label Effet;
             public BoutonDAchat Achat;
         }
 
@@ -56,48 +58,128 @@ namespace IdlePond.Jeu.UI
             racine.Add(toutAmeliorer);
 
             var liste = Elements.Conteneur("liste");
-            foreach (var amelioration in Registre.Toutes)
+            foreach (var (titre, membres) in Groupes())
             {
-                var carte = new Carte { AmeliorationDeRenaissance = amelioration };
-                var racineDeCarte = Elements.Conteneur("carte");
-                var entete = Elements.Conteneur("rangee entre");
-                string nom, effet;
-                switch (amelioration.Portee)
+                liste.Add(Elements.Texte("doux sm groupe-d-ameliorations", titre));
+                foreach (var amelioration in membres)
                 {
-                    case PorteeDAmelioration.Globale:
-                        nom = Textes.AMELIORATION_GLOBALE.Nom;
-                        effet = Textes.AMELIORATION_GLOBALE.Effet;
-                        break;
-                    case PorteeDAmelioration.Sejour:
-                        nom = Textes.AMELIORATION_DE_SEJOUR.Nom;
-                        effet = Textes.AMELIORATION_DE_SEJOUR.Effet;
-                        break;
-                    case PorteeDAmelioration.Toucher:
-                        nom = Textes.AMELIORATION_DU_TOUCHER.Nom;
-                        effet = Textes.AMELIORATION_DU_TOUCHER.Effet;
-                        break;
-                    case PorteeDAmelioration.Reliques:
-                        nom = Textes.AMELIORATION_DES_RELIQUES.Nom;
-                        effet = Textes.AMELIORATION_DES_RELIQUES.Effet;
-                        break;
-                    default:
-                        nom = Format.Remplir(E.AMELIORER_UNE_ESPECE, Format.NomDeLEspece(amelioration.Espece));
-                        effet = Textes.AMELIORATION_CIBLEE.Effet;
-                        break;
-                }
-                entete.Add(Elements.Texte("titre base", nom));
-                carte.Rang = Elements.Texte("chiffre tu xs");
-                entete.Add(carte.Rang);
-                racineDeCarte.Add(entete);
-                racineDeCarte.Add(Elements.Texte("tu xs", effet));
+                    var carte = new Carte { AmeliorationDeRenaissance = amelioration };
+                    var racineDeCarte = Elements.Conteneur("carte");
+                    var entete = Elements.Conteneur("rangee entre");
+                    string nom, effet;
+                    switch (amelioration.Portee)
+                    {
+                        case PorteeDAmelioration.Globale:
+                            nom = Textes.AMELIORATION_GLOBALE.Nom;
+                            effet = Textes.AMELIORATION_GLOBALE.Effet;
+                            break;
+                        case PorteeDAmelioration.Sejour:
+                            nom = Textes.AMELIORATION_DE_SEJOUR.Nom;
+                            effet = Textes.AMELIORATION_DE_SEJOUR.Effet;
+                            break;
+                        case PorteeDAmelioration.Toucher:
+                            nom = Textes.AMELIORATION_DU_TOUCHER.Nom;
+                            effet = Textes.AMELIORATION_DU_TOUCHER.Effet;
+                            break;
+                        case PorteeDAmelioration.Reliques:
+                            nom = Textes.AMELIORATION_DES_RELIQUES.Nom;
+                            effet = Textes.AMELIORATION_DES_RELIQUES.Effet;
+                            break;
+                        default:
+                            nom = Format.Remplir(E.AMELIORER_UNE_ESPECE, Format.NomDeLEspece(amelioration.Espece));
+                            effet = Textes.AMELIORATION_CIBLEE.Effet;
+                            break;
+                    }
+                    entete.Add(Elements.Texte("titre base", nom));
+                    carte.Rang = Elements.Texte("chiffre tu xs");
+                    entete.Add(carte.Rang);
+                    racineDeCarte.Add(entete);
+                    racineDeCarte.Add(Elements.Texte("tu xs", effet));
+                    // Ticket #58 : ce qu'un rang de plus change vraiment, avant » après.
+                    carte.Effet = Elements.Texte("souffle xs apercu-d-amelioration", "", "effet-" + amelioration.Id);
+                    racineDeCarte.Add(carte.Effet);
 
-                var id = amelioration.Id;
-                carte.Achat = new BoutonDAchat("bouton-souffle", E.AMELIORER, () => surAmelioration(id));
-                racineDeCarte.Add(carte.Achat.Racine);
-                liste.Add(racineDeCarte);
-                cartes.Add(carte);
+                    var id = amelioration.Id;
+                    carte.Achat = new BoutonDAchat("bouton-souffle", E.AMELIORER, () => surAmelioration(id));
+                    racineDeCarte.Add(carte.Achat.Racine);
+                    liste.Add(racineDeCarte);
+                    cartes.Add(carte);
+                }
             }
             racine.Add(liste);
+        }
+
+        /// <summary>
+        /// Le registre rangé selon ce que chaque amélioration touche vraiment — sa portée au
+        /// noyau, rien d'autre (ticket #58). Aucune famille inventée : les familles du guide
+        /// (captation, croissance…) attendent la validation du noyau. L'ordre est celui du
+        /// registre à l'intérieur d'un groupe ; aucune n'est oubliée ni comptée deux fois.
+        /// </summary>
+        public static IReadOnlyList<(string Titre, IReadOnlyList<AmeliorationDeRenaissance> Membres)> Groupes()
+        {
+            var ordre = new (PorteeDAmelioration Portee, string Titre)[]
+            {
+                (PorteeDAmelioration.Globale, E.GROUPE_TOUTE_LA_MARE),
+                (PorteeDAmelioration.Ciblee, E.GROUPE_UNE_ESPECE),
+                (PorteeDAmelioration.Toucher, E.GROUPE_TON_TOUCHER),
+                (PorteeDAmelioration.Sejour, E.GROUPE_TON_SEJOUR),
+                (PorteeDAmelioration.Reliques, E.GROUPE_TES_RELIQUES),
+            };
+            var groupes = new List<(string, IReadOnlyList<AmeliorationDeRenaissance>)>();
+            foreach (var (portee, titre) in ordre)
+            {
+                var membres = new List<AmeliorationDeRenaissance>();
+                foreach (var a in Registre.Toutes) if (a.Portee == portee) membres.Add(a);
+                if (membres.Count > 0) groupes.Add((titre, membres));
+            }
+            return groupes;
+        }
+
+        /// <summary>
+        /// L'effet réel d'un rang de plus, lu sur une copie de la partie où le Souffle suffit
+        /// juste : le réducteur achète, l'économie mesure. Null au maximum, ou quand le rang ne
+        /// change rien qui se voie maintenant (une espèce pas encore accueillie, un débit nul).
+        /// </summary>
+        public static string Effet(EtatJeu etat, AmeliorationDeRenaissance amelioration)
+        {
+            if (Economie.AmeliorationAuMaximum(etat, amelioration)) return null;
+            var prix = Economie.CoutDAmelioration(etat, amelioration);
+            var copie = etat with { Permanent = etat.Permanent with { Souffle = prix } };
+            var apres = Reducteur.AcheterUneAmelioration(copie, amelioration.Id);
+            if (ReferenceEquals(apres, copie)) return null;
+            switch (amelioration.Portee)
+            {
+                case PorteeDAmelioration.Globale:
+                {
+                    var avant = Economie.ProductionTotaleParSeconde(copie);
+                    var ensuite = Economie.ProductionTotaleParSeconde(apres);
+                    return ensuite.Gt(avant) ? Format.Remplir(E.APERCU_DEBIT, Format.Production(avant), Format.Production(ensuite)) : null;
+                }
+                case PorteeDAmelioration.Ciblee:
+                {
+                    var espece = Especes.ParId(amelioration.Espece);
+                    if (espece == null) return null;
+                    var avant = Economie.ProductionDeLEspece(copie, espece);
+                    var ensuite = Economie.ProductionDeLEspece(apres, espece);
+                    return ensuite.Gt(avant) ? Format.Remplir(E.APERCU_PRODUCTION, Format.Production(avant), Format.Production(ensuite)) : null;
+                }
+                case PorteeDAmelioration.Toucher:
+                    return Format.Remplir(E.APERCU_TOUCHER, Format.Production(Economie.ValeurDuToucher(copie)),
+                        Format.Production(Economie.ValeurDuToucher(apres)));
+                case PorteeDAmelioration.Sejour:
+                    return Format.Remplir(E.APERCU_SEJOUR, Format.Pourcent(Economie.FacteurDuSejour(copie)),
+                        Format.Pourcent(Economie.FacteurDuSejour(apres)));
+                case PorteeDAmelioration.Reliques:
+                    return Format.Remplir(E.APERCU_RELIQUES, Gardables(copie), Gardables(apres));
+                default:
+                    return null;
+            }
+        }
+
+        static string Gardables(EtatJeu etat)
+        {
+            var n = NoyauRenaissance.ReliquesGardables(etat);
+            return n == int.MaxValue ? E.TOUTES : n.ToString(Format.Chiffres);
         }
 
         public void Rafraichir(EtatJeu etat)
@@ -126,11 +208,17 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(carte.Achat.Cout, E.AU_MAXIMUM);
                     carte.Achat.Progresser(prix, prix);
                     carte.Achat.Regler(false);
+                    // « max » est déjà dans le prix : pas de seconde ligne.
+                    Elements.Montrer(carte.Achat.Raison, false);
+                    Elements.Montrer(carte.Effet, false);
                     continue;
                 }
                 Elements.Poser(carte.Achat.Cout, Format.Remplir(E.SOUFFLE_EN_RESERVE, Format.Cout(prix)));
-                carte.Achat.Progresser(reserve, prix);
-                carte.Achat.Regler(reserve.Gte(prix));
+                var effet = Effet(etat, carte.AmeliorationDeRenaissance);
+                Elements.Montrer(carte.Effet, effet != null);
+                if (effet != null) Elements.Poser(carte.Effet, effet);
+                // Ticket #56 : le Souffle ne s'attend pas, il se gagne en rentrant dans l'œuf.
+                carte.Achat.Expliquer(Disponibilites.EnSouffle(etat, prix));
             }
         }
     }

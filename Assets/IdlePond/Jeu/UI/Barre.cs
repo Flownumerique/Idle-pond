@@ -20,6 +20,7 @@ namespace IdlePond.Jeu.UI
     {
         readonly Label mana;
         readonly Label debit;
+        readonly Label toucher;
         readonly Label souffle;
         readonly Label enRentrant;
         readonly VisualElement remplissage;
@@ -39,8 +40,14 @@ namespace IdlePond.Jeu.UI
             gauche.Add(goutte);
             mana = Elements.Texte("chiffre mana barre-valeur", "", "mana-valeur");
             debit = Elements.Texte("doux sm barre-debit");
+            // Ce que rapporte un toucher (guide UI/UX V2 §3, ticket #55), sous le débit : les
+            // deux revenus du joueur, lus ensemble, sans ouvrir de fiche.
+            toucher = Elements.Texte("doux xs barre-toucher", "", "toucher-valeur");
+            var revenus = Elements.Conteneur("barre-revenus");
+            revenus.Add(debit);
+            revenus.Add(toucher);
             gauche.Add(mana);
-            gauche.Add(debit);
+            gauche.Add(revenus);
             haut.Add(gauche);
 
             var pastille = Elements.Conteneur("pastille-souffle", "pastille-souffle");
@@ -85,6 +92,11 @@ namespace IdlePond.Jeu.UI
                 ? Format.MontantAuDixieme(etat.Cycle.ManaCourant)
                 : Format.Montant(etat.Cycle.ManaCourant);
 
+        /// « +0,1 par toucher » : avec la précision des petits gains (`Format.Production`), pour
+        /// qu'un toucher de 0,05 ne s'écrive pas zéro.
+        public static string TexteDuToucher(EtatJeu etat) =>
+            Format.Remplir(E.PAR_TOUCHER, Format.Production(Economie.ValeurDuToucher(etat)));
+
         public void Rafraichir(EtatJeu etat)
         {
             var plein = Economie.EstSature(etat);
@@ -95,6 +107,7 @@ namespace IdlePond.Jeu.UI
                 ? E.CAPTATION_ARRETEE
                 : Format.Remplir(E.DEBIT, Format.Montant(Economie.ProductionTotaleParSeconde(etat))));
             Elements.Marquer(debit, "trouble", plein);
+            Elements.Poser(toucher, TexteDuToucher(etat));
             Elements.Poser(souffle, Format.Montant(etat.Permanent.Souffle));
             var lisible = NoyauRenaissance.GainLisible(etat);
             Elements.Montrer(enRentrant, lisible.HasValue);

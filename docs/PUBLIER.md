@@ -16,6 +16,39 @@ publier-webgl.sh ─► outils/unity.sh build webgl (Unity en batch) → Build/w
 Le script refuse de publier tant que des modifications ne sont pas commitées : ce qui est en
 ligne correspond toujours à un commit, qu'il affiche à la fin.
 
+## Quelle version est en ligne (ticket #48)
+
+Le constructeur (`Assets/IdlePond/Editeur/Constructeur.cs`) écrit **une seule fois** l'identité
+du build : version du jeu (`bundleVersion`), SHA complet du commit construit, date de
+compilation UTC, et si l'arbre avait des modifications non commitées. Il l'embarque dans le
+build (`Resources/identite-du-build.json`, généré puis effacé, jamais versionné) et la pose à
+côté d'`index.html` sous le nom `version.json`. Rien d'autre n'y entre : ni identifiant Vercel,
+ni chemin, ni secret.
+
+```json
+{
+    "version": "1.0",
+    "commit": "4a8efc31106b5066aa8603b98a83ac1b540314ce",
+    "date_utc": "2026-12-08T14:03:27Z",
+    "arbre_modifie": false
+}
+```
+
+`publier-webgl.sh` passe le SHA (`IDLEPOND_COMMIT`) au constructeur et refuse d'envoyer un
+build dont `version.json` ne porte pas ce SHA.
+
+Pour vérifier la production :
+
+1. `curl -s https://<le-domaine>/version.json` : le SHA et la date. Le fichier est servi en
+   `no-cache` (`outils/vercel.json`) : on lit toujours celui du dernier déploiement.
+2. Dans le jeu : l'écran d'accueil (en bas) et **Réglages ▸ Jeu ▸ À propos** affichent
+   `version 1.0 · 4a8efc3 · 2026-12-08 14:03 UTC`. Ce texte vient de la copie embarquée : il dit
+   le build qui tourne vraiment, même si le navigateur a gardé un ancien build en cache.
+3. Comparer avec `git log -1 --format=%H` sur le commit publié.
+
+Dans l'éditeur ou un build fait sans le constructeur, l'écran dit « build local, sans
+identité ». Un build `--sans-envoi` depuis un arbre modifié porte la mention « non commité ».
+
 ## Pourquoi pas un serveur de build
 
 Un essai le 2026-12-07 (Unity dans Docker sur un serveur Linux, images GameCI) a échoué sur la
@@ -60,8 +93,52 @@ commande, `-serial`) ou Unity Hub ouvert sur le serveur. Le PC, lui, a déjà la
 |---|---|
 | `outils/publier-webgl.sh` | build puis envoi ; `--sans-envoi` pour builder seulement |
 | `outils/unity.sh` | Unity en batch (`build webgl` appelle `Constructeur.WebGL`) |
-| `outils/vercel.json` | copié dans le build : les en-têtes gzip des `.unityweb` |
+| `outils/vercel.json` | copié dans le build : les en-têtes gzip des `.unityweb`, `version.json` sans cache |
 | `outils/publier.env.exemple` | le modèle des réglages secrets |
+| `outils/test_gabarit_webgl.js` | le gabarit face aux pannes de chargement (Playwright, sans Unity) |
+
+## Le chargement dans le navigateur (ticket #49)
+
+Le gabarit `Assets/WebGLTemplates/IdlePond/index.html` dit ce qui se passe :
+
+- la jauge suit la progression réelle de Unity ; sans progrès pendant 12 s, « Le chargement est
+  lent… » (aucun pourcentage inventé) ; après 45 s sans progrès, un message et **Réessayer**. Si
+  le chargement repart, le message s'efface de lui-même ;
+- loader introuvable ou coupé (`script.onerror`), erreur au démarrage (`createUnityInstance`
+  rejeté, bannière d'erreur Unity) : un message en français et **Réessayer**. Hors ligne
+  (`navigator.onLine`), le message le dit ;
+- **Réessayer recharge la page** : jamais deux instances Unity à la fois. IndexedDB (la
+  sauvegarde, `/idbfs`) n'est jamais effacée ni proposée à l'effacement ;
+- le détail technique (trace, chemin) part dans la console, pas à l'écran.
+
+Cas non récupérables, dits tels quels sans Réessayer : **WebGL indisponible** (navigateur trop
+ancien, accélération matérielle désactivée, certains modes « économie » ou bureaux à distance).
+Navigation privée : le jeu se charge, mais la sauvegarde peut être effacée à la fermeture.
+
+Compression : les fichiers sont en gzip avec `decompressionFallback` (le navigateur décompresse
+en JavaScript si le serveur n'envoie pas `Content-Encoding`) ; `outils/vercel.json` envoie quand
+même les bons en-têtes, ce qui évite la décompression en JavaScript sur Chromium et Safari.
+
+Vérifier le gabarit sans build Unity : `node outils/test_gabarit_webgl.js` (Playwright) — il
+sert le gabarit avec un faux loader et rejoue : chargement normal, loader introuvable puis
+Réessayer (la sauvegarde IndexedDB survit), démarrage raté, bannière d'erreur Unity, WebGL absent.
+
+## La sauvegarde dans le navigateur (ticket #50)
+
+La partie s'écrit toutes les 10 s et quand l'onglet perd le focus (un onglet caché ou un
+téléphone verrouillé n'envoie que cela dans un navigateur), puis à la fermeture si possible.
+Le fichier va dans `persistentDataPath`, monté sur IndexedDB : chaque écriture est suivie d'un
+`FS.syncfs` demandé par `Plugins/WebGL/Sauvegarde.jslib`, dont la réponse est lue.
+
+**Réglages ▸ Jeu ▸ Sauvegarde** dit ce qui est su, sans plus : « Enregistrée à 14:03:27 » une
+fois IndexedDB confirmé ; « en cours » tant qu'il n'a pas répondu ; un échec d'écriture (la
+précédente reste intacte, écriture par fichier temporaire) ou de confirmation (10 s sans
+réponse, stockage plein ou bloqué), avec la dernière heure confirmée.
+
+Limites : une fermeture forcée perd au plus ce qui a été joué depuis la dernière écriture
+(10 s, ou depuis la perte de focus). En navigation privée, ou si le site efface ses données,
+IndexedDB disparaît avec l'onglet : exporter le code de partie (Réglages ▸ Jeu) avant. Les
+copies de secours et l'export/import (#16) ne changent pas.
 
 ## En cas de problème
 

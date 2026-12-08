@@ -25,10 +25,10 @@ namespace IdlePond.Tests
         [Test, Description("une décimale au dixième, arrondie vers le bas, sous mille")]
         public void Le_montant_au_dixieme()
         {
-            Assert.That(Format.MontantAuDixieme(new Decimal(41.37)), Is.EqualTo("41.3"));
-            Assert.That(Format.MontantAuDixieme(new Decimal(58)), Is.EqualTo("58.0"));
-            Assert.That(Format.MontantAuDixieme(new Decimal(0.1)), Is.EqualTo("0.1"));
-            Assert.That(Format.MontantAuDixieme(new Decimal(999.96)), Is.EqualTo("999.9"));
+            Assert.That(Format.MontantAuDixieme(new Decimal(41.37)), Is.EqualTo("41,3"));
+            Assert.That(Format.MontantAuDixieme(new Decimal(58)), Is.EqualTo("58,0"));
+            Assert.That(Format.MontantAuDixieme(new Decimal(0.1)), Is.EqualTo("0,1"));
+            Assert.That(Format.MontantAuDixieme(new Decimal(999.96)), Is.EqualTo("999,9"));
             // Dès mille, l'écriture habituelle : un dixième n'y bouge plus rien.
             Assert.That(Format.MontantAuDixieme(new Decimal(1500)), Is.EqualTo(Format.Montant(new Decimal(1500))));
         }
@@ -50,7 +50,7 @@ namespace IdlePond.Tests
             var valeur = Economie.ValeurDuToucher(etat);
             Assert.That(Format.ToucherFractionnaire(valeur), Is.EqualTo(System.Math.Abs(valeur.ToNumber() - System.Math.Round(valeur.ToNumber())) >= 0.05));
             Assert.That(Barre.TexteDuMana(etat with { Cycle = etat.Cycle with { ManaCourant = new Decimal(41.37) } }),
-                Is.EqualTo(Format.ToucherFractionnaire(valeur) ? "41.3" : "41"));
+                Is.EqualTo(Format.ToucherFractionnaire(valeur) ? "41,3" : "41"));
         }
 
         [Test, Description("dix touchers rapprochés au même endroit : un seul chiffre, la somme exacte")]
@@ -66,7 +66,7 @@ namespace IdlePond.Tests
                 Assert.That(regroupe, Is.EqualTo(i > 0), $"toucher {i + 1}");
             }
             Assert.That(rafale.Total.Mana.ToString(), Is.EqualTo(attendu.ToString()));
-            Assert.That(CoucheDuToucher.TexteDeLEnvol(rafale.Total), Is.EqualTo("+1.0").Or.EqualTo("+1"));
+            Assert.That(CoucheDuToucher.TexteDeLEnvol(rafale.Total), Is.EqualTo("+1,0").Or.EqualTo("+1"));
         }
 
         [Test, Description("une pause, un autre endroit ou une mare devenue pleine : une nouvelle rafale")]

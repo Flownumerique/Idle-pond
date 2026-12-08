@@ -17,8 +17,12 @@
             <!-- Toucher la mare : au-dessus de la scène, sous tout le reste (CoucheDuToucher). -->
             <ui:VisualElement name="toucher" class="toucher" />
             <ui:VisualElement name="lieu" class="lieu" picking-mode="Ignore" />
+            <!-- L'objectif de la mare, sous le lieu (ticket #40). -->
+            <ui:VisualElement name="objectif" class="objectif" picking-mode="Ignore" />
             <!-- Revisiter ce qu'on a creusé, et la vue d'ensemble (tickets #28, #29). -->
             <ui:VisualElement name="visite" class="visite" picking-mode="Ignore" />
+            <!-- La carte des profondeurs découvertes, depuis la vue d'ensemble (ticket #41). -->
+            <ui:VisualElement name="carte-des-profondeurs" class="carte-des-profondeurs" />
             <ui:VisualElement name="retour" class="retour" />
             <ui:VisualElement name="annonces" picking-mode="Ignore" />
             <ui:VisualElement name="creuser" class="creuser" />

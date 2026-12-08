@@ -48,6 +48,10 @@ namespace IdlePond.Jeu.UI
         Vector2Int resolutionDeBase;
 
         Barre barre;
+        PagesDeLOeuf pagesDeLOeuf;
+
+        /// La page ouverte dans le tiroir de l'œuf (ticket #58) ; pour les tests de jeu.
+        public PageDeLOeuf PageDeLOeufOuverte => pagesDeLOeuf?.Ouverte ?? PageDeLOeuf.Rentrer;
         Lieu lieu;
         Creusement creusement;
         OffrandeALaPierre pierre;
@@ -191,7 +195,7 @@ namespace IdlePond.Jeu.UI
 
             // La roue ouvre la pause (2026-12-01) ; les réglages sont un geste de la pause.
             barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
-            lieu = new Lieu(racine.Q<VisualElement>("lieu"));
+            lieu = new Lieu(racine.Q<VisualElement>("lieu"), SceneDessinee);
             creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser(),
                 () => dock?.Choisir(Tiroir.Especes), surReductions: () => OuvrirLesReductions(VueDeDebloquer.Creuser));
             // Ticket #32 : en tête des espèces, ce qui rend Améliorer moins cher (Geste sûr).
@@ -202,7 +206,22 @@ namespace IdlePond.Jeu.UI
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
-            visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee);
+            carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee,
+                () => OuvrirLesReductions(VueDeDebloquer.Lieux));
+            visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee, () =>
+            {
+                carteDesProfondeurs.Ouvrir(true);
+                carteDesProfondeurs.Rafraichir(p.Etat);
+            });
+            objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
+                () => reglages != null && reglages.Courants.Indications && Scene.Guidage.Lire(p.Etat) != Scene.EtapeDuGuidage.Aucune,
+                () => reglages != null && reglages.Courants.ObjectifReplie,
+                replie =>
+                {
+                    reglages?.Modifier(r => r with { ObjectifReplie = replie });
+                    objectif.Rafraichir(p.Etat);
+                },
+                quel => dock?.Choisir(quel));
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour());
             fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene);
@@ -235,6 +254,9 @@ namespace IdlePond.Jeu.UI
                     return images != null && image < images.Length ? images[image] : null;
                 });
             ameliorations = new AmeliorationsDeRenaissance(racine.Q<VisualElement>("ameliorations"), id => p.AcheterUneAmelioration(id), () => p.ToutAmeliorer());
+            // Ticket #58 : préparer la renaissance d'un côté, dépenser le Souffle de l'autre.
+            pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
+                racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
             debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.AcheterUnBonus(id));
             annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id), OuvrirLeChapitre);
             dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir);
@@ -257,7 +279,7 @@ namespace IdlePond.Jeu.UI
                 });
             accueil = new Accueil(racine.Q<VisualElement>("accueil"), EffacerLaPartie,
                 () => dock.Choisir(Tiroir.Reglages),
-                AffichageDeLApplication.QuitterPossible, Application.Quit, Application.version,
+                AffichageDeLApplication.QuitterPossible, Application.Quit, Format.Identite(IdentiteDuBuild.DuJeu()),
                 () => reglages != null && reglages.Courants.MouvementReduit,
                 AfficherLesAnnonces);
             pause = new Pause(racine.Q<VisualElement>("pause"), reglages, AffichageDeLApplication.Mobile,
@@ -275,7 +297,7 @@ namespace IdlePond.Jeu.UI
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, visite.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
+                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
                 ameliorerMoinsCher.Rafraichir,
@@ -348,6 +370,7 @@ namespace IdlePond.Jeu.UI
 
         /// Le tiroir d'avant : quitter la Bibliothèque marque son récit comme lu.
         Tiroir tiroirPrecedent = Tiroir.Aucun;
+        readonly MemoireDeDefilement defilements = new MemoireDeDefilement();
 
         /// Le délai entre une descente et sa première annonce : le temps que le fond s'ouvre et que
         /// l'alevin y plonge (ticket #22) : le joueur voit son geste avant toute annonce.
@@ -678,6 +701,9 @@ namespace IdlePond.Jeu.UI
             annonces?.Suspendre(actif != Tiroir.Aucun);
             // Quitter la Bibliothèque : ce qu'elle racontait est lu.
             if (tiroirPrecedent == Tiroir.Journal && actif != Tiroir.Journal) succes?.RecitLu();
+            // Tickets #26, #35 : le tiroir qu'on quitte garde sa position de défilement.
+            if (tiroirPrecedent != actif) defilements.Garder(tiroirPrecedent, defilement.scrollOffset);
+            var changeDeTiroir = tiroirPrecedent != actif;
             tiroirPrecedent = actif;
             // Quitter les réglages, même pour un autre tiroir, désarme ce qui attendait une
             // confirmation : un seul toucher au retour ne doit rien effacer.
@@ -691,7 +717,17 @@ namespace IdlePond.Jeu.UI
                 Elements.Poser(titreDuTiroir, titre);
                 Elements.Poser(sousTitreDuTiroir, sousTitre);
                 foreach (var paire in contenus) Elements.Montrer(paire.Value, paire.Key == actif);
-                defilement.scrollOffset = Vector2.zero;
+                if (changeDeTiroir)
+                {
+                    // Posée tout de suite, puis après la mise en page : avant elle, la liste n'a
+                    // pas encore sa hauteur et le défilement serait ramené en haut.
+                    var position = defilements.Retrouver(actif);
+                    defilement.scrollOffset = position;
+                    defilement.schedule.Execute(() =>
+                    {
+                        if (dock.Actif == actif) defilement.scrollOffset = position;
+                    });
+                }
                 var voilee = AvecVoile(actif);
                 Elements.Montrer(voile, voilee);
                 if (!voilee) voile.RemoveFromClassList("ouvert");
@@ -757,6 +793,8 @@ namespace IdlePond.Jeu.UI
             if (debloquer == null || dock == null) return;
             debloquer.Choisir(vue);
             if (partie != null) debloquer.Rafraichir(partie.Etat);
+            // Un lien vers une entrée : le tiroir s'ouvre en haut, sur elle.
+            if (dock.Actif != Tiroir.Debloquer) defilements.ParUnLien();
             dock.Choisir(Tiroir.Debloquer);
         }
 
@@ -765,6 +803,8 @@ namespace IdlePond.Jeu.UI
         Scene.SceneDeLaMare sceneDessinee;
 
         Visite visite;
+        ObjectifDeLaMare objectif;
+        CarteDesProfondeurs carteDesProfondeurs;
 
         Scene.SceneDeLaMare SceneDessinee()
         {

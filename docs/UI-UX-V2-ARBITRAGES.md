@@ -1,0 +1,118 @@
+# UI/UX V2 — arbitrages et propositions en attente
+
+Ce journal suit le [guide UI/UX V2](UI-UX-V2.md). Il distingue trois choses : ce qui est
+appliqué, ce qui est seulement proposé et attend l'auteur ou le Codex, et ce qui contredit un
+acquis et doit être tranché. Rien ici ne modifie une constante, une partie de référence ou un
+texte canonique.
+
+## Appliqué (ticket #55)
+
+- **Séparateur décimal français.** Tout ce que l'écran écrit passe par `Format.Chiffres`,
+  l'invariante avec une virgule : « 1,25 M », « 0,3 mana/s », « 1,50e+6 ». Les trois notations
+  (suffixes, scientifique, ingénieur) restent disponibles, et leurs arrondis sont inchangés : un
+  coût est arrondi vers le haut, un gain vers le bas. Les sauvegardes, relevés et `version.json`
+  gardent le point. Les tests ont été mis à jour, et l'un d'eux vérifie la virgule sous `fr-FR`
+  comme sous `en-US`.
+- **HUD.**
+  - On y lit le solde (dominant), le débit effectif par seconde et, nouveau, le gain d'un
+    toucher (« +0,1 par toucher »).
+  - L'étiquette du lieu dit le lieu et la profondeur **observés**, et non plus le fond atteint
+    (§4 : « la profondeur observée n'est pas le maximum atteint »).
+  - La jauge de contenance est nommée (#23).
+  - Le Souffle et le gain de renaissance n'apparaissent qu'avec leur révélation.
+
+## Proposé, non appliqué : noms de la navigation
+
+Le guide (§3) propose **Alevin / Espèces / Explorer / Carnet / Œuf**. Le dock actuel garde
+**Toi / Espèces / L'œuf / Bibliothèque** (tiroir `Journal`), et Débloquer n'est plus un bouton du dock depuis #32.
+
+| Aujourd'hui | Proposition | Remarque |
+|---|---|---|
+| Toi | Alevin | Le nom suit le héros, mais « Alevin » n'est juste qu'au premier stade (#20, 4 tailles). Il faudrait alors un libellé qui suive la croissance, ou garder « Toi ». |
+| Espèces | Espèces | Inchangé. |
+| — | Explorer | Il regrouperait la carte des profondeurs (#41), la vue d'ensemble et Creuser. Aujourd'hui ces gestes sont sur la mare. |
+| Bibliothèque | Carnet | Simple renommage, avec un risque de confusion avec le « carnet » des fiches d'espèces (UI-UX-V2-ESPECES). |
+| L'œuf | Œuf | Inchangé ; #58 en sépare la préparation de la renaissance. |
+
+À faire valider par l'auteur et le Codex avant de changer quoi que ce soit. Il faut aussi
+conserver l'ordre de révélation (#23), pour qu'un bouton qui apparaît ne déplace pas les autres.
+
+## À trancher : la production par espèce toujours chiffrée
+
+- **Ce que dit le canon.**
+  - Noyau v1.0 : le nœud Entretien n° 3 porte le verbe `lecture_debits`.
+  - Décision du 2026-11-14 (RESULTATS, ROADMAP) : sans « Compter les siens », les débits par
+    espèce ne se lisent pas, et l'écran montre une part sans chiffre.
+- **Ce qui est livré.** Depuis #31 (PR #54), chaque carte d'espèce affiche sa production
+  chiffrée (`Mare.cs`). « Compter les siens » n'ouvre plus que la table de captation.
+- **Le conflit.** Le verbe `lecture_debits` perd une partie de son effet visible : il ne garde
+  que la décomposition, ce qui est déjà ce que le guide demande de préserver (UI-UX-V2-ESPECES).
+- **Décision attendue.**
+  - Option a : confirmer #31, et amender la description du nœud en « lire le détail de
+    captation ».
+  - Option b : revenir à la part sans chiffre tant que le nœud n'est pas appris.
+- **Comportement actuel.** Celui de #31 est conservé tel quel en attendant. Le code n'est pas
+  modifié.
+
+## L'œuf (ticket #58)
+
+- **Appliqué.**
+  - Deux pages : « Préparer la renaissance » et « Dépenser le Souffle » (`PagesDeLOeuf`).
+    Les deux panneaux d'avant sont gardés tels quels, achats groupés compris (Tout améliorer).
+  - Les améliorations sont rangées selon leur **portée au noyau** : toute la mare, une espèce
+    à la fois, ton toucher, ton séjour, tes reliques.
+  - Chaque carte dit l'effet réel d'un rang de plus, avant » après. Il est lu sur une copie de
+    la partie par le réducteur, et rien n'est affiché au maximum ni quand l'effet ne se voit
+    pas encore.
+- **Proposé, non appliqué.** Les familles du guide (captation / croissance / exploration /
+  héritage) attendent la validation du noyau. Le rangement par portée n'invente ni bonus ni
+  famille.
+
+## Retours : inventaire et intensités (ticket #59)
+
+Inventaire de ce qui existe déjà. Rien n'est refait.
+
+| Événement | Intensité | Son (`Sons`) | Vibration (`Vibrations`) | Gerbe (`Gerbes`) |
+|---|---|---|---|---|
+| Toucher la mare | courant | toucher, hauteur variée | 12 ms | onde |
+| Creux ordinaire | courant | roche | — | roche qui cède |
+| Première brasse (#22) | seuil | roche | — | roche qui cède, plongée suivie par la caméra |
+| Achat (cran, bonus, amélioration) | courant | — | — | — (confirmation dans la carte, #25) |
+| Eau troublée, contenance pleine, descente bloquée/rouverte | courant | trouble (eau troublée seule) | — | vase (eau troublée seule) |
+| Seuil d'espèce | seuil | seuil | 25 ms | couronne d'or |
+| Tribu ralliée | seuil | ralliement | 40 ms | éclair d'eau claire |
+| Héros grandi, nœud appris, succès, offrande | seuil | — | — | — (annonces) |
+| Percée vers un lieu | exceptionnel | percée | 60 ms | percée contre la membrane |
+| Renaissance | exceptionnel | renaissance | 90 ms | — (éclosion, #44) |
+
+- **Appliqué.**
+  - La table `IntensitesDeRetour` est la référence.
+  - Des tests vérifient qu'un retour courant ne vibre jamais, qu'un retour exceptionnel sonne
+    et vibre, et qu'un retour plus fort ne vibre jamais moins qu'un plus faible.
+  - Le mouvement réduit, les volumes et la file d'annonces (#25) ne changent pas.
+- **À faire avec l'art et le son.** Le retour de seuil propre à chaque peuple (vague du Chœur,
+  nid de la Garde…) et le changement visuel du lieu synchronisé à l'achat. Ces nouveaux
+  éléments de DA doivent suivre la Bible et être validés (#30, #42, #44). Aucun effet générique
+  n'a été ajouté en attendant.
+
+## Revue des compléments du 2026-12-08
+
+Les tickets ont reçu un « Complément UI/UX V2 », et certains une « Revue Espèces — fantasy ».
+Voici ce qui est traité dans le code, et ce qui attend l'art, l'auteur ou un appareil réel.
+Rien de cela n'a encore été compilé ni joué dans Unity.
+
+| Ticket | Traité dans le code | En attente |
+|---|---|---|
+| #22 | La première brasse est un retour de seuil (`IntensitesDeRetour`). La plongée, la caméra et l'anti-double-achat de #54 sont gardés. | Validation sur un build. |
+| #26 | Chaque tiroir retrouve sa position de défilement ; un lien explicite repart du haut. | Volet compact/intermédiaire/étendu, vraie disposition PC en paysage, tests de rotation sur appareil. |
+| #27 | Virgule décimale, raisons d'indisponibilité lisibles sans survol (#56). | Contraste et glyphes à vérifier en jeu. |
+| #28 #29 #34 | La profondeur observée est distinguée du fond atteint (HUD) ; la navigation de #54 est réutilisée. | Pan horizontal et trois cadrages : ils dépendent des habitats élargis (#30). |
+| #31 | Arbitrage « Compter les siens » consigné ci-dessus. | Fiche complète de la tribu (sprite, magie, histoire) : contenu canonique à fournir. |
+| #32 #41 | La carte dit la maîtrise, les bonus à prendre ou la maîtrise qui ouvre le prochain, avec un lien vers les bonus du lieu. | Onglet Explorer (renommage à valider) ; aperçu visuel avant/après, qui attend #30. |
+| #35 | Filtres Toutes / Lieu actuel / Disponibles, lieux repliables, défilement gardé. | Vue compacte/détaillée mémorisée ; le tri par production attend l'arbitrage de #31. |
+| #40 | L'objectif dit le prix du prochain pas, à côté de sa jauge. | — |
+| #44 | Préparer la renaissance est séparé du Souffle (#58). | Animation d'éclosion (art). |
+| #55 #56 #58 #59 | Voir les sections plus haut. | Retours propres à chaque peuple (art). |
+| #30 #42 | — | Art et validation par l'auteur (habitats, signatures des six peuples). |
+| #39 #43 #45 #46 #47 #57 | — | Pas commencés après la revue. |
+| #51 #52 #53 | — | Appareils réels, recette. |

@@ -69,7 +69,7 @@ namespace IdlePond.Jeu.UI
             if (quitterDisponible) colonne.Add(BoutonSobre(E.QUITTER, "accueil-quitter", quitter));
 
             racine.Add(colonne);
-            racine.Add(Elements.Texte("tu xs accueil-version", Format.Remplir(E.VERSION, version)));
+            racine.Add(Elements.Texte("tu xs accueil-version", version, "accueil-version"));
             Elements.Montrer(racine, false);
         }
 

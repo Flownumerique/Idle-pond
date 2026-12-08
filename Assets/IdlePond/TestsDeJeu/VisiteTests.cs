@@ -104,5 +104,32 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.VueDEnsemble, Is.False, "toucher une profondeur y va, de près");
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(mana), "dans la vue d'ensemble, le toucher ne récolte pas");
         }
+
+        [UnityTest, Description("ticket #41 : la carte, depuis la vue d'ensemble, mène à un creux sans rien coûter")]
+        public IEnumerator La_carte_mene_a_un_creux_decouvert()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 5 } });
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            for (var i = 0; i < 120 && Racine()?.Q("visite-ensemble") == null; i++) yield return null;
+            yield return null;
+            scene.MontrerLEnsemble(true);
+            // La visite se rafraîchit au pas de la partie (dix fois par seconde).
+            yield return new WaitForSecondsRealtime(0.3f);
+            var bouton = Racine().Q("visite-carte");
+            Assert.That(bouton.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "la carte s'ouvre depuis la vue d'ensemble");
+            yield return Doigt.Toucher(bouton);
+            yield return null;
+            Assert.That(Racine().Q("carte-des-profondeurs").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            var avant = partie.Etat;
+            yield return Doigt.Toucher(Racine().Q("carte-bande-1"));
+            yield return null;
+            Assert.That(scene.BandeObservee, Is.EqualTo(1));
+            Assert.That(scene.VueDEnsemble, Is.False);
+            Assert.That(Racine().Q("carte-des-profondeurs").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant), "rien ne se paie, rien ne se récolte");
+            Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(5));
+        }
     }
 }
