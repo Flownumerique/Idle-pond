@@ -72,3 +72,7 @@ Voir [spécification Carnet](UI-UX-V2-CARNET.md) et [planche](da/inspirations/ui
 
 ## 13. Revue Expéditions — direction approuvée le 2026-12-08
 Voir [spécification Expéditions](UI-UX-V2-EXPEDITIONS.md) et [planche](da/inspirations/ui-ux-v2/expeditions.svg). Centre compact, préparation tribu/destination, comparaison économique, départ/retour visibles, widget et carte, retour exact et Carnet. L'auteur souhaite un rendement variable d'environ 95–125 % du débit de départ × durée, au lieu de 120 % fixe. Étude #65 distincte : distribution, RNG, migration et équilibre à arbitrer avant code ; rendement exact proposé au retour, crédit limité par contenance. Une seule expédition, durées et chances de reliques inchangées. Simultanéité/automatisation futures non validées.
+
+
+## 14. Revue Accueil, réglages et démarrage — treize propositions validées le 2026-12-08
+Voir [spécification complète](UI-UX-V2-ACCUEIL-REGLAGES.md) et [planche](da/inspirations/ui-ux-v2/accueil-reglages.svg). Accueil sur vraie mare, nouvelle partie dans gestion de sauvegarde, chargement fiable, préambule et gestes réels sans esprit anticipé, bilan d'absence et menu sans pause économique, modes normal/minimal/contemplation, six catégories, aperçu accessibilité, profils à mesurer, sauvegarde confirmée et export de secours, diagnostic volontaire et crédits. Préserver acquis #21/#22/#24/#40/#46/#48/#49/#50. Aucun changement de noyau ; noms à arbitrer. Les huit revues sont désormais documentées ; reste la terminologie/navigation, l'ordre de développement et la recette.
