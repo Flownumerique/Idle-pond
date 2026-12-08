@@ -68,6 +68,8 @@ namespace IdlePond.Jeu.UI
         readonly Action<string, string> surExpedition;
         readonly VisualElement puceUnCran;
         readonly VisualElement puceAuSeuil;
+        readonly VisualElement facon;
+        readonly VisualElement plusLoin;
 
         /// Comment « Monter » achète : un cran, ou un lot jusqu'au prochain seuil. Un choix
         /// d'écran, gardé le temps de la séance — il ne change aucune règle.
@@ -109,7 +111,7 @@ namespace IdlePond.Jeu.UI
             racine.AddToClassList("panneau");
 
             // En tête : la façon de monter. Deux puces, comme les vues de « Débloquer ».
-            var facon = Elements.Conteneur("filtres filtres-mana", "facon-de-monter");
+            facon = Elements.Conteneur("filtres filtres-mana", "facon-de-monter");
             facon.Add(Elements.Texte("doux sm facon-de-monter-titre", E.FACON_DE_MONTER));
             puceUnCran = Puce("monter-un-cran", E.MONTER_UN_CRAN, false);
             puceAuSeuil = Puce("monter-au-seuil", E.MONTER_JUSQU_AU_SEUIL, true);
@@ -130,7 +132,7 @@ namespace IdlePond.Jeu.UI
             }
             if (Assises.Toutes.Any(a => a.IndexPremierPalier >= Assises.PALIERS_LIVRES))
             {
-                var plusLoin = Elements.Conteneur("lieu-a-venir");
+                plusLoin = Elements.Conteneur("lieu-a-venir", "lieu-a-venir");
                 plusLoin.Add(new Icone(Icones.CADENAS));
                 plusLoin.Add(Elements.Texte("doux base", E.INCONNU));
                 racine.Add(plusLoin);
@@ -181,11 +183,18 @@ namespace IdlePond.Jeu.UI
             var mana = etat.Cycle.ManaCourant;
             var limite = Economie.Contenance(etat);
 
+            // Ticket #35 : la façon d'améliorer ne sert qu'une fois une espèce accueillie ; des
+            // espèces encore hors d'atteinte, une seule se montre, l'indice de la prochaine
+            // rencontre. Le catalogue complet reste dans la Bibliothèque.
+            Elements.Montrer(facon, cartes.Any(c => NiveauDe(etat, c.Espece.Id) > 0));
+            var prochaine = ProchaineRencontre(etat);
+
             foreach (var carte in cartes)
             {
                 var espece = carte.Espece;
                 var atteinte = espece.Palier < etat.Cycle.PaliersOuverts;
                 var niveau = NiveauDe(etat, espece.Id);
+                Elements.Montrer(carte.Racine, atteinte || ReferenceEquals(carte, prochaine));
 
                 Elements.Marquer(carte.Racine, "verrouillee", !atteinte);
                 // Inatteinte, sa vignette est grise (celle du .uss) : sa couleur la trahirait.
@@ -237,15 +246,16 @@ namespace IdlePond.Jeu.UI
                 Apercevoir(carte, etat);
             }
 
-            var premierFerme = true;
             Assise precedent = null;
+            var toutAtteint = true;
             foreach (var groupe in groupes)
             {
                 var lieu = groupe.Lieu;
                 var atteint = lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts;
-                // Le premier lieu qu'on n'atteint pas se montre, verrouillé ; les suivants non.
-                var visible = atteint || premierFerme;
-                if (!atteint) premierFerme = false;
+                if (!atteint) toutAtteint = false;
+                // Un lieu qu'on n'atteint pas reste replié, sauf s'il garde la prochaine
+                // rencontre (ticket #35) : alors son en-tête la situe, verrouillé.
+                var visible = atteint || (prochaine != null && groupe.Cartes.Contains(prochaine));
                 Elements.Montrer(groupe.Tete, visible);
                 Elements.Montrer(groupe.Liste, visible);
                 Elements.Marquer(groupe.Tete, "verrouillee", !atteint);
@@ -263,7 +273,15 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(groupe.SousTitre, Format.Remplir(E.PLUS_BAS_QUE, Format.NomDeLAssise(precedent.Id)));
                 precedent = lieu;
             }
+            // « ??? » au-delà de ce qui est livré : seulement quand tout le reste est atteint.
+            if (plusLoin != null) Elements.Montrer(plusLoin, toutAtteint);
         }
+
+        /// La prochaine rencontre (ticket #35) : la carte de l'espèce la moins profonde qu'on
+        /// n'atteint pas encore ; null quand tout est atteint.
+        Carte ProchaineRencontre(EtatJeu etat) =>
+            cartes.Where(c => c.Espece.Palier >= etat.Cycle.PaliersOuverts)
+                .OrderBy(c => c.Espece.Palier).FirstOrDefault();
 
         /// Convaincue, une tribu montre son représentant dans la vignette ; sinon, l'icône à sa
         /// couleur (ou grise). On ne retouche le style que s'il change.
