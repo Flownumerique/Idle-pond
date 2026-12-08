@@ -801,7 +801,11 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUFFLE_LAISSE = "Souffle que le vivant a laissé";
             public const string CHARGE_GARDEE = "Ce que la mare gardera de ta charge";
             public const string PLUS_DENSE = "plus dense";
-            public const string RESTER_OU_PARTIR = "Rester plus longtemps fait monter le Souffle. Partir maintenant fait descendre plus bas.";
+            /// Revue Renaissance : le Souffle suit le plus fort débit de la vie (`GainDeSoufflePrevu`),
+            /// pas le temps ; attendre seul ne le fait pas monter.
+            public const string RESTER_OU_PARTIR = "Le Souffle suit le plus fort débit de cette vie : rester pour faire grandir la mare peut le faire monter, attendre seul ne le change pas. Partir maintenant fait descendre plus bas.";
+            public const string SOUFFLE_APRES_LE_RETOUR = "Réserve {0} → {1} après le retour";
+            public const string GAIN_NUL = "Rien encore : le débit de cette vie est resté trop faible pour laisser du Souffle. Tu peux rentrer quand même.";
             public const string RENTRER = "Rentrer";
             public const string RESTER = "Rester";
 
