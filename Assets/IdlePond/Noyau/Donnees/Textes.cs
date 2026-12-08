@@ -1090,6 +1090,14 @@ namespace IdlePond.Noyau.Donnees
             public const string FICHE_CONTENANCE_DETAIL = "C’est le plus de mana que tu peux garder à la fois : au-delà, il se perd dans l’eau. Rester auprès d’elle l’agrandit.";
             public const string FICHE_PAR_TOUCHER = "Par toucher";
             public const string FICHE_RETOURS = "Retours dans l’œuf";
+            /// D'où viennent les chiffres de la fiche (ticket #47) : les termes du noyau.
+            public const string EXPLICATIONS_TITRE = "D’où viennent tes chiffres";
+            public const string EXPLICATIONS_TOTAL = "= {0}";
+            public const string TERME_CONTENANCE_GARDEE = "contenance_gardee";
+            public const string TERME_ACQUIS_DE_SEJOUR = "acquis_de_sejour";
+            public const string SOURCE_RENAISSANCES = "fixée à ta dernière renaissance";
+            public const string SOURCE_SEJOUR = "ce que rester a ajouté, perdu en rentrant sauf ce qui se fixe";
+            public const string SOURCE_SAVOIR = "un savoir appris";
 
             /* — Le tiroir « Espèces » ———————————————————————————————————————————————— */
             public const string CRAN_ET_DEBIT = "Niveau {0} · ";

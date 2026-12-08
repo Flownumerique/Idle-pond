@@ -115,5 +115,6 @@ Rien de cela n'a encore été compilé ni joué dans Unity.
 | #55 #56 #58 #59 | Voir les sections plus haut. | Retours propres à chaque peuple (art). |
 | #30 #42 | — | Art et validation par l'auteur (habitats, signatures des six peuples). |
 | #46 | Contemplation et affichage minimal, depuis la pause ; Échap ou « Revenir » en sortent ; raccourcis coupés, annonces suspendues ; jamais au lancement. | Pan dans un habitat étendu (#30) ; essais sur tablette et en rotation. |
-| #39 #43 #45 #47 #57 | — | Pas commencés après la revue. |
+| #47 | Section repliable « D’où viennent tes chiffres » dans la fiche : toucher et capacité terme à terme, avec leur source, lus sur le noyau ; seulement avec « Compter les siens ». | Coûts et absence ; observatoire complet (#57). |
+| #39 #43 #45 #57 | — | Pas commencés après la revue. |
 | #51 #52 #53 | — | Appareils réels, recette. |

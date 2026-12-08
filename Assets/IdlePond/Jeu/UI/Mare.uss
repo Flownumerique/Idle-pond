@@ -2493,3 +2493,13 @@
     top: auto;
     bottom: var(--marge);
 }
+
+/* Ticket #47 : d ou viennent les chiffres de la fiche. */
+.explications-tete {
+    min-height: 88px;
+}
+
+.explications-total {
+    align-self: flex-end;
+    margin: 6px 0 16px 0;
+}

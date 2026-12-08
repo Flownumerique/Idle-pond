@@ -1,0 +1,126 @@
+using System.Collections.Generic;
+using IdlePond.Noyau;
+using UnityEngine.UIElements;
+using Decimal = IdlePond.Noyau.Decimal;
+using E = IdlePond.Noyau.Donnees.Textes.Ecran;
+
+namespace IdlePond.Jeu.UI
+{
+    /// <summary>
+    /// D'où viennent les chiffres de la fiche (ticket #47) : le toucher et la capacité, terme à
+    /// terme, avec la source de chacun. Ce sont les lignes du noyau, sans nouveau calcul :
+    /// `Economie.DetailDuToucher` pour le toucher, et pour la capacité les trois facteurs de
+    /// `Economie.Contenance`. Le produit des lignes redonne la valeur affichée.
+    ///
+    /// C'est le savoir de « Compter les siens », comme la table de captation : sans ce nœud, la
+    /// section ne se montre pas, et aucune formule ne se lit avant son heure.
+    /// </summary>
+    public static class LectureDesExplications
+    {
+        public sealed record Ligne(string Terme, string Valeur, string Source);
+
+        /// Les trois facteurs de la capacité : la contenance gardée, l'acquis du séjour, le savoir.
+        public sealed record FacteursDeContenance(Decimal Gardee, double Sejour, double Savoir);
+
+        public static FacteursDeContenance Contenance(EtatJeu etat) => new FacteursDeContenance(
+            etat.Permanent.ContenanceMana, 1 + etat.Cycle.AcquisDeSejour,
+            Technique.FacteurDeTechnique(etat, TermeDeFormule.ContenanceDeDepart));
+
+        public static IReadOnlyList<Ligne> LignesDeLaContenance(EtatJeu etat)
+        {
+            var f = Contenance(etat);
+            var lignes = new List<Ligne>
+            {
+                new Ligne(E.TERME_CONTENANCE_GARDEE, Format.Montant(f.Gardee), E.SOURCE_RENAISSANCES),
+                new Ligne(E.TERME_ACQUIS_DE_SEJOUR, Format.Terme(f.Sejour), E.SOURCE_SEJOUR),
+            };
+            // Un facteur neutre ne s'écrit pas : il n'explique rien.
+            if (f.Savoir != 1)
+                lignes.Add(new Ligne(Termes.Identifiant(TermeDeFormule.ContenanceDeDepart), Format.Terme(f.Savoir), E.SOURCE_SAVOIR));
+            return lignes;
+        }
+
+        public static IReadOnlyList<Ligne> LignesDuToucher(EtatJeu etat)
+        {
+            var lignes = new List<Ligne>();
+            foreach (var l in Economie.DetailDuToucher(etat))
+                lignes.Add(new Ligne(Termes.Identifiant(l.Terme), Format.Terme(l.Valeur), Format.SourceDuTerme(l.Source)));
+            return lignes;
+        }
+
+        /// La section se montre-t-elle ? Le savoir de « Compter les siens ».
+        public static bool Lisible(EtatJeu etat) => Economie.LitLesDebits(etat);
+    }
+
+    /// La section repliable de la fiche du héros (ticket #47). Repliée par défaut.
+    public sealed class ExplicationsDuHeros
+    {
+        readonly VisualElement racine;
+        readonly VisualElement corps;
+        readonly VisualElement tableDuToucher;
+        readonly VisualElement tableDeLaContenance;
+        readonly Label totalDuToucher;
+        readonly Label totalDeLaContenance;
+        bool ouverte;
+
+        public ExplicationsDuHeros(VisualElement parent)
+        {
+            racine = Elements.Conteneur("carte explications", "explications");
+            var tete = Elements.Conteneur("rangee entre lien explications-tete", "explications-tete");
+            tete.Add(Elements.Texte("titre doux base", E.EXPLICATIONS_TITRE));
+            tete.AddManipulator(new Clickable(() =>
+            {
+                ouverte = !ouverte;
+                Elements.Montrer(corps, ouverte);
+            }));
+            racine.Add(tete);
+            corps = Elements.Conteneur("explications-corps", "explications-corps");
+            corps.Add(Elements.Texte("doux sm", E.FICHE_PAR_TOUCHER));
+            tableDuToucher = Elements.Conteneur("table");
+            corps.Add(tableDuToucher);
+            totalDuToucher = Elements.Texte("chiffre mana base explications-total");
+            corps.Add(totalDuToucher);
+            corps.Add(Elements.Texte("doux sm", E.FICHE_CONTENANCE));
+            tableDeLaContenance = Elements.Conteneur("table");
+            corps.Add(tableDeLaContenance);
+            totalDeLaContenance = Elements.Texte("chiffre mana base explications-total");
+            corps.Add(totalDeLaContenance);
+            racine.Add(corps);
+            Elements.Montrer(corps, false);
+            parent.Add(racine);
+        }
+
+        public void Rafraichir(EtatJeu etat)
+        {
+            var lisible = LectureDesExplications.Lisible(etat);
+            Elements.Montrer(racine, lisible);
+            if (!lisible || !ouverte) return;
+            Remplir(tableDuToucher, LectureDesExplications.LignesDuToucher(etat));
+            Elements.Poser(totalDuToucher, Format.Remplir(E.EXPLICATIONS_TOTAL, Format.Montant(Economie.ValeurDuToucher(etat))));
+            Remplir(tableDeLaContenance, LectureDesExplications.LignesDeLaContenance(etat));
+            Elements.Poser(totalDeLaContenance, Format.Remplir(E.EXPLICATIONS_TOTAL, Format.Montant(Economie.Contenance(etat))));
+        }
+
+        static void Remplir(VisualElement table, IReadOnlyList<LectureDesExplications.Ligne> lignes)
+        {
+            while (table.childCount < lignes.Count)
+            {
+                var rangee = Elements.Conteneur("table-ligne");
+                rangee.Add(Elements.Texte("chiffre tu sm table-terme"));
+                rangee.Add(Elements.Texte("chiffre base table-valeur"));
+                rangee.Add(Elements.Texte("tu sm table-source"));
+                table.Add(rangee);
+            }
+            for (var i = 0; i < table.childCount; i++)
+            {
+                var rangee = table[i];
+                var visible = i < lignes.Count;
+                Elements.Montrer(rangee, visible);
+                if (!visible) continue;
+                Elements.Poser((Label)rangee[0], lignes[i].Terme);
+                Elements.Poser((Label)rangee[1], lignes[i].Valeur);
+                Elements.Poser((Label)rangee[2], lignes[i].Source);
+            }
+        }
+    }
+}
