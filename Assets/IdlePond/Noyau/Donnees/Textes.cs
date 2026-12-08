@@ -801,7 +801,11 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUFFLE_LAISSE = "Souffle que le vivant a laissé";
             public const string CHARGE_GARDEE = "Ce que la mare gardera de ta charge";
             public const string PLUS_DENSE = "plus dense";
-            public const string RESTER_OU_PARTIR = "Rester plus longtemps fait monter le Souffle. Partir maintenant fait descendre plus bas.";
+            /// Revue Renaissance : le Souffle suit le plus fort débit de la vie (`GainDeSoufflePrevu`),
+            /// pas le temps ; attendre seul ne le fait pas monter.
+            public const string RESTER_OU_PARTIR = "Le Souffle suit le plus fort débit de cette vie : rester pour faire grandir la mare peut le faire monter, attendre seul ne le change pas. Partir maintenant fait descendre plus bas.";
+            public const string SOUFFLE_APRES_LE_RETOUR = "Réserve {0} → {1} après le retour";
+            public const string GAIN_NUL = "Rien encore : le débit de cette vie est resté trop faible pour laisser du Souffle. Tu peux rentrer quand même.";
             public const string RENTRER = "Rentrer";
             public const string RESTER = "Rester";
 
@@ -881,6 +885,15 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUFFLE_EN_RESERVE = "{0} de Souffle";
             public const string AMELIORER = "Améliorer";
             public const string TOUT_AMELIORER = "Tout améliorer";
+            /// Revue Renaissance : l'aperçu de « Tout améliorer », lu avant de dépenser.
+            public const string APERCU_TOUT_TITRE = "Ce que « Tout améliorer » ferait";
+            public const string APERCU_TOUT_RANGS = "{0} → {1}";
+            public const string APERCU_TOUT_BILAN = "{0} de Souffle dépensé · {1} restant";
+            public const string APERCU_TOUT_RIEN = "Rien n’est payable pour l’instant.";
+            public const string APERCU_TOUT_A_CHANGE = "La réserve ou les prix ont changé : voici l’aperçu à jour.";
+            public const string APERCU_TOUT_CONFIRMER = "Tout améliorer";
+            public const string APERCU_TOUT_ANNULER = "Annuler";
+            public const string APERCU_TOUT_TRIBU_A_VENIR = "Une tribu pas encore rencontrée";
             /* — L'œuf en deux pages (ticket #58) ———————————————————————————————————— */
             public const string PAGE_DE_L_OEUF_RENTRER = "Préparer la renaissance";
             public const string PAGE_DE_L_OEUF_SOUFFLE = "Dépenser le Souffle";

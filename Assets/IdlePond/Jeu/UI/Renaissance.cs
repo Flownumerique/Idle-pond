@@ -36,6 +36,8 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement choix;
         readonly Label gain;
         readonly Label contenance;
+        readonly Label apres;
+        readonly Label gainNul;
         readonly VisualElement garde;
         readonly Label compteDeLaGarde;
         readonly List<(Relique Relique, VisualElement Case)> cases = new List<(Relique, VisualElement)>();
@@ -66,6 +68,9 @@ namespace IdlePond.Jeu.UI
             tuileDuSouffle.Add(Elements.Texte("souffle-doux xs", E.SOUFFLE_LAISSE));
             gain = Elements.Texte("chiffre souffle xl", "", "gain-prevu");
             tuileDuSouffle.Add(gain);
+            // Revue Renaissance : la réserve d'aujourd'hui et celle d'après, distinctes du gain.
+            apres = Elements.Texte("souffle-doux xs", "", "souffle-apres-le-retour");
+            tuileDuSouffle.Add(apres);
             grille.Add(tuileDuSouffle);
             var tuileDeContenance = Elements.Conteneur("tuile");
             tuileDeContenance.Add(Elements.Texte("doux xs", E.CONTENANCE_GARDEE));
@@ -73,6 +78,9 @@ namespace IdlePond.Jeu.UI
             tuileDeContenance.Add(contenance);
             grille.Add(tuileDeContenance);
             racine.Add(grille);
+            // Un gain nul s'explique ; il ne bloque rien.
+            gainNul = Elements.Texte("doux sm renaissance-gain-nul", E.GAIN_NUL, "gain-nul");
+            racine.Add(gainNul);
 
             var charge = Elements.Conteneur("rangee entre renaissance-lignes");
             charge.Add(Elements.Texte("doux sm", E.CHARGE_GARDEE));
@@ -182,7 +190,11 @@ namespace IdlePond.Jeu.UI
             if (!estVisible()) return;
             dernier = etat;
             RafraichirLaGarde(etat);
-            Elements.Poser(gain, Format.Montant(NoyauRenaissance.GainDeSoufflePrevu(etat)));
+            var prevu = NoyauRenaissance.GainDeSoufflePrevu(etat);
+            Elements.Poser(gain, Format.Montant(prevu));
+            Elements.Poser(apres, Format.Remplir(E.SOUFFLE_APRES_LE_RETOUR,
+                Format.Montant(etat.Permanent.Souffle), Format.Montant(etat.Permanent.Souffle.Add(prevu))));
+            Elements.Montrer(gainNul, prevu.Lte(0));
             var acquis = (int)Math.Round(etat.Cycle.AcquisDeSejour * 100, MidpointRounding.AwayFromZero);
             Elements.Poser(contenance, Format.Remplir(E.POURCENT, acquis));
         }

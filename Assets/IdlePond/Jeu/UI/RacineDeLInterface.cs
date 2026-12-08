@@ -208,7 +208,7 @@ namespace IdlePond.Jeu.UI
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
             carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee,
-                () => OuvrirLesReductions(VueDeDebloquer.Lieux));
+                OuvrirLesBonusDuLieu);
             visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee, () =>
             {
                 carteDesProfondeurs.Ouvrir(true);
@@ -831,6 +831,27 @@ namespace IdlePond.Jeu.UI
         public void Ouvrir(Tiroir quel) => dock?.Choisir(quel);
 
         /// Ticket #32 : le volet compact d'un geste de la mare. L'ouvrir n'achète ni ne creuse.
+        /// <summary>
+        /// Revue Exploration : le lien « Bonus du lieu » de la carte mène à la carte de CE lieu
+        /// dans « Lieux », qui se signale un instant. Rien n'est acheté.
+        /// </summary>
+        public void OuvrirLesBonusDuLieu(string lieu)
+        {
+            OuvrirLesReductions(VueDeDebloquer.Lieux);
+            LieuVise = lieu;
+            var carte = racine?.Q<VisualElement>("lieu-" + lieu);
+            if (carte == null) return;
+            carte.AddToClassList("lieu-vise");
+            defilement.schedule.Execute(() =>
+            {
+                if (dock.Actif == Tiroir.Debloquer) defilement.ScrollTo(carte);
+            }).StartingIn(50);
+            carte.schedule.Execute(() => carte.RemoveFromClassList("lieu-vise")).StartingIn(1600);
+        }
+
+        /// Le dernier lieu visé depuis la carte (pour les tests).
+        public string LieuVise { get; private set; }
+
         public void OuvrirLesReductions(VueDeDebloquer vue)
         {
             if (debloquer == null || dock == null) return;

@@ -35,6 +35,14 @@ namespace IdlePond.Jeu.UI
 
         readonly Label souffle;
         readonly VisualElement toutAmeliorer;
+        readonly VisualElement apercuDeTout;
+        readonly VisualElement lignesDeLApercu;
+        readonly Label bilanDeLApercu;
+        readonly Label avisDeLApercu;
+        readonly Action surTout;
+        ApercuDeToutAmeliorer.Lecture apercu;
+
+        public bool ApercuOuvert => apercu != null;
         readonly List<Carte> cartes = new List<Carte>();
 
         // Le clic lit l'état d'au moment du clic, comme `Mare` : le prix a pu bouger.
@@ -54,8 +62,31 @@ namespace IdlePond.Jeu.UI
             // Éteint quand rien n'est payable, jamais caché.
             toutAmeliorer = Elements.Conteneur("bouton bouton-souffle", "tout-ameliorer");
             toutAmeliorer.Add(Elements.Texte("base", E.TOUT_AMELIORER));
-            toutAmeliorer.AddManipulator(new Clickable(() => surTout?.Invoke()));
+            // Revue Renaissance : le geste se lit d'abord (rangs, Souffle dépensé et restant),
+            // puis se confirme ; rien n'est dépensé tant qu'on regarde.
+            toutAmeliorer.AddManipulator(new Clickable(() => OuvrirLApercu(dernier)));
             racine.Add(toutAmeliorer);
+            this.surTout = surTout;
+            apercuDeTout = Elements.Conteneur("carte apercu-de-tout", "apercu-de-tout");
+            apercuDeTout.Add(Elements.Texte("titre base", E.APERCU_TOUT_TITRE));
+            lignesDeLApercu = Elements.Conteneur("apercu-de-tout-lignes", "apercu-de-tout-lignes");
+            apercuDeTout.Add(lignesDeLApercu);
+            bilanDeLApercu = Elements.Texte("souffle sm apercu-de-tout-bilan", "", "apercu-de-tout-bilan");
+            apercuDeTout.Add(bilanDeLApercu);
+            avisDeLApercu = Elements.Texte("doux xs apercu-de-tout-avis", "", "apercu-de-tout-avis");
+            apercuDeTout.Add(avisDeLApercu);
+            var boutons = Elements.Conteneur("rangee apercu-de-tout-boutons");
+            var confirmer = Elements.Conteneur("bouton bouton-souffle", "apercu-de-tout-confirmer");
+            confirmer.Add(Elements.Texte("base", E.APERCU_TOUT_CONFIRMER));
+            confirmer.AddManipulator(new Clickable(Confirmer));
+            var annuler = Elements.Conteneur("bouton bouton-sobre", "apercu-de-tout-annuler");
+            annuler.Add(Elements.Texte("base", E.APERCU_TOUT_ANNULER));
+            annuler.AddManipulator(new Clickable(FermerLApercu));
+            boutons.Add(confirmer);
+            boutons.Add(annuler);
+            apercuDeTout.Add(boutons);
+            racine.Add(apercuDeTout);
+            Elements.Montrer(apercuDeTout, false);
 
             var liste = Elements.Conteneur("liste");
             foreach (var (titre, membres) in Groupes())
@@ -66,30 +97,8 @@ namespace IdlePond.Jeu.UI
                     var carte = new Carte { AmeliorationDeRenaissance = amelioration };
                     var racineDeCarte = Elements.Conteneur("carte");
                     var entete = Elements.Conteneur("rangee entre");
-                    string nom, effet;
-                    switch (amelioration.Portee)
-                    {
-                        case PorteeDAmelioration.Globale:
-                            nom = Textes.AMELIORATION_GLOBALE.Nom;
-                            effet = Textes.AMELIORATION_GLOBALE.Effet;
-                            break;
-                        case PorteeDAmelioration.Sejour:
-                            nom = Textes.AMELIORATION_DE_SEJOUR.Nom;
-                            effet = Textes.AMELIORATION_DE_SEJOUR.Effet;
-                            break;
-                        case PorteeDAmelioration.Toucher:
-                            nom = Textes.AMELIORATION_DU_TOUCHER.Nom;
-                            effet = Textes.AMELIORATION_DU_TOUCHER.Effet;
-                            break;
-                        case PorteeDAmelioration.Reliques:
-                            nom = Textes.AMELIORATION_DES_RELIQUES.Nom;
-                            effet = Textes.AMELIORATION_DES_RELIQUES.Effet;
-                            break;
-                        default:
-                            nom = Format.Remplir(E.AMELIORER_UNE_ESPECE, Format.NomDeLEspece(amelioration.Espece));
-                            effet = Textes.AMELIORATION_CIBLEE.Effet;
-                            break;
-                    }
+                    var nom = NomDe(amelioration);
+                    var effet = EffetDe(amelioration);
                     entete.Add(Elements.Texte("titre base", nom));
                     carte.Rang = Elements.Texte("chiffre tu xs");
                     entete.Add(carte.Rang);
@@ -107,6 +116,31 @@ namespace IdlePond.Jeu.UI
                 }
             }
             racine.Add(liste);
+        }
+
+        /// Le nom d'une amélioration, tel que sa carte l'écrit.
+        public static string NomDe(AmeliorationDeRenaissance amelioration)
+        {
+            switch (amelioration.Portee)
+            {
+                case PorteeDAmelioration.Globale: return Textes.AMELIORATION_GLOBALE.Nom;
+                case PorteeDAmelioration.Sejour: return Textes.AMELIORATION_DE_SEJOUR.Nom;
+                case PorteeDAmelioration.Toucher: return Textes.AMELIORATION_DU_TOUCHER.Nom;
+                case PorteeDAmelioration.Reliques: return Textes.AMELIORATION_DES_RELIQUES.Nom;
+                default: return Format.Remplir(E.AMELIORER_UNE_ESPECE, Format.NomDeLEspece(amelioration.Espece));
+            }
+        }
+
+        static string EffetDe(AmeliorationDeRenaissance amelioration)
+        {
+            switch (amelioration.Portee)
+            {
+                case PorteeDAmelioration.Globale: return Textes.AMELIORATION_GLOBALE.Effet;
+                case PorteeDAmelioration.Sejour: return Textes.AMELIORATION_DE_SEJOUR.Effet;
+                case PorteeDAmelioration.Toucher: return Textes.AMELIORATION_DU_TOUCHER.Effet;
+                case PorteeDAmelioration.Reliques: return Textes.AMELIORATION_DES_RELIQUES.Effet;
+                default: return Textes.AMELIORATION_CIBLEE.Effet;
+            }
         }
 
         /// <summary>
@@ -180,6 +214,52 @@ namespace IdlePond.Jeu.UI
         {
             var n = NoyauRenaissance.ReliquesGardables(etat);
             return n == int.MaxValue ? E.TOUTES : n.ToString(Format.Chiffres);
+        }
+
+        /// Lit l'aperçu de « Tout améliorer » sur l'état donné, sans rien dépenser.
+        public void OuvrirLApercu(EtatJeu etat)
+        {
+            if (etat == null) return;
+            MontrerLApercu(ApercuDeToutAmeliorer.Lire(etat), null);
+        }
+
+        void MontrerLApercu(ApercuDeToutAmeliorer.Lecture lecture, string avis)
+        {
+            apercu = lecture;
+            lignesDeLApercu.Clear();
+            foreach (var entree in lecture.Entrees)
+            {
+                var ligne = Elements.Conteneur("rangee entre apercu-de-tout-ligne");
+                ligne.Add(Elements.Texte("tu xs", entree.Nom));
+                ligne.Add(Elements.Texte("chiffre souffle xs", Format.Remplir(E.APERCU_TOUT_RANGS, entree.Avant, entree.Apres)));
+                lignesDeLApercu.Add(ligne);
+            }
+            Elements.Poser(bilanDeLApercu, lecture.Vide ? E.APERCU_TOUT_RIEN
+                : Format.Remplir(E.APERCU_TOUT_BILAN, Format.Cout(lecture.Depense), Format.Montant(lecture.Restant)));
+            Elements.Montrer(avisDeLApercu, avis != null);
+            if (avis != null) Elements.Poser(avisDeLApercu, avis);
+            Elements.Montrer(apercuDeTout, true);
+        }
+
+        /// Confirmer revalide sur l'état du moment : si la réserve ou les prix ont bougé,
+        /// l'aperçu se met à jour et attend un nouveau oui.
+        public void Confirmer()
+        {
+            if (apercu == null || dernier == null) return;
+            var maintenant = ApercuDeToutAmeliorer.Lire(dernier);
+            if (maintenant.Signature != apercu.Signature)
+            {
+                MontrerLApercu(maintenant, E.APERCU_TOUT_A_CHANGE);
+                return;
+            }
+            FermerLApercu();
+            if (!maintenant.Vide) surTout?.Invoke();
+        }
+
+        public void FermerLApercu()
+        {
+            apercu = null;
+            Elements.Montrer(apercuDeTout, false);
         }
 
         public void Rafraichir(EtatJeu etat)
