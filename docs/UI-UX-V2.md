@@ -64,3 +64,7 @@ Voir [revue détaillée Espèces et tribus magiques](UI-UX-V2-ESPECES.md). L'aut
 
 ## 11. Revue Renaissance et Souffle — direction approuvée le 2026-12-08
 Voir [spécification Renaissance](UI-UX-V2-RENAISSANCE.md) et [maquette](da/inspirations/ui-ux-v2/renaissance.svg). Deux pages existantes à valoriser ; décision volontaire éclairée, pertes/acquis, reliques, renouveau et bilan bref, catalogue compact par portée réelle, aperçu de Tout améliorer. Gain prévu lié au pic, HUD conditionné à Lire l'eau. Historique facultatif. Les améliorations corporelles renvoient à #63 ; aucune économie nouvelle. Le terme canonique est améliorations de renaissance, pas insufflations. Arbitrage requis pour masquer les tribus inconnues sans retirer les achats actuels. Recette Unity nécessaire.
+
+
+## 12. Revue Carnet — onze propositions validées le 2026-12-08
+Voir [spécification Carnet](UI-UX-V2-CARNET.md) et [planche](da/inspirations/ui-ux-v2/carnet.svg). Préserver les cinq rayons de #62 ; accueil dernier chapitre, lecteur chronologique et lecture individuelle, bestiaire fantastique par lieu/magie, fiches culturelles, variantes de faune réellement observées, état découvert/possédé/garde des reliques, succès avec effets réels, liens entre écrans et aucun spoiler. Pas de total global, récompense de collection ou nouvelle économie. Historique facultatif. Noms des onglets à arbitrer ; tests Unity nécessaires.
