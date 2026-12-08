@@ -95,3 +95,11 @@ Ne pas reprendre leurs mécaniques de combat, cartes ou assets. Les références
 - Corps : `golden freshwater fish cyan runes glowing gills detailed pixel art` — toucher et adaptation, à étudier dans #63.
 - Reliques : `pixel art ancient underwater engraved amber stone artifact` — collection et garde, pas de nouvel objet.
 Références d'ambiance uniquement. Or permanent, turquoise mana, pas d'aura royale, apparition divine ou mécanisme supplémentaire. Le storyboard de la planche est une proposition originale, pas un rendu Unity.
+
+## Revue Carnet — 8 décembre 2026
+[Spécification](../../../UI-UX-V2-CARNET.md) · [Planche originale](carnet.svg).
+- Hollow Knight : journal des créatures et identité progressive, https://store.steampowered.com/app/367520/Hollow_Knight/
+- Tunic : livre illustré intégré au monde, mystères et lecture, https://store.steampowered.com/app/553420/TUNIC/
+- Subnautica : encyclopédie des rencontres et habitats, https://store.steampowered.com/app/264710/Subnautica/
+- Légendes Pokémon : Arceus : plaisir de collectionner et découvrir les créatures, sans copier les tâches répétitives.
+- Requêtes d'ambiance : `fantasy illustrated naturalist field journal magical freshwater fish pixel art`, `ancient parchment fantasy storybook underwater golden fish`, `fantasy pixel art magical aquatic fauna dragonfly frog underwater gardens`, `underwater ancient engraved relics artifacts pixel art inventory`, `gold engraved achievement medallion fantasy pixel art`. Priorité aux portraits et assets canoniques existants, sources Aseprite #61 seulement après validation. Aucun asset externe importé ; la planche est un wireframe, pas un rendu du jeu.
