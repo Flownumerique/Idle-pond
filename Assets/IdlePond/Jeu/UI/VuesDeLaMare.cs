@@ -16,9 +16,9 @@ namespace IdlePond.Jeu.UI
     /// toucher du retour, les quitte. Ce sont des choix d'écran : elles ne sont pas gardées, et
     /// le jeu se relance en vue normale.
     ///
-    /// Revue #66 (§6) : les gestes de cadrage (#28/#29 — de près, plus haut/plus bas, vue
-    /// d'ensemble) restent accessibles à la demande dans ces vues, par un bouton « Cadrer »
-    /// discret, dès qu'une deuxième profondeur est ouverte. Ils ne touchent que la caméra.
+    /// Revue #66 (§6), navigation du 2026-12-08 : les trois cadrages (héros, lieu, ensemble)
+    /// et les gestes de la visite restent accessibles à la demande dans ces vues, par un
+    /// bouton « Cadrer » discret, dès la première profondeur. Ils ne touchent que la caméra.
     /// </summary>
     public enum VueDeLaMare { Normale, Minimaliste, Contemplation }
 
@@ -68,10 +68,10 @@ namespace IdlePond.Jeu.UI
             Elements.Poser(libelleDeCadrer, CadrageDemande ? E.CADRER_FINI : E.CADRER_LA_VUE);
         }
 
-        /// L'état de la partie : le cadrage n'a de sens qu'à partir de deux profondeurs ouvertes.
+        /// L'état de la partie : la vue rapprochée du héros se choisit dès la première profondeur.
         public void Rafraichir(IdlePond.Noyau.EtatJeu etat)
         {
-            var possible = etat != null && etat.Cycle.PaliersOuverts > 1;
+            var possible = etat != null;
             if (possible == cadragePossible) return;
             cadragePossible = possible;
             Elements.Montrer(cadrer, Reduite && cadragePossible);

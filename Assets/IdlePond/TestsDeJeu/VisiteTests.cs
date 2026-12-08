@@ -106,6 +106,35 @@ namespace IdlePond.TestsDeJeu
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(mana), "dans la vue d'ensemble, le toucher ne récolte pas");
         }
 
+        [UnityTest, Description("navigation du 2026-12-08 (#46) : la vue de près marche dès la première profondeur, sans rien coûter")]
+        public IEnumerator La_vue_de_pres_marche_des_la_premiere_profondeur()
+        {
+            partie.Remplacer(Reducteur.EtatInitial(1));
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            VisualElement pres = null;
+            for (var i = 0; i < 120 && (pres == null || pres.resolvedStyle.display == DisplayStyle.None); i++)
+            {
+                yield return null;
+                pres = Racine()?.Q("cadrage-heros");
+            }
+            Assert.That(pres, Is.Not.Null);
+            Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Lieu), "le lieu est la vue principale");
+            var champDuLieu = scene.Rendu.Champ;
+            var mana = partie.Etat.Cycle.ManaCourant;
+            yield return Doigt.Toucher(pres);
+            yield return null;
+            yield return null;
+            Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Heros));
+            Assert.That(scene.Rendu.Champ.Largeur, Is.LessThan(champDuLieu.Largeur), "plus près");
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(mana), "changer de cadrage ne récolte rien");
+            yield return new WaitForSecondsRealtime(0.3f);
+            Assert.That(pres.ClassListContains("actif"), Is.True);
+            yield return Doigt.Toucher(Racine().Q("cadrage-lieu"));
+            yield return null;
+            Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Lieu));
+        }
+
         [UnityTest, Description("ticket #41 : la carte, depuis la vue d'ensemble, mène à un creux sans rien coûter")]
         public IEnumerator La_carte_mene_a_un_creux_decouvert()
         {

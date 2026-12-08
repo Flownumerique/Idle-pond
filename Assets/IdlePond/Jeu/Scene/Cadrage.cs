@@ -3,7 +3,15 @@ using System;
 namespace IdlePond.Jeu.Scene
 {
     /// `Rapproche` (ticket #34) : en portrait, la scène est vue de plus près, centrée sur l'alevin.
-    public sealed record DimensionsDuRendu(int Facteur, int Largeur, int Hauteur, bool Rapproche = false);
+    /// `SurLeHeros` (navigation du 2026-12-08) : la vue rapprochée du héros, choisie par le joueur.
+    public sealed record DimensionsDuRendu(int Facteur, int Largeur, int Hauteur, bool Rapproche = false, bool SurLeHeros = false);
+
+    /// <summary>
+    /// Les trois cadrages (UI-UX-V2-NAVIGATION §5, #46) : la vue rapprochée du héros, la vue du
+    /// lieu — la vue principale, celle du lancement — et la vue d'ensemble de la mare et de ses
+    /// profondeurs. Rien que la caméra ; aucun n'est gardé dans la sauvegarde.
+    /// </summary>
+    public enum ModeDeCadrage { Lieu, Heros, Ensemble }
 
     /// Ce que voit la caméra, en pixels du monde (y monte). La bande i occupe
     /// [−(i+1)·56 ; −i·56].
@@ -66,6 +74,7 @@ namespace IdlePond.Jeu.Scene
         /// </summary>
         public static ChampDeCamera Cadrer(DimensionsDuRendu d, int bandesOuvertes, int bandesDessinees)
         {
+            if (d.SurLeHeros) return CadrerSurLeHeros(d, bandesOuvertes, bandesDessinees);
             if (d.Rapproche) return CadrerDePres(d, bandesOuvertes, bandesDessinees);
             var gauche = Gabarits.LARGEUR_VISEE / 2 - d.Largeur / 2;
             var eau = Math.Max(0, bandesOuvertes) * Gabarits.HAUTEUR_DE_BANDE;
@@ -100,7 +109,7 @@ namespace IdlePond.Jeu.Scene
         public static ChampDeCamera CadrerSur(DimensionsDuRendu d, int? bande, int bandesOuvertes, int bandesDessinees)
         {
             var fond = Cadrer(d, bandesOuvertes, bandesDessinees);
-            if (!bande.HasValue || bandesOuvertes <= 0) return fond;
+            if (!bande.HasValue || bandesOuvertes <= 0 || d.SurLeHeros) return fond;
             var b = Math.Max(0, Math.Min(bande.Value, bandesOuvertes - 1));
             var haut = -b * Gabarits.HAUTEUR_DE_BANDE + (d.Hauteur - Gabarits.HAUTEUR_DE_BANDE) / 2;
             return fond with { Haut = Math.Min(0, Math.Max(fond.Haut, haut)) };
@@ -117,6 +126,41 @@ namespace IdlePond.Jeu.Scene
             var haut = Math.Max(1, bandesOuvertes) * Gabarits.HAUTEUR_DE_BANDE + RIVE_DE_ROCHE;
             var k = Math.Max(1, Math.Min(largeurPx / Gabarits.LARGEUR_VISEE, hauteurPx / haut));
             return new DimensionsDuRendu(k, Math.Max(1, largeurPx / k), Math.Max(1, hauteurPx / k));
+        }
+
+        /// La vue rapprochée vise au moins ceci de large : l'alevin adulte (97 px) et un peu d'eau.
+        public const int LARGEUR_DU_HEROS_DE_PRES = 120;
+        /// … et assez de hauteur pour la bande de l'alevin entière.
+        public const int HAUTEUR_DU_HEROS_DE_PRES = Gabarits.HAUTEUR_DE_BANDE + 8;
+
+        /// <summary>
+        /// La vue rapprochée du héros : un k entier plus grand que celui du lieu (toujours plus
+        /// près), au plus celui où l'alevin et sa bande tiennent encore. Disponible dès la
+        /// première profondeur.
+        /// </summary>
+        public static DimensionsDuRendu DimensionsDuHeros(int largeurPx, int hauteurPx)
+        {
+            var lieu = Dimensions(largeurPx, hauteurPx);
+            if (lieu == null) return null;
+            var tient = Math.Max(1, Math.Min(largeurPx / LARGEUR_DU_HEROS_DE_PRES, hauteurPx / HAUTEUR_DU_HEROS_DE_PRES));
+            var k = Math.Max(lieu.Facteur + 1, tient);
+            return new DimensionsDuRendu(k, Math.Max(1, largeurPx / k), Math.Max(1, hauteurPx / k), true, true);
+        }
+
+        /// <summary>
+        /// Le champ de la vue rapprochée : centré sur l'alevin en largeur (sans sortir du décor),
+        /// sa bande — le fond — au milieu en hauteur, sans monter au-dessus de la surface ni
+        /// descendre sous ce qui est dessiné. La visite d'une autre bande n'y joue pas.
+        /// </summary>
+        static ChampDeCamera CadrerSurLeHeros(DimensionsDuRendu d, int bandesOuvertes, int bandesDessinees)
+        {
+            var gauche = Math.Max(Gabarits.GAUCHE_DU_DECOR,
+                Math.Min(Gabarits.X_DU_HEROS - d.Largeur / 2, Gabarits.GAUCHE_DU_DECOR + Gabarits.LARGEUR_DU_DECOR - d.Largeur));
+            var fond = Math.Max(0, bandesOuvertes - 1);
+            var tout = Math.Max(Math.Max(1, bandesOuvertes), bandesDessinees) * Gabarits.HAUTEUR_DE_BANDE;
+            var haut = -fond * Gabarits.HAUTEUR_DE_BANDE + (d.Hauteur - Gabarits.HAUTEUR_DE_BANDE) / 2;
+            haut = Math.Min(0, Math.Max(haut, d.Hauteur - tout));
+            return new ChampDeCamera(gauche, haut, d.Largeur, d.Hauteur);
         }
 
         /// La bande ouverte sous un point du champ, `y` compté en pixels du dessin depuis le haut

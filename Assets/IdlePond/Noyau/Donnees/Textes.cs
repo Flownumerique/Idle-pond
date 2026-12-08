@@ -1258,8 +1258,10 @@ namespace IdlePond.Noyau.Donnees
             public const string VISITE_PLUS_BAS = "Redescendre";
             public const string VISITE_AU_FOND = "Revenir au fond";
             public const string VISITE_ICI = "On regarde à {0}";
-            public const string VUE_D_ENSEMBLE = "Vue d’ensemble";
-            public const string VUE_DE_PRES = "Revenir de près";
+            public const string VUE_D_ENSEMBLE = "Ensemble";
+            /// Navigation du 2026-12-08 : les trois cadrages.
+            public const string CADRAGE_HEROS = "De près";
+            public const string CADRAGE_LIEU = "Le lieu";
             public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
             /* Ticket #41 : la carte des profondeurs découvertes. */
             public const string CARTE_DES_PROFONDEURS = "Carte des profondeurs";

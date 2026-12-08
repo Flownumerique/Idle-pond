@@ -266,6 +266,25 @@
     background-color: var(--fond-95);
 }
 
+/* Navigation du 2026-12-08 : les trois cadrages, en puces ; celle choisie est allumee. */
+.visite-cadrages {
+    flex-direction: row;
+    margin-bottom: 4px;
+}
+
+.visite-cadrage {
+    margin-left: 8px;
+}
+
+.visite-cadrage.actif {
+    background-color: var(--couleur-mana);
+}
+
+.visite-cadrage.actif > .texte,
+.visite-cadrage.actif > Label {
+    color: var(--couleur-abysse);
+}
+
 .visite-ici,
 .visite-aide {
     padding: 6px 14px;

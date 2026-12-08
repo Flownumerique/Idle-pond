@@ -17,6 +17,30 @@ namespace IdlePond.Tests
             Assert.That(Cadrage.Dimensions(1440, 3120), Is.EqualTo(new DimensionsDuRendu(10, 144, 312, true)), "un téléphone de 1440 px de large");
         }
 
+        [Test, Description("navigation du 2026-12-08 : la vue du héros est toujours plus près que celle du lieu")]
+        public void La_vue_du_heros_est_plus_pres_que_le_lieu()
+        {
+            Assert.That(Cadrage.DimensionsDuHeros(1080, 768), Is.EqualTo(new DimensionsDuRendu(8, 135, 96, true, true)));
+            Assert.That(Cadrage.DimensionsDuHeros(1440, 3120), Is.EqualTo(new DimensionsDuRendu(12, 120, 260, true, true)));
+            foreach (var (l, h) in new[] { (1080, 768), (1440, 3120), (1920, 1080), (360, 170), (100, 50) })
+                Assert.That(Cadrage.DimensionsDuHeros(l, h).Facteur, Is.GreaterThan(Cadrage.Dimensions(l, h).Facteur), $"{l}×{h}");
+            Assert.That(Cadrage.DimensionsDuHeros(0, 300), Is.Null);
+        }
+
+        [Test, Description("la vue du héros garde sa bande — le fond — entière, dès la première profondeur, et ignore la visite")]
+        public void La_vue_du_heros_garde_sa_bande()
+        {
+            var d = Cadrage.DimensionsDuHeros(1080, 768);
+            var seule = Cadrage.Cadrer(d, 1, 2);
+            Assert.That(seule.Haut, Is.EqualTo(0), "pas plus haut que la surface");
+            Assert.That(seule.Gauche, Is.EqualTo(Gabarits.X_DU_HEROS - d.Largeur / 2), "centrée sur l'alevin");
+            var profonde = Cadrage.Cadrer(d, 3, 4);
+            var hautDuFond = -2 * Gabarits.HAUTEUR_DE_BANDE;
+            Assert.That(profonde.Haut, Is.GreaterThanOrEqualTo(hautDuFond));
+            Assert.That(profonde.Bas, Is.LessThanOrEqualTo(hautDuFond - Gabarits.HAUTEUR_DE_BANDE), "la bande du fond tient");
+            Assert.That(Cadrage.CadrerSur(d, 0, 3, 4), Is.EqualTo(profonde), "la visite d'une autre bande n'y joue pas");
+        }
+
         [Test, Description("un cadre étroit garde k = 1 ; un cadre vide ne rend rien, sans erreur")]
         public void Un_cadre_etroit_ou_vide()
         {

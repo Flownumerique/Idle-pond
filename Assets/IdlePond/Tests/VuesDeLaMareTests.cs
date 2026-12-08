@@ -57,18 +57,16 @@ namespace IdlePond.Tests
             return e with { Cycle = e.Cycle with { PaliersOuverts = ouvertes } };
         }
 
-        [Test, Description("revue #66 : les gestes de cadrage se demandent dans une vue réduite, dès deux profondeurs")]
+        [Test, Description("revue #66, navigation du 2026-12-08 : les cadrages se demandent dans une vue réduite, dès la première profondeur")]
         public void Le_cadrage_se_demande_dans_une_vue_reduite()
         {
             var racine = new VisualElement();
             var controle = new VuesDeLaMare(racine);
             var cadrer = racine.Q<VisualElement>("cadrer-la-vue");
-            controle.Rafraichir(AvecProfondeurs(1));
             controle.Choisir(VueDeLaMare.Contemplation);
-            Assert.That(cadrer.style.display.value, Is.EqualTo(DisplayStyle.None), "une seule profondeur : rien à cadrer");
-
-            controle.Rafraichir(AvecProfondeurs(2));
-            Assert.That(cadrer.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(cadrer.style.display.value, Is.EqualTo(DisplayStyle.None), "sans état lu, rien");
+            controle.Rafraichir(AvecProfondeurs(1));
+            Assert.That(cadrer.style.display.value, Is.EqualTo(DisplayStyle.Flex), "la vue du héros dès la première profondeur");
             controle.DemanderLeCadrage(true);
             Assert.That(racine.ClassListContains(VuesDeLaMare.CLASSE_CADRAGE), Is.True);
 
