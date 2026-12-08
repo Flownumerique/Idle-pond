@@ -570,7 +570,7 @@ namespace IdlePond.Jeu.UI
             // « Franchir » (2026-12-02) : pas une ligne, le générique. Les autres annonces attendent
             // qu'il se referme.
             // Le préambule (2026-12-08) : à la première entrée, le premier chapitre en grand, une
-            // fois, à la place de son annonce.
+            // fois, au lieu de son annonce.
             if (preambule != null)
             {
                 if (preambule.Ouvert) return;

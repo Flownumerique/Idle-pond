@@ -12,7 +12,7 @@ namespace IdlePond.Jeu.UI
     /// première heure » — se lit en grand, une fois, avant le premier geste. Aucun texte neuf :
     /// le titre et le texte sont ceux du chapitre ; ni voix, ni guide, ni esprit du Sel.
     ///
-    /// Il prend la place de l'annonce de ce chapitre (elle ne se montre pas en plus) et ne
+    /// Il remplace l'annonce de ce chapitre (elle ne se montre pas en plus) et ne
     /// paraît que si l'on est entré par l'accueil d'une première partie : une partie reprise,
     /// une renaissance ou un retour ne le rejouent jamais. Passable d'un toucher, d'Échap ou
     /// d'Entrée ; il se relit ensuite dans le Carnet. Le guidage dans la mare prend la suite.
