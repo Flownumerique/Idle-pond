@@ -95,6 +95,33 @@ commande, `-serial`) ou Unity Hub ouvert sur le serveur. Le PC, lui, a déjà la
 | `outils/unity.sh` | Unity en batch (`build webgl` appelle `Constructeur.WebGL`) |
 | `outils/vercel.json` | copié dans le build : les en-têtes gzip des `.unityweb`, `version.json` sans cache |
 | `outils/publier.env.exemple` | le modèle des réglages secrets |
+| `outils/test_gabarit_webgl.js` | le gabarit face aux pannes de chargement (Playwright, sans Unity) |
+
+## Le chargement dans le navigateur (ticket #49)
+
+Le gabarit `Assets/WebGLTemplates/IdlePond/index.html` dit ce qui se passe :
+
+- la jauge suit la progression réelle de Unity ; sans progrès pendant 12 s, « Le chargement est
+  lent… » (aucun pourcentage inventé) ; après 45 s sans progrès, un message et **Réessayer**. Si
+  le chargement repart, le message s'efface de lui-même ;
+- loader introuvable ou coupé (`script.onerror`), erreur au démarrage (`createUnityInstance`
+  rejeté, bannière d'erreur Unity) : un message en français et **Réessayer**. Hors ligne
+  (`navigator.onLine`), le message le dit ;
+- **Réessayer recharge la page** : jamais deux instances Unity à la fois. IndexedDB (la
+  sauvegarde, `/idbfs`) n'est jamais effacée ni proposée à l'effacement ;
+- le détail technique (trace, chemin) part dans la console, pas à l'écran.
+
+Cas non récupérables, dits tels quels sans Réessayer : **WebGL indisponible** (navigateur trop
+ancien, accélération matérielle désactivée, certains modes « économie » ou bureaux à distance).
+Navigation privée : le jeu se charge, mais la sauvegarde peut être effacée à la fermeture.
+
+Compression : les fichiers sont en gzip avec `decompressionFallback` (le navigateur décompresse
+en JavaScript si le serveur n'envoie pas `Content-Encoding`) ; `outils/vercel.json` envoie quand
+même les bons en-têtes, ce qui évite la décompression en JavaScript sur Chromium et Safari.
+
+Vérifier le gabarit sans build Unity : `node outils/test_gabarit_webgl.js` (Playwright) — il
+sert le gabarit avec un faux loader et rejoue : chargement normal, loader introuvable puis
+Réessayer (la sauvegarde IndexedDB survit), démarrage raté, bannière d'erreur Unity, WebGL absent.
 
 ## En cas de problème
 
