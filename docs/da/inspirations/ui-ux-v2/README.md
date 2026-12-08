@@ -87,3 +87,11 @@ Les références de l'auteur da-1/da-2/da-3 et les variantes pixels/hd existante
 - Ori and the Will of the Wisps : lumière, identité des biomes et continuité visuelle. https://store.steampowered.com/app/1057090/Ori_and_the_Will_of_the_Wisps/
 
 Ne pas reprendre leurs mécaniques de combat, cartes ou assets. Les références ne sont pas des décors validés ; respecter le Codex et les règles de révélation.
+
+## Revue Renaissance et Souffle — 8 décembre 2026
+[Spécification](../../../UI-UX-V2-RENAISSANCE.md) · [Planche originale](renaissance.svg).
+- Œuf : `translucent golden fish egg underwater ancient shell soft gold light pixel art` — intimité et renouveau du même héros.
+- Eau : `fantasy pixel art magical freshwater pond golden light flourishing aquatic vegetation` — traduction visuelle ponctuelle des améliorations réelles.
+- Corps : `golden freshwater fish cyan runes glowing gills detailed pixel art` — toucher et adaptation, à étudier dans #63.
+- Reliques : `pixel art ancient underwater engraved amber stone artifact` — collection et garde, pas de nouvel objet.
+Références d'ambiance uniquement. Or permanent, turquoise mana, pas d'aura royale, apparition divine ou mécanisme supplémentaire. Le storyboard de la planche est une proposition originale, pas un rendu Unity.
