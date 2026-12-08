@@ -123,6 +123,23 @@ Vérifier le gabarit sans build Unity : `node outils/test_gabarit_webgl.js` (Pla
 sert le gabarit avec un faux loader et rejoue : chargement normal, loader introuvable puis
 Réessayer (la sauvegarde IndexedDB survit), démarrage raté, bannière d'erreur Unity, WebGL absent.
 
+## La sauvegarde dans le navigateur (ticket #50)
+
+La partie s'écrit toutes les 10 s et quand l'onglet perd le focus (un onglet caché ou un
+téléphone verrouillé n'envoie que cela dans un navigateur), puis à la fermeture si possible.
+Le fichier va dans `persistentDataPath`, monté sur IndexedDB : chaque écriture est suivie d'un
+`FS.syncfs` demandé par `Plugins/WebGL/Sauvegarde.jslib`, dont la réponse est lue.
+
+**Réglages ▸ Jeu ▸ Sauvegarde** dit ce qui est su, sans plus : « Enregistrée à 14:03:27 » une
+fois IndexedDB confirmé ; « en cours » tant qu'il n'a pas répondu ; un échec d'écriture (la
+précédente reste intacte, écriture par fichier temporaire) ou de confirmation (10 s sans
+réponse, stockage plein ou bloqué), avec la dernière heure confirmée.
+
+Limites : une fermeture forcée perd au plus ce qui a été joué depuis la dernière écriture
+(10 s, ou depuis la perte de focus). En navigation privée, ou si le site efface ses données,
+IndexedDB disparaît avec l'onglet : exporter le code de partie (Réglages ▸ Jeu) avant. Les
+copies de secours et l'export/import (#16) ne changent pas.
+
 ## En cas de problème
 
 - « another Unity instance is running » : l'éditeur a le projet ouvert, le fermer.

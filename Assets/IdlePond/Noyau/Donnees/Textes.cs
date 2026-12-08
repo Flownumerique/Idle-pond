@@ -942,6 +942,15 @@ namespace IdlePond.Noyau.Donnees
             public const string VERSION_LOCALE = "version {0} · build local, sans identité";
             public const string VERSION_NON_COMMITEE = "{0} · non commité";
             public const string A_PROPOS = "À propos";
+            /* Ticket #50 : ce qu’on sait de la dernière sauvegarde, et rien de plus. */
+            public const string SAUVEGARDE = "Sauvegarde";
+            public const string SAUVEGARDE_DETAIL = "La partie s’enregistre d’elle-même, souvent, et quand tu quittes l’écran.";
+            public const string SAUVEGARDE_AUCUNE = "Pas encore enregistrée pendant cette séance.";
+            public const string SAUVEGARDE_EN_COURS = "Écrite à {0}, enregistrement dans le navigateur en cours…";
+            public const string SAUVEGARDE_ENREGISTREE = "Enregistrée à {0}.";
+            public const string SAUVEGARDE_ECHEC_ECRITURE = "L’écriture a échoué à {0} : la sauvegarde précédente est intacte, nouvel essai sous peu.";
+            public const string SAUVEGARDE_ECHEC_NAVIGATEUR = "Écrite à {0}, mais le navigateur ne l’a pas confirmée (stockage plein, navigation privée ou bloquée ?).";
+            public const string SAUVEGARDE_DERNIERE_SURE = "{0} Dernière confirmée à {1}.";
             /* Ticket #40 : l'objectif de la mare, un seul, tiré de l'état. */
             public const string OBJECTIF = "Objectif";
             public const string OBJECTIF_PREMIER_BANC = "Accueillir un premier banc";

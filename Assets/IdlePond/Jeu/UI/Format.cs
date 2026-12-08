@@ -341,6 +341,36 @@ namespace IdlePond.Jeu.UI
         /// Remplit les trous `{0}`, `{1}` d'une phrase de `Textes.Ecran`.
         public static string Remplir(string phrase, params object[] valeurs) => string.Format(Inv, phrase, valeurs);
 
+        /// Ticket #50 : l'état de la sauvegarde, sans annoncer un succès non confirmé. `heure` met
+        /// un instant UTC à l'heure de l'appareil.
+        public static string EtatDeSauvegarde(SuiviDeSauvegarde suivi, Func<DateTime, string> heure)
+        {
+            if (suivi == null || suivi.Courant == SuiviDeSauvegarde.Etat.Aucune) return E.SAUVEGARDE_AUCUNE;
+            var tentative = suivi.DerniereTentative.HasValue ? heure(suivi.DerniereTentative.Value) : "";
+            string texte;
+            switch (suivi.Courant)
+            {
+                case SuiviDeSauvegarde.Etat.Enregistree:
+                    return Remplir(E.SAUVEGARDE_ENREGISTREE, heure(suivi.DerniereConfirmee.Value));
+                case SuiviDeSauvegarde.Etat.EnCoursDEnregistrement:
+                case SuiviDeSauvegarde.Etat.Ecrite:
+                    texte = Remplir(E.SAUVEGARDE_EN_COURS, tentative);
+                    break;
+                case SuiviDeSauvegarde.Etat.EchecDEcriture:
+                    texte = Remplir(E.SAUVEGARDE_ECHEC_ECRITURE, tentative);
+                    break;
+                default:
+                    texte = Remplir(E.SAUVEGARDE_ECHEC_NAVIGATEUR, tentative);
+                    break;
+            }
+            return suivi.DerniereConfirmee.HasValue
+                ? Remplir(E.SAUVEGARDE_DERNIERE_SURE, texte, heure(suivi.DerniereConfirmee.Value))
+                : texte;
+        }
+
+        /// L'heure de l'appareil, à la seconde.
+        public static string HeureLocale(DateTime utc) => utc.ToLocalTime().ToString("HH:mm:ss", Inv);
+
         /// Ticket #48 : « version 1.0 · 4a8efc3 · 2026-12-08 14:03 UTC », ou le build local.
         public static string Identite(IdentiteDuBuild identite)
         {

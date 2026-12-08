@@ -181,6 +181,15 @@ namespace IdlePond.Jeu.UI
             pied.Add(BoutonAConfirmer(E.RETABLIR_LES_REGLAGES, "retablir-reglages", "bouton-sobre",
                 () => magasin.Modifier(_ => Reglages.ParDefaut)));
 
+            // Ticket #50 : la dernière sauvegarde, relue chaque seconde tant que la page est là.
+            var sauvegarde = Ligne(page, E.SAUVEGARDE, E.SAUVEGARDE_DETAIL);
+            var etatDeLaSauvegarde = Elements.Texte("sm reglages-detail", "", "etat-de-la-sauvegarde");
+            sauvegarde.Add(etatDeLaSauvegarde);
+            void LireLaSauvegarde() =>
+                Elements.Poser(etatDeLaSauvegarde, Format.EtatDeSauvegarde(SuiviDeSauvegarde.DeLaSeance, Format.HeureLocale));
+            LireLaSauvegarde();
+            etatDeLaSauvegarde.schedule.Execute(LireLaSauvegarde).Every(1000);
+
             // Ticket #48 : quel build tourne, pour une recette ou un signalement.
             var aPropos = Ligne(page, E.A_PROPOS, null);
             aPropos.Add(Elements.Texte("chiffre doux sm reglages-detail", Format.Identite(IdentiteDuBuild.DuJeu()), "a-propos-version"));
