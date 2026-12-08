@@ -35,7 +35,8 @@ namespace IdlePond.Jeu.UI
         readonly Label ailleurs;
         readonly VisualElement departs;
         readonly VisualElement rapporter;
-        readonly List<(Assise Lieu, VisualElement Bouton)> boutons = new List<(Assise, VisualElement)>();
+        readonly List<(Assise Lieu, VisualElement Bouton, Label Apercu)> boutons = new List<(Assise, VisualElement, Label)>();
+        readonly Dictionary<string, string> apercusPoses = new Dictionary<string, string>();
         readonly List<Puce> puces = new List<Puce>();
 
         sealed class Puce
@@ -72,10 +73,12 @@ namespace IdlePond.Jeu.UI
                 var bouton = Elements.Conteneur("bouton expedition-depart", "partir-" + espece.Id + "-" + lieu.Id);
                 bouton.Add(Elements.Texte("sm", Format.Remplir(E.PARTIR_VERS,
                     Format.NomDeLAssise(lieu.Id), Format.Duree(Expeditions.DureeSecondes(lieu)))));
+                var apercu = Elements.Texte("doux xs expedition-apercu", "", "apercu-" + espece.Id + "-" + lieu.Id);
+                bouton.Add(apercu);
                 var cible = lieu.Id;
                 bouton.AddManipulator(new Clickable(() => surDepart(espece.Id, cible)));
                 departs.Add(bouton);
-                boutons.Add((lieu, bouton));
+                boutons.Add((lieu, bouton, apercu));
             }
             Racine.Add(departs);
 
@@ -96,6 +99,21 @@ namespace IdlePond.Jeu.UI
                     puces.Add(puce);
                 }
             Racine.Add(rapporter);
+        }
+
+        /// <summary>
+        /// Ce que le départ promet, calculé par le noyau (`Expeditions.ManaPromis`), à côté de ce
+        /// que la tribu aurait produit sur place pendant la même durée : le joueur voit ce qu'il
+        /// suspend. La phrase ne se refait que si un des deux montants affichés change.
+        /// </summary>
+        void PoserLApercu(EtatJeu etat, Assise lieu, Label apercu)
+        {
+            var surPlace = Economie.ProductionDeLEspece(etat, espece).Mul(Expeditions.DureeSecondes(lieu));
+            var texte = Format.Remplir(E.APERCU_DU_DEPART,
+                Format.Montant(Expeditions.ManaPromis(etat, espece, lieu)), Format.Montant(surPlace));
+            if (apercusPoses.TryGetValue(lieu.Id, out var pose) && pose == texte) return;
+            apercusPoses[lieu.Id] = texte;
+            Elements.Poser(apercu, texte);
         }
 
         /// `convaincue` : la fiche montre la tribu (atteinte et ralliée) ; sinon rien ici.
@@ -129,7 +147,12 @@ namespace IdlePond.Jeu.UI
             }
 
             Elements.Montrer(departs, enCours == null);
-            foreach (var (lieu, bouton) in boutons) Elements.Montrer(bouton, Expeditions.LieuOuvert(etat, lieu));
+            foreach (var (lieu, bouton, apercu) in boutons)
+            {
+                var ouvert = Expeditions.LieuOuvert(etat, lieu);
+                Elements.Montrer(bouton, ouvert);
+                if (ouvert && enCours == null) PoserLApercu(etat, lieu, apercu);
+            }
 
             var uneVisible = false;
             foreach (var puce in puces)

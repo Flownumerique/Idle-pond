@@ -2198,6 +2198,12 @@
     padding: 0 28px;
 }
 
+/* Revue Expéditions §3 : sous le départ, ce qu il rapporte et ce qu il suspend. */
+.expedition-depart > .expedition-apercu {
+    margin-top: 4px;
+    white-space: normal;
+}
+
 .expedition-reliques {
     flex-direction: row;
     flex-wrap: wrap;

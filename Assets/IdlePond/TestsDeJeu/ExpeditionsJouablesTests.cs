@@ -90,6 +90,13 @@ namespace IdlePond.TestsDeJeu
             Assert.That(depart, Is.Not.Null, "la fiche du chabot propose de partir vers le Gour");
             Assert.That(Visible(depart), Is.True);
             Assert.That(Visible(arbre.Q("partir-epinoche-" + Assises.Toutes[1].Id)), Is.True, "l'épinoche aussi peut partir");
+            // Revue Expéditions §3 : l'aperçu dit ce que le départ promet et ce qu'il suspend, chiffres du noyau.
+            var chabot = Especes.ParId("chabot");
+            var gour = Assises.Toutes[1];
+            var attendu = Format.Remplir(Textes.Ecran.APERCU_DU_DEPART,
+                Format.Montant(Expeditions.ManaPromis(partie.Etat, chabot, gour)),
+                Format.Montant(Economie.ProductionDeLEspece(partie.Etat, chabot).Mul(Expeditions.DureeSecondes(gour))));
+            Assert.That(arbre.Q<Label>("apercu-chabot-" + gour.Id).text, Is.EqualTo(attendu));
             yield return Amener(depart);
             yield return Doigt.Toucher(depart);
 

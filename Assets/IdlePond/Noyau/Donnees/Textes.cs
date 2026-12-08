@@ -878,6 +878,10 @@ namespace IdlePond.Noyau.Donnees
             public const string EXPEDITIONS_OUVERTES = "Les tribus accueillies peuvent maintenant partir en expédition.";
             /// {0} : « la Noue », {1} : « 40 min ».
             public const string PARTIR_VERS = "Partir vers {0} · {1}";
+            /// Sous chaque départ (revue Expéditions §3, aperçu avant départ) : ce que la tribu
+            /// rapportera, à côté de ce qu'elle aurait produit en restant — sa production est
+            /// suspendue pendant le voyage. {0} : le mana promis, {1} : la production sur la durée.
+            public const string APERCU_DU_DEPART = "{0} au retour, au lieu de {1} en restant";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
             public const string UNE_TRIBU_EN_VOYAGE = "{0} est en voyage : une seule tribu part à la fois.";
             /// Le voyage en cours, sur la mare (ticket #43) : « Vairon › le Gour · 3 min ».
