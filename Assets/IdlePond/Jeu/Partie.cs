@@ -204,7 +204,8 @@ namespace IdlePond.Jeu
         /// est l'identifiant du lieu. Les annonces de succès, elles, portent leur identifiant.
         public const string ANNONCE_DE_LIEU = "lieu:";
 
-        /// Une expédition rentrée : `espece|lieu|relique`, relique vide si rien n'est rapporté.
+        /// Une expédition rentrée : `espece|lieu|relique|credite|expire|premiere`, relique vide si
+        /// rien n'est rapporté. Les trois derniers champs manquent dans une annonce ancienne.
         public const string ANNONCE_D_EXPEDITION = "expedition:";
 
         /// Une relique rendue par l'exploit d'un lieu : son identifiant.
@@ -223,7 +224,8 @@ namespace IdlePond.Jeu
         public const string ANNONCE_D_IMPORT = "partie-reprise-du-code";
 
         static string AnnonceDeRetour(RetourDExpedition retour) =>
-            ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique;
+            ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique
+            + "|" + retour.Credite + "|" + retour.Expire + "|" + (retour.PremiereDecouverte ? "1" : "0");
 
         /// Les moments d'ouverture : un nouveau lieu atteint par la percée, les expéditions qui
         /// s'ouvrent. Au présent (`Signaler`) comme au retour d'une absence (`Reprendre`), où la

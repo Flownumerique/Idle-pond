@@ -696,6 +696,11 @@ namespace IdlePond.Noyau.Donnees
             /// sonnerait faux. {1} est « de la Noue » ou « du Gour » (`Format.DuLieu`).
             public const string RETOUR_D_EXPEDITION = "{0} rentre {1}.";
             public const string RETOUR_D_EXPEDITION_AVEC = "{0} rentre {1} avec {2}.";
+            /// Revue Expéditions : ce que le retour a vraiment donné.
+            public const string RETOUR_RELIQUE_PREMIERE = "Une première.";
+            public const string RETOUR_RELIQUE_RETROUVEE = "Retrouvée.";
+            public const string RETOUR_MANA_CREDITE = "+{0} mana.";
+            public const string RETOUR_MANA_DEBORDE = "{0} n’ont pas tenu dans ta contenance et retournent à l’eau.";
             public const string RELIQUE_D_EXPLOIT = "{0} te revient.";
             public const string RETOUR_UN_SUCCES = "Une chose consignée au journal.";
             /// Le bilan d'absence (ticket #24, 2026-12-07) : un bouton pour reprendre, et le

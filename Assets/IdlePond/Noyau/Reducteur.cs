@@ -16,7 +16,14 @@ namespace IdlePond.Noyau
 
     /// Ce qu'une tribu rapporte en rentrant : le mana promis au départ, et la relique trouvée
     /// (null si rien).
-    public sealed record RetourDExpedition(string Espece, string Assise, Decimal Mana, string Relique);
+    /// <summary>
+    /// Une expédition rentrée. `Mana` : le montant promis au départ (brut). Revue Expéditions :
+    /// ce qui est réellement crédité à l'instant de l'arrivée, ce qui a débordé la contenance
+    /// (rendu à l'ambiant), et si la relique est une première découverte — mesurés au point
+    /// d'arrivée, jamais recalculés plus tard sur un solde qui a déjà bougé.
+    /// </summary>
+    public sealed record RetourDExpedition(string Espece, string Assise, Decimal Mana, string Relique,
+        Decimal Credite = default, Decimal Expire = default, bool PremiereDecouverte = false);
 
     /// <summary>
     /// IdlePond — le noyau. Tick(state, dt) -> state.
