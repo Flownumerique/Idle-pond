@@ -338,7 +338,7 @@ namespace IdlePond.Jeu.UI
                 barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
-                ameliorerMoinsCher.Rafraichir,
+                ameliorerMoinsCher.Rafraichir, vues.Rafraichir,
             };
             AppliquerLeTiroir();
         }

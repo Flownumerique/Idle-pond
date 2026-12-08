@@ -1139,6 +1139,9 @@ namespace IdlePond.Noyau.Donnees
             public const string CONTEMPLER_LA_MARE = "Contempler la mare";
             public const string AFFICHAGE_MINIMAL = "Affichage minimal";
             public const string REVENIR_A_LA_MARE = "Revenir";
+            /// Revue #66 : les gestes de cadrage, à la demande, dans les vues réduites.
+            public const string CADRER_LA_VUE = "Cadrer";
+            public const string CADRER_FINI = "Masquer le cadrage";
             public const string ECRAN_D_ACCUEIL = "Écran d’accueil";
             public const string REGLAGES_RAPIDES = "En un geste";
             public const string SON_COUPE = "Son coupé";

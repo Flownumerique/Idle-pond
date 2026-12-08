@@ -2618,6 +2618,29 @@
     bottom: var(--marge);
 }
 
+/* Revue #66 : « Cadrer », en bas a gauche ; demande, il rend les gestes de la visite (camera
+   seule). Le retour descend alors en bas, pour laisser le haut a droite a la visite. */
+.retour-de-vue.cadrer-la-vue {
+    top: auto;
+    right: auto;
+    bottom: var(--marge);
+    left: var(--marge);
+}
+
+.vue-contemplation.cadrage-demande .visite,
+.vue-minimaliste.cadrage-demande .visite {
+    visibility: visible;
+}
+
+.vue-contemplation.cadrage-demande > .retour-de-vue {
+    top: auto;
+    bottom: var(--marge);
+}
+
+.vue-contemplation.cadrage-demande > .retour-de-vue.cadrer-la-vue {
+    right: auto;
+}
+
 /* Ticket #47 : d ou viennent les chiffres de la fiche. */
 .explications-tete {
     min-height: 88px;
