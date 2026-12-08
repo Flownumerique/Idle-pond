@@ -1,6 +1,6 @@
 # IdlePond — le Codex
 
-**Version** : 1.5 — 2026-11-23
+**Version** : 1.6 — 2026-12-08
 **Objet** : la fiction et le lexique. Ce que le monde est, ce que le héros devient, et
 comment chaque chose s'appelle — à l'écran comme dans le code.
 **Remplace** : `idlepond-histoire-v0.1.md`, absorbé et archivé.
@@ -660,7 +660,7 @@ entre dans les sauvegardes.
 
 | Fiction | Écran | Code | Appliqué par |
 |---|---|---|---|
-| Lui | **toi** | `heros` | — |
+| Lui | **toi** dans les phrases ; **Héros** dans la navigation | `heros` | — |
 | Une marque par assise traversée | **jamais nommé** — la marque se voit sur la scène | `couches` | `canon.test.ts` (interdits à l'écran) |
 | Son degré dans la vie courante | « grandi *n* fois » | `niveauDuHeros` | `heros.test.ts` |
 | Le cycle : rentrer, tout expirer, revenir plus grand | **la renaissance** | `renaissance`, `renaitre()` | `canon.test.ts` (mots morts) |
@@ -721,6 +721,21 @@ la production, mais seulement celle des espèces de son lieu, et il se perd à l
 production : **le séjour** (« Apprendre à porter », `amelioration-sejour`). Elle raccourcit le
 temps que met la contenance à monter, sur un nombre de rangs borné. Elle ne baisse aucun coût.
 
+### Navigation de jeu (validée le 2026-12-08)
+
+| Fonction | Libellé à l'écran | Ancien libellé |
+|---|---|---|
+| Fiche du personnage à tous ses stades | **Héros** | Toi |
+| Gestion économique des peuples ralliés | **Tribus** | Espèces |
+| Carte, lieux et accès aux améliorations locales | **Explorer** | Débloquer (déjà retiré du dock) |
+| Récit et collections personnelles | **Carnet** | Bibliothèque |
+| Préparer la renaissance et dépenser le Souffle | **L'œuf** | L'œuf |
+| Menu en cours de jeu, sans arrêter la progression | **Menu** | Pause |
+| Rayon des succès dans le Carnet | **Succès** | Succès |
+| Préférences et données | **Réglages** | Réglages |
+
+Héros désigne la fiche, pas un nom propre attribué au personnage. Dans les phrases, le joueur reste « toi », et l'alevin/fondateur/demi-dieu demeurent les états narratifs selon leur révélation. Tribus désigne la gestion des peuples ; les noms propres des espèces, représentants et peuples, la faune d'ambiance et la bibliothèque des Carapaces dans le récit ne sont pas renommés. Le Carnet ne change pas la fiction. L'œuf reste distinct de la renaissance (le geste) et du Souffle (l'énergie). Ce choix ne modifie aucun verbe d'achat, aucune règle de connaissance, aucun seuil de révélation ni aucune mécanique. Les identifiants internes (`Tiroir.Toi`, `Especes`, `Journal`, `Pause`, etc.) ne sont pas à renommer pour ce seul changement de libellé ; aucune migration de sauvegarde. La disposition et les accès détaillés relèvent du guide UI/UX et d'un arbitrage de navigation distinct.
+
 ### Les mots morts
 
 Ils ont désigné quelque chose, ce quelque chose n'existe plus, et ils ne doivent jamais
@@ -762,7 +777,7 @@ l'épinoche sont fixés. Toutes les phrases affichées vivent dans
 identifiant ni dans une sauvegarde : les réécrire ne touche aucune autre ligne du dépôt.
 
 **Aucun nom propre définitif pour les figures.** `[le héros]`, `[la marraine]`,
-`[l'esprit]` restent des termes de conception. L'écran dit **toi**.
+`[l'esprit]` restent des termes de conception. Le récit et les phrases adressées au joueur disent **toi** ; le libellé de navigation est **Héros** (décision du 2026-12-08).
 
 **Pas de chiffre dans la fiction.** Ce document n'en contient aucun. Les ordres de grandeur
 vivent dans `RESULTATS.md`, les graines dans `constantes.ts`.
@@ -795,6 +810,8 @@ système et vivant comme terme de fiction. Aucun identifiant ne le porte.
 ---
 
 ## Journal
+
+**v1.6 — 2026-12-08.** L'auteur valide les libellés de navigation Héros, Tribus, Explorer, Carnet, L'œuf, Menu et Succès. Le lexique de fiction et les noms propres sont conservés ; « toi » demeure l'adresse au joueur. Aucun changement de mécanique, d'identifiant ou de sauvegarde.
 
 **v1.5 — 2026-11-23.** Les couleurs de la Noue, du Gour et du héros sont validées (bible du monde
 v0.3) : §2 gagne « Les lieux et le héros à l'écran ». Le héros passe à l'or ; ses marques
