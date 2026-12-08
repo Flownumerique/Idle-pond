@@ -21,21 +21,13 @@ texte canonique.
   - La jauge de contenance est nommée (#23).
   - Le Souffle et le gain de renaissance n'apparaissent qu'avec leur révélation.
 
-## Proposé, non appliqué : noms de la navigation
+## Validé par l'auteur, non appliqué au code : noms de navigation (2026-12-08)
 
-Le guide (§3) propose **Alevin / Espèces / Explorer / Carnet / Œuf**. Le dock actuel garde
-**Toi / Espèces / L'œuf / Bibliothèque** (tiroir `Journal`), et Débloquer n'est plus un bouton du dock depuis #32.
+Le Codex v1.6 et le guide §3 font foi : **Héros / Tribus / Explorer / Carnet / L'œuf** ; **Menu** en jeu et **Succès** dans le Carnet. Réglages inchangé. Les libellés anciens (Toi, Espèces, Bibliothèque, Pause) décrivent l'implémentation actuelle ou les anciennes maquettes, pas la cible. Débloquer a déjà quitté le dock ; Explorer doit regrouper les accès carte/lieux/améliorations sans rétablir l'ancien écran lourd.
 
-| Aujourd'hui | Proposition | Remarque |
-|---|---|---|
-| Toi | Alevin | Le nom suit le héros, mais « Alevin » n'est juste qu'au premier stade (#20, 4 tailles). Il faudrait alors un libellé qui suive la croissance, ou garder « Toi ». |
-| Espèces | Espèces | Inchangé. |
-| — | Explorer | Il regrouperait la carte des profondeurs (#41), la vue d'ensemble et Creuser. Aujourd'hui ces gestes sont sur la mare. |
-| Bibliothèque | Carnet | Simple renommage, avec un risque de confusion avec le « carnet » des fiches d'espèces (UI-UX-V2-ESPECES). |
-| L'œuf | Œuf | Inchangé ; #58 en sépare la préparation de la renaissance. |
-
-À faire valider par l'auteur et le Codex avant de changer quoi que ce soit. Il faut aussi
-conserver l'ordre de révélation (#23), pour qu'un bouton qui apparaît ne déplace pas les autres.
+- Héros est un titre d'écran ; l'adresse narrative « toi » et les stades du héros sont conservés.
+- Les noms propres, les verbes d'achat, les mots morts et les règles de révélation restent inchangés. Les sous-sections « Ton corps », « Tes acquis », « Savoir », etc., et les verbes Rallier/Améliorer n'ont pas fait l'objet de la sélection explicite : arbitrage distinct si nécessaire. Ne pas modifier le lexique des marques, des techniques ou des achats au passage.
+- Centraliser les nouveaux textes dans `Textes.Ecran`, vérifier libellés, titres, retours, raccourcis et accessibilité ; pas de renommage des identifiants ni sauvegardes. Préserver #23, accès contextuels et conditions actuelles. La disposition mobile/PC, la nouvelle entrée Explorer et sa règle de révélation sont à préciser par la revue de navigation globale, pas des seuils décidés ici.
 
 ## À trancher : la production par espèce toujours chiffrée
 
@@ -108,7 +100,7 @@ Rien de cela n'a encore été compilé ni joué dans Unity.
 | #27 | Virgule décimale, raisons d'indisponibilité lisibles sans survol (#56). | Contraste et glyphes à vérifier en jeu. |
 | #28 #29 #34 | La profondeur observée est distinguée du fond atteint (HUD) ; la navigation de #54 est réutilisée. | Pan horizontal et trois cadrages : ils dépendent des habitats élargis (#30). |
 | #31 | Arbitrage « Compter les siens » consigné ci-dessus. | Fiche complète de la tribu (sprite, magie, histoire) : contenu canonique à fournir. |
-| #32 #41 | La carte dit la maîtrise, les bonus à prendre ou la maîtrise qui ouvre le prochain, avec un lien vers les bonus du lieu. | Onglet Explorer (renommage à valider) ; aperçu visuel avant/après, qui attend #30. |
+| #32 #41 | La carte dit la maîtrise, les bonus à prendre ou la maîtrise qui ouvre le prochain, avec un lien vers les bonus du lieu. | Onglet Explorer (nom validé, intégration à réaliser) ; aperçu visuel avant/après, qui attend #30. |
 | #35 | Filtres Toutes / Lieu actuel / Disponibles, lieux repliables, défilement gardé. | Vue compacte/détaillée mémorisée ; le tri par production attend l'arbitrage de #31. |
 | #40 | L'objectif dit le prix du prochain pas, à côté de sa jauge. | — |
 | #44 | Préparer la renaissance est séparé du Souffle (#58). | Animation d'éclosion (art). |
@@ -118,7 +110,7 @@ Rien de cela n'a encore été compilé ni joué dans Unity.
 | #47 | Section repliable « D’où viennent tes chiffres » dans la fiche : toucher et capacité terme à terme, avec leur source, lus sur le noyau ; seulement avec « Compter les siens ». | Coûts et absence ; observatoire complet (#57). |
 | #43 | Widget du voyage en cours sous l’objectif (tribu, lieu, temps, part faite), qui ouvre la fiche de la tribu ; retour par les annonces et le bilan existants. | Animation discrète du retour (art). |
 | #45 | « Tes vies » dans la fiche : vies relevées à la renaissance (durée, profondeur, débit au plus fort, Souffle), la vie en cours à côté ; vieilles parties « sans relevé ». Schéma de sauvegarde inchangé. | Espèces rencontrées et mana cumulé : non relevés par le noyau, à décider avant d’ajouter un champ. Accès depuis le Carnet (#39). |
-| #39 | La Bibliothèque s’ouvre sur un sommaire de cinq rayons (Récit, Tribus, Faune et flore, Reliques, Succès) ; chacun s’ouvre seul, avec un retour, et reste choisi d’une ouverture à l’autre ; l’annonce d’un chapitre (#25) mène au Récit. Comptes seulement sur Récit (chapitres, à lire), Reliques et Succès : tribus et faune n’en ont pas, un total trahirait ce qui reste. | Accès aux vies (#45) depuis le Carnet, si le renommage de la navigation est validé. |
+| #39 | La Bibliothèque s’ouvre sur un sommaire de cinq rayons (Récit, Tribus, Faune et flore, Reliques, Succès) ; chacun s’ouvre seul, avec un retour, et reste choisi d’une ouverture à l’autre ; l’annonce d’un chapitre (#25) mène au Récit. Comptes seulement sur Récit (chapitres, à lire), Reliques et Succès : tribus et faune n’en ont pas, un total trahirait ce qui reste. | Accès aux vies (#45) depuis le Carnet (nom validé, accès facultatif P2). |
 | #57 | Le lot au seuil dit quand le mana l’arrête avant le seuil. Comparaison repliée sous les filtres d’Espèces : tribus accueillies seulement, prix du prochain niveau, gain marginal (le réducteur sur une copie), part de la production (avec « Compter les siens »), amortissement brut, distance au seuil ; six tris, sans réordonner la liste ni désigner un meilleur achat ; hypothèses dites en dessous. ×1 et lot au seuil inchangés. | ×10 et Max : nouvelle sémantique d’achat, à décider avant tout code. Accès depuis Toi, et observatoire complet (coûts, contenance qui déborde). |
 | #51 #52 #53 | — | Appareils réels, recette. |
 | #41 #32 (revue Exploration) | Le lien « Bonus du lieu » de la carte vise le lieu de sa rangée : « Lieux » s'ouvre sur sa carte, qui se signale ; rien n'est acheté. | Fiche de lieu complète, coupe illustrée (#30). |
