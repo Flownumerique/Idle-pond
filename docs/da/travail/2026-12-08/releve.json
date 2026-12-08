@@ -1,0 +1,302 @@
+{
+  "brochet1": {
+    "canevas": [
+      128,
+      128
+    ],
+    "emprise": [
+      99,
+      45
+    ],
+    "calques": [
+      "template",
+      "body",
+      "color",
+      "ombres"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#000000",
+      "#1F1808",
+      "#2D230B",
+      "#33280D",
+      "#3A2D0E",
+      "#755E29",
+      "#8A6F30",
+      "#B34C33",
+      "#C94E32",
+      "#D1B092",
+      "#D85435",
+      "#EDC7A4",
+      "#FFFFFF"
+    ],
+    "priorite": "P1",
+    "role_propose": "référence — Cour des Brochets (endormie)",
+    "lieu_d_essai": "aven",
+    "sha256_source": "18d10badb51068c5fc94ec118a8c621b74e0ae9d0839d8b9fad49e4c435cccb6"
+  },
+  "calmar": {
+    "canevas": [
+      1200,
+      1200
+    ],
+    "emprise": [
+      41,
+      49
+    ],
+    "calques": [
+      "template",
+      "shape",
+      "color",
+      "ombre"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#7A0B07",
+      "#9E0E09",
+      "#B0120A",
+      "#D01716",
+      "#E51C23",
+      "#FF9800"
+    ],
+    "priorite": "P2",
+    "role_propose": "concept de profondeur à arbitrer",
+    "lieu_d_essai": "aven",
+    "sha256_source": "228e9adb07c917729a0853cc615c274bed239c4578995f46f14f7bc97c549e6b"
+  },
+  "crabe-a-pinces-chaudes": {
+    "canevas": [
+      128,
+      128
+    ],
+    "emprise": [
+      59,
+      53
+    ],
+    "calques": [
+      "template",
+      "body",
+      "colors",
+      "pinces",
+      "ombre"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#050403",
+      "#143464",
+      "#242234",
+      "#3B1725",
+      "#73172D",
+      "#AB448E",
+      "#B4202A",
+      "#BC4A9B"
+    ],
+    "priorite": "P2",
+    "role_propose": "concept — Faille/Braise",
+    "lieu_d_essai": "gour",
+    "sha256_source": "dd98c2e129bf30bace93e563e7ca303b3a8c8142934d89125034c9ef39d849dd"
+  },
+  "crabe-des-baies": {
+    "canevas": [
+      128,
+      128
+    ],
+    "emprise": [
+      59,
+      53
+    ],
+    "calques": [
+      "template",
+      "body",
+      "colors",
+      "ombre"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#050403",
+      "#B05B2C",
+      "#B9451D",
+      "#CC7931",
+      "#E88A36",
+      "#F1641F"
+    ],
+    "priorite": "P2",
+    "role_propose": "faune candidate — crustacé bâtisseur",
+    "lieu_d_essai": "noue",
+    "sha256_source": "2dfdbb734bc5c1eafbd96ef9b3b8312ff7bdf57d747c90255823eae9039fdab9"
+  },
+  "grenouille-doree": {
+    "canevas": [
+      128,
+      128
+    ],
+    "emprise": [
+      46,
+      33
+    ],
+    "calques": [
+      "body template",
+      "skin principal",
+      "ombre",
+      "taches bright",
+      "taches noires Copy",
+      "body"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#000000",
+      "#E8E824",
+      "#F69500",
+      "#F6BE00",
+      "#F6EB00",
+      "#FFFF24"
+    ],
+    "priorite": "P1",
+    "role_propose": "faune d'ambiance — variante de la grenouille-chantre",
+    "lieu_d_essai": "noue",
+    "sha256_source": "8693e3919d49aed56e6a20f97e27921783053b8792d442523f18552784ca5a64"
+  },
+  "hippocampe": {
+    "canevas": [
+      256,
+      256
+    ],
+    "emprise": [
+      62,
+      98
+    ],
+    "calques": [
+      "template",
+      "shape",
+      "colors"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#0D5302",
+      "#1A237E",
+      "#303F9F",
+      "#3949AB",
+      "#3F51B5",
+      "#5C6BC0"
+    ],
+    "priorite": "P2",
+    "role_propose": "concept de profondeur à arbitrer",
+    "lieu_d_essai": "aven",
+    "sha256_source": "28ecd9b01af6648fc3423ef72f4445f945725be532fc6aa40986e008ad3b7ae4"
+  },
+  "poisson-clown": {
+    "canevas": [
+      128,
+      128
+    ],
+    "emprise": [
+      31,
+      21
+    ],
+    "calques": [
+      "Layer 1"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#000000",
+      "#262626",
+      "#D46C26",
+      "#DF7126",
+      "#FFFFFF"
+    ],
+    "priorite": "P2",
+    "role_propose": "référence marine à arbitrer",
+    "lieu_d_essai": "gour",
+    "sha256_source": "62dc554829c13ee956352d8cf7539bf4356dd397413002110b65f7d6285acb71"
+  },
+  "raie-manta": {
+    "canevas": [
+      128,
+      128
+    ],
+    "emprise": [
+      55,
+      41
+    ],
+    "calques": [
+      "template",
+      "shape",
+      "colors"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#004D40",
+      "#00695C",
+      "#263238"
+    ],
+    "priorite": "P2",
+    "role_propose": "référence de profondeur à arbitrer",
+    "lieu_d_essai": "aven",
+    "sha256_source": "84a5e7d5723418337e72366da5ab4a039af4a92b9849a454bf8a4b352994d88e"
+  },
+  "sardines-en-banc": {
+    "canevas": [
+      128,
+      128
+    ],
+    "emprise": [
+      119,
+      99
+    ],
+    "calques": [
+      "base",
+      "banc1"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#000000",
+      "#1E5389",
+      "#2463A3",
+      "#999675",
+      "#9BAEBF",
+      "#C3BD99",
+      "#C9C4A6",
+      "#CACFCF",
+      "#DEE4E4"
+    ],
+    "priorite": "P1",
+    "role_propose": "étude de banc (pas une tribu)",
+    "lieu_d_essai": "noue",
+    "sha256_source": "ea0e2e9b229b98b91170473e07d7a2ef2e9c80c6d922d0d9f421c2796cc917b9"
+  },
+  "tortue": {
+    "canevas": [
+      128,
+      128
+    ],
+    "emprise": [
+      48,
+      26
+    ],
+    "calques": [
+      "template",
+      "body",
+      "color",
+      "ombre"
+    ],
+    "demi_transparents": 0,
+    "couleurs": [
+      "#293F21",
+      "#3C5E2F",
+      "#452A1B",
+      "#452D1B",
+      "#477238",
+      "#4F341F",
+      "#594D4D",
+      "#5E3E25",
+      "#61A53F",
+      "#724B2C",
+      "#B47538",
+      "#F8C53A"
+    ],
+    "priorite": "P1",
+    "role_propose": "concept — Carapaces (pas avant l'acte VIII)",
+    "lieu_d_essai": "aven",
+    "sha256_source": "1a05acec99f1491f9b8217c078c16a8f36ba256a6e0887056035a196a29eb275"
+  }
+}

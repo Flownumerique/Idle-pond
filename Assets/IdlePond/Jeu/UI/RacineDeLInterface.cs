@@ -49,6 +49,7 @@ namespace IdlePond.Jeu.UI
 
         Barre barre;
         PagesDeLOeuf pagesDeLOeuf;
+        VuesDeLaMare vues;
 
         /// La page ouverte dans le tiroir de l'œuf (ticket #58) ; pour les tests de jeu.
         public PageDeLOeuf PageDeLOeufOuverte => pagesDeLOeuf?.Ouverte ?? PageDeLOeuf.Rentrer;
@@ -213,6 +214,8 @@ namespace IdlePond.Jeu.UI
                 carteDesProfondeurs.Ouvrir(true);
                 carteDesProfondeurs.Rafraichir(p.Etat);
             });
+            // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
+            voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
             objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
                 () => reglages != null && reglages.Courants.Indications && Scene.Guidage.Lire(p.Etat) != Scene.EtapeDuGuidage.Aucune,
                 () => reglages != null && reglages.Courants.ObjectifReplie,
@@ -253,6 +256,8 @@ namespace IdlePond.Jeu.UI
                     var images = CatalogueDeLaScene()?.ImagesDeLaFaune(nom);
                     return images != null && image < images.Length ? images[image] : null;
                 });
+            // Un autre rayon se lit depuis son début.
+            succes.SurRayon = _ => { if (defilement != null) defilement.scrollOffset = Vector2.zero; };
             ameliorations = new AmeliorationsDeRenaissance(racine.Q<VisualElement>("ameliorations"), id => p.AcheterUneAmelioration(id), () => p.ToutAmeliorer());
             // Ticket #58 : préparer la renaissance d'un côté, dépenser le Souffle de l'autre.
             pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
@@ -290,14 +295,19 @@ namespace IdlePond.Jeu.UI
                 },
                 RevenirALAccueil, AffichageDeLApplication.QuitterPossible, Application.Quit,
                 () => reglages != null && reglages.Courants.MouvementReduit,
-                AfficherLesAnnonces);
+                AfficherLesAnnonces, ChoisirLaVue);
+            vues = new VuesDeLaMare(racine, vue =>
+            {
+                // Les annonces attendent le retour ; revenues, elles reprennent leur file.
+                annonces?.Suspendre(vue != VueDeLaMare.Normale || dock.Actif != Tiroir.Aucun);
+            });
             ConstruireLaTeteDuTiroir(racine.Q<VisualElement>("tiroir-tete"));
             // Toucher la mare voilée referme le tiroir : on revient à la vue sans viser.
             voile.AddManipulator(new Clickable(() => dock.Fermer()));
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
+                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
                 ameliorerMoinsCher.Rafraichir,
@@ -377,9 +387,21 @@ namespace IdlePond.Jeu.UI
         static long RETENUE_APRES_UNE_DESCENTE_MS => Scene.Plongee.DureeMs;
 
         /// L'annonce d'un chapitre touchée : la Bibliothèque s'ouvre, sur ce chapitre.
+        /// Ticket #39 : ouvre la Bibliothèque sur un rayon (ou son sommaire).
+        public void OuvrirLaBibliotheque(RayonDeLaBibliotheque rayon)
+        {
+            if (dock == null) return;
+            succes?.Ouvrir(rayon);
+            dock.Choisir(Tiroir.Journal);
+        }
+
+        /// Le rayon de la Bibliothèque ouvert (pour les tests et les captures).
+        public RayonDeLaBibliotheque RayonOuvert => succes?.Rayon ?? RayonDeLaBibliotheque.Sommaire;
+
         void OuvrirLeChapitre(string chapitre)
         {
             if (dock == null) return;
+            succes?.Ouvrir(RayonDeLaBibliotheque.Recit);
             dock.Choisir(Tiroir.Journal);
             // Une fois le tiroir posé : la carte a sa place, on peut y descendre.
             defilement.schedule.Execute(() =>
@@ -508,10 +530,31 @@ namespace IdlePond.Jeu.UI
         }
 
         /// Échap — et le bouton Retour d'Android : recule d'un cran (`Raccourcis.Echap`).
+        /// <summary>
+        /// Ticket #46 : passer en contemplation ou en vue minimaliste, depuis la pause. La pause
+        /// et le tiroir se ferment ; la mare reste vivante derrière.
+        /// </summary>
+        public void ChoisirLaVue(VueDeLaMare vue)
+        {
+            if (vues == null) return;
+            if (vue != VueDeLaMare.Normale)
+            {
+                if (dock.Actif != Tiroir.Aucun) dock.Fermer();
+                pause?.Effacer();
+            }
+            vues.Choisir(vue);
+        }
+
+        public VueDeLaMare VueCourante => vues?.Vue ?? VueDeLaMare.Normale;
+
         void Reculer()
         {
-            switch (Raccourcis.Echap(accueil.Ouvert, pause.Ouverte, dock.Actif != Tiroir.Aucun, reglagesDepuisLaPause))
+            switch (Raccourcis.Echap(accueil.Ouvert, pause.Ouverte, dock.Actif != Tiroir.Aucun, reglagesDepuisLaPause,
+                vues != null && vues.Reduite))
             {
+                case Recul.QuitterLaVue:
+                    ChoisirLaVue(VueDeLaMare.Normale);
+                    break;
                 case Recul.FermerLeTiroir:
                 case Recul.RevenirALaPause:
                     dock.Fermer();
@@ -543,7 +586,7 @@ namespace IdlePond.Jeu.UI
             if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
                 && Raccourcis.ContinuerPermis(reglages.Courants, accueil.Ouvert, dock.Actif != Tiroir.Aucun))
                 accueil.Continuer();
-            if (!Raccourcis.Permis(reglages.Courants, accueil.Ouvert, pause.Ouverte)) return;
+            if (!Raccourcis.Permis(reglages.Courants, accueil.Ouvert, pause.Ouverte, vues != null && vues.Reduite)) return;
             if (Input.GetKeyDown(KeyCode.Space)) partie.Creuser();
             foreach (var (touche, pave, quel) in TOUCHES_DES_TIROIRS)
                 if ((Input.GetKeyDown(touche) || Input.GetKeyDown(pave)) && dock.EstMontre(quel))
@@ -804,6 +847,25 @@ namespace IdlePond.Jeu.UI
 
         Visite visite;
         ObjectifDeLaMare objectif;
+        VoyageSurLaMare voyage;
+
+        /// <summary>
+        /// Ouvre Espèces sur la fiche d'une tribu (ticket #43) : un lien explicite, donc sans
+        /// filtre qui la cacherait ; on y défile une fois la liste mise en page.
+        /// </summary>
+        public void OuvrirLaFicheDeLEspece(string espece)
+        {
+            if (dock == null || racine == null) return;
+            mare?.Filtrer(FiltreDEspeces.Toutes);
+            if (partie != null) mare?.Rafraichir(partie.Etat);
+            if (dock.Actif != Tiroir.Especes) defilements.ParUnLien();
+            dock.Choisir(Tiroir.Especes);
+            var fiche = racine.Q<VisualElement>("espece-" + espece);
+            if (fiche != null) defilement.schedule.Execute(() =>
+            {
+                if (dock.Actif == Tiroir.Especes) defilement.ScrollTo(fiche);
+            }).StartingIn(50);
+        }
         CarteDesProfondeurs carteDesProfondeurs;
 
         Scene.SceneDeLaMare SceneDessinee()

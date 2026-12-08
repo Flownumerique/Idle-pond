@@ -817,6 +817,11 @@ namespace IdlePond.Noyau.Donnees
             public const string BIBLIOTHEQUE_TRIBUS = "Ceux qu’il a rencontrés";
             public const string BIBLIOTHEQUE_SAVOIR = "Ce qu’il sait";
             public const string BIBLIOTHEQUE_FAUNE = "Ce qui vit autour";
+            /// Le sommaire de la Bibliothèque (ticket #39) : un rayon par accès, et le retour.
+            public const string BIBLIOTHEQUE_RETOUR = "‹ Bibliothèque";
+            public const string RAYON_CHAPITRES_UN = "1 chapitre";
+            public const string RAYON_CHAPITRES = "{0} chapitres";
+            public const string RAYON_NOUVEAUX = "{0} · {1} à lire";
             /// Une bête d'un lieu atteint qu'on n'a pas encore vue.
             public const string FAUNE_APERCUE = "Quelque chose bouge, qu’on n’a pas encore vu."; 
             /// Une tribu d'un lieu atteint, pas encore convaincue : sa silhouette, rien d'autre.
@@ -850,6 +855,9 @@ namespace IdlePond.Noyau.Donnees
             public const string PARTIR_VERS = "Partir vers {0} · {1}";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
             public const string UNE_TRIBU_EN_VOYAGE = "{0} est en voyage : une seule tribu part à la fois.";
+            /// Le voyage en cours, sur la mare (ticket #43) : « Vairon › le Gour · 3 min ».
+            public const string VOYAGE_SUR_LA_MARE = "{0} › {1}";
+            public const string VOYAGE_RESTE = "revient dans {0}";
             public const string PEUT_RAPPORTER = "peut rapporter :";
             /// Une relique pas encore tenue dans cette vie : sa silhouette.
             public const string RELIQUE_EN_SILHOUETTE = "?";
@@ -1053,6 +1061,10 @@ namespace IdlePond.Noyau.Donnees
             public const string PAUSE = "Pause";
             public const string PAUSE_SOUS_TITRE = "La mare continue de vivre pendant ce temps.";
             public const string REPRENDRE = "Reprendre";
+            /// Les vues de la mare (ticket #46), depuis la pause.
+            public const string CONTEMPLER_LA_MARE = "Contempler la mare";
+            public const string AFFICHAGE_MINIMAL = "Affichage minimal";
+            public const string REVENIR_A_LA_MARE = "Revenir";
             public const string ECRAN_D_ACCUEIL = "Écran d’accueil";
             public const string REGLAGES_RAPIDES = "En un geste";
             public const string SON_COUPE = "Son coupé";
@@ -1086,6 +1098,24 @@ namespace IdlePond.Noyau.Donnees
             public const string FICHE_CONTENANCE_DETAIL = "C’est le plus de mana que tu peux garder à la fois : au-delà, il se perd dans l’eau. Rester auprès d’elle l’agrandit.";
             public const string FICHE_PAR_TOUCHER = "Par toucher";
             public const string FICHE_RETOURS = "Retours dans l’œuf";
+            /// D'où viennent les chiffres de la fiche (ticket #47) : les termes du noyau.
+            public const string EXPLICATIONS_TITRE = "D’où viennent tes chiffres";
+            /// L'historique des vies (ticket #45), lu sur les relevés de la renaissance.
+            public const string VIES_TITRE = "Tes vies";
+            public const string VIE_ACTUELLE = "Cette vie";
+            public const string VIE_NUMERO = "Vie n° {0}";
+            public const string VIE_DETAIL = "{0} · {1} · au plus fort {2} / s";
+            public const string VIE_SOUFFLE = "+{0} de Souffle";
+            public const string VIES_NOTE = "Temps de jeu de chaque vie, absences créditées comprises.";
+            public const string VIES_SANS_RELEVE_UNE = "Une vie plus ancienne n’a pas laissé de relevé.";
+            public const string VIES_SANS_RELEVE = "{0} vies plus anciennes n’ont pas laissé de relevé.";
+            public const string VIES_NON_MONTREES = "Et {0} vies plus anciennes, gardées mais non montrées ici.";
+            public const string EXPLICATIONS_TOTAL = "= {0}";
+            public const string TERME_CONTENANCE_GARDEE = "contenance_gardee";
+            public const string TERME_ACQUIS_DE_SEJOUR = "acquis_de_sejour";
+            public const string SOURCE_RENAISSANCES = "fixée à ta dernière renaissance";
+            public const string SOURCE_SEJOUR = "ce que rester a ajouté, perdu en rentrant sauf ce qui se fixe";
+            public const string SOURCE_SAVOIR = "un savoir appris";
 
             /* — Le tiroir « Espèces » ———————————————————————————————————————————————— */
             public const string CRAN_ET_DEBIT = "Niveau {0} · ";
@@ -1097,6 +1127,31 @@ namespace IdlePond.Noyau.Donnees
             public const string PENTE_PRESQUE_RIEN = "presque rien";
             public const string PENTE_RIEN_ENCORE = "rien encore";
             public const string PROCHAIN_SEUIL = "Production ×{0} au niveau {1}";
+            /// Ticket #57 : le lot payable s'arrête avant le seuil.
+            public const string LOT_EN_DECA = "{0} · ce lot s’arrête au niveau {1}";
+            /// Ticket #57 : la comparaison, optionnelle, sous les filtres des espèces.
+            public const string COMPARER = "Comparer les tribus";
+            public const string COMPARER_FERMER = "Fermer la comparaison";
+            public const string COMPARER_TRIER = "Trier par";
+            public const string TRI_PROFONDEUR = "Profondeur";
+            public const string TRI_PRODUCTION = "Production";
+            public const string TRI_NIVEAU = "Niveau";
+            public const string TRI_PRIX = "Prix";
+            public const string TRI_SEUIL = "Proche du seuil";
+            public const string TRI_AMORTISSEMENT = "Amortissement";
+            public const string COMPARER_NIVEAU = "niveau {0}";
+            public const string COMPARER_PRIX = "+1 niveau : {0}";
+            public const string COMPARER_GAIN = "+{0} mana/s";
+            public const string COMPARER_GAIN_NUL = "aucun gain";
+            public const string COMPARER_PART = "{0} % de ta production";
+            public const string COMPARER_AMORTI = "remboursé en ~{0}";
+            public const string COMPARER_SEUIL = "seuil dans {0} niveaux";
+            public const string COMPARER_SEUIL_UN = "seuil au prochain niveau";
+            public const string COMPARER_HORS_DE_PORTEE = "pas encore payable";
+            public const string COMPARER_HYPOTHESES =
+                "Un niveau à la fois, mesuré sur la mare d’à présent. L’amortissement est brut : prix divisé par le gain, " +
+                "sans la contenance qui déborde, sans le toucher, ni les creux et les bonus qui changeront la donne. " +
+                "Aucune réponse n’est la bonne pour tous : c’est un regard, pas un conseil.";
             /// Les aperçus d'achat (ticket #19, 2026-12-07) : ce qu'un achat ferait, avant de payer.
             /// Le débit est le total, celui de la barre.
             public const string APERCU_DEBIT = "+{0} » +{1} / s";

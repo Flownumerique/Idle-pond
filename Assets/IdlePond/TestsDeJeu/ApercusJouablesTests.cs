@@ -108,6 +108,7 @@ namespace IdlePond.TestsDeJeu
             yield return Doigt.Toucher(annonce);
             yield return null;
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Journal));
+            Assert.That(racine.RayonOuvert, Is.EqualTo(RayonDeLaBibliotheque.Recit), "le lien mène au rayon du récit");
             yield return new WaitForSeconds(0.5f);
             Assert.That(arbre.Q("chapitre-chapitre-la-premiere-heure").ClassListContains("journal-chapitre-nouveau"), Is.True,
                 "le chapitre pas encore lu se distingue");

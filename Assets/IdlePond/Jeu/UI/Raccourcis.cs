@@ -7,7 +7,7 @@ namespace IdlePond.Jeu.UI
     public enum Geste { Continuer, Pause, Creuser, Toi, Especes, Debloquer, Oeuf, Bibliotheque }
 
     /// Ce que fait Échap — ou le bouton Retour d'Android, qu'Unity lit comme Échap.
-    public enum Recul { Rien, FermerLeTiroir, RevenirALaPause, FermerLaPause, OuvrirLaPause }
+    public enum Recul { Rien, FermerLeTiroir, RevenirALaPause, FermerLaPause, OuvrirLaPause, QuitterLaVue }
 
     /// <summary>
     /// IdlePond — le clavier et le bouton Retour (2026-12-01). PUR : la racine lit les
@@ -37,8 +37,11 @@ namespace IdlePond.Jeu.UI
             (Geste.Bibliotheque, "5", E.DOCK_JOURNAL),
         };
 
-        public static Recul Echap(bool accueilOuvert, bool pauseOuverte, bool tiroirOuvert, bool reglagesDepuisLaPause)
+        /// `vueReduite` : la mare est en contemplation ou minimaliste (ticket #46) ; Échap y revient.
+        public static Recul Echap(bool accueilOuvert, bool pauseOuverte, bool tiroirOuvert, bool reglagesDepuisLaPause,
+            bool vueReduite = false)
         {
+            if (vueReduite && !accueilOuvert && !pauseOuverte && !tiroirOuvert) return Recul.QuitterLaVue;
             if (tiroirOuvert) return reglagesDepuisLaPause ? Recul.RevenirALaPause : Recul.FermerLeTiroir;
             if (accueilOuvert) return Recul.Rien;
             return pauseOuverte ? Recul.FermerLaPause : Recul.OuvrirLaPause;
@@ -49,7 +52,9 @@ namespace IdlePond.Jeu.UI
             r.Raccourcis && accueilOuvert && !tiroirOuvert;
 
         /// Une touche autre qu'Échap et Entrée compte-t-elle maintenant ?
-        public static bool Permis(Reglages r, bool accueilOuvert, bool pauseOuverte) =>
-            r.Raccourcis && !accueilOuvert && !pauseOuverte;
+        /// Pas en contemplation ni en vue minimaliste (ticket #46) : Espace y creuserait sans
+        /// bouton visible, un achat invisible.
+        public static bool Permis(Reglages r, bool accueilOuvert, bool pauseOuverte, bool vueReduite = false) =>
+            r.Raccourcis && !accueilOuvert && !pauseOuverte && !vueReduite;
     }
 }

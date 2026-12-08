@@ -1958,6 +1958,39 @@
     margin-top: 16px;
 }
 
+/* Ticket #39 : le sommaire de la Bibliothèque, un accès par rayon, et le retour. */
+.bibliotheque-sommaire {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.bibliotheque-acces {
+    width: 48%;
+    min-height: 96px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 28px;
+    background-color: var(--couleur-surface);
+    justify-content: space-between;
+}
+
+.bibliotheque-acces-nouveau {
+    border-width: 2px;
+    border-color: var(--couleur-souffle-bord);
+}
+
+.bibliotheque-acces-compte {
+    margin-top: 8px;
+}
+
+.bibliotheque-retour {
+    align-self: flex-start;
+    padding: 8px 12px;
+    margin-top: 4px;
+}
+
 /* La bibliothèque (GDD §14.8) : ceux qu'il a rencontrés, puis ce qu'il sait. */
 .bibliotheque-titre {
     margin-top: 24px;
@@ -2231,11 +2264,16 @@
 
 /* ─── Ticket #40 : l objectif de la mare, sous le nom du lieu ───────────────────── */
 
-.objectif {
+/* Ticket #43 : l'objectif et le voyage en cours partagent la colonne sous le lieu. */
+.colonne-de-la-mare {
     position: absolute;
     left: 32px;
     top: 124px;
     max-width: 58%;
+}
+
+.objectif {
+    align-items: flex-start;
 }
 
 .objectif-carte {
@@ -2296,13 +2334,13 @@
 }
 
 /* Le bilan d absence occupe ce haut de la mare ; le volet du telephone aussi. */
-.retour-ouvert > .objectif,
-.centre.tiroir-ouvert > .objectif,
+.retour-ouvert .colonne-de-la-mare,
+.centre.tiroir-ouvert > .colonne-de-la-mare,
 .centre.tiroir-ouvert > .carte-des-profondeurs {
     visibility: hidden;
 }
 
-.paysage .centre.tiroir-ouvert > .objectif {
+.paysage .centre.tiroir-ouvert > .colonne-de-la-mare {
     visibility: visible;
 }
 
@@ -2434,4 +2472,146 @@
 .carte-maitrise,
 .carte-bonus {
     margin-right: 12px;
+}
+
+/* Ticket #46 : contemplation et affichage minimal. Les panneaux que les controleurs montrent
+   et cachent par style en ligne (display) se cachent ici par visibility, que le style en
+   ligne ne touche pas ; un element invisible ne recoit pas le toucher. La barre et le dock,
+   jamais caches en ligne, laissent leur place a la mare (display). */
+.vue-contemplation > .barre,
+.vue-contemplation > .dock,
+.vue-minimaliste > .dock {
+    display: none;
+}
+
+.vue-contemplation .lieu,
+.vue-contemplation .objectif,
+.vue-contemplation .voyage,
+.vue-contemplation .visite,
+.vue-contemplation .carte-des-profondeurs,
+.vue-contemplation .retour,
+.vue-contemplation #annonces,
+.vue-contemplation .creuser,
+.vue-contemplation .tiroir,
+.vue-contemplation .voile-du-tiroir,
+.vue-minimaliste .lieu,
+.vue-minimaliste .objectif,
+.vue-minimaliste .voyage,
+.vue-minimaliste .visite,
+.vue-minimaliste .carte-des-profondeurs,
+.vue-minimaliste .retour,
+.vue-minimaliste #annonces,
+.vue-minimaliste .creuser,
+.vue-minimaliste .tiroir,
+.vue-minimaliste .voile-du-tiroir,
+.vue-minimaliste .barre-en-rentrant {
+    visibility: hidden;
+}
+
+.vue-minimaliste .barre-droite,
+.vue-minimaliste .barre-jauge,
+.vue-minimaliste .barre-jauge-libelle,
+.vue-minimaliste .barre-toucher {
+    display: none;
+}
+
+/* Le retour : discret, en haut a droite, au-dessus de tout ; hors des zones sures par la
+   marge de la racine. */
+.retour-de-vue {
+    position: absolute;
+    top: var(--marge);
+    right: var(--marge);
+    min-height: 88px;
+    padding: 18px 30px;
+    justify-content: center;
+    border-radius: 44px;
+    background-color: rgba(11, 23, 22, 0.55);
+    opacity: 0.7;
+}
+
+.vue-minimaliste > .retour-de-vue {
+    top: auto;
+    bottom: var(--marge);
+}
+
+/* Ticket #47 : d ou viennent les chiffres de la fiche. */
+.explications-tete {
+    min-height: 88px;
+}
+
+.explications-total {
+    align-self: flex-end;
+    margin: 6px 0 16px 0;
+}
+
+/* Ticket #43 : le voyage en cours, sur la mare, seulement pendant qu il dure. */
+.voyage-carte {
+    margin-top: 10px;
+    padding: 12px 20px 14px 20px;
+    border-radius: 20px;
+    background-color: var(--abysse-75);
+    min-height: 88px;
+}
+
+.voyage-rail {
+    margin-top: 8px;
+}
+
+/* Ticket #45 : l historique des vies, dans la fiche. */
+.historique-ligne {
+    padding: 10px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--couleur-bord);
+}
+
+/* Ticket #57 : la comparaison des tribus, repliée sous les filtres. */
+.comparaison {
+    margin-bottom: 8px;
+}
+
+.comparaison-bascule {
+    align-self: flex-start;
+    padding: 6px 12px;
+}
+
+.comparaison-panneau {
+    padding: 12px 16px;
+    margin-top: 4px;
+    border-radius: 24px;
+    background-color: var(--couleur-surface);
+}
+
+.comparaison-tris {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.comparaison-ligne {
+    padding: 8px 0;
+    border-bottom-width: 1px;
+    border-color: var(--couleur-bord);
+}
+
+.comparaison-ligne-tete {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.comparaison-chiffres {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.comparaison-chiffres > Label {
+    margin-right: 12px;
+}
+
+.comparaison-hors-de-portee {
+    opacity: 0.7;
+}
+
+.comparaison-hypotheses {
+    margin-top: 10px;
+    white-space: normal;
 }

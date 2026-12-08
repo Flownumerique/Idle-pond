@@ -98,7 +98,9 @@ namespace IdlePond.TestsDeJeu
                     }
                     foreach (var vue in VUES)
                     {
-                        interfaceDeLaMare.Ouvrir(vue.Tiroir);
+                        // Ticket #39 : la Bibliothèque se montre par son sommaire.
+                        if (vue.Tiroir == Tiroir.Journal) interfaceDeLaMare.OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire);
+                        else interfaceDeLaMare.Ouvrir(vue.Tiroir);
                         yield return new WaitForSeconds(0.6f);
                         Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-{vue.Nom}.png"));
                         if (vue.Tiroir == Tiroir.Aucun) yield return CapturerUnToucher(document, horloge, rt, Path.Combine(dossier, $"ui-{cadre.Nom}-toucher.png"));
@@ -230,7 +232,7 @@ namespace IdlePond.TestsDeJeu
                             },
                         },
                     });
-                    interfaceDeLaMare.Ouvrir(Tiroir.Journal);
+                    interfaceDeLaMare.OuvrirLaBibliotheque(RayonDeLaBibliotheque.Reliques);
                     yield return new WaitForSeconds(0.6f);
                     var premiereRelique = document.rootVisualElement.Q<VisualElement>("niche-relique-noue-2");
                     premiereRelique.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(premiereRelique);

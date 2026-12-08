@@ -34,7 +34,7 @@ namespace IdlePond.Jeu.UI
 
         public Pause(VisualElement racine, MagasinDeReglages magasin, bool mobile,
             Action reglages, Action ecranDAccueil, bool quitterDisponible, Action quitter, Func<bool> mouvementReduit,
-            Action surReprise)
+            Action surReprise, Action<VueDeLaMare> surVue = null)
         {
             this.racine = racine;
             this.surReprise = surReprise;
@@ -51,6 +51,12 @@ namespace IdlePond.Jeu.UI
             reprendre.Add(Elements.Texte("base titre accueil-principal-texte", E.REPRENDRE));
             reprendre.AddManipulator(new Clickable(Fermer));
             colonne.Add(reprendre);
+            // Ticket #46 : regarder la mare sans l'interface, ou avec le seul mana.
+            if (surVue != null)
+            {
+                colonne.Add(BoutonSobre(E.CONTEMPLER_LA_MARE, "pause-contempler", () => surVue(VueDeLaMare.Contemplation)));
+                colonne.Add(BoutonSobre(E.AFFICHAGE_MINIMAL, "pause-minimal", () => surVue(VueDeLaMare.Minimaliste)));
+            }
             colonne.Add(BoutonSobre(E.REGLAGES, "pause-reglages", reglages));
             colonne.Add(BoutonSobre(E.ECRAN_D_ACCUEIL, "pause-accueil", ecranDAccueil));
             if (quitterDisponible) colonne.Add(BoutonSobre(E.QUITTER, "pause-quitter", quitter));
