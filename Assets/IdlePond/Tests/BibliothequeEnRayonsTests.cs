@@ -1,6 +1,7 @@
 using System.Linq;
 using IdlePond.Jeu.UI;
 using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using NUnit.Framework;
 using UnityEngine.UIElements;
 using Succes = IdlePond.Jeu.UI.Succes;
@@ -63,6 +64,29 @@ namespace IdlePond.Tests
             }
             var savoir = racine.Q("rayon-savoir").Q<Label>(className: "bibliotheque-acces-compte");
             Assert.That(Montre(savoir), Is.True, "les succès des lieux atteints se comptent déjà");
+        }
+
+        [Test]
+        public void L_accueil_met_le_dernier_chapitre_ouvert_en_avant_et_l_ouvre_d_un_geste()
+        {
+            var (succes, racine) = Bibliotheque();
+            var etat = Reducteur.EtatInitial(1);
+            succes.Rafraichir(etat);
+            Assert.That(Montre(racine.Q("bibliotheque-dernier")), Is.False, "aucun chapitre : rien à promettre");
+
+            var chapitres = new System.Collections.Generic.Dictionary<string, EntreeDeSucces>();
+            foreach (var c in Chapitres.Tous.Take(2)) chapitres[c.Id] = new EntreeDeSucces(0, default);
+            succes.Rafraichir(etat with { Permanent = etat.Permanent with { Chapitres = chapitres } });
+            Assert.That(Montre(racine.Q("bibliotheque-dernier")), Is.True);
+            var carte = racine.Q("bibliotheque-dernier-carte");
+            Assert.That(carte, Is.Not.Null);
+            var dernier = Chapitres.Tous[1];
+            Assert.That(racine.Q("bibliotheque-dernier").Query<Label>().ToList().Any(l => l.text == Textes.DuChapitre(dernier.Id).Titre), Is.True,
+                "le titre exact du dernier chapitre ouvert");
+
+            succes.LireLeChapitre(dernier.Id);
+            Assert.That(succes.ChapitreEnLecture, Is.EqualTo(dernier.Id));
+            Assert.That(succes.Rayon, Is.EqualTo(RayonDeLaBibliotheque.Recit));
         }
     }
 }

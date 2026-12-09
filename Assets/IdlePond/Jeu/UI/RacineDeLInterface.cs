@@ -243,6 +243,8 @@ namespace IdlePond.Jeu.UI
                     dock?.Choisir(quel);
                 });
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
+            racine.Q<VisualElement>("toucher").RegisterCallback<WheelEvent>(
+                molette => { if (visite.Molette(molette.delta.y, molette.timestamp)) molette.StopPropagation(); });
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
                 () => OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire));
             fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene,
@@ -264,7 +266,9 @@ namespace IdlePond.Jeu.UI
                 },
                 id => p.MonterJusquAuSeuil(id),
                 id => CatalogueDeLaScene()?.PortraitDe(id),
-                (espece, lieu) => p.PartirEnExpedition(espece, lieu));
+                (espece, lieu) => p.PartirEnExpedition(espece, lieu),
+                (id, crans) => p.MonterDe(id, crans),
+                id => p.MonterAuMaximum(id));
             // Le gain prévu ne se calcule que tiroir de l'œuf ouvert : voir `Renaissance`.
             renaissance = new Renaissance(racine.Q<VisualElement>("renaissance"), gardees => p.Renaitre(gardees),
                 () => dock != null && dock.Actif == Tiroir.Oeuf,

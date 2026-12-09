@@ -738,7 +738,7 @@ namespace IdlePond.Noyau.Donnees
             public const string ET = " et ";
 
             /* — Contenance ———————————————————————————————————————————————————————— */
-            public const string DEBIT = "+{0} / s";
+            public const string DEBIT = "+{0} mana/s";
             /// Le gain d’un toucher, dans la barre du haut (guide UI/UX V2 §3, ticket #55).
             public const string PAR_TOUCHER = "+{0} par toucher";
             public const string DONT_DEBIT = "dont +{0} / s";
@@ -783,6 +783,9 @@ namespace IdlePond.Noyau.Donnees
             /// Les deux façons de monter, choisies en tête du tiroir « Espèces ».
             public const string MONTER_UN_CRAN = "1 niveau";
             public const string MONTER_JUSQU_AU_SEUIL = "jusqu’au prochain bonus";
+            /// Ticket #57 : ×10 et Max, avec le niveau atteint avant de payer.
+            public const string MONTER_X10 = "×10 · niveau {0} → {1}";
+            public const string MONTER_MAX = "Max · niveau {0} → {1}";
             public const string FACON_DE_MONTER = "Améliorer de";
             /// Ce que la liste montre (ticket #35), gardé le temps de la séance.
             public const string FILTRE_TOUTES = "Toutes";
@@ -828,6 +831,11 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUFFLE_APRES_LE_RETOUR = "Réserve {0} → {1} après le retour";
             public const string GAIN_NUL = "Rien encore : le débit de cette vie est resté trop faible pour laisser du Souffle. Tu peux rentrer quand même.";
             public const string RENTRER = "Rentrer";
+            /// Bilan immédiat du retour (revue Renaissance) : ce que le noyau a réellement compté.
+            public const string BILAN_TITRE = "Tu es revenu de l’œuf";
+            public const string BILAN_SOUFFLE = "Souffle gagné : {0} (réserve {1})";
+            public const string BILAN_RELIQUES = "Reliques gardées : {0}";
+            public const string BILAN_FERMER = "Fermer";
             public const string RESTER = "Rester";
 
             /* — Les succès ———————————————————————————————————————————————————————— */
@@ -1112,6 +1120,8 @@ namespace IdlePond.Noyau.Donnees
             /// #50 : le presse-papiers n'a pas confirmé — le code est là, à sélectionner.
             public const string CODE_A_SELECTIONNER = "Le code est ci-dessous : sélectionne-le pour le copier.";
             /// #48 : le commit complet, sélectionnable, pour un signalement.
+            /// Revue #66 : le format reconnu de l'écran, et celui qui est choisi.
+            public const string A_PROPOS_FORMAT = "Écran reconnu : {0} · choisi : {1}";
             public const string A_PROPOS_COMMIT = "Commit complet";
             public const string REPRENDRE_UN_CODE = "Reprendre une partie";
             public const string REPRENDRE_DETAIL = "Colle un code ici. Il remplace ta partie ; une copie de celle-ci est gardée à côté de la sauvegarde.";
@@ -1239,6 +1249,14 @@ namespace IdlePond.Noyau.Donnees
             public const string SOURCE_RENAISSANCES = "fixée à ta dernière renaissance";
             public const string SOURCE_SEJOUR = "ce que rester a ajouté, perdu en rentrant sauf ce qui se fixe";
             public const string SOURCE_SAVOIR = "un savoir appris";
+            /// Ticket #47 : sur quoi une ligne agit, et combien de temps elle tient.
+            public const string PORTEE_TOUTE_LA_MARE = "toute la mare";
+            public const string PORTEE_UNE_TRIBU_OU_UN_LIEU = "une tribu ou un lieu";
+            public const string PORTEE_LE_TOUCHER = "le toucher";
+            public const string DUREE_PERMANENT = "permanent";
+            public const string DUREE_CETTE_VIE = "cette vie seulement";
+            public const string NATURE_DE_LIGNE = "{0} · {1}";
+            public const string EXPLICATIONS_LEGENDE = "Chaque ligne dit d’où elle vient, sur quoi elle agit et si elle survit à une renaissance. Le produit des lignes est le total.";
 
             /* — Le tiroir « Espèces » ———————————————————————————————————————————————— */
             public const string CRAN_ET_DEBIT = "Niveau {0} · ";
@@ -1328,6 +1346,8 @@ namespace IdlePond.Noyau.Donnees
             public const string CARTE_UN_BONUS_A_PRENDRE = "1 bonus à prendre";
             public const string CARTE_BONUS_A_PRENDRE = "{0} bonus à prendre";
             public const string CARTE_BONUS_S_OUVRE = "un bonus s’ouvre à la maîtrise {0}";
+            public const string CARTE_UNE_TRIBU_ACCUEILLIE = "1 tribu accueillie";
+            public const string CARTE_TRIBUS_ACCUEILLIES = "{0} tribus accueillies";
             public const string CARTE_BONUS_DU_LIEU = "Améliorations du lieu";
             public const string INCONNU = "???";
             public const string PLUS_BAS_QUE = "plus bas que {0}";
@@ -1335,6 +1355,8 @@ namespace IdlePond.Noyau.Donnees
             /* — Le tiroir « L'œuf » ——————————————————————————————————————————————————— */
             public const string CONTENANCE_GARDEE = "Capacité de mana à venir";
             public const string POURCENT = "+{0} %";
+            /// Revue Renaissance : la capacité d'avant et celle que la renaissance fixe.
+            public const string CAPACITE_AVANT_APRES = "Capacité de mana : {0} → {1}";
             public const string TU_EMPORTES = "Tu emportes";
             public const string TU_LAISSES = "Tu laisses";
             public const string EMPORTE_SOUFFLE = "le Souffle, et tes améliorations";

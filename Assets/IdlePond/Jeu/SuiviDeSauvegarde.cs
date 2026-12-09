@@ -24,6 +24,8 @@ namespace IdlePond.Jeu
         public DateTime? DerniereConfirmee { get; private set; }
         /// La dernière tentative (écriture ou enregistrement), en UTC.
         public DateTime? DerniereTentative { get; private set; }
+        /// Le numéro de la dernière écriture réussie : une réponse du navigateur ne vaut que pour elle.
+        public int Numero { get; private set; }
         readonly bool durableApresEcriture;
 
         /// `durableApresEcriture` : hors navigateur, le fichier écrit est déjà sur le disque.
@@ -32,6 +34,7 @@ namespace IdlePond.Jeu
         public void Ecrite(DateTime utc)
         {
             DerniereTentative = utc;
+            Numero++;
             if (durableApresEcriture) Confirmer(utc);
             else Courant = Etat.EnCoursDEnregistrement;
         }
@@ -43,9 +46,12 @@ namespace IdlePond.Jeu
         }
 
         /// La réponse du navigateur : l'enregistrement dans IndexedDB a réussi, ou non.
-        public void Enregistrement(bool reussi, DateTime utc)
+        /// `numero` : l'écriture à laquelle le navigateur répond (-1 : sans précision). Une réponse
+        /// tardive d'une écriture plus ancienne ne confirme pas la plus récente.
+        public void Enregistrement(bool reussi, DateTime utc, int numero = -1)
         {
             if (Courant != Etat.EnCoursDEnregistrement) return;
+            if (numero >= 0 && numero != Numero) return;
             if (reussi) Confirmer(utc);
             else Courant = Etat.EchecDEnregistrement;
         }
@@ -81,13 +87,14 @@ namespace IdlePond.Jeu
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")]
-        static extern void IdlePondEnregistrerLaSauvegarde();
+        static extern void IdlePondEnregistrerLaSauvegarde(int numero);
 #endif
 
         static EnregistrementDuNavigateur instance;
         float echeance = -1f;
+        int numero = -1;
 
-        public static void Demander()
+        public static void Demander(int numero)
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (instance == null)
@@ -97,21 +104,27 @@ namespace IdlePond.Jeu
                 instance = objet.AddComponent<EnregistrementDuNavigateur>();
             }
             instance.echeance = Time.realtimeSinceStartup + DELAI_S;
-            try { IdlePondEnregistrerLaSauvegarde(); }
-            catch (Exception e) { Debug.LogException(e); instance.Recu("echec"); }
+            instance.numero = numero;
+            try { IdlePondEnregistrerLaSauvegarde(numero); }
+            catch (Exception e) { Debug.LogException(e); instance.Recu(numero + ":echec"); }
 #endif
         }
 
-        /// Appelé par le jslib : "ok" ou "echec".
+        /// Appelé par le jslib : « numéro:ok » ou « numéro:echec ». Une réponse d'une demande
+        /// plus ancienne que la dernière est ignorée.
         public void Recu(string issue)
         {
+            var coupure = issue == null ? -1 : issue.IndexOf(':');
+            if (coupure < 0 || !int.TryParse(issue.Substring(0, coupure), out var recu)) return;
+            if (recu != numero) return;
             echeance = -1f;
-            SuiviDeSauvegarde.DeLaSeance.Enregistrement(issue == "ok", HorlogeSysteme.MaintenantUtc());
+            SuiviDeSauvegarde.DeLaSeance.Enregistrement(issue.Substring(coupure + 1) == "ok",
+                HorlogeSysteme.MaintenantUtc(), recu);
         }
 
         void Update()
         {
-            if (echeance > 0f && Time.realtimeSinceStartup > echeance) Recu("echec");
+            if (echeance > 0f && Time.realtimeSinceStartup > echeance) Recu(numero + ":echec");
         }
 
         void OnDestroy()

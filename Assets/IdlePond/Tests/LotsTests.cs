@@ -1,3 +1,4 @@
+using IdlePond.Jeu.UI;
 using System.Linq;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
@@ -117,7 +118,7 @@ namespace IdlePond.Tests
 
             Assert.That(apres.Permanent.AmeliorationsDeRenaissance.Values.Sum(), Is.GreaterThan(1));
             Assert.That(apres.Permanent.Souffle.Gte(0), Is.True);
-            foreach (var amelioration in AmeliorationsDeRenaissance.Toutes)
+            foreach (var amelioration in IdlePond.Noyau.Donnees.AmeliorationsDeRenaissance.Toutes)
             {
                 if (Economie.AmeliorationAuMaximum(apres, amelioration)) continue;
                 Assert.That(Economie.CoutDAmelioration(apres, amelioration).Gt(apres.Permanent.Souffle), Is.True, amelioration.Id);
@@ -125,7 +126,7 @@ namespace IdlePond.Tests
             // Le séjour en fait partie, et ne dépasse jamais son dernier rang.
             var tresRiche = depart with { Permanent = depart.Permanent with { Souffle = Decimal.Parse("1e80") } };
             var comble = Reducteur.AcheterToutesLesAmeliorations(tresRiche);
-            Assert.That(Economie.RangDAmelioration(comble, AmeliorationsDeRenaissance.SEJOUR_ID),
+            Assert.That(Economie.RangDAmelioration(comble, IdlePond.Noyau.Donnees.AmeliorationsDeRenaissance.SEJOUR_ID),
                 Is.EqualTo(Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR));
         }
 
@@ -134,6 +135,111 @@ namespace IdlePond.Tests
         {
             var depart = Reducteur.EtatInitial(1);
             Assert.That(Reducteur.AcheterToutesLesAmeliorations(depart), Is.SameAs(depart));
+        }
+
+        /* ─── Ticket #57 : ×10 et Max ─────────────────────────────────────────────── */
+
+        static EtatJeu AvecMana(EtatJeu etat, Decimal mana) => etat with { Cycle = etat.Cycle with { ManaCourant = mana } };
+
+        [Test, Description("×10 : le prix annoncé est celui que le noyau débite, et le niveau visé est atteint")]
+        public void Dix_niveaux_coutent_ce_que_le_noyau_debite()
+        {
+            var base_ = AuNiveau(Riche("1"), Vairon.Id, 12);
+            var prix = Economie.LotDeNiveauxExact(base_, Vairon, 10);
+            var depart = AvecMana(base_, prix.Cout.Mul(3));
+
+            var apres = Reducteur.AmeliorerDe(depart, Vairon.Id, 10);
+
+            Assert.That(prix.Crans, Is.EqualTo(10));
+            Assert.That(apres.Cycle.Especes[Vairon.Id].Niveau, Is.EqualTo(22));
+            var debite = depart.Cycle.ManaCourant.Sub(apres.Cycle.ManaCourant).ToNumber();
+            Assert.That(debite / prix.Cout.ToNumber(), Is.EqualTo(1).Within(1e-9));
+        }
+
+        [Test, Description("×10 vaut dix achats d'un niveau : même mana, même compteur")]
+        public void Dix_niveaux_valent_dix_achats_simples()
+        {
+            var depart = AuNiveau(Riche("1e200"), Vairon.Id, 12);
+            var enLot = Reducteur.AmeliorerDe(depart, Vairon.Id, 10);
+            var unAUn = depart;
+            for (var i = 0; i < 10; i += 1) unAUn = Reducteur.Ameliorer(unAUn, Vairon.Id);
+
+            Assert.That(enLot.Cycle.Especes[Vairon.Id].Niveau, Is.EqualTo(22));
+            Assert.That(enLot.Cycle.ManaCourant.ToString(), Is.EqualTo(unAUn.Cycle.ManaCourant.ToString()));
+            Assert.That(enLot.Permanent.CompteursTechnique[BrancheTechnique.Amelioration],
+                Is.EqualTo(unAUn.Permanent.CompteursTechnique[BrancheTechnique.Amelioration]));
+        }
+
+        [Test, Description("×10 impayable n'achète rien, pas même un niveau, et garde le prix des dix")]
+        public void Dix_niveaux_impayables_n_achetent_rien()
+        {
+            var base_ = AuNiveau(Riche("1"), Vairon.Id, 12);
+            var prix = Economie.LotDeNiveauxExact(base_, Vairon, 10);
+            // De quoi payer neuf niveaux, pas dix.
+            var neuf = Economie.LotDeNiveauxExact(base_, Vairon, 9).Cout;
+            var depart = AvecMana(base_, neuf.Mul(1.01));
+
+            Assert.That(depart.Cycle.ManaCourant.Lt(prix.Cout), Is.True);
+            Assert.That(Reducteur.AmeliorerDe(depart, Vairon.Id, 10), Is.SameAs(depart));
+            Assert.That(Disponibilites.EnMana(depart, prix.Cout).Payable, Is.False);
+        }
+
+        [Test, Description("×10 sur une espèce pas accueillie, inconnue ou avec zéro niveau ne fait rien")]
+        public void Dix_niveaux_sans_espece_ne_font_rien()
+        {
+            var depart = Reducteur.EtatInitial(1);
+            Assert.That(Reducteur.AmeliorerDe(depart, Vairon.Id, 10), Is.SameAs(depart));
+            Assert.That(Reducteur.AmeliorerDe(depart, "inconnue", 10), Is.SameAs(depart));
+            Assert.That(Reducteur.AmeliorerDe(depart, null, 10), Is.SameAs(depart));
+            var riche = AuNiveau(Riche("1e200"), Vairon.Id, 12);
+            Assert.That(Reducteur.AmeliorerDe(riche, Vairon.Id, 0), Is.SameAs(riche));
+        }
+
+        [Test, Description("Max : autant de niveaux que le mana en paie, et le suivant n'est plus payable")]
+        public void Max_achete_autant_que_le_mana_le_permet()
+        {
+            var base_ = AuNiveau(Riche("1"), Vairon.Id, 12);
+            var depart = AvecMana(base_, Economie.LotDeNiveauxExact(base_, Vairon, 20).Cout.Mul(1.01));
+
+            var lot = Economie.LotMaximalDeNiveaux(depart, Vairon);
+            var apres = Reducteur.AmeliorerAuMaximum(depart, Vairon.Id);
+
+            Assert.That(lot.Crans, Is.EqualTo(20));
+            Assert.That(apres.Cycle.Especes[Vairon.Id].Niveau, Is.EqualTo(12 + lot.Crans));
+            var suivant = Economie.CoutDeNiveau(apres, Vairon, apres.Cycle.Especes[Vairon.Id].Niveau);
+            Assert.That(apres.Cycle.ManaCourant.Lt(suivant), Is.True);
+            Assert.That(apres.Cycle.ManaCourant.Gte(0), Is.True);
+            var debite = depart.Cycle.ManaCourant.Sub(apres.Cycle.ManaCourant).ToNumber();
+            Assert.That(debite / lot.Cout.ToNumber(), Is.EqualTo(1).Within(1e-9));
+        }
+
+        [Test, Description("Max sans mana pour un niveau : rien ne change, le prix annoncé est celui d'un niveau")]
+        public void Max_sans_mana_ne_change_rien()
+        {
+            var depart = AvecMana(AuNiveau(Riche("1"), Vairon.Id, 12), Decimal.Zero);
+            var lot = Economie.LotMaximalDeNiveaux(depart, Vairon);
+            Assert.That(lot.Crans, Is.EqualTo(0));
+            Assert.That(lot.Cout.ToString(), Is.EqualTo(Economie.CoutDeNiveau(depart, Vairon, 12).ToString()));
+            Assert.That(Reducteur.AmeliorerAuMaximum(depart, Vairon.Id), Is.SameAs(depart));
+        }
+
+        [Test, Description("Max d'un niveau seul vaut un achat simple")]
+        public void Max_d_un_niveau_vaut_un_achat_simple()
+        {
+            var base_ = AuNiveau(Riche("1"), Vairon.Id, 12);
+            var depart = AvecMana(base_, Economie.CoutDeNiveau(base_, Vairon, 12).Mul(1.2));
+            var max = Reducteur.AmeliorerAuMaximum(depart, Vairon.Id);
+            var simple = Reducteur.Ameliorer(depart, Vairon.Id);
+            Assert.That(max.Cycle.Especes[Vairon.Id].Niveau, Is.EqualTo(13));
+            Assert.That(max.Cycle.ManaCourant.ToString(), Is.EqualTo(simple.Cycle.ManaCourant.ToString()));
+        }
+
+        [Test, Description("le lot exact et le lot maximal ignorent une espèce non accueillie")]
+        public void Les_lots_ignorent_une_espece_non_accueillie()
+        {
+            var depart = Reducteur.EtatInitial(1);
+            Assert.That(Economie.LotDeNiveauxExact(depart, Vairon, 10).Crans, Is.EqualTo(0));
+            Assert.That(Economie.LotMaximalDeNiveaux(depart, Vairon).Crans, Is.EqualTo(0));
         }
     }
 }

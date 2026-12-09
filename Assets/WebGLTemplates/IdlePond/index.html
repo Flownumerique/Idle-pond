@@ -81,6 +81,11 @@
       horsLigne: "Pas de connexion pour l'instant : réessaie une fois en ligne." + RIEN_N_EST_EFFACE,
       demarrage: "Le jeu n'a pas pu démarrer. Réessaie ; si cela recommence, recharge plus tard.",
       bloque: "Le chargement ne progresse plus." + RIEN_N_EST_EFFACE,
+      moteur: "Ce navigateur ne peut pas exécuter le moteur du jeu (WebAssembly est indisponible). " +
+              "Essaie un navigateur à jour (Chrome, Firefox, Safari).",
+      memoire: "Le jeu n'a pas pu démarrer : l'appareil manque de mémoire. Ferme d'autres onglets ou applications, puis réessaie." + RIEN_N_EST_EFFACE,
+      stockage: "Le jeu n'a pas pu démarrer : le stockage du navigateur est indisponible ou refusé (navigation privée, stockage plein ou bloqué)." +
+                " Réessaie en navigation normale, ou libère de la place." + RIEN_N_EST_EFFACE,
       contexte: "L'affichage du jeu s'est interrompu (le navigateur a retiré son contexte graphique)." + RIEN_N_EST_EFFACE,
     };
 
@@ -98,6 +103,17 @@
                        : "version inconnue");
         }).catch(function () { poser("version inconnue"); });
       } catch (e) { poser("version inconnue"); }
+    }
+
+    // Diagnostic d'une erreur de démarrage, d'après son texte seulement (jamais affiché) :
+    // mémoire, stockage, réseau (téléchargement du moteur ou des données coupé), sinon démarrage.
+    function diagnostiquer(detail) {
+      var t = String(detail && detail.message ? detail.message : detail || "");
+      if (/out of memory|oom|cannot allocate|array buffer allocation/i.test(t)) return "memoire";
+      if (/indexeddb|quota|storage|idbfs|securityerror/i.test(t)) return "stockage";
+      if (/networkerror|failed to fetch|load failed|network|download|incomplete|aborted|timeout|http status|\b(4|5)\d\d\b/i.test(t) ||
+          navigator.onLine === false) return "loader";
+      return "demarrage";
     }
 
     function echouer(cle, detail) {
@@ -152,17 +168,27 @@
       // rechargement de la page : chaque écriture part dans IndexedDB.
       autoSyncPersistentDataPath: true,
       showBanner: function (message, type) {
-        if (type === "error") echouer("demarrage", message);
+        if (type === "error") echouer(diagnostiquer(message), message);
         else console.warn(message);
       },
     };
 
-    if (!webglDisponible()) {
+    // Le stockage (IndexedDB) porte la sauvegarde : s'il manque, on le dit sans bloquer le chargement.
+    function stockageDisponible() {
+      try { return !!window.indexedDB; } catch (e) { return false; }
+    }
+
+    if (typeof WebAssembly !== "object") {
+      clearInterval(veille);
+      echouer("moteur");
+      reessayer.style.display = "none";
+    } else if (!webglDisponible()) {
       clearInterval(veille);
       echouer("webgl");
       // Non récupérable ici : réessayer ne changerait rien.
       reessayer.style.display = "none";
     } else {
+      if (!stockageDisponible()) { EVEIL = "Attention : la sauvegarde ne pourra pas être enregistrée sur ce navigateur."; etat.textContent = EVEIL; }
       var script = document.createElement("script");
       script.src = dossier + "/{{{ LOADER_FILENAME }}}";
       script.onerror = function () { echouer("loader", script.src); };
@@ -187,7 +213,7 @@
             echouer("contexte", "webglcontextlost");
           });
         }).catch(function (message) {
-          echouer("demarrage", message);
+          echouer(diagnostiquer(message), message);
         });
       };
       document.body.appendChild(script);

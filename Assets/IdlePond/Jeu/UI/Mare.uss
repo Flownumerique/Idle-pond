@@ -350,7 +350,7 @@
     opacity: 1;
     border-width: 2px;
     border-color: var(--couleur-clair);
-    background-color: var(--abysse-75);
+    background-color: var(--fond-95);
 }
 
 .creuser > .bouton.inactif .texte {
@@ -1963,6 +1963,11 @@
     margin-top: 8px;
 }
 
+/* Ticket #57 : x10 et Max, sous « jusqu au prochain bonus ». */
+.bouton-lot {
+    margin-top: 6px;
+}
+
 /* Le bilan d absence (ticket #24) : une ligne par chose qui a eu lieu ; le gain sous la duree ;
    le detail replie sous un lien ; Reprendre, un vrai bouton, en bas de la carte. */
 
@@ -2085,6 +2090,12 @@
     flex-wrap: wrap;
     justify-content: space-between;
     margin-top: 8px;
+}
+
+/* Revue Carnet : le dernier chapitre ouvert, en tête du sommaire, sur toute la largeur. */
+.bibliotheque-dernier {
+    width: 100%;
+    margin-bottom: 8px;
 }
 
 .bibliotheque-acces {

@@ -317,6 +317,12 @@ namespace IdlePond.Jeu
         /// Autant de crans que le mana en paie, jusqu'au prochain seuil de l'espèce.
         public void MonterJusquAuSeuil(string espece) => Appliquer(etat => Reducteur.AmeliorerJusquAuSeuil(etat, espece));
 
+        /// Ticket #57 : exactement `crans` niveaux, ou rien.
+        public void MonterDe(string espece, int crans) => Appliquer(etat => Reducteur.AmeliorerDe(etat, espece, crans));
+
+        /// Ticket #57 : autant de niveaux que le mana en paie.
+        public void MonterAuMaximum(string espece) => Appliquer(etat => Reducteur.AmeliorerAuMaximum(etat, espece));
+
         public void Grandir() => Appliquer(Reducteur.Grandir);
 
         /// Dédier la mare pleine à la pierre (2026-12-02) : `Reducteur.Dedier`.

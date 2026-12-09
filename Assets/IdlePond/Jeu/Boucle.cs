@@ -271,7 +271,7 @@ namespace IdlePond.Jeu
                 sauvegardeAJour = true;
                 // Ticket #50 : écrite ; dans un navigateur, on demande la confirmation d'IndexedDB.
                 SuiviDeSauvegarde.DeLaSeance.Ecrite(HorlogeSysteme.MaintenantUtc());
-                EnregistrementDuNavigateur.Demander();
+                EnregistrementDuNavigateur.Demander(SuiviDeSauvegarde.DeLaSeance.Numero);
                 ViderLeJournal();
             }
             catch (Exception e)

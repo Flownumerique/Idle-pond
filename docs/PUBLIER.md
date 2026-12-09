@@ -87,6 +87,8 @@ commande, `-serial`) ou Unity Hub ouvert sur le serveur. Le PC, lui, a déjà la
   Dans le projet Vercel, *Framework Preset* sur « Other » et pas de *Build Command*. Le
   `vercel.json` de la racine coupe les déploiements automatiques de Vercel à chaque push.
 
+La recette complète d'une mise en ligne (couches automatisées, checklist navigateur, modèle de rapport) : [RECETTE-WEBGL.md](RECETTE-WEBGL.md).
+
 ## Les fichiers
 
 | Fichier | Rôle |
@@ -111,13 +113,27 @@ Le gabarit `Assets/WebGLTemplates/IdlePond/index.html` dit ce qui se passe :
   sauvegarde, `/idbfs`) n'est jamais effacée ni proposée à l'effacement ;
 - le détail technique (trace, chemin) part dans la console, pas à l'écran.
 
+Un échec de démarrage est classé d'après le texte de l'erreur (jamais affiché) : **réseau /
+loader** (téléchargement du moteur ou des données coupé, hors ligne), **mémoire** (appareil à
+court), **stockage** (IndexedDB refusé ou plein), sinon **démarrage** générique. Chaque cas a son
+message français et **Réessayer**. Sans IndexedDB, un avertissement reste affiché pendant le
+chargement (la sauvegarde ne pourra pas être enregistrée).
+
 Cas non récupérables, dits tels quels sans Réessayer : **WebGL indisponible** (navigateur trop
-ancien, accélération matérielle désactivée, certains modes « économie » ou bureaux à distance).
+ancien, accélération matérielle désactivée, certains modes « économie » ou bureaux à distance) et
+**WebAssembly indisponible** (moteur impossible à exécuter).
 Navigation privée : le jeu se charge, mais la sauvegarde peut être effacée à la fermeture.
 
 Compression : les fichiers sont en gzip avec `decompressionFallback` (le navigateur décompresse
 en JavaScript si le serveur n'envoie pas `Content-Encoding`) ; `outils/vercel.json` envoie quand
 même les bons en-têtes, ce qui évite la décompression en JavaScript sur Chromium et Safari.
+
+Simuler à la main (devtools, onglet Network) : « Offline » avant le chargement ; clic droit sur
+`Build/*.loader.js` ▸ « Block request URL » (loader inaccessible) ; bloquer `*.data.unityweb`
+(téléchargement des données raté) ; « Offline » puis retour en ligne et **Réessayer** (la
+sauvegarde, vérifiable dans Application ▸ IndexedDB ▸ `/idbfs`, reste là) ; WebGL coupé via
+`chrome://flags` (désactiver l'accélération matérielle) ; réseau « Slow 3G » pour l'état lent.
+Tests de lecture du gabarit : `Assets/IdlePond/Tests/GabaritWebGLTests.cs` (EditMode).
 
 Vérifier le gabarit sans build Unity : `node outils/test_gabarit_webgl.js` (Playwright) — il
 sert le gabarit avec un faux loader et rejoue : chargement normal, loader introuvable puis
@@ -134,6 +150,8 @@ Le fichier va dans `persistentDataPath`, monté sur IndexedDB : chaque écriture
 fois IndexedDB confirmé ; « en cours » tant qu'il n'a pas répondu ; un échec d'écriture (la
 précédente reste intacte, écriture par fichier temporaire) ou de confirmation (10 s sans
 réponse, stockage plein ou bloqué), avec la dernière heure confirmée.
+Chaque demande porte le numéro de son écriture : la réponse tardive d'une écriture plus
+ancienne est ignorée et ne confirme jamais la plus récente.
 
 Limites : une fermeture forcée perd au plus ce qui a été joué depuis la dernière écriture
 (10 s, ou depuis la perte de focus). En navigation privée, ou si le site efface ses données,

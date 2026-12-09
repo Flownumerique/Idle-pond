@@ -5,6 +5,15 @@ using IdlePond.Noyau.Donnees;
 
 namespace IdlePond.Noyau
 {
+    /// Sur quoi un terme agit (ticket #47) : toute la mare, une tribu ou un lieu, ou le seul toucher.
+    public enum PorteeDeTerme { ToutLaMare, UneTribuOuUnLieu, LeToucher }
+
+    /// Combien de temps un terme tient (ticket #47) : au-delà de la renaissance, ou seulement cette vie.
+    public enum DureeDeTerme { Permanent, CetteVie }
+
+    /// La portée et la durée d'un terme : une lecture, jamais une règle.
+    public sealed record NatureDeTerme(PorteeDeTerme Portee, DureeDeTerme Duree);
+
     /// <summary>
     /// IdlePond — production, coûts, seuils.
     ///
@@ -217,6 +226,52 @@ namespace IdlePond.Noyau
             new LigneDeCaptation(
                 TermeDeFormule.MultiplicateurHeros, MultiplicateurDuHeros(etat), new SourceDeTerme(QuoiSource.Heros, etat.Cycle.NiveauDuHeros)),
         };
+
+        /// <summary>
+        /// La nature d'une ligne du détail (ticket #47) : sur quoi elle agit, et si elle survit à la
+        /// renaissance. Pure lecture de l'endroit où le noyau range chaque terme — le niveau, la
+        /// profondeur, la densité, les bonus de lieu et les reliques vivent dans le cycle et se
+        /// perdent avec lui ; les drapeaux et les améliorations de renaissance sont permanents.
+        /// Ne change aucun calcul.
+        /// </summary>
+        public static NatureDeTerme NatureDeLaLigne(LigneDeCaptation ligne)
+        {
+            switch (ligne.Terme)
+            {
+                case TermeDeFormule.BaseDuToucher:
+                case TermeDeFormule.MultiplicateurDuToucher:
+                    return new NatureDeTerme(PorteeDeTerme.LeToucher, DureeDeTerme.Permanent);
+                case TermeDeFormule.AmeliorationGlobale:
+                    return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
+                case TermeDeFormule.MultiplicateurAmelioration:
+                    return new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.Permanent);
+                case TermeDeFormule.Niveau:
+                    // Le niveau du héros multiplie son toucher ; celui d'une tribu ne vaut que pour elle.
+                    return new NatureDeTerme(
+                        ligne.Source.Quoi == QuoiSource.Heros ? PorteeDeTerme.LeToucher : PorteeDeTerme.UneTribuOuUnLieu,
+                        DureeDeTerme.CetteVie);
+            }
+            switch (ligne.Source.Quoi)
+            {
+                case QuoiSource.DrapeauxPermanents:
+                    return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
+                case QuoiSource.Profondeur:
+                case QuoiSource.Densite:
+                case QuoiSource.Heros:
+                    return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.CetteVie);
+                case QuoiSource.Palier:
+                    return new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.Permanent);
+                default:
+                    // Niveau d'une tribu, bonus de lieu, reliques, voyage : propres à une tribu ou un lieu, pour cette vie.
+                    return new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.CetteVie);
+            }
+        }
+
+        /// La nature des trois facteurs de la capacité : la contenance gardée, l'acquis du séjour,
+        /// le savoir. La contenance vaut pour toute la mare ; seul l'acquis du séjour se perd.
+        public static NatureDeTerme NatureDeLaContenanceGardee { get; } = new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
+        public static NatureDeTerme NatureDeLAcquisDeSejour { get; } = new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.CetteVie);
+        public static NatureDeTerme NatureDuSavoir { get; } = new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
 
         /* ─── Toucher la mare — spec du 2026-10-11 ──────────────────────────────────*/
 
@@ -490,6 +545,45 @@ namespace IdlePond.Noyau
             }
             return crans == 0 ? (0, CoutDeNiveau(etat, espece, vivante.Niveau)) : (crans, total);
         }
+
+        /// <summary>
+        /// Ticket #57 : ce que « monter de `voulus` niveaux » coûte — la somme des prix de ces
+        /// niveaux, tous, payables ou non (c'est ce que l'écran montre avant d'acheter, et la
+        /// raison de blocage dit le reste). Même somme que `LotDeNiveaux`, sans s'arrêter au
+        /// mana ni au seuil. Aucun cran si l'espèce n'est pas accueillie ou si `voulus` n'est pas positif.
+        /// </summary>
+        public static (int Crans, Decimal Cout) LotDeNiveauxExact(EtatJeu etat, Espece espece, int voulus)
+        {
+            if (voulus <= 0 || !etat.Cycle.Especes.TryGetValue(espece.Id, out var vivante) || !vivante.Debloquee)
+                return (0, Decimal.Zero);
+            var total = Decimal.Zero;
+            for (var niveau = vivante.Niveau; niveau < vivante.Niveau + voulus; niveau += 1)
+                total = total.Add(CoutDeNiveau(etat, espece, niveau));
+            return (voulus, total);
+        }
+
+        /// <summary>
+        /// Ticket #57 : « Max » — autant de niveaux que le mana en paie, sans autre borne que la
+        /// garde contre un défaut (chaque niveau renchérit : la boucle termine d'elle-même). Zéro
+        /// cran si le premier n'est pas payable ; `Cout` porte alors le prix de ce premier niveau.
+        /// </summary>
+        public static (int Crans, Decimal Cout) LotMaximalDeNiveaux(EtatJeu etat, Espece espece)
+        {
+            if (!etat.Cycle.Especes.TryGetValue(espece.Id, out var vivante) || !vivante.Debloquee)
+                return (0, Decimal.Zero);
+            var total = Decimal.Zero;
+            var crans = 0;
+            for (; crans < GARDE_DU_LOT_MAXIMAL; crans += 1)
+            {
+                var avecCeCran = total.Add(CoutDeNiveau(etat, espece, vivante.Niveau + crans));
+                if (avecCeCran.Gt(etat.Cycle.ManaCourant)) break;
+                total = avecCeCran;
+            }
+            return crans == 0 ? (0, CoutDeNiveau(etat, espece, vivante.Niveau)) : (crans, total);
+        }
+
+        /// Une garde contre un défaut, pas une règle : jamais atteinte avec des prix qui croissent.
+        public const int GARDE_DU_LOT_MAXIMAL = 100_000;
 
         /// Le séjour, le toucher et les reliques ont un dernier rang ; les autres s'empilent sans fin.
         public static bool AmeliorationAuMaximum(EtatJeu etat, AmeliorationDeRenaissance amelioration)

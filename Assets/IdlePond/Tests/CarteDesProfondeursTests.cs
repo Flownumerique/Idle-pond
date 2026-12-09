@@ -52,7 +52,7 @@ namespace IdlePond.Tests
         public void Un_banc_n_est_nomme_qu_une_fois_accueilli()
         {
             var espece = Paliers.EspeceDuPalier(0);
-            Assume.That(espece, Is.Not.Null);
+            Assert.That(espece, Is.Not.Null);
             Assert.That(LectureDeLaCarte.Lire(Avec(2), null)[0].Accueillie, Is.False);
             Assert.That(LectureDeLaCarte.Lire(Avec(2, espece.Id), null)[0].Accueillie, Is.True);
         }
@@ -82,6 +82,27 @@ namespace IdlePond.Tests
                     if (d.ProchaineMaitrise.HasValue) Assert.That(d.ProchaineMaitrise.Value, Is.GreaterThan(d.Maitrise), lieu);
                 }
             }
+        }
+
+        [Test, Description("ticket #41 : un compte de bancs accueillis par lieu, sans nom, sans creux fermé")]
+        public void Chaque_lieu_compte_ses_bancs_accueillis()
+        {
+            var premier = Paliers.EspeceDuPalier(0);
+            Assert.That(premier, Is.Not.Null);
+            var lieu = Assises.DuPalier(0).Id;
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(2), lieu), Is.EqualTo(0));
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(2, premier.Id), lieu), Is.EqualTo(1));
+            // Un banc accueilli dans un creux pas (ou plus) ouvert ne compte pas.
+            // Le creux 1 n'a pas forcément d'espèce : on prend le premier creux suivant qui en a une.
+            var b = 1;
+            while (b < Constantes.NOMBRE_DE_PALIERS && Paliers.EspeceDuPalier(b) == null) b++;
+            Assert.That(b, Is.LessThan(Constantes.NOMBRE_DE_PALIERS), "une deuxième espèce existe");
+            var second = Paliers.EspeceDuPalier(b);
+            var lieuDuSecond = Assises.DuPalier(b).Id;
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(b, premier.Id, second.Id), lieuDuSecond),
+                Is.EqualTo(lieuDuSecond == lieu ? 1 : 0), "creux fermé : pas compté");
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(b + 1, premier.Id, second.Id), lieuDuSecond),
+                Is.EqualTo(lieuDuSecond == lieu ? 2 : 1), "creux ouvert : compté");
         }
     }
 }

@@ -62,5 +62,20 @@ namespace IdlePond.Tests
             Assert.That(Format.EtatDeSauvegarde(s, Heure), Does.Contain("précédente est intacte"));
             Assert.That(s.DerniereConfirmee, Is.Null);
         }
+
+        [Test]
+        public void Une_reponse_tardive_d_une_ecriture_plus_ancienne_ne_confirme_pas_la_recente()
+        {
+            var s = new SuiviDeSauvegarde(durableApresEcriture: false);
+            s.Ecrite(T1);
+            var premiere = s.Numero;
+            s.Ecrite(T2);
+            s.Enregistrement(true, T2, premiere);
+            Assert.That(s.Courant, Is.EqualTo(SuiviDeSauvegarde.Etat.EnCoursDEnregistrement));
+            Assert.That(s.DerniereConfirmee, Is.Null);
+            s.Enregistrement(true, T2, s.Numero);
+            Assert.That(s.Courant, Is.EqualTo(SuiviDeSauvegarde.Etat.Enregistree));
+            Assert.That(s.DerniereConfirmee, Is.EqualTo(T2));
+        }
     }
 }
