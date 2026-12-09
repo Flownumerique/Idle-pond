@@ -353,7 +353,7 @@ La seule donnée : la télémétrie de la partie de référence (`parties.json`,
 - **Aucun état de « site aménagé »** n'existe : `EtatPermanent` ne porte ni aménagement, ni refuge, ni Carapace. Tout
   aménagement « acquis une seule fois » demande un champ nouveau ou un seuil sur un état existant. Précédent de
   forme : `Offrandes` (`int = 0`, absent → 0, lu et écrit par `Persistance`). `Constantes.VERSION_SAVE = 2`.
-- Il existe un nœud d'arbre de technique homonyme du refuge : `recrutement-refuge`, « Le refuge est connu » (rang 5 de
+- Il existe un nœud d'arbre de technique homonyme du refuge : `recrutement-refuge`, « Le refuge est connu » — renommé à l'écran « La renommée grandit » le 2026-12-09, identifiant inchangé — (rang 5 de
   la branche Recrutement, 30 espèces convaincues, `NoeudsTechnique.cs`, remise de conviction), sans lien avec le refuge de
   l'acte IV.
 

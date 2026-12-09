@@ -39,6 +39,7 @@ namespace IdlePond.Jeu
                 case GenreDEvenement.TechniqueApprise:
                 case GenreDEvenement.SuccesObtenu:
                 case GenreDEvenement.OffrandeFaite:
+                case GenreDEvenement.AmenagementRealise:
                     return IntensiteDeRetour.Seuil;
                 default:
                     return IntensiteDeRetour.Courant;

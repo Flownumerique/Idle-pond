@@ -301,6 +301,12 @@ namespace IdlePond.Noyau.Donnees
                     "Les poissons ordinaires n’ont besoin de rien. Pour ceux qui deviennent différents, il bâtira " +
                     "un endroit où l’être ne coûte pas la vie. Il ne veut pas régner : il veut représenter. " +
                     "Personne n’occupait cette place."),
+                // Le refuge réalisé (2026-12-09, D8, D14) : PROVISOIRE. Ni les Carapaces ni aucun
+                // peuple de l'eau ne sont nommés avant l'acte VIII.
+                ["chapitre-l-arche-tient"] = ("L’arche tient",
+                    "Sous les racines, l’arche affaissée tient de nouveau : des racines entrelacées portent l’ouverture, " +
+                    "et les égarés y sont entrés les premiers. Ce n’est pas grand. C’est le premier endroit qu’il bâtit " +
+                    "pour durer : quand il rentrera dans l’œuf, c’est ici qu’il se réveillera."),
                 ["chapitre-des-mots"] = ("Des mots",
                     "Ce qu’il prenait pour la pente de l’eau a des bords, maintenant. " +
                     "Des impératifs isolés d’abord, sans syntaxe. Puis une voix."),
@@ -392,7 +398,7 @@ namespace IdlePond.Noyau.Donnees
             ["recrutement-habitudes"] = new("Les habitudes tiennent", "ceux que tu as déjà accueillis reviennent seuls, dès que tu peux payer"),
             ["recrutement-memoire"] = new("La mémoire des gestes", "accueillir une espèce te coûte encore moins"),
             ["recrutement-reputation"] = new("La réputation", "améliorer d’un niveau te coûte un peu moins"),
-            ["recrutement-refuge"] = new("Le refuge est connu", "accueillir une espèce te coûte moitié prix"),
+            ["recrutement-refuge"] = new("La renommée grandit", "accueillir une espèce te coûte moitié prix"),
             ["entretien-releve"] = new("La relève", "ton absence compte deux fois plus longtemps"),
             ["entretien-veille"] = new("La veille", "ton absence compte encore deux fois plus longtemps"),
             ["entretien-compte"] = new("Compter les siens", "tu vois ce que chacun te donne"),
@@ -814,6 +820,28 @@ namespace IdlePond.Noyau.Donnees
             /// « La file » : des creux demandés d'avance attendent leur mana.
             public const string CREUSER_EN_ATTENTE = "Creuser plus bas · {0} en attente";
             // La pierre (2026-12-02) : PROVISOIRES.
+            // Le refuge (2026-12-09, spec du premier refuge permanent, D9, D14) : PROVISOIRES.
+            // « Aménager », « le refuge » ; le nœud de technique `recrutement-refuge` s'affiche
+            // « La renommée grandit » depuis le 2026-12-09 (décision de l'auteur) : identifiant figé.
+            public const string REFUGE_NOM = "Le refuge sous les racines";
+            /// L'annonce de la découverte : la proposition devient connue.
+            public const string REFUGE_PROPOSE = "Sous les racines, une arche a cédé.";
+            /// Ce que les égarés montrent, écrit par le narrateur (D13) : leur geste est la proposition.
+            public const string REFUGE_GESTE =
+                "Au fond de la Noue, les égarés tournent autour de l’arche affaissée, s’en vont, y reviennent. " +
+                "L’un d’eux y a déposé une brindille.";
+            public const string REFUGE_EFFET =
+                "À chaque renaissance, tu te réveilleras ici, et la Noue restera ouverte au-dessus de toi. " +
+                "Plus bas, tout se refermera. Les tribus, elles, seront à reconvaincre.";
+            public const string REFUGE_UNE_FOIS = "Se paie une fois, en mana. Ne se perd jamais.";
+            public const string AMENAGER = "Aménager";
+            /// Le site n'est pas rouvert dans cette vie : le bouton attend.
+            public const string REFUGE_CONDITION = "Rouvre toute la Noue jusqu’à l’arche";
+            /// L'annonce de la réalisation, et ce que la fiche rappelle ensuite (aucun bouton).
+            public const string REFUGE_AMENAGE = "Le refuge tient, sous les racines.";
+            public const string REFUGE_TIENT = "Le refuge tient : tu te réveilleras sous les racines.";
+            /// #77 : le premier retour à la berge après un réveil au refuge, annoncé une fois.
+            public const string PREMIER_RETOUR_A_LA_NOUE = "Les vairons s’engagent sous les racines et descendent vers le refuge.";
             public const string DEDIER = "Dédier à la pierre";
             public const string DEDIER_QUAND_PLEINE = "Quand la mare est pleine";
             public const string OFFRANDES_UNE = "1 offrande";

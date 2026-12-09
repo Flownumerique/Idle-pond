@@ -560,7 +560,7 @@ Appliqué le 2026-12-09 dans cette même PR :
 | « Relais » déjà pris par l'esprit (acte VIII) | **Tranché** : le site de #76 s'appelle **la halte**. |
 | Emplacement de la frontière salée (Faille selon le GDD §6.5, Saumure selon le chapitre `la-frontiere`) | **Arbitrage séparé**, avec #76. |
 | Le verbe « Aménager » nommait au GDD un puits de redescente jamais construit | **Tranché** : le verbe appartient aux aménagements (Codex fait foi) ; le GDD signale le sens ancien. |
-| Le nœud de technique `recrutement-refuge` (« Le refuge est connu ») porte le même mot, sans lien avec l'acte IV | **À surveiller** : identifiant figé, non renommé ; son texte à l'écran pourra prêter à confusion une fois le refuge en jeu (voir le rapport de PR). |
+| Le nœud de technique `recrutement-refuge` (« Le refuge est connu ») porte le même mot, sans lien avec l'acte IV | **Résolu le 2026-12-09** : libellé visible renommé « La renommée grandit » ; identifiant, effet et conditions inchangés. |
 
 ## Hors de cette tranche
 

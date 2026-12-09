@@ -78,7 +78,18 @@ namespace IdlePond.Simulateur
         // Les expéditions (spec 2026-11-27). Faux, c'est la politique historique : aucune tribu ne
         // part, et c'est ce que la parité fige. Vrai, à chaque relevé, après les achats, la tribu
         // que `ExpeditionAuMieux` désigne part. Pour la MESURE, pas pour le jeu.
-        bool PartirEnExpedition = false);
+        bool PartirEnExpedition = false,
+        // Le refuge (2026-12-09, spec du premier refuge permanent, 5.3 et D11). 0, c'est la
+        // politique historique : le simulateur n'aménage jamais, et c'est ce que la parité fige.
+        // Au-dessus, à chaque relevé, AVANT les autres dépenses, l'aménagement découvert est
+        // réalisé dès que son prix est payable et ne dépasse pas cette part du mana courant.
+        // `EpargnerPourAmenager` : tant qu'il est découvert, son site ouvert et son prix dans la
+        // contenance, le relevé ne dépense rien d'autre — un joueur qui met de côté pour le bâtir.
+        // `FacteurDePrixDAmenagement` : null, le prix du registre ; sinon ce facteur à sa place,
+        // pour balayer le prix SANS toucher aux constantes. Pour la MESURE, pas pour le jeu.
+        double PartDuManaPourAmenager = 0,
+        bool EpargnerPourAmenager = false,
+        double? FacteurDePrixDAmenagement = null);
 
     /// Les quatre achats du noyau v1.0, chacun avec son coût et la production qu'il ajoute.
     public enum TypeDAchat { Creuser, Grandir, Debloquer, Niveau }
@@ -315,6 +326,50 @@ namespace IdlePond.Simulateur
         /// croît de ×1,15. La borne n'est là que contre un défaut du noyau, et elle
         /// CRIE : un relevé tronqué en silence fausserait toute mesure sans le dire.
         /// </summary>
+        /// <summary>
+        /// Un relevé : le refuge d'abord, si la politique l'aménage (2026-12-09) ; puis les achats,
+        /// sauf si elle épargne pour lui. La politique par défaut n'aménage jamais : c'est
+        /// `Depenser`, exactement comme avant.
+        /// </summary>
+        static EtatJeu DepenserSelonLaPolitique(EtatJeu etat, Politique politique)
+        {
+            var courant = AmenagerSelonLaPolitique(etat, politique);
+            if (EpargnePourAmenager(courant, politique)) return courant;
+            return Depenser(courant, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde);
+        }
+
+        /// L'entrée du registre, au facteur de prix que la politique impose (null : celui du registre).
+        public static Amenagement AmenagementSelon(Amenagement amenagement, Politique politique) =>
+            politique.FacteurDePrixDAmenagement is double facteur
+                ? amenagement with { Prix = amenagement.Prix with { Facteur = facteur } }
+                : amenagement;
+
+        static EtatJeu AmenagerSelonLaPolitique(EtatJeu etat, Politique politique)
+        {
+            if (!(politique.PartDuManaPourAmenager > 0)) return etat;
+            var courant = etat;
+            foreach (var registre in Amenagements.Tous)
+            {
+                var amenagement = AmenagementSelon(registre, politique);
+                if (Refuges.Prix(amenagement).Gt(courant.Cycle.ManaCourant.Mul(politique.PartDuManaPourAmenager))) continue;
+                courant = Refuges.Realiser(courant, amenagement);
+            }
+            return courant;
+        }
+
+        static bool EpargnePourAmenager(EtatJeu etat, Politique politique)
+        {
+            if (!politique.EpargnerPourAmenager || !(politique.PartDuManaPourAmenager > 0)) return false;
+            foreach (var registre in Amenagements.Tous)
+            {
+                if (!Refuges.EstDecouvert(etat, registre.Id) || Refuges.EstRealise(etat, registre.Id)) continue;
+                var amenagement = AmenagementSelon(registre, politique);
+                if (!Refuges.SiteOuvert(etat, amenagement)) continue;
+                if (Refuges.Prix(amenagement).Lte(Economie.Contenance(etat))) return true;
+            }
+            return false;
+        }
+
         static EtatJeu Depenser(EtatJeu etat, double partDuManaPourUnBonus = 0, double toucherParSeconde = 0)
         {
             var courant = etat;
@@ -541,12 +596,12 @@ namespace IdlePond.Simulateur
         {
             EtatJeu Relever(EtatJeu e)
             {
-                var releve = Depenser(e, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde);
+                var releve = DepenserSelonLaPolitique(e, politique);
                 if (politique.PartirEnExpedition && ExpeditionAuMieux(releve) is var (especeId, lieuId))
                     releve = Reducteur.PartirEnExpedition(releve, especeId, lieuId);
                 if (!DoitRenaitre(releve, politique)) return releve;
                 var rene = (politique.AcheterLesAmeliorations ?? AcheterAuMieux)(Renaissance.Renaitre(releve));
-                return Depenser(rene, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde);
+                return DepenserSelonLaPolitique(rene, politique);
             }
 
             var courant = Relever(etat);
@@ -593,7 +648,7 @@ namespace IdlePond.Simulateur
                 while (true)
                 {
                     // ── Un relevé : le joueur est là ────────────────────────────────────
-                    etat = Depenser(etat, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde);
+                    etat = DepenserSelonLaPolitique(etat, politique);
                     if (politique.PartirEnExpedition && ExpeditionAuMieux(etat) is var (especeId, lieuId))
                         etat = Reducteur.PartirEnExpedition(etat, especeId, lieuId);
                     observer?.Invoke(etat);
