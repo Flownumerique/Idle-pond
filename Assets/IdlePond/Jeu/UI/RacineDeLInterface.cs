@@ -737,6 +737,12 @@ namespace IdlePond.Jeu.UI
                     return menu != null && menu.Categorie != CategorieDeReglages.Sommaire;
                 case Tiroir.Journal:
                     return succes != null && (succes.ChapitreEnLecture != null || succes.Rayon != RayonDeLaBibliotheque.Sommaire);
+                // NAVIGATION §5 : une confirmation, l'aperçu de Tout améliorer, le sous-écran des tribus.
+                case Tiroir.Oeuf:
+                    // Seulement sur la page à l'écran : un cran caché ne retient pas Échap.
+                    return PageDeLOeufOuverte == PageDeLOeuf.Rentrer
+                        ? renaissance != null && renaissance.ConfirmationDemandee
+                        : ameliorations != null && ameliorations.PeutRemonter;
                 default:
                     return false;
             }
@@ -745,6 +751,13 @@ namespace IdlePond.Jeu.UI
         /// Une page plus haut : le chapitre rend le récit, le rayon ou la catégorie leur sommaire.
         void RemonterDansLeTiroir()
         {
+            if (dock.Actif == Tiroir.Oeuf)
+            {
+                // La confirmation d'abord (« Rester »), puis l'aperçu, puis le sous-écran.
+                if (PageDeLOeufOuverte == PageDeLOeuf.Rentrer) renaissance?.Remonter();
+                else ameliorations?.Remonter();
+                return;
+            }
             if (dock.Actif == Tiroir.Reglages) menu.Ouvrir(CategorieDeReglages.Sommaire);
             else if (succes.ChapitreEnLecture != null) succes.Recit.Lire(null);
             else succes.Ouvrir(RayonDeLaBibliotheque.Sommaire);

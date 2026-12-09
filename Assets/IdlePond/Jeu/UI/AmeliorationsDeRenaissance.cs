@@ -173,6 +173,23 @@ namespace IdlePond.Jeu.UI
             return carte;
         }
 
+        /// Y a-t-il un cran à remonter : l'aperçu ouvert, ou le sous-écran des tribus ?
+        public bool PeutRemonter => ApercuOuvert || TribusOuvertes;
+
+        /// NAVIGATION §5 : l'aperçu s'annule d'abord (rien n'est dépensé), puis le sous-écran
+        /// rend les quatre cartes. Rend vrai s'il y avait un cran.
+        public bool Remonter()
+        {
+            if (ApercuOuvert)
+            {
+                FermerLApercu();
+                return true;
+            }
+            if (!TribusOuvertes) return false;
+            OuvrirLesTribus(false);
+            return true;
+        }
+
         public void OuvrirLesTribus(bool ouvrir)
         {
             TribusOuvertes = ouvrir;

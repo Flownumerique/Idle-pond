@@ -165,8 +165,21 @@ namespace IdlePond.Jeu.UI
 
         void Confirmer(bool demande)
         {
+            ConfirmationDemandee = demande;
             Elements.Montrer(choix, demande);
             Elements.Montrer(ouvrir, !demande);
+        }
+
+        /// « Rentrer » ou « Rester » est à l'écran.
+        public bool ConfirmationDemandee { get; private set; }
+
+        /// NAVIGATION §5 : Échap ou Retour annule d'abord la confirmation (« Rester ») ; rend
+        /// vrai s'il y avait quelque chose à annuler. Rien n'est jamais confirmé par un recul.
+        public bool Remonter()
+        {
+            if (!ConfirmationDemandee) return false;
+            Confirmer(false);
+            return true;
         }
 
         void Basculer(string relique)
