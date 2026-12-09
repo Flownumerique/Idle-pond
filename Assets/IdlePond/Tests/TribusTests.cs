@@ -238,7 +238,9 @@ namespace IdlePond.Tests
             Assert.That(Gabarits.RepresentantEnGrand(1), Is.False, "42 px contre 60");
             Assert.That(Gabarits.RepresentantEnGrand(2), Is.True, "63 px");
             Assert.That(Gabarits.RepresentantEnGrand(3), Is.True);
-            Assert.That(Gabarits.CADRE_D_ESPECE.Largeur, Is.LessThan(Gabarits.CadreDuCorps(0).Largeur),
+            // Les longueurs de poisson, pas les cadres : celui des tribus est commun et tient la
+            // voile de l'ombre (39 px), plus large que le corps de l'alevin sans être plus long.
+            Assert.That(Gabarits.LONGUEUR_DE_TROUPE, Is.LessThan(Gabarits.LONGUEURS_DU_CORPS[0]),
                 "à la taille de sa troupe, il reste plus petit que l'alevin");
         }
 

@@ -108,9 +108,9 @@ namespace IdlePond.Jeu.UI
         /// </summary>
         void PoserLApercu(EtatJeu etat, Assise lieu, Label apercu)
         {
-            var surPlace = Economie.ProductionDeLEspece(etat, espece).Mul(Expeditions.DureeSecondes(lieu));
+            var aDemeure = Economie.ProductionDeLEspece(etat, espece).Mul(Expeditions.DureeSecondes(lieu));
             var texte = Format.Remplir(E.APERCU_DU_DEPART,
-                Format.Montant(Expeditions.ManaPromis(etat, espece, lieu)), Format.Montant(surPlace));
+                Format.Montant(Expeditions.ManaPromis(etat, espece, lieu)), Format.Montant(aDemeure));
             if (apercusPoses.TryGetValue(lieu.Id, out var pose) && pose == texte) return;
             apercusPoses[lieu.Id] = texte;
             Elements.Poser(apercu, texte);

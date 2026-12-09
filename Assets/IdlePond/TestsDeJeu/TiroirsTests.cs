@@ -63,7 +63,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun));
             Assert.That(Visible(arbre.Q("tiroir")), Is.False);
             Assert.That(Visible(arbre.Q("voile-du-tiroir")), Is.False);
-            Assert.That(arbre.Q("dock").childCount, Is.EqualTo(4), "Débloquer n’est plus dans le dock (ticket #32)");
+            Assert.That(arbre.Q("dock").childCount, Is.EqualTo(5), "Héros, Tribus, Explorer, Carnet, L’œuf (navigation du 2026-12-08)");
         }
 
         [UnityTest]
@@ -279,12 +279,16 @@ namespace IdlePond.TestsDeJeu
                 carte = arbre.Q("objectif-carte");
             }
             Assert.That(Visible(carte), Is.True);
-            Assert.That(arbre.Q<Label>("objectif-texte").text, Is.EqualTo(Textes.Ecran.OBJECTIF_PREMIER_BANC));
+            Assert.That(arbre.Q<Label>("objectif-texte").text, Is.EqualTo(Textes.Ecran.OBJECTIF_PREMIERE_TRIBU));
+            // La boucle arrêtée le temps du geste : seul un toucher qui récolterait changerait le mana.
+            var boucle = Object.FindAnyObjectByType<Boucle>();
+            boucle.enabled = false;
             var mana = partie.Etat.Cycle.ManaCourant;
             yield return Doigt.Toucher(arbre.Q<Label>("objectif-texte"));
             yield return null;
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "le toucher ouvre où l'on agit");
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(mana), "et ne récolte rien");
+            boucle.enabled = true;
             racine.Ouvrir(Tiroir.Aucun);
             yield return new WaitForSecondsRealtime(0.5f);
 

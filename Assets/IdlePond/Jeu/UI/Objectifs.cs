@@ -7,7 +7,7 @@ using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
 {
-    public enum GenreDObjectif { PremierBanc, Rallier, Percer, Explorer, Renaissance, Pierre }
+    public enum GenreDObjectif { PremiereTribu, Rallier, Percer, Explorer, Renaissance, Pierre }
 
     /// <summary>
     /// L'objectif de la mare (ticket #40) : UN repère de progression, tiré de l'état réel à
@@ -51,7 +51,7 @@ namespace IdlePond.Jeu.UI
                     var c = Economie.CoutDeDeblocage(etat, e);
                     if (!moinsCher.HasValue || c.Lt(moinsCher.Value)) moinsCher = c;
                 }
-                return new Objectif(GenreDObjectif.PremierBanc, E.OBJECTIF_PREMIER_BANC,
+                return new Objectif(GenreDObjectif.PremiereTribu, E.OBJECTIF_PREMIERE_TRIBU,
                     moinsCher.HasValue ? Progression.Part(mana, moinsCher.Value) : (double?)null, null, Tiroir.Especes, moinsCher);
             }
 

@@ -84,7 +84,8 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement liste;
         readonly Dictionary<TriDeLaComparaison, VisualElement> puces = new Dictionary<TriDeLaComparaison, VisualElement>();
         EtatJeu dernier;
-        float prochaineLecture;
+        /// Entre deux lectures, le planificateur d'UI Toolkit tient le délai (pas `Time`).
+        bool enRepos;
 
         public bool Ouverte { get; private set; }
         public TriDeLaComparaison Tri { get; private set; } = TriDeLaComparaison.Profondeur;
@@ -146,15 +147,18 @@ namespace IdlePond.Jeu.UI
         {
             dernier = etat;
             if (!Ouverte) return;
-            var maintenant = UnityEngine.Time.unscaledTime;
-            if (maintenant < prochaineLecture) return;
-            prochaineLecture = maintenant + INTERVALLE;
+            if (enRepos) return;
+            if (liste.panel != null)
+            {
+                enRepos = true;
+                liste.schedule.Execute(() => enRepos = false).StartingIn((long)(INTERVALLE * 1000));
+            }
             Remplir(etat);
         }
 
         void Relire()
         {
-            prochaineLecture = 0;
+            enRepos = false;
             if (Ouverte && dernier != null) Remplir(dernier);
         }
 

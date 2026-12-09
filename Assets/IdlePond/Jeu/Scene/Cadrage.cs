@@ -34,12 +34,12 @@ namespace IdlePond.Jeu.Scene
             var k = Math.Max(1, (int)Math.Round(largeurPx / (double)Gabarits.LARGEUR_VISEE, MidpointRounding.AwayFromZero));
             // Ticket #34 : en portrait, à la largeur visée, une bande de 84 px se perdait dans
             // des centaines de pixels de roche. On se rapproche (k entier plus grand) jusqu'à
-            // ce que la hauteur vue tienne dans `HAUTEUR_DE_LA_ZONE_ACTIVE`, sans descendre sous
+            // ce que la hauteur vue tienne dans `HAUTEUR_DE_LA_BANDE_ACTIVE`, sans descendre sous
             // `LARGEUR_RAPPROCHEE` : l'alevin adulte (97 px) y tient encore avec du champ.
             if (hauteurPx > largeurPx)
             {
                 var parLaLargeur = largeurPx / LARGEUR_RAPPROCHEE;
-                var parLaHauteur = (int)Math.Ceiling(hauteurPx / (double)HAUTEUR_DE_LA_ZONE_ACTIVE);
+                var parLaHauteur = (int)Math.Ceiling(hauteurPx / (double)HAUTEUR_DE_LA_BANDE_ACTIVE);
                 var rapproche = Math.Min(parLaLargeur, parLaHauteur);
                 if (rapproche > k) return new DimensionsDuRendu(rapproche, Math.Max(1, largeurPx / rapproche), Math.Max(1, hauteurPx / rapproche), true);
             }
@@ -49,7 +49,7 @@ namespace IdlePond.Jeu.Scene
         /// En portrait (ticket #34) : la largeur vue ne descend pas sous ceci…
         public const int LARGEUR_RAPPROCHEE = 144;
         /// … et la hauteur vue vise ceci : deux bandes, l'eau et le bord à creuser.
-        public const int HAUTEUR_DE_LA_ZONE_ACTIVE = 2 * Gabarits.HAUTEUR_DE_BANDE;
+        public const int HAUTEUR_DE_LA_BANDE_ACTIVE = 2 * Gabarits.HAUTEUR_DE_BANDE;
 
         /// Tout tient : le haut de la coupe en haut du cadre. Sinon, le bas de la coupe en bas
         /// du cadre — c'est là que vit le héros. Le champ est centré sur la largeur visée.

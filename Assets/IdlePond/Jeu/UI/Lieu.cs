@@ -100,20 +100,22 @@ namespace IdlePond.Jeu.UI
         /// Deux touchers plus rapprochés que ceci ne font qu'une descente (ticket #22) : un double
         /// toucher ne dépense qu'une fois. Au-delà, chaque toucher compte — « La file » en a besoin.
         public const double ECART_ENTRE_DEUX_DESCENTES_S = 0.6;
-        readonly Func<double> horloge;
-        double dernierToucher = double.NegativeInfinity;
+        /// Le délai court par le planificateur d'UI Toolkit, pas par `Time` (l'interface ne lit
+        /// aucune horloge). Détaché d'un panneau, rien ne le planifierait : il ne bloque pas.
+        bool enRepos;
 
-        /// `horloge` : le temps en secondes (par défaut, celui de Unity, sans échelle).
-        public Creusement(VisualElement racine, Action surCreusement, Func<double> horloge = null)
+        public Creusement(VisualElement racine, Action surCreusement)
         {
             this.racine = racine;
-            this.horloge = horloge ?? (() => UnityEngine.Time.unscaledTimeAsDouble);
             var creuser = surCreusement;
             surCreusement = () =>
             {
-                var maintenant = this.horloge();
-                if (maintenant - dernierToucher < ECART_ENTRE_DEUX_DESCENTES_S) return;
-                dernierToucher = maintenant;
+                if (enRepos) return;
+                if (racine.panel != null)
+                {
+                    enRepos = true;
+                    racine.schedule.Execute(() => enRepos = false).StartingIn((long)(ECART_ENTRE_DEUX_DESCENTES_S * 1000));
+                }
                 creuser?.Invoke();
             };
             bouton = new BoutonDAchat("bouton-creuser", E.CREUSER, surCreusement) { TaireLeManque = true };

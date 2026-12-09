@@ -81,6 +81,9 @@ namespace IdlePond.Noyau
             var brut = etat.Cycle.ManaCourant.Add(expedition.ManaPromis);
             var manaCourant = Decimal.Min(brut, Economie.Contenance(etat));
             var expire = brut.Sub(manaCourant);
+            // Jauge déjà pleine : rien n'entre, la promesse retourne à l'eau telle quelle (la
+            // soustraction dans un grand solde la rognerait).
+            if (!manaCourant.Gt(etat.Cycle.ManaCourant) && !manaCourant.Lt(etat.Cycle.ManaCourant)) expire = expedition.ManaPromis;
 
             var (valeur, prng) = Prng.Tirer(etat.Prng);
             string trouvee = null;
@@ -108,7 +111,9 @@ namespace IdlePond.Noyau
                     ReliquesTrouvees = journal,
                 },
             };
-            var credite = manaCourant.Sub(etat.Cycle.ManaCourant);
+            // Rien n'expire : le crédit est exactement la promesse (la soustraction `nouveau −
+            // ancien` la rognerait dans un grand solde). Sinon, ce qui est vraiment entré.
+            var credite = expire.Gt(0) ? manaCourant.Sub(etat.Cycle.ManaCourant) : expedition.ManaPromis;
             if (credite.Lt(0)) credite = Decimal.Zero;
             var premiere = trouvee != null && !etat.Permanent.ReliquesTrouvees.Contains(trouvee);
             return (rentree, new RetourDExpedition(espece.Id, lieu.Id, expedition.ManaPromis, trouvee,
