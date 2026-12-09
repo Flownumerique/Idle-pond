@@ -755,7 +755,11 @@ namespace IdlePond.Noyau.Donnees
             public const string PAR_TOUCHER_AU_PROCHAIN = "+{0} par toucher en grandissant";
             /// Ticket #56 (revue Alevin) : le niveau visé, et l'effet de grandir sur toute la mare.
             public const string GRANDIR_VERS = "Niveau {0} → {1}";
-            public const string GRANDIR_EFFET_GLOBAL = "+{0} par seconde pour toute la mare";
+            /// Revue auteur 2026-12-09 : chaque effet sur sa ligne, avant → après.
+            public const string GRANDIR_TOUCHER = "Par toucher : {0} → {1}";
+            public const string GRANDIR_TRIBUS = "Tes tribus captent : {0} → {1} par seconde";
+            public const string GRANDIR_NE_PRODUIT_PAS = "Toi, tu ne produis rien : ta taille multiplie ce que captent tes tribus.";
+            public const string GRANDIR_CHANGE_DE_FORME = "À ce niveau, ton corps change.";
             /// Le chiffre qui s'envole quand on touche la mare.
             public const string GAIN_DU_TOUCHER = "+{0}";
             /// Mare pleine : ce que le toucher a ajouté à ce qu'on peut porter (2026-11-14).
