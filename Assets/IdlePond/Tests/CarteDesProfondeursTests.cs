@@ -93,9 +93,16 @@ namespace IdlePond.Tests
             Assert.That(LectureDeLaCarte.Accueillis(Avec(2), lieu), Is.EqualTo(0));
             Assert.That(LectureDeLaCarte.Accueillis(Avec(2, premier.Id), lieu), Is.EqualTo(1));
             // Un banc accueilli dans un creux pas (ou plus) ouvert ne compte pas.
-            var second = Paliers.EspeceDuPalier(1);
-            Assert.That(second, Is.Not.Null);
-            Assert.That(LectureDeLaCarte.Accueillis(Avec(1, premier.Id, second.Id), lieu), Is.EqualTo(1));
+            // Le creux 1 n'a pas forcément d'espèce : on prend le premier creux suivant qui en a une.
+            var b = 1;
+            while (b < Constantes.NOMBRE_DE_PALIERS && Paliers.EspeceDuPalier(b) == null) b++;
+            Assert.That(b, Is.LessThan(Constantes.NOMBRE_DE_PALIERS), "une deuxième espèce existe");
+            var second = Paliers.EspeceDuPalier(b);
+            var lieuDuSecond = Assises.DuPalier(b).Id;
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(b, premier.Id, second.Id), lieuDuSecond),
+                Is.EqualTo(lieuDuSecond == lieu ? 1 : 0), "creux fermé : pas compté");
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(b + 1, premier.Id, second.Id), lieuDuSecond),
+                Is.EqualTo(lieuDuSecond == lieu ? 2 : 1), "creux ouvert : compté");
         }
     }
 }
