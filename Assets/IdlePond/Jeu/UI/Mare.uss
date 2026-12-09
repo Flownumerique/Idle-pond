@@ -51,6 +51,36 @@
     --haut-de-barre: 20px;
 }
 
+/* Ticket #51 : au doigt (téléphone, tablette), la cible reste d'au moins 44 pt en paysage
+   comme en portrait. Le petit côté du panneau y est la hauteur, donc le point CSS y vaut
+   autant d'unités qu'en portrait : 136 px laisse une marge sur 44 pt. Au PC (souris),
+   la disposition dense du paysage reste. Le dock, la roue, les boutons du volet et les pas
+   des curseurs suivent : on grandit la zone, pas les pictogrammes. */
+.paysage.telephone,
+.paysage.tablette {
+    --h-bouton: 136px;
+    --h-dock: 136px;
+    --h-cible: 136px;
+}
+
+.paysage.telephone .barre-reglages,
+.paysage.tablette .barre-reglages {
+    width: var(--h-cible);
+    height: var(--h-cible);
+}
+
+.paysage.telephone .volet-bouton,
+.paysage.tablette .volet-bouton {
+    width: var(--h-cible);
+    height: var(--h-cible);
+}
+
+.paysage.telephone .pas-bouton,
+.paysage.tablette .pas-bouton {
+    width: var(--h-cible);
+    height: var(--h-cible);
+}
+
 /* ─── Le texte ──────────────────────────────────────────────────────────────────── */
 
 .texte {

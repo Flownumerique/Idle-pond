@@ -87,7 +87,6 @@ namespace IdlePond.TestsDeJeu
         }
 
         [UnityTest]
-        [Ignore("#51 à arbitrer : fenêtre de test en paysage, le dock (95 px) et des boutons de 71 px sont sous 44 pt (129 px) ; voir docs/UI-UX-V2.md §17")]
         public IEnumerator Les_boutons_de_la_mare_et_du_dock_ont_une_cible_d_au_moins_44_points()
         {
             var fautifs = Fautifs("mare");
@@ -98,7 +97,6 @@ namespace IdlePond.TestsDeJeu
         }
 
         [UnityTest]
-        [Ignore("#51 à arbitrer : fenêtre de test en paysage, le dock (95 px) et des boutons de 71 px sont sous 44 pt (129 px) ; voir docs/UI-UX-V2.md §17")]
         public IEnumerator Les_boutons_de_chaque_tiroir_ont_une_cible_d_au_moins_44_points()
         {
             var fautifs = new List<string>();
