@@ -755,6 +755,31 @@ une fois, ne se perd pas et ne se rachète pas.
 | Les **tribus ralliées et les achats économiques de la vie** | tribus, crans, bonus de lieu, techniques payées en mana | régressent : il faut reconvaincre |
 | Les **profondeurs instables** | tout ce qui est plus bas que le refuge | se referment comme avant |
 
+**Ce que montre la Noue après une renaissance** (décision de l'auteur, 2026-12-09, soir) : la
+renaissance réinitialise la puissance économique de la vie, elle n'efface pas les fondations
+durables du royaume.
+
+| Élément | Après renaissance |
+|---|---|
+| Améliorations économiques locales | réinitialisées |
+| Niveaux et production des tribus | réinitialisés |
+| Extensions temporaires du lieu (l'élargissement de la vie, #30) | réinitialisées |
+| Densité permanente du monde | conservée |
+| Refuge et architecture associée | conservés |
+| Habitants permanents d'ambiance | conservés |
+| Accès stabilisés | conservés |
+
+Le refuge est un socle visuel permanent : sa cavité, son architecture et ses abords directs ne
+disparaissent pas quand les améliorations locales repartent de zéro, et une Noue habitée depuis
+plusieurs vies se distingue au premier regard d'une Noue naturelle d'avant la fondation. Dans
+cette première tranche, la permanence s'arrête au refuge et à ses abords directs : ni les
+améliorations locales ni l'élargissement à 756 px ne deviennent permanents. Le décor se pense
+en trois couches — géométrie naturelle, extensions de la vie, aménagements permanents.
+
+**Le nœud de technique `recrutement-refuge`** s'affiche « La renommée grandit » depuis le
+2026-12-09 (il s'affichait « Le refuge est connu ») : son effet, ses conditions et son
+identifiant ne changent pas ; le mot *refuge* reste au seul aménagement.
+
 Le premier aménagement se paie en mana. Le Souffle pourra plus tard stabiliser certains
 territoires, jamais creuser (§2, règle dure). Les futurs sites permanents — l'abri des départs
 (#75), la halte des eaux salées (#76), l'alcôve des Carapaces (#78, acte VIII seulement) — font
@@ -900,7 +925,9 @@ refuge*, *la halte* (et non « relais »). La règle dure du Souffle est précis
 de roche ; il pourra plus tard stabiliser, jamais creuser. Les Carapaces restent à l'acte VIII.
 Les marques du héros reçoivent un libellé dans la fiche Héros (§2) ; la Saumure n'en ajoute
 pas. Aucun identifiant existant ni aucune sauvegarde ne change ; le refuge ajoutera des clés
-optionnelles.
+optionnelles. Le soir même : tableau de ce que la Noue garde à la renaissance (refuge,
+architecture, habitants d'ambiance, accès stabilisés, densité ; trois couches de décor), et le
+nœud `recrutement-refuge` s'affiche « La renommée grandit ».
 
 **v1.6 — 2026-12-08.** L'auteur valide les libellés de navigation Héros, Tribus, Explorer, Carnet, L'œuf, Menu et Succès. Le lexique de fiction et les noms propres sont conservés ; « toi » demeure l'adresse au joueur. Aucun changement de mécanique, d'identifiant ou de sauvegarde.
 

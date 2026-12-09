@@ -801,14 +801,14 @@ namespace IdlePond.Noyau
         /* ─── Le refuge (2026-12-09, spec du premier refuge permanent, D3) ──────────*/
 
         /// <summary>
-        /// [P] PROVISOIRE, mesure 2026-12-xx (`MesureDuRefugeTests`) — le prix du refuge, payé une
+        /// [M] Mesuré le 2026-12-09 (`MesureDuRefugeTests`, RESULTATS.md finding 15) — le prix du refuge, payé une
         /// seule fois en mana : `FACTEUR_DE_PRIX_DU_REFUGE × CoutBaseDuPalier(CREUX_D_ANCRAGE_DU_REFUGE)`.
         /// L'ancrage est le creux qui ouvre le chapitre « Un endroit » : « autant que le dernier
         /// creux creusé pour arriver là ». La valeur définitive est fixée après la mesure et
         /// consignée dans `docs/RESULTATS.md`, jamais avant.
         /// </summary>
         public const int CREUX_D_ANCRAGE_DU_REFUGE = 37;
-        public const double FACTEUR_DE_PRIX_DU_REFUGE = 1;
+        public const double FACTEUR_DE_PRIX_DU_REFUGE = 0.3;
 
         /* ─── Boucle ────────────────────────────────────────────────────────────────*/
 

@@ -398,7 +398,7 @@ namespace IdlePond.Noyau.Donnees
             ["recrutement-habitudes"] = new("Les habitudes tiennent", "ceux que tu as déjà accueillis reviennent seuls, dès que tu peux payer"),
             ["recrutement-memoire"] = new("La mémoire des gestes", "accueillir une espèce te coûte encore moins"),
             ["recrutement-reputation"] = new("La réputation", "améliorer d’un niveau te coûte un peu moins"),
-            ["recrutement-refuge"] = new("Le refuge est connu", "accueillir une espèce te coûte moitié prix"),
+            ["recrutement-refuge"] = new("La renommée grandit", "accueillir une espèce te coûte moitié prix"),
             ["entretien-releve"] = new("La relève", "ton absence compte deux fois plus longtemps"),
             ["entretien-veille"] = new("La veille", "ton absence compte encore deux fois plus longtemps"),
             ["entretien-compte"] = new("Compter les siens", "tu vois ce que chacun te donne"),
@@ -821,8 +821,8 @@ namespace IdlePond.Noyau.Donnees
             public const string CREUSER_EN_ATTENTE = "Creuser plus bas · {0} en attente";
             // La pierre (2026-12-02) : PROVISOIRES.
             // Le refuge (2026-12-09, spec du premier refuge permanent, D9, D14) : PROVISOIRES.
-            // « Aménager », « le refuge » ; le nœud de technique « Le refuge est connu » est une
-            // autre chose (identifiant figé `recrutement-refuge`), d'où « sous les racines ».
+            // « Aménager », « le refuge » ; le nœud de technique `recrutement-refuge` s'affiche
+            // « La renommée grandit » depuis le 2026-12-09 (décision de l'auteur) : identifiant figé.
             public const string REFUGE_NOM = "Le refuge sous les racines";
             /// L'annonce de la découverte : la proposition devient connue.
             public const string REFUGE_PROPOSE = "Sous les racines, une arche a cédé.";

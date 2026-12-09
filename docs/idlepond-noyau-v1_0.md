@@ -232,7 +232,7 @@ Coûts par nœud : **5 / 12 / 25 / 45 / 80**, identiques dans toutes les branche
 | 2 | **Les habitudes tiennent** | *verbe* `deblocage_auto` pour une espèce déjà connue |
 | 3 | Mémoire des gestes | Coût de déblocage −30 % |
 | 4 | Réputation | +5 % de production par espèce débloquée dans l'assise courante |
-| 5 | **Le refuge est connu** | Coût de déblocage −50 % |
+| 5 | **La renommée grandit** (id `recrutement-refuge` ; « Le refuge est connu » avant le 2026-12-09) | Coût de déblocage −50 % |
 
 **Entretien** — compteur : heures hors ligne **effectivement créditées**
 

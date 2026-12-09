@@ -35,6 +35,10 @@ namespace IdlePond.Tests
         {
             ("sans refuge (actuelle)", null, false, false),
             ("facteur 0,1, épargne", 0.1, true, true),
+            ("facteur 0,2, épargne", 0.2, true, true),
+            ("facteur 0,25, épargne", 0.25, true, true),
+            ("facteur 0,3, épargne", 0.3, true, true),
+            ("facteur 0,4, épargne", 0.4, true, true),
             ("facteur 0,5, épargne", 0.5, true, true),
             ("facteur 1, épargne", 1, true, true),
             ("facteur 2, épargne", 2, true, true),
