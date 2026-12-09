@@ -11,6 +11,21 @@ Convention de lecture : les identifiants (`gour`, `lamproie`, `relique-gour-2`�
 Dans ce document, « creux » = `palier` du code (mot interdit à l'écran, Codex §5) ; « lieu » = `assise`.
 « Rang d'un lieu » = son numéro 1 à 6. « N creux ouverts » = `PaliersOuverts` ou `ProfondeurMaxAtteinte` valant N.
 
+> **Arbitrages de l'auteur du 2026-12-09** (consignés dans la spécification du refuge, §9, et au
+> Codex v1.7). L'inventaire reste un relevé factuel ; ses questions (§7) reçoivent ces réponses :
+>
+> - **Carapaces (#78)** : elles restent réservées à l'acte VIII. Leur alcôve **n'est pas
+>   introduite à la fondation du refuge** (acte IV). #78 n'est pas rattaché à l'acte IV ; son
+>   moment, ses prérequis et leur ordre feront l'objet d'un arbitrage séparé, après l'acte VIII.
+> - **Régression contre refuge** : le refuge est une exception volontaire, inscrite au Codex
+>   (acte IV, §5 « Les aménagements »), au GDD (§1.3, §11.1, Annexe B) et au noyau v1.0 (§3.1).
+> - **Lexique** : *aménager*, *un aménagement*, *le refuge*, *la halte*. « Relais » reste à
+>   l'esprit (acte VIII) ; le site de #76 s'appelle **la halte des eaux salées**.
+> - **Souffle** : il pourra plus tard stabiliser certains territoires, jamais creuser (D10). Le
+>   premier refuge se paie en mana.
+> - **Futurs sites permanents** (#75, #76 — y compris l'emplacement de la frontière salée, Faille
+>   ou Saumure — et #78) : **arbitrage séparé**, hors de la première tranche (#73, #74, #77).
+
 ---
 
 ## 1. Expéditions
@@ -252,6 +267,10 @@ paragraphe), sans les nommer.
 
 ### 3.3 Incohérence centrale pour #78
 
+> **Tranché le 2026-12-09** : les Carapaces restent à l'acte VIII et leur alcôve n'est pas
+> introduite à la fondation du refuge (acte IV). Le relevé ci-dessous reste exact ; #78 attend un
+> arbitrage séparé.
+
 #78 écrit « Après la rencontre des Carapaces et la fondation du refuge, ce peuple propose un aménagement » et demande
 de « respecter le moment où le récit révèle les Carapaces ». Le refuge est un jalon de l'acte IV (creux 31 à 37 ;
 vie d'index 5-6 dans la référence). Le Codex, #39, la revue Carnet et les sources artistiques placent la première
@@ -342,15 +361,15 @@ La seule donnée : la télémétrie de la partie de référence (`parties.json`,
 
 ## 6. Risques et incohérences relevés
 
-1. **Carapaces à l'acte IV contre acte VIII.** Voir 3.3. #78 contredit le Codex §2, §4, le ticket #39 et la revue Carnet
+1. **Carapaces à l'acte IV contre acte VIII.** *Tranché le 2026-12-09 : acte VIII, aucune alcôve à la fondation.* Voir 3.3. #78 contredit le Codex §2, §4, le ticket #39 et la revue Carnet
    (`docs/UI-UX-V2-CARNET.md` §5). Pas de donnée du peuple dans le code.
-2. **Régression contre refuge permanent.** Codex acte III : « Tout ce qu'il a bâti régresse », « les profondeurs
+2. **Régression contre refuge permanent.** *Tranché le 2026-12-09 : exception volontaire, Codex, GDD et noyau amendés.* Codex acte III : « Tout ce qu'il a bâti régresse », « les profondeurs
    redeviennent inaccessibles ». GDD Annexe B : le refuge bâti permanent est « Supprimé ». #73 veut une exception et demande
    d'« aligner le Codex et le GDD » : amendement à consigner avant tout développement. `LieuOuvert` lit `Cycle.PaliersOuverts`.
-3. **« Relais » en collision.** `relais` désigne déjà la bascule de la voix vers le dialogue : `OFFRANDES_POUR_LE_RELAIS`,
+3. **« Relais » en collision.** *Tranché le 2026-12-09 : « la halte » pour #76.* `relais` désigne déjà la bascule de la voix vers le dialogue : `OFFRANDES_POUR_LE_RELAIS`,
    `chapitre-le-relais` (acte VIII), `Voix`. Le « relais stabilisé » de #76 est un point de reprise ; Codex et GDD §12.2 réservent
    le mot à l'esprit qui relaie.
-4. **Dépense de Souffle hors lexique.** Le Codex (§5) fait du Souffle la monnaie du verbe « Améliorer » (et son contenu ne
+4. **Dépense de Souffle hors lexique.** *Tranché le 2026-12-09 (D10) : plus tard, stabiliser oui, creuser jamais ; le geste exact et son prix : arbitrage séparé avec #76.* Le Codex (§5) fait du Souffle la monnaie du verbe « Améliorer » (et son contenu ne
    produit que de la production, avec « une ligne dure »). Stabiliser un relais est un second usage ; la ligne dure du Codex
    (« l'amélioration de renaissance monte la production, et c'est la seule chose qu'elle fait ») est à amender, ou le geste
    à dire autrement. #73 exclut « nouvelle monnaie » : le Souffle est la monnaie permanente, sans prix de référence à la frontière.
@@ -371,7 +390,7 @@ La seule donnée : la télémétrie de la partie de référence (`parties.json`,
 10. **Mots du Codex à surveiller dans les textes.** Interdits à l'écran : `palier`, `assise`, `couche`, `zone`. Mots morts :
     `place`, `strate`, `étage`, `population`, `acclimatation`, `prestige`, `rebirth`. Le Codex §4 emploie lui-même « strate »
     (l'esprit) et « étage » (acte VII), hors écran. Dire « creux » ou le nom propre du lieu.
-11. **Aucun lieu salé avant la Saumure dans le Codex**, mais le GDD parle de gradient dès la Faille (2.3) : lever avant de
+11. **Aucun lieu salé avant la Saumure dans le Codex** *(arbitrage séparé, avec #76)*, mais le GDD parle de gradient dès la Faille (2.3) : lever avant de
     fixer l'emplacement du relais.
 12. **Ordre de #73.** Le commentaire #73 fixe #74, puis #75, puis #76 ; #78 dépend de #74 et du Carnet #39 (qui n'a pas
     d'illustration de chapitre livrée, 5). Le calendrier de référence donne le refuge (vie d'index 5-6) bien avant la
@@ -382,6 +401,12 @@ La seule donnée : la télémétrie de la partie de référence (`parties.json`,
 ---
 
 ## 7. Questions pour l'auteur
+
+Réponses du 2026-12-09 : Q1 — acte VIII, pas d'alcôve à la fondation, le reste en arbitrage
+séparé ; Q4 — le mot est **la halte**, l'emplacement de la frontière est un arbitrage séparé ; Q5 —
+le Souffle pourra stabiliser, jamais creuser, prix en arbitrage séparé. Q2, Q3, Q6 (#75, #76) et
+Q7 (#78, #39) restent ouvertes, hors de la première tranche ; l'arche (#74) est dessinée avec
+l'élargissement de la Noue (#30).
 
 1. **#78** : les Carapaces sont-elles révélées avant l'acte VIII, au prix d'un amendement du Codex (§2 « rien » et §4), de
    #39 et de la revue Carnet ? Sinon, quel autre peuple, ou quel autre moment, porte l'alcôve ? Et que sont « les deux

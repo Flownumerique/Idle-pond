@@ -10,6 +10,8 @@ Genre : idle narratif. Plateforme : Web (React 19 + Phaser 3), PWA mobile. Aucun
 
 Journal
 
+Amendement du 2026-12-09 (sans changement de version) — Le refuge permanent (#73, décisions de l'auteur D1–D14) : exception volontaire et écrite à la régression de la roche (§1.3, §11.1, Annexe B). Le verbe Aménager change de sens (§4.1, glossaire). Les égarés paraissent au refuge comme habitants d'ambiance (§7.4). Ouverture de [P30] (Annexe D). Le Codex v1.7 fait foi sur la fiction et le lexique ; la spécification docs/superpowers/specs/2026-12-09-premier-refuge-permanent-design.md porte la mécanique.
+
 v2.4 — [P4] tranché : six assises, fixées au papier, et la contradiction §6.2 / §16.1 est levée. Introduction de la règle d'engagement par assise : le document décrit six, la production s'engage une assise à la fois, et l'assise VI n'est lancée qu'après mesure. La durée de la courbe ([P20]) reste ouverte et devient une question de calibrage, non de contenu.
 v2.3 — Les deux blocages structurels sont levés. [P2] tranché : le canal acclimaté est borné par le plafond de maturation — il dépend de la part du type mûr dans la charge d'un palier, non de la densité absolue. [P3] tranché : la ponte est une évolution subie, et l'indication finale ne rend survivable que le dernier franchissement. [P1] appliqué en conséquence. Reste ouvert : le scope ([P4]/[P20]).
 v2.2 — Audit croisé contre le dépôt. Ajout du §14 : les succès deviennent le système de distribution narrative continue et portent des effets. Amendement du coût de redescente (§4.1, §6.4) : aménager reçoit sa formule, la décroissance passe par la technique. Correction de l'en-tête et de l'alignement Tier 2. Application de la purge lexicale annoncée en v2.0 (zone, milieu). Recalcul des franchissements de palier depuis la courbe. Corrections de §12.1, §12.3, §18.2 et de l'Annexe C. Deux blocages structurels ouverts en [P] : la nature de la ponte (§10.5) et la borne du canal acclimaté (§3). Ajout de l'Annexe D, registre unique des questions ouvertes.
@@ -56,7 +58,7 @@ La fantasy n'est pas la puissance, c'est l'accueil. Le joueur ne collectionne pa
 Pilier	Principe	Conséquence mécanique
 La physique est le game design	Le mana dépensé retourne à l'ambiant (Tier 0 §5). Le héros n'est pas un puits.	La densité est monotone croissante. Aucune courbe ne peut la faire redescendre, y compris à la ponte. L'escalade n'est pas un choix d'équilibrage.
 Ne jamais punir l'absence	Hors ligne, le héros séjourne — et le séjour est le seul moteur connu du plafond (Tier 0 §8).	Gains plafonnés en heures, jamais réduits. L'absence est canoniquement productive.
-Ce qu'il est persiste, ce qu'il a bâti régresse	Fixation individuelle (Tier 0 §3).	Trois axes traversent la ponte : son plafond, ce qu'il sait, la densité du bassin. La roche et la population ne la traversent pas. Voir §11.
+Ce qu'il est persiste, ce qu'il a bâti régresse	Fixation individuelle (Tier 0 §3).	Trois axes traversent la ponte : son plafond, ce qu'il sait, la densité du bassin. La roche et la population ne la traversent pas. Voir §11. Exception unique et écrite (2026-12-09, #73) : le refuge, aménagement du récit, tient la roche qu'il occupe — jamais la population.
 On ne récompense jamais la mise à mort	Le mana cédé transfère presque tout, le mana pris de force une fraction (Tier 0 §6.2).	Aucun combat, aucune pêche, aucune récolte létale. On convainc.
 On dépense, on ne consomme pas	Seule une machine non vivante détruit du mana (Tier 0 §5).	Vocabulaire strict jusque dans le code et l'UI. Aucun libellé « consommation ».
 La progression se lit sans l'interface	Un palier change une variable physique visible.	Si un palier n'est lisible qu'en chiffres, ce n'est pas un palier, c'est un multiplicateur : on le retire.
@@ -184,7 +186,7 @@ Puits	Effet	Survit à la ponte
 Creuser	Ouvre le palier suivant	Non
 Élargir	Augmente la capacité d'accueil d'un palier ouvert	Non
 Convaincre	Installe une espèce dans un palier	Non
-Aménager	Rend un palier habitable pour du vivant ordinaire. Puits principal de la redescente — voir §6.4	Non
+Aménager	Rend un palier habitable pour du vivant ordinaire. Puits principal de la redescente — voir §6.4 [Lexique, 2026-12-09 : sens ancien, puits jamais construit et dépassé par le noyau v1.0 ; le verbe Aménager appartient désormais aux aménagements permanents du récit — Codex §5, « Les aménagements ».]	Non
 Ouvrir un portail	Liaison vers un autre bassin, coût bilatéral	Non — mais la densité acquise de l'autre côté, oui
 Bâtir un temple	Crée une adresse locale pour un allié	Non — mais la charge obtenue, oui
 4.2 La Foi
@@ -432,6 +434,8 @@ Le héros ne force jamais son évolution en cours de partie. Forcer tue. Le seul
 
 Reliques vivantes remontées par la fissure, à partir de l'assise IV. Mal adaptées, isolées, sans congénères. Pathétiques plutôt que menaçantes, ce qui va très bien avec un refuge pour les rejetés.
 
+Amendé le 2026-12-09 (#73, D6, D13) : avant toute tribu d'égarés, ils paraissent comme habitants d'ambiance du refuge, sans production ni coût, et ce sont eux qui proposent l'aménagement, par leurs gestes.
+
 Rôle mécanique : ils ne produisent presque rien, ils coûtent — capacité et entretien. Ils ne rendent qu'une chose : la preuve que l'en-dessous existe.
 
 Rôle narratif, décisif : ils portent l'escalade entre la troisième ponte et le relais. Ils prouvent l'en-dessous sans l'expliquer, parce qu'ils ne peuvent pas l'expliquer non plus.
@@ -591,7 +595,7 @@ Son plafond	Ce qu'il est devenu	Fixation individuelle, Tier 0 §3
 Ce qu'il sait	Techniques, méthodes, savoir-faire du peuple	La technique est de l'information, Tier 0 §9
 La densité du bassin	Par type, jamais redescendue	Tier 0 §1 et §5
 
-Ce qui régresse : la roche et la population. Rien d'autre.
+Ce qui régresse : la roche et la population. Rien d'autre — sauf la roche qu'un aménagement du récit tient, et elle seule (2026-12-09, #73 : le refuge au dernier creux de la Noue). La population, elle, régresse toujours : sous le refuge aussi, il faut reconvaincre. Les niveaux des tribus et les bonus économiques temporaires sont réinitialisés ; le refuge, son architecture et ses habitants d'ambiance restent.
 
 11.2 La technique en jeu
 
@@ -1143,7 +1147,7 @@ Mer relique	Bassin marin scellé, mûri jusqu'à l'élémentaire. Pas l'océan.
 Pierre élémentaire	Reste d'œuf d'esprit. Ne produit rien, condense indéfiniment. Une adresse.
 La Primordiale	Condensat d'intention instinctive, jamais localisée, portée continentale. Inconcentrable, non injoignable.
 Demi-dieu vivant	Contenance franchie, corps conservé, donc encore localisé. Seul pont vers les strates.
-Aménager	Rendre un palier habitable pour du vivant ordinaire. Puits principal de la redescente.
+Aménager	Rendre un palier habitable pour du vivant ordinaire. Puits principal de la redescente. [Lexique, 2026-12-09 : sens ancien, puits jamais construit et dépassé par le noyau v1.0 ; le verbe Aménager appartient désormais aux aménagements permanents du récit — Codex §5, « Les aménagements ».]
 Succès	Non une récompense : le moment où le héros ou son peuple comprend ce que le monde a déjà fait. Vaut technique. Constaté, jamais réclamé.
 Bibliothèque	Écran d'inventaire des succès — ouverts, fermés, secrets. Distinct du journal, qui raconte.
 Registre figé	Une entrée de succès est rédigée dans la langue du palier de voix courant, et n'est jamais réécrite.
@@ -1155,7 +1159,7 @@ Point v1.1	Statut	Motif
 L'eau pure comme ressource terminale (§9 entière)	Supprimé	Elle n'a rien à faire. L'eau de la pierre est déjà pure au registre antique. Toute fabrication de pureté est un raffinage, donc un puits. Le terminus est une contenance, pas une barre à remplir.
 « Dédier du mana pour produire de la pureté »	Supprimé	Contredit mana-typologie.md : la pureté est une absence de manipulation, et l'antique n'est pas raffinable.
 La Foi n'achète que du permanent au refuge	Faux, corrigé	Le Tier 2 dit miracles, et rien d'autre, et le Tier 1 en fait d'abord un analgésique portant l'effort. Ma règle supprimait l'arbitrage agir/s'user, et la Foi est minuscule : un arbre d'achats est exclu.
-Le refuge comme bâti permanent à achats en Foi	Supprimé	Je le justifiais par « peuplé et non creusé » ; or la population aussi se perd. La persistance passe par le savoir, la densité et le plafond (§11).
+Le refuge comme bâti permanent à achats en Foi	Supprimé	Je le justifiais par « peuplé et non creusé » ; or la population aussi se perd. La persistance passe par le savoir, la densité et le plafond (§11). Rouvert sous une autre forme le 2026-12-09 (#73), exception volontaire décidée par l'auteur : non un arbre d'achats, mais une liste finie de lieux écrits ; le premier (le refuge) payé une fois en mana ; la population n'y persiste pas ; le Souffle pourra plus tard stabiliser certains territoires, jamais creuser (arbitrage séparé, #76).
 Cap hors ligne acheté en Foi	Corrigé	Ce n'est pas un miracle. Déplacé vers la technique.
 Prêt de puissance / dépassement de plafond lisible	Supprimé	Un prêt de mana soumet le porteur au plafond : trop béni, on se déforme. Le don final est une indication, transmise par le relais.
 Captation comme produit de facteurs	Corrigé	Deux canaux additifs, natif et acclimaté — et le second borné par la part mûre depuis la v2.3 (§3.0). Et la signature vive se fond en quelques jours, ce qui rend le peuplement physiquement nécessaire.
@@ -1206,6 +1210,7 @@ P4	Cinq ou six assises ? Tranché v2.4 : six, au papier. Engagement par assise e
 P29	Vitesse de maturation d'un palier laissé maigre, et granularité de part_mûre (par palier ou par assise)	§3.0	Décide si l'arbitrage peupler/vieillir se joue à l'échelle d'une session ou d'un cycle
 P5	Valeur de f, et plancher de réduction_technique — gratuité assumée en fin de partie, ou plancher dur ?	§6.4	Gratuité assumée : le frein réel devient le repeuplement, ce qui est cohérent
 P6	Valeur de k, taux de repeuplement après ponte, et sa sensibilité à la technique conviction	§6.4 / §7.2	À mesurer conjointement avec f. C'est k qui produit réellement les 20–25 %
+P30	Prix du refuge (mana, payé une fois) et seuils des aménagements ; part du Souffle dans les futures stabilisations (#73, #76)	spec 2026-12-09 du refuge	Mesurer au simulateur avant validation (spec §5.3), puis confirmer sur une vraie partie (#58)
 P7	Un temple inerte taxe-t-il la Foi ? Et comment rendre le frein lisible malgré sa latence d'un cycle ?	§9.3	Non pour le premier point — la taxe suppose une entité qui capte l'adressage. Et afficher le flux adressé en permanence pour le second
 D.3 Conception ouverte — non bloquant
 #	Question	§

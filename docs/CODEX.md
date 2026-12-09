@@ -1,6 +1,6 @@
 # IdlePond — le Codex
 
-**Version** : 1.6 — 2026-12-08
+**Version** : 1.7 — 2026-12-09
 **Objet** : la fiction et le lexique. Ce que le monde est, ce que le héros devient, et
 comment chaque chose s'appelle — à l'écran comme dans le code.
 **Remplace** : `idlepond-histoire-v0.1.md`, absorbé et archivé.
@@ -70,8 +70,15 @@ renaissances sans rien perdre.
 > *Ce qui se dépose n'est pas ce qu'on lui doit, c'est ce qui a été vécu intensément. La
 > crainte paie autant que l'amour.*
 
-**Règle dure, qui ne se négocie pas** : le Souffle n'achète jamais de creusement. Il ouvre
-une catégorie d'actions séparée — ce qui reste quand tout le reste a régressé.
+**Règle dure, qui ne se négocie pas** : le Souffle n'achète jamais de creusement. Il n'ouvre
+pas de roche et ne rend aucun creux moins cher. Il ouvre une catégorie d'actions séparée — ce
+qui reste quand tout le reste a régressé.
+
+**Précisé le 2026-12-09 (décision D10 du refuge, #73).** Plus tard, le Souffle pourra
+**stabiliser** certains territoires, à des endroits que le récit a fixés : faire tenir un lieu
+déjà ouvert, jamais en ouvrir un. *Stabiliser n'est pas creuser.* Aucune stabilisation n'existe
+encore ; la première (la halte des eaux salées, #76) fera l'objet d'un arbitrage séparé. Le
+premier refuge, lui, se paie en mana.
 
 ### Un monde parallèle (2026-11-22)
 
@@ -234,6 +241,30 @@ le bleu nuit : écume en pointillés, galets moussus, grosses pierres, méduses 
 du lieu traversé — les branchies en vert de Sève, les membranes en bleu de Courant, tendues
 entre les rayons de ses nageoires, qui restent orange. En descendant, son corps devient la carte
 des magies qu'il a traversées. Les couleurs exactes sont dans `docs/da/gabarits.md`.
+
+### Les marques du héros nommées (2026-12-09)
+
+Décision de l'auteur du 2026-12-09 (#20), **évolution volontaire du lexique** : jusqu'ici une
+marque n'était jamais nommée, elle se voyait seulement sur la scène. Désormais, la fiche
+**Héros** peut la nommer.
+
+| Origine | Libellé dans la fiche Héros | La transformation (§2, « Les six magies ») |
+|---|---|---|
+| la Noue | **Branchies de la Sève** | les branchies |
+| le Gour | **Membranes du Courant** | les membranes |
+| l'Aven | **Lueur de l'Éclat** | la luminescence |
+| la Fosse | **Écailles du Gel** | la minéralisation |
+| la Faille | **Cuirasse de la Braise** | l'épaississement |
+| la Saumure | — | aucune marque corporelle : sa marque, c'est la pierre |
+
+- Un libellé ne désigne qu'une transformation **réellement acquise** ; la fiche ne nomme ni ne
+  laisse deviner une marque que le joueur ne connaît pas encore.
+- Une marque purement visuelle ne laisse pas croire qu'elle apporte un bonus : la fiche ne
+  mentionne un effet mécanique que s'il existe.
+- Les marques des lieux restent distinctes de la croissance physique (« grandi *n* fois »), de
+  l'éveil et des futures améliorations corporelles (#63).
+- Les mots `couche`, `palier`, `assise` restent interdits à l'écran. **Les identifiants internes
+  des marques (`couches`) et leur persistance ne changent pas** ; aucune migration.
 
 ### Les quinze espèces à venir (noms provisoires)
 
@@ -410,7 +441,8 @@ bascule d'un coup — de nouvelles espèces, des choses qui n'auraient jamais d�
 faune permanente un peu plus étrange qu'avant.
 
 Ce que ça fait à son œuvre : les parois se referment, les galeries s'effondrent, les
-profondeurs redeviennent inaccessibles. **Tout ce qu'il a bâti régresse.**
+profondeurs redeviennent inaccessibles. **Tout ce qu'il a bâti régresse.** Pour l'instant
+(voir l'acte IV, le refuge).
 
 Ce que ça fait à son peuple : ils ne se souviennent pas, ou pas de la même façon. Il
 faudra reconvaincre.
@@ -454,6 +486,21 @@ lieu où l'on peut s'élever sans en mourir existe.
 
 Personne n'occupait cette place. **C'est de là que lui vient sa légitimité — pas de sa
 puissance.**
+
+**Le refuge (décidé le 2026-12-09, #73).** C'est la première chose qu'il bâtit et qui ne
+régresse pas — une **exception volontaire** à la règle de l'acte III, et le début d'une
+civilisation durable. Au dernier creux de la Noue, dans une cavité latérale sous les racines,
+une arche que les égarés traversaient a cédé ; les égarés lui montrent l'endroit par leurs
+gestes, et il la fait tenir quand il le choisit. À la renaissance suivante, les galeries se
+referment comme toujours, plus bas — mais pas la Noue que l'arche tient, et c'est là qu'il se
+réveille, chaque fois. Son peuple, lui, ne s'en souvient pas mieux : il faut reconvaincre, même
+sous les racines. Le refuge reste reconnaissable, habité et bâti ; ce n'est pas quelques mètres
+de galerie vide.
+
+> *La roche ne se souvient pas des galeries. Les racines, si.*
+
+Le refuge ne révèle aucun peuple de l'eau : les Carapaces restent réservées à l'acte VIII, et
+leur alcôve n'existe pas à la fondation du refuge.
 
 À mesure que les bassins voisins se relient au sien, les éveillés des autres eaux
 convergent vers lui. Sa mare devient la plus dense du réseau parce qu'elle est la plus
@@ -661,7 +708,7 @@ entre dans les sauvegardes.
 | Fiction | Écran | Code | Appliqué par |
 |---|---|---|---|
 | Lui | **toi** dans les phrases ; **Héros** dans la navigation | `heros` | — |
-| Une marque par assise traversée | **jamais nommé** — la marque se voit sur la scène | `couches` | `canon.test.ts` (interdits à l'écran) |
+| Une marque par assise traversée | sur la scène, la marque se voit ; **dans la fiche Héros, son libellé** (« Branchies de la Sève »…, §2, 2026-12-09) — jamais « couche » | `couches` (inchangé) | `canon.test.ts` (interdits à l'écran) |
 | Son degré dans la vie courante | « grandi *n* fois » | `niveauDuHeros` | `heros.test.ts` |
 | Le cycle : rentrer, tout expirer, revenir plus grand | **la renaissance** | `renaissance`, `renaitre()` | `canon.test.ts` (mots morts) |
 | Sa naissance, une seule fois, à l'acte I | l'éclosion | — (aucun identifiant) | §7 |
@@ -678,6 +725,40 @@ entre dans les sauvegardes.
 
 Les quatre premiers se paient en mana et se perdent à la renaissance. Le cinquième se paie
 en Souffle et ne se perd jamais.
+
+**Ajouté le 2026-12-09** : *Aménager* n'est pas un sixième achat récurrent. Payé une seule fois
+en mana, il ne se perd pas : c'est l'exception écrite du refuge, et elle tient au récit (voir
+« Les aménagements »).
+
+### Les aménagements (2026-12-09)
+
+| Fiction | Écran | Code |
+|---|---|---|
+| Un lieu que le récit a écrit, proposé par un peuple, réalisé par le héros quand il le choisit | **un aménagement** | `Amenagement`, `Amenagements` |
+| Le réaliser | **Aménager** | `Amenager()` |
+| Le premier, au dernier creux de la Noue, sous les racines | **le refuge** | `refuge-sous-les-racines` |
+| Un futur site permanent sur le chemin (eaux salées, #76) | **une halte** — jamais « relais », qui appartient à l'esprit (acte VIII) | `halte-…` (arbitrage séparé) |
+| Où il se réveille, au-dessus duquel tout tient | **jamais nommé** — « sous les racines », « le refuge » | `PointDeReveil` |
+| Les creux que l'aménagement tient | **jamais nommé** | `CreuxTenus` |
+
+**Les peuples proposent, le joueur décide quand, le récit fixe le reste** : l'emplacement et
+l'effet sont écrits d'avance ; aucun placement libre, aucune construction ouverte, aucune monnaie
+nouvelle. Un aménagement ne monte jamais la production et ne baisse aucun coût ; il est acquis
+une fois, ne se perd pas et ne se rachète pas.
+
+**Quatre choses à ne pas confondre** à la renaissance :
+
+| | Ce que c'est | À la renaissance |
+|---|---|---|
+| Les **aménagements** | le refuge, son architecture, les creux qu'il tient | **restent** |
+| Les **habitants d'ambiance** | les égarés qui vivent au refuge, sans production | **restent** |
+| Les **tribus ralliées et les achats économiques de la vie** | tribus, crans, bonus de lieu, techniques payées en mana | régressent : il faut reconvaincre |
+| Les **profondeurs instables** | tout ce qui est plus bas que le refuge | se referment comme avant |
+
+Le premier aménagement se paie en mana. Le Souffle pourra plus tard stabiliser certains
+territoires, jamais creuser (§2, règle dure). Les futurs sites permanents — l'abri des départs
+(#75), la halte des eaux salées (#76), l'alcôve des Carapaces (#78, acte VIII seulement) — font
+chacun l'objet d'un arbitrage séparé.
 
 ### L'onglet « Débloquer » (2026-10-10)
 
@@ -810,6 +891,16 @@ système et vivant comme terme de fiction. Aucun identifiant ne le porte.
 ---
 
 ## Journal
+
+**v1.7 — 2026-12-09.** Décisions de l'auteur (#73, #20). L'acte IV gagne **le refuge**, première
+chose bâtie qui tient pendant une renaissance : exception volontaire à la régression de l'acte
+III, début d'une civilisation durable (aménagements, habitants d'ambiance, tribus et achats de la vie,
+profondeurs instables). §5 gagne « Les aménagements » : *aménager*, *un aménagement*, *le
+refuge*, *la halte* (et non « relais »). La règle dure du Souffle est précisée : il n'ouvre pas
+de roche ; il pourra plus tard stabiliser, jamais creuser. Les Carapaces restent à l'acte VIII.
+Les marques du héros reçoivent un libellé dans la fiche Héros (§2) ; la Saumure n'en ajoute
+pas. Aucun identifiant existant ni aucune sauvegarde ne change ; le refuge ajoutera des clés
+optionnelles.
 
 **v1.6 — 2026-12-08.** L'auteur valide les libellés de navigation Héros, Tribus, Explorer, Carnet, L'œuf, Menu et Succès. Le lexique de fiction et les noms propres sont conservés ; « toi » demeure l'adresse au joueur. Aucun changement de mécanique, d'identifiant ou de sauvegarde.
 

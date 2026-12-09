@@ -1,50 +1,68 @@
 # Le premier refuge permanent — design
 
-Date : 2026-12-09. Statut : **proposition, à trancher par l'auteur** (section 9). Tickets : #73
-(épopée), #74 (le refuge sous les racines, première renaissance permanente), #77 (premier retour à
-La Noue). Articulation seulement, hors de cette tranche : #75 (abri des départs), #76 (halte des
-eaux salées, payée en Souffle), #78 (alcôve des Carapaces). Liens : #30, #43, #44, #58, #71.
+Date : 2026-12-09. Statut : **décidé par l'auteur le 2026-12-09** (D1 à D14, section 9) ; plan
+de la première tranche, prêt à implémenter. Tickets de la tranche : #73 (épopée), #74 (le refuge
+sous les racines, première renaissance permanente), #77 (premier retour à La Noue). Hors de la
+tranche, chacun en **arbitrage séparé** : #75 (abri des départs), #76 (halte des eaux salées),
+#78 (alcôve des Carapaces, acte VIII). Liens : #30 (élargissement de la Noue), #43, #44, #58, #71.
 
-Aucun code n'est écrit ici. Le ticket #73 demande, **avant tout développement**, de spécifier les
-accès préservés et les compteurs réinitialisés, d'aligner le Codex et le GDD sur cette exception à
-la régression, et de préciser l'articulation avec le Souffle avant de fixer seuils et prix. C'est
-l'objet de ce document. Les propositions de texte pour le Codex et le GDD (section 8) **ne sont pas
-appliquées** : elles attendent la décision.
+Ce document ne contient pas de code. Le canon a été aligné **avant** l'implémentation, comme
+l'exige l'auteur : Codex v1.7 (acte III, acte IV, §2 règle dure, §5 « Les aménagements »), GDD
+(amendement du 2026-12-09 : §1.3, §4.1, §7.4, §11.1, Annexe B, P30), noyau v1.0 §3.1 (amendé).
+La section 8 récapitule ces changements ; en cas d'écart, la préséance de `docs/PRESEANCE.md`
+s'applique (le Codex pour la fiction et le lexique, le noyau et ses amendements pour la
+mécanique).
 
 ## Intention
 
 Jusqu'ici, la renaissance fait tout régresser sauf l'être : « *Le monde se souvient de la densité.
 La roche ne se souvient pas des galeries.* » (Codex §4, acte III). L'acte IV fait du héros un
-**fondateur** : « un royaume existe qui n'existait pas ». La tranche rend ce changement d'état
-**jouable une fois, à un seul endroit** : un lieu bâti dans une vie tient pendant la renaissance,
-et le héros s'y réveille. Le reste régresse comme avant.
+**fondateur**. La tranche rend ce changement d'état **jouable une fois, à un seul endroit** : un
+lieu bâti dans une vie tient pendant la renaissance, et le héros s'y réveille. Le refuge est une
+**exception volontaire** à l'ancienne règle de régression, et **le début d'une civilisation
+durable** : il reste reconnaissable, habité et visuellement développé d'une vie à l'autre — la
+renaissance ne doit jamais donner l'impression qu'on a seulement conservé quelques mètres de
+galerie vide.
 
-Trois règles encadrent tout ce qui suit, reprises de #73 :
+### La civilisation durable : quatre choses distinctes
 
-- **Les peuples proposent, le joueur choisit quand, le script fixe le reste** — le lieu,
+| Couche | Ce que c'est dans la tranche | À la renaissance | Ce qui la pilote |
+|---|---|---|---|
+| **Les aménagements permanents** | le refuge : l'arche tenue, la cavité aménagée, les six creux de la Noue qu'il tient | **restent**, toujours visibles et accessibles | `EtatPermanent.Amenagements` seulement |
+| **Les habitants d'ambiance** | les égarés qui vivent au refuge, sans production ni coût | **restent** | `EtatPermanent` seulement (D6) |
+| **Les tribus et achats économiques de la vie** | tribus ralliées, crans, bonus de lieu, techniques payées en mana — y compris ceux de la Noue | **régressent** : il faut reconvaincre, même sous le refuge | `EtatCycle` |
+| **Les profondeurs instables** | tout creux plus bas que le refuge | **se referment** comme avant | `PointDeReveil` |
+
+Règle d'affichage qui en découle : **l'apparence du refuge ne dépend que de l'état permanent**,
+jamais d'un rang, d'une tribu ou d'un bonus de la vie courante. La Noue autour peut revenir à son
+état « naturel » de #30 après une renaissance ; le refuge, lui, reste bâti et habité.
+
+Trois règles encadrent tout ce qui suit :
+
+- **Les peuples proposent, le joueur décide quand, le récit fixe le reste** — l'emplacement,
   l'apparence, l'effet. Aucun placement libre, aucune construction ouverte, aucune monnaie nouvelle.
-- **Un seul site, une seule exception.** Les aménagements futurs feront l'objet d'un choix séparé.
+- **Un seul site, une seule exception.** Les futurs sites permanents (#75, #76, #78) feront chacun
+  l'objet d'un arbitrage séparé.
 - **Sans refuge réalisé, la renaissance est exactement celle d'aujourd'hui.** C'est ce qui garde la
-  parité intacte et rend le changement réversible jusqu'à la décision.
+  parité intacte.
 
 ---
 
 ## 1. Ce que le joueur vit
 
-La tranche tient en cinq temps. Chacun se rattache à l'acte IV du Codex (« Le refuge ») et aux deux
-chapitres qui l'ouvrent déjà dans le registre (`chapitre-la-fissure`, profondeur 31 ;
-`chapitre-un-endroit`, profondeur 37).
+Cinq temps, rattachés à l'acte IV du Codex et au chapitre `chapitre-un-endroit` (« Un endroit »,
+`Noyau/Donnees/Chapitres.cs`, acte 4, `ProfondeurMax >= 37` ; texte dans `Textes.cs`).
 
-| Temps | Ce qui se passe | Ce que le joueur voit | Rattachement |
+| Temps | Ce qui se passe | Ce que le joueur voit | Décisions |
 |---|---|---|---|
-| **Découverte** | Le chapitre « Un endroit » s'ouvre (le héros a atteint la Fosse une fois). Dans la même fin de pas, la proposition du refuge devient connue. | Une annonce d'une ligne, au présent comme au retour d'absence (« Sous les racines, une arche a cédé. » — PROVISOIRE). Au pied de la Noue, la souche montre une racine fendue retombée dans le courant ; un égaré passe dessous. | Acte IV : les égarés arrivent ; « il bâtira un endroit où l'être ne coûte pas la vie » (texte du chapitre) |
-| **Proposition** | La proposition reste ouverte, sans délai ni pression. Elle n'est portée que par des gestes : aucun dialogue avant l'acte VIII (Codex §4, « La voix, palier par palier »). | Toucher l'arche quand on la regarde ouvre une fiche courte : ce que l'aménagement fera, son prix, un bouton. La même entrée existe dans la fiche de la Noue (Explorer). Rien de permanent sur l'écran de la mare (#71). | « Les peuples proposent, le joueur valide » (#73) |
-| **Réalisation** | Le joueur paie une fois. Le refuge est acquis pour toujours. | L'arche change d'état : des racines entrelacées tiennent l'ouverture ; les égarés la traversent. Un chapitre du récit peut s'écrire (décision D8). | Acte IV : « la seule décision morale du jeu », rendue concrète |
-| **Renaissance dans le refuge** | À la renaissance suivante, les creux que le refuge tient restent ouverts ; tout ce qui est plus bas se referme comme avant. | Le renouveau (#44) se joue sous l'arche ; la main revient à l'alevin dans le refuge habité. La surface reste à portée, au-dessus. | « Le fondateur » : un royaume qui subsiste pendant une renaissance |
-| **Premier retour à La Noue** (#77) | Au premier retour volontaire à la berge après ce réveil, le premier vairon y est ; la troupe s'engage sous les racines et descend vers l'arche. Une fois, puis le trajet rejoint les nages ordinaires. | La scène ne bloque rien : on peut regarder ou continuer. | Acte I (« Ceux qu'on chasse ») rejoint l'acte IV : ceux de chez lui viennent au refuge |
+| **Découverte** | Le chapitre « Un endroit » s'ouvre. Dans la même fin de pas, la proposition du refuge devient connue. | Une annonce d'une ligne (PROVISOIRE : « Sous les racines, une arche a cédé. »), au présent comme au retour d'absence. Au dernier creux de la Noue, dans la cavité latérale sous les racines, une racine fendue retombe dans le courant ; un égaré passe dessous. | D2, D14 |
+| **Proposition** | Les **égarés** la portent par leurs **gestes** — aucun dialogue avant l'acte VIII. Elle reste ouverte, sans délai ni pression. | Les égarés tournent autour de l'arche affaissée, y reviennent, y déposent une brindille (gestes PROVISOIRES, la DA valide). Toucher l'arche ouvre une fiche courte : ce que l'aménagement fera, son prix, un bouton **Aménager**. La même entrée existe dans la fiche de la Noue (Explorer). Rien de permanent sur l'écran de la mare (#71). | D13, D6 |
+| **Réalisation** | Le joueur paie **une fois**, en mana, quand il le décide. Le refuge est acquis pour toujours. | L'arche change d'état : des racines entrelacées tiennent l'ouverture, la cavité s'aménage ; les égarés la traversent. Un **chapitre supplémentaire** s'écrit. | D3, D8 |
+| **Renaissance dans le refuge** | À chaque renaissance suivante, les six creux de la Noue restent ouverts ; plus bas, tout se referme. Le héros se réveille **toujours au refuge**, quelle qu'ait été la profondeur de la vie. | Le renouveau (#44) se joue sous l'arche ; la main revient à l'alevin dans le refuge habité. Les tribus sont à reconvaincre. | D4, D5 |
+| **Premier retour à La Noue** (#77) | Au premier retour volontaire à la berge après ce réveil, le premier vairon y est ; la troupe s'engage sous les racines et descend vers l'arche. **Une fois**, consignée dans l'état permanent. | La scène ne bloque rien : on peut regarder ou continuer. | D7 |
 
-**Ce que la tranche ne promet pas** : ni que le refuge rende la remontée plus rapide de façon
-sensible (section 3.4), ni que les égarés produisent (section 4.3), ni d'autre site.
+**Ce que la tranche ne promet pas** : ni que le refuge rende la remontée sensiblement plus rapide
+(3.4), ni que les égarés produisent (D6), ni aucun autre site.
 
 ---
 
@@ -52,53 +70,60 @@ sensible (section 3.4), ni que les égarés produisent (section 4.3), ni d'autre
 
 ### 2.1 Le registre (contenu pur)
 
-Un nouveau registre `Noyau/Donnees/Amenagements.cs`, sur le modèle de `Chapitres.cs` : identifiants
-figés, nouvelles entrées en queue, textes dans `Textes.cs`. Un seul enregistrement dans cette
+Nouveau registre `Noyau/Donnees/Amenagements.cs`, sur le modèle de `Chapitres.cs` : identifiants
+figés, nouvelles entrées en queue, textes dans `Textes.cs`. **Une seule entrée** dans cette
 tranche.
 
 ```
 Amenagement(
     string Id,                         // "refuge-sous-les-racines" — entre dans les saves, figé
     int Acte,                          // 4
-    string Lieu,                       // "noue" (décision D1)
-    int Palier,                        // index du creux où se trouve le site : 5 (le dernier de la Noue)
-    DeclencheurDeSucces Decouverte,    // seuil qui ne redescend pas (décision D2)
-    int CreuxTenus,                    // creux qui restent ouverts à la renaissance : 6 (Palier + 1)
-    PrixDAmenagement Prix)             // monnaie et ancrage, sans valeur fixée ici (décision D3)
+    string Lieu,                       // "noue" (D1)
+    int Palier,                        // 5 : index du dernier creux de la Noue
+    DeclencheurDeSucces Decouverte,    // (QuoiDeclencheur.Chapitre, Espece: "chapitre-un-endroit") (D2)
+    int CreuxTenus,                    // 6 (= Palier + 1)
+    PrixDAmenagement Prix)             // (Monnaie.Mana, PalierDAncrage, Facteur) — valeur [P] (D3)
+
+PrixDAmenagement(MonnaieDAmenagement Monnaie, int PalierDAncrage, double Facteur)
+    // prix = Facteur × Economie.CoutBaseDuPalier(PalierDAncrage) ; aucun levier (technique,
+    // succès, bonus) ne le baisse. MonnaieDAmenagement = { Mana } dans cette tranche.
 ```
 
-- `CreuxTenus` vaut `Palier + 1` pour un refuge, **0** pour un aménagement qui ne tient aucun creux
-  (l'abri des départs de #75 : « le point de renaissance actif reste celui du refuge »).
-- `Decouverte` réutilise `DeclencheurDeSucces` et `RegleDesSucces.EstAtteint`, comme les chapitres.
-  Seuls les déclencheurs qui ne redescendent pas sont admis (test de registre). Pour suivre un
-  chapitre plutôt qu'une profondeur, un `QuoiDeclencheur.Chapitre` (en queue d'énumération, `Espece`
-  portant l'id du chapitre) est la forme la plus simple ; voir D2.
-- Le noyau ne porte **aucun** texte, aucune coordonnée d'écran : la position de l'arche dans la
-  bande vit dans le registre d'art du jeu (`RegistreDArt`), comme les jonctions.
+- `CreuxTenus` vaut `Palier + 1` pour un refuge ; 0 est réservé à un futur aménagement qui ne
+  tient aucun creux (arbitrage séparé, #75).
+- **Déclencheur (D2)** : `QuoiDeclencheur.Chapitre` est ajouté **en queue** de l'énumération
+  (`Noyau/Types.cs`, après `Offrandes`) ; `Espece` porte l'id du chapitre. `RegleDesSucces.EstAtteint`
+  le lit comme « ce chapitre est dans `Permanent.Chapitres` » — un seuil qui ne redescend pas.
+  Suivre le chapitre plutôt que le nombre 37 garde la découverte alignée si le seuil `[P]` du
+  chapitre bouge. Aucun succès n'utilise ce déclencheur (test de registre).
+- Le noyau ne porte **aucun** texte ni coordonnée d'écran : la position de la cavité et de l'arche
+  vit dans `Jeu/Scene/RegistreDArt.cs`, dans le repère du décor élargi de #30 (section 6.6).
 
-### 2.2 L'état permanent
+### 2.2 L'état permanent (D12, D7)
 
-Un champ de plus dans `EtatPermanent`, **en dernier** (après `Offrandes`), sur le précédent des
-offrandes et des chapitres :
+Deux champs **optionnels**, ajoutés **en dernier** dans `EtatPermanent` (après `Offrandes`), sur
+le précédent de `Chapitres` (2026-12-01) et `Offrandes` (2026-12-02) :
 
 ```
 IReadOnlyDictionary<string, EntreeDAmenagement> Amenagements = null   // null lu comme vide
+IReadOnlyList<string> ScenesJouees = null                              // null lu comme vide (D7)
 
 EntreeDAmenagement(int DecouvertAuCycle, int? RealiseAuCycle)
 ```
 
 | Champ | Sens | Défaut |
 |---|---|---|
-| clé | l'id du registre ; table reconstruite **dans l'ordre du registre** (déterminisme de la chaîne de save, comme `Chapitres`) | — |
-| `DecouvertAuCycle` | `NombreDeRenaissances` au moment où la proposition est devenue connue | — |
-| `RealiseAuCycle` | `NombreDeRenaissances` au moment de la réalisation ; `null` tant que la proposition est ouverte | `null` |
+| clé de `Amenagements` | l'id du registre ; table reconstruite **dans l'ordre du registre** (déterminisme de la chaîne de save, comme `Chapitres`) | — |
+| `DecouvertAuCycle` | `NombreDeRenaissances` quand la proposition est devenue connue | — |
+| `RealiseAuCycle` | `NombreDeRenaissances` à la réalisation ; `null` tant que la proposition est ouverte | `null` |
+| `ScenesJouees` | ids des mises en scène uniques déjà jouées, dans l'ordre d'un petit registre `Scenes` (une entrée : `premier-retour-a-la-noue`) | vide |
 
-Pourquoi des numéros de vie et pas deux listes : #78 exige de vérifier « l'ordre d'acquisition » de
-deux prérequis (Carapaces rencontrées, refuge fondé), et #77 a besoin de savoir si **une
-renaissance a eu lieu depuis la réalisation** (`NombreDeRenaissances > RealiseAuCycle`). Le Carnet
-peut aussi dater l'événement, comme il le fait des chapitres.
+Des numéros de vie plutôt que des booléens : #77 doit savoir si une renaissance a eu lieu depuis
+la réalisation (`NombreDeRenaissances > RealiseAuCycle`), et le Carnet peut dater l'événement.
+(Un futur aménagement qui dépendrait de l'ordre de deux événements, comme #78 à l'acte VIII,
+trouvera la date ici ; ce n'est pas un besoin de la tranche.)
 
-**Ce qui n'est pas stocké, mais déduit** :
+**Ce qui n'est pas stocké, mais déduit** — un seul endroit calcule où l'on se réveille :
 
 ```
 Refuges.PointDeReveil(etat) =
@@ -107,448 +132,438 @@ Refuges.PointDeReveil(etat) =
               max(CreuxTenus des aménagements réalisés) ) )
 ```
 
-Un seul endroit calcule « où l'on se réveille ». #76 n'aura qu'à ajouter une entrée au registre :
-la plus profonde réalisée gagne, ce qui donne « le refuge ou le dernier relais stabilisé » (#75).
-
-Un champ optionnel de plus est proposé pour #77 (décision D7) :
-`IReadOnlyList<string> ScenesJouees = null`, la liste des mises en scène uniques déjà jouées, dans
-l'ordre d'un petit registre `Scenes` du jeu.
-
 ### 2.3 Les gestes du noyau
 
 | Geste | Où | Contrat |
 |---|---|---|
-| Découvrir | `Refuges.Verifier(etat)`, appelé dans `Reducteur.Verifier` **après** `Recit.Verifier` (il peut lire un chapitre qui vient de s'ouvrir dans le même pas) | Ajoute l'entrée `Decouvert` des aménagements dont le seuil est atteint. Rend **la même référence** si rien ne s'ouvre. Indépendant de la taille du pas (le seuil ne redescend pas). |
-| Aménager | `Reducteur.Amenager(etat, id)` | Refusé — **même référence** — si l'id est inconnu, non découvert, déjà réalisé, si le site n'est pas ouvert dans cette vie (`Cycle.PaliersOuverts <= Palier`), ou si le prix n'est pas payable. Sinon, **dans un seul `with`** : débit, `RealiseAuCycle = NombreDeRenaissances`. Aucun compteur de technique crédité (ce n'est pas du creusement), aucun effet de production. |
-| Renaître | `Renaissance.Renaitre`, modifié (section 3) | Lit `PointDeReveil` sur l'état d'avant ; l'aménagement est permanent, donc le même après. |
-| Consigner une scène (D7) | `Reducteur.ConsignerUneScene(etat, id)` | Idempotent : rend la même référence si déjà consignée. Aucun effet économique. |
+| Découvrir | `Refuges.Verifier(etat)`, appelé dans `Reducteur.Verifier` **après** `Recit.Verifier` (il lit le chapitre ouvert dans le même pas) | Ajoute l'entrée `Decouvert` des aménagements dont le seuil est atteint. Rend **la même référence** si rien ne s'ouvre. Indépendant de la taille du pas. Ne réalise jamais rien. |
+| Aménager | `Reducteur.Amenager(etat, id)` | Refusé — **même référence** — si l'id est inconnu, non découvert, déjà réalisé, si le site n'est pas ouvert dans cette vie (`Cycle.PaliersOuverts <= Palier`), ou si le prix n'est pas payable. Sinon, **dans un seul `with`** : débit du mana, `RealiseAuCycle = NombreDeRenaissances`. Aucun compteur de technique crédité, aucun effet de production, Souffle intact. |
+| Renaître | `Renaissance.RenaitreSansApprendre`, modifié (section 3) | `PaliersOuverts = PointDeReveil(état d'avant)` au lieu de `PALIERS_OUVERTS_AU_DEPART`. Rien d'autre ne change. |
+| Consigner une scène (D7) | `Reducteur.ConsignerUneScene(etat, id)` | Idempotent : même référence si déjà consignée ou id inconnu. Aucun effet économique. |
+
+Côté jeu : `Partie.Amenager(id)` et `Partie.ConsignerUneScene(id)` passent par le même chemin
+d'application que les autres gestes, qui ne publie un événement (`RefugeAmenage`) et ne sauvegarde
+que si l'état a changé.
 
 ### 2.4 « Acquis une seule fois, jamais débité deux fois »
 
-- La garde est **dans le noyau**, pas dans l'écran : un second `Amenager` sur un id réalisé rend la
-  même référence, donc aucun débit. Un double appui, une rafale, un rechargement entre l'appui et
-  la sauvegarde ne peuvent rien payer deux fois : `Partie.Amenager` passe par `Appliquer`, qui ne
-  publie un événement `RefugeAmenage` que si l'état a changé.
-- Le débit et la marque `RealiseAuCycle` sont dans la même transition : il n'existe aucun état
-  sauvegardable « payé mais non réalisé » ni « réalisé mais non payé ».
-- La renaissance ne débite rien et ne retire rien de la table : une deuxième, une dixième
-  renaissance relisent la même entrée.
+- La garde est **dans le noyau** : un second `Amenager` sur un id réalisé rend la même référence,
+  donc aucun débit. Double appui, rafale, rechargement entre l'appui et la sauvegarde ne peuvent
+  rien payer deux fois.
+- Débit et `RealiseAuCycle` sont dans la même transition : aucun état sauvegardable « payé mais non
+  réalisé » ni « réalisé mais non payé ».
+- La renaissance ne débite rien et ne retire rien de la table.
 
-### 2.5 La sauvegarde et les saves d'avant
+### 2.5 La sauvegarde et les saves d'avant (D12)
 
 - Écrite sous `permanent.amenagements` :
   `{ "refuge-sous-les-racines": { "decouvertAuCycle": 7, "realiseAuCycle": 9 } }`
-  (`realiseAuCycle` absent tant que la proposition est ouverte). `permanent.scenesJouees` : liste de
-  textes (D7).
-- **Pas de nouvelle `VERSION_SAVE`** (elle reste 2) : c'est une clé optionnelle, sur le précédent
-  de `chapitres` (2026-12-01) et `offrandes` (2026-12-02). Aucune entrée dans `MIGRATIONS`.
-- **Clé absente** (toute save antérieure) : table vide. Au premier pas, `Refuges.Verifier` découvre
-  ce que la partie a déjà mérité — un joueur déjà passé par la Fosse voit la proposition dès le
-  chargement, comme il rattrape les chapitres. **Rien n'est jamais réalisé par migration.**
+  (`realiseAuCycle` absent tant que la proposition est ouverte), et `permanent.scenesJouees` :
+  liste de textes.
+- **`VERSION_SAVE` reste 2**, aucune entrée dans `MIGRATIONS` : clés optionnelles, aucun champ
+  existant ne change de sens (noyau §8.3). Si un test montre qu'une clé optionnelle ne suffit pas
+  (aller-retour inexact, import refusé), on s'arrête et on revient vers l'auteur avant de passer en
+  v3 — c'est la condition de D12.
+- **Clé absente** (toute save antérieure) : tables vides. Au premier pas, `Refuges.Verifier`
+  découvre ce que la partie a déjà mérité (un joueur dont le chapitre est ouvert voit la
+  proposition dès le chargement). **Rien n'est jamais réalisé par migration.**
 - **Lecture défensive** : id inconnu ignoré ; entrée réalisée sans `decouvertAuCycle` lue comme
-  découverte au même cycle ; `realiseAuCycle` négatif ou non entier ignoré (proposition ouverte) ;
-  table reconstruite dans l'ordre du registre.
+  découverte au même cycle ; `realiseAuCycle` négatif ou non entier ignoré ; scène inconnue
+  ignorée ; doublons retirés ; ordre du registre quel que soit l'ordre du fichier.
 - Une vie en cours dans une vieille save garde ses `PaliersOuverts` : le refuge n'agit qu'à la
   renaissance.
-- Export/import (`IDLEPOND1:`) et copies de secours transportent la clé sans changement de format.
+- Export/import (`IDLEPOND1:`) et copies de secours transportent les clés sans changement de format.
 
 ---
 
-## 3. La renaissance avec refuge
+## 3. La renaissance avec refuge (D4, D5)
 
 ### 3.1 Ce que le code fait aujourd'hui
 
-`Renaissance.RenaitreSansApprendre` remplace tout le cycle par `CycleInitial()` (les reliques
-gardées mises à part) et met à jour le permanent. `Technique.Apprendre(…, Renaissance)` suit.
+`Renaissance.RenaitreSansApprendre` remplace le cycle par un cycle initial (`PaliersOuverts:
+PALIERS_OUVERTS_AU_DEPART`, les reliques gardées mises à part) et met à jour le permanent.
+`Technique.Apprendre(…, Renaissance)` suit.
 
-### 3.2 Le tableau exhaustif
+### 3.2 Ce qui reste, ce qui est réinitialisé
 
-« Avec refuge » ne diffère d'« aujourd'hui » que sur **une seule ligne** : `PaliersOuverts`. Tout
-le reste est une conséquence de cette ligne ou n'est pas touché.
+« Avec refuge » ne diffère d'« aujourd'hui » que sur **une seule ligne** : `PaliersOuverts`.
 
 | Élément d'état | Aujourd'hui | Avec refuge réalisé |
 |---|---|---|
 | **Cycle** | | |
-| `PaliersOuverts` (les creux ouverts) | `PALIERS_OUVERTS_AU_DEPART` (1) | **`PointDeReveil`** : 6, toute la Noue. Plus bas, tout se referme |
+| `PaliersOuverts` (les creux ouverts) | `PALIERS_OUVERTS_AU_DEPART` (1) | **`PointDeReveil`** : 6, toute la Noue ; plus bas, tout se referme |
 | `ManaCourant` | `MANA_A_LA_SORTIE_DE_L_OEUF` ; l'ancien expire vers l'ambiant | inchangé |
-| `Especes` (tribus et crans) | vide : il faut reconvaincre | inchangé — **le vairon et la loche sont à reconvaincre**, même sous le refuge |
+| `Especes` (tribus et crans) | vide : il faut reconvaincre | **inchangé — réinitialisé**, même sous le refuge |
 | `ProductionPicParSeconde`, `DureeSecondes`, `AcquisDeSejour` | 0 | inchangé |
 | `NiveauDuHeros` | `NIVEAU_DU_HEROS_AU_DEPART` | inchangé |
-| `Bonus` (bonus de lieu et techniques, payés en mana) | vide | inchangé — y compris ceux de la Noue |
-| `CreuxDemandes` (la file) | 0 | inchangé |
+| `Bonus` (bonus de lieu et techniques payés en mana) | vide | **inchangé — réinitialisé**, y compris ceux de la Noue |
+| `CreuxDemandes` | 0 | inchangé |
 | `Expedition` | annulée, ne verse rien | inchangé |
 | `Reliques` | celles que le joueur garde, dans la limite de `ReliquesGardables` | inchangé |
 | **Permanent** | | |
-| `Densites` | gain appliqué sur les creux ouverts **à la fin** de la vie | inchangé (le gain lit la vie qui s'achève) |
-| `Souffle` | + `GainDeSoufflePrevu` (pic de la vie) | inchangé — le refuge ne change pas le Souffle gagné |
+| `Densites` | gain sur les creux ouverts **à la fin** de la vie | inchangé (lit la vie qui s'achève) |
+| `Souffle` | + `GainDeSoufflePrevu` | inchangé |
 | `ContenanceMana` | `ContenanceAFixer` | inchangé |
-| `Couches` | marques des lieux atteints dans la vie | inchangé |
+| `Couches` (marques) | marques des lieux atteints dans la vie | inchangé |
 | `ProfondeurMaxAtteinte` | max conservé | inchangé |
 | `NombreDeRenaissances`, compteur Renaissance | +1 | inchangé |
-| `NoeudsTechnique`, `Succes`, `Chapitres`, `Offrandes`, `ReliquesTrouvees`, `EspecesAyantAtteintCent`, `AmeliorationsDeRenaissance` | conservés | inchangés |
-| `ManaAmbiant` | + mana courant | inchangé |
-| `Amenagements` (nouveau) | — | conservé, jamais débité de nouveau |
+| `NoeudsTechnique`, `Succes`, `Chapitres`, `Offrandes`, `ReliquesTrouvees`, `EspecesAyantAtteintCent`, `AmeliorationsDeRenaissance`, `ManaAmbiant` | conservés / mis à jour comme aujourd'hui | inchangés |
+| `Amenagements`, `ScenesJouees` (nouveaux) | — | conservés, jamais débités de nouveau |
 | **Télémétrie** | une `MesureDeCycle` de plus | inchangé |
 
-### 3.3 La règle de régression des profondeurs encore instables
+### 3.3 Les profondeurs instables
 
-- **Stable** : un creux d'index `< PointDeReveil`. Il reste ouvert à la renaissance.
-- **Instable** : tout creux d'index `>= PointDeReveil`. Il se referme comme aujourd'hui, galeries
-  et peuple compris.
-- Le refuge tient **même si la vie qui s'achève était moins profonde** que lui (le joueur a pu
-  renaître à 3 creux) : le refuge est bâti, il ne dépend pas de la dernière descente. Décision D5.
-- `PointDeReveil` est borné par `LimiteDeContenu` (jeu d'essai sur un contenu réduit).
-- Aucune « profondeur partiellement tenue » : pas de fraction, pas de décroissance, pas de
-  chance. La règle reste lisible sur une image : au-dessus de l'arche tout tient, plus bas tout se
+- **Stable** : un creux d'index `< PointDeReveil`. Il reste ouvert.
+- **Instable** : tout creux d'index `>= PointDeReveil`. Il se referme comme aujourd'hui.
+- **Réveil au refuge même si la vie a été moins profonde** (D5) : le refuge est bâti, il ne dépend
+  pas de la dernière descente.
+- `PointDeReveil` est borné par `LimiteDeContenu`.
+- Aucune profondeur « partiellement tenue » : au-dessus de l'arche tout tient, plus bas tout se
   referme.
 
 ### 3.4 Ce que la ligne change, en vrai (et pourquoi c'est petit)
 
-Avec le site au pied de la Noue (D1), la nouvelle vie commence avec six creux au lieu d'un. Les
-effets, tous mesurables au simulateur et tous modestes :
+La nouvelle vie commence avec six creux au lieu d'un. Effets attendus, tous à **mesurer** (5.3) :
 
 - les cinq creux de la Noue ne se repaient pas (le poste le moins cher de la partie) ;
-- `MultiplicateurDeProfondeur` part de `PuissanceDuMultiplicateurDePalier(5)` au lieu de 0, et
-  l'ambiant lit la densité de six creux (`Densite`, l.60) : un peu plus de mana dans les premières
-  minutes ;
+- `MultiplicateurDeProfondeur` part du creux 5 au lieu de 0, et l'ambiant lit la densité de six
+  creux : un peu plus de mana dans les premières minutes ;
 - la maîtrise de la Noue vaut 6 dès le réveil : ses bonus de lieu sont **proposés** tout de suite
-  (ils restent payés en mana et perdus à la renaissance) ;
+  (toujours payés en mana et perdus à la renaissance) ;
 - le compteur de technique « Creusement » n'est plus crédité de ces cinq creux.
 
-**Ce qui ne change pas** : la percée vers le Gour exige toujours le vairon et la loche ralliés
-(`Economie.TribusARallierPourPercer`) ; le Souffle, la densité, la contenance et les marques ne
-bougent pas. C'est voulu : la tranche démontre **le mécanisme** et le passage d'état. Le poids
-économique viendra des sites plus profonds (#76), mesurés avant d'être chiffrés.
+**Ce qui ne change pas** : la percée vers le Gour exige toujours les tribus de la Noue ralliées
+(`Economie.TribusARallierPourPercer`) ; Souffle, densité, contenance et marques ne bougent pas.
 
 ### 3.5 L'accès à la mare de départ
 
-Rien n'est à construire dans le noyau : la Noue entière est ouverte au réveil. Le jeu :
+Rien n'est à construire dans le noyau. Le jeu :
 
-- place l'alevin **au site du refuge** (bande du creux 6, à l'arche), et « Revenir au fond »
-  ramène là ;
+- place l'alevin **au refuge** (cavité du creux 6) au réveil, et « Revenir au fond » ramène là ;
 - laisse la berge et les creux 1 à 5 visitables par les gestes existants (remonter, vue
-  d'ensemble, carte — `Visite`, #28/#29/#41) ; ce trajet est celui que #77 met en scène ;
+  d'ensemble, carte — `Jeu/UI/Visite.cs`) ; ce trajet est celui que #77 met en scène ;
 - montre plus bas la roche refermée comme aujourd'hui (aucune galerie fantôme).
 
-### 3.6 Parité et simulateur
+### 3.6 Parité et simulateur (D11)
 
-- Sans aménagement réalisé, `Renaitre` doit rendre **un état sérialisé identique octet pour octet**
-  à celui d'aujourd'hui (test, section 7). `PariteTests` et `PariteHorsLigneTests` ne changent pas,
-  aucune référence n'est régénérée.
-- Le simulateur n'appelle pas `Amenager` dans cette tranche : ses courbes sont inchangées. Lui
-  apprendre à réaliser le refuge est une décision séparée (D11), à prendre avec la mesure de #76.
-
----
-
-## 4. La découverte et l'emplacement
-
-### 4.1 Le déclencheur, depuis ce qui existe
-
-Le noyau ne connaît ni les égarés (BACKEND lot 4 non fait) ni d'événement « un habitant passe ».
-Ce qui existe et ne redescend pas :
-
-| Candidat | Seuil | Pour | Contre |
-|---|---|---|---|
-| **`chapitre-un-endroit`** (recommandé) | profondeur 37 aujourd'hui | Son texte est la décision même : « il bâtira un endroit où l'être ne coûte pas la vie ». Suivre le chapitre (et non le nombre 37) garde la découverte alignée si l'auteur déplace le seuil `[P]`. | Demande `QuoiDeclencheur.Chapitre` (une valeur en queue) ou une lecture de `Recit.EstOuvert` |
-| `chapitre-la-fissure` | profondeur 31 | Arrivée des égarés, plus tôt | Le texte ne parle pas encore de bâtir ; la proposition précéderait l'intention |
-| `ProfondeurMax ≥ 37` direct | 37 | Aucun type nouveau | Se désaligne du récit si le chapitre bouge |
-| Premier égaré recueilli | — | Le plus juste au Codex | N'existe pas : dépend du lot 4 |
-
-### 4.2 L'emplacement fixe
-
-**Recommandé : au pied de la Noue, sous la souche, dans le dernier creux du lieu (index 5).** Une
-cavité latérale du dernier creux, fermée par une arche de racines, à une abscisse fixe du registre
-d'art, du côté opposé à la brèche de la percée (`Lieux.XDeLaBreche`) pour ne pas se confondre avec
-elle.
-
-Pourquoi là :
-
-- **Les racines** : #74 et #77 parlent d'une souche, de racines, d'une arche ; la Noue est le lieu
-  des « racines qui bourgeonnent » (Codex §2). Aucun autre lieu n'a de racines dans le canon.
-- **Le trajet de #77** : la troupe part de la berge et « descend vers le refuge par le passage » ;
-  c'est un trajet à l'intérieur d'un même lieu, lisible sur un seul écran en portrait.
-- **La rencontre des deux peuples de l'acte IV** : les égarés remontés de la fissure et « ceux de
-  chez lui », chassés de leur troupe à l'acte I, se rejoignent à la lisière du monde du héros.
-- **L'économie** : six creux tenus, le minimum qui montre le mécanisme sans toucher la courbe
-  (3.4).
-- **#30** : une cavité latérale est un cas concret d'extension horizontale, dans la continuité du
-  lieu.
-
-Alternatives (D1) : le premier creux du Gour, juste sous la jonction (7 creux tenus ; l'arche
-serait au seuil, ce qui la confond avec la membrane de la cassure) ; l'entrée de la Fosse, là où
-arrivent les égarés (31 creux tenus ; fidèle au GDD §6.2, mais trois lieux sautés à chaque vie,
-une refonte de la courbe, et pas de racines à cette profondeur).
-
-### 4.3 Qui habite le refuge
-
-Dans cette tranche, les **égarés sont des habitants, pas une tribu** : faune d'ambiance du refuge,
-projetée depuis `Amenagements` (découvert → un égaré passe sous la racine ; réalisé → plusieurs
-traversent l'arche), sans production, sans coût, sans fiche dans Tribus. Ils ne préjugent pas du
-lot 4 (« des espèces qui coûtent et produisent presque rien ») ni de leur nombre. D6.
+- Sans aménagement réalisé, `Renaitre` rend **un état sérialisé identique octet pour octet** à
+  celui d'aujourd'hui (test). `PariteTests` et `PariteHorsLigneTests` ne changent pas ; aucune
+  référence (`parties.json`, `donnees.json`) n'est régénérée.
+- Le simulateur **n'intègre pas** le refuge aux parties de référence dans cette tranche : la
+  politique par défaut ne l'aménage jamais. Seule la mesure de prix (5.3) l'active, à la demande.
 
 ---
 
-## 5. L'articulation avec le Souffle
+## 4. La découverte, la proposition et l'emplacement
+
+### 4.1 Le déclencheur (D2)
+
+L'ouverture de `chapitre-un-endroit` (acte IV ; « il bâtira un endroit où l'être ne coûte pas la
+vie »). Lue par `QuoiDeclencheur.Chapitre` (2.1). Conséquences : rien avant ce chapitre ; la
+découverte arrive dans le même pas que lui ; un joueur qui charge une save où le chapitre est déjà
+ouvert voit la proposition au premier pas.
+
+### 4.2 La proposition par les égarés (D13, D6)
+
+Le noyau ne connaît pas les égarés (BACKEND lot 4 non fait) : dans cette tranche, ils sont une
+**projection du jeu** depuis `Amenagements` — faune d'ambiance du refuge, sans production, sans
+coût, sans fiche dans Tribus. Ils ne préjugent pas du lot 4.
+
+| État | Ce que font les égarés (PROVISOIRE, la DA valide) |
+|---|---|
+| découvert, non réalisé | un, puis deux égarés vont et viennent sous l'arche affaissée, s'arrêtent devant la racine fendue, y reviennent : **le geste est la proposition** |
+| réalisé | plusieurs égarés traversent l'arche tenue et s'installent dans la cavité aménagée |
+| vies suivantes | ils sont là au réveil, chaque fois ; leur nombre et les détails de la cavité ne dépendent que de l'état permanent (par exemple des renaissances depuis la réalisation, borné) — jamais des tribus ou des bonus de la vie |
+
+Aucun mot n'est prononcé : la voix n'a pas de dialogue avant l'acte VIII (Codex §4). La fiche de
+la proposition est écrite par le narrateur.
+
+### 4.3 L'emplacement fixe (D1)
+
+**Le dernier creux de la Noue (index 5), dans une cavité latérale sous les racines**, fermée par
+une arche, à une abscisse fixe du registre d'art, du côté opposé à la brèche de la percée
+(`Lieux.XDeLaBreche`) pour ne pas se confondre avec elle. Raisons : la Noue est le lieu des
+racines (Codex §2) ; le trajet de #77 reste à l'intérieur d'un même lieu ; les égarés et « ceux
+de chez lui » se rejoignent à la lisière du monde du héros ; six creux tenus montrent le mécanisme
+sans toucher la courbe. L'intégration au relief élargi est traitée en 6.6 (#30).
+
+---
+
+## 5. Le prix et le Souffle
 
 ### 5.1 Aujourd'hui
 
-Le Souffle n'achète que des **améliorations de renaissance** (production, séjour, toucher,
-reliques). La règle dure du Codex §2 : « le Souffle n'achète jamais de creusement. Il ouvre une
-catégorie d'actions séparée — ce qui reste quand tout le reste a régressé. » Le GDD (Annexe B) a
-**supprimé** « le refuge comme bâti permanent à achats en Foi », parce que la persistance passait
-par le savoir, la densité et le plafond.
+Le Souffle n'achète que des améliorations de renaissance. Le GDD (Annexe B) avait **supprimé** « le
+refuge comme bâti permanent à achats en Foi ». Le refuge ne le rétablit pas : ce n'est pas un arbre
+d'achats, c'est une liste finie de lieux écrits, et la population de la vie régresse toujours.
+(GDD amendé le 2026-12-09.)
 
-### 5.2 Le premier refuge : pas de Souffle
+### 5.2 Le premier refuge : mana, une fois (D3)
 
-- Le premier refuge est **un jalon du récit** (#73) : il ne se paie pas en Souffle. Le ticket
-  réserve le Souffle à « certains relais ultérieurs ».
-- Il ne réintroduit pas ce que l'Annexe B a supprimé : ce n'est pas un arbre d'achats, c'est une
-  liste finie de lieux écrits ; la **population** régresse toujours (tribus et crans), seule une
-  portion de roche fixée par le récit tient.
-- Sa monnaie recommandée est **le mana**, ancré sur le coût d'un creux comme les bonus de lieu
-  (`PalierDePrix`), valeur `[P]` fixée après essai (D3). Un précédent existe pour un débit au mana
-  au résultat permanent : l'offrande (`Offrandes`, compte permanent). Le prix ne baisse par aucune
-  technique ni aucun succès (une seule transaction, pas un poste de coût récurrent).
+- Monnaie : **le mana**, débité **une seule fois**. Précédent d'un débit en mana au résultat
+  permanent : l'offrande (`Offrandes`).
+- Prix : `Facteur × Economie.CoutBaseDuPalier(PalierDAncrage)`, **fixe** (il ne suit pas la
+  profondeur de la vie courante), sans aucune réduction (technique, succès, bonus).
+- Valeur **provisoire** pour le développement, à remplacer par la mesure : ancrage sur le creux
+  qui ouvre le chapitre, `PalierDAncrage = 37`, `Facteur = 1` — « autant que le dernier creux
+  creusé pour arriver là ». Constante unique `[P]` dans `Constantes.cs`, commentée « provisoire,
+  mesure 2026-12-xx ».
+- **Aucune validation sans mesure documentée** (décisions de l'auteur, §5 « Ordre ») : la valeur
+  définitive est fixée après la mesure 5.3 et consignée dans `docs/RESULTATS.md`.
 
-### 5.3 Pour #76 : « stabiliser » n'est pas « creuser »
+### 5.3 Comment mesurer le prix
 
-Ce que la règle dure doit dire pour que #76 soit possible sans la trahir (proposition, section 8) :
+Avec les outils existants, sans toucher aux parties de référence :
 
-- **Creuser** ouvre de la roche ; il se paie en mana, à chaque vie, et régresse.
-- **Stabiliser** fait tenir un lieu **déjà ouvert**, à un emplacement **fixé par le récit**, pour
-  toutes les vies suivantes. Il n'ouvre rien, ne baisse aucun coût de creux, ne monte aucune
-  production. C'est littéralement « ce qui reste quand tout le reste a régressé ».
-- Le Souffle peut payer une stabilisation, **jamais un creux**. Le prix d'une stabilisation se
-  fixe sur le trajet qu'elle épargne, mesuré sur une vraie partie arrivée à cette frontière (#58),
-  et se compare à ce que la même quantité de Souffle achète en améliorations : un relais ne doit pas
-  devenir le seul achat raisonnable.
-- Le modèle de la section 2 sert tel quel : `PrixDAmenagement` porte la monnaie, `CreuxTenus` le
-  point de réveil, `PointDeReveil` prend le plus profond.
+1. **Un réglage de politique, éteint par défaut.** Ajouter à `Simulateur.Politique` un champ
+   `double PartDuManaPourAmenager = 0`, sur le modèle de `PartDuManaPourUnBonus` et
+   `PartirEnExpedition` : 0 est la politique historique (le simulateur n'aménage jamais), et c'est
+   ce que la parité fige (D11). Au-dessus, à chaque relevé, le simulateur appelle
+   `Reducteur.Amenager` dès que le prix est payable et ne dépasse pas cette part du mana courant.
+   Un test vérifie que la politique par défaut ne change aucune référence.
+2. **Une mesure à la demande**, `Tests/MesureDuRefugeTests.cs`, `[Explicit("mesure, à la
+   demande")]`, sur le modèle de `MesureDesBonusTests` : `Simulateur.Simuler(cycles, politique,
+   graine, observer)` sur la graine de référence et assez de cycles pour couvrir la découverte
+   (vie d'index 5-6 dans la référence, inventaire §2.2) et au moins trois vies après. Elle écrit
+   son tableau dans `Logs/mesures/refuge.md`.
+3. **Ce qu'elle mesure**, pour chaque candidat `Facteur ∈ {0,1 ; 0,5 ; 1 ; 2 ; 5}` (ancrage 37),
+   et pour la partie sans refuge :
+   - au moment de la découverte : mana courant, production par seconde, coût du prochain creux ;
+   - le **délai de paiement** : secondes de jeu entre la découverte et la réalisation, et la part
+     de la vie que ce délai représente ; dans quelle vie le refuge est réalisé ;
+   - l'**éviction** : de combien la réalisation retarde le creux suivant de la même vie ;
+   - l'**effet sur les vies suivantes**, comparé à la partie sans refuge : durée de vie, profondeur
+     de fin de vie, temps pour revenir au Gour, pic de production, Souffle gagné.
+4. **Critères proposés à l'auteur** (à confirmer avec la mesure) : le refuge se paie dans la vie de
+   la découverte ou la suivante, sans bloquer plus de ~10 % d'une vie ; l'éviction ne dépasse pas
+   le temps d'un creux ; l'effet sur les vies suivantes reste petit (de l'ordre de quelques % de
+   durée de vie), conformément à 3.4. Le facteur retenu est le plus élevé qui respecte ces trois
+   critères.
+5. **Confirmation en vraie partie** (#58) : le relevé de télémétrie (`outils/lire_releve.py`) donne
+   le mana et le temps réels à l'ouverture d'« Un endroit » ; à comparer avec la mesure avant de
+   publier.
 
-Aucun seuil ni prix n'est fixé ici.
+### 5.4 Le Souffle (D10)
+
+- Le premier refuge ne se paie **pas** en Souffle.
+- **Plus tard**, le Souffle pourra **stabiliser certains territoires** — faire tenir un lieu déjà
+  ouvert, à un emplacement fixé par le récit — **jamais creuser directement** : il n'ouvre pas de
+  roche et ne baisse aucun coût de creux. C'est inscrit au Codex (§2, règle dure, précisée le
+  2026-12-09).
+- La première stabilisation (la halte des eaux salées, #76), son geste, son prix et son
+  emplacement font l'objet d'un **arbitrage séparé**. Le modèle de la section 2 la recevra sans
+  refonte (`PrixDAmenagement.Monnaie`, `CreuxTenus`, `PointDeReveil` prend le plus profond).
 
 ---
 
 ## 6. Ce que l'écran montre
 
-Intentions seulement ; la DA valide les dessins.
+Intentions ; la DA valide les dessins. Tous les textes sont **PROVISOIRES** (D14), dans
+`Textes.cs`, et passent le test de lexique.
 
-### 6.1 L'arche, deux états reconnaissables (#74)
+### 6.1 L'arche et la cavité (#74)
 
-| État d'état | Ce qu'on voit | Ce qu'on peut faire |
+| État | Ce qu'on voit | Ce qu'on peut faire |
 |---|---|---|
-| non découvert | la souche et ses racines, comme aujourd'hui : **aucun indice** (pas de repère de prochaine découverte, #71) | rien |
-| **avant** — découvert | la même silhouette d'arche, une racine fendue retombée dans le courant, l'ouverture affaissée ; un égaré passe dessous | toucher l'arche ouvre la proposition |
-| **après** — réalisé | la même arche, tenue par des racines entrelacées ; les égarés la traversent ; une lueur de Sève en éclair à la réalisation seulement (« une tribu brille en éclair, jamais en continu ») | toucher l'arche rappelle ce qu'elle tient (aucun bouton) |
+| non découvert | la cavité sous les racines, comme le reste du relief : **aucun indice** (pas de repère de prochaine découverte, #71) | rien |
+| **avant** — découvert | la même silhouette d'arche, une racine fendue retombée dans le courant, l'ouverture affaissée ; les égarés y font leurs gestes (4.2) | toucher l'arche ouvre la proposition |
+| **après** — réalisé | la même arche tenue par des racines entrelacées ; la cavité aménagée et habitée ; une lueur de Sève **en éclair** à la réalisation seulement | toucher l'arche rappelle ce qu'elle tient (aucun bouton) |
 
-La **silhouette** de l'arche est la même dans les deux états, pour que #78 puisse la graver et que
-le joueur la reconnaisse. La différence se lit **sur une image fixe** : forme de l'ouverture, et
-présence ou non d'habitants qui la traversent.
+La silhouette de l'arche est la même dans les deux états ; la différence se lit sur une image
+fixe (forme de l'ouverture, présence d'habitants). Après une renaissance, l'état « après » est
+intact : c'est la preuve visible de la civilisation durable.
 
-### 6.2 La proposition, dans le contexte du lieu
+### 6.2 La proposition
 
 - Une fiche courte, ouverte depuis l'arche ou depuis la fiche de la Noue (Explorer) : ce que les
-  habitants montrent (une phrase de narrateur, PROVISOIRE), **l'effet en clair** (« À ta prochaine
-  renaissance, tu te réveilleras ici, et la Noue restera ouverte au-dessus de toi. Plus bas, tout
-  se refermera. »), le prix réel, un bouton **Aménager** et sa raison d'indisponibilité.
-- **Pas** de badge permanent, de compteur, de projection avant/après sur la mare, ni de nouvelle
-  entrée de dock. Le bouton « Creuser plus bas » et son coût ne changent pas (#71).
+  égarés montrent (une phrase de narrateur), **l'effet en clair** (« À chaque renaissance, tu te
+  réveilleras ici, et la Noue restera ouverte au-dessus de toi. Plus bas, tout se refermera. Les
+  tribus, elles, seront à reconvaincre. »), le prix réel, un bouton **Aménager** et sa raison
+  d'indisponibilité.
+- **Pas** de badge permanent, de compteur, de projection sur la mare, ni d'entrée de dock. Le
+  bouton « Creuser plus bas » et son coût ne changent pas (#71).
 - Une annonce à la découverte, une à la réalisation ; intégrées au bilan d'absence sans doublon.
 
-### 6.3 L'œuf et le renouveau
+### 6.3 Le chapitre supplémentaire (D8)
 
-- Page de préparation (#58) : dans les acquis, une ligne seulement si le refuge est réalisé
-  (« Le refuge tient : tu te réveilleras sous les racines. ») ; dans les pertes, « Plus bas que le
-  refuge, tout se referme. » À la toute première renaissance après réalisation, la ligne est mise
-  en avant une fois.
-- Renouveau (#44) : l'œuf est placé sous l'arche ; l'éclosion de l'alevin se fait dans le refuge
-  habité. Même transaction unique du noyau, animation consécutive et passable.
+Un chapitre en queue de `Chapitres.Tous`, acte 4 — id `chapitre-l-arche-tient`, titre PROVISOIRE
+« L'arche tient » —, déclenché par un `QuoiDeclencheur.AmenagementsRealises` (seuil 1, ajouté en
+queue après `Chapitre`). Il s'ouvre à la fin du pas qui suit la réalisation, une fois, et
+s'annonce par l'annonce de chapitre existante (`Partie.ANNONCE_DE_CHAPITRE`). Ses textes ne nomment
+ni les Carapaces ni aucun peuple de l'eau.
 
-### 6.4 Le premier retour à La Noue (#77)
+### 6.4 L'œuf et le renouveau
+
+- Page de préparation (#58) : dans les acquis, une ligne si le refuge est réalisé (« Le refuge
+  tient : tu te réveilleras sous les racines. ») ; dans les pertes, « Plus bas que le refuge, tout
+  se referme. Les tribus seront à reconvaincre. » À la première renaissance après réalisation, la
+  ligne est mise en avant une fois.
+- Renouveau (#44) : l'œuf est sous l'arche ; l'éclosion de l'alevin se fait dans le refuge habité.
+  Animation consécutive et passable.
+
+### 6.5 Le premier retour à La Noue (#77)
 
 - **Éligible** : refuge réalisé, au moins une renaissance depuis (`NombreDeRenaissances >
-  RealiseAuCycle`), scène non consignée.
+  RealiseAuCycle`), scène absente de `ScenesJouees`.
 - **Déclenché** par un retour **volontaire** : la caméra amenée par le joueur (remonter, carte, vue
-  d'ensemble) sur la berge, pas le suivi automatique de l'alevin.
+  d'ensemble) sur la berge — pas le suivi automatique de l'alevin.
 - **Joué** : le premier vairon près de la berge, la troupe s'engage sous les racines et descend
-  vers l'arche, puis disparaît dans le refuge. Aucun verrou d'entrée ; quitter la berge l'interrompt
-  sans la rejouer. Consignée dès qu'elle commence (D7).
+  vers l'arche, puis disparaît dans le refuge. Aucun verrou ; quitter la berge l'interrompt sans la
+  rejouer. **Consignée dès qu'elle commence** (`ConsignerUneScene`, D7).
 - **Ensuite** : le trajet berge → arche rejoint les nages ordinaires des vairons (rare, aléa visuel
   semé, sans effet).
-- Sur l'écran, la troupe s'appelle **le Chœur** ou « les vairons », jamais « le banc » (section 8).
+- À l'écran, on dit « les vairons » ou le nom de la tribu, pas « le banc ».
+- Mouvement réduit : arche et égarés posés, état lisible par la disposition ; la scène devient une
+  composition fixe — les vairons alignés de la berge vers l'arche — le temps d'un regard. Portrait :
+  l'arche entre dans le cadrage « lieu » du dernier creux ; le trajet tient dans la vue d'ensemble.
 
-### 6.5 Mouvement réduit et portrait
+### 6.6 Coordination avec l'élargissement de la Noue (#30)
 
-- Mouvement réduit : arche et égarés **posés** (pas de traversée animée), l'état se lit par la
-  disposition ; la scène de #77 devient une composition fixe — les vairons alignés de la berge vers
-  l'arche — le temps d'un regard, puis l'état ordinaire.
-- Portrait : l'arche entre dans le cadrage « lieu » du dernier creux sans pan obligatoire ; le
-  trajet de #77 tient dans la vue d'ensemble.
+L'auteur fait passer l'élargissement de la Noue (#30, décor de 576 à 756 px, trois états visuels
+naturel / développé / épanoui, caméra « de près / le lieu / ensemble ») **avant** le refuge. La
+cavité du refuge s'y intègre ainsi :
+
+- **Elle fait partie du relief élargi**, dessinée avec lui, au dernier creux, du côté opposé à la
+  brèche : **aucune couture**, aucune pièce rapportée, **aucun système de construction
+  supplémentaire**. Son abscisse est une donnée du `RegistreDArt` dans le repère du décor élargi.
+- **#30 réserve la cavité** dès son premier lot (relief creusé sous les racines, vide et sans
+  indice tant que le refuge n'est pas découvert), pour que #74 n'ait qu'à poser les deux états de
+  l'arche et les égarés.
+- **Deux couches qui ne se mélangent pas** : les états naturel / développé / épanoui de #30
+  suivent les améliorations locales de la vie (ils régressent à la renaissance) ; l'état de
+  l'arche et de la cavité suit **seulement** `Amenagements` (il reste). Une Noue revenue à
+  « naturel » montre un refuge toujours bâti et habité.
+- **Caméra** : le cadrage « le lieu » permet d'atteindre la cavité par le déplacement latéral
+  borné de #30 ; « ensemble » la montre avec toute la Noue. Les repères restent les mêmes après
+  chaque agrandissement : la cavité ne bouge pas quand le décor s'élargit.
 
 ---
 
-## 7. Les tests à écrire
+## 7. Critères d'acceptation et tests
 
-### 7.1 Noyau (EditMode)
+### 7.1 Critères d'acceptation de la tranche
 
-- **`AmenagementsTests` — registre** : ids uniques et stables ; `Lieu`/`Palier` cohérents
-  (`Assises.DuPalier(Palier).Id == Lieu`) ; `CreuxTenus ∈ {0, Palier + 1}` ; déclencheur parmi ceux
-  qui ne redescendent pas ; aucun effet de production (aucun `TermeDeFormule` de production n'est
-  touché — `CanonTests`).
-- **Découverte** : rien avant le chapitre ; découverte dans le pas où il s'ouvre, avec
-  `DecouvertAuCycle` juste ; même résultat en un pas de 8 h ou en 480 pas de 60 s ; `Verifier` rend
-  la même référence quand rien ne s'ouvre ; jamais de réalisation implicite.
+1. Sans refuge réalisé, aucune partie ne change : parité octet pour octet, aucune référence
+   régénérée, simulateur par défaut inchangé.
+2. À l'ouverture d'« Un endroit », la proposition devient connue ; les égarés la montrent par leurs
+   gestes au dernier creux de la Noue ; rien ne la révèle avant.
+3. Aménager débite le mana **une seule fois**, quel que soit le nombre d'appuis ou de
+   rechargements ; le refuge est réalisé pour toujours.
+4. À chaque renaissance suivante : réveil au refuge, Noue ouverte, plus bas refermé, tribus, crans
+   et bonus réinitialisés, Souffle/densité/contenance/marques identiques à une renaissance sans
+   refuge.
+5. Le refuge reste visuellement bâti et habité après chaque renaissance, indépendamment des achats
+   de la vie.
+6. Le premier retour à La Noue se joue une seule fois, et pas de nouveau après rechargement,
+   export ou import.
+7. Un chapitre supplémentaire s'ouvre à la réalisation.
+8. Les saves antérieures se chargent sans migration ; `VERSION_SAVE` reste 2.
+9. Aucune mention des Carapaces ni d'un peuple de l'eau ; aucun mot mort ni interdit à l'écran.
+10. Le prix provisoire est remplacé par une valeur mesurée (5.3) et consignée dans
+    `docs/RESULTATS.md` **avant** publication.
+
+### 7.2 Noyau (EditMode)
+
+- **`AmenagementsTests` — registre** : ids uniques et stables ; `Assises.DuPalier(Palier).Id ==
+  Lieu` ; `CreuxTenus == Palier + 1` ; déclencheur parmi ceux qui ne redescendent pas ; aucun
+  effet de production (`CanonTests`) ; aucun succès n'utilise `Chapitre` ni `AmenagementsRealises`.
+- **Découverte** : rien avant le chapitre ; découverte dans le pas où il s'ouvre, `DecouvertAuCycle`
+  juste ; même résultat en un pas de 8 h ou en 480 pas de 60 s ; même référence quand rien ne
+  s'ouvre ; jamais de réalisation implicite.
 - **Aménager** : refus (même référence) si inconnu, non découvert, site fermé dans cette vie, prix
   non payable, déjà réalisé ; succès : débit exact, `RealiseAuCycle` juste, Souffle et compteurs de
-  technique intacts ; deux appels successifs → un seul débit.
-- **Renaître sans refuge** : chaîne sérialisée identique à celle d'avant le changement (garde de
-  parité).
+  technique intacts ; deux appels successifs → un seul débit ; prix insensible aux techniques,
+  succès et bonus.
+- **Renaître sans refuge** : chaîne sérialisée identique à celle d'avant le changement.
 - **Renaître avec refuge** : une assertion par ligne du tableau 3.2 ; `PaliersOuverts == 6` ;
-  Souffle gagné, densités, contenance et couches **égaux** à ceux d'une renaissance sans refuge à
-  partir du même état ; expédition annulée sans versement ; reliques gardées selon la règle actuelle.
+  Souffle, densités, contenance, couches égaux à ceux d'une renaissance sans refuge depuis le même
+  état ; expédition annulée sans versement ; reliques selon la règle actuelle.
 - **Deuxième renaissance** : toujours 6, aucune entrée modifiée, aucun débit.
 - **Vie moins profonde que le refuge** (renaître à 3 creux) → réveil à 6 (D5).
 - **`LimiteDeContenu`** inférieure au point de réveil → bornée.
-- **Persistance** : aller-retour exact ; save sans la clé → table vide puis découverte au premier
-  pas si le chapitre est ouvert ; id inconnu ignoré ; entrée réalisée sans date de découverte
-  normalisée ; ordre du registre quel que soit l'ordre du fichier ; `DeterminismeTests` étendus.
-- **Récit** (si D8) : le chapitre s'ouvre à la réalisation, une fois, dans l'ordre du registre.
-- **Lexique** : les nouveaux textes ne contiennent aucun mot mort ni interdit à l'écran (`palier`,
-  `assise`, `couche`, `zone`, `étage`, `banc`…).
-- **Scènes** (D7) : `ConsignerUneScene` idempotent ; aller-retour de save.
+- **Persistance** : aller-retour exact ; save sans les clés → tables vides puis découverte au
+  premier pas si le chapitre est ouvert ; id inconnu ignoré ; entrée réalisée sans date de
+  découverte normalisée ; ordre du registre ; `ScenesJouees` sans doublon ; export/import ;
+  `DeterminismeTests` étendus.
+- **Récit** (D8) : le chapitre s'ouvre au pas qui suit la réalisation, une fois, dans l'ordre du
+  registre ; `RecitTests` étendus.
+- **Lexique** (D9, D14) : les nouveaux textes ne contiennent aucun mot mort ni interdit à l'écran
+  (`palier`, `assise`, `couche`, `zone`, `étage`, `population`…), ni « relais », ni le nom d'un
+  peuple de l'eau.
+- **Scènes** (D7) : `ConsignerUneScene` idempotent, id inconnu refusé ; aller-retour de save.
+- **Simulateur** (D11) : la politique par défaut n'aménage jamais ; `PariteTests` inchangés.
 
-### 7.2 Projections du jeu (EditMode)
+### 7.3 Projections du jeu (EditMode)
 
-- État de l'arche (`ordinaire` / `cede` / `tenue`) en fonction de l'état ; nombre d'égarés posés.
-- Éligibilité de la scène #77 : avant fondation, après fondation sans renaissance, après
+- État de l'arche (`ordinaire` / `cede` / `tenue`) et égarés posés en fonction de l'état
+  permanent seul (même résultat quels que soient les bonus et tribus de la vie).
+- Éligibilité de la scène #77 : avant réalisation, après réalisation sans renaissance, après
   renaissance, déjà consignée.
 - Lignes de la page de l'œuf : absentes sans refuge, présentes avec.
 - Position de réveil de l'alevin et cible de « Revenir au fond ».
+- Abscisse de la cavité dans les bornes du décor élargi de #30, distincte de la brèche.
 
-### 7.3 Jeu (PlayMode)
+### 7.4 Jeu (PlayMode)
 
-- **`RefugeJouableTests`** : save fixture au-delà de la Fosse → annonce, arche « avant » en
+- **`RefugeJouableTests`** : save fixture au-delà d'« Un endroit » → annonce, arche « avant » en
   visitant le bas de la Noue ; toucher → fiche → Aménager (double appui) → un seul débit, arche
-  « après » ; rechargement → toujours réalisée, solde inchangé ; renaître → réveil dans le refuge,
-  berge visitable, creux plus bas fermés ; deuxième renaissance → idem.
+  « après », chapitre écrit ; rechargement → réalisé, solde inchangé ; renaître → réveil au refuge,
+  berge visitable, creux plus bas fermés, refuge habité ; deuxième renaissance → idem.
 - **Save antérieure** (fixture versionnée d'avant le changement) : se charge, proposition
   découverte, rien de réalisé.
-- **Premier retour** : avant fondation → aucune scène ; après réveil, remonter à la berge → la scène
-  se joue une fois ; rechargement → pas rejouée ; deuxième visite → nage ordinaire.
+- **Premier retour** : avant réalisation → aucune scène ; après réveil, remonter à la berge → la
+  scène se joue une fois ; rechargement → pas rejouée ; deuxième visite → nage ordinaire.
 - **Mouvement réduit** et **portrait** : captures de contrôle des deux états de l'arche et de la
   composition fixe de #77 (`CapturesDeControle`).
 
 ---
 
-## 8. Ce qu'il faudrait changer au Codex et au GDD (propositions, non appliquées)
+## 8. Le canon, aligné avant l'implémentation
 
-### 8.1 Codex
+Appliqué le 2026-12-09 dans cette même PR :
 
-**§2, « Les deux énergies », règle dure** — remplacer le paragraphe par :
-
-> **Règle dure, qui ne se négocie pas** : le Souffle n'achète jamais de creusement. Il n'ouvre pas
-> de roche et ne rend aucun creux moins cher. Il ouvre une catégorie d'actions séparée — ce qui
-> reste quand tout le reste a régressé : ce qu'il est (les améliorations de renaissance), et, à des
-> endroits que le récit a fixés, **ce qui tient**.
-
-(La seconde moitié n'est à écrire qu'avec la décision de #76 ; pour cette tranche, la première
-phrase suffit et rien ne change.)
-
-**§4, acte III** — après « *Tout ce qu'il a bâti régresse.* », ajouter :
-
-> Pour l'instant.
-
-**§4, acte IV** — après « Personne n'occupait cette place. **C'est de là que lui vient sa
-légitimité — pas de sa puissance.** », ajouter :
-
-> Le refuge est la première chose qu'il bâtit et qui ne régresse pas. Sous les racines, au pied de
-> la Noue, une arche que les égarés traversaient a cédé ; il la fait tenir. À la renaissance
-> suivante, les galeries se referment comme toujours, plus bas — mais pas celles que l'arche tient,
-> et c'est là qu'il se réveille. *La roche ne se souvient pas des galeries. Les racines, si.*
-
-**§5, nouvelle table « Les aménagements »** (après « L'arbre de technique ») :
-
-| Fiction | Écran | Code |
-|---|---|---|
-| Un lieu que le récit a écrit, proposé par un peuple, réalisé par le héros quand il le choisit | **un aménagement** | `Amenagement`, `Amenagements` |
-| Le réaliser | **Aménager** | `Amenager()` |
-| Le premier, sous les racines | **le refuge** | `refuge-sous-les-racines` |
-| Où il se réveille, en dessous duquel tout se referme | **jamais nommé** — « sous les racines », « le refuge » | `PointDeReveil` |
-| Les creux que l'aménagement tient | **jamais nommé** | `CreuxTenus` |
-
-> Un aménagement ne monte jamais la production et ne baisse aucun coût. Il est acquis une fois, ne
-> se perd pas et ne se rachète pas. Le premier se paie en mana ; aucun ne se paie en Souffle tant
-> que la règle dure n'a pas été amendée.
-
-**§5, « Les cinq achats »** — ajouter une sixième ligne, ou une phrase sous la table : « Aménager,
-payé une fois en mana, ne se perd pas : c'est la seule exception, et elle tient au récit. »
-
-**§5, mots morts** — préciser l'entrée existante : « `banc` (comme champ d'état, et à l'écran pour
-une tribu : on dit la troupe, ou son nom) ».
-
-**§5 ou §4 — collision à lever avant #76** : « **le relais** » désigne déjà l'événement de l'acte
-VIII (`chapitre-le-relais`, `OFFRANDES_POUR_LE_RELAIS`). Le lieu de #76 doit porter un autre mot à
-l'écran et dans le code (proposition : **la halte**, `halte-des-eaux-salees`).
-
-**Journal** : « v1.7 — 2026-12-xx. L'acte IV gagne le refuge, première chose bâtie qui tient
-pendant une renaissance. Nouvelle table des aménagements. La règle dure du Souffle est précisée
-(n'ouvre pas de roche). Aucun identifiant existant ni aucune sauvegarde ne change ; une clé
-optionnelle s'ajoute. »
-
-### 8.2 GDD
-
-**§1.3, pilier « Ce qu'il est persiste, ce qu'il a bâti régresse »** — ajouter à la conséquence
-mécanique : « Exception unique et écrite : les aménagements du récit (Codex §5) tiennent la roche
-qu'ils occupent, jamais la population. »
-
-**§4.1 et §6.4, le puits « Aménager »** — le mot nomme aujourd'hui un puits de redescente jamais
-construit (et dépassé par le noyau v1.0, PRESEANCE). Proposition : le renommer **« Rendre
-habitable »** dans le GDD, et noter : « Le verbe *Aménager* appartient désormais aux aménagements
-permanents du récit (Codex §5). »
-
-**§11.1** — remplacer « Ce qui régresse : la roche et la population. Rien d'autre. » par :
-
-> Ce qui régresse : la roche et la population. Rien d'autre — sauf la roche qu'un aménagement du
-> récit tient, et elle seule. La population, elle, régresse toujours : sous le refuge aussi, il
-> faut reconvaincre.
-
-**Annexe B, ligne « Le refuge comme bâti permanent à achats en Foi — Supprimé »** — ajouter au
-motif : « Rouvert sous une autre forme le 2026-12-xx (#73) : non un arbre d'achats, mais une liste
-finie de lieux écrits ; le premier payé en mana ; la population n'y persiste pas ; le Souffle ne
-paie qu'une stabilisation, jamais un creux, sous réserve de #76. »
-
-**§7.4, les égarés** — ajouter : « Avant le lot 4, ils paraissent comme habitants du refuge, sans
-production ni coût. »
-
-**Annexe D** — ouvrir une question : « P30 — Prix et seuils des aménagements, et part du Souffle
-dans les stabilisations (#73, #76). À fixer après essai sur une vraie partie (#58). »
-
-**Journal** : « v2.5 — Le refuge permanent (#73) : exception écrite à la régression de la roche ;
-le verbe Aménager change de sens. »
+| Document | Changement |
+|---|---|
+| `docs/CODEX.md` v1.7 | §2 règle dure du Souffle précisée (n'ouvre pas de roche ; plus tard stabiliser, jamais creuser — D10) ; acte III « Pour l'instant » ; acte IV « Le refuge » (exception volontaire, civilisation durable, réveil au refuge, il faut reconvaincre, Carapaces à l'acte VIII) ; §5 « Les aménagements » (aménager, aménagement, refuge, halte ; quatre couches ; futurs sites en arbitrage séparé) ; phrase sous « Les cinq achats » ; journal. Et, hors refuge : §2 « Les marques du héros nommées » et la ligne du lexique Héros (#20). |
+| `docs/GDD.md` | Amendement du 2026-12-09 au journal ; §1.3 pilier (exception) ; §4.1 et glossaire : sens ancien d'« Aménager » signalé ; §7.4 égarés habitants d'ambiance qui proposent ; §11.1 (sauf la roche qu'un aménagement tient) ; Annexe B (refuge rouvert sous une autre forme) ; Annexe D, **P30** (prix du refuge, part du Souffle). |
+| `docs/idlepond-noyau-v1_0.md` | §3.1 « Reset complet » amendé : le point de réveil, rien d'autre ne change, clés optionnelles. |
+| `docs/etudes/2026-12-09-inventaire-amenagements-du-royaume.md` | Arbitrages du 2026-12-09 en tête ; incohérences 1 à 4 et 11 et questions 1, 4, 5 annotées. |
 
 ---
 
-## 9. Décisions de l'auteur
+## 9. Décisions de l'auteur (2026-12-09)
 
-| # | Question | Recommandation | Alternatives |
-|---|---|---|---|
-| **D1** | Où est le refuge ? | **Au pied de la Noue**, cavité latérale du dernier creux, sous la souche ; 6 creux tenus | Premier creux du Gour (7 tenus ; l'arche se confond avec la membrane de la cassure) · Entrée de la Fosse (31 tenus ; fidèle au GDD §6.2, refonte de la courbe, pas de racines) |
-| **D2** | Qu'est-ce qui révèle la proposition ? | **L'ouverture de `chapitre-un-endroit`**, lue par un `QuoiDeclencheur.Chapitre` en queue | `chapitre-la-fissure` (plus tôt) · `ProfondeurMax ≥ 37` en dur · attendre les égarés du lot 4 |
-| **D3** | Combien, et en quoi ? | **Mana, une fois**, ancré sur le coût d'un creux comme un bonus de lieu ; valeur `[P]` après essai | Gratuit (pur jalon de récit ; mais alors « jamais débité deux fois » n'a plus d'objet) · Souffle (contredit #73 et la règle dure actuelle) · « la mare pleine » (empiète sur le geste de l'acte VII, *Donner*) |
-| **D4** | Que tient le refuge ? | **Seulement la roche** au-dessus de lui ; tribus, crans, bonus de lieu régressent | Garder aussi les tribus de la Noue (contredit « il faudra reconvaincre ») · garder les bonus de la Noue (mana devenu permanent) |
-| **D5** | Réveil au refuge même si la dernière vie a été moins profonde ? | **Oui** : le refuge est bâti, il ne dépend pas de la descente | Réveil à `min(PointDeReveil, PaliersOuverts de la vie)` (plus « physique », moins lisible) |
-| **D6** | Les égarés dans cette tranche | **Habitants d'ambiance**, sans production ni fiche | Attendre le lot 4 et livrer le refuge vide (perd « habité ») · en faire une tribu tout de suite (hors périmètre) |
-| **D7** | Où consigner la scène de #77 ? | **Dans l'état permanent** (`ScenesJouees`), par un geste idempotent du noyau : la save, l'export et les secours ne transportent que `EtatJeu` | Un fichier ou une clé propre au jeu (se désynchronise à l'import/export) · ne rien consigner (rejouée au rechargement, contraire à #77) |
-| **D8** | Un chapitre de récit à la réalisation ? | **Oui, un** (acte IV, en queue : « L'arche tient », PROVISOIRE), déclenché par un `QuoiDeclencheur.AmenagementsRealises` | Aucun (l'annonce suffit) · deux (réalisation, puis premier réveil) |
-| **D9** | Les mots | **Aménager** (verbe), **un aménagement**, **le refuge** ; « la troupe » ou « le Chœur » au lieu de « banc » ; **la halte** au lieu de « relais » pour #76 | Un verbe propre à l'arche (« Faire tenir l'arche ») · garder « relais » en distinguant par le contexte (collision avec l'acte VIII) |
-| **D10** | Le Souffle peut-il payer une stabilisation (#76) ? | **Oui, sous la règle « stabiliser n'est pas creuser »** (5.3), à inscrire au Codex **avec** #76, pas avant | Jamais de Souffle : les haltes se paient en mana · ou en offrande |
-| **D11** | Le simulateur réalise-t-il le refuge ? | **Pas dans cette tranche** ; parité inchangée. À ajouter avec la mesure de #76 | L'ajouter tout de suite et régénérer les références (effet attendu négligeable, coût de régénération réel) |
-| **D12** | Nouvelle version de save ? | **Non** : clé optionnelle, comme `chapitres` et `offrandes` | Passer en v3 avec une migration vide (trace explicite, aucun gain fonctionnel) |
-| **D13** | Quel peuple propose ? | **Les égarés** (premier peuple du refuge, Codex §3) ; le vairon n'intervient qu'en #77 | Une tribu de la Noue (le Chœur) · aucun peuple nommé, l'arche seule |
-| **D14** | Textes | Annonces, fiche et chapitre **PROVISOIRES**, dans `Textes.cs`, à valider | — |
+| # | Question | Choix retenu (2026-12-09) |
+|---|---|---|
+| **D1** | Emplacement | Dernier creux de la Noue, dans une cavité latérale sous les racines ; 6 creux tenus. Intégrée au relief élargi de #30 (6.6). |
+| **D2** | Déclencheur | Ouverture du chapitre « Un endroit » (`chapitre-un-endroit`), lue par `QuoiDeclencheur.Chapitre` en queue. |
+| **D3** | Prix | Mana, payé une seule fois. Valeur provisoire (`Facteur 1 × CoutBaseDuPalier(37)`), définitive après la mesure 5.3. |
+| **D4** | Permanence | Le refuge, son architecture et les six creux restent accessibles. Les niveaux des tribus et les bonus économiques temporaires sont réinitialisés. |
+| **D5** | Réveil | Toujours au refuge une fois celui-ci réalisé, indépendamment de la profondeur de la dernière vie. |
+| **D6** | Égarés | Habitants d'ambiance non producteurs pour cette première tranche. |
+| **D7** | Mise en scène | Consignée dans l'état permanent (`ScenesJouees`), jouée une seule fois. |
+| **D8** | Récit | Un chapitre supplémentaire lors de la réalisation (`chapitre-l-arche-tient`, PROVISOIRE). |
+| **D9** | Terminologie | Aménager, aménagement, refuge et halte (Codex §5). |
+| **D10** | Souffle | Autorisé ultérieurement pour stabiliser certains territoires, jamais pour creuser directement. Rien en Souffle dans cette tranche. |
+| **D11** | Simulateur | Le refuge n'est pas intégré automatiquement aux parties de référence ; la mesure l'active à la demande. |
+| **D12** | Sauvegarde | Champs optionnels rétrocompatibles, sans changement de version si les tests le permettent. |
+| **D13** | Proposition | Les égarés proposent l'aménagement par leurs gestes. |
+| **D14** | Textes | Textes provisoires acceptés pour le développement. |
+
+## 10. Contradictions relevées et leur sort
+
+| Contradiction | Sort |
+|---|---|
+| #78 place l'alcôve des Carapaces à la fondation du refuge (acte IV) ; le Codex, #39 et la revue Carnet les réservent à l'acte VIII | **Tranché** : Carapaces à l'acte VIII ; aucune alcôve à la fondation ; #78 en arbitrage séparé. Rien dans cette tranche ne les nomme. |
+| Le GDD (Annexe B) avait supprimé le refuge permanent ; Codex acte III et GDD §11.1 : tout ce qu'il a bâti régresse | **Tranché** : exception volontaire, Codex, GDD et noyau amendés (section 8). |
+| Le Codex réservait le Souffle à « Améliorer » | **Tranché pour la tranche** : pas de Souffle (mana). Principe pour plus tard inscrit (stabiliser, jamais creuser) ; le geste et le prix : **arbitrage séparé** avec #76. |
+| « Relais » déjà pris par l'esprit (acte VIII) | **Tranché** : le site de #76 s'appelle **la halte**. |
+| Emplacement de la frontière salée (Faille selon le GDD §6.5, Saumure selon le chapitre `la-frontiere`) | **Arbitrage séparé**, avec #76. |
+| Le verbe « Aménager » nommait au GDD un puits de redescente jamais construit | **Tranché** : le verbe appartient aux aménagements (Codex fait foi) ; le GDD signale le sens ancien. |
+| Le nœud de technique `recrutement-refuge` (« Le refuge est connu ») porte le même mot, sans lien avec l'acte IV | **À surveiller** : identifiant figé, non renommé ; son texte à l'écran pourra prêter à confusion une fois le refuge en jeu (voir le rapport de PR). |
 
 ## Hors de cette tranche
 
-L'abri des départs (#75), la halte des eaux salées et tout achat en Souffle (#76), l'alcôve et
-l'écaille gravée (#78), les égarés comme espèces (lot 4), tout autre site, la politique du
-simulateur, tout prix ou seuil chiffré.
+L'abri des départs (#75), la halte des eaux salées et toute dépense de Souffle (#76), l'alcôve et
+l'écaille gravée des Carapaces (#78, acte VIII), les égarés comme espèces (lot 4), tout autre site,
+l'intégration du refuge aux parties de référence, tout prix définitif avant mesure.
