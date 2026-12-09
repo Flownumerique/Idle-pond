@@ -738,7 +738,7 @@ namespace IdlePond.Noyau.Donnees
             public const string ET = " et ";
 
             /* — Contenance ———————————————————————————————————————————————————————— */
-            public const string DEBIT = "+{0} / s";
+            public const string DEBIT = "+{0} mana/s";
             /// Le gain d’un toucher, dans la barre du haut (guide UI/UX V2 §3, ticket #55).
             public const string PAR_TOUCHER = "+{0} par toucher";
             public const string DONT_DEBIT = "dont +{0} / s";

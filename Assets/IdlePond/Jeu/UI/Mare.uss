@@ -350,7 +350,7 @@
     opacity: 1;
     border-width: 2px;
     border-color: var(--couleur-clair);
-    background-color: var(--abysse-75);
+    background-color: var(--fond-95);
 }
 
 .creuser > .bouton.inactif .texte {

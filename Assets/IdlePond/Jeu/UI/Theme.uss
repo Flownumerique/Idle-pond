@@ -13,7 +13,7 @@
  *   --couleur-clair      #35524D
  *   --couleur-jour       #E6EFEA
  *   --couleur-jour-doux  #9FB8B1
- *   --couleur-jour-tu    #7C948D
+ *   --couleur-jour-tu    #859D96
  *   --couleur-mana       #6FE0CF
  *   --couleur-souffle    #F0B54A   (et sa pastille : fond #2A2212, bord #5A4520)
  *   --couleur-densite    rgb(123, 181, 135)
@@ -21,6 +21,23 @@
  *
  * L'eau qui se trouble — GDD §2.4 : la jauge s'éteint sans s'alarmer. Une couleur d'alerte
  * franche ferait de la seule pénalité douce du jeu un danger.
+ *
+ * Contraste des petits caractères (ticket #27, WCAG 2.x, seuil 4,5:1), calculé sur le jeu
+ * de couleurs ci-dessus (ContrasteDesTextesTests le recalcule) :
+ *
+ *                    abysse   fond   surface
+ *   jour              15,59  14,21   12,02
+ *   jour-doux          8,68   7,91    6,69
+ *   jour-tu            6,32   5,77    4,88   (était 5,64 / 5,14 / 4,35 : trop pâle sur surface)
+ *   mana               11,53  10,51    8,89
+ *   souffle             9,94   9,06    7,67
+ *   densite             7,66   6,99    5,91
+ *   trouble             5,89   5,37    4,54
+ *   abysse sur mana     11,53 ; sur souffle 9,94 (les boutons d'achat actifs)
+ *
+ * Variante `.contraste` : jour-tu 182/202/195 et jour-doux 208/224/218 passent 8,2:1 et plus.
+ * Les prix d'un achat impossible restent en jour-doux, pleine opacité (jamais d'opacité
+ * réduite sur un texte porteur d'une donnée).
  *
  * Les variantes à opacité sont écrites en clair : USS ne sait pas dériver un alpha d'une
  * variable.
@@ -37,7 +54,7 @@
 
     --couleur-jour: rgb(230, 239, 234);
     --couleur-jour-doux: rgb(159, 184, 177);
-    --couleur-jour-tu: rgb(124, 148, 141);
+    --couleur-jour-tu: rgb(133, 157, 150);
 
     --couleur-mana: rgb(111, 224, 207);
     --couleur-souffle: rgb(240, 181, 74);
