@@ -264,7 +264,9 @@ namespace IdlePond.Jeu.UI
                 },
                 id => p.MonterJusquAuSeuil(id),
                 id => CatalogueDeLaScene()?.PortraitDe(id),
-                (espece, lieu) => p.PartirEnExpedition(espece, lieu));
+                (espece, lieu) => p.PartirEnExpedition(espece, lieu),
+                (id, crans) => p.MonterDe(id, crans),
+                id => p.MonterAuMaximum(id));
             // Le gain prévu ne se calcule que tiroir de l'œuf ouvert : voir `Renaissance`.
             renaissance = new Renaissance(racine.Q<VisualElement>("renaissance"), gardees => p.Renaitre(gardees),
                 () => dock != null && dock.Actif == Tiroir.Oeuf,

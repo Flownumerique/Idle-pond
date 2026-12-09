@@ -783,6 +783,9 @@ namespace IdlePond.Noyau.Donnees
             /// Les deux façons de monter, choisies en tête du tiroir « Espèces ».
             public const string MONTER_UN_CRAN = "1 niveau";
             public const string MONTER_JUSQU_AU_SEUIL = "jusqu’au prochain bonus";
+            /// Ticket #57 : ×10 et Max, avec le niveau atteint avant de payer.
+            public const string MONTER_X10 = "×10 · niveau {0} → {1}";
+            public const string MONTER_MAX = "Max · niveau {0} → {1}";
             public const string FACON_DE_MONTER = "Améliorer de";
             /// Ce que la liste montre (ticket #35), gardé le temps de la séance.
             public const string FILTRE_TOUTES = "Toutes";
