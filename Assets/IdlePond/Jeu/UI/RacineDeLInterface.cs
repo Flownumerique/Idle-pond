@@ -737,6 +737,9 @@ namespace IdlePond.Jeu.UI
                     return menu != null && menu.Categorie != CategorieDeReglages.Sommaire;
                 case Tiroir.Journal:
                     return succes != null && (succes.ChapitreEnLecture != null || succes.Rayon != RayonDeLaBibliotheque.Sommaire);
+                // NAVIGATION §5 : la comparaison dépliée se replie avant que le volet se ferme.
+                case Tiroir.Especes:
+                    return mare?.Comparaison != null && mare.Comparaison.Ouverte;
                 // NAVIGATION §5 : une confirmation, l'aperçu de Tout améliorer, le sous-écran des tribus.
                 case Tiroir.Oeuf:
                     // Seulement sur la page à l'écran : un cran caché ne retient pas Échap.
@@ -751,6 +754,11 @@ namespace IdlePond.Jeu.UI
         /// Une page plus haut : le chapitre rend le récit, le rayon ou la catégorie leur sommaire.
         void RemonterDansLeTiroir()
         {
+            if (dock.Actif == Tiroir.Especes)
+            {
+                mare?.Comparaison?.Ouvrir(false);
+                return;
+            }
             if (dock.Actif == Tiroir.Oeuf)
             {
                 // La confirmation d'abord (« Rester »), puis l'aperçu, puis le sous-écran.
