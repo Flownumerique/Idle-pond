@@ -1,0 +1,163 @@
+# Recette WebGL et non-régression (ticket #53)
+
+À rejouer avant chaque mise en ligne majeure, sur le build réellement publié. Ce document
+organise la recette ; il ne recopie pas les procédures : chaque ligne renvoie à sa source.
+Règle d'or : **un test non exécuté est écrit « non testé », jamais « OK »**, et l'émulation
+(devtools, fenêtre redimensionnée) se distingue du matériel réel.
+
+Sources : [PUBLIER](PUBLIER.md) (version #48, chargement #49, sauvegarde #50) ·
+[Guide UI/UX V2](UI-UX-V2.md) §17 (zones sûres, cibles tactiles #51) ·
+[Accueil et Réglages](UI-UX-V2-ACCUEIL-REGLAGES.md) §8 (performances #52) ·
+[Renaissance](UI-UX-V2-RENAISSANCE.md) · [Expéditions](UI-UX-V2-EXPEDITIONS.md) ·
+[Carnet](UI-UX-V2-CARNET.md) · [Navigation](UI-UX-V2-NAVIGATION.md).
+
+## 1. Couches automatisées
+
+Fermer l'éditeur Unity avant (Unity refuse un projet déjà ouvert). Depuis Git Bash, à la racine.
+Les effectifs sont **indicatifs** (à relever à chaque course, pas à croire sur parole).
+
+| Couche | Commande | Effectif indicatif | Ce qu'elle couvre |
+|---|---|---|---|
+| EditMode | `bash outils/unity.sh tests EditMode` | ~963 tests, 7 ignorés | noyau, canon, lexique, déterminisme, parties de référence, sauvegarde/ancien schéma, lecture du gabarit (`GabaritWebGLTests`) |
+| PlayMode | `bash outils/unity.sh tests PlayMode` | ~99 tests, 4 ignorés | interface réelle : parcours, tiroirs, cibles tactiles (`CiblesTactilesTests`, ignorés en attente d'arbitrage, voir UI-UX-V2 §17) |
+| Filtre | `bash outils/unity.sh tests EditMode <filtre>` ou `methode Espace.Classe.Methode` | — | relancer un sous-ensemble après correction |
+| Gabarit WebGL | `node outils/test_gabarit_webgl.js` (Playwright, sans Unity) | ~12 scénarios | chargement normal, loader introuvable + Réessayer (IndexedDB conservé), démarrage raté, bannière d'erreur, WebGL absent |
+| Captures | `bash outils/unity.sh captures` | images dans `Logs/captures/` | captures de contrôle (PlayMode avec affichage, dossier vidé avant) |
+
+Les résultats XML sont dans `Logs/batch/resultats-<plateforme>.xml`, le journal dans
+`Logs/batch/unity.log`. Les tests ignorés sont à lister dans le rapport avec leur motif, pas
+effacés. **Ne pas régénérer les parties de référence ni les constantes** sans décision consignée.
+
+Ce que les suites ne prouvent pas : le comportement dans un vrai navigateur (IndexedDB, perte de
+focus, verrouillage), le réseau, la mémoire et la fluidité sur appareil. C'est le rôle de §3.
+
+## 2. Préparation
+
+1. Build : `bash outils/publier-webgl.sh` (ou `--sans-envoi` pour un essai local, servi avec
+   `outils/servir.py`). Noter le SHA : `git log -1 --format=%H`.
+2. Profil navigateur **dédié** ou fenêtre neuve ; jamais la partie personnelle. Préparer un
+   code de partie d'avance (neuve, avancée proche d'une renaissance, ancien schéma) pour
+   l'import. Vider IndexedDB entre deux parcours qui exigent une partie neuve
+   (devtools ▸ Application ▸ IndexedDB ▸ `/idbfs`).
+3. Matériel : Chromium ordinateur ; Safari iOS (réel) ; Android Chrome ; tablette si possible.
+4. Ouvrir le rapport (§5) et le remplir au fil de l'eau.
+
+Légende de la colonne App. : **R** = matériel réel requis, **E** = émulation acceptable
+(devtools), **A** = déjà couvert par une couche automatisée (rejouer seulement si doute).
+
+## 3. Checklist manuelle
+
+Résultat attendu à comparer ; consigner OK / KO / non testé et le lien de l'anomalie.
+
+### 3.1 Identité et chargement (#48, #49)
+
+| # | Scénario | Résultat attendu | App. |
+|---|---|---|---|
+| 1 | `curl -s https://<domaine>/version.json` puis écran d'accueil et Réglages ▸ À propos | SHA et date identiques au commit publié (`git log -1`) ; `arbre_modifie` faux ; le texte affiché dit le build qui tourne | E |
+| 2 | Même URL après un nouveau déploiement, sans vider le cache | `version.json` à jour (no-cache) ; l'écran affiche le build réellement chargé, pas un ancien | E |
+| 3 | Chargement à froid (cache vidé), réseau normal | jauge réelle sans pourcentage inventé, jeu jouable ; temps de démarrage noté | R |
+| 4 | Chargement à chaud (rechargement) | plus rapide qu'à froid ; partie reprise | R |
+| 5 | Réseau « Slow 3G » | « Le chargement est lent… » après ~12 s sans progrès, jauge honnête | E |
+| 6 | Hors ligne avant chargement ; loader bloqué ; `*.data.unityweb` bloqué | message français adapté + **Réessayer** ; détail technique en console seulement | E, A |
+| 7 | Hors ligne puis retour en ligne, **Réessayer** | la page se recharge, une seule instance, sauvegarde toujours dans IndexedDB | E, A |
+| 8 | WebGL désactivé (`chrome://flags`) ; navigation privée | message sans Réessayer pour WebGL absent ; en privé le jeu charge (sauvegarde non durable annoncée) | E |
+
+Procédures de simulation détaillées : PUBLIER, section « Le chargement dans le navigateur ».
+
+### 3.2 Partie neuve
+
+| # | Scénario | Résultat attendu | App. |
+|---|---|---|---|
+| 9 | Première visite : préambule (passable), premiers gestes, descente | aucun spoiler, guide passable et reprenable | R (tactile) |
+| 10 | Gain au toucher : rafales, eau claire puis sombre, souris et tactile | gain à chaque geste, pas de double comptage, retour visuel lisible | R |
+| 11 | Recrutement, premières brasses, premiers objectifs | achats visibles/aperçus cohérents, menus révélés seulement quand mérités | R |
+
+### 3.3 Sauvegarde, reprise, absence (#50, #24)
+
+| # | Scénario | Résultat attendu | App. |
+|---|---|---|---|
+| 12 | Jouer 1 min, recharger | partie reprise, au plus ~10 s perdues | R |
+| 13 | Changer d'onglet puis revenir | écriture à la perte de focus ; état « Enregistrée à hh:mm:ss » dans Réglages ▸ Sauvegarde | R |
+| 14 | Verrouiller le téléphone, déverrouiller, recharger | l'écriture à la perte de focus a eu lieu ; reprise correcte | **R** |
+| 15 | Fermeture forcée (tuer l'onglet/l'application) | perte limitée à ~10 s ; jamais de fichier illisible (copie précédente intacte) | **R** |
+| 16 | Stockage bloqué/plein (devtools) | état d'échec dit honnêtement avec dernière heure confirmée | E |
+| 17 | Export du code de partie, effacer, import valide ; import invalide ; import annulé | valide : partie identique ; invalide/annulé : partie courante inchangée, message clair | E |
+| 18 | Import d'un code d'ancien schéma | migré sans perte, aucun message de corruption | A+E |
+| 19 | Fermer, revenir après une longue absence | bilan d'absence réel ; **crédit une seule fois** (recharger tout de suite : pas de second crédit) ; le bilan se ferme | R |
+| 20 | Sauvegarde corrompue (code altéré) | accueil dit « illisible », propose de recommencer ou reprendre la copie de secours | E |
+
+### 3.4 Progression et partie avancée
+
+| # | Scénario | Résultat attendu | App. |
+|---|---|---|---|
+| 21 | Achats et aperçus, panneaux non bloquants, défilement jusqu'à la dernière ligne de chaque panneau | aperçu = résultat réel ; panneaux n'empêchent pas le jeu ; dernière ligne atteignable | R |
+| 22 | Expéditions : seuil, départ, retour, reprise après reload, annulation par renaissance | une seule à la fois, retour crédité une fois (mana/relique), widget et Carnet cohérents (voir UI-UX-V2-EXPEDITIONS) | E |
+| 23 | Renaissance avec bilan : confirmation, annulation, reload au milieu, aperçu | pas de double gain ; acquis/pertes conformes à l'aperçu ; mouvement réduit respecté (voir UI-UX-V2-RENAISSANCE) | E |
+| 24 | Reliques, fin du récit, retour après générique | état conservé, retour à la mare | E |
+
+### 3.5 Carte, vues, réglages
+
+| # | Scénario | Résultat attendu | App. |
+|---|---|---|---|
+| 25 | Carte des profondeurs : anciens étages, pan, rotation, retour fond/surface | cadrages indépendants, aucune révélation d'un lieu non atteint, aucun achat involontaire par geste | R |
+| 26 | Vues de contemplation (trois modes/zooms), retour aux anciens lieux | cohérence à profondeur identique ; retour sans mutation | E |
+| 27 | Réglages : six catégories, appliqués instantanément, persistés après reload, Rétablir | partie intacte ; taille et contraste appliqués ; aperçu à valeurs d'exemple | E |
+| 28 | Mouvement réduit (système puis réglage) | animations remplacées ou atténuées partout (renaissance, mare) | E |
+| 29 | Carnet : chapitres non lus, retour avec contexte | voir UI-UX-V2-CARNET ; aucun spoiler | E |
+
+### 3.6 Téléphone réel : zones sûres et cibles tactiles (#51)
+
+À faire sur un vrai iPhone et un vrai Android, **portrait puis paysage** (UI-UX-V2 §17,
+« Reste à la charge de l'auteur »).
+
+| # | Scénario | Résultat attendu | App. |
+|---|---|---|---|
+| 30 | Encoche et barre d'accueil iOS, portrait et paysage | rien de masqué ; fond jusqu'au bord, contenus dans la zone sûre | **R** |
+| 31 | Rotation en pleine interaction (achat, tiroir ouvert, carte) | pas de perte d'état, pas de geste fantôme | **R** |
+| 32 | Cibles tactiles (boutons, dock, onglets, puces, cases, curseurs) | toucher fiable du pouce, ~44 pt ; consigner les cibles ratées ; les éléments sans classe `bouton` ne sont pas mesurés par le test | **R** |
+| 33 | Tiroirs : pas de toucher traversant | un toucher sur le voile ne déclenche rien dessous | R |
+
+### 3.7 Performances (#52)
+
+Protocole de [Accueil et Réglages](UI-UX-V2-ACCUEIL-REGLAGES.md) §8 : appareil, SHA, navigateur,
+état neuf et avancé. Mesures ponctuelles seulement ; une mesure indisponible est notée
+« indisponible », jamais estimée.
+
+| # | Mesure | Comment | App. |
+|---|---|---|---|
+| 34 | Démarrage (clic jusqu'à jouable) : froid et chaud | chronomètre ou onglet Performance | R |
+| 35 | Fluidité mare, partie neuve puis avancée | FPS/frame time (devtools Performance), cadence visée 30 mobile / 60 PC | R |
+| 36 | Modes 30/60/sans limite et économie | cadence change, **débit du jeu inchangé** | R |
+| 37 | Mémoire après 10 min ; arrière-plan puis retour ; rotation | pas de croissance anormale, pas de plantage (surtout Safari iOS) | **R** |
+| 38 | Température/batterie sur 15 min | noter si mesurable, sinon « indisponible » | **R** |
+
+Aussi à mesurer par le ticket (recette V2) : lecture solde/revenu/action en 5 s, achat courant
+en 1 geste, reprise en 30 s.
+
+## 4. Après chaque correction
+
+Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3
+touchées. Un échec bloquant non résolu interdit la mise en ligne.
+
+## 5. Modèle de rapport de recette
+
+Copier dans le ticket #53 (ou un commentaire), un rapport par session d'appareil.
+
+```
+Recette WebGL — <date>
+Commit / build : <SHA complet> (version.json : oui/non identique)   URL : <...>
+Appareil : <modèle, OS>   Navigateur : <nom, version>   Réel / émulé : <...>
+Partie utilisée : <neuve / avancée / import, isolée de la partie personnelle>
+
+Suites automatisées
+- EditMode : <passés/ignorés/échecs>   PlayMode : <...>   Gabarit node : <.../...>
+- Captures : <dossier ou lien>   Ignorés et motif : <liste>
+
+Matrice (n° de §3 : OK / KO / non testé, remarque, lien d'anomalie)
+ 1: ...   2: ...   ...
+
+Mesures (§3.7) : démarrage froid/chaud, FPS, mémoire — ou « indisponible »
+Anomalies ouvertes : #<n> <titre> (bloquante oui/non)
+Non testé (et pourquoi) : <liste>
+Décision : prêt / pas prêt
+```

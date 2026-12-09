@@ -87,6 +87,8 @@ commande, `-serial`) ou Unity Hub ouvert sur le serveur. Le PC, lui, a déjà la
   Dans le projet Vercel, *Framework Preset* sur « Other » et pas de *Build Command*. Le
   `vercel.json` de la racine coupe les déploiements automatiques de Vercel à chaque push.
 
+La recette complète d'une mise en ligne (couches automatisées, checklist navigateur, modèle de rapport) : [RECETTE-WEBGL.md](RECETTE-WEBGL.md).
+
 ## Les fichiers
 
 | Fichier | Rôle |
