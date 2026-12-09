@@ -30,6 +30,8 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement surLeHeros;
         readonly VisualElement surLeLieu;
         readonly VisualElement carte;
+        readonly VisualElement aGauche;
+        readonly VisualElement aDroite;
         readonly Label ici;
         readonly Label aide;
 
@@ -44,6 +46,11 @@ namespace IdlePond.Jeu.UI
             surLeHeros = PuceDeCadrage(cadrages, E.CADRAGE_HEROS, "cadrage-heros", () => scene()?.Choisir(Scene.ModeDeCadrage.Heros));
             surLeLieu = PuceDeCadrage(cadrages, E.CADRAGE_LIEU, "cadrage-lieu", () => scene()?.Choisir(Scene.ModeDeCadrage.Lieu));
             ensemble = PuceDeCadrage(cadrages, E.VUE_D_ENSEMBLE, "visite-ensemble", BasculerLEnsemble);
+            // #30 : explorer la Noue élargie, en largeur, dans le cadrage « le lieu ».
+            var lateral = Elements.Conteneur("visite-lateral", "visite-lateral");
+            racine.Add(lateral);
+            aGauche = PuceDeCadrage(lateral, E.EXPLORER_A_GAUCHE, "visite-a-gauche", () => Explorer(-1));
+            aDroite = PuceDeCadrage(lateral, E.EXPLORER_A_DROITE, "visite-a-droite", () => Explorer(+1));
             carte = Geste(E.OUVRIR_LA_CARTE, "visite-carte", () => ouvrirLaCarte?.Invoke(), out _);
             plusHaut = Geste(E.VISITE_PLUS_HAUT, "visite-plus-haut", () => Aller(-1), out _);
             plusBas = Geste(E.VISITE_PLUS_BAS, "visite-plus-bas", () => Aller(+1), out _);
@@ -84,6 +91,20 @@ namespace IdlePond.Jeu.UI
             s.Observer(Math.Max(0, Math.Min(fond, actuelle + sens)));
         }
 
+        /// Un pas d'exploration, puis les flèches disent ce qui reste à voir de chaque côté.
+        void Explorer(int sens)
+        {
+            scene()?.Explorer(sens);
+            MontrerLExploration();
+        }
+
+        void MontrerLExploration()
+        {
+            var s = scene();
+            Elements.Montrer(aGauche, s != null && s.PeutExplorer(-1));
+            Elements.Montrer(aDroite, s != null && s.PeutExplorer(+1));
+        }
+
         void BasculerLEnsemble()
         {
             var s = scene();
@@ -107,13 +128,17 @@ namespace IdlePond.Jeu.UI
 
         /// La molette de la souris change de cadrage d'un cran (alternative aux puces, #29).
         /// Les rafales d'une molette libre ou d'un pavé tactile ne comptent que pour un cran.
-        public bool Molette(float deltaY, long horodatageMs)
+        /// La molette horizontale (#30) explore la Noue élargie d'un pas, quand elle est explorable.
+        public bool Molette(float deltaY, long horodatageMs, float deltaX = 0f)
         {
             var s = scene();
-            if (s == null || deltaY == 0f) return false;
+            var lateral = Math.Abs(deltaX) > Math.Abs(deltaY);
+            if (s == null || (lateral ? deltaX : deltaY) == 0f) return false;
+            if (lateral && !s.PeutExplorer(Math.Sign(deltaX))) return false;
             if (derniereMolette != long.MinValue && horodatageMs >= derniereMolette && horodatageMs - derniereMolette < PAUSE_DE_LA_MOLETTE_MS) return true;
             derniereMolette = horodatageMs;
-            s.Choisir(Scene.Cadrage.ApresLaMolette(s.Mode, deltaY, s.BandesOuvertes > 1));
+            if (lateral) Explorer(Math.Sign(deltaX));
+            else s.Choisir(Scene.Cadrage.ApresLaMolette(s.Mode, deltaY, s.BandesOuvertes > 1));
             return true;
         }
 
@@ -128,6 +153,7 @@ namespace IdlePond.Jeu.UI
             Elements.Marquer(surLeLieu, "actif", s.Mode == Scene.ModeDeCadrage.Lieu);
             Elements.Marquer(ensemble, "actif", vueDEnsemble);
             Elements.Montrer(ensemble, plusieurs);
+            MontrerLExploration();
             var fond = Math.Max(0, etat.Cycle.PaliersOuverts - 1);
             var regardee = s.BandeObservee ?? fond;
             if (!plusieurs)

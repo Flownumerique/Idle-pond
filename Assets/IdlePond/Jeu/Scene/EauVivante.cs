@@ -16,7 +16,7 @@ namespace IdlePond.Jeu.Scene
     {
         readonly Transform racine;
         readonly CatalogueDArt catalogue;
-        readonly List<(int Palier, bool Courant, SpriteRenderer[] Couches)> caustiques = new List<(int, bool, SpriteRenderer[])>();
+        readonly List<(int Palier, bool Courant, int Gauche, SpriteRenderer[] Couches)> caustiques = new List<(int, bool, int, SpriteRenderer[])>();
         readonly List<(int Palier, string Assise)> bandes = new List<(int, string)>();
         readonly List<SpriteRenderer> pieces = new List<SpriteRenderer>();
         int utilisees;
@@ -33,7 +33,7 @@ namespace IdlePond.Jeu.Scene
 
         public void Dessiner(VueDeScene vue)
         {
-            foreach (var (_, _, couches) in caustiques)
+            foreach (var (_, _, _, couches) in caustiques)
                 foreach (var c in couches) if (c != null) Object.Destroy(c.gameObject);
             caustiques.Clear();
             bandes.Clear();
@@ -44,24 +44,30 @@ namespace IdlePond.Jeu.Scene
                 if (catalogue.Caustiques == null || catalogue.Caustiques.Length < Eau.COUCHES_DE_CAUSTIQUES) continue;
                 var couleur = Briques.Couleur(Eau.CouleurDesCaustiques(p.Assise));
                 var couches = new SpriteRenderer[Eau.COUCHES_DE_CAUSTIQUES];
+                // La Noue élargie (#30) : un nombre entier de motifs de plus à gauche, pour couvrir
+                // le bras sans décaler les reflets d'origine.
+                var debord = NoueElargie.EstDeLaNoue(p.Assise) && vue.Noue.Extension > 0
+                    ? (vue.Noue.Extension + Eau.LARGEUR_DES_CAUSTIQUES - 1) / Eau.LARGEUR_DES_CAUSTIQUES * Eau.LARGEUR_DES_CAUSTIQUES
+                    : 0;
+                var gauche = Gabarits.GAUCHE_DU_DECOR - Eau.LARGEUR_DES_CAUSTIQUES - debord;
                 for (var c = 0; c < couches.Length; c++)
                 {
                     // Une largeur de motif de plus que le décor : le glissement ne découvre jamais
                     // de bord.
                     var rendu = Briques.Paver(racine, $"Caustiques {p.Index}.{c}", catalogue.Caustiques[c],
-                        Gabarits.GAUCHE_DU_DECOR - Eau.LARGEUR_DES_CAUSTIQUES, -(p.Index + 1) * Gabarits.HAUTEUR_DE_BANDE,
-                        Gabarits.LARGEUR_DU_DECOR + Eau.LARGEUR_DES_CAUSTIQUES, Gabarits.HAUTEUR_DE_BANDE, OrdreDeRendu.CAUSTIQUES);
+                        gauche, -(p.Index + 1) * Gabarits.HAUTEUR_DE_BANDE,
+                        Gabarits.LARGEUR_DU_DECOR + Eau.LARGEUR_DES_CAUSTIQUES + debord, Gabarits.HAUTEUR_DE_BANDE, OrdreDeRendu.CAUSTIQUES);
 
                     rendu.color = new Color(couleur.r, couleur.g, couleur.b, (float)Eau.ForceDesCaustiques(c, p.Index));
                     couches[c] = rendu;
                 }
-                caustiques.Add((p.Index, Eau.ACourant(p.Assise), couches));
+                caustiques.Add((p.Index, Eau.ACourant(p.Assise), gauche, couches));
             }
         }
 
         public void Animer(double secondes, int premiere, int derniere)
         {
-            foreach (var (palier, courant, couches) in caustiques)
+            foreach (var (palier, courant, gauche, couches) in caustiques)
             {
                 var visible = palier >= premiere && palier <= derniere;
                 for (var c = 0; c < couches.Length; c++)
@@ -72,7 +78,7 @@ namespace IdlePond.Jeu.Scene
                     if (!visible) continue;
                     var p = rendu.transform.localPosition;
                     rendu.transform.localPosition = new Vector3(
-                        Gabarits.GAUCHE_DU_DECOR - Eau.LARGEUR_DES_CAUSTIQUES + Eau.DecalageDesCaustiques(c, secondes, courant), p.y, 0f);
+                        gauche + Eau.DecalageDesCaustiques(c, secondes, courant), p.y, 0f);
                 }
             }
 

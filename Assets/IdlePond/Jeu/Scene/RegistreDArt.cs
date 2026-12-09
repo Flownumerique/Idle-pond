@@ -21,6 +21,13 @@ namespace IdlePond.Jeu.Scene
     /// cubes de la mer relique.
     public enum MatiereDeParoi { Pierres, Terre, Calcaire, Fossiles, Glace, Basalte, Sel }
 
+    /// <summary>
+    /// La cavité du refuge (spec du refuge, §4.3 et §6.6) : une demi-ellipse creusée dans la
+    /// paroi droite du creux `Bande`, centrée en `X` et à `Hauteur` pixels au-dessus du bas de la
+    /// bande, dans le repère du décor élargi de #30 — elle ne bouge pas quand la Noue s'élargit.
+    /// </summary>
+    public sealed record CaviteDArt(int Bande, int X, int Hauteur, int DemiLargeur, int DemiHauteur);
+
     public sealed record DecorDArt(
         string Assise,
         IReadOnlyList<double> Lumieres,
@@ -147,6 +154,11 @@ namespace IdlePond.Jeu.Scene
         public const double LUMIERE_DE_ROCHE_EN_HAUT = 0.55;
         public const double LUMIERE_DE_ROCHE_EN_BAS = 0.12;
         public const int TEINTE_DE_ROCHE = 0xB8C8C4;
+
+        /// La cavité sous les racines du dernier creux de la Noue (D1) : dans la paroi droite, à
+        /// l'opposé de la brèche (`Lieux.XDeLaBreche`) et de l'élargissement, à droite de la
+        /// largeur visée. Réservée par #30, aménagée par #74.
+        public static readonly CaviteDArt CAVITE_DU_REFUGE = new CaviteDArt(5, 376, 34, 36, 18);
         /// Le pas du dégradé de l'eau entre deux couleurs du registre (`DecorDArt.EauFine`).
         public const int NUANCES_D_EAU = 4;
 

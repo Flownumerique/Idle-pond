@@ -276,6 +276,12 @@
     margin-left: 8px;
 }
 
+/* #30 : explorer la Noue elargie en largeur, sous les puces de cadrage. */
+.visite-lateral {
+    flex-direction: row;
+    margin-bottom: 4px;
+}
+
 .visite-cadrage.actif {
     background-color: var(--couleur-mana);
 }

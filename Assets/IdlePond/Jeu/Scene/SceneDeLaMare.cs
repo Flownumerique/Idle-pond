@@ -302,6 +302,53 @@ namespace IdlePond.Jeu.Scene
             return Cadrage.BandeAuPoint(Rendu.Champ, y, BandesOuvertes);
         }
 
+        /* ─── Explorer la Noue élargie (#30) ─── */
+
+        /// Le décalage latéral du cadrage « le lieu », en pixels du monde (négatif : à gauche).
+        /// Rien que la caméra : borné au décor réel, jamais sauvegardé.
+        public int DecalageDuLieu { get; private set; }
+        int cadrageDecalage;
+        int cadrageExtension = -1;
+
+        int ExtensionDeLaNoue => Vue != null && Vue.Noue != null ? Vue.Noue.Extension : 0;
+
+        /// Le milieu du cadrage ordinaire du lieu : la largeur visée, ou l'alevin en portrait.
+        int CentreDuLieu => Rendu?.Dimensions != null && Rendu.Dimensions.Rapproche ? Gabarits.X_DU_HEROS : Gabarits.LARGEUR_VISEE / 2;
+
+        /// Le lieu se parcourt en largeur : cadrage « le lieu », sur une bande de la Noue élargie.
+        /// #74 étendra la condition à la Noue dont le refuge est découvert.
+        bool Explorable(out BordsDuDecor bords)
+        {
+            bords = null;
+            var extension = ExtensionDeLaNoue;
+            if (Mode != ModeDeCadrage.Lieu || extension <= 0 || Vue == null || Vue.Paliers.Count == 0) return false;
+            var bande = Mathf.Clamp(BandeObservee ?? Vue.Paliers.Count - 1, 0, Vue.Paliers.Count - 1);
+            if (!NoueElargie.EstDeLaNoue(Vue.Paliers[bande].Assise)) return false;
+            bords = NoueElargie.Bords(extension);
+            return true;
+        }
+
+        /// Peut-on aller voir plus loin de ce côté (`sens` &lt; 0 : à gauche) ?
+        public bool PeutExplorer(int sens)
+        {
+            if (sens == 0 || Rendu?.Dimensions == null || !Explorable(out var bords)) return false;
+            var d = Rendu.Dimensions;
+            var ici = Cadrage.DecalageBorne(CentreDuLieu, d.Largeur, bords, DecalageDuLieu, d.Rapproche);
+            return Cadrage.DecalageBorne(CentreDuLieu, d.Largeur, bords, ici + System.Math.Sign(sens), d.Rapproche) != ici;
+        }
+
+        /// Revenir au cadrage ordinaire du lieu, sans décalage.
+        public void Recentrer() => DecalageDuLieu = 0;
+
+        /// Un pas d'exploration de ce côté, borné au décor.
+        public void Explorer(int sens)
+        {
+            if (sens == 0 || Rendu?.Dimensions == null || !Explorable(out var bords)) return;
+            var d = Rendu.Dimensions;
+            DecalageDuLieu = Cadrage.DecalageBorne(CentreDuLieu, d.Largeur, bords,
+                DecalageDuLieu + System.Math.Sign(sens) * Cadrage.PasLateral(d.Largeur), d.Rapproche);
+        }
+
         void Cadrer()
         {
             if (!TailleDuCadre(out var largeur, out var hauteur)) return;
@@ -310,21 +357,40 @@ namespace IdlePond.Jeu.Scene
             // Une descente ramène au fond : on suit l'alevin, pas la visite.
             if (bandesConnues >= 0 && bandes > bandesConnues) BandeObservee = null;
             bandesConnues = bandes;
-            var dimensions = Mode == ModeDeCadrage.Ensemble ? Cadrage.DimensionsDEnsemble(largeur, hauteur, bandes)
+            var extension = ExtensionDeLaNoue;
+            var dimensions = Mode == ModeDeCadrage.Ensemble ? Cadrage.DimensionsDEnsemble(largeur, hauteur, bandes, Cadrage.LargeurDEnsemble(extension))
                 : Mode == ModeDeCadrage.Heros ? Cadrage.DimensionsDuHeros(largeur, hauteur)
                 : Cadrage.Dimensions(largeur, hauteur);
             if (Rendu.Redimensionner(dimensions)) affichee = default;
             if (Rendu.Dimensions == null) return;
-            if (cadrageDe != Rendu.Dimensions || cadrageBandes != bandes || cadrageRoches != roches || cadrageObservee != BandeObservee)
+            // La largeur (#30) : le lieu se parcourt dans une Noue élargie ; l'ensemble la montre entière.
+            BordsDuDecor bords = null;
+            int? centre = null;
+            var decalage = 0;
+            if (Explorable(out var bordsDuLieu))
+            {
+                DecalageDuLieu = Cadrage.DecalageBorne(CentreDuLieu, Rendu.Dimensions.Largeur, bordsDuLieu, DecalageDuLieu, Rendu.Dimensions.Rapproche);
+                bords = bordsDuLieu;
+                decalage = DecalageDuLieu;
+            }
+            else if (Mode == ModeDeCadrage.Ensemble && extension > 0)
+            {
+                bords = NoueElargie.Bords(extension);
+                centre = Cadrage.CentreDEnsemble(extension);
+            }
+            if (cadrageDe != Rendu.Dimensions || cadrageBandes != bandes || cadrageRoches != roches || cadrageObservee != BandeObservee
+                || cadrageDecalage != decalage || cadrageExtension != extension)
             {
                 cadrageObservee = BandeObservee;
+                cadrageDecalage = decalage;
+                cadrageExtension = extension;
                 var hautAvant = Rendu.Champ != null && cadrageDe == Rendu.Dimensions ? Rendu.Champ.Haut : (int?)null;
                 cadrageDe = Rendu.Dimensions;
                 cadrageBandes = bandes;
                 cadrageRoches = roches;
                 // La roche est dessinée, mais n'a ni lumière ni nageur : seules les bandes
                 // d'eau comptent pour ce qui s'allume.
-                Rendu.Cadrer(bandes, bandes + roches, BandeObservee);
+                Rendu.Cadrer(bandes, bandes + roches, BandeObservee, bords, decalage, centre);
                 // Une plongée (ticket #22) : la caméra part d'où elle était, et ce qui s'allume
                 // couvre le chemin, de l'ancien champ au nouveau.
                 reculDeLaCamera = Heros != null && Heros.ChuteDeLaPlongee > 0 && hautAvant.HasValue ? Mathf.Max(0, hautAvant.Value - Rendu.Champ.Haut) : 0;

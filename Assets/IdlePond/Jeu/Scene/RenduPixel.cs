@@ -56,10 +56,12 @@ namespace IdlePond.Jeu.Scene
 
         /// La position de la caméra suit le champ : des demi-pixels seulement quand une
         /// dimension est impaire, ce qui laisse les bords du champ sur la grille.
-        public void Cadrer(int bandesOuvertes, int bandesDessinees, int? bandeObservee = null)
+        /// `bords`, `decalage`, `centre` : le cadrage déplacé en largeur d'un lieu élargi (#30).
+        public void Cadrer(int bandesOuvertes, int bandesDessinees, int? bandeObservee = null,
+            BordsDuDecor bords = null, int decalage = 0, int? centre = null)
         {
             if (Dimensions == null) return;
-            Champ = Cadrage.CadrerSur(Dimensions, bandeObservee, bandesOuvertes, bandesDessinees);
+            Champ = Cadrage.CadrerSur(Dimensions, bandeObservee, bandesOuvertes, bandesDessinees, bords, decalage, centre);
             Camera.transform.position = new Vector3(Champ.Gauche + Champ.Largeur / 2f, Champ.Haut - Champ.Hauteur / 2f, -10f);
         }
 

@@ -244,7 +244,7 @@ namespace IdlePond.Jeu.UI
                 });
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
             racine.Q<VisualElement>("toucher").RegisterCallback<WheelEvent>(
-                molette => { if (visite.Molette(molette.delta.y, molette.timestamp)) molette.StopPropagation(); });
+                molette => { if (visite.Molette(molette.delta.y, molette.timestamp, molette.delta.x)) molette.StopPropagation(); });
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
                 () => OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire));
             fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene,

@@ -136,7 +136,56 @@ namespace IdlePond.TestsDeJeu
             Ecrire(scene.Rendu, Path.Combine(dossier, "portrait-percee.png"));
             yield return new WaitForSeconds(3f);
             Ecrire(scene.Rendu, Path.Combine(dossier, "portrait-jonction.png"));
+
+            // La Noue élargie (#30) : naturelle, développée, épanouie, à la même profondeur (les six
+            // creux de la Noue), au même cadrage ; le lieu, le lieu parcouru jusqu'au bord gauche,
+            // l'ensemble. Puis la troisième couche : la même Noue naturelle, le refuge réalisé.
+            yield return CapturerLaNoueElargie(partie, scene, dossier);
             ServicesDePartie.Oublier();
+        }
+
+        static readonly (string Nom, int Vase, int Herbier, int Racines, int EauCalme)[] ASPECTS_DE_LA_NOUE =
+        {
+            ("naturel", 0, 0, 0, 0), ("developpe", 3, 3, 2, 2), ("epanoui", 5, 5, 3, 5),
+        };
+
+        static IEnumerator CapturerLaNoueElargie(Partie partie, SceneDeLaMare scene, string dossier)
+        {
+            foreach (var cadre in CADRES)
+            {
+                scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
+                foreach (var aspect in ASPECTS_DE_LA_NOUE)
+                {
+                    var etat = ScenePixelTests.EtatDeLaNoue(16, false);
+                    var bonus = new System.Collections.Generic.Dictionary<string, int>
+                    {
+                        [NoueElargie.VASE] = aspect.Vase, [NoueElargie.HERBIER] = aspect.Herbier,
+                        [NoueElargie.RACINES] = aspect.Racines, [NoueElargie.EAU_CALME] = aspect.EauCalme,
+                    };
+                    partie.Remplacer(etat with { Cycle = etat.Cycle with { Bonus = bonus } });
+                    scene.Choisir(ModeDeCadrage.Lieu);
+                    scene.Recentrer();
+                    yield return new WaitForSeconds(1.2f);
+                    Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-{aspect.Nom}-{cadre.Nom}-lieu.png"));
+                    if (scene.PeutExplorer(-1))
+                    {
+                        for (var i = 0; i < 20; i++) scene.Explorer(-1);
+                        yield return new WaitForSeconds(0.3f);
+                        Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-{aspect.Nom}-{cadre.Nom}-a-gauche.png"));
+                        for (var i = 0; i < 20; i++) scene.Explorer(+1);
+                        yield return new WaitForSeconds(0.3f);
+                        Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-{aspect.Nom}-{cadre.Nom}-a-droite.png"));
+                    }
+                    scene.Choisir(ModeDeCadrage.Ensemble);
+                    yield return new WaitForSeconds(0.3f);
+                    Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-{aspect.Nom}-{cadre.Nom}-ensemble.png"));
+                    scene.Choisir(ModeDeCadrage.Lieu);
+                    scene.Recentrer();
+                }
+            }
+            // TODO #74 : la troisième couche (refuge réalisé) se capturera quand
+            // `VueDeScene.RefugeRealiseDans` lira `EtatPermanent.Amenagements`.
+        }
         }
 
         /// La texture, agrandie de k au plus proche voisin : la capture montre ce que voit le

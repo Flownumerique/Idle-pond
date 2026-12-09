@@ -32,7 +32,10 @@ namespace IdlePond.Jeu.Scene
         readonly List<int> bandesDeLaNoue = new List<int>();
         int renaissances;
         int bandesOuvertes;
-        SpriteRenderer glace;
+        // La Noue de cette vie (#30) : ses rangs, sa largeur.
+        VueDeLaNoue noue = VueDeLaNoue.NATURELLE;
+        readonly List<SpriteRenderer> glace = new List<SpriteRenderer>();
+        int extensionDeLaGlace = -1;
 
         /// La saison du calendrier de l'appareil (décision du 2026-11-18), posée par la scène.
         public Saison Saison { get; set; } = Saison.Aucune;
@@ -51,6 +54,7 @@ namespace IdlePond.Jeu.Scene
             if (vue == null) return;
             renaissances = vue.Heros != null ? vue.Heros.Renaissances : 0;
             bandesOuvertes = vue.Paliers.Count;
+            noue = vue.Noue ?? VueDeLaNoue.NATURELLE;
             foreach (var p in vue.Paliers)
             {
                 // Les jardins de la Sève ne poussent que dans la Noue.
@@ -97,15 +101,21 @@ namespace IdlePond.Jeu.Scene
                     if (Saison == Saison.Frai) foreach (var grappe in Saisons.Frai(bande)) Poser(grappe, OrdreDeRendu.JARDINS);
                     // Les étincelles de Sève, de plus en plus nombreuses à chaque renaissance.
                     if (catalogue.Eclat != null)
-                        for (var n = 0; n < Faune.Etincelles(renaissances); n++)
-                        {
-                            var e = Faune.Etincelle(bande, n, secondes);
-                            if (e == null) continue;
-                            var piece = Piece(catalogue.Eclat, OrdreDeRendu.JARDINS);
-                            piece.transform.localPosition = new Vector3(e.X, e.Y, 0f);
-                            piece.color = SEVE[n % SEVE.Length];
-                        }
+                    {
+                        // L'eau calme (#30) en ajoute, avant même la première renaissance.
+                        for (var n = 0; n < Faune.Etincelles(renaissances) + NoueElargie.EtincellesDeLEauCalme(noue.EauCalme); n++)
+                            Etincelle(Faune.Etincelle(bande, n, secondes), n);
+                        for (var n = 0; n < NoueElargie.EtincellesDuBras(noue.EauCalme); n++)
+                            Etincelle(NoueElargie.EtincelleDuBras(bande, n, secondes, noue.Extension), n);
+                    }
                 }
+                // L'herbier du bras (#30) : ses fleurs sur la vase du fond de la Noue.
+                var fondDeLaNoue = bandesDeLaNoue.Count - 1;
+                if (fondDeLaNoue >= premiere && fondDeLaNoue <= derniere)
+                    foreach (var fleur in NoueElargie.FleursDuBras(noue, bandesDeLaNoue.Count)) Poser(fleur, OrdreDeRendu.JARDINS);
+                // Épanouie, la Noue a une libellule de plus, au-dessus du bras.
+                if (surfaceDeLaNoue && premiere <= 0 && belleSaison && noue.Aspect == AspectDuLieu.Epanoui)
+                    Poser(NoueElargie.LibelluleDuBras(secondes, noue.Extension), OrdreDeRendu.SURFACE);
                 // La crue : des feuilles mortes que le courant emporte.
                 if (Saison == Saison.Crue)
                     for (var n = 0; n < Saisons.FEUILLES; n++)
@@ -130,15 +140,32 @@ namespace IdlePond.Jeu.Scene
         /// La glace du gel : pavée sur toute la largeur du décor, au ras de la surface.
         void PoserLaGlace(bool visible)
         {
-            if (glace == null)
+            // La Noue élargie (#30) : la glace couvre aussi le bras ; elle se repose si la largeur change.
+            if (glace.Count > 0 && extensionDeLaGlace != noue.Extension)
+            {
+                foreach (var g in glace) if (g != null) Object.Destroy(g.gameObject);
+                glace.Clear();
+            }
+            if (glace.Count == 0)
             {
                 if (!visible || catalogue == null) return;
                 var images = catalogue.ImagesDeLaFaune(Faune.GLACE);
                 if (images == null || images.Length == 0 || images[0] == null) return;
-                glace = Briques.Paver(racine, "Glace", images[0], Gabarits.GAUCHE_DU_DECOR, Saisons.YDeLaGlace,
-                    Gabarits.LARGEUR_DU_DECOR, Faune.DESSINS[Faune.GLACE].Cadre.Hauteur, OrdreDeRendu.GLACE);
+                glace.AddRange(Decoupes.Paver(racine, "Glace", images[0], Gabarits.GAUCHE_DU_DECOR,
+                    NoueElargie.Bords(noue.Extension).Gauche, NoueElargie.DROITE_DU_DECOR, Saisons.YDeLaGlace,
+                    Faune.DESSINS[Faune.GLACE].Cadre.Hauteur, OrdreDeRendu.GLACE));
+                extensionDeLaGlace = noue.Extension;
             }
-            if (glace.enabled != visible) glace.enabled = visible;
+            foreach (var g in glace) if (g != null && g.enabled != visible) g.enabled = visible;
+        }
+
+        /// Une étincelle de Sève, un point de deux pixels ; rien quand elle est éteinte.
+        void Etincelle(Pixel e, int numero)
+        {
+            if (e == null) return;
+            var piece = Piece(catalogue.Eclat, OrdreDeRendu.JARDINS);
+            piece.transform.localPosition = new Vector3(e.X, e.Y, 0f);
+            piece.color = SEVE[numero % SEVE.Length];
         }
 
         void Poser(PoseDeFaune pose, int ordre)
