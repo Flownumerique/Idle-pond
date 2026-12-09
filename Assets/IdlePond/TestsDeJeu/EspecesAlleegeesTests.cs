@@ -70,9 +70,17 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Montre(racine.Q<VisualElement>("au-seuil-" + premiere.Id)), Is.True, "« jusqu'au prochain bonus » dans son détail");
             Assert.That(Montre(racine.Q<VisualElement>("filtres-especes")), Is.False, "toujours un seul lieu");
             Assert.That(Montre(racine.Q<VisualElement>("comparaison")), Is.False, "une seule tribu : rien à comparer");
+            // La seconde tribu se trouve plus bas : on y creuse, de quoi l'accueillir.
+            var etat = partie.Etat;
+            partie.Remplacer(etat with
+            {
+                Cycle = etat.Cycle with { PaliersOuverts = seconde.Palier + 1, ManaCourant = new IdlePond.Noyau.Decimal(1e9) },
+                Permanent = etat.Permanent with { ContenanceMana = new IdlePond.Noyau.Decimal(1e12) },
+            });
             partie.Convaincre(seconde.Id);
             yield return null;
             yield return null;
+            Assert.That(partie.Etat.Cycle.Especes[seconde.Id].Debloquee, Is.True, "la seconde tribu est accueillie");
             Assert.That(Montre(racine.Q<VisualElement>("comparaison")), Is.True, "la comparaison paraît à la deuxième tribu");
         }
     }

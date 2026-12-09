@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using IdlePond.Jeu;
 using IdlePond.Jeu.UI;
 using IdlePond.Noyau;
@@ -107,7 +108,8 @@ namespace IdlePond.TestsDeJeu
             racine.Ouvrir(Tiroir.Especes);
             yield return new WaitForSeconds(0.5f);
             Assert.That(Visible(arbre.Q("apercu-vairon")), Is.True, "l'aperçu avant l'achat");
-            var bouton = arbre.Q("espece-vairon").Q(className: "bouton");
+            // Le bouton d'un cran, pas « jusqu'au prochain bonus » (#35, dans le détail).
+            var bouton = arbre.Q("espece-vairon").Query(className: "bouton").ToList().First(b => !b.ClassListContains("bouton-au-seuil"));
             yield return Doigt.Toucher(bouton);
             yield return null;
             Assert.That(partie.Etat.Cycle.Especes["vairon"].Niveau, Is.EqualTo(2), "l'achat a eu lieu");
