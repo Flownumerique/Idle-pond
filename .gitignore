@@ -33,6 +33,9 @@ dist-ssr
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
 *.csproj
+!/outils/dotnet/*.csproj
+/outils/dotnet/bin/
+/outils/dotnet/obj/
 *.slnx
 *.sln
 *.pidb

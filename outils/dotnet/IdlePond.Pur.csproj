@@ -1,0 +1,127 @@
+<!--
+  IdlePond — les tests purs hors d'Unity (docs/CI.md).
+
+      dotnet test outils/dotnet/IdlePond.Pur.csproj
+
+  Compile le noyau, le simulateur, la partie et la persistance (sans moteur), et les tests
+  EditMode qui ne touchent ni à UnityEngine ni à l'interface : parité, canon, lexique,
+  équivalence de pas, sauvegarde, expéditions, refuge… Ce n'est pas la suite Unity : l'interface,
+  la scène, PlayMode et les captures restent à `outils/unity.sh`.
+
+  Un nouveau fichier est compilé d'office. S'il demande Unity, la compilation tombe : l'ajouter à
+  la liste `Remove` ci-dessous (et seulement alors).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <NoWarn>CS0618;CS8632;CS0436;NU1603</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IdlePond>$(MSBuildThisFileDirectory)../../Assets/IdlePond</IdlePond>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)bin/</BaseOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Racine.cs" />
+    <Compile Include="$(IdlePond)/Noyau/**/*.cs" />
+    <Compile Include="$(IdlePond)/Jeu/*.cs" />
+    <Compile Include="$(IdlePond)/Simulateur/*.cs" />
+    <Compile Include="$(IdlePond)/Tests/Outils/*.cs" />
+    <Compile Include="$(IdlePond)/Tests/*.cs" />
+    <!-- Demandent Unity (ou l'interface), ou doublent IsExternalInit du noyau. -->
+    <Compile Remove="$(IdlePond)/Jeu/Amorce.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/Bibliotheque.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/Boucle.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/EnvoiDuReleve.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/IdentiteDuBuild.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/IsExternalInit.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/ServicesDePartie.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/SuiviDeSauvegarde.cs" />
+    <Compile Remove="$(IdlePond)/Simulateur/IsExternalInit.cs" />
+    <Compile Remove="$(IdlePond)/Tests/AdaptationTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/AffichageDeLApplicationTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/AnnoncesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ApercuDeToutAmeliorerTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ApercusTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ArchitectureTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/AtelierTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/BibliothequeEnRayonsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/BibliothequeTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/BilanDAbsenceLisibleTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/CadrageTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/CaptationTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/CarteDesProfondeursTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/CatalogueDeSonsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ComparaisonDesEspecesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ConfirmationTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/DisponibilitesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/EauTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/EvenementsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ExplicationsDuHerosTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/FauneTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/FiltresDEspecesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/FinTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/FormatTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/GabaritsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/GainAuToucherTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/GenerateurDeSpritesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/GourTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/GrandirApercuTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/GuidageTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/HistoriqueDesViesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/HudTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/IconesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/IdentiteDuBuildTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/IntensitesDeRetourTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/IsExternalInit.cs" />
+    <Compile Remove="$(IdlePond)/Tests/LecteurDuRecitTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/LotsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/MagasinDeReglagesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/MareVivanteTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/MarquesDuHerosTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/MenuDuJeuTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/MenuPauseTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/MouvementsDeLAbsenceTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/NageTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/NoueElargieTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ObjectifsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/Outils/GenerateurDeReferences.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PagesDeLOeufTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PartieTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PerceeTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PlongeeTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PortraitDuHerosTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PreambuleTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PreparerLaRenaissanceTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ProgressionTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PuitsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/RecitTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ReductionsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/RefugeALEcranTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ReglagesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ReleveTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/RemonterDansLOeufTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/RenaissanceLisibleTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/RenduURPTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ResumeDeLaPartieTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/RevelationTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/SonsProvisoiresTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/SonsTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/SuiviDeSauvegardeTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/TribusTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/VoletTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/VoyageSurLaMareTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/VueDeSceneTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/VueDesTribusTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/VuesDeLaMareTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/WavTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>
