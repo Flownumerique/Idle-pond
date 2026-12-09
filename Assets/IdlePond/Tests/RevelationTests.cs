@@ -40,7 +40,7 @@ namespace IdlePond.Tests
             Assert.That(Revelation.Montre(pauvre, Tiroir.Especes), Is.True, "un rallié garde le tiroir");
         }
 
-        [Test, Description("la Bibliothèque paraît à la première découverte : un succès, un second creux")]
+        [Test, Description("le Carnet paraît à la première entrée à lire : un succès, un chapitre")]
         public void La_bibliotheque_a_la_premiere_decouverte()
         {
             var etat = Neuve();
@@ -53,18 +53,50 @@ namespace IdlePond.Tests
                 },
             };
             Assert.That(Revelation.Montre(avecUnSucces, Tiroir.Journal), Is.True);
-            var plusBas = etat with { Cycle = etat.Cycle with { PaliersOuverts = etat.Cycle.PaliersOuverts + 1 } };
-            Assert.That(Revelation.Montre(plusBas, Tiroir.Journal), Is.True);
+            Assert.That(Revelation.Montre(etat, Tiroir.Journal), Is.False, "rien à lire encore");
+            var avecUnChapitre = etat with
+            {
+                Permanent = etat.Permanent with
+                {
+                    Chapitres = new Dictionary<string, EntreeDeSucces> { [Chapitres.Tous.First().Id] = new EntreeDeSucces(0, default) },
+                },
+            };
+            Assert.That(Revelation.Montre(avecUnChapitre, Tiroir.Journal), Is.True, "un chapitre à lire");
         }
 
-        [Test, Description("arbitrage du 2026-12-09 : Explorer, qui ne montre que des destinations, à la première descente")]
-        public void Explorer_a_la_premiere_descente()
+        [Test, Description("arbitrage du 2026-12-09 : Explorer quand le passage au Gour peut s'ouvrir, pas avant")]
+        public void Explorer_au_passage_du_gour()
         {
-            var etat = Neuve() with { Cycle = Neuve().Cycle with { ManaCourant = Decimal.Zero } };
-            Assert.That(Revelation.Montre(etat, Tiroir.Debloquer), Is.False);
-            var plusBas = etat with { Cycle = etat.Cycle with { PaliersOuverts = 2 } };
-            Assert.That(Revelation.Montre(plusBas, Tiroir.Debloquer), Is.True, "la première descente");
-            var bonus = etat with { Cycle = etat.Cycle with { ManaCourant = Economie.CoutDeBonus(etat, RegistreDesBonus.ParId("noue-vase")) } };
+            var depart = Neuve();
+            var gour = Assises.Toutes[1];
+            var riche = new Decimal(1e30);
+            var neuve = depart with { Permanent = depart.Permanent with { ContenanceMana = riche } };
+            Assert.That(Revelation.Montre(neuve with { Cycle = neuve.Cycle with { ManaCourant = Decimal.Zero } }, Tiroir.Debloquer), Is.False, "partie neuve");
+
+            // Juste avant le seuil : on est devant la percée, mais rien ne l'ouvre.
+            var devant = neuve with { Cycle = neuve.Cycle with { PaliersOuverts = gour.IndexPremierPalier, ManaCourant = riche } };
+            Assert.That(Economie.EstUnePercee(devant.Cycle.PaliersOuverts), Is.True, "la fixture : le prochain creux est la percée");
+            Assert.That(Economie.PerceeOuverte(devant), Is.False, "la fixture : des tribus restent à rallier");
+            Assert.That(Revelation.Montre(devant, Tiroir.Debloquer), Is.False, "la percée est fermée");
+
+            // Les tribus ralliées mais pas de quoi payer : toujours rien.
+            var especes = new Dictionary<string, EtatEspece>(devant.Cycle.Especes);
+            foreach (var tribu in Economie.TribusARallierPourPercer(devant))
+                especes[tribu.Id] = new EtatEspece(true, 1);
+            var rallies = devant with { Cycle = devant.Cycle with { Especes = especes } };
+            var pauvre = rallies with { Cycle = rallies.Cycle with { ManaCourant = Decimal.Zero } };
+            Assert.That(Economie.PerceeOuverte(pauvre), Is.True);
+            Assert.That(Revelation.Montre(pauvre, Tiroir.Debloquer), Is.False, "le creux n'est pas payable");
+
+            // Au seuil : le passage s'ouvre.
+            Assert.That(Revelation.Montre(rallies, Tiroir.Debloquer), Is.True, "le passage s'ouvre");
+
+            // Une sauvegarde avancée rechargée : le Gour est creusé, l'entrée est là sans mana.
+            var avance = neuve with { Cycle = neuve.Cycle with { PaliersOuverts = gour.IndexPremierPalier + 1, ManaCourant = Decimal.Zero } };
+            Assert.That(Revelation.Montre(avance, Tiroir.Debloquer), Is.True, "le passage est franchi");
+
+            // Un achat n'est pas une destination.
+            var bonus = neuve with { Cycle = neuve.Cycle with { ManaCourant = Economie.CoutDeBonus(neuve, RegistreDesBonus.ParId("noue-vase")) } };
             Assert.That(Revelation.Montre(bonus, Tiroir.Debloquer), Is.False, "un achat n'est pas une destination");
         }
 

@@ -14,9 +14,13 @@ namespace IdlePond.Jeu.UI
     ///   - Toi, toujours : c'est le héros ;
     ///   - Mare (tiroir `Especes`, arbitrage du 2026-12-09), dès qu'un banc est payable, qu'une
     ///     tribu est ralliée, ou qu'une amélioration du lieu est payable ou déjà achetée ;
-    ///   - la Bibliothèque, à la première découverte : un succès, ou un second creux ouvert ;
-    ///   - Explorer (tiroir `Debloquer`), dès la première descente (un second creux ouvert) :
-    ///     il ne montre que des destinations, et la carte n'a de sens qu'à deux profondeurs ;
+    ///   - le Carnet (tiroir `Journal`), à la première entrée à lire : un chapitre ouvert ou un
+    ///     succès obtenu ;
+    ///   - Explorer (tiroir `Debloquer`, ticket #55, arbitrage du 2026-12-09), quand le joueur
+    ///     peut effectivement ouvrir le passage au Gour, le deuxième lieu : la percée est
+    ///     ouverte (tout le peuple de la Noue suit) et le creux est payable ; ou quand ce
+    ///     passage est déjà franchi. Aucune destination verrouillée ne justifie l'entrée à
+    ///     elle seule ;
     ///   - l'œuf et le Souffle, à l'approche d'une renaissance : la roche hors de portée, du
     ///     Souffle à gagner en rentrant, ou du Souffle déjà en poche.
     /// Après une première renaissance, tout reste montré.
@@ -34,7 +38,7 @@ namespace IdlePond.Jeu.UI
             switch (tiroir)
             {
                 case Tiroir.Especes: return EspecesUtiles(etat) || AmeliorationsUtiles(etat);
-                case Tiroir.Journal: return etat.Permanent.Succes.Count > 0 || etat.Cycle.PaliersOuverts > 1;
+                case Tiroir.Journal: return etat.Permanent.Succes.Count > 0 || etat.Permanent.Chapitres.Count > 0;
                 case Tiroir.Debloquer: return ExplorerUtile(etat);
                 case Tiroir.Oeuf: return SouffleUtile(etat);
                 default: return true;
@@ -48,8 +52,24 @@ namespace IdlePond.Jeu.UI
             || Economie.EstBloque(etat)
             || NoyauRenaissance.GainDeSoufflePrevu(etat).Gt(0);
 
-        /// Explorer : la première descente faite ; il n'y a de destination qu'à deux profondeurs.
-        public static bool ExplorerUtile(EtatJeu etat) => etat.Cycle.PaliersOuverts > 1;
+        /// <summary>
+        /// Explorer : le passage au Gour (le deuxième lieu) est franchi, ou peut l'être à
+        /// l'instant. « Peut l'être » se lit dans le noyau, sans règle de plus : c'est le prochain
+        /// creux, il est la percée vers le Gour (`EstUnePercee`), le peuple de la Noue suit
+        /// (`PerceeOuverte`, donc plus aucune `TribusARallierPourPercer`) et le réducteur
+        /// accepterait de creuser (mana et contenance). Avant cela, la carte n'a rien à offrir ;
+        /// après, une sauvegarde rechargée retrouve l'entrée, puisque le creux du Gour est ouvert.
+        /// </summary>
+        public static bool ExplorerUtile(EtatJeu etat)
+        {
+            var gour = Assises.Toutes[1];
+            var cible = etat.Cycle.PaliersOuverts;
+            if (cible > gour.IndexPremierPalier) return true;
+            return cible == gour.IndexPremierPalier
+                && Economie.EstUnePercee(cible)
+                && Economie.PerceeOuverte(etat)
+                && !ReferenceEquals(Reducteur.Creuser(etat), etat);
+        }
 
         /// Mare → Améliorations : un bonus de lieu déjà acheté, ou un qu'on peut payer.
         static bool AmeliorationsUtiles(EtatJeu etat) =>
