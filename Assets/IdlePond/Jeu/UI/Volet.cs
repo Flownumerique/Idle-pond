@@ -100,6 +100,29 @@ namespace IdlePond.Jeu.UI
     }
 
     /// <summary>
+    /// Le clavier sur les commandes de la tête du volet (#26) : un élément qui prend le focus
+    /// (Tab) et s'active par Entrée ou Espace, comme un bouton. L'événement s'arrête là : Espace
+    /// ne creuse pas, Entrée ne continue rien.
+    /// </summary>
+    public static class ClavierDuVolet
+    {
+        public static bool EstActivation(KeyCode touche) =>
+            touche == KeyCode.Return || touche == KeyCode.KeypadEnter || touche == KeyCode.Space;
+
+        public static void Activer(VisualElement element, Action action)
+        {
+            element.focusable = true;
+            element.tabIndex = 0;
+            element.RegisterCallback<KeyDownEvent>(evt =>
+            {
+                if (!EstActivation(evt.keyCode)) return;
+                evt.StopPropagation();
+                action();
+            });
+        }
+    }
+
+    /// <summary>
     /// La poignée du volet : glisser choisit la hauteur la plus proche au lâcher, toucher sans
     /// glisser passe à la suivante. Elle se pose sur la tête du tiroir, mais ignore ce qui
     /// commence sur un bouton. En paysage, on tire de côté.

@@ -1311,6 +1311,8 @@ namespace IdlePond.Noyau.Donnees
             public const string VOLET_DESEPINGLER = "Ne plus épingler";
             public const string VOLET_REPLIER = "Replier le panneau";
             public const string VOLET_DEPLIER = "Déplier le panneau";
+            public const string VOLET_MENU = "Disposition du panneau";
+            public const string VOLET_FERMER = "Fermer le panneau";
             public const string CADRAGE_LIEU = "Le lieu";
             public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
             /* Ticket #41 : la carte des profondeurs découvertes. */

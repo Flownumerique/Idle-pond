@@ -380,43 +380,87 @@ namespace IdlePond.Jeu.UI
             titres.Add(titreDuTiroir);
             titres.Add(sousTitreDuTiroir);
             tete.Add(titres);
-            // Navigation du 2026-12-08 (#26) : la hauteur du volet, et au PC l'épingle et le repli.
+            // Arbitrage du 2026-12-09 (#26) : la fermeture reste en accès direct ; la disposition du
+            // volet (hauteur, et au PC l'épingle et le repli) se range dans un menu secondaire.
             var boutons = Elements.Conteneur("volet-boutons", "volet-boutons");
-            voletReduire = BoutonDuVolet(boutons, Icones.REDUIRE, "volet-reduire", E.VOLET_REDUIRE,
-                () => ChoisirLaHauteur(Volet.Moins(HauteurChoisie)));
-            voletAgrandir = BoutonDuVolet(boutons, Icones.AGRANDIR, "volet-agrandir", E.VOLET_AGRANDIR,
-                () => ChoisirLaHauteur(Volet.Plus(HauteurChoisie)));
-            voletReplier = BoutonDuVolet(boutons, Icones.REPLIER, "volet-replier", E.VOLET_REPLIER, () =>
-            {
-                Volet.Replie = !Volet.Replie;
-                AppliquerLeVolet();
-            });
-            voletEpingler = BoutonDuVolet(boutons, Icones.EPINGLE, "volet-epingler", E.VOLET_EPINGLER, () =>
-            {
-                Volet.Epingle = !Volet.Epingle;
-                AppliquerLeVolet();
-            });
+            voletMenuBouton = BoutonDuVolet(boutons, Icones.POINTS, "volet-menu-bouton", E.VOLET_MENU,
+                () => OuvrirLeMenuDuVolet(!MenuDuVoletOuvert));
             tete.Add(boutons);
             var fermer = Elements.Conteneur("tiroir-fermer", "tiroir-fermer");
             fermer.Add(new Icone(Icones.CROIX));
+            fermer.tooltip = E.VOLET_FERMER;
             fermer.AddManipulator(new Clickable(() => dock.Fermer()));
+            ClavierDuVolet.Activer(fermer, () => dock.Fermer());
             tete.Add(fermer);
+            // Le menu se pose sur le tiroir, après la liste : il la recouvre au lieu de se glisser dessous.
+            voletMenu = Elements.Conteneur("volet-menu", "volet-menu");
+            voletReduire = CommandeDuVolet(voletMenu, Icones.REDUIRE, "volet-reduire", E.VOLET_REDUIRE,
+                () => ChoisirLaHauteur(Volet.Moins(HauteurChoisie)));
+            voletAgrandir = CommandeDuVolet(voletMenu, Icones.AGRANDIR, "volet-agrandir", E.VOLET_AGRANDIR,
+                () => ChoisirLaHauteur(Volet.Plus(HauteurChoisie)));
+            voletReplier = CommandeDuVolet(voletMenu, Icones.REPLIER, "volet-replier", E.VOLET_REPLIER, () =>
+            {
+                Volet.Replie = !Volet.Replie;
+                OuvrirLeMenuDuVolet(false);
+                AppliquerLeVolet();
+            });
+            voletEpingler = CommandeDuVolet(voletMenu, Icones.EPINGLE, "volet-epingler", E.VOLET_EPINGLER, () =>
+            {
+                Volet.Epingle = !Volet.Epingle;
+                OuvrirLeMenuDuVolet(false);
+                AppliquerLeVolet();
+            });
+            Elements.Montrer(voletMenu, false);
+            (tete.parent ?? tete).Add(voletMenu);
             // Glisser la tête choisit la hauteur la plus proche ; la toucher passe à la suivante.
             tete.AddManipulator(new PoigneeDuVolet(() => centre, () => paysage, ChoisirLaHauteur,
                 () => ChoisirLaHauteur(Volet.Suivante(HauteurChoisie))));
             AppliquerLeVolet();
         }
 
-        VisualElement voletReduire, voletAgrandir, voletReplier, voletEpingler;
+        VisualElement voletReduire, voletAgrandir, voletReplier, voletEpingler, voletMenu, voletMenuBouton;
+        bool menuDuVoletOuvert;
 
+        /// Un bouton de la tête : au doigt, à la souris et au clavier (focus, Entrée, Espace).
         static VisualElement BoutonDuVolet(VisualElement parent, string[] grille, string nom, string libelle, Action action)
         {
             var bouton = Elements.Conteneur("volet-bouton", nom);
             bouton.Add(new Icone(grille));
             bouton.tooltip = libelle;
             bouton.AddManipulator(new Clickable(action));
+            ClavierDuVolet.Activer(bouton, action);
             parent.Add(bouton);
             return bouton;
+        }
+
+        /// Une commande du menu de disposition : le pictogramme et son libellé écrit.
+        static VisualElement CommandeDuVolet(VisualElement menu, string[] grille, string nom, string libelle, Action action)
+        {
+            var commande = BoutonDuVolet(menu, grille, nom, libelle, action);
+            commande.AddToClassList("volet-commande");
+            commande.Add(Elements.Texte("lg", libelle, nom + "-libelle"));
+            return commande;
+        }
+
+        /// Déplier ou ranger le menu de disposition du volet.
+        public void OuvrirLeMenuDuVolet(bool ouvert)
+        {
+            if (voletMenu == null) return;
+            menuDuVoletOuvert = ouvert;
+            Elements.Montrer(voletMenu, ouvert);
+            Elements.Marquer(voletMenuBouton, "actif", ouvert);
+        }
+
+        public bool MenuDuVoletOuvert => menuDuVoletOuvert;
+
+        /// Le focus est-il sur une commande de la tête du volet ? Espace y active la commande,
+        /// il ne creuse pas.
+        bool FocusSurUneCommandeDuVolet()
+        {
+            var focus = racine?.panel?.focusController?.focusedElement as VisualElement;
+            for (var e = focus; e != null; e = e.parent)
+                if (e.ClassListContains("volet-bouton") || e.ClassListContains("tiroir-fermer")) return true;
+            return false;
         }
 
         /// Navigation du 2026-12-08 (#26) : la hauteur du volet, gardée le temps de la session.
@@ -454,8 +498,12 @@ namespace IdlePond.Jeu.UI
             Elements.Marquer(voletAgrandir, "inactif", HauteurChoisie == HauteurDuVolet.Etendu);
             Elements.Marquer(voletEpingler, "actif", VoletEpingle);
             Elements.Marquer(voletReplier, "actif", VoletReplie);
-            voletEpingler.tooltip = VoletEpingle ? E.VOLET_DESEPINGLER : E.VOLET_EPINGLER;
-            voletReplier.tooltip = VoletReplie ? E.VOLET_DEPLIER : E.VOLET_REPLIER;
+            var libelleEpingle = VoletEpingle ? E.VOLET_DESEPINGLER : E.VOLET_EPINGLER;
+            var libelleRepli = VoletReplie ? E.VOLET_DEPLIER : E.VOLET_REPLIER;
+            voletEpingler.tooltip = libelleEpingle;
+            voletReplier.tooltip = libelleRepli;
+            Elements.Poser(voletEpingler.Q<Label>(), libelleEpingle);
+            Elements.Poser(voletReplier.Q<Label>(), libelleRepli);
         }
 
         static void ConfigurerLeDefilement(ScrollView defilement)
@@ -778,6 +826,12 @@ namespace IdlePond.Jeu.UI
 
         void Reculer()
         {
+            // Le menu de disposition se range avant tout : Échap ne ferme pas le panneau d'un coup.
+            if (MenuDuVoletOuvert)
+            {
+                OuvrirLeMenuDuVolet(false);
+                return;
+            }
             switch (Raccourcis.Echap(accueil.Ouvert, pause.Ouverte, dock.Actif != Tiroir.Aucun, reglagesDepuisLaPause,
                 vues != null && vues.Reduite, SousPageOuverte()))
             {
@@ -826,7 +880,7 @@ namespace IdlePond.Jeu.UI
                 && Raccourcis.ContinuerPermis(reglages.Courants, accueil.Ouvert, dock.Actif != Tiroir.Aucun))
                 accueil.Continuer();
             if (!Raccourcis.Permis(reglages.Courants, accueil.Ouvert, pause.Ouverte, vues != null && vues.Reduite)) return;
-            if (Input.GetKeyDown(KeyCode.Space)) partie.Creuser();
+            if (Input.GetKeyDown(KeyCode.Space) && !FocusSurUneCommandeDuVolet()) partie.Creuser();
             foreach (var (touche, pave, quel) in TOUCHES_DES_TIROIRS)
                 if ((Input.GetKeyDown(touche) || Input.GetKeyDown(pave)) && dock.EstMontre(quel))
                     dock.Choisir(dock.Actif == quel ? Tiroir.Aucun : quel);
@@ -980,6 +1034,8 @@ namespace IdlePond.Jeu.UI
         {
             if (racine == null) return;
             var actif = dock.Actif;
+            // Changer de tiroir ou le fermer range le menu de disposition.
+            OuvrirLeMenuDuVolet(false);
             // Chaque tiroir s'ouvre à sa hauteur (choisie dans la session, sinon la sienne).
             AppliquerLeVolet();
             // Le bilan d'absence ne reste pas derrière un tiroir : ouvrir un tiroir, c'est
