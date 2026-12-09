@@ -121,8 +121,8 @@ namespace IdlePond.TestsDeJeu
             Assert.That(arbre.Q("lieu").Q<Label>().text, Is.Not.Empty, "le lieu porte son nom");
         }
 
-        [UnityTest, Description("navigation du 2026-12-08 : Explorer paraît au dock à la première descente, et mène à la carte sans rien acheter")]
-        public IEnumerator Explorer_parait_a_la_premiere_descente_et_mene_a_la_carte()
+        [UnityTest, Description("navigation du 2026-12-09 (#55) : Explorer paraît au dock une fois le passage au Gour franchi, et mène à la carte sans rien acheter")]
+        public IEnumerator Explorer_parait_au_passage_du_gour_et_mene_a_la_carte()
         {
             var bouton = arbre.Q("dock-explorer");
             Assert.That(bouton, Is.Not.Null);
@@ -130,10 +130,10 @@ namespace IdlePond.TestsDeJeu
             // charge de départ peut déjà payer un bonus, et la mémoire de séance le garderait.
             var partie = ServicesDePartie.Partie;
             var e = partie.Etat;
-            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 2 } });
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = Assises.Toutes[1].IndexPremierPalier + 1 } });
             yield return null;
             yield return null;
-            Assert.That(Visible(bouton), Is.True, "la première descente le révèle");
+            Assert.That(Visible(bouton), Is.True, "le passage au Gour franchi le révèle");
             Assert.That(bouton.Q<Label>().text, Is.EqualTo(Textes.Ecran.DOCK_EXPLORER));
 
             racine.Ouvrir(Tiroir.Debloquer);

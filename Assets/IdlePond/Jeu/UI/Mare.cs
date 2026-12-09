@@ -59,6 +59,8 @@ namespace IdlePond.Jeu.UI
             public Label Confirmation;
             public IVisualElementScheduledItem FinDeLaConfirmation;
             public BoutonDAchat Achat;
+            /// Dans le détail de la tribu (ticket #35) : monter d'un coup jusqu'au prochain bonus.
+            public BoutonDAchat AchatAuSeuil;
             /// Sous la fiche : où elle peut partir, ce qu'elle peut rapporter (spec du 2026-11-27).
             public Expedition Expedition;
         }
@@ -69,9 +71,6 @@ namespace IdlePond.Jeu.UI
         readonly Action<string> surCaptation;
         readonly Func<string, UnityEngine.Sprite> portraitDe;
         readonly Action<string, string> surExpedition;
-        readonly VisualElement puceUnCran;
-        readonly VisualElement puceAuSeuil;
-        readonly VisualElement facon;
         readonly VisualElement plusLoin;
         readonly VisualElement filtres;
         readonly Dictionary<FiltreDEspeces, VisualElement> pucesDeFiltre = new Dictionary<FiltreDEspeces, VisualElement>();
@@ -79,13 +78,12 @@ namespace IdlePond.Jeu.UI
         /// Les lieux repliés d'un toucher sur leur en-tête (ticket #35) : le temps de la séance.
         readonly HashSet<string> lieuxReplies = new HashSet<string>();
 
-        public FiltreDEspeces Filtre { get; private set; } = FiltreDEspeces.Toutes;
+        /// Ticket #35 : la liste s'ouvre sur les habitants du lieu actuel. Tant qu'un seul lieu
+        /// est atteint, ce filtre ne distingue rien : la liste entière se montre, sans filtres.
+        public FiltreDEspeces Filtre { get; private set; } = FiltreDEspeces.LieuActuel;
 
         public ComparaisonDesEspeces Comparaison { get; }
 
-        /// Comment « Monter » achète : un cran, ou un lot jusqu'au prochain seuil. Un choix
-        /// d'écran, gardé le temps de la séance — il ne change aucune règle.
-        bool parLot;
         sealed class Groupe
         {
             public Assise Lieu;
@@ -122,23 +120,15 @@ namespace IdlePond.Jeu.UI
             this.surCaptation = surCaptation;
             racine.AddToClassList("panneau");
 
-            // En tête : la façon de monter. Deux puces, comme les vues de « Débloquer ».
-            facon = Elements.Conteneur("filtres filtres-mana", "facon-de-monter");
-            facon.Add(Elements.Texte("doux sm facon-de-monter-titre", E.FACON_DE_MONTER));
-            puceUnCran = Puce("monter-un-cran", E.MONTER_UN_CRAN, false);
-            puceAuSeuil = Puce("monter-au-seuil", E.MONTER_JUSQU_AU_SEUIL, true);
-            facon.Add(puceUnCran);
-            facon.Add(puceAuSeuil);
-            racine.Add(facon);
-            ChoisirLaFacon(false);
-
-            // Ticket #35 : toutes, celles du lieu où l'on est, celles qu'on peut payer.
+            // Ticket #35 : toutes, celles du lieu où l'on est, celles qu'on peut payer. Les
+            // filtres ne paraissent qu'au deuxième lieu atteint ; l'achat se fait d'un niveau, et
+            // « jusqu'au prochain bonus » vit dans le détail de chaque tribu.
             filtres = Elements.Conteneur("filtres filtres-especes", "filtres-especes");
             PuceDeFiltre(FiltreDEspeces.Toutes, E.FILTRE_TOUTES, "filtre-toutes");
             PuceDeFiltre(FiltreDEspeces.LieuActuel, E.FILTRE_LIEU_ACTUEL, "filtre-lieu-actuel");
             PuceDeFiltre(FiltreDEspeces.Disponibles, E.FILTRE_DISPONIBLES, "filtre-disponibles");
             racine.Add(filtres);
-            Filtrer(FiltreDEspeces.Toutes);
+            Filtrer(Filtre);
             // Ticket #57 : la comparaison, repliée ; la liste simple reste dans son ordre.
             Comparaison = new ComparaisonDesEspeces(racine);
             aucune = Elements.Texte("doux sm aucune-disponible", E.AUCUNE_DISPONIBLE, "aucune-disponible");
@@ -168,18 +158,6 @@ namespace IdlePond.Jeu.UI
                 plusLoin.Add(Elements.Texte("doux base", E.INCONNU));
                 racine.Add(plusLoin);
             }
-        }
-
-        VisualElement Puce(string nom, string libelle, bool lot)
-        {
-            var puce = Elements.Conteneur("filtre", nom);
-            puce.Add(Elements.Texte("sm", libelle));
-            puce.AddManipulator(new Clickable(() =>
-            {
-                ChoisirLaFacon(lot);
-                if (dernier != null) Rafraichir(dernier);
-            }));
-            return puce;
         }
 
         void PuceDeFiltre(FiltreDEspeces filtre, string libelle, string nom)
@@ -228,13 +206,6 @@ namespace IdlePond.Jeu.UI
         public static bool LotEnDeca(int niveau, int crans) =>
             niveau > 0 && crans > 0 && niveau + crans < Economie.ProchainSeuilDeNiveau(niveau);
 
-        void ChoisirLaFacon(bool lot)
-        {
-            parLot = lot;
-            Elements.Marquer(puceUnCran, "actif", !lot);
-            Elements.Marquer(puceAuSeuil, "actif", lot);
-        }
-
         static Groupe EnTeteDeLieu(Assise lieu)
         {
             var groupe = new Groupe { Lieu = lieu };
@@ -258,18 +229,20 @@ namespace IdlePond.Jeu.UI
         {
             dernier = etat;
 
-            // Ticket #35 : la façon d'améliorer ne sert qu'une fois une espèce accueillie ; des
-            // espèces encore hors d'atteinte, une seule se montre, l'indice de la prochaine
-            // rencontre. Le catalogue complet reste dans la Bibliothèque.
-            var accueillie = cartes.Any(c => NiveauDe(etat, c.Espece.Id) > 0);
-            Elements.Montrer(facon, accueillie);
-            // Les filtres servent dès qu'il y a de quoi trier : une tribu accueillie.
-            Elements.Montrer(filtres, accueillie);
-            Elements.Montrer(Comparaison.Racine, accueillie);
+            // Ticket #35 : des espèces encore hors d'atteinte, une seule se montre, l'indice de
+            // la prochaine rencontre. Le catalogue complet reste dans la Bibliothèque.
+            // Le rythme de l'exploration : le choix du lieu paraît au deuxième lieu atteint, la
+            // comparaison à la deuxième tribu accueillie. Avant, la carte du premier vairon est
+            // seule en tête, avec son niveau et son action Améliorer.
+            var lieuxAtteints = groupes.Count(g => g.Lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts);
+            var tribusAccueillies = cartes.Count(c => NiveauDe(etat, c.Espece.Id) > 0);
+            Elements.Montrer(filtres, tribusAccueillies > 0 && lieuxAtteints >= 2);
+            Elements.Montrer(Comparaison.Racine, tribusAccueillies >= 2);
             Comparaison.Rafraichir(etat);
-            if (!accueillie && Filtre != FiltreDEspeces.Toutes) Filtrer(FiltreDEspeces.Toutes);
+            // Un seul lieu atteint : le filtre choisi ne trie rien, la liste se montre entière.
+            var filtre = lieuxAtteints >= 2 ? Filtre : FiltreDEspeces.Toutes;
             var prochaine = ProchaineRencontre(etat);
-            var retenues = new HashSet<Carte>(cartes.Where(c => Retenue(Filtre, etat, c.Espece)));
+            var retenues = new HashSet<Carte>(cartes.Where(c => Retenue(filtre, etat, c.Espece)));
 
             foreach (var carte in cartes)
             {
@@ -283,6 +256,7 @@ namespace IdlePond.Jeu.UI
                 carte.Icone.style.color = atteinte ? new StyleColor(carte.Couleur) : new StyleColor(StyleKeyword.Null);
                 Elements.Montrer(carte.Achat.Racine, atteinte);
                 Elements.Montrer(carte.Detail, atteinte && niveau > 0);
+                Elements.Montrer(carte.AchatAuSeuil.Racine, atteinte && niveau > 0);
                 PoserLePortrait(carte, atteinte && niveau > 0 ? portraitDe?.Invoke(espece.Id) : null);
                 Elements.Montrer(carte.Indice, !(atteinte && niveau > 0));
                 Elements.Marquer(carte.Racine, "avec-expedition", carte.Expedition.Rafraichir(etat, atteinte && niveau > 0 && retenues.Contains(carte)));
@@ -314,13 +288,15 @@ namespace IdlePond.Jeu.UI
                         : Format.Remplir(E.PROCHAIN_SEUIL, prochain.MultiplicateurCumule.ToString("0", CultureInfo.InvariantCulture), prochain.Seuil);
                 }
                 var libelle = niveau == 0 ? E.VERBE_DEBLOQUER : E.MONTER;
-                if (parLot && niveau > 0)
+                if (niveau > 0)
                 {
-                    // Le lot payable à l'instant : son nombre de crans et son prix entier. S'il
-                    // n'y en a aucun, le bouton garde le prix d'un cran, celui qu'on attend.
+                    // Le lot payable à l'instant, dans le détail : son nombre de crans et son prix
+                    // entier. S'il n'y en a aucun, le bouton garde le prix d'un cran, celui qu'on
+                    // attend.
                     var lot = Economie.LotDeNiveaux(etat, espece);
-                    cout = lot.Cout;
-                    if (lot.Crans > 1) libelle = Format.Remplir(E.MONTER_PLUSIEURS, lot.Crans);
+                    Elements.Poser(carte.AchatAuSeuil.Libelle, lot.Crans > 1 ? Format.Remplir(E.MONTER_PLUSIEURS, lot.Crans) : E.MONTER_JUSQU_AU_SEUIL);
+                    Elements.Poser(carte.AchatAuSeuil.Cout, Format.Cout(lot.Cout));
+                    carte.AchatAuSeuil.Expliquer(Disponibilites.EnMana(etat, lot.Cout));
                     // Ticket #57 : un lot que le mana arrête avant le seuil le dit.
                     if (LotEnDeca(niveau, lot.Crans) && texteDuSeuil != null)
                         texteDuSeuil = Format.Remplir(E.LOT_EN_DECA, texteDuSeuil, niveau + lot.Crans);
@@ -345,7 +321,7 @@ namespace IdlePond.Jeu.UI
                 // rencontre (ticket #35) : alors son en-tête la situe, verrouillé.
                 var visible = atteint || (prochaine != null && groupe.Cartes.Contains(prochaine));
                 // Filtrée, la liste ne garde que les lieux où une carte reste à voir.
-                if (Filtre != FiltreDEspeces.Toutes)
+                if (filtre != FiltreDEspeces.Toutes)
                     visible &= groupe.Cartes.Any(c => retenues.Contains(c) && (c.Espece.Palier < etat.Cycle.PaliersOuverts || ReferenceEquals(c, prochaine)));
                 if (visible) unLieuVisible = true;
                 var replie = lieuxReplies.Contains(lieu.Id);
@@ -368,8 +344,8 @@ namespace IdlePond.Jeu.UI
                 precedent = lieu;
             }
             // « ??? » au-delà de ce qui est livré : seulement quand tout le reste est atteint.
-            if (plusLoin != null) Elements.Montrer(plusLoin, toutAtteint && Filtre == FiltreDEspeces.Toutes);
-            Elements.Montrer(aucune, !unLieuVisible && Filtre != FiltreDEspeces.Toutes);
+            if (plusLoin != null) Elements.Montrer(plusLoin, toutAtteint && filtre == FiltreDEspeces.Toutes);
+            Elements.Montrer(aucune, !unLieuVisible && filtre != FiltreDEspeces.Toutes);
         }
 
         /// La prochaine rencontre (ticket #35) : la carte de l'espèce la moins profonde qu'on
@@ -393,7 +369,7 @@ namespace IdlePond.Jeu.UI
         /// l'achat (`Apercus`). Caché tant que la confirmation d'un achat est montrée.
         void Apercevoir(Carte carte, EtatJeu etat)
         {
-            var apercu = Apercus.DeLEspece(etat, carte.Espece, parLot);
+            var apercu = Apercus.DeLEspece(etat, carte.Espece, false);
             var confirme = carte.Confirmation.style.display == DisplayStyle.Flex;
             Elements.Montrer(carte.Apercu, apercu != null && !confirme);
             if (apercu == null) return;
@@ -466,6 +442,16 @@ namespace IdlePond.Jeu.UI
             carte.Detail.Add(rail);
             carte.Seuil = Elements.Texte("souffle-doux xs");
             carte.Detail.Add(carte.Seuil);
+            carte.AchatAuSeuil = new BoutonDAchat("bouton-compact bouton-au-seuil", E.MONTER_JUSQU_AU_SEUIL, () =>
+            {
+                if (dernier == null || NiveauDe(dernier, espece.Id) == 0) return;
+                var avant = dernier;
+                surLot(espece.Id);
+                Confirmer(carte, avant, dernier);
+            }) { TaireLeManque = true };
+            carte.AchatAuSeuil.Racine.name = "au-seuil-" + espece.Id;
+            carte.Detail.Add(carte.AchatAuSeuil.Racine);
+            carte.AchatAuSeuil.PoserLaRaisonDans(carte.Detail);
             infos.Add(carte.Detail);
 
             carte.Indice = Elements.Texte("doux xs");
@@ -483,7 +469,6 @@ namespace IdlePond.Jeu.UI
                 if (dernier == null) return;
                 var avant = dernier;
                 if (NiveauDe(dernier, espece.Id) == 0) surDeblocage(espece.Id);
-                else if (parLot) surLot(espece.Id);
                 else surNiveau(espece.Id);
                 // L'achat a rafraîchi la carte (`dernier`) dans le même appel.
                 Confirmer(carte, avant, dernier);
