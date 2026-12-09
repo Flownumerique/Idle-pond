@@ -268,6 +268,15 @@ namespace IdlePond.TestsDeJeu
         }
 
         [UnityTest]
+        public IEnumerator A_propos_dit_le_format_reconnu_et_le_format_choisi()
+        {
+            yield return OuvrirLaCategorie("onglet-a-propos");
+            var format = racine.Q<Label>("a-propos-format");
+            Assert.That(format, Is.Not.Null, "la ligne est dans À propos");
+            Assert.That(format.text, Does.StartWith("Écran reconnu : ").And.Contain("choisi : "));
+        }
+
+        [UnityTest]
         public IEnumerator Envoyer_le_releve_l_ecrit_a_cote_de_la_partie_hors_navigateur()
         {
             yield return OuvrirLaCategorie("onglet-a-propos");
