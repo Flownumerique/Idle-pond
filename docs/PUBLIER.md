@@ -148,6 +148,8 @@ Le fichier va dans `persistentDataPath`, monté sur IndexedDB : chaque écriture
 fois IndexedDB confirmé ; « en cours » tant qu'il n'a pas répondu ; un échec d'écriture (la
 précédente reste intacte, écriture par fichier temporaire) ou de confirmation (10 s sans
 réponse, stockage plein ou bloqué), avec la dernière heure confirmée.
+Chaque demande porte le numéro de son écriture : la réponse tardive d'une écriture plus
+ancienne est ignorée et ne confirme jamais la plus récente.
 
 Limites : une fermeture forcée perd au plus ce qui a été joué depuis la dernière écriture
 (10 s, ou depuis la perte de focus). En navigation privée, ou si le site efface ses données,
