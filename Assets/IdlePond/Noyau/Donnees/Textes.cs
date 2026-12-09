@@ -1341,6 +1341,8 @@ namespace IdlePond.Noyau.Donnees
             public const string CARTE_UN_BONUS_A_PRENDRE = "1 bonus à prendre";
             public const string CARTE_BONUS_A_PRENDRE = "{0} bonus à prendre";
             public const string CARTE_BONUS_S_OUVRE = "un bonus s’ouvre à la maîtrise {0}";
+            public const string CARTE_UNE_TRIBU_ACCUEILLIE = "1 tribu accueillie";
+            public const string CARTE_TRIBUS_ACCUEILLIES = "{0} tribus accueillies";
             public const string CARTE_BONUS_DU_LIEU = "Améliorations du lieu";
             public const string INCONNU = "???";
             public const string PLUS_BAS_QUE = "plus bas que {0}";
