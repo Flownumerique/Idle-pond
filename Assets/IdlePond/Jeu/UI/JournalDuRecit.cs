@@ -42,6 +42,9 @@ namespace IdlePond.Jeu.UI
         public int Ouverts { get; private set; }
         public int Nouveaux { get; private set; }
 
+        /// Le dernier chapitre ouvert, que l'accueil du Carnet met en avant ; null s'il n'y en a pas.
+        public Chapitre Dernier => ouverts.Count > 0 ? ouverts[ouverts.Count - 1] : null;
+
         /// Le chapitre ouvert dans le lecteur ; null sur le sommaire.
         public string EnLecture { get; private set; }
 

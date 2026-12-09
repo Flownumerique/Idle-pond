@@ -2092,6 +2092,12 @@
     margin-top: 8px;
 }
 
+/* Revue Carnet : le dernier chapitre ouvert, en tête du sommaire, sur toute la largeur. */
+.bibliotheque-dernier {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
 .bibliotheque-acces {
     width: 48%;
     min-height: 96px;
