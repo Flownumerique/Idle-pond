@@ -38,7 +38,9 @@ Le C# est la seule vérité de la mécanique ; l'ancienne version web (React,
 Phaser, Vite) dort dans [`archive/web/`](archive/web/README.md) et ne sert plus
 ni à jouer ni à tester.
 
-Ce qui reste à faire, dans l'ordre : [`docs/ROADMAP.md`](docs/ROADMAP.md). Le
+Ce qui reste à faire, dans l'ordre : [`docs/ROADMAP.md`](docs/ROADMAP.md).
+Les tickets ouverts, rangés en phases : [`docs/ROADMAP-TICKETS.md`](docs/ROADMAP-TICKETS.md) ;
+les décisions en attente : [`docs/QUESTIONS-AUTEUR-2026-12-09.md`](docs/QUESTIONS-AUTEUR-2026-12-09.md). Le
 lexique et la fiction : [`docs/CODEX.md`](docs/CODEX.md). Qui fait foi sur quoi :
 [`docs/PRESEANCE.md`](docs/PRESEANCE.md).
 
