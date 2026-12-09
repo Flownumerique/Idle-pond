@@ -1957,11 +1957,10 @@
     transition-duration: 0s;
 }
 
-/* Especes : la facon de monter (un cran, ou un lot). */
+/* Especes : « jusqu au prochain bonus » vit dans le detail de la tribu (ticket #35). */
 
-.facon-de-monter-titre {
-    align-self: center;
-    margin: 0 24px 16px 0;
+.bouton-au-seuil {
+    margin-top: 8px;
 }
 
 /* Le bilan d absence (ticket #24) : une ligne par chose qui a eu lieu ; le gain sous la duree ;
