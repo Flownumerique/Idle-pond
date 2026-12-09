@@ -72,5 +72,26 @@ namespace IdlePond.Tests
             var (avec, _) = Ouvrir(AuRang(1, enRoute));
             Assert.That(Visible(avec.Q("laisse-expedition")));
         }
+
+        [Test]
+        public void La_capacite_avant_apres_vient_de_la_vraie_renaissance()
+        {
+            var etat = AuRang(1);
+            var (racine, _) = Ouvrir(etat);
+            var apres = IdlePond.Noyau.Renaissance.Renaitre(etat).Permanent;
+            Assert.That(racine.Q<Label>("capacite-avant-apres").text, Is.EqualTo(Format.Remplir(E.CAPACITE_AVANT_APRES,
+                Format.Montant(etat.Permanent.ContenanceMana), Format.Montant(apres.ContenanceMana))));
+        }
+
+        [Test]
+        public void La_densite_ne_se_dit_que_si_la_renaissance_la_fait_monter()
+        {
+            var etat = AuRang(1);
+            var (racine, _) = Ouvrir(etat);
+            var apres = IdlePond.Noyau.Renaissance.Renaitre(etat).Permanent;
+            var monte = false;
+            for (var i = 0; i < apres.Densites.Count; i++) monte |= apres.Densites[i] > etat.Permanent.Densites[i];
+            Assert.That(Visible(racine.Q("densite-gagnee")), Is.EqualTo(monte));
+        }
     }
 }

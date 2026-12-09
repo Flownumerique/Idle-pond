@@ -38,6 +38,8 @@ namespace IdlePond.Jeu.UI
         readonly Label contenance;
         readonly Label apres;
         readonly Label gainNul;
+        readonly Label capaciteAvantApres;
+        readonly Label densiteGagnee;
         readonly VisualElement garde;
         readonly Label compteDeLaGarde;
         readonly Label encoreAChoisir;
@@ -78,6 +80,10 @@ namespace IdlePond.Jeu.UI
             tuileDeContenance.Add(Elements.Texte("doux xs", E.CONTENANCE_GARDEE));
             contenance = Elements.Texte("chiffre mana xl");
             tuileDeContenance.Add(contenance);
+            // Revue Renaissance : l'acquis de séjour (en %) et la capacité qu'il fixe, lue sur
+            // la vraie renaissance appliquée à une copie — jamais recalculée ici.
+            capaciteAvantApres = Elements.Texte("doux xs", "", "capacite-avant-apres");
+            tuileDeContenance.Add(capaciteAvantApres);
             grille.Add(tuileDeContenance);
             racine.Add(grille);
             // Un gain nul s'explique ; il ne bloque rien.
@@ -86,7 +92,9 @@ namespace IdlePond.Jeu.UI
 
             var charge = Elements.Conteneur("rangee entre renaissance-lignes");
             charge.Add(Elements.Texte("doux sm", E.CHARGE_GARDEE));
-            charge.Add(Elements.Texte("chiffre densite sm", E.PLUS_DENSE));
+            // N'est dit que si la renaissance rend réellement la mare plus dense.
+            densiteGagnee = Elements.Texte("chiffre densite sm", E.PLUS_DENSE, "densite-gagnee");
+            charge.Add(densiteGagnee);
             racine.Add(charge);
 
             var colonnes = Elements.Conteneur("deux-colonnes");
@@ -227,6 +235,14 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(gainNul, prevu.Lte(0));
             var acquis = (int)Math.Round(etat.Cycle.AcquisDeSejour * 100, MidpointRounding.AwayFromZero);
             Elements.Poser(contenance, Format.Remplir(E.POURCENT, acquis));
+            // Le réducteur sur une copie : ce que la renaissance fixerait vraiment.
+            var apresRenaissance = NoyauRenaissance.Renaitre(etat).Permanent;
+            Elements.Poser(capaciteAvantApres, Format.Remplir(E.CAPACITE_AVANT_APRES,
+                Format.Montant(etat.Permanent.ContenanceMana), Format.Montant(apresRenaissance.ContenanceMana)));
+            var plusDense = false;
+            for (var i = 0; i < apresRenaissance.Densites.Count; i++)
+                if (apresRenaissance.Densites[i] > etat.Permanent.Densites[i]) plusDense = true;
+            Elements.Montrer(densiteGagnee, plusDense);
         }
     }
 }
