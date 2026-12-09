@@ -19,6 +19,9 @@ namespace IdlePond.Noyau
     ///   Perdu    : espèces débloquées et leurs niveaux, paliers ouverts, mana
     ///              courant, bonus de lieu et techniques (payés en mana).
     ///   Le mana expire vers l'ambiant — il n'est pas détruit (Tier 0 §5).
+    ///
+    /// L'exception volontaire du refuge (2026-12-09, noyau §3.1 amendé) : une fois réalisé, les
+    /// creux qu'il tient restent ouverts (`Refuges.PointDeReveil`). C'est la seule différence.
     /// </summary>
     public static class Renaissance
     {
@@ -141,7 +144,10 @@ namespace IdlePond.Noyau
 
             return etat with
             {
-                Cycle = CycleInitial() with { Reliques = gardes },
+                // Le refuge (2026-12-09, D4, D5) : une fois réalisé, le héros se réveille sous les
+                // racines, la Noue ouverte au-dessus de lui. Sans refuge, le point de réveil est
+                // `PALIERS_OUVERTS_AU_DEPART`, comme avant. Rien d'autre ne change.
+                Cycle = CycleInitial() with { Reliques = gardes, PaliersOuverts = Refuges.PointDeReveil(etat) },
                 Permanent = etat.Permanent with
                 {
                     Densites = densites,

@@ -175,6 +175,7 @@ namespace IdlePond.Jeu
                 case GenreDEvenement.AmeliorationAchetee:
                 case GenreDEvenement.TechniqueApprise:
                 case GenreDEvenement.OffrandeFaite:
+                case GenreDEvenement.AmenagementRealise:
                     return true;
                 default:
                     return false;

@@ -71,6 +71,7 @@ namespace IdlePond.Jeu.UI
         Succes succes;
         AmeliorationsDeRenaissance ameliorations;
         Debloquer debloquer;
+        PremierRetourALaNoue premierRetour;
         /// Ticket #32 (arbitrage du 2026-12-09) : Mare → Améliorations, et les techniques du héros.
         AmeliorationsDuLieu ameliorationsDuLieu;
         PagesDeLaMare pagesDeLaMare;
@@ -286,7 +287,10 @@ namespace IdlePond.Jeu.UI
             // Ticket #58 : préparer la renaissance d'un côté, dépenser le Souffle de l'autre.
             pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
                 racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
-            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"));
+            // Le refuge (2026-12-09, #74) : sa fiche, dans la carte de la Noue.
+            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.Amenager(id));
+            // #77 : le premier retour à la berge après un réveil au refuge, joué une fois.
+            premierRetour = new PremierRetourALaNoue(racine, SceneDessinee, id => p.ConsignerUneScene(id));
             // Ticket #32 (arbitrage du 2026-12-09) : la gestion locale dans Mare, en deux onglets ;
             // le lieu actuel est celui que la mare montre, comme l'étiquette du lieu.
             ameliorationsDuLieu = new AmeliorationsDuLieu(racine.Q<VisualElement>("ameliorations-du-lieu"),
@@ -377,6 +381,7 @@ namespace IdlePond.Jeu.UI
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
                 ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, techniques.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
+                premierRetour.Rafraichir,
             };
             AppliquerLeTiroir();
         }

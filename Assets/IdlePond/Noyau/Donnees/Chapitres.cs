@@ -43,6 +43,10 @@ namespace IdlePond.Noyau.Donnees
             /* — Acte IV · Le refuge (2026-12-02) — à l'entrée de la Fosse ——————————————— */
             new Chapitre("chapitre-la-fissure", 4, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 31)),
             new Chapitre("chapitre-un-endroit", 4, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 37)),
+            // Le refuge réalisé (2026-12-09, D8) : au pas qui suit la réalisation. Rangé avec
+            // l'acte IV et non en queue — le registre suit l'arc (`RecitTests`), et « Franchir »
+            // reste le dernier ; les saves lisent les chapitres par identifiant, pas par rang.
+            new Chapitre(L_ARCHE_TIENT, 4, new DeclencheurDeSucces(QuoiDeclencheur.AmenagementsRealises, 1)),
 
             /* — Acte V · La voix — à l'entrée de la Faille ———————————————————————————— */
             new Chapitre("chapitre-des-mots", 5, new DeclencheurDeSucces(QuoiDeclencheur.ProfondeurMax, 43)),
@@ -68,6 +72,9 @@ namespace IdlePond.Noyau.Donnees
 
         /// Le dernier chapitre : il ouvre le générique (2026-12-02).
         public const string FRANCHIR = "chapitre-franchir";
+
+        /// Le chapitre de la réalisation du refuge (2026-12-09, D8). PROVISOIRE.
+        public const string L_ARCHE_TIENT = "chapitre-l-arche-tient";
 
         static readonly IReadOnlyDictionary<string, Chapitre> PAR_ID = Tous.ToDictionary(c => c.Id);
 

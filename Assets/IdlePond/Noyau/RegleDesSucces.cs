@@ -98,6 +98,12 @@ namespace IdlePond.Noyau
                     return PalierAuComplet(etat, declencheur.Palier);
                 case QuoiDeclencheur.Offrandes:
                     return etat.Permanent.Offrandes >= declencheur.Seuil;
+                // Le refuge (2026-12-09) : un chapitre ouvert ne se referme pas, un aménagement
+                // réalisé ne se défait pas.
+                case QuoiDeclencheur.Chapitre:
+                    return declencheur.Espece != null && etat.Permanent.Chapitres.ContainsKey(declencheur.Espece);
+                case QuoiDeclencheur.AmenagementsRealises:
+                    return Refuges.Realises(etat) >= declencheur.Seuil;
                 default:
                     throw new InvalidOperationException($"Déclencheur inconnu : {declencheur.Quoi}");
             }
@@ -286,6 +292,10 @@ namespace IdlePond.Noyau
                     return null;
                 case QuoiDeclencheur.Offrandes:
                     return etat.Permanent.Offrandes;
+                case QuoiDeclencheur.Chapitre:
+                    return declencheur.Espece != null && etat.Permanent.Chapitres.ContainsKey(declencheur.Espece) ? 1 : 0;
+                case QuoiDeclencheur.AmenagementsRealises:
+                    return Refuges.Realises(etat);
                 default:
                     throw new InvalidOperationException($"Déclencheur inconnu : {declencheur.Quoi}");
             }

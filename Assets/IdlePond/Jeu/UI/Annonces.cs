@@ -124,7 +124,10 @@ namespace IdlePond.Jeu.UI
         /// ce qui se raconte, et ne doit pas s'éteindre sans avoir été vu.
         public static bool EstNarrative(string id) =>
             id.StartsWith(Partie.ANNONCE_DE_CHAPITRE) || id.StartsWith(Partie.ANNONCE_DE_LIEU)
-            || id == Partie.ANNONCE_DES_EXPEDITIONS || id == Partie.ANNONCE_DE_SECOURS || id == Partie.ANNONCE_D_IMPORT;
+            || id == Partie.ANNONCE_DES_EXPEDITIONS || id == Partie.ANNONCE_DE_SECOURS || id == Partie.ANNONCE_D_IMPORT
+            // Le refuge (2026-12-09) : sa proposition, sa réalisation, le premier retour (#77).
+            || id.StartsWith(Partie.ANNONCE_DE_PROPOSITION) || id.StartsWith(Partie.ANNONCE_D_AMENAGEMENT)
+            || id.StartsWith(Partie.ANNONCE_DE_SCENE);
 
         /// <summary>
         /// L'annonce à montrer seule : la première narrative arrivée, sinon la dernière des autres
@@ -155,6 +158,10 @@ namespace IdlePond.Jeu.UI
                     Decimal.Parse(morceaux[3]), Decimal.Parse(morceaux[4]), morceaux[5] == "1");
             }
             if (id.StartsWith(Partie.ANNONCE_D_EXPLOIT)) return Format.ReliqueDExploit(id.Substring(Partie.ANNONCE_D_EXPLOIT.Length));
+            // Un seul aménagement et une seule mise en scène dans cette tranche : leur texte.
+            if (id.StartsWith(Partie.ANNONCE_DE_PROPOSITION)) return Textes.Ecran.REFUGE_PROPOSE;
+            if (id.StartsWith(Partie.ANNONCE_D_AMENAGEMENT)) return Textes.Ecran.REFUGE_AMENAGE;
+            if (id.StartsWith(Partie.ANNONCE_DE_SCENE)) return Textes.Ecran.PREMIER_RETOUR_A_LA_NOUE;
             return Textes.DuSucces(id).Rapport;
         }
 

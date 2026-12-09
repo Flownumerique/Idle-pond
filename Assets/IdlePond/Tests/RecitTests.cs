@@ -33,7 +33,9 @@ namespace IdlePond.Tests
         public void Les_declencheurs_ne_redescendent_pas()
         {
             var permis = new[] { QuoiDeclencheur.Renaissances, QuoiDeclencheur.ProfondeurMax,
-                QuoiDeclencheur.EspecesDebloquees, QuoiDeclencheur.NiveauxCumules, QuoiDeclencheur.Offrandes };
+                QuoiDeclencheur.EspecesDebloquees, QuoiDeclencheur.NiveauxCumules, QuoiDeclencheur.Offrandes,
+                // Le refuge (2026-12-09, D8) : un aménagement réalisé ne se défait pas.
+                QuoiDeclencheur.AmenagementsRealises };
             foreach (var c in Chapitres.Tous) Assert.That(permis, Does.Contain(c.Declencheur.Quoi), c.Id);
         }
 

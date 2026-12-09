@@ -201,8 +201,9 @@ namespace IdlePond.Noyau
             var succes = RegleDesSucces.VerifierSucces(etat);
             var (suivant, exploits) = Exploits.Verifier(succes.Etat);
             // Le récit en dernier : il lit l'état tel que le pas le laisse, et n'y change rien
-            // d'autre que sa propre table.
-            return new ResultatDeTick(Recit.Verifier(suivant), succes.Declenches, null, exploits);
+            // d'autre que sa propre table. Les aménagements après lui (2026-12-09, D2) : la
+            // proposition du refuge devient connue dans le pas même où « Un endroit » s'ouvre.
+            return new ResultatDeTick(Refuges.Verifier(Recit.Verifier(suivant)), succes.Declenches, null, exploits);
         }
 
         /// <summary>
@@ -333,6 +334,17 @@ namespace IdlePond.Noyau
                 Permanent = etat.Permanent with { Offrandes = etat.Permanent.Offrandes + 1 },
             };
         }
+
+        /// <summary>
+        /// Aménager (2026-12-09, spec du premier refuge permanent, D3) : payer une fois, en mana,
+        /// l'aménagement `id`. Refusé, la MÊME référence : inconnu, non découvert, déjà réalisé,
+        /// site fermé dans cette vie, prix non payable. Voir `Refuges.Realiser`. Ce n'est pas un
+        /// achat de la vie : aucun compteur de technique n'est crédité.
+        /// </summary>
+        public static EtatJeu Amenager(EtatJeu etat, string id) => Refuges.Realiser(etat, Amenagements.ParId(id));
+
+        /// Consigner une mise en scène unique (D7). Idempotent ; voir `Refuges.ConsignerUneScene`.
+        public static EtatJeu ConsignerUneScene(EtatJeu etat, string id) => Refuges.ConsignerUneScene(etat, id);
 
         public static EtatJeu Grandir(EtatJeu etat)
         {

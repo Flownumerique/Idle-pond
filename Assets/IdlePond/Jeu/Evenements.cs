@@ -38,6 +38,8 @@ namespace IdlePond.Jeu
         TechniqueApprise,
         /// Une offrande vient d'être faite à la pierre (2026-12-02). `Valeur` : le compte des offrandes.
         OffrandeFaite,
+        /// Un aménagement vient d'être réalisé (2026-12-09). `Sujet` : son identifiant.
+        AmenagementRealise,
     }
 
     /// <summary>
@@ -81,6 +83,10 @@ namespace IdlePond.Jeu
             if (apres.Permanent.NombreDeRenaissances < avant.Permanent.NombreDeRenaissances) return AUCUN;
             if (apres.Permanent.Offrandes > avant.Permanent.Offrandes)
                 Noter(GenreDEvenement.OffrandeFaite, null, apres.Permanent.Offrandes);
+            if (!ReferenceEquals(avant.Permanent.Amenagements, apres.Permanent.Amenagements))
+                foreach (var amenagement in Amenagements.Tous)
+                    if (Refuges.EstRealise(apres, amenagement.Id) && !Refuges.EstRealise(avant, amenagement.Id))
+                        Noter(GenreDEvenement.AmenagementRealise, amenagement.Id);
 
             for (var palier = avant.Cycle.PaliersOuverts; palier < apres.Cycle.PaliersOuverts; palier += 1)
                 Noter(GenreDEvenement.CreuxOuvert, null, palier);

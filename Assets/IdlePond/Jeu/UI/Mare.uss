@@ -1340,6 +1340,15 @@
     background-color: rgb(124, 196, 122);
 }
 
+/* Le refuge (2026-12-09, #74) : sa fiche, au bas de la carte de la Noue. */
+.fiche-du-refuge {
+    margin-top: 24px;
+}
+
+.fiche-du-refuge > Label {
+    margin-bottom: 8px;
+}
+
 .carte-de-lieu-jalon {
     flex-direction: row;
     align-items: center;
