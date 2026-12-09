@@ -1335,6 +1335,8 @@ namespace IdlePond.Noyau.Donnees
             /* — Le tiroir « L'œuf » ——————————————————————————————————————————————————— */
             public const string CONTENANCE_GARDEE = "Capacité de mana à venir";
             public const string POURCENT = "+{0} %";
+            /// Revue Renaissance : la capacité d'avant et celle que la renaissance fixe.
+            public const string CAPACITE_AVANT_APRES = "Capacité de mana : {0} → {1}";
             public const string TU_EMPORTES = "Tu emportes";
             public const string TU_LAISSES = "Tu laisses";
             public const string EMPORTE_SOUFFLE = "le Souffle, et tes améliorations";
