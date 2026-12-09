@@ -154,6 +154,17 @@ namespace IdlePond.Tests
             Assert.That(Cadrage.DimensionsDEnsemble(0, 100, 3), Is.Null);
         }
 
+        [Test, Description("ticket #29 : la molette passe d'un cadrage au voisin, l'ensemble demandant deux profondeurs")]
+        public void La_molette_passe_au_cadrage_voisin()
+        {
+            Assert.That(Cadrage.ApresLaMolette(ModeDeCadrage.Lieu, -1f, true), Is.EqualTo(ModeDeCadrage.Heros));
+            Assert.That(Cadrage.ApresLaMolette(ModeDeCadrage.Ensemble, -1f, true), Is.EqualTo(ModeDeCadrage.Lieu));
+            Assert.That(Cadrage.ApresLaMolette(ModeDeCadrage.Heros, 1f, true), Is.EqualTo(ModeDeCadrage.Lieu));
+            Assert.That(Cadrage.ApresLaMolette(ModeDeCadrage.Lieu, 1f, true), Is.EqualTo(ModeDeCadrage.Ensemble));
+            Assert.That(Cadrage.ApresLaMolette(ModeDeCadrage.Lieu, 1f, false), Is.EqualTo(ModeDeCadrage.Lieu), "une seule profondeur : pas d'ensemble");
+            Assert.That(Cadrage.ApresLaMolette(ModeDeCadrage.Heros, 0f, true), Is.EqualTo(ModeDeCadrage.Heros));
+        }
+
         [Test, Description("ticket #29 : un point du cadre dit la bande ouverte qu'il montre, ou rien")]
         public void Un_point_dit_sa_bande()
         {

@@ -102,6 +102,21 @@ namespace IdlePond.Jeu.UI
             return true;
         }
 
+        long derniereMolette = long.MinValue;
+        const long PAUSE_DE_LA_MOLETTE_MS = 250;
+
+        /// La molette de la souris change de cadrage d'un cran (alternative aux puces, #29).
+        /// Les rafales d'une molette libre ou d'un pavé tactile ne comptent que pour un cran.
+        public bool Molette(float deltaY, long horodatageMs)
+        {
+            var s = scene();
+            if (s == null || deltaY == 0f) return false;
+            if (derniereMolette != long.MinValue && horodatageMs >= derniereMolette && horodatageMs - derniereMolette < PAUSE_DE_LA_MOLETTE_MS) return true;
+            derniereMolette = horodatageMs;
+            s.Choisir(Scene.Cadrage.ApresLaMolette(s.Mode, deltaY, s.BandesOuvertes > 1));
+            return true;
+        }
+
         public void Rafraichir(EtatJeu etat)
         {
             var s = scene();
