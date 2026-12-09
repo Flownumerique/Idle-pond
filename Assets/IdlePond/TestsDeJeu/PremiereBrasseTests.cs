@@ -78,5 +78,23 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.Heros.PlongeesJouees, Is.EqualTo(1));
             Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(2));
         }
+
+        [UnityTest]
+        public IEnumerator En_mouvement_reduit_l_alevin_se_pose_dans_le_creux_sans_plonger()
+        {
+            partie.Remplacer(DeQuoiDescendreDeuxFois());
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            yield return null;
+            scene.Heros.MouvementReduit = () => true;
+            Assert.That(scene.Heros.BandeAffichee, Is.EqualTo(0));
+
+            partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { PaliersOuverts = 2 } });
+            yield return null;
+            yield return null;
+            Assert.That(scene.Heros.BandeAffichee, Is.EqualTo(1), "il vit dans le nouvel espace");
+            Assert.That(scene.Heros.PlongeesJouees, Is.EqualTo(0), "sans plongée");
+            Assert.That(scene.Heros.EnPlongee(Time.timeAsDouble), Is.False);
+        }
     }
 }
