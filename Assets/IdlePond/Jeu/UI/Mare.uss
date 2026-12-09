@@ -330,25 +330,6 @@
     align-items: center;
 }
 
-/* Ticket #19 : ce que la descente et l amelioration la moins chere feraient, au-dessus du
-   bouton. Ticket #27 : sur un fond presque plein, que le decor anime ne traverse pas. */
-.creuser-apercus {
-    align-items: center;
-    margin-bottom: 10px;
-    padding: 6px 18px;
-    border-radius: 16px;
-    background-color: var(--fond-95);
-}
-
-.creuser-apercu {
-    -unity-text-align: middle-center;
-    white-space: normal;
-}
-
-.creuser-autre-achat {
-    min-height: 36px;
-}
-
 .creuser > .bouton {
     margin-top: 0;
     padding: 0 48px;
@@ -2389,7 +2370,7 @@
 
 /* ─── Ticket #32 : ce qui rend un geste moins cher, depuis ce geste ─────────────── */
 
-/* Sous Creuser, en tete des especes : un lien discret, et un point couleur mana quand une
+/* En tete d Explorer (ticket #71) et des especes : un lien discret, et un point couleur mana quand une
    reduction est payable (l indication liee a l action, a la place de la pastille du dock). */
 .lien-de-reduction {
     flex-direction: row;
@@ -2903,6 +2884,13 @@
 /* Navigation du 2026-12-08 : Explorer mene a la carte, en tete de son volet. */
 .explorer-carte {
     align-self: flex-start;
+    margin-bottom: 18px;
+}
+
+/* Ticket #71 : « Creuser moins cher » a quitte la mare ; il suit le lien vers la carte. */
+#creuser-moins-cher {
+    align-self: flex-start;
+    margin-top: 0;
     margin-bottom: 18px;
 }
 

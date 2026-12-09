@@ -216,7 +216,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Economie.RangDeBonus(partie.Etat, "noue-vase"), Is.EqualTo(1));
         }
 
-        [UnityTest, Description("ticket #32 : à 4 brasses, Creuser ouvre en un geste le volet qui compare les réductions ; l'ouvrir n'achète ni ne creuse")]
+        [UnityTest, Description("tickets #32 et #71 : à 4 brasses, « Creuser moins cher », en tête d'Explorer, ouvre en un geste le volet qui compare les réductions ; l'ouvrir n'achète ni ne creuse")]
         public IEnumerator Creuser_moins_cher_compare_et_achete_volontairement()
         {
             var partie = ServicesDePartie.Partie;
@@ -226,6 +226,9 @@ namespace IdlePond.TestsDeJeu
                 Cycle = e.Cycle with { PaliersOuverts = 4, ManaCourant = new Decimal(1e9) },
                 Permanent = e.Permanent with { ContenanceMana = new Decimal(1e12) },
             });
+            Assert.That(arbre.Q("creuser").Q("creuser-moins-cher"), Is.Null, "plus sous Creuser (ticket #71)");
+            racine.Ouvrir(Tiroir.Debloquer);
+            yield return new WaitForSecondsRealtime(0.5f);
             VisualElement lien = null;
             for (var i = 0; i < 60 && (lien == null || !Visible(lien)); i++)
             {
@@ -233,7 +236,7 @@ namespace IdlePond.TestsDeJeu
                 lien = arbre.Q("creuser-moins-cher");
             }
             Assert.That(lien, Is.Not.Null);
-            Assert.That(Visible(lien), Is.True, "le lien paraît sous Creuser");
+            Assert.That(Visible(lien), Is.True, "le lien paraît en tête d'Explorer");
             var avant = partie.Etat;
             yield return Doigt.Toucher(lien);
             yield return null;
