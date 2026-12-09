@@ -2930,7 +2930,43 @@
     color: var(--couleur-mana);
 }
 
-/* L épingle et le repli ne valent qu au PC. */
+/* Le clavier : le bouton qui a le focus se voit (Tab, puis Entree ou Espace). */
+.volet-bouton:focus,
+.tiroir-fermer:focus {
+    border-width: 4px;
+    border-color: var(--couleur-mana);
+}
+
+/* Arbitrage du 2026-12-09 : la disposition du volet se range dans un menu secondaire, deplie
+   sous la tete par le bouton des trois points ; la fermeture reste a part, en acces direct. */
+.volet-menu {
+    position: absolute;
+    top: 190px;
+    right: var(--marge);
+    min-width: 480px;
+    padding: 12px;
+    border-radius: 32px;
+    border-width: 2px;
+    border-color: var(--couleur-bord);
+    background-color: var(--couleur-fond);
+}
+
+.volet-commande {
+    width: auto;
+    height: 104px;
+    margin-left: 0;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    padding: 0 32px;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.volet-commande > .texte {
+    margin-left: 24px;
+}
+
+/* L epingle et le repli ne valent qu au PC. */
 .volet-bouton#volet-epingler,
 .volet-bouton#volet-replier {
     display: none;
@@ -3055,6 +3091,12 @@
 .pc.paysage.volet-replie .volet-boutons {
     margin-right: 0;
     margin-bottom: 16px;
+}
+
+/* Replie, la bande ne garde que les trois points et la croix : le menu s ouvre vers la mare. */
+.pc.paysage.volet-replie .volet-menu {
+    top: 300px;
+    right: 12px;
 }
 
 .pc.paysage.volet-replie .centre.tiroir-ouvert > .scene,

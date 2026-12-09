@@ -155,6 +155,9 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racineVisuelle.ClassListContains(Volet.CLASSE_INTERMEDIAIRE), Is.True, "on part de l'intermédiaire");
             var eauAvant = arbre.Q("toucher").worldBound.height;
 
+            // Arbitrage du 2026-12-09 : les commandes de disposition sont dans le menu des trois points.
+            Assert.That(racine.MenuDuVoletOuvert, Is.False, "rangées tant que le menu est fermé");
+            yield return Doigt.Toucher(arbre.Q("volet-menu-bouton"));
             yield return Doigt.Toucher(arbre.Q("volet-reduire"));
             yield return new WaitForSecondsRealtime(0.1f);
             Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact));
@@ -340,6 +343,116 @@ namespace IdlePond.TestsDeJeu
             magasin.Modifier(r => r with { ObjectifAffiche = false });
             for (var i = 0; i < 10; i++) yield return null;
             Assert.That(Visible(arbre.Q("objectif")), Is.False, "éteint, il disparaît");
+        }
+
+        static void Touche(VisualElement cible, KeyCode touche)
+        {
+            using (var e = KeyDownEvent.GetPooled('\0', touche, EventModifiers.None))
+            {
+                cible.SendEvent(e);
+            }
+        }
+
+        static System.Collections.Generic.List<Label> Envols(VisualElement couche) =>
+            couche.Query<Label>(className: "envol").ToList().Where(l => l.resolvedStyle.display == DisplayStyle.Flex).ToList();
+
+        static Partie LaPartie() => ServicesDePartie.Partie;
+
+        [UnityTest, Description("arbitrage du 2026-12-09 (#26) : la tête du panneau montre le menu de disposition et la fermeture ; réduire, agrandir, épingler et replier ne sont que dans le menu")]
+        public IEnumerator La_tete_du_panneau_range_la_disposition_dans_un_menu()
+        {
+            racine.Ouvrir(Tiroir.Toi);
+            yield return new WaitForSecondsRealtime(0.5f);
+            arbre.Q("racine").EnableInClassList("pc", true);
+            Assert.That(Visible(arbre.Q("tiroir-fermer")), Is.True, "la fermeture est en accès direct");
+            Assert.That(Visible(arbre.Q("volet-menu-bouton")), Is.True, "le menu a son bouton");
+            Assert.That(racine.MenuDuVoletOuvert, Is.False);
+            Assert.That(arbre.Q("volet-menu-bouton").Q("volet-reduire"), Is.Null);
+            foreach (var nom in new[] { "volet-reduire", "volet-agrandir", "volet-epingler", "volet-replier" })
+                Assert.That(arbre.Q("volet-menu").Q(nom), Is.Not.Null, nom + " est rangé dans le menu");
+
+            yield return Doigt.Toucher(arbre.Q("volet-menu-bouton"));
+            Assert.That(racine.MenuDuVoletOuvert, Is.True);
+            Assert.That(Visible(arbre.Q("volet-menu")), Is.True);
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Toi), "ouvrir le menu ne ferme rien");
+
+            // L'épingle est dans le menu, au PC ; l'activer range le menu et garde le panneau.
+            yield return Doigt.Toucher(arbre.Q("volet-epingler"));
+            Assert.That(racine.VoletEpingle, Is.True);
+            Assert.That(racine.MenuDuVoletOuvert, Is.False, "le choix fait, le menu se range");
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Toi));
+
+            // Un menu ouvert se range en changeant de panneau.
+            yield return Doigt.Toucher(arbre.Q("volet-menu-bouton"));
+            Assert.That(racine.MenuDuVoletOuvert, Is.True);
+            racine.Ouvrir(Tiroir.Especes);
+            yield return null;
+            Assert.That(racine.MenuDuVoletOuvert, Is.False);
+        }
+
+        [UnityTest, Description("arbitrage du 2026-12-09 (#26) : la fermeture directe ferme le panneau d'un geste")]
+        public IEnumerator La_fermeture_directe_ferme_d_un_geste()
+        {
+            racine.Ouvrir(Tiroir.Toi);
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Doigt.Toucher(arbre.Q("tiroir-fermer"));
+            yield return null;
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun));
+        }
+
+        [UnityTest, Description("arbitrage du 2026-12-09 (#26) : le redimensionnement et la fermeture se prennent au clavier (focus, Entrée, Espace)")]
+        public IEnumerator Le_redimensionnement_et_la_fermeture_se_prennent_au_clavier()
+        {
+            racine.Ouvrir(Tiroir.Toi);
+            yield return new WaitForSecondsRealtime(0.5f);
+            foreach (var nom in new[] { "volet-menu-bouton", "volet-reduire", "volet-agrandir", "tiroir-fermer" })
+            {
+                var e = arbre.Q(nom);
+                Assert.That(e.focusable, Is.True, nom + " prend le focus");
+                Assert.That(e.tabIndex, Is.GreaterThanOrEqualTo(0), nom + " est dans l'ordre de tabulation");
+            }
+
+            var avant = LaPartie().Etat;
+            Touche(arbre.Q("volet-menu-bouton"), KeyCode.Return);
+            Assert.That(racine.MenuDuVoletOuvert, Is.True, "Entrée déplie le menu");
+            Touche(arbre.Q("volet-reduire"), KeyCode.Space);
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact), "Espace réduit");
+            Touche(arbre.Q("volet-agrandir"), KeyCode.Return);
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Intermediaire), "Entrée agrandit");
+            Assert.That(LaPartie().Etat.Cycle.PaliersOuverts, Is.EqualTo(avant.Cycle.PaliersOuverts), "le clavier du panneau ne creuse pas");
+
+            Touche(arbre.Q("tiroir-fermer"), KeyCode.Return);
+            yield return null;
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun), "Entrée sur la croix ferme");
+
+            racine.Ouvrir(Tiroir.Toi);
+            yield return null;
+            Touche(arbre.Q("tiroir-fermer"), KeyCode.Space);
+            yield return null;
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun), "Espace sur la croix ferme aussi");
+        }
+
+        [UnityTest, Description("arbitrage du 2026-12-09 (#26) : panneau ouvert, un toucher sur l'eau crédite sans fermer ; un geste dans le panneau ne crédite aucun toucher")]
+        public IEnumerator La_mare_reste_jouable_panneau_ouvert()
+        {
+            racine.Ouvrir(Tiroir.Especes);
+            yield return new WaitForSecondsRealtime(0.5f);
+            var couche = arbre.Q("toucher");
+            Assert.That(couche.worldBound.height, Is.GreaterThan(0f), "il reste de l'eau à toucher");
+            var cadre = couche.worldBound;
+
+            // Un geste dans le panneau (le menu de disposition) : aucun toucher n'est crédité.
+            yield return Doigt.Toucher(arbre.Q("volet-menu-bouton"));
+            Assert.That(Envols(couche), Is.Empty, "rien ne s'envole depuis le panneau");
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
+
+            // Un toucher sur l'eau : le gain s'envole, le panneau reste ouvert.
+            var avant = LaPartie().Etat.Cycle.ManaCourant;
+            var valeur = Economie.ValeurDuToucher(LaPartie().Etat);
+            yield return Doigt.ToucherEn(couche, new Vector2(cadre.x + cadre.width * 0.2f, cadre.y + cadre.height * 0.2f));
+            Assert.That(LaPartie().Etat.Cycle.ManaCourant.Sub(avant).Gte(valeur.Mul(0.999)), Is.True, "toucher l'eau n'a rien rapporté");
+            Assert.That(Envols(couche), Has.Count.EqualTo(1), "le gain s'envole");
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "le panneau reste ouvert");
         }
     }
 }

@@ -164,6 +164,23 @@ namespace IdlePond.Jeu.UI
             "............",
         };
 
+        /// … le menu de disposition : trois points.
+        public static readonly string[] POINTS =
+        {
+            "............",
+            "............",
+            "............",
+            "............",
+            "............",
+            ".##..##..##.",
+            ".##..##..##.",
+            "............",
+            "............",
+            "............",
+            "............",
+            "............",
+        };
+
         /// … le replier en bande, au PC.
         public static readonly string[] REPLIER =
         {
@@ -694,7 +711,7 @@ namespace IdlePond.Jeu.UI
             ("cadenas", CADENAS), ("croix", CROIX), ("goutte", GOUTTE), ("etincelle", ETINCELLE),
             ("engrenage", ENGRENAGE), ("baisse", BAISSE), ("sablier", SABLIER),
             ("debloquer", DEBLOQUER), ("haut-parleur", HAUT_PARLEUR), ("pile", PILE), ("vibreur", VIBREUR),
-            ("agrandir", AGRANDIR), ("reduire", REDUIRE), ("epingle", EPINGLE), ("replier", REPLIER),
+            ("agrandir", AGRANDIR), ("reduire", REDUIRE), ("epingle", EPINGLE), ("replier", REPLIER), ("points", POINTS),
         };
 
         /// Les cases pleines, en (colonne, ligne) depuis le coin haut gauche.
