@@ -109,7 +109,7 @@
     // mémoire, stockage, réseau (téléchargement du moteur ou des données coupé), sinon démarrage.
     function diagnostiquer(detail) {
       var t = String(detail && detail.message ? detail.message : detail || "");
-      if (/out of memory|oom|cannot allocate|memory access|array buffer allocation/i.test(t)) return "memoire";
+      if (/out of memory|oom|cannot allocate|array buffer allocation/i.test(t)) return "memoire";
       if (/indexeddb|quota|storage|idbfs|securityerror/i.test(t)) return "stockage";
       if (/networkerror|failed to fetch|load failed|network|download|incomplete|aborted|timeout|http status|\b(4|5)\d\d\b/i.test(t) ||
           navigator.onLine === false) return "loader";
