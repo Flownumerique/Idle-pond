@@ -1239,6 +1239,14 @@ namespace IdlePond.Noyau.Donnees
             public const string SOURCE_RENAISSANCES = "fixée à ta dernière renaissance";
             public const string SOURCE_SEJOUR = "ce que rester a ajouté, perdu en rentrant sauf ce qui se fixe";
             public const string SOURCE_SAVOIR = "un savoir appris";
+            /// Ticket #47 : sur quoi une ligne agit, et combien de temps elle tient.
+            public const string PORTEE_TOUTE_LA_MARE = "toute la mare";
+            public const string PORTEE_UNE_TRIBU = "une tribu ou un lieu";
+            public const string PORTEE_LE_TOUCHER = "le toucher";
+            public const string DUREE_PERMANENT = "permanent";
+            public const string DUREE_CETTE_VIE = "cette vie seulement";
+            public const string NATURE_DE_LIGNE = "{0} · {1}";
+            public const string EXPLICATIONS_LEGENDE = "Chaque ligne dit d’où elle vient, sur quoi elle agit et si elle survit à une renaissance. Le produit des lignes est le total.";
 
             /* — Le tiroir « Espèces » ———————————————————————————————————————————————— */
             public const string CRAN_ET_DEBIT = "Niveau {0} · ";

@@ -27,17 +27,37 @@ namespace IdlePond.Jeu.UI
             etat.Permanent.ContenanceMana, 1 + etat.Cycle.AcquisDeSejour,
             Technique.FacteurDeTechnique(etat, TermeDeFormule.ContenanceDeDepart));
 
+        /// Sur quoi la ligne agit et si elle survit à la renaissance : « toute la mare · permanent ».
+        public static string Nature(NatureDeTerme nature)
+        {
+            var portee = nature.Portee switch
+            {
+                PorteeDeTerme.ToutLaMare => E.PORTEE_TOUTE_LA_MARE,
+                PorteeDeTerme.LeToucher => E.PORTEE_LE_TOUCHER,
+                _ => E.PORTEE_UNE_TRIBU,
+            };
+            var duree = nature.Duree == DureeDeTerme.Permanent ? E.DUREE_PERMANENT : E.DUREE_CETTE_VIE;
+            return Format.Remplir(E.NATURE_DE_LIGNE, portee, duree);
+        }
+
+        /// La source d'une ligne du noyau, suivie de sa nature : une seule colonne de texte.
+        static string SourceEtNature(LigneDeCaptation l) =>
+            Format.SourceDuTerme(l.Source) + " — " + Nature(Economie.NatureDeLaLigne(l));
+
         public static IReadOnlyList<Ligne> LignesDeLaContenance(EtatJeu etat)
         {
             var f = Contenance(etat);
             var lignes = new List<Ligne>
             {
-                new Ligne(E.TERME_CONTENANCE_GARDEE, Format.Montant(f.Gardee), E.SOURCE_RENAISSANCES),
-                new Ligne(E.TERME_ACQUIS_DE_SEJOUR, Format.Terme(f.Sejour), E.SOURCE_SEJOUR),
+                new Ligne(E.TERME_CONTENANCE_GARDEE, Format.Montant(f.Gardee),
+                    E.SOURCE_RENAISSANCES + " — " + Nature(Economie.NatureDeLaContenanceGardee)),
+                new Ligne(E.TERME_ACQUIS_DE_SEJOUR, Format.Terme(f.Sejour),
+                    E.SOURCE_SEJOUR + " — " + Nature(Economie.NatureDeLAcquisDeSejour)),
             };
             // Un facteur neutre ne s'écrit pas : il n'explique rien.
             if (f.Savoir != 1)
-                lignes.Add(new Ligne(Termes.Identifiant(TermeDeFormule.ContenanceDeDepart), Format.Terme(f.Savoir), E.SOURCE_SAVOIR));
+                lignes.Add(new Ligne(Termes.Identifiant(TermeDeFormule.ContenanceDeDepart), Format.Terme(f.Savoir),
+                    E.SOURCE_SAVOIR + " — " + Nature(Economie.NatureDuSavoir)));
             return lignes;
         }
 
@@ -45,7 +65,7 @@ namespace IdlePond.Jeu.UI
         {
             var lignes = new List<Ligne>();
             foreach (var l in Economie.DetailDuToucher(etat))
-                lignes.Add(new Ligne(Termes.Identifiant(l.Terme), Format.Terme(l.Valeur), Format.SourceDuTerme(l.Source)));
+                lignes.Add(new Ligne(Termes.Identifiant(l.Terme), Format.Terme(l.Valeur), SourceEtNature(l)));
             return lignes;
         }
 
@@ -55,7 +75,7 @@ namespace IdlePond.Jeu.UI
         {
             var lignes = new List<Ligne>();
             foreach (var l in Economie.DetailDuHeros(etat))
-                lignes.Add(new Ligne(Termes.Identifiant(l.Terme), Format.Terme(l.Valeur), Format.SourceDuTerme(l.Source)));
+                lignes.Add(new Ligne(Termes.Identifiant(l.Terme), Format.Terme(l.Valeur), SourceEtNature(l)));
             return lignes;
         }
 
@@ -89,6 +109,7 @@ namespace IdlePond.Jeu.UI
             }));
             racine.Add(tete);
             corps = Elements.Conteneur("explications-corps", "explications-corps");
+            corps.Add(Elements.Texte("tu sm", E.EXPLICATIONS_LEGENDE));
             corps.Add(Elements.Texte("doux sm", E.FICHE_PAR_TOUCHER));
             tableDuToucher = Elements.Conteneur("table");
             corps.Add(tableDuToucher);
