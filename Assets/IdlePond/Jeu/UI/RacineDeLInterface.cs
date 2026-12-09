@@ -241,7 +241,8 @@ namespace IdlePond.Jeu.UI
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
                 () => OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire));
-            fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene);
+            fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene,
+                () => reglages != null && reglages.Courants.MouvementReduit);
             heros = new Heros(racine.Q<VisualElement>("heros"), () => p.Grandir());
             captation = new Captation(racine.Q<VisualElement>("captation"), () =>
             {
@@ -736,6 +737,15 @@ namespace IdlePond.Jeu.UI
                     return menu != null && menu.Categorie != CategorieDeReglages.Sommaire;
                 case Tiroir.Journal:
                     return succes != null && (succes.ChapitreEnLecture != null || succes.Rayon != RayonDeLaBibliotheque.Sommaire);
+                // NAVIGATION §5 : la comparaison dépliée se replie avant que le volet se ferme.
+                case Tiroir.Especes:
+                    return mare?.Comparaison != null && mare.Comparaison.Ouverte;
+                // NAVIGATION §5 : une confirmation, l'aperçu de Tout améliorer, le sous-écran des tribus.
+                case Tiroir.Oeuf:
+                    // Seulement sur la page à l'écran : un cran caché ne retient pas Échap.
+                    return PageDeLOeufOuverte == PageDeLOeuf.Rentrer
+                        ? renaissance != null && renaissance.ConfirmationDemandee
+                        : ameliorations != null && ameliorations.PeutRemonter;
                 default:
                     return false;
             }
@@ -744,6 +754,18 @@ namespace IdlePond.Jeu.UI
         /// Une page plus haut : le chapitre rend le récit, le rayon ou la catégorie leur sommaire.
         void RemonterDansLeTiroir()
         {
+            if (dock.Actif == Tiroir.Especes)
+            {
+                mare?.Comparaison?.Ouvrir(false);
+                return;
+            }
+            if (dock.Actif == Tiroir.Oeuf)
+            {
+                // La confirmation d'abord (« Rester »), puis l'aperçu, puis le sous-écran.
+                if (PageDeLOeufOuverte == PageDeLOeuf.Rentrer) renaissance?.Remonter();
+                else ameliorations?.Remonter();
+                return;
+            }
             if (dock.Actif == Tiroir.Reglages) menu.Ouvrir(CategorieDeReglages.Sommaire);
             else if (succes.ChapitreEnLecture != null) succes.Recit.Lire(null);
             else succes.Ouvrir(RayonDeLaBibliotheque.Sommaire);

@@ -753,6 +753,13 @@ namespace IdlePond.Noyau.Donnees
             public const string BONUS_DU_HEROS = "et chaque espèce accueillie produit +{0} %";
             public const string GRANDIR = "Grandir";
             public const string PAR_TOUCHER_AU_PROCHAIN = "+{0} par toucher en grandissant";
+            /// Ticket #56 (revue Alevin) : le niveau visé, et l'effet de grandir sur toute la mare.
+            public const string GRANDIR_VERS = "Niveau {0} → {1}";
+            /// Revue auteur 2026-12-09 : chaque effet sur sa ligne, avant → après.
+            public const string GRANDIR_TOUCHER = "Par toucher : {0} → {1}";
+            public const string GRANDIR_TRIBUS = "Tes tribus captent : {0} → {1} par seconde";
+            public const string GRANDIR_NE_PRODUIT_PAS = "Toi, tu ne produis rien : ta taille multiplie ce que captent tes tribus.";
+            public const string GRANDIR_CHANGE_DE_FORME = "À ce niveau, ton corps change.";
             /// Le chiffre qui s'envole quand on touche la mare.
             public const string GAIN_DU_TOUCHER = "+{0}";
             /// Mare pleine : ce que le toucher a ajouté à ce qu'on peut porter (2026-11-14).
@@ -895,6 +902,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUES_A_GARDER = "Les reliques que tu emportes";
             public const string RELIQUES_GARDEES_SUR = "{0} / {1} choisies";
             public const string RELIQUES_GARDEES_TOUTES = "{0} choisies — tu peux toutes les emporter";
+            /// Revue Renaissance (#58) : avertir sans bloquer qu'on peut encore en choisir.
+            public const string RELIQUES_ENCORE_A_CHOISIR = "Encore {0} à choisir. Celles que tu ne choisis pas restent ici.";
             public const string EFFET_AUCUN = "rien d’autre qu’un souvenir";
             public const string EFFET_CREUSER = "creuser coûte {0} de moins";
             public const string EFFET_MONTER = "améliorer coûte {0} de moins";
@@ -919,6 +928,24 @@ namespace IdlePond.Noyau.Donnees
             public const string APERCU_TOUT_CONFIRMER = "Tout améliorer";
             public const string APERCU_TOUT_ANNULER = "Annuler";
             public const string APERCU_TOUT_TRIBU_A_VENIR = "Une tribu pas encore rencontrée";
+            /// Décision auteur du 2026-12-09 : les tribus inconnues en une ligne, sans nombre.
+            public const string APERCU_TOUT_TRIBUS_INCONNUES = "Des tribus pas encore rencontrées";
+            public const string APERCU_TOUT_RANGS_ET_COUT = "{0} → {1} · {2} de Souffle";
+            public const string APERCU_TOUT_EFFET_MARE = "Toute la mare : {0} » {1} / s";
+            /// #58, quatre cartes et un sous-écran des tribus rangé par lieu.
+            public const string AMELIORATIONS_DES_TRIBUS = "Les tribus, une à une";
+            public const string AMELIORATIONS_DES_TRIBUS_DETAIL = "Une amélioration par tribu, rangée par lieu.";
+            public const string VERS_LA_SUITE = "›";
+            public const string RETOUR_AUX_QUATRE = "‹ Les quatre améliorations";
+            public const string PORTEE = "Portée : {0}";
+            public const string PORTEE_UNE_TRIBU = "une tribu";
+            public const string RANG_SEUL = "rang {0}";
+            public const string TRIBU_RALLIEE = "Ralliée dans cette vie : son rang agit.";
+            public const string TRIBU_CONNUE_PAS_RALLIEE = "Connue, pas encore ralliée dans cette vie : son rang l’attend.";
+            public const string TRIBU_APERCUE = "Aperçue, pas encore ralliée : son nom viendra avec elle.";
+            public const string TRIBU_APERCUE_NOM = "Une tribu aperçue {0}";
+            public const string APERCU_MULTIPLICATEUR = "×{0} » ×{1} sur ce qu’elle capte";
+            public const string EFFET_DE_FOND_DE_L_EAU = "Rien ne capte encore : l’effet agira dès qu’une tribu sera ralliée.";
             /* — L'œuf en deux pages (ticket #58) ———————————————————————————————————— */
             public const string PAGE_DE_L_OEUF_RENTRER = "Préparer la renaissance";
             public const string PAGE_DE_L_OEUF_SOUFFLE = "Dépenser le Souffle";
@@ -1310,6 +1337,8 @@ namespace IdlePond.Noyau.Donnees
             public const string LAISSE_ESPECES = "les espèces accueillies";
             public const string LAISSE_PROFONDEUR = "la profondeur creusée";
             public const string LAISSE_TAILLE = "ta taille";
+            /// Revue Renaissance (#58) : une expédition en cours est annulée, sans rien rapporter.
+            public const string LAISSE_EXPEDITION = "l’expédition en cours, qui ne rapportera rien";
 
             /* — Le tiroir « Journal » ————————————————————————————————————————————————— */
             public const string JOURNAL_COMPTE = "{0} sur {1}";

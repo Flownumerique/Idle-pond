@@ -40,6 +40,8 @@ namespace IdlePond.Jeu.UI
         readonly Label gainNul;
         readonly VisualElement garde;
         readonly Label compteDeLaGarde;
+        readonly Label encoreAChoisir;
+        readonly Label expeditionPerdue;
         readonly List<(Relique Relique, VisualElement Case)> cases = new List<(Relique, VisualElement)>();
         /// Ce que le joueur a coché, le temps de la séance : un choix d'écran, pas un état de jeu.
         readonly HashSet<string> gardees = new HashSet<string>();
@@ -89,7 +91,11 @@ namespace IdlePond.Jeu.UI
 
             var colonnes = Elements.Conteneur("deux-colonnes");
             colonnes.Add(Colonne(E.TU_EMPORTES, E.EMPORTE_SOUFFLE, E.EMPORTE_JOURNAL, E.EMPORTE_MARQUES));
-            colonnes.Add(Colonne(E.TU_LAISSES, E.LAISSE_MANA, E.LAISSE_ESPECES, E.LAISSE_PROFONDEUR, E.LAISSE_TAILLE));
+            var laisses = Colonne(E.TU_LAISSES, E.LAISSE_MANA, E.LAISSE_ESPECES, E.LAISSE_PROFONDEUR, E.LAISSE_TAILLE);
+            // Revue Renaissance : seulement quand une expédition est en route.
+            expeditionPerdue = Elements.Texte("doux sm", E.LAISSE_EXPEDITION, "laisse-expedition");
+            laisses.Add(expeditionPerdue);
+            colonnes.Add(laisses);
             racine.Add(colonnes);
 
             garde = Elements.Conteneur("garde-des-reliques");
@@ -102,12 +108,19 @@ namespace IdlePond.Jeu.UI
             {
                 var ligne = Elements.Conteneur("case-de-relique", "garder-" + relique.Id);
                 ligne.Add(Elements.Conteneur("coche"));
-                ligne.Add(Elements.Texte("sm", Format.NomDeLaRelique(relique.Id)));
+                // Revue Renaissance : l'effet réel se lit ici, sans détour par le Carnet.
+                var libelle = Elements.Conteneur("case-de-relique-libelle");
+                libelle.Add(Elements.Texte("sm", Format.NomDeLaRelique(relique.Id)));
+                libelle.Add(Elements.Texte("doux xs", Format.EffetDeRelique(relique), "effet-" + relique.Id));
+                ligne.Add(libelle);
                 var id = relique.Id;
                 ligne.AddManipulator(new Clickable(() => Basculer(id)));
                 garde.Add(ligne);
                 cases.Add((relique, ligne));
             }
+            // Un avertissement, jamais un blocage : on peut rentrer sans tout remplir.
+            encoreAChoisir = Elements.Texte("doux xs", "", "reliques-encore-a-choisir");
+            garde.Add(encoreAChoisir);
             racine.Add(garde);
             Elements.Montrer(garde, false);
 
@@ -152,8 +165,21 @@ namespace IdlePond.Jeu.UI
 
         void Confirmer(bool demande)
         {
+            ConfirmationDemandee = demande;
             Elements.Montrer(choix, demande);
             Elements.Montrer(ouvrir, !demande);
+        }
+
+        /// « Rentrer » ou « Rester » est à l'écran.
+        public bool ConfirmationDemandee { get; private set; }
+
+        /// NAVIGATION §5 : Échap ou Retour annule d'abord la confirmation (« Rester ») ; rend
+        /// vrai s'il y avait quelque chose à annuler. Rien n'est jamais confirmé par un recul.
+        public bool Remonter()
+        {
+            if (!ConfirmationDemandee) return false;
+            Confirmer(false);
+            return true;
         }
 
         void Basculer(string relique)
@@ -176,6 +202,9 @@ namespace IdlePond.Jeu.UI
                 ? Format.Remplir(E.RELIQUES_GARDEES_TOUTES, gardees.Count)
                 : Format.Remplir(E.RELIQUES_GARDEES_SUR, gardees.Count, permises));
             var pleine = gardees.Count >= permises;
+            var restantes = Math.Min(permises, etat.Cycle.Reliques.Count) - gardees.Count;
+            Elements.Montrer(encoreAChoisir, restantes > 0);
+            if (restantes > 0) Elements.Poser(encoreAChoisir, Format.Remplir(E.RELIQUES_ENCORE_A_CHOISIR, restantes));
             foreach (var (relique, ligne) in cases)
             {
                 var cochee = gardees.Contains(relique.Id);
@@ -190,6 +219,7 @@ namespace IdlePond.Jeu.UI
             if (!estVisible()) return;
             dernier = etat;
             RafraichirLaGarde(etat);
+            Elements.Montrer(expeditionPerdue, etat.Cycle.Expedition != null);
             var prevu = NoyauRenaissance.GainDeSoufflePrevu(etat);
             Elements.Poser(gain, Format.Montant(prevu));
             Elements.Poser(apres, Format.Remplir(E.SOUFFLE_APRES_LE_RETOUR,

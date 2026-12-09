@@ -102,17 +102,30 @@ namespace IdlePond.TestsDeJeu
             var portrait = document.rootVisualElement.Q<VisualElement>("portrait-du-heros");
             Assert.That(portrait.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "le portrait remplace l'icône");
             Assert.That(scene.Heros.StadeAffiche, Is.EqualTo(2));
-            Assert.That(portrait.style.backgroundImage.value.sprite, Is.SameAs(scene.Catalogue.CorpsDe(2, 0)),
+            // Le corps nage (six images par seconde) : c'est l'une des images du stade de la mare.
+            var nage = new System.Collections.Generic.List<Sprite>();
+            for (var i = 0; i < Gabarits.IMAGES_DE_NAGE; i++) nage.Add(scene.Catalogue.CorpsDe(2, i));
+            Assert.That(nage, Has.Member(portrait.Q("portrait-corps").style.backgroundImage.value.sprite),
                 "le corps du stade qu'il a dans la mare");
-            Assert.That(portrait.childCount, Is.EqualTo(1), "et la marque de la Noue");
-            Assert.That(portrait[0].style.backgroundImage.value.sprite, Is.SameAs(scene.Catalogue.MarqueDe("noue", 2)));
+            Assert.That(portrait.Q("portrait-marque-noue").style.backgroundImage.value.sprite, Is.SameAs(scene.Catalogue.MarqueDe("noue", 2)),
+                "et la marque de la Noue");
+            Assert.That(portrait.Q("portrait-runes"), Is.Null, "pas d'éveil sans renaissance");
+            var marque = portrait.Q("portrait-marque-noue").layout;
+            var corps = portrait.Q("portrait-corps").layout;
+            Assert.That(marque.position, Is.EqualTo(corps.position), "la marque tombe sur le corps");
+            // Revue #20 : dessiné, le portrait est le centre de la fiche, plus large que la vignette.
+            var vignette = document.rootVisualElement.Q("vignette-heros");
+            Assert.That(vignette.parent.ClassListContains("fiche-tete-grande"), "le portrait prend la tête de la fiche");
+            Assert.That(vignette.layout.width, Is.GreaterThan(176f), "et toute sa largeur");
 
             // Il redevient petit (une renaissance) : la fiche suit la mare.
             partie.Remplacer(ScenePixelTests.EtatDeLaNoue(1, false));
             yield return null;
             yield return null;
             Assert.That(scene.Heros.StadeAffiche, Is.EqualTo(0));
-            Assert.That(portrait.style.backgroundImage.value.sprite, Is.SameAs(scene.Catalogue.CorpsDe(0, 0)));
+            var petit = new System.Collections.Generic.List<Sprite>();
+            for (var i = 0; i < Gabarits.IMAGES_DE_NAGE; i++) petit.Add(scene.Catalogue.CorpsDe(0, i));
+            Assert.That(petit, Has.Member(portrait.Q("portrait-corps").style.backgroundImage.value.sprite));
         }
     }
 }
