@@ -345,8 +345,10 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("objectif")), Is.False, "éteint, il disparaît");
         }
 
+        /// Comme au clavier : la cible prend le focus (Tab), puis reçoit la touche.
         static void Touche(VisualElement cible, KeyCode touche)
         {
+            cible.Focus();
             using (var e = KeyDownEvent.GetPooled('\0', touche, EventModifiers.None))
             {
                 cible.SendEvent(e);
@@ -414,10 +416,13 @@ namespace IdlePond.TestsDeJeu
 
             var avant = LaPartie().Etat;
             Touche(arbre.Q("volet-menu-bouton"), KeyCode.Return);
+            yield return null; // l'événement clavier est traité à l'image suivante
             Assert.That(racine.MenuDuVoletOuvert, Is.True, "Entrée déplie le menu");
             Touche(arbre.Q("volet-reduire"), KeyCode.Space);
+            yield return null; // l'événement clavier est traité à l'image suivante
             Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact), "Espace réduit");
             Touche(arbre.Q("volet-agrandir"), KeyCode.Return);
+            yield return null; // l'événement clavier est traité à l'image suivante
             Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Intermediaire), "Entrée agrandit");
             Assert.That(LaPartie().Etat.Cycle.PaliersOuverts, Is.EqualTo(avant.Cycle.PaliersOuverts), "le clavier du panneau ne creuse pas");
 
