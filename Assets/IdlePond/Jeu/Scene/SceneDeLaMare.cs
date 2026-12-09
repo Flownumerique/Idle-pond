@@ -66,7 +66,7 @@ namespace IdlePond.Jeu.Scene
             Eclairage = new Eclairage(transform);
             Nageurs = new Nageurs(transform, catalogue);
             Voile = new Voile(transform, catalogue);
-            Heros = new HerosEnPixels(transform, catalogue);
+            Heros = new HerosEnPixels(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
             Tribus = new ComportementsDesTribus(transform, catalogue);
             FauneDAmbiance = new FauneDAmbiance(transform, catalogue);
             RetoursVisuels = new RetoursVisuels(transform, catalogue);
@@ -125,6 +125,10 @@ namespace IdlePond.Jeu.Scene
             reculDeLaCamera = 0;
             cadrageBandes = -1;
         }
+
+        /// Le réglage « mouvement réduit » ; sans magasin de réglages (un test), la plongée se joue.
+        static bool MouvementReduitPermis() =>
+            ServicesDePartie.EstInstallee && Boucle.ObtenirOuCreerLesReglages().Courants.MouvementReduit;
 
         static bool IndicationsPermises() =>
             !ServicesDePartie.EstInstallee || Boucle.ObtenirOuCreerLesReglages().Courants.Indications;

@@ -72,6 +72,9 @@ namespace IdlePond.Jeu.Scene
         /// La bande où il vit à l'écran, et les plongées jouées (ticket #22).
         public int? BandeAffichee { get; private set; }
         public int PlongeesJouees { get; private set; }
+        /// Le mouvement réduit du joueur : il se pose d'emblée dans le creux, sans plongée ni
+        /// caméra qui suit ; le fond s'ouvre toujours, et rien n'est ni dépensé ni retenu de plus.
+        public System.Func<bool> MouvementReduit { get; set; }
         int chuteDeLaPlongee;
         bool plongeePendante;
         double debutDeLaPlongee = double.NegativeInfinity;
@@ -133,7 +136,7 @@ namespace IdlePond.Jeu.Scene
             var bandeDuBas = Mathf.Max(0, vue.Paliers.Count - 1);
             // Une bande de plus pendant qu'on regarde : il y plonge (ticket #22). Pas au
             // chargement (aucune bande affichée), pas en renaissant (le nombre baisse).
-            if (BandeAffichee.HasValue && bandeDuBas > BandeAffichee.Value && !EnRenouveau)
+            if (BandeAffichee.HasValue && bandeDuBas > BandeAffichee.Value && !EnRenouveau && !(MouvementReduit?.Invoke() ?? false))
             {
                 chuteDeLaPlongee = (bandeDuBas - BandeAffichee.Value) * Gabarits.HAUTEUR_DE_BANDE;
                 plongeePendante = true;
