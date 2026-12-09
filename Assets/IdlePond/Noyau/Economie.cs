@@ -5,6 +5,15 @@ using IdlePond.Noyau.Donnees;
 
 namespace IdlePond.Noyau
 {
+    /// Sur quoi un terme agit (ticket #47) : toute la mare, une tribu ou un lieu, ou le seul toucher.
+    public enum PorteeDeTerme { ToutLaMare, UneTribuOuUnLieu, LeToucher }
+
+    /// Combien de temps un terme tient (ticket #47) : au-delà de la renaissance, ou seulement cette vie.
+    public enum DureeDeTerme { Permanent, CetteVie }
+
+    /// La portée et la durée d'un terme : une lecture, jamais une règle.
+    public sealed record NatureDeTerme(PorteeDeTerme Portee, DureeDeTerme Duree);
+
     /// <summary>
     /// IdlePond — production, coûts, seuils.
     ///
@@ -217,6 +226,52 @@ namespace IdlePond.Noyau
             new LigneDeCaptation(
                 TermeDeFormule.MultiplicateurHeros, MultiplicateurDuHeros(etat), new SourceDeTerme(QuoiSource.Heros, etat.Cycle.NiveauDuHeros)),
         };
+
+        /// <summary>
+        /// La nature d'une ligne du détail (ticket #47) : sur quoi elle agit, et si elle survit à la
+        /// renaissance. Pure lecture de l'endroit où le noyau range chaque terme — le niveau, la
+        /// profondeur, la densité, les bonus de lieu et les reliques vivent dans le cycle et se
+        /// perdent avec lui ; les drapeaux et les améliorations de renaissance sont permanents.
+        /// Ne change aucun calcul.
+        /// </summary>
+        public static NatureDeTerme NatureDeLaLigne(LigneDeCaptation ligne)
+        {
+            switch (ligne.Terme)
+            {
+                case TermeDeFormule.BaseDuToucher:
+                case TermeDeFormule.MultiplicateurDuToucher:
+                    return new NatureDeTerme(PorteeDeTerme.LeToucher, DureeDeTerme.Permanent);
+                case TermeDeFormule.AmeliorationGlobale:
+                    return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
+                case TermeDeFormule.MultiplicateurAmelioration:
+                    return new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.Permanent);
+                case TermeDeFormule.Niveau:
+                    // Le niveau du héros multiplie son toucher ; celui d'une tribu ne vaut que pour elle.
+                    return new NatureDeTerme(
+                        ligne.Source.Quoi == QuoiSource.Heros ? PorteeDeTerme.LeToucher : PorteeDeTerme.UneTribuOuUnLieu,
+                        DureeDeTerme.CetteVie);
+            }
+            switch (ligne.Source.Quoi)
+            {
+                case QuoiSource.DrapeauxPermanents:
+                    return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
+                case QuoiSource.Profondeur:
+                case QuoiSource.Densite:
+                case QuoiSource.Heros:
+                    return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.CetteVie);
+                case QuoiSource.Palier:
+                    return new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.Permanent);
+                default:
+                    // Niveau d'une tribu, bonus de lieu, reliques, voyage : propres à une tribu ou un lieu, pour cette vie.
+                    return new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.CetteVie);
+            }
+        }
+
+        /// La nature des trois facteurs de la capacité : la contenance gardée, l'acquis du séjour,
+        /// le savoir. La contenance vaut pour toute la mare ; seul l'acquis du séjour se perd.
+        public static NatureDeTerme NatureDeLaContenanceGardee { get; } = new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
+        public static NatureDeTerme NatureDeLAcquisDeSejour { get; } = new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.CetteVie);
+        public static NatureDeTerme NatureDuSavoir { get; } = new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
 
         /* ─── Toucher la mare — spec du 2026-10-11 ──────────────────────────────────*/
 

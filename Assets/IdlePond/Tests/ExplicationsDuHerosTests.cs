@@ -43,6 +43,48 @@ namespace IdlePond.Tests
             Assert.That(lignes[0].Valeur, Is.EqualTo(Format.Terme(Economie.MultiplicateurDuHeros(etat))));
         }
 
+        [Test, Description("#47 : chaque ligne dit sa nature, et la valeur effective reste celle du jeu")]
+        public void Chaque_ligne_du_toucher_et_du_heros_dit_sa_nature_sans_changer_sa_valeur()
+        {
+            var etat = EtatDeTravail.Creer();
+            foreach (var ligne in Economie.DetailDuToucher(etat).Concat(Economie.DetailDuHeros(etat)))
+                Assert.That(Economie.NatureDeLaLigne(ligne), Is.Not.Null, ligne.Terme.ToString());
+            var lignes = LectureDesExplications.LignesDuToucher(etat);
+            var detail = Economie.DetailDuToucher(etat);
+            for (var i = 0; i < lignes.Count; i++)
+            {
+                Assert.That(lignes[i].Valeur, Is.EqualTo(Format.Terme(detail[i].Valeur)));
+                Assert.That(lignes[i].Source, Does.StartWith(Format.SourceDuTerme(detail[i].Source)));
+                Assert.That(lignes[i].Source, Does.Contain(LectureDesExplications.Nature(Economie.NatureDeLaLigne(detail[i]))));
+            }
+            var produit = detail.Aggregate(1.0, (p, l) => p * l.Valeur);
+            Assert.That(produit, Is.EqualTo(Economie.ValeurDuToucher(etat).ToNumber()).Within(1e-9).Percent);
+        }
+
+        [Test]
+        public void La_nature_distingue_le_permanent_de_cette_vie_et_la_portee()
+        {
+            var etat = EtatDeTravail.Creer();
+            var detail = Economie.DetailDuToucher(etat).ToDictionary(l => l.Terme);
+            var drapeau = Economie.NatureDeLaLigne(detail[TermeDeFormule.MultiplicateurDrapeau]);
+            Assert.That(drapeau, Is.EqualTo(new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent)));
+            var profondeur = Economie.NatureDeLaLigne(detail[TermeDeFormule.MultiplicateurProfondeur]);
+            Assert.That(profondeur, Is.EqualTo(new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.CetteVie)));
+            var toucher = Economie.NatureDeLaLigne(detail[TermeDeFormule.MultiplicateurDuToucher]);
+            Assert.That(toucher, Is.EqualTo(new NatureDeTerme(PorteeDeTerme.LeToucher, DureeDeTerme.Permanent)));
+            var lieu = Economie.NatureDeLaLigne(new LigneDeCaptation(
+                TermeDeFormule.MultiplicateurDeLieu, 1, new SourceDeTerme(QuoiSource.BonusDeLieu, 0)));
+            Assert.That(lieu, Is.EqualTo(new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.CetteVie)));
+        }
+
+        [Test]
+        public void Les_lignes_de_la_capacite_disent_aussi_leur_nature()
+        {
+            var etat = EtatDeTravail.Creer();
+            foreach (var l in LectureDesExplications.LignesDeLaContenance(etat))
+                Assert.That(l.Source, Does.Contain(" — "));
+        }
+
         [Test]
         public void Le_detail_suit_le_savoir_de_compter_les_siens()
         {
