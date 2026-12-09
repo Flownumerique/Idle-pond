@@ -67,6 +67,9 @@ namespace IdlePond.Jeu.UI
         readonly Dictionary<RayonDeLaBibliotheque, VisualElement> rayons = new Dictionary<RayonDeLaBibliotheque, VisualElement>();
         readonly Dictionary<RayonDeLaBibliotheque, Label> comptesDuSommaire = new Dictionary<RayonDeLaBibliotheque, Label>();
         readonly VisualElement retourAuSommaire;
+        /// L'accueil du Carnet : la carte du dernier chapitre ouvert, qui l'ouvre d'un geste.
+        readonly VisualElement accueilDuDernierChapitre;
+        string signatureDeLAccueil;
 
         /// Le rayon ouvert ; il le reste d'une ouverture du tiroir à l'autre (le contexte).
         public RayonDeLaBibliotheque Rayon { get; private set; } = RayonDeLaBibliotheque.Sommaire;
@@ -113,6 +116,9 @@ namespace IdlePond.Jeu.UI
             retourAuSommaire.Add(Elements.Texte("sm", E.BIBLIOTHEQUE_RETOUR));
             retourAuSommaire.AddManipulator(new Clickable(() => Ouvrir(RayonDeLaBibliotheque.Sommaire)));
             racine.Add(retourAuSommaire);
+            accueilDuDernierChapitre = Elements.Conteneur("bibliotheque-dernier", "bibliotheque-dernier");
+            Elements.Montrer(accueilDuDernierChapitre, false);
+            sommaire.Add(accueilDuDernierChapitre);
             Acces(sommaire, RayonDeLaBibliotheque.Recit, E.JOURNAL_RECIT, "rayon-recit");
             Acces(sommaire, RayonDeLaBibliotheque.Tribus, E.BIBLIOTHEQUE_TRIBUS, "rayon-tribus");
             Acces(sommaire, RayonDeLaBibliotheque.Faune, E.BIBLIOTHEQUE_FAUNE, "rayon-faune");
@@ -216,8 +222,35 @@ namespace IdlePond.Jeu.UI
             PoserLeCompte(RayonDeLaBibliotheque.Recit, recit.Ouverts == 0 ? null
                 : recit.Nouveaux > 0 ? Format.Remplir(E.RAYON_NOUVEAUX, chapitres, recit.Nouveaux) : chapitres);
             Elements.Marquer(comptesDuSommaire[RayonDeLaBibliotheque.Recit].parent, "bibliotheque-acces-nouveau", recit.Nouveaux > 0);
+            RafraichirLAccueil();
             PoserLeCompte(RayonDeLaBibliotheque.Reliques, compteDesReliques.text);
             PoserLeCompte(RayonDeLaBibliotheque.Savoir, compte.text);
+        }
+
+        /// La carte du dernier chapitre ouvert (revue Carnet) : titre et acte exacts, « nouveau » tant
+        /// qu'il n'est pas lu ; la toucher l'ouvre dans le lecteur. Sans chapitre ouvert, rien.
+        /// Elle ne se refait que si le chapitre ou son état de lecture change.
+        void RafraichirLAccueil()
+        {
+            var chapitre = recit.Dernier;
+            var cle = chapitre == null ? "" : chapitre.Id + "|" + recit.EstNouveau(chapitre.Id);
+            if (cle == signatureDeLAccueil) return;
+            signatureDeLAccueil = cle;
+            accueilDuDernierChapitre.Clear();
+            Elements.Montrer(accueilDuDernierChapitre, chapitre != null);
+            if (chapitre == null) return;
+            var nouveau = recit.EstNouveau(chapitre.Id);
+            var (titre, _) = Textes.DuChapitre(chapitre.Id);
+            var carte = Elements.Conteneur("carte bibliotheque-dernier-carte", "bibliotheque-dernier-carte");
+            Elements.Marquer(carte, "journal-chapitre-nouveau", nouveau);
+            if (nouveau) carte.Add(Elements.Texte("mana xs gras journal-nouveau", E.JOURNAL_NOUVEAU));
+            carte.Add(Elements.Texte("doux xs", E.JOURNAL_DERNIER));
+            carte.Add(Elements.Texte("doux xs journal-acte",
+                Format.Remplir(E.ACTE, Format.Romain(chapitre.Acte), Textes.TitreDeLActe(chapitre.Acte))));
+            carte.Add(Elements.Texte("titre base", titre));
+            var id = chapitre.Id;
+            carte.AddManipulator(new Clickable(() => LireLeChapitre(id)));
+            accueilDuDernierChapitre.Add(carte);
         }
 
         void PoserLeCompte(RayonDeLaBibliotheque rayon, string texte)
