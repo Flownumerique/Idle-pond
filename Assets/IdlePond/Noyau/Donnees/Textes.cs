@@ -1241,7 +1241,7 @@ namespace IdlePond.Noyau.Donnees
             public const string SOURCE_SAVOIR = "un savoir appris";
             /// Ticket #47 : sur quoi une ligne agit, et combien de temps elle tient.
             public const string PORTEE_TOUTE_LA_MARE = "toute la mare";
-            public const string PORTEE_UNE_TRIBU = "une tribu ou un lieu";
+            public const string PORTEE_UNE_TRIBU_OU_UN_LIEU = "une tribu ou un lieu";
             public const string PORTEE_LE_TOUCHER = "le toucher";
             public const string DUREE_PERMANENT = "permanent";
             public const string DUREE_CETTE_VIE = "cette vie seulement";

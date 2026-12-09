@@ -34,7 +34,7 @@ namespace IdlePond.Jeu.UI
             {
                 PorteeDeTerme.ToutLaMare => E.PORTEE_TOUTE_LA_MARE,
                 PorteeDeTerme.LeToucher => E.PORTEE_LE_TOUCHER,
-                _ => E.PORTEE_UNE_TRIBU,
+                _ => E.PORTEE_UNE_TRIBU_OU_UN_LIEU,
             };
             var duree = nature.Duree == DureeDeTerme.Permanent ? E.DUREE_PERMANENT : E.DUREE_CETTE_VIE;
             return Format.Remplir(E.NATURE_DE_LIGNE, portee, duree);
