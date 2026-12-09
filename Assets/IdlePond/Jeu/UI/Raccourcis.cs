@@ -33,7 +33,7 @@ namespace IdlePond.Jeu.UI
             (Geste.Pause, E.TOUCHE_ECHAP, E.RACCOURCI_PAUSE),
             (Geste.Creuser, E.TOUCHE_ESPACE, E.RACCOURCI_CREUSER),
             (Geste.Toi, "1", E.DOCK_TOI),
-            (Geste.Especes, "2", E.DOCK_ESPECES),
+            (Geste.Especes, "2", E.DOCK_MARE),
             (Geste.Debloquer, "3", E.DOCK_EXPLORER),
             (Geste.Bibliotheque, "4", E.DOCK_JOURNAL),
             (Geste.Oeuf, "5", E.DOCK_OEUF),

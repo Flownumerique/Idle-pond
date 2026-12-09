@@ -189,7 +189,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(5));
         }
     
-        [UnityTest, Description("revue Exploration : « Bonus du lieu » vise le lieu de la rangée, sans rien acheter")]
+        [UnityTest, Description("revue Exploration, ticket #32 : « Améliorations du lieu » ouvre Mare → Améliorations sur le lieu de la rangée, par son id, sans rien acheter")]
         public IEnumerator Le_lien_des_bonus_vise_le_lieu_de_sa_rangee()
         {
             var second = Assises.Toutes[1];
@@ -214,8 +214,15 @@ namespace IdlePond.TestsDeJeu
             yield return Doigt.Toucher(lien);
             yield return null;
             Assert.That(racine.LieuVise, Is.EqualTo(second.Id));
-            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Debloquer));
-            Assert.That(Racine().Q("lieu-" + second.Id).ClassListContains("lieu-vise"), Is.True, "sa carte se signale");
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "Mare");
+            Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Ameliorations));
+            Assert.That(racine.LieuDesAmeliorations, Is.EqualTo(second.Id));
+            Assert.That(Racine().Q("ameliorations-lieu-" + second.Id).ClassListContains("actif"), Is.True, "sa puce est choisie");
+            // Un autre lieu atteint, visé par son id, plutôt que le lieu actuel.
+            var premier = Assises.Toutes[0];
+            racine.OuvrirLesAmeliorations(premier.Id);
+            yield return null;
+            Assert.That(racine.LieuDesAmeliorations, Is.EqualTo(premier.Id));
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant), "rien ne se paie");
             Assert.That(partie.Etat.Cycle.Bonus, Is.EqualTo(avant.Cycle.Bonus), "aucun bonus acheté");
         }

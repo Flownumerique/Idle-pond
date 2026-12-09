@@ -69,7 +69,7 @@ namespace IdlePond.TestsDeJeu
             var creuser = arbre.Q("creuser");
             Assert.That(creuser.Q("creuser-apercus"), Is.Null);
             Assert.That(creuser.Q("creuser-autre-achat"), Is.Null);
-            Assert.That(creuser.Q("creuser-moins-cher"), Is.Null, "le lien vit dans Explorer");
+            Assert.That(creuser.Q("creuser-moins-cher"), Is.Null, "les réductions vivent dans Mare → Améliorations (ticket #32)");
             var prix = Economie.CoutDeDescente(partie.Etat, partie.Etat.Cycle.PaliersOuverts);
             Assert.That(arbre.Q(className: "bouton-creuser").Q<Label>(className: "bouton-cout").text, Is.EqualTo(Format.Cout(prix)));
             yield break;

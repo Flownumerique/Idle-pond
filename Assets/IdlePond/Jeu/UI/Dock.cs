@@ -12,10 +12,11 @@ namespace IdlePond.Jeu.UI
 
     /// <summary>
     /// Le dock, en bas de l'écran (spec du 2026-10-07, §1 ; navigation validée le 2026-12-08,
-    /// Codex v1.6) : cinq entrées, Héros | Tribus | Explorer | Carnet | L'œuf, un tiroir chacune.
-    /// Explorer ouvre le tiroir historique `Debloquer` (lieux, améliorations locales, techniques)
-    /// et mène à la carte des profondeurs ; ses achats s'ouvrent aussi depuis le geste qu'ils
-    /// rendent moins cher (`LienDeReduction`). Les identifiants internes ne changent pas.
+    /// Codex v1.6 ; arbitrage du 2026-12-09, ticket #32) : cinq entrées, Héros | Mare | Explorer |
+    /// Carnet | L'œuf, un tiroir chacune. Mare (tiroir `Especes`) regroupe la gestion locale :
+    /// les tribus et les améliorations du lieu. Explorer (tiroir historique `Debloquer`) ne
+    /// garde que les destinations et mène à la carte des profondeurs. Les techniques, qui valent
+    /// partout, sont chez le héros. Les identifiants internes ne changent pas.
     /// Les améliorations vivent dans le tiroir de l'œuf : elles se paient en Souffle, et le
     /// Souffle se gagne en y rentrant.
     /// Toucher le bouton du tiroir ouvert le referme — on revient à la mare sans viser une
@@ -45,7 +46,7 @@ namespace IdlePond.Jeu.UI
         {
             this.surChangement = surChangement;
             Bouton(racine, Tiroir.Toi, Icones.TOI, E.DOCK_TOI, "dock-toi");
-            Bouton(racine, Tiroir.Especes, Icones.ESPECES, E.DOCK_ESPECES, "dock-especes");
+            Bouton(racine, Tiroir.Especes, Icones.ESPECES, E.DOCK_MARE, "dock-especes");
             Bouton(racine, Tiroir.Debloquer, Icones.BOUSSOLE, E.DOCK_EXPLORER, "dock-explorer");
             var journal = Bouton(racine, Tiroir.Journal, Icones.JOURNAL, E.DOCK_JOURNAL, "dock-journal");
             Bouton(racine, Tiroir.Oeuf, Icones.OEUF, E.DOCK_OEUF, "dock-oeuf").AddToClassList("dock-dore");

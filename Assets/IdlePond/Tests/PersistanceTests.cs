@@ -74,6 +74,27 @@ namespace IdlePond.Tests
             Assert.That(retour.Permanent.ReliquesTrouvees, Is.EqualTo(new[] { "relique-gour-1", "relique-noue-1" }));
         }
 
+        [Test, Description("ticket #32 : les rangs des bonus de lieu et des techniques font l’aller-retour de la save")]
+        public void Les_bonus_de_lieu_et_les_techniques_font_l_aller_retour()
+        {
+            var etat = Reducteur.EtatInitial(1);
+            etat = etat with
+            {
+                Cycle = etat.Cycle with
+                {
+                    PaliersOuverts = 8,
+                    Bonus = new Dictionary<string, int> { ["noue-vase"] = 3, ["gour-roche-tendre"] = 1, ["technique-pelle"] = 2 },
+                },
+            };
+
+            var retour = Persistance.Deserialiser(Persistance.Serialiser(etat), Reducteur.EtatInitial(0));
+
+            Assert.That(Economie.RangDeBonus(retour, "noue-vase"), Is.EqualTo(3));
+            Assert.That(Economie.RangDeBonus(retour, "gour-roche-tendre"), Is.EqualTo(1));
+            Assert.That(Economie.RangDeBonus(retour, "technique-pelle"), Is.EqualTo(2));
+            Assert.That(Economie.CoutDeDescente(retour, 8).Eq(Economie.CoutDeDescente(etat, 8)), Is.True, "le prix de creuser les compte");
+        }
+
         [Test, Description("une expédition vers une espèce ou un lieu inconnus est une expédition absente")]
         public void Une_expedition_inconnue_se_charge_absente()
         {

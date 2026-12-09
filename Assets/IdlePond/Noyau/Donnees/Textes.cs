@@ -971,22 +971,26 @@ namespace IdlePond.Noyau.Donnees
 
             /* — L’onglet Débloquer : lieux, bonus de lieu, techniques (spec du 2026-10-10) */
             public const string DEBLOQUER = "Débloquer";
-            public const string SOUS_TITRE_DEBLOQUER = "La carte, les lieux ouverts, et ce que tu peux encore y ouvrir";
-            public const string ONGLET_LIEUX = "Lieux";
-            public const string ONGLET_BONUS_DE_LIEU = "Bonus de lieu";
-            public const string ONGLET_TECHNIQUES = "Techniques";
-            /* Ticket #32 : le volet compact ouvert depuis un geste de la mare. */
-            public const string POUR_CREUSER = "Creuser moins cher";
-            public const string POUR_AMELIORER = "Améliorer moins cher";
-            public const string POUR_CREUSER_EXPLIQUE = "Ce qui baisse le prix de la prochaine descente, côte à côte. Payé en mana ; ces achats restent ici quand tu rentres dans l’œuf.";
-            public const string POUR_AMELIORER_EXPLIQUE = "Ce qui baisse le prix d’un niveau. Payé en mana ; ces achats restent ici quand tu rentres dans l’œuf.";
+            /* Arbitrage du 2026-12-09 (ticket #32) : Explorer ne garde que les destinations. */
+            public const string SOUS_TITRE_DEBLOQUER = "La carte, les lieux atteints, et ce qu’il faut pour aller plus loin";
+            /* Ticket #32, arbitrage du 2026-12-09 : la gestion locale dans Mare, deux onglets ;
+               les techniques, qui valent partout, chez le héros. */
+            public const string PAGE_DE_LA_MARE_TRIBUS = "Tribus";
+            public const string PAGE_DE_LA_MARE_AMELIORATIONS = "Améliorations";
+            public const string TECHNIQUES = "Techniques";
             public const string PORTEE_PARTOUT = "Tous les lieux";
             public const string REDUCTION_NIVEAU = "Niveau {0} / {1}";
-            public const string REDUCTION_CREUSER = "Creuser : {0} » {1}";
-            public const string REDUCTION_CREUSER_ACTUEL = "Creuser : {0}";
+            /// L'effet réel d'un rang de plus (`Reductions.De`) : le geste touché, avant » après.
+            public const string REDUCTION_CREUSER = "Prochaine descente : {0} » {1}";
+            public const string REDUCTION_CREUSER_ACTUEL = "Prochaine descente : {0}";
             public const string REDUCTION_AMELIORER = "Améliorer {0} : {1} » {2}";
             public const string REDUCTION_AMELIORER_ACTUEL = "Améliorer {0} : {1}";
-            public const string TOUTE_LA_LISTE = "Toute la liste : lieux et techniques";
+            public const string REDUCTION_ACCUEILLIR = "Accueillir {0} : {1} » {2}";
+            public const string REDUCTION_ACCUEILLIR_ACTUEL = "Accueillir {0} : {1}";
+            public const string REDUCTION_GRANDIR = "Grandir : {0} » {1}";
+            public const string REDUCTION_GRANDIR_ACTUEL = "Grandir : {0}";
+            public const string REDUCTION_CAPTER = "Tes tribus captent : {0} » {1} par seconde";
+            public const string REDUCTION_CAPTER_ACTUEL = "Tes tribus captent : {0} par seconde";
             public const string LIEUX_ATTEINTS = "{0} sur {1} atteints";
             public const string LIEU_OUVERT = "ouvert";
             public const string MAITRISE = "Maîtrise";
@@ -1000,10 +1004,6 @@ namespace IdlePond.Noyau.Donnees
             public const string ACHETER = "Acheter";
             public const string AU_MAXIMUM = "max";
             public const string VERROUILLE = "fermé";
-            public const string GENRE_COUT = "coût";
-            public const string GENRE_PRODUCTION = "captation";
-            public const string GENRE_CONFORT = "absence";
-            public const string GENRE_VERBE = "seul";
             public const string AUCUN_BONUS_DE_LIEU = "aucun bonus de lieu";
             public const string BONUS_DE_LIEU_RANGS = "{0} rangs de bonus de lieu";
             public const string AUCUNE_RELIQUE_VISEE = "aucune relique ne la vise";
@@ -1015,7 +1015,9 @@ namespace IdlePond.Noyau.Donnees
             /* Codex v1.6 (2026-12-08) : les libellés de navigation validés. Les identifiants
                internes (Tiroir.Toi, Especes, Journal, Debloquer, Pause) ne changent pas. */
             public const string DOCK_TOI = "Héros";
-            public const string DOCK_ESPECES = "Tribus";
+            /* Arbitrage du 2026-12-09 (ticket #32) : « Mare » remplace « Tribus » ; les tribus
+               en sont le premier onglet. Le tiroir garde son identifiant `Especes`. */
+            public const string DOCK_MARE = "Mare";
             public const string DOCK_EXPLORER = "Explorer";
             public const string EXPLORER_LA_CARTE = "Voir la carte des profondeurs";
             public const string DOCK_JOURNAL = "Carnet";
@@ -1023,7 +1025,7 @@ namespace IdlePond.Noyau.Donnees
 
             /* — Ce qu'un tiroir dit sous son titre ————————————————————————————————— */
             public const string SOUS_TITRE_TOI = "Ton mana par seconde, et ce que rester t’a déjà gagné";
-            public const string SOUS_TITRE_ESPECES = "Ceux qui vivent ici, lieu par lieu";
+            public const string SOUS_TITRE_ESPECES = "Ceux qui vivent ici, et ce qui améliore le lieu";
             public const string SOUS_TITRE_OEUF = "Ce que tu emportes, ce que tu laisses";
             public const string SOUS_TITRE_JOURNAL = "Ceux qu’il a rencontrés, ce qu’il sait";
 
@@ -1326,7 +1328,7 @@ namespace IdlePond.Noyau.Donnees
             public const string CARTE_UN_BONUS_A_PRENDRE = "1 bonus à prendre";
             public const string CARTE_BONUS_A_PRENDRE = "{0} bonus à prendre";
             public const string CARTE_BONUS_S_OUVRE = "un bonus s’ouvre à la maîtrise {0}";
-            public const string CARTE_BONUS_DU_LIEU = "Bonus du lieu";
+            public const string CARTE_BONUS_DU_LIEU = "Améliorations du lieu";
             public const string INCONNU = "???";
             public const string PLUS_BAS_QUE = "plus bas que {0}";
 
