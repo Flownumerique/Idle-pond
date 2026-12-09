@@ -118,7 +118,7 @@ namespace IdlePond.Tests
 
             Assert.That(apres.Permanent.AmeliorationsDeRenaissance.Values.Sum(), Is.GreaterThan(1));
             Assert.That(apres.Permanent.Souffle.Gte(0), Is.True);
-            foreach (var amelioration in AmeliorationsDeRenaissance.Toutes)
+            foreach (var amelioration in IdlePond.Noyau.Donnees.AmeliorationsDeRenaissance.Toutes)
             {
                 if (Economie.AmeliorationAuMaximum(apres, amelioration)) continue;
                 Assert.That(Economie.CoutDAmelioration(apres, amelioration).Gt(apres.Permanent.Souffle), Is.True, amelioration.Id);
@@ -126,7 +126,7 @@ namespace IdlePond.Tests
             // Le séjour en fait partie, et ne dépasse jamais son dernier rang.
             var tresRiche = depart with { Permanent = depart.Permanent with { Souffle = Decimal.Parse("1e80") } };
             var comble = Reducteur.AcheterToutesLesAmeliorations(tresRiche);
-            Assert.That(Economie.RangDAmelioration(comble, AmeliorationsDeRenaissance.SEJOUR_ID),
+            Assert.That(Economie.RangDAmelioration(comble, IdlePond.Noyau.Donnees.AmeliorationsDeRenaissance.SEJOUR_ID),
                 Is.EqualTo(Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR));
         }
 
