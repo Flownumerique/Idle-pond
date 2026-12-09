@@ -32,6 +32,7 @@ namespace IdlePond.Jeu.UI
     public sealed class Renaissance
     {
         readonly Func<bool> estVisible;
+        readonly Action<IReadOnlyList<string>> surRenaissance;
         readonly VisualElement ouvrir;
         readonly VisualElement choix;
         readonly Label gain;
@@ -48,6 +49,15 @@ namespace IdlePond.Jeu.UI
         /// Ce que le joueur a coché, le temps de la séance : un choix d'écran, pas un état de jeu.
         readonly HashSet<string> gardees = new HashSet<string>();
         EtatJeu dernier;
+        /// L'état d'avant le geste « Rentrer », le temps que le noyau réponde : le bilan se lit
+        /// sur ce qui a vraiment changé, jamais sur une prévision. Éphémère (rien n'est sauvegardé) :
+        /// un rechargement ne rejoue donc ni bilan ni gain.
+        EtatJeu avantLeRetour;
+        readonly VisualElement bilan;
+        readonly Label bilanSouffle;
+        readonly Label bilanCapacite;
+        readonly Label bilanDensite;
+        readonly Label bilanReliques;
 
         /// `confirmer` : le réglage « Confirmer avant de rentrer dans l'œuf ». Faux, le premier
         /// toucher fait renaître, sans le choix « Rentrer » ou « Rester ».
@@ -55,7 +65,26 @@ namespace IdlePond.Jeu.UI
             Func<bool> confirmer = null)
         {
             this.estVisible = estVisible;
+            this.surRenaissance = surRenaissance;
             racine.AddToClassList("panneau");
+
+            // Bilan immédiat du retour, refermable : le vrai résultat, une seule fois.
+            bilan = Elements.Conteneur("carte renaissance-bilan", "bilan-de-renaissance");
+            bilan.Add(Elements.Texte("gras sm", E.BILAN_TITRE));
+            bilanSouffle = Elements.Texte("sm", "", "bilan-souffle");
+            bilanCapacite = Elements.Texte("doux sm", "", "bilan-capacite");
+            bilanDensite = Elements.Texte("doux sm", E.PLUS_DENSE, "bilan-densite");
+            bilanReliques = Elements.Texte("doux sm", "", "bilan-reliques");
+            bilan.Add(bilanSouffle);
+            bilan.Add(bilanCapacite);
+            bilan.Add(bilanDensite);
+            bilan.Add(bilanReliques);
+            var fermerLeBilan = Elements.Conteneur("bouton bouton-renaissance", "fermer-le-bilan");
+            fermerLeBilan.Add(Elements.Texte("base", E.BILAN_FERMER));
+            fermerLeBilan.AddManipulator(new Clickable(() => Elements.Montrer(bilan, false)));
+            bilan.Add(fermerLeBilan);
+            racine.Add(bilan);
+            Elements.Montrer(bilan, false);
 
             var tete = Elements.Conteneur("fiche-tete");
             var vignette = Elements.Conteneur("vignette vignette-oeuf");
@@ -134,13 +163,6 @@ namespace IdlePond.Jeu.UI
 
             ouvrir = Elements.Conteneur("bouton bouton-souffle bouton-renaissance pressant", "ouvrir-l-oeuf");
             ouvrir.Add(Elements.Texte("base gras", E.RENTRER_DANS_L_OEUF));
-            void Rentrer()
-            {
-                // Dans l'ordre du registre : le choix ne dépend pas de l'ordre des touchers.
-                surRenaissance(Reliques.Toutes.Select(r => r.Id).Where(gardees.Contains).ToList());
-                gardees.Clear();
-                Confirmer(false);
-            }
             ouvrir.AddManipulator(new Clickable(() =>
             {
                 if (confirmer == null || confirmer()) Confirmer(true);
@@ -160,6 +182,16 @@ namespace IdlePond.Jeu.UI
             racine.Add(choix);
             racine.Add(Elements.Texte("tu sm renaissance-conseil", E.RESTER_OU_PARTIR));
 
+            Confirmer(false);
+        }
+
+        /// Le geste « Rentrer » : le noyau renaît une fois, avec les reliques cochées.
+        public void Rentrer()
+        {
+            // Dans l'ordre du registre : le choix ne dépend pas de l'ordre des touchers.
+            avantLeRetour = dernier;
+            surRenaissance(Reliques.Toutes.Select(r => r.Id).Where(gardees.Contains).ToList());
+            gardees.Clear();
             Confirmer(false);
         }
 
@@ -222,8 +254,30 @@ namespace IdlePond.Jeu.UI
             }
         }
 
+        /// Le bilan se pose dès que le noyau a compté la renaissance, une fois par renaissance :
+        /// l'état d'avant est consommé, donc ni rafraîchissement ni rechargement ne le rejouent.
+        void PoserLeBilan(EtatJeu etat)
+        {
+            var avant = avantLeRetour;
+            if (avant == null || etat.Permanent.NombreDeRenaissances <= avant.Permanent.NombreDeRenaissances) return;
+            avantLeRetour = null;
+            Elements.Poser(bilanSouffle, Format.Remplir(E.BILAN_SOUFFLE,
+                Format.Montant(etat.Permanent.Souffle.Sub(avant.Permanent.Souffle)), Format.Montant(etat.Permanent.Souffle)));
+            Elements.Poser(bilanCapacite, Format.Remplir(E.CAPACITE_AVANT_APRES,
+                Format.Montant(avant.Permanent.ContenanceMana), Format.Montant(etat.Permanent.ContenanceMana)));
+            var plusDense = false;
+            for (var i = 0; i < etat.Permanent.Densites.Count && i < avant.Permanent.Densites.Count; i++)
+                if (etat.Permanent.Densites[i] > avant.Permanent.Densites[i]) plusDense = true;
+            Elements.Montrer(bilanDensite, plusDense);
+            var tenues = etat.Cycle.Reliques.Count;
+            Elements.Montrer(bilanReliques, tenues > 0);
+            if (tenues > 0) Elements.Poser(bilanReliques, Format.Remplir(E.BILAN_RELIQUES, tenues));
+            Elements.Montrer(bilan, true);
+        }
+
         public void Rafraichir(EtatJeu etat)
         {
+            PoserLeBilan(etat);
             if (!estVisible()) return;
             dernier = etat;
             RafraichirLaGarde(etat);

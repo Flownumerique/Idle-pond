@@ -57,5 +57,31 @@ namespace IdlePond.Tests
             Assert.That(E.RESTER_OU_PARTIR, Does.Not.Contain("Rester plus longtemps fait monter"));
             Assert.That(E.RESTER_OU_PARTIR, Does.Contain("attendre seul ne le change pas"));
         }
+
+        [Test]
+        public void Le_bilan_dit_le_vrai_resultat_une_seule_fois_et_se_ferme()
+        {
+            var racine = new VisualElement();
+            var noyau = Reducteur.EtatInitial(1);
+            var avant = noyau with
+            {
+                Cycle = noyau.Cycle with { ProductionPicParSeconde = new Decimal(1e6) },
+                Permanent = noyau.Permanent with { Souffle = new Decimal(40) },
+            };
+            var ecran = new EcranDeRenaissance(racine, _ => { }, () => false /* sans confirmation */);
+            ecran.Rafraichir(avant);
+            Assert.That(Montre(racine.Q("bilan-de-renaissance")), Is.False, "rien avant le retour");
+
+            ecran.Rentrer();
+            var apres = IdlePond.Noyau.Renaissance.Renaitre(avant);
+            ecran.Rafraichir(apres);
+            Assert.That(Montre(racine.Q("bilan-de-renaissance")), Is.True);
+            var gagne = apres.Permanent.Souffle.Sub(avant.Permanent.Souffle);
+            Assert.That(racine.Q<Label>("bilan-souffle").text, Does.Contain(IdlePond.Jeu.UI.Format.Montant(gagne)));
+
+            racine.Q("bilan-de-renaissance").style.display = DisplayStyle.None; // « Fermer » ne fait que cacher
+            ecran.Rafraichir(apres);
+            Assert.That(Montre(racine.Q("bilan-de-renaissance")), Is.False, "le même état ne le rejoue pas");
+        }
     }
 }
