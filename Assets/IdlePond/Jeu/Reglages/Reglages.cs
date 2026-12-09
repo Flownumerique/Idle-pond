@@ -73,6 +73,9 @@ namespace IdlePond.Jeu
         public bool Indications { get; init; } = true;
         /// L'objectif de la mare (ticket #40) replié en une pastille : on le rouvre d'un toucher.
         public bool ObjectifReplie { get; init; }
+        /// L'objectif de la mare n'est posé que si le joueur le demande (arbitrage du 2026-12-09
+        /// sur #40) : masqué par défaut, absent d'un fichier plus ancien.
+        public bool ObjectifAffiche { get; init; }
 
         public static readonly Reglages ParDefaut = new Reglages();
 
@@ -126,6 +129,7 @@ namespace IdlePond.Jeu
             ["economieDEnergie"] = r.EconomieDEnergie,
             ["indications"] = r.Indications,
             ["objectifReplie"] = r.ObjectifReplie,
+            ["objectifAffiche"] = r.ObjectifAffiche,
         }.ToString(Formatting.Indented);
 
         /// <summary>
@@ -177,6 +181,7 @@ namespace IdlePond.Jeu
                 EconomieDEnergie = Booleen(o["economieDEnergie"], d.EconomieDEnergie),
                 Indications = Booleen(o["indications"], d.Indications),
                 ObjectifReplie = Booleen(o["objectifReplie"], d.ObjectifReplie),
+                ObjectifAffiche = Booleen(o["objectifAffiche"], d.ObjectifAffiche),
             }.Borner();
         }
 

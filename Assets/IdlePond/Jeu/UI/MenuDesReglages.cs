@@ -231,6 +231,7 @@ namespace IdlePond.Jeu.UI
             });
             OuiNon(page, E.ANNONCES_DE_SUCCES, E.ANNONCES_DETAIL, "annonces-affichees", r => r.AnnoncesAffichees, (r, v) => r with { AnnoncesAffichees = v });
             OuiNon(page, E.INDICATIONS, E.INDICATIONS_DETAIL, "indications", r => r.Indications, (r, v) => r with { Indications = v });
+            OuiNon(page, E.OBJECTIF_AFFICHE, E.OBJECTIF_AFFICHE_DETAIL, "objectif-affiche", r => r.ObjectifAffiche, (r, v) => r with { ObjectifAffiche = v });
             OuiNon(page, E.CONFIRMER_LA_RENAISSANCE, E.CONFIRMER_LA_RENAISSANCE_DETAIL, "confirmer-renaissance",
                 r => r.ConfirmerLaRenaissance, (r, v) => r with { ConfirmerLaRenaissance = v });
             if (!mobile) ConstruireLesRaccourcis(page);

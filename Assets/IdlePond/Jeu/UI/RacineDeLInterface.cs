@@ -235,6 +235,7 @@ namespace IdlePond.Jeu.UI
             voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
             objectif = new ObjectifDeLaMare(racine.Q<VisualElement>("objectif"),
                 () => reglages != null && reglages.Courants.Indications && Scene.Guidage.TaitLObjectif(Scene.Guidage.Lire(p.Etat)),
+                () => reglages != null && reglages.Courants.ObjectifAffiche,
                 () => reglages != null && reglages.Courants.ObjectifReplie,
                 replie =>
                 {

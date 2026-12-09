@@ -9,7 +9,8 @@ namespace IdlePond.Jeu.UI
     /// L'objectif posé sur la mare (ticket #40), sous le nom du lieu : une ligne, un compte, une
     /// jauge. Le toucher ouvre le panneau où l'on agit, s'il y en a un ; sinon le geste est sur
     /// la mare (Creuser). Une croix le replie en une pastille « Objectif », qu'un toucher rouvre ;
-    /// le choix est gardé dans les réglages. Jamais de quoi cacher l'eau : il est petit, et
+    /// le choix est gardé dans les réglages. Il est facultatif : masqué tant que le joueur ne l'a
+    /// pas demandé dans les réglages (arbitrage du 2026-12-09). Jamais de quoi cacher l'eau : il est petit, et
     /// laisse passer les touchers à côté de lui.
     /// </summary>
     public sealed class ObjectifDeLaMare
@@ -23,6 +24,7 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement remplissage;
         readonly VisualElement pastille;
         readonly Func<bool> guidageEnCours;
+        readonly Func<bool> demande;
         readonly Func<bool> replie;
         readonly Action<bool> replier;
         readonly Action<Tiroir> ouvrir;
@@ -30,10 +32,11 @@ namespace IdlePond.Jeu.UI
 
         public Objectifs.Objectif Courant => courant;
 
-        public ObjectifDeLaMare(VisualElement racine, Func<bool> guidageEnCours, Func<bool> replie, Action<bool> replier, Action<Tiroir> ouvrir)
+        public ObjectifDeLaMare(VisualElement racine, Func<bool> guidageEnCours, Func<bool> demande, Func<bool> replie, Action<bool> replier, Action<Tiroir> ouvrir)
         {
             this.racine = racine;
             this.guidageEnCours = guidageEnCours;
+            this.demande = demande;
             this.replie = replie;
             this.replier = replier;
             this.ouvrir = ouvrir;
@@ -75,7 +78,9 @@ namespace IdlePond.Jeu.UI
 
         public void Rafraichir(EtatJeu etat)
         {
-            courant = Objectifs.Choisir(etat, guidageEnCours != null && guidageEnCours());
+            courant = demande != null && demande()
+                ? Objectifs.Choisir(etat, guidageEnCours != null && guidageEnCours())
+                : null;
             Elements.Montrer(racine, courant != null);
             if (courant == null) return;
             var estReplie = replie != null && replie();

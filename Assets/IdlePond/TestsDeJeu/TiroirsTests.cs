@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using IdlePond.Jeu;
 using IdlePond.Jeu.UI;
 using IdlePond.Noyau;
@@ -271,6 +272,7 @@ namespace IdlePond.TestsDeJeu
             var partie = ServicesDePartie.Partie;
             var e = Reducteur.EtatInitial(1);
             // Deux creux, aucun banc : le guidage s'est tu, l'objectif dit le premier banc.
+            Boucle.ObtenirOuCreerLesReglages().Modifier(r => r with { ObjectifAffiche = true });
             partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 2 } });
             VisualElement carte = null;
             for (var i = 0; i < 60 && (carte == null || !Visible(carte)); i++)
@@ -300,6 +302,44 @@ namespace IdlePond.TestsDeJeu
             yield return Doigt.Toucher(arbre.Q("objectif-pastille"));
             yield return null;
             Assert.That(Visible(arbre.Q("objectif-carte")), Is.True);
+        }
+
+        [UnityTest, Description("ticket #40 : l'objectif est masqué par défaut, sur partie neuve comme avancée")]
+        public IEnumerator L_objectif_est_masque_par_defaut()
+        {
+            var partie = ServicesDePartie.Partie;
+            Assert.That(Boucle.ObtenirOuCreerLesReglages().Courants.ObjectifAffiche, Is.False);
+            for (var i = 0; i < 10; i++) yield return null;
+            Assert.That(Visible(arbre.Q("objectif")), Is.False, "partie neuve");
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 2 } });
+            for (var i = 0; i < 10; i++) yield return null;
+            Assert.That(Visible(arbre.Q("objectif")), Is.False, "partie avancée");
+        }
+
+        [UnityTest, Description("ticket #40 : activé, l'objectif paraît, reste valide après un achat, et disparaît si on l'éteint")]
+        public IEnumerator L_objectif_active_reste_valide_apres_un_achat()
+        {
+            var partie = ServicesDePartie.Partie;
+            var magasin = Boucle.ObtenirOuCreerLesReglages();
+            magasin.Modifier(r => r with { ObjectifAffiche = true });
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 2 } });
+            for (var i = 0; i < 10; i++) yield return null;
+            Assert.That(Visible(arbre.Q("objectif-carte")), Is.True);
+            var avant = arbre.Q<Label>("objectif-texte").text;
+
+            // Un achat : une tribu est accueillie, l'objectif change de but mais reste posé.
+            var especes = new System.Collections.Generic.Dictionary<string, EtatEspece>(partie.Etat.Cycle.Especes);
+            foreach (var id in Especes.Toutes.Where(x => x.Palier < 2).Take(1).Select(x => x.Id)) especes[id] = new EtatEspece(true, 1);
+            partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { Especes = especes } });
+            for (var i = 0; i < 10; i++) yield return null;
+            Assert.That(Visible(arbre.Q("objectif-carte")), Is.True);
+            Assert.That(arbre.Q<Label>("objectif-texte").text, Is.Not.EqualTo(avant).And.Not.Empty);
+
+            magasin.Modifier(r => r with { ObjectifAffiche = false });
+            for (var i = 0; i < 10; i++) yield return null;
+            Assert.That(Visible(arbre.Q("objectif")), Is.False, "éteint, il disparaît");
         }
     }
 }

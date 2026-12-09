@@ -32,7 +32,7 @@ namespace IdlePond.Tests
             var r = Reglages.ParDefaut with
             {
                 Vibrations = false, EcranAllume = true, Raccourcis = false, ConfirmerLaRenaissance = false, EconomieDEnergie = true,
-                Indications = false, ObjectifReplie = true,
+                Indications = false, ObjectifReplie = true, ObjectifAffiche = true,
             };
             var relu = Reglages.Deserialiser(Reglages.Serialiser(r), out var lisible);
             Assert.That(lisible, Is.True);
@@ -51,6 +51,8 @@ namespace IdlePond.Tests
             Assert.That(relu.EconomieDEnergie, Is.False);
             Assert.That(relu.Indications, Is.True, "les indications sont là par défaut");
             Assert.That(relu.ObjectifReplie, Is.False, "l'objectif est déplié par défaut");
+            Assert.That(relu.ObjectifAffiche, Is.False, "l'objectif est masqué par défaut, même sur un fichier ancien");
+            Assert.That(Reglages.ParDefaut.ObjectifAffiche, Is.False);
         }
 
         /* ─── L'énergie ─────────────────────────────────────────────────────────────── */
