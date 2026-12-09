@@ -90,7 +90,7 @@ namespace IdlePond.Jeu.UI
     /// au-dessus (ni aperçu de la descente, ni autre achat) ; sous lui, ni le manque ni
     /// l'attente : le fond qui se remplit et l'état éteint disent qu'il faut attendre, la barre
     /// dit le solde et le débit. Seule une impasse (la mare ne peut pas contenir le prix) se
-    /// dit encore. « Creuser moins cher » vit dans le tiroir Explorer.
+    /// dit encore. Ce qui rend Creuser moins cher s’achète dans Mare → Améliorations (ticket #32).
     /// </summary>
     public sealed class Creusement
     {

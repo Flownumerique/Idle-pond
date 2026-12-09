@@ -57,7 +57,7 @@ namespace IdlePond.Tests
             Assert.That(Revelation.Montre(plusBas, Tiroir.Journal), Is.True);
         }
 
-        [Test, Description("navigation du 2026-12-08 : Explorer à la première descente, ou au premier bonus pertinent")]
+        [Test, Description("arbitrage du 2026-12-09 : Explorer, qui ne montre que des destinations, à la première descente")]
         public void Explorer_a_la_premiere_descente()
         {
             var etat = Neuve() with { Cycle = Neuve().Cycle with { ManaCourant = Decimal.Zero } };
@@ -65,7 +65,21 @@ namespace IdlePond.Tests
             var plusBas = etat with { Cycle = etat.Cycle with { PaliersOuverts = 2 } };
             Assert.That(Revelation.Montre(plusBas, Tiroir.Debloquer), Is.True, "la première descente");
             var bonus = etat with { Cycle = etat.Cycle with { ManaCourant = Economie.CoutDeBonus(etat, RegistreDesBonus.ParId("noue-vase")) } };
-            Assert.That(Revelation.Montre(bonus, Tiroir.Debloquer), Is.True, "une amélioration locale payable");
+            Assert.That(Revelation.Montre(bonus, Tiroir.Debloquer), Is.False, "un achat n'est pas une destination");
+        }
+
+        [Test, Description("arbitrage du 2026-12-09 : Mare paraît aussi quand une amélioration du lieu est payable, ou déjà achetée")]
+        public void Mare_a_la_premiere_amelioration_du_lieu()
+        {
+            var etat = Neuve() with { Cycle = Neuve().Cycle with { ManaCourant = Decimal.Zero } };
+            var vase = RegistreDesBonus.ParId("noue-vase");
+            var payable = etat with { Cycle = etat.Cycle with { ManaCourant = Economie.CoutDeBonus(etat, vase) } };
+            if (Economie.BonusOuvert(payable, vase))
+                Assert.That(Revelation.Montre(payable, Tiroir.Especes), Is.True, "une amélioration du lieu payable");
+            var achete = etat with { Cycle = etat.Cycle with { Bonus = new Dictionary<string, int> { ["noue-vase"] = 1 } } };
+            Assert.That(Revelation.Montre(achete, Tiroir.Especes), Is.True, "une amélioration déjà achetée");
+            var technique = etat with { Cycle = etat.Cycle with { Bonus = new Dictionary<string, int> { ["technique-pelle"] = 1 } } };
+            Assert.That(Revelation.Montre(technique, Tiroir.Especes), Is.False, "une technique est chez le héros");
         }
 
         [Test, Description("l'œuf et le Souffle à l'approche d'une renaissance, et pour toujours après la première")]

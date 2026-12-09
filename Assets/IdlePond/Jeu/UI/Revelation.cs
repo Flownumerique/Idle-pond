@@ -12,11 +12,11 @@ namespace IdlePond.Jeu.UI
     /// mare garde désormais le mana, le débit, la profondeur et le prochain geste, et le reste
     /// paraît à son heure :
     ///   - Toi, toujours : c'est le héros ;
-    ///   - Espèces, dès qu'un banc est payable, ou qu'une tribu est ralliée ;
+    ///   - Mare (tiroir `Especes`, arbitrage du 2026-12-09), dès qu'un banc est payable, qu'une
+    ///     tribu est ralliée, ou qu'une amélioration du lieu est payable ou déjà achetée ;
     ///   - la Bibliothèque, à la première découverte : un succès, ou un second creux ouvert ;
-    ///   - Explorer (tiroir `Debloquer`, navigation validée le 2026-12-08), dès la première
-    ///     descente (un second creux ouvert), au premier bonus payable, ou dès qu'un bonus a été
-    ///     acheté — la carte des profondeurs n'a de sens qu'à deux profondeurs ;
+    ///   - Explorer (tiroir `Debloquer`), dès la première descente (un second creux ouvert) :
+    ///     il ne montre que des destinations, et la carte n'a de sens qu'à deux profondeurs ;
     ///   - l'œuf et le Souffle, à l'approche d'une renaissance : la roche hors de portée, du
     ///     Souffle à gagner en rentrant, ou du Souffle déjà en poche.
     /// Après une première renaissance, tout reste montré.
@@ -33,7 +33,7 @@ namespace IdlePond.Jeu.UI
             if (etat.Permanent.NombreDeRenaissances > 0) return true;
             switch (tiroir)
             {
-                case Tiroir.Especes: return EspecesUtiles(etat);
+                case Tiroir.Especes: return EspecesUtiles(etat) || AmeliorationsUtiles(etat);
                 case Tiroir.Journal: return etat.Permanent.Succes.Count > 0 || etat.Cycle.PaliersOuverts > 1;
                 case Tiroir.Debloquer: return ExplorerUtile(etat);
                 case Tiroir.Oeuf: return SouffleUtile(etat);
@@ -48,9 +48,13 @@ namespace IdlePond.Jeu.UI
             || Economie.EstBloque(etat)
             || NoyauRenaissance.GainDeSoufflePrevu(etat).Gt(0);
 
-        /// Explorer : la première descente faite, ou les améliorations locales devenues pertinentes.
-        public static bool ExplorerUtile(EtatJeu etat) =>
-            etat.Cycle.PaliersOuverts > 1 || etat.Cycle.Bonus.Count > 0 || Debloquer.Achetables(etat) > 0;
+        /// Explorer : la première descente faite ; il n'y a de destination qu'à deux profondeurs.
+        public static bool ExplorerUtile(EtatJeu etat) => etat.Cycle.PaliersOuverts > 1;
+
+        /// Mare → Améliorations : un bonus de lieu déjà acheté, ou un qu'on peut payer.
+        static bool AmeliorationsUtiles(EtatJeu etat) =>
+            RegistreDesBonus.Tous.Any(b => b.Assise != null
+                && (Economie.RangDeBonus(etat, b.Id) > 0 || ListeDeBonus.Achetable(etat, b)));
 
         static bool EspecesUtiles(EtatJeu etat)
         {

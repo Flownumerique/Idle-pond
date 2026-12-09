@@ -2368,21 +2368,20 @@
     padding-bottom: 48px;
 }
 
-/* ─── Ticket #32 : ce qui rend un geste moins cher, depuis ce geste ─────────────── */
+/* ─── Ticket #32 (arbitrage du 2026-12-09) : Mare en deux onglets, Tribus et Ameliorations ── */
 
-/* En tete d Explorer (ticket #71) et des especes : un lien discret, et un point couleur mana quand une
-   reduction est payable (l indication liee a l action, a la place de la pastille du dock). */
-.lien-de-reduction {
-    flex-direction: row;
-    align-items: center;
-    align-self: center;
-    margin-top: 10px;
-    padding: 0 18px;
-    border-radius: 16px;
-    background-color: var(--abysse-75);
+.pages-de-la-mare {
+    margin-bottom: 8px;
 }
 
-.lien-de-reduction-point {
+/* Sur l onglet Ameliorations : un point couleur mana quand un bonus du lieu est payable
+   (l indication liee a l action, a la place d une pastille au dock). */
+.pages-de-la-mare > .filtre {
+    flex-direction: row;
+    align-items: center;
+}
+
+.point-achetable {
     width: 14px;
     height: 14px;
     margin-left: 10px;
@@ -2390,14 +2389,18 @@
     background-color: var(--couleur-mana);
 }
 
-/* Le volet compact : le cout du geste avant et apres, en couleur mana. */
-.comparaison-effet {
+/* L effet reel d un rang de plus : le geste touche, avant et apres, en couleur mana. */
+.bonus-effet {
     margin-top: 4px;
 }
 
-.debloquer-toute-la-liste {
-    align-self: center;
-    margin-top: 24px;
+.ameliorations-maitrise {
+    margin-bottom: 16px;
+}
+
+/* Les techniques, chez le heros. */
+.techniques-titre {
+    margin-bottom: 8px;
 }
 
 /* ─── Ticket #40 : l objectif de la mare, sous le nom du lieu ───────────────────── */
@@ -2811,12 +2814,6 @@
     white-space: normal;
 }
 
-/* Revue Exploration : la carte de lieu visée depuis la carte des profondeurs se signale. */
-.lieu-vise {
-    border-width: 2px;
-    border-color: var(--couleur-souffle-bord);
-}
-
 /* Revue Renaissance : l'aperçu de « Tout améliorer ». */
 .apercu-de-tout {
     padding: 12px 16px;
@@ -2884,13 +2881,6 @@
 /* Navigation du 2026-12-08 : Explorer mene a la carte, en tete de son volet. */
 .explorer-carte {
     align-self: flex-start;
-    margin-bottom: 18px;
-}
-
-/* Ticket #71 : « Creuser moins cher » a quitte la mare ; il suit le lien vers la carte. */
-#creuser-moins-cher {
-    align-self: flex-start;
-    margin-top: 0;
     margin-bottom: 18px;
 }
 

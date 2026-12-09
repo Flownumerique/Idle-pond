@@ -71,8 +71,10 @@ namespace IdlePond.Jeu.UI
         Succes succes;
         AmeliorationsDeRenaissance ameliorations;
         Debloquer debloquer;
-        LienDeReduction ameliorerMoinsCher;
-        LienDeReduction creuserMoinsCher;
+        /// Ticket #32 (arbitrage du 2026-12-09) : Mare → Améliorations, et les techniques du héros.
+        AmeliorationsDuLieu ameliorationsDuLieu;
+        PagesDeLaMare pagesDeLaMare;
+        TechniquesDuHeros techniques;
         Annonces annonces;
         Accueil accueil;
         Pause pause;
@@ -204,10 +206,6 @@ namespace IdlePond.Jeu.UI
             barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
             lieu = new Lieu(racine.Q<VisualElement>("lieu"), SceneDessinee);
             creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser());
-            // Ticket #32 : en tête des espèces, ce qui rend Améliorer moins cher (Geste sûr).
-            ameliorerMoinsCher = new LienDeReduction("ameliorer-moins-cher", E.POUR_AMELIORER, Reductions.PourAmeliorer,
-                () => OuvrirLesReductions(VueDeDebloquer.Ameliorer));
-            racine.Q<VisualElement>("tiroir-especes")?.Insert(0, ameliorerMoinsCher.Racine);
             pierre = new OffrandeALaPierre(racine.Q<VisualElement>("pierre"), () => p.Dedier());
             generique = new Generique(racine.Q<VisualElement>("generique"),
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
@@ -215,7 +213,7 @@ namespace IdlePond.Jeu.UI
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
             carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee,
-                OuvrirLesBonusDuLieu);
+                OuvrirLesAmeliorations);
             visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee, () =>
             {
                 carteDesProfondeurs.Ouvrir(true);
@@ -226,10 +224,6 @@ namespace IdlePond.Jeu.UI
             versLaCarte.Add(Elements.Texte("base titre", E.EXPLORER_LA_CARTE));
             versLaCarte.AddManipulator(new Clickable(OuvrirLaCarte));
             racine.Q<VisualElement>("tiroir-debloquer")?.Insert(0, versLaCarte);
-            // Ticket #71 : « Creuser moins cher » quitte la mare pour les améliorations d'Explorer.
-            creuserMoinsCher = new LienDeReduction("creuser-moins-cher", E.POUR_CREUSER, Reductions.PourCreuser,
-                () => OuvrirLesReductions(VueDeDebloquer.Creuser));
-            racine.Q<VisualElement>("tiroir-debloquer")?.Insert(1, creuserMoinsCher.Racine);
 
             // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
             voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
@@ -242,7 +236,12 @@ namespace IdlePond.Jeu.UI
                     reglages?.Modifier(r => r with { ObjectifReplie = replie });
                     objectif.Rafraichir(p.Etat);
                 },
-                quel => dock?.Choisir(quel));
+                quel =>
+                {
+                    // L'objectif parle des tribus : Mare s'ouvre sur elles, pas sur les améliorations.
+                    if (quel == Tiroir.Especes) pagesDeLaMare?.Ouvrir(PageDeLaMare.Tribus);
+                    dock?.Choisir(quel);
+                });
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
                 () => OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire));
@@ -283,7 +282,15 @@ namespace IdlePond.Jeu.UI
             // Ticket #58 : préparer la renaissance d'un côté, dépenser le Souffle de l'autre.
             pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
                 racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
-            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.AcheterUnBonus(id));
+            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"));
+            // Ticket #32 (arbitrage du 2026-12-09) : la gestion locale dans Mare, en deux onglets ;
+            // le lieu actuel est celui que la mare montre, comme l'étiquette du lieu.
+            ameliorationsDuLieu = new AmeliorationsDuLieu(racine.Q<VisualElement>("ameliorations-du-lieu"),
+                id => p.AcheterUnBonus(id), () => SceneDessinee()?.BandeObservee);
+            pagesDeLaMare = new PagesDeLaMare(racine.Q<VisualElement>("tiroir-especes"),
+                racine.Q<VisualElement>("page-tribus"), racine.Q<VisualElement>("ameliorations-du-lieu"),
+                ameliorationsDuLieu.UneAchetable);
+            techniques = new TechniquesDuHeros(racine.Q<VisualElement>("techniques"), id => p.AcheterUnBonus(id));
             annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id), OuvrirLeChapitre);
             dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir);
             menu = new MenuDesReglages(racine.Q<VisualElement>("menu-reglages"), reglages, FormatReconnu,
@@ -365,7 +372,7 @@ namespace IdlePond.Jeu.UI
                 barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
-                ameliorerMoinsCher.Rafraichir, creuserMoinsCher.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
+                ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, techniques.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
             };
             AppliquerLeTiroir();
         }
@@ -792,7 +799,7 @@ namespace IdlePond.Jeu.UI
                     return succes != null && (succes.ChapitreEnLecture != null || succes.Rayon != RayonDeLaBibliotheque.Sommaire);
                 // NAVIGATION §5 : la comparaison dépliée se replie avant que le volet se ferme.
                 case Tiroir.Especes:
-                    return mare?.Comparaison != null && mare.Comparaison.Ouverte;
+                    return PageDeLaMareOuverte == PageDeLaMare.Tribus && mare?.Comparaison != null && mare.Comparaison.Ouverte;
                 // NAVIGATION §5 : une confirmation, l'aperçu de Tout améliorer, le sous-écran des tribus.
                 case Tiroir.Oeuf:
                     // Seulement sur la page à l'écran : un cran caché ne retient pas Échap.
@@ -1046,6 +1053,8 @@ namespace IdlePond.Jeu.UI
             // Quitter la Bibliothèque : ce qu'elle racontait est lu.
             // Tickets #26, #35 : le tiroir qu'on quitte garde sa position de défilement.
             if (tiroirPrecedent != actif) defilements.Garder(tiroirPrecedent, defilement.scrollOffset);
+            // Ticket #32 : Mare refermée, ses améliorations reviendront au lieu actuel.
+            if (tiroirPrecedent == Tiroir.Especes && actif != Tiroir.Especes) ameliorationsDuLieu?.Viser(null);
             var changeDeTiroir = tiroirPrecedent != actif;
             tiroirPrecedent = actif;
             // Quitter les réglages, même pour un autre tiroir, désarme ce qui attendait une
@@ -1116,7 +1125,7 @@ namespace IdlePond.Jeu.UI
             switch (tiroir)
             {
                 case Tiroir.Toi: return (E.DOCK_TOI, E.SOUS_TITRE_TOI);
-                case Tiroir.Especes: return (E.DOCK_ESPECES, E.SOUS_TITRE_ESPECES);
+                case Tiroir.Especes: return (E.DOCK_MARE, E.SOUS_TITRE_ESPECES);
                 case Tiroir.Debloquer: return (E.DOCK_EXPLORER, E.SOUS_TITRE_DEBLOQUER);
                 case Tiroir.Oeuf: return (E.DOCK_OEUF, E.SOUS_TITRE_OEUF);
                 case Tiroir.Journal: return (E.DOCK_JOURNAL, E.SOUS_TITRE_JOURNAL);
@@ -1130,37 +1139,36 @@ namespace IdlePond.Jeu.UI
 
         public void Ouvrir(Tiroir quel) => dock?.Choisir(quel);
 
-        /// Ticket #32 : le volet compact d'un geste de la mare. L'ouvrir n'achète ni ne creuse.
         /// <summary>
-        /// Revue Exploration : le lien « Bonus du lieu » de la carte mène à la carte de CE lieu
-        /// dans « Lieux », qui se signale un instant. Rien n'est acheté.
+        /// Ticket #32 (arbitrage du 2026-12-09) : ouvre Mare → Améliorations, sur un lieu visé par
+        /// son identifiant (le lien « Améliorations du lieu » de la carte des profondeurs) ou,
+        /// sans lieu, sur le lieu actuel. Rien n'est acheté.
         /// </summary>
-        public void OuvrirLesBonusDuLieu(string lieu)
+        public void OuvrirLesAmeliorations(string lieu = null)
         {
-            OuvrirLesReductions(VueDeDebloquer.Lieux);
+            if (dock == null || pagesDeLaMare == null || ameliorationsDuLieu == null) return;
             LieuVise = lieu;
-            var carte = racine?.Q<VisualElement>("lieu-" + lieu);
-            if (carte == null) return;
-            carte.AddToClassList("lieu-vise");
-            defilement.schedule.Execute(() =>
+            pagesDeLaMare.Ouvrir(PageDeLaMare.Ameliorations);
+            // Un lien vers une entrée : le tiroir s'ouvre en haut, sur elle.
+            if (dock.Actif != Tiroir.Especes) defilements.ParUnLien();
+            dock.Choisir(Tiroir.Especes);
+            // Après l'ouverture : changer de tiroir ramène les améliorations au lieu actuel.
+            ameliorationsDuLieu.Viser(lieu);
+            if (partie != null)
             {
-                if (dock.Actif == Tiroir.Debloquer) defilement.ScrollTo(carte);
-            }).StartingIn(50);
-            carte.schedule.Execute(() => carte.RemoveFromClassList("lieu-vise")).StartingIn(1600);
+                ameliorationsDuLieu.Rafraichir(partie.Etat);
+                pagesDeLaMare.Rafraichir(partie.Etat);
+            }
         }
 
-        /// Le dernier lieu visé depuis la carte (pour les tests).
+        /// Le dernier lieu visé par un lien (pour les tests).
         public string LieuVise { get; private set; }
 
-        public void OuvrirLesReductions(VueDeDebloquer vue)
-        {
-            if (debloquer == null || dock == null) return;
-            debloquer.Choisir(vue);
-            if (partie != null) debloquer.Rafraichir(partie.Etat);
-            // Un lien vers une entrée : le tiroir s'ouvre en haut, sur elle.
-            if (dock.Actif != Tiroir.Debloquer) defilements.ParUnLien();
-            dock.Choisir(Tiroir.Debloquer);
-        }
+        /// L'onglet de Mare ouvert (pour les tests et les captures).
+        public PageDeLaMare PageDeLaMareOuverte => pagesDeLaMare?.Ouverte ?? PageDeLaMare.Tribus;
+
+        /// Le lieu dont Mare → Améliorations montre les bonus (pour les tests).
+        public string LieuDesAmeliorations => ameliorationsDuLieu?.LieuMontre;
 
         /// Le catalogue d'art de la scène dessinée, cherché une fois : l'interface y prend le
         /// portrait des représentants. Null sans scène (un test d'interface seul).
@@ -1178,6 +1186,7 @@ namespace IdlePond.Jeu.UI
         {
             if (dock == null || racine == null) return;
             mare?.Filtrer(FiltreDEspeces.Toutes);
+            pagesDeLaMare?.Ouvrir(PageDeLaMare.Tribus);
             if (partie != null) mare?.Rafraichir(partie.Etat);
             if (dock.Actif != Tiroir.Especes) defilements.ParUnLien();
             dock.Choisir(Tiroir.Especes);

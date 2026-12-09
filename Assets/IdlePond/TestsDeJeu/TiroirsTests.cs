@@ -64,7 +64,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun));
             Assert.That(Visible(arbre.Q("tiroir")), Is.False);
             Assert.That(Visible(arbre.Q("voile-du-tiroir")), Is.False);
-            Assert.That(arbre.Q("dock").childCount, Is.EqualTo(5), "Héros, Tribus, Explorer, Carnet, L’œuf (navigation du 2026-12-08)");
+            Assert.That(arbre.Q("dock").childCount, Is.EqualTo(5), "Héros, Mare, Explorer, Carnet, L’œuf (ticket #32, arbitrage du 2026-12-09)");
         }
 
         [UnityTest]
@@ -176,7 +176,7 @@ namespace IdlePond.TestsDeJeu
             // Un autre tiroir, puis rien, puis le premier : la hauteur tient le temps de la session.
             racine.Ouvrir(Tiroir.Especes);
             yield return null;
-            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Intermediaire), "Tribus garde sa propre hauteur");
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Intermediaire), "Mare garde sa propre hauteur");
             racine.Ouvrir(Tiroir.Aucun);
             yield return new WaitForSecondsRealtime(0.4f);
             racine.Ouvrir(Tiroir.Toi);
@@ -184,44 +184,33 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Etendu));
         }
 
-        [UnityTest, Description("Codex v1.6 : l'ordre du dock est Héros, Tribus, Explorer, Carnet, L'œuf")]
+        [UnityTest, Description("Codex v1.6, arbitrage du 2026-12-09 : l'ordre du dock est Héros, Mare, Explorer, Carnet, L'œuf")]
         public IEnumerator Le_dock_suit_l_ordre_valide()
         {
             yield return null;
             var noms = new System.Collections.Generic.List<string>();
             foreach (var enfant in arbre.Q("dock").Children()) if (enfant.name.StartsWith("dock-") && enfant.name != "dock-pastille") noms.Add(enfant.name);
             Assert.That(noms, Is.EqualTo(new[] { "dock-toi", "dock-especes", "dock-explorer", "dock-journal", "dock-oeuf" }));
+            Assert.That(arbre.Q("dock-especes").Q<Label>().text, Is.EqualTo(Textes.Ecran.DOCK_MARE), "Mare remplace Tribus");
         }
 
-        [UnityTest]
-        public IEnumerator Debloquer_montre_une_vue_a_la_fois_et_achete_un_bonus()
+        [UnityTest, Description("arbitrage du 2026-12-09 : Explorer ne montre que les destinations, sans rien à acheter")]
+        public IEnumerator Explorer_ne_montre_que_les_destinations()
         {
             racine.Ouvrir(Tiroir.Debloquer);
             yield return null;
             yield return null;
+            var explorer = arbre.Q("tiroir-debloquer");
             Assert.That(Visible(arbre.Q("debloquer-lieux")), Is.True, "on ouvre sur les lieux");
-            Assert.That(Visible(arbre.Q("debloquer-bonus")), Is.False);
             Assert.That(Visible(arbre.Q("lieu-noue")), Is.True, "la Noue est atteinte au départ");
-
-            // Le tiroir glisse : on attend qu'il soit arrivé avant de toucher une puce.
-            yield return new WaitForSecondsRealtime(0.5f);
-            yield return Doigt.Toucher(arbre.Q("debloquer-vue-techniques"));
-            Assert.That(Visible(arbre.Q("debloquer-techniques")), Is.True);
-            Assert.That(Visible(arbre.Q("debloquer-lieux")), Is.False);
-
-            // Le premier bonus de la Noue s'achète avec la charge de départ, une fois chargé.
-            var partie = ServicesDePartie.Partie;
-            partie.Remplacer(partie.Etat with
-            {
-                Cycle = partie.Etat.Cycle with { ManaCourant = Economie.CoutDeBonus(partie.Etat, RegistreDesBonus.ParId("noue-vase")) },
-            });
-            partie.AcheterUnBonus("noue-vase");
-            yield return null;
-            Assert.That(Economie.RangDeBonus(partie.Etat, "noue-vase"), Is.EqualTo(1));
+            Assert.That(explorer.Q("bonus-noue-vase"), Is.Null, "les bonus de lieu sont dans Mare");
+            Assert.That(explorer.Q("bonus-technique-pelle"), Is.Null, "les techniques sont chez le héros");
+            Assert.That(explorer.Q(className: "bouton-compact"), Is.Null, "aucun achat");
+            Assert.That(explorer.Q("creuser-moins-cher"), Is.Null, "le raccourci de #71 est remplacé par Mare → Améliorations");
         }
 
-        [UnityTest, Description("tickets #32 et #71 : à 4 brasses, « Creuser moins cher », en tête d'Explorer, ouvre en un geste le volet qui compare les réductions ; l'ouvrir n'achète ni ne creuse")]
-        public IEnumerator Creuser_moins_cher_compare_et_achete_volontairement()
+        [UnityTest, Description("ticket #32, arbitrage du 2026-12-09 : avant le Gour, Mare → Améliorations montre Vase meuble — prix, rang, effet sur la prochaine descente — et l'achète volontairement ; ouvrir n'achète ni ne creuse")]
+        public IEnumerator Mare_ameliorations_achete_vase_meuble_avant_le_gour()
         {
             var partie = ServicesDePartie.Partie;
             var e = Reducteur.EtatInitial(1);
@@ -230,43 +219,125 @@ namespace IdlePond.TestsDeJeu
                 Cycle = e.Cycle with { PaliersOuverts = 4, ManaCourant = new Decimal(1e9) },
                 Permanent = e.Permanent with { ContenanceMana = new Decimal(1e12) },
             });
-            Assert.That(arbre.Q("creuser").Q("creuser-moins-cher"), Is.Null, "plus sous Creuser (ticket #71)");
-            racine.Ouvrir(Tiroir.Debloquer);
+            racine.Ouvrir(Tiroir.Especes);
             yield return new WaitForSecondsRealtime(0.5f);
-            VisualElement lien = null;
-            for (var i = 0; i < 60 && (lien == null || !Visible(lien)); i++)
-            {
-                yield return null;
-                lien = arbre.Q("creuser-moins-cher");
-            }
-            Assert.That(lien, Is.Not.Null);
-            Assert.That(Visible(lien), Is.True, "le lien paraît en tête d'Explorer");
+            Assert.That(arbre.Q<Label>("tiroir-titre").text, Is.EqualTo(Textes.Ecran.DOCK_MARE));
+            Assert.That(Visible(arbre.Q("pages-de-la-mare")), Is.True, "deux onglets");
+            Assert.That(Visible(arbre.Q("page-tribus")), Is.True, "on ouvre sur les tribus");
+            Assert.That(Visible(arbre.Q("ameliorations-du-lieu")), Is.False);
+            Assert.That(Visible(arbre.Q("mare-ameliorations-point")), Is.True, "un bonus du lieu est payable : l'onglet le dit");
+
             var avant = partie.Etat;
-            yield return Doigt.Toucher(lien);
+            yield return Doigt.Toucher(arbre.Q("mare-ameliorations"));
             yield return null;
             yield return null;
-            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Debloquer));
-            Assert.That(Visible(arbre.Q("debloquer-pour-creuser")), Is.True, "le volet compact");
-            Assert.That(Visible(arbre.Q("debloquer-vues")), Is.False, "sans les puces de la liste complète");
-            Assert.That(Visible(arbre.Q("debloquer-toute-la-liste")), Is.True);
-            Assert.That(Visible(arbre.Q("comparaison-noue-vase")), Is.True);
-            Assert.That(Visible(arbre.Q("comparaison-technique-pelle")), Is.True);
+            Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Ameliorations));
+            Assert.That(Visible(arbre.Q("ameliorations-du-lieu")), Is.True);
+            Assert.That(Visible(arbre.Q("page-tribus")), Is.False);
+            Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("noue"), "le lieu actuel");
+            Assert.That(arbre.Q("ameliorations-lieu-noue").ClassListContains("actif"), Is.True);
+            Assert.That(arbre.Q("tiroir-especes").Q("bonus-technique-pelle"), Is.Null, "les techniques sont chez le héros");
+            var rangee = arbre.Q("bonus-noue-vase");
+            Assert.That(Visible(rangee), Is.True);
+            var vase = RegistreDesBonus.ParId("noue-vase");
+            var reduction = Reductions.De(partie.Etat, vase);
+            Assert.That(arbre.Q<Label>("bonus-niveau-noue-vase").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 0, vase.RangMax)));
+            Assert.That(arbre.Q<Label>("bonus-effet-noue-vase").text, Is.EqualTo(
+                Format.Remplir(Textes.Ecran.REDUCTION_CREUSER, Format.Cout(reduction.Avant), Format.Cout(reduction.Apres))));
+            Assert.That(rangee.Q(className: "bouton-compact").Q<Label>(className: "bouton-cout").text,
+                Is.EqualTo(Format.Cout(Economie.CoutDeBonus(partie.Etat, vase))));
             Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(4), "ouvrir ne creuse pas");
             Assert.That(partie.Etat.Cycle.Bonus.Count, Is.EqualTo(0), "ouvrir n'achète pas");
             Assert.That(partie.Etat.Cycle.ManaCourant.Gte(avant.Cycle.ManaCourant), Is.True);
 
-            // Acheter la Pelle de nacre : le prix de descente baisse aussitôt.
+            // Acheter Vase meuble : le prix de la prochaine descente baisse aussitôt, sur Creuser aussi.
             var prix = Economie.CoutDeDescente(partie.Etat, 4);
+            arbre.Q<ScrollView>("defilement").ScrollTo(rangee);
+            yield return null;
+            yield return Doigt.Toucher(rangee.Q(className: "bouton-compact"));
+            yield return null;
+            yield return null;
+            Assert.That(Economie.RangDeBonus(partie.Etat, "noue-vase"), Is.EqualTo(1));
+            var nouveauPrix = Economie.CoutDeDescente(partie.Etat, 4);
+            Assert.That(nouveauPrix.Lt(prix), Is.True);
+            Assert.That(nouveauPrix.Eq(reduction.Apres), Is.True, "l'effet annoncé est celui de l'achat");
+            Assert.That(arbre.Q<Label>("bonus-niveau-noue-vase").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 1, vase.RangMax)));
+            Assert.That(arbre.Q(className: "bouton-creuser").Q<Label>(className: "bouton-cout").text, Is.EqualTo(Format.Cout(nouveauPrix)));
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "acheter ne ferme rien");
+
+            // Un lien vers une tribu ramène à l'onglet des tribus.
+            racine.OuvrirLaFicheDeLEspece("vairon");
+            yield return null;
+            Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Tribus));
+            Assert.That(Visible(arbre.Q("page-tribus")), Is.True);
+        }
+
+        [UnityTest, Description("arbitrage du 2026-12-09 : les techniques paraissent chez le héros dès la première ouverte, et s'y achètent")]
+        public IEnumerator Les_techniques_sont_chez_le_heros_des_la_premiere()
+        {
+            var partie = ServicesDePartie.Partie;
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 1 } });
+            racine.Ouvrir(Tiroir.Toi);
             yield return new WaitForSecondsRealtime(0.5f);
-            yield return Doigt.Toucher(arbre.Q("comparaison-technique-pelle").Q(className: "bouton"));
+            Assert.That(Visible(arbre.Q("techniques")), Is.False, "aucune technique ouverte");
+
+            partie.Remplacer(e with
+            {
+                Cycle = e.Cycle with { PaliersOuverts = 2, ManaCourant = new Decimal(1e9) },
+                Permanent = e.Permanent with { ContenanceMana = new Decimal(1e12) },
+            });
+            yield return null;
+            yield return null;
+            Assert.That(Visible(arbre.Q("techniques")), Is.True, "la Pelle de nacre s'ouvre à deux creux");
+            var pelle = arbre.Q("tiroir-toi").Q("bonus-technique-pelle");
+            Assert.That(pelle, Is.Not.Null);
+            Assert.That(Visible(pelle), Is.True);
+            Assert.That(pelle.Q<Label>(className: "etiquette-de-genre").text, Is.EqualTo(Textes.Ecran.PORTEE_PARTOUT));
+            var prix = Economie.CoutDeDescente(partie.Etat, 2);
+            // Les techniques sont sous la carte du héros : on y descend, comme le doigt.
+            arbre.Q<ScrollView>("defilement").ScrollTo(pelle);
+            yield return null;
+            yield return Doigt.Toucher(pelle.Q(className: "bouton-compact"));
             yield return null;
             Assert.That(Economie.RangDeBonus(partie.Etat, "technique-pelle"), Is.EqualTo(1));
-            Assert.That(Economie.CoutDeDescente(partie.Etat, 4).Lt(prix), Is.True);
+            Assert.That(Economie.CoutDeDescente(partie.Etat, 2).Lt(prix), Is.True);
+        }
 
-            // La liste complète, à un toucher.
-            yield return Doigt.Toucher(arbre.Q("debloquer-toute-la-liste"));
-            Assert.That(Visible(arbre.Q("debloquer-lieux")), Is.True);
-            Assert.That(Visible(arbre.Q("debloquer-vues")), Is.True);
+        [UnityTest, Description("ticket #32 : une sauvegarde avancée retrouve ses rangs locaux dans Mare et ses techniques chez le héros")]
+        public IEnumerator Une_partie_avancee_retrouve_ses_rangs()
+        {
+            var partie = ServicesDePartie.Partie;
+            var e = Reducteur.EtatInitial(1);
+            var gour = Assises.ParId("gour");
+            var etat = e with
+            {
+                Cycle = e.Cycle with
+                {
+                    PaliersOuverts = gour.IndexPremierPalier + 2,
+                    Bonus = new System.Collections.Generic.Dictionary<string, int> { ["noue-vase"] = 3, ["gour-roche-tendre"] = 1, ["technique-pelle"] = 2 },
+                },
+            };
+            // Le rechargement : l'état passe par la sauvegarde, comme au lancement.
+            partie.Remplacer(Persistance.Deserialiser(Persistance.Serialiser(etat), Reducteur.EtatInitial(0)));
+            racine.OuvrirLesAmeliorations();
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
+            Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("gour"), "le lieu actuel est le Gour");
+            Assert.That(arbre.Q<Label>("bonus-niveau-gour-roche-tendre").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 1, 5)));
+            yield return Doigt.Toucher(arbre.Q("ameliorations-lieu-noue"));
+            yield return null;
+            Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("noue"));
+            Assert.That(arbre.Q<Label>("bonus-niveau-noue-vase").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 3, 5)));
+
+            racine.Ouvrir(Tiroir.Toi);
+            yield return null;
+            yield return null;
+            Assert.That(arbre.Q<Label>("bonus-niveau-technique-pelle").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 2, 10)));
+            // Mare refermée, ses améliorations reviennent au lieu actuel.
+            racine.Ouvrir(Tiroir.Especes);
+            yield return null;
+            Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("gour"));
         }
 
         [UnityTest, Description("ticket #40 : l'objectif ouvre son panneau, se replie en pastille et se rouvre")]
