@@ -1098,6 +1098,9 @@ namespace IdlePond.Noyau.Donnees
             /// Ticket #21 : le guidage des premiers gestes, visuel, qu'on peut couper et rallumer.
             public const string INDICATIONS = "Indications des premiers gestes";
             public const string INDICATIONS_DETAIL = "Des lueurs montrent ce qui se passe et où aller, jusqu’à la première descente.";
+            /// Ticket #40 : l'objectif de la mare est facultatif, éteint tant qu'on ne l'allume pas.
+            public const string OBJECTIF_AFFICHE = "Objectif sur la mare";
+            public const string OBJECTIF_AFFICHE_DETAIL = "Une ligne discrète sous le nom du lieu pour te rappeler où aller. Éteint par défaut.";
             public const string EFFACER_LA_PARTIE = "Effacer la partie";
             public const string EFFACER_DETAIL = "Tout recommence. Une copie de ta partie est gardée à côté de la sauvegarde.";
             public const string EMPORTER_LA_PARTIE = "Emporter ta partie";
