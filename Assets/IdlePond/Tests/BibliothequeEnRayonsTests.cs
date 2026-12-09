@@ -3,6 +3,7 @@ using IdlePond.Jeu.UI;
 using IdlePond.Noyau;
 using NUnit.Framework;
 using UnityEngine.UIElements;
+using Succes = IdlePond.Jeu.UI.Succes;
 
 namespace IdlePond.Tests
 {

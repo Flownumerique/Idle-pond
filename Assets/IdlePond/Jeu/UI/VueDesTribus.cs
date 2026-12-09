@@ -1,3 +1,4 @@
+using System.Linq;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
 

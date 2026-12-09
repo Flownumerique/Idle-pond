@@ -461,7 +461,7 @@ namespace IdlePond.Jeu.UI
                 if (vue == VueDeTribu.Inconnue) return;
                 Elements.Poser(carte.Nom, VueDesTribus.Nommable(vue) ? NomDe(amelioration) : VueDesTribus.Nom(etat, carte.Espece));
                 Elements.Poser(carte.Etat, vue == VueDeTribu.Ralliee ? E.TRIBU_RALLIEE
-                    : vue == VueDeTribu.Connue ? E.TRIBU_CONNUE_PAS_RALLIEE : E.TRIBU_APERCUE);
+                    : vue == VueDeTribu.Connue ? E.TRIBU_CONNUE_PAS_RALLIEE : E.TRIBU_APERCUE_PAS_RALLIEE);
             }
             var rang = Economie.RangDAmelioration(etat, amelioration.Id);
             var prix = Economie.CoutDAmelioration(etat, amelioration);

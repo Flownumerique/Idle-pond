@@ -942,7 +942,7 @@ namespace IdlePond.Noyau.Donnees
             public const string RANG_SEUL = "rang {0}";
             public const string TRIBU_RALLIEE = "Ralliée dans cette vie : son rang agit.";
             public const string TRIBU_CONNUE_PAS_RALLIEE = "Connue, pas encore ralliée dans cette vie : son rang l’attend.";
-            public const string TRIBU_APERCUE = "Aperçue, pas encore ralliée : son nom viendra avec elle.";
+            public const string TRIBU_APERCUE_PAS_RALLIEE = "Aperçue, pas encore ralliée : son nom viendra avec elle.";
             public const string TRIBU_APERCUE_NOM = "Une tribu aperçue {0}";
             public const string APERCU_MULTIPLICATEUR = "×{0} » ×{1} sur ce qu’elle capte";
             public const string EFFET_DE_FOND_DE_L_EAU = "Rien ne capte encore : l’effet agira dès qu’une tribu sera ralliée.";

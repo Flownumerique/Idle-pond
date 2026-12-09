@@ -85,7 +85,7 @@ namespace IdlePond.Jeu.UI
             var eveil = Scene.Gabarits.EveilDe(etat.Permanent.NombreDeRenaissances);
             var nombreDEtoiles = Scene.Gabarits.EtoilesDe(etat.Permanent.NombreDeRenaissances);
             var premier = art != null ? art.CorpsDe(s, 0) : null;
-            var clef = premier == null ? "" : s + "|" + eveil + "|" + nombreDEtoiles + "|" + string.Join(",", couches) + "|" + art.GetInstanceID();
+            var clef = premier == null ? "" : s + "|" + eveil + "|" + nombreDEtoiles + "|" + string.Join(",", couches) + "|" + art.GetEntityId();
             if (clef == pose) return Dessine;
             pose = clef;
             Dessine = premier != null;
