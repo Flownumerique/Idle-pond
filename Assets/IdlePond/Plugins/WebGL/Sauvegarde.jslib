@@ -1,11 +1,11 @@
 // IdlePond — confirmer l'enregistrement de la sauvegarde dans le navigateur (ticket #50).
 // `FS.syncfs(false, …)` écrit le système de fichiers d'Emscripten (persistentDataPath, monté
 // sur IDBFS) dans IndexedDB ; la réponse revient au C# par SendMessage sur l'objet
-// « EnregistrementDuNavigateur » : "ok" ou "echec". Rien n'est jamais effacé ici.
+// « EnregistrementDuNavigateur » : « numéro:ok » ou « numéro:echec » (le numéro de l'écriture, pour ignorer une réponse tardive). Rien n'est jamais effacé ici.
 mergeInto(LibraryManager.library, {
-  IdlePondEnregistrerLaSauvegarde: function () {
+  IdlePondEnregistrerLaSauvegarde: function (numero) {
     function dire(issue) {
-      try { SendMessage("EnregistrementDuNavigateur", "Recu", issue); } catch (e) {}
+      try { SendMessage("EnregistrementDuNavigateur", "Recu", numero + ":" + issue); } catch (e) {}
     }
     try {
       FS.syncfs(false, function (erreur) {
