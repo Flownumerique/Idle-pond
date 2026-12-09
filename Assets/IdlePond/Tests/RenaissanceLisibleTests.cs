@@ -68,7 +68,7 @@ namespace IdlePond.Tests
                 Cycle = noyau.Cycle with { ProductionPicParSeconde = new Decimal(1e6) },
                 Permanent = noyau.Permanent with { Souffle = new Decimal(40) },
             };
-            var ecran = new EcranDeRenaissance(racine, _ => { }, () => false /* sans confirmation */);
+            var ecran = new EcranDeRenaissance(racine, _ => { }, () => true);
             ecran.Rafraichir(avant);
             Assert.That(Montre(racine.Q("bilan-de-renaissance")), Is.False, "rien avant le retour");
 
