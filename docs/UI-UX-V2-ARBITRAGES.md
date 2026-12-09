@@ -168,3 +168,10 @@ Texte complet : `QUESTIONS-AUTEUR-2026-12-09.md`.
 | Largeurs de conception | **390 px CSS** (courant), **360 px** (compact), **320 px** (repli). Performances mesurées sur appareils réels ; fluidité et lisibilité avant lumières et effets. |
 | Builds natifs | WebGL prioritaire ; faisabilité Android / iOS quand boucle, sauvegarde, interface mobile et performances seront stables. Ni date ni frais avant. |
 | Textes provisoires | Structure du récit gardée ; textes repris par actes (I-III, IV, V-VI, VII-IX) ; l'agent propose des formulations, l'auteur valide les textes importants ; le développement n'attend pas chaque phrase. |
+
+## #65 : le rendement variable, à l'écran (2026-12-09)
+
+Appliqué : sous chaque bouton de départ, « De {0,95 B} à {1,25 B} au retour, au lieu de {B} en
+restant » (`Expeditions.Fourchette`, `Base`) — jamais le rendement tiré. Au retour, l'annonce et
+le bilan d'absence ajoutent « Le voyage a rendu N % de ce qu'elle aurait capté sur place. » ; un
+voyage parti avant le changement n'a pas de rendement et n'en affiche pas. À voir dans Unity.

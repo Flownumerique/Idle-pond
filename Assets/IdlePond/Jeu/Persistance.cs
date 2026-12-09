@@ -212,8 +212,42 @@ namespace IdlePond.Jeu
             var lieu = Assises.ParId((string)o["lieu"]);
             if (Especes.ParId((string)o["espece"]) == null || lieu == null) return null;
             if (lieu.Rang < 1 || lieu.Rang > Math.Min(Constantes.DUREES_D_EXPEDITION_SECONDES.Count, Constantes.CHANCES_DE_RELIQUE.Count)) return null;
+            // #65 : le rendement et la base, absents d'un voyage parti avant le rendement variable.
+            // Un rendement hors de la plage, ou sans sa base, est ignoré : le voyage garde sa
+            // promesse figée, comme un ancien, plutôt qu'un rendement inventé.
+            int? rendement = null;
+            Decimal? b = null;
+            if (o["rendementPourcent"]?.Type == JTokenType.Integer && o["base"] != null)
+            {
+                var r = (long)o["rendementPourcent"];
+                if (r >= Constantes.RENDEMENT_MIN_POURCENT && r <= Constantes.RENDEMENT_MAX_POURCENT)
+                {
+                    rendement = (int)r;
+                    b = DeserialiserDecimal(o["base"], Decimal.Zero);
+                }
+            }
             return new EtatExpedition((string)o["espece"], (string)o["lieu"], secondes,
-                DeserialiserDecimal(o["manaPromis"], Decimal.Zero));
+                DeserialiserDecimal(o["manaPromis"], Decimal.Zero), rendement, b);
+        }
+
+        /// Null quand aucune expédition n'est en route. Le rendement et la base ne s'écrivent que
+        /// s'ils existent : un ancien voyage se réécrit à l'identique.
+        static JObject SerialiserExpedition(EtatExpedition e)
+        {
+            if (e == null) return null;
+            var o = new JObject
+            {
+                ["espece"] = e.Espece,
+                ["lieu"] = e.Assise,
+                ["secondesRestantes"] = N(e.SecondesRestantes),
+                ["manaPromis"] = SerialiserDecimal(e.ManaPromis),
+            };
+            if (e.RendementPourcent.HasValue && e.Base.HasValue)
+            {
+                o["rendementPourcent"] = e.RendementPourcent.Value;
+                o["base"] = SerialiserDecimal(e.Base.Value);
+            }
+            return o;
         }
 
         /* ─── Sérialisation ─────────────────────────────────────────────────────────*/
@@ -269,13 +303,7 @@ namespace IdlePond.Jeu
                     ["bonus"] = bonus,
                     ["creuxDemandes"] = c.CreuxDemandes,
                     // Null quand aucune expédition n'est en route.
-                    ["expedition"] = c.Expedition == null ? null : new JObject
-                    {
-                        ["espece"] = c.Expedition.Espece,
-                        ["lieu"] = c.Expedition.Assise,
-                        ["secondesRestantes"] = N(c.Expedition.SecondesRestantes),
-                        ["manaPromis"] = SerialiserDecimal(c.Expedition.ManaPromis),
-                    },
+                    ["expedition"] = SerialiserExpedition(c.Expedition),
                     ["reliques"] = Textes(c.Reliques),
                 },
                 ["permanent"] = new JObject

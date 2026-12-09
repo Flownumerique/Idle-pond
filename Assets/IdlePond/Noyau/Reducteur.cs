@@ -22,8 +22,11 @@ namespace IdlePond.Noyau
     /// (rendu à l'ambiant), et si la relique est une première découverte — mesurés au point
     /// d'arrivée, jamais recalculés plus tard sur un solde qui a déjà bougé.
     /// </summary>
+    /// `RendementPourcent` (#65) : le rendement tiré au départ, dit au retour ; null pour un
+    /// voyage parti avant le rendement variable.
     public sealed record RetourDExpedition(string Espece, string Assise, Decimal Mana, string Relique,
-        Decimal Credite = default, Decimal Expire = default, bool PremiereDecouverte = false);
+        Decimal Credite = default, Decimal Expire = default, bool PremiereDecouverte = false,
+        int? RendementPourcent = null);
 
     /// <summary>
     /// IdlePond — le noyau. Tick(state, dt) -> state.
@@ -428,12 +431,15 @@ namespace IdlePond.Noyau
             if (espece == null || lieu == null) return etat;
             if (!etat.Cycle.Especes.TryGetValue(especeId, out var vivante) || !vivante.Debloquee || vivante.Niveau == 0) return etat;
             if (!Expeditions.LieuxCompatibles(etat, espece).Contains(lieu)) return etat;
-            var promis = Expeditions.ManaPromis(etat, espece, lieu);
+            // #65 : B et R figés au départ, R caché jusqu'au retour ; le flux du PRNG n'avance pas.
+            var b = Expeditions.Base(etat, espece, lieu);
+            var r = Expeditions.RendementAuDepart(etat);
+            var promis = b.Mul(r / 100.0);
             return etat with
             {
                 Cycle = etat.Cycle with
                 {
-                    Expedition = new EtatExpedition(especeId, assiseId, Expeditions.DureeSecondes(lieu), promis),
+                    Expedition = new EtatExpedition(especeId, assiseId, Expeditions.DureeSecondes(lieu), promis, r, b),
                 },
             };
         }

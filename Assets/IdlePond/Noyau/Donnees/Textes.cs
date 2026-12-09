@@ -724,6 +724,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_RELIQUE_PREMIERE = "Une première.";
             public const string RETOUR_RELIQUE_RETROUVEE = "Retrouvée.";
             public const string RETOUR_MANA_CREDITE = "+{0} mana.";
+            /// #65 : le rendement exact, dit au retour seulement (95 à 125 ; jamais avant le départ).
+            public const string RETOUR_RENDEMENT = "Le voyage a rendu {0} % de ce qu’elle aurait capté sur place.";
             public const string RETOUR_MANA_DEBORDE = "{0} n’ont pas tenu dans ta contenance et retournent à l’eau.";
             public const string RELIQUE_D_EXPLOIT = "{0} te revient.";
             public const string RETOUR_UN_SUCCES = "Une chose consignée au journal.";
@@ -942,7 +944,8 @@ namespace IdlePond.Noyau.Donnees
             /// Sous chaque départ (revue Expéditions §3, aperçu avant départ) : ce que la tribu
             /// rapportera, à côté de ce qu'elle aurait produit en restant — sa production est
             /// suspendue pendant le voyage. {0} : le mana promis, {1} : la production sur la durée.
-            public const string APERCU_DU_DEPART = "{0} au retour, au lieu de {1} en restant";
+            /// #65 : la fourchette (0,95 B à 1,25 B), jamais le rendement tiré.
+            public const string APERCU_DU_DEPART = "De {0} à {1} au retour, au lieu de {2} en restant";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
             public const string UNE_TRIBU_EN_VOYAGE = "{0} est en voyage : une seule tribu part à la fois.";
             /// Le voyage en cours, sur la mare (ticket #43) : « Vairon › le Gour · 3 min ».

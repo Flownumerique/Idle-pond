@@ -174,7 +174,7 @@ namespace IdlePond.Jeu.UI
             Ligne(succes, rapport != null && rapport.Succes.Count > 0,
                 () => rapport.Succes.Count == 1 ? E.RETOUR_UN_SUCCES : Format.Remplir(E.RETOUR_SUCCES, rapport.Succes.Count));
             Ligne(expeditions, rapport != null && rapport.Expeditions.Count > 0,
-                () => string.Join("\n", rapport.Expeditions.Select(r => Format.RetourDExpedition(r.Espece, r.Assise, r.Relique, r.Credite, r.Expire, r.PremiereDecouverte))));
+                () => string.Join("\n", rapport.Expeditions.Select(r => Format.RetourDExpedition(r.Espece, r.Assise, r.Relique, r.Credite, r.Expire, r.PremiereDecouverte, r.RendementPourcent))));
             Ligne(exploits, rapport != null && rapport.Exploits.Count > 0,
                 () => string.Join("\n", rapport.Exploits.Select(Format.ReliqueDExploit)));
             var lignes = Format.LignesDeLAbsence(rapport?.Mouvements);

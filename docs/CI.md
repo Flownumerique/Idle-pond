@@ -9,11 +9,19 @@ Workflow : `.github/workflows/tests.yml`. Rapport : `outils/rapport_ci.py`.
 
 ## Ce qui tourne, et quand
 
-| Déclencheur | Gabarit WebGL (runner GitHub) | Unity (runner du PC) |
+| Déclencheur | Tests purs .NET et gabarit WebGL (runner GitHub) | Unity (runner du PC) |
 |---|---|---|
 | Push sur une branche de travail | oui | **rapide** : compilation + EditMode |
 | Push sur `main` | oui | **complète** : EditMode, PlayMode, captures |
 | Lancement manuel (Actions ▸ Tests ▸ Run workflow) | oui | au choix rapide / complète, **build WebGL** en option |
+
+**Les tests purs hors d'Unity** (2026-12-09) : `dotnet test outils/dotnet/IdlePond.Pur.csproj`
+compile le noyau, le simulateur, la partie et la persistance, et les tests EditMode qui ne touchent
+pas au moteur : **462 tests**, dont la parité, le canon, le lexique, l'équivalence de pas et la
+sauvegarde, en un peu plus d'une minute. Ils tournent à chaque push sur un runner GitHub, **sans
+licence**, et en local avec le SDK .NET 8. Ils ne remplacent pas la suite Unity : l'interface, la
+scène, PlayMode et les captures n'y sont pas. Un nouveau fichier qui demande Unity s'ajoute à la
+liste `Remove` du projet.
 
 - Tests rapides après chaque lot : automatiques au push.
 - Suite complète **avant une fusion importante** : lancer le workflow à la main sur la branche.

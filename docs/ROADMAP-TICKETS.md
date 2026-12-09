@@ -10,10 +10,10 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | État | Tickets |
 |---|---|
 | à concevoir | 37 |
-| prêt à développer | 8 |
+| prêt à développer | 7 |
 | en développement | 14 |
 | en attente d'art | 4 |
-| en attente de recette | 11 |
+| en attente de recette | 12 |
 
 ## Phase 0 — Consolider
 
@@ -84,7 +84,7 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | # | Ticket | Priorité | État | Reste |
 |---|---|---|---|---|
 | #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | prêt à développer | Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
-| #65 | Étudier le rendement variable des expéditions (95–125 %) | P1 | prêt à développer | Modèle décidé (Q8) et consigné dans la spec des expéditions. Reste : l'implémenter, tests de déterminisme et de migration, mesure du rythme au simulateur. |
+| #65 | Étudier le rendement variable des expéditions (95–125 %) | P1 | en attente de recette | Implémenté et vérifié sous .NET (11 tests, parité, rythme inchangé : Finding 16). Reste : voir l.aperçu et le retour dans Unity. |
 
 ## Phase 5 — Contenu et DA
 

@@ -244,7 +244,8 @@ namespace IdlePond.Jeu
 
         static string AnnonceDeRetour(RetourDExpedition retour) =>
             ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique
-            + "|" + retour.Credite + "|" + retour.Expire + "|" + (retour.PremiereDecouverte ? "1" : "0");
+            + "|" + retour.Credite + "|" + retour.Expire + "|" + (retour.PremiereDecouverte ? "1" : "0")
+            + "|" + (retour.RendementPourcent?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "");
 
         /// Les moments d'ouverture : un nouveau lieu atteint par la percée, les expéditions qui
         /// s'ouvrent. Au présent (`Signaler`) comme au retour d'une absence (`Reprendre`), où la

@@ -32,9 +32,9 @@ Les études et les prototypes avancent en parallèle. On **n'empile pas** de nou
 | Contenu | Six lieux jouables (la Noue, le Gour, l'Aven, la Fosse, la Faille, la Saumure), 62 paliers, 21 tribus, 118 succès, 21 chapitres, la fin (offrandes, générique, la mare continue). Tribus III à VI, textes, seuils du récit : **provisoires**. |
 | Interface | Écran téléphone en portrait (mare au centre, dock, volet à trois hauteurs), paysage, trois cadrages, carte des profondeurs, Carnet, œuf, réglages en six catégories. Vague UI/UX V2 des 8 et 9 décembre (PR #54 à #129). |
 | Royaume | Première tranche du refuge sous les racines (PR #128) et Noue élargie (PR #129) : dans le code, pas encore vécues en partie. |
-| Vérifié | Le gabarit WebGL (15 scénarios Playwright, 2026-12-09). Dernière course complète des suites Unity sur `main` : à refaire — une grande partie de la vague UI/UX V2 a été écrite hors de l'éditeur. Effectifs indicatifs : ~963 EditMode, ~99 PlayMode (`RECETTE-WEBGL.md`). |
+| Vérifié | Les **462 tests purs** sous .NET 8, parité comprise (`outils/dotnet`, 2026-12-09) ; le gabarit WebGL (15 scénarios Playwright). Dernière course complète des suites Unity sur `main` : à refaire — une grande partie de la vague UI/UX V2 a été écrite hors de l'éditeur. Effectifs indicatifs : ~963 EditMode, ~99 PlayMode (`RECETTE-WEBGL.md`). |
 | Vraie partie | **Aucune.** Le relevé (`journal.jsonl`, `outils/lire_releve.py`) est prêt depuis le 2026-12-02. |
-| Validation automatique | Workflow prêt (`.github/workflows/tests.yml`, `docs/CI.md`) : gabarit sur runner GitHub, Unity sur un runner auto-hébergé **à installer** sur le PC. |
+| Validation automatique | `.github/workflows/tests.yml` (`docs/CI.md`) : tests purs .NET et gabarit sur runner GitHub à chaque push ; Unity sur un runner auto-hébergé **à installer** sur le PC. |
 | Prototype | WebGL (navigateur, Vercel à la main : `PUBLIER.md`), Windows. Android / iOS : plus tard (ci-dessous). |
 
 ---
@@ -154,8 +154,9 @@ Puis le **Gour** comme deuxième environnement enrichi, après validation compl�
 
 ### Phase 4 — Les arbitrages économiques · P1
 
-- **Rendement des expéditions** (#65) : décidé (Q8), consigné dans la spec des expéditions ;
-  **prêt à développer** — implémentation, tests de déterminisme et de migration, mesure du rythme.
+- **Rendement des expéditions** (#65) : décidé (Q8), consigné dans la spec, **implémenté** le
+  2026-12-09 et vérifié sous .NET (déterminisme, migration, parité ; rythme inchangé, Finding 16) ;
+  **en attente de recette** dans Unity (aperçu et retour à l'écran).
 - **Corps de l'alevin** (#63) : les quatre associations de la phase A sont validées (Q12) ;
   prototypes visuels. Phase B après évaluation de la phase A.
 - **Attendre les mesures** de la phase 1 avant de toucher : les bonus de lieu après la troisième

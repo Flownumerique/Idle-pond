@@ -94,7 +94,8 @@ retouche jamais à la main : on modifie `GenerateurDeScenes.cs` et on relance.
 teste le gabarit WebGL sur un runner GitHub et, sur un runner auto-hébergé du PC qui a Unity,
 compile et lance EditMode (à chaque push), PlayMode et les captures (sur `main` ou à la demande),
 avec un rapport par commit (`outils/rapport_ci.py`). Sans ce runner, tout se lance en local :
-`outils/unity.sh tests EditMode|PlayMode`.
+`outils/unity.sh tests EditMode|PlayMode`. Les tests purs (462, parité comprise) tournent aussi
+sans Unity : `dotnet test outils/dotnet/IdlePond.Pur.csproj` (SDK .NET 8).
 
 **Prototype en ligne** : le WebGL se construit sur le PC (Unity en batch) et part sur
 Vercel en une commande, `outils/publier-webgl.sh` — voir `docs/PUBLIER.md`. `vercel.json`, à

@@ -197,6 +197,11 @@ Décidé par l'auteur ; étude : `docs/etudes/RENDEMENT-EXPEDITIONS.md` (§3, §
 - **Migration** : champs optionnels ; un voyage sans `RendementPourcent` garde son `ManaPromis`
   figé (1,20 B) et s'affiche « ancien voyage », sans pourcentage inventé.
 - **Parité** : les parties de référence n'envoient pas d'expédition ; elles ne doivent pas bouger.
+- **Implémenté le 2026-12-09** (`Expeditions.RendementAuDepart`, `Base`, `Fourchette` ;
+  `EtatExpedition.RendementPourcent`, `Base` ; persistance ; aperçu « De … à … au retour » ;
+  retour « Le voyage a rendu N % … ») avec `RendementDesExpeditionsTests` (11 tests), verts sous
+  .NET avec toute la suite pure ; rythme mesuré : `RESULTATS.md`, Finding 16. L'interface reste à
+  voir dans Unity.
 - **À vérifier avant fusion** : tests de bornes, d'équiprobabilité, de reproductibilité, de
   rechargement, d'absence et de migration ; mesure du rythme au simulateur (K fixe 1,20 contre R),
   consignée dans `RESULTATS.md`.

@@ -1,5 +1,7 @@
 # IdlePond — validation automatique (docs/CI.md).
 #
+# - `noyau`   : les tests purs (noyau, simulateur, parité, canon, lexique, sauvegarde) sous .NET 8,
+#               sur un runner GitHub, sans Unity ni licence (`outils/dotnet/IdlePond.Pur.csproj`).
 # - `gabarit` : le gabarit WebGL face aux pannes, sur un runner GitHub (Playwright, sans Unity).
 # - `unity`   : compilation, EditMode, PlayMode, captures, build WebGL, sur le runner auto-hébergé
 #               du PC qui a Unity (étiquettes self-hosted, windows, unity). Ne tourne que si la
@@ -27,6 +29,17 @@ permissions:
   contents: read
 
 jobs:
+  noyau:
+    name: Tests purs (.NET, sans Unity)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test outils/dotnet/IdlePond.Pur.csproj --logger "console;verbosity=minimal"
+
   gabarit:
     name: Gabarit WebGL
     runs-on: ubuntu-latest

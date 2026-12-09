@@ -154,8 +154,11 @@ namespace IdlePond.Jeu.UI
                 var morceaux = id.Substring(Partie.ANNONCE_D_EXPEDITION.Length).Split('|');
                 var relique = morceaux.Length > 2 ? morceaux[2] : null;
                 if (morceaux.Length < 6) return Format.RetourDExpedition(morceaux[0], morceaux.Length > 1 ? morceaux[1] : null, relique);
+                // #65 : un septième morceau porte le rendement ; vide ou absent (annonce ancienne) : rien.
+                int? rendement = morceaux.Length > 6 && int.TryParse(morceaux[6], System.Globalization.NumberStyles.Integer,
+                    System.Globalization.CultureInfo.InvariantCulture, out var r) ? r : (int?)null;
                 return Format.RetourDExpedition(morceaux[0], morceaux[1], relique,
-                    Decimal.Parse(morceaux[3]), Decimal.Parse(morceaux[4]), morceaux[5] == "1");
+                    Decimal.Parse(morceaux[3]), Decimal.Parse(morceaux[4]), morceaux[5] == "1", rendement);
             }
             if (id.StartsWith(Partie.ANNONCE_D_EXPLOIT)) return Format.ReliqueDExploit(id.Substring(Partie.ANNONCE_D_EXPLOIT.Length));
             // Un seul aménagement et une seule mise en scène dans cette tranche : leur texte.
