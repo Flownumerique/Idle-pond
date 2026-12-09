@@ -1394,6 +1394,9 @@ namespace IdlePond.Noyau.Donnees
             public const string VOLET_MENU = "Disposition du panneau";
             public const string VOLET_FERMER = "Fermer le panneau";
             public const string CADRAGE_LIEU = "Le lieu";
+            /// #30 : explorer la Noue élargie en largeur, dans le cadrage « le lieu ».
+            public const string EXPLORER_A_GAUCHE = "À gauche";
+            public const string EXPLORER_A_DROITE = "À droite";
             public const string VUE_D_ENSEMBLE_AIDE = "Touchez une profondeur pour y aller.";
             /* Ticket #41 : la carte des profondeurs découvertes. */
             public const string CARTE_DES_PROFONDEURS = "Carte des profondeurs";

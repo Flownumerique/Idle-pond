@@ -28,6 +28,9 @@ namespace IdlePond.Jeu.Scene
         public const int PAROIS = 19;
         public const int CORNICHES = 19;
         public const int BORD = 20;
+        /// Le relief que la Noue gagne avec ses améliorations (#30) — terriers, herbes, racines,
+        /// la cavité du refuge — peint devant les parois qu'il creuse ou habille.
+        public const int RELIEF = 20;
         /// L'hydre, accrochée sous la surface parmi les racines.
         public const int HYDRE = 21;
         /// Les nids-forteresses de l'épinoche, sur le fond de sa bande : derrière les nageurs.

@@ -43,10 +43,12 @@ namespace IdlePond.Jeu.Scene
         string clef;
 
         public VueDeScene(IReadOnlyList<VueDePalier> paliers, VueDuHeros heros, bool eauTroublee, bool sature,
-            IReadOnlyList<VueDeRoche> roches = null)
+            IReadOnlyList<VueDeRoche> roches = null, VueDeLaNoue noue = null, bool refugeRealise = false)
         {
             Paliers = paliers;
             Roches = roches ?? Array.Empty<VueDeRoche>();
+            Noue = noue ?? VueDeLaNoue.NATURELLE;
+            RefugeRealise = refugeRealise;
             Heros = heros;
             EauTroublee = eauTroublee;
             Sature = sature;
@@ -56,6 +58,11 @@ namespace IdlePond.Jeu.Scene
 
         /// La roche à creuser, sous l'eau : vide quand tout le contenu livré est creusé.
         public IReadOnlyList<VueDeRoche> Roches { get; }
+        /// Les améliorations locales de la Noue dans cette vie (#30) : sa largeur et son aspect.
+        public VueDeLaNoue Noue { get; }
+        /// La troisième couche de la Noue (#30, décisions complémentaires du 2026-12-09) : le refuge
+        /// réalisé, qui reste d'une vie à l'autre — sa cavité aménagée et ses abords.
+        public bool RefugeRealise { get; }
         public VueDuHeros Heros { get; }
         public bool EauTroublee { get; }
         public bool Sature { get; }
@@ -115,8 +122,17 @@ namespace IdlePond.Jeu.Scene
                 Economie.EauTroublee(etat),
                 Economie.EstSature(etat),
                 IndicesDeRoche(etat.Cycle.PaliersOuverts, etat.LimiteDeContenu)
-                    .Select(i => new VueDeRoche(i, Assises.DuPalier(i).Id)).ToArray());
+                    .Select(i => new VueDeRoche(i, Assises.DuPalier(i).Id)).ToArray(),
+                NoueElargie.Lire(etat.Cycle.Bonus),
+                RefugeRealiseDans(etat));
         }
+
+        /// <summary>
+        /// Le refuge sous les racines est-il réalisé ? Lu dans l'état PERMANENT, jamais dans la vie :
+        /// il survit à la renaissance : l'entrée `refuge-sous-les-racines` d'`EtatPermanent.Amenagements`.
+        /// </summary>
+        public static bool RefugeRealiseDans(EtatJeu etat) =>
+            IdlePond.Noyau.Refuges.EstRealise(etat, IdlePond.Noyau.Donnees.Amenagements.REFUGE);
 
         static Palier DuPalier(int index) => IdlePond.Noyau.Donnees.Paliers.Tous[index];
 
@@ -142,7 +158,10 @@ namespace IdlePond.Jeu.Scene
                 sb.Append('|').Append(Heros.Niveau).Append(':').Append(Heros.Stade)
                   .Append(':').Append(string.Join(",", Heros.Couches ?? Array.Empty<string>()))
                   .Append(':').Append(Heros.Renaissances)
-                  .Append('|').Append(EauTroublee ? 1 : 0).Append(Sature ? 1 : 0);
+                  .Append('|').Append(EauTroublee ? 1 : 0).Append(Sature ? 1 : 0)
+                  .Append("|n").Append(Noue.Vase).Append(':').Append(Noue.Herbier)
+                  .Append(':').Append(Noue.Racines).Append(':').Append(Noue.EauCalme)
+                  .Append(RefugeRealise ? "|r" : "");
                 return clef = sb.ToString();
             }
         }

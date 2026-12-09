@@ -69,14 +69,16 @@ namespace IdlePond.Jeu.Scene
             paliersDesNappes.Clear();
             foreach (var o in degradesDesBandes) if (o != null) UnityEngine.Object.Destroy(o);
             degradesDesBandes.Clear();
-            var l = Gabarits.LARGEUR_DU_DECOR;
+            // Toute la largeur que le décor peut prendre (la Noue élargie, #30) : la lumière ne
+            // varie pas en largeur, et un bras de la Noue ne reste pas dans le noir.
+            var l = NoueElargie.LARGEUR_LA_PLUS_GRANDE;
             var h = Gabarits.HAUTEUR_DE_BANDE;
             foreach (var (premier, dernier) in RegistreDArt.NappesDeLumiere(vue.Paliers.Select(p => p.Index)))
             {
                 var nombre = dernier - premier + 1;
                 var go = new GameObject($"Lumiere {premier}-{dernier}");
                 go.transform.SetParent(racine, false);
-                go.transform.localPosition = new Vector3(Gabarits.GAUCHE_DU_DECOR, -(dernier + 1) * h, 0f);
+                go.transform.localPosition = new Vector3(NoueElargie.GAUCHE_LA_PLUS_LOIN, -(dernier + 1) * h, 0f);
                 var lumiere = go.AddComponent<Light2D>();
                 // Une lumière de sprite, et non de forme libre : sans le paquet 2D Common, URP ne
                 // triangule pas l'intérieur d'une forme libre, qui ne s'éclaire alors que sur son
@@ -144,10 +146,10 @@ namespace IdlePond.Jeu.Scene
             var derniere = vue.Roches[vue.Roches.Count - 1].Index;
             var go = new GameObject("Lumiere de roche");
             go.transform.SetParent(racine, false);
-            go.transform.localPosition = new Vector3(Gabarits.GAUCHE_DU_DECOR, -(derniere + 1) * h, 0f);
+            go.transform.localPosition = new Vector3(NoueElargie.GAUCHE_LA_PLUS_LOIN, -(derniere + 1) * h, 0f);
             // Le sprite fait 1 × 16 unités : l'échelle l'étire à la largeur du décor et à la
             // hauteur de toute la roche.
-            go.transform.localScale = new Vector3(Gabarits.LARGEUR_DU_DECOR, (derniere - premiere + 1) * h / (float)degrade.height, 1f);
+            go.transform.localScale = new Vector3(NoueElargie.LARGEUR_LA_PLUS_GRANDE, (derniere - premiere + 1) * h / (float)degrade.height, 1f);
             surLaRoche = go.AddComponent<Light2D>();
             surLaRoche.lightType = Light2D.LightType.Sprite;
             surLaRoche.lightCookieSprite = rectangleDegrade;

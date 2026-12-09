@@ -100,6 +100,9 @@ namespace IdlePond.Jeu.Scene
                 for (var numero = 0; numero < effectif; numero++)
                 {
                     var trajet = accroche ? Nage.TrajetAccroche(p.Index, numero, cadre) : Nage.TrajetDe(p.Index, numero, cadre);
+                    // La Noue élargie (#30) : certains vont au bras, traversent l'ancien bord, reviennent.
+                    if (!accroche && NoueElargie.EstDeLaNoue(p.Assise) && NoueElargie.FaitUneExcursion(numero, vue.Noue.Aspect))
+                        trajet = NoueElargie.Excursion(trajet, vue.Noue.Extension);
                     var rendu = Briques.Poser(racine, p.Espece.Id, images != null && images.Length > 0 ? images[0] : null, trajet.X0, trajet.Y, OrdreDeRendu.NAGEURS);
                     tous.Add(new Nageur
                     {
