@@ -42,7 +42,9 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.Nageurs.Representants, Is.EqualTo(2), "le Coryphée et la Doyenne restent en tête de leur troupe");
             Assert.That(scene.Nageurs.RepresentantsEnGrand, Is.EqualTo(0));
             Assert.That(scene.Nageurs.LargeurDuRepresentant(Tribus.VAIRON), Is.EqualTo(Gabarits.CADRE_D_ESPECE.Largeur));
-            Assert.That(scene.Nageurs.LargeurDuRepresentant(Tribus.VAIRON), Is.LessThan(Gabarits.CadreDuCorps(0).Largeur),
+            // Les longueurs de poisson, pas les cadres : celui des tribus, commun, tient la voile
+            // de l'ombre et dépasse en largeur le corps de l'alevin sans être plus long.
+            Assert.That(Gabarits.LONGUEUR_DE_TROUPE, Is.LessThan(Gabarits.LONGUEURS_DU_CORPS[0]),
                 "l'alevin reste le plus grand de la surface");
 
             // Niveau 16 : stade 2, 63 px — il a rattrapé les représentants, qui nagent en grand.

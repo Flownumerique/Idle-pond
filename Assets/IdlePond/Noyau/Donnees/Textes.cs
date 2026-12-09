@@ -1057,7 +1057,7 @@ namespace IdlePond.Noyau.Donnees
             public const string SAUVEGARDE_DERNIERE_SURE = "{0} Dernière confirmée à {1}.";
             /* Ticket #40 : l'objectif de la mare, un seul, tiré de l'état. */
             public const string OBJECTIF = "Objectif";
-            public const string OBJECTIF_PREMIER_BANC = "Accueillir un premier banc";
+            public const string OBJECTIF_PREMIERE_TRIBU = "Accueillir un premier banc";
             public const string OBJECTIF_RALLIER = "Rallier {0} pour percer vers {1}";
             public const string OBJECTIF_PERCER = "Percer vers {0}";
             public const string OBJECTIF_EXPLORER = "Explorer {0} jusqu’au bout";

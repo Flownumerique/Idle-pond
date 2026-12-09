@@ -19,6 +19,9 @@ namespace IdlePond.Jeu
     public sealed class HorlogeSysteme : IHorloge
     {
         public long MaintenantMs() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+        /// L'instant UTC, pour dater ce que l'écran rapporte (l'état de la sauvegarde, #50).
+        public static DateTime MaintenantUtc() => DateTime.UtcNow;
     }
 
     /// Horloge déterministe pour les tests et le simulateur.

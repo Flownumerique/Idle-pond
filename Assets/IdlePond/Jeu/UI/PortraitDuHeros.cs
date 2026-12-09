@@ -42,7 +42,8 @@ namespace IdlePond.Jeu.UI
             var m = Scene.Gabarits.MARGES_D_EVEIL[stade];
             var demi = Scene.Gabarits.COTE_D_ETOILE / 2;
             float cx = c.Largeur / 2f, cy = c.Hauteur / 2f;
-            float rx = c.Largeur / 2f + m - 2, ry = c.Hauteur / 2f + m - 2;
+            // L'anneau passe à `demi + 1` px du bord : une étoile (7 px) ne déborde jamais la toile.
+            float rx = c.Largeur / 2f + m - (demi + 1), ry = c.Hauteur / 2f + m - (demi + 1);
             var a = secondes * 0.6f + i * Mathf.PI * 2f / Mathf.Max(1, n);
             return (Mathf.RoundToInt(cx + rx * Mathf.Cos(a)) - demi + m, Mathf.RoundToInt(cy + ry * Mathf.Sin(a)) - demi + m);
         }
@@ -138,13 +139,13 @@ namespace IdlePond.Jeu.UI
         void Disposer()
         {
             if (cadre == null) return;
-            var place = racine.contentRect;
-            var k = Echelle(place.width, place.height, cadre);
+            var espace = racine.contentRect;
+            var k = Echelle(espace.width, espace.height, cadre);
             if (k <= 0) return;
             toile.style.width = cadre.Largeur * k;
             toile.style.height = cadre.Hauteur * k;
-            toile.style.left = (place.width - cadre.Largeur * k) / 2f;
-            toile.style.top = (place.height - cadre.Hauteur * k) / 2f;
+            toile.style.left = (espace.width - cadre.Largeur * k) / 2f;
+            toile.style.top = (espace.height - cadre.Hauteur * k) / 2f;
             foreach (var (element, x, y, l, h) in calques)
             {
                 element.style.left = x * k;

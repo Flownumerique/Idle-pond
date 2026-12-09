@@ -34,6 +34,19 @@ namespace IdlePond.TestsDeJeu
 
         static VisualElement Racine() => Object.FindAnyObjectByType<UIDocument>()?.rootVisualElement;
 
+        /// Ces tests regardent la caméra, pas la production : la boucle arrêtée, le mana ne
+        /// bouge plus d'une image à l'autre, et seul un toucher qui récolterait le changerait.
+        static void FigerLaProduction() => BasculerLaBoucle(false);
+
+        /// La boucle fait aussi suivre l'écran à l'état : on la relance une fois le mana relu.
+        static void RelancerLaProduction() => BasculerLaBoucle(true);
+
+        static void BasculerLaBoucle(bool active)
+        {
+            var boucle = Object.FindAnyObjectByType<Boucle>();
+            if (boucle != null) boucle.enabled = active;
+        }
+
         [UnityTest]
         public IEnumerator Remonter_voir_ne_bouge_que_la_camera()
         {
@@ -51,6 +64,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(plusHaut.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "deux profondeurs ouvertes : on peut remonter voir");
             Assert.That(scene.BandeObservee, Is.Null, "on part du fond");
             var hautDuFond = scene.Rendu.Champ.Haut;
+            FigerLaProduction();
             var avant = partie.Etat;
 
             yield return Doigt.Toucher(plusHaut);
@@ -62,19 +76,28 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.BandeObservee, Is.EqualTo(1));
             Assert.That(scene.Rendu.Champ.Haut, Is.GreaterThanOrEqualTo(hautDuFond), "la caméra remonte");
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant), "visiter ne coûte rien");
+            RelancerLaProduction();
             Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(4));
 
-            // Revenir au fond.
-            yield return Doigt.Toucher(Racine().Q("visite-au-fond"));
+            // Revenir au fond : le bouton paraît à la mise à jour de l'écran que la boucle relancée fait.
+            VisualElement auFond = null;
+            for (var i = 0; i < 120 && (auFond == null || auFond.resolvedStyle.display == DisplayStyle.None); i++)
+            {
+                yield return null;
+                auFond = Racine()?.Q("visite-au-fond");
+            }
+            // Une image de plus : la mise en page place le bouton qui vient de paraître.
             yield return null;
-            Assert.That(scene.BandeObservee, Is.Null);
+            yield return Doigt.Toucher(auFond);
+            yield return null;
+            Assert.That(scene.BandeObservee, Is.Null, "au fond");
 
             // Une descente ramène au fond d'elle-même.
             scene.Observer(1);
             yield return null;
             partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { PaliersOuverts = 5 } });
-            yield return null;
-            yield return null;
+            // La nouvelle profondeur entre dans la vue après l'ouverture du sol : quelques images.
+            for (var i = 0; i < 120 && scene.BandeObservee != null; i++) yield return null;
             Assert.That(scene.BandeObservee, Is.Null, "après une descente, on suit l'alevin");
         }
 
@@ -97,6 +120,7 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             Assert.That(scene.VueDEnsemble, Is.True);
 
+            FigerLaProduction();
             var mana = partie.Etat.Cycle.ManaCourant;
             var eau = Racine().Q("toucher");
             var b = eau.worldBound;
@@ -121,6 +145,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(pres, Is.Not.Null);
             Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Lieu), "le lieu est la vue principale");
             var champDuLieu = scene.Rendu.Champ;
+            FigerLaProduction();
             var mana = partie.Etat.Cycle.ManaCourant;
             yield return Doigt.Toucher(pres);
             yield return null;
@@ -128,6 +153,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Heros));
             Assert.That(scene.Rendu.Champ.Largeur, Is.LessThan(champDuLieu.Largeur), "plus près");
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(mana), "changer de cadrage ne récolte rien");
+            RelancerLaProduction();
             yield return new WaitForSecondsRealtime(0.3f);
             Assert.That(pres.ClassListContains("actif"), Is.True);
             yield return Doigt.Toucher(Racine().Q("cadrage-lieu"));
@@ -152,6 +178,7 @@ namespace IdlePond.TestsDeJeu
             yield return Doigt.Toucher(bouton);
             yield return null;
             Assert.That(Racine().Q("carte-des-profondeurs").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            FigerLaProduction();
             var avant = partie.Etat;
             yield return Doigt.Toucher(Racine().Q("carte-bande-1"));
             yield return null;
@@ -180,6 +207,7 @@ namespace IdlePond.TestsDeJeu
             yield return new WaitForSecondsRealtime(0.3f);
             yield return Doigt.Toucher(Racine().Q("visite-carte"));
             yield return null;
+            FigerLaProduction();
             var avant = partie.Etat;
             var lien = Racine().Q("carte-vers-les-bonus-" + second.IndexPremierPalier);
             Assert.That(lien, Is.Not.Null, "le second lieu a son lien");

@@ -270,13 +270,13 @@ namespace IdlePond.Jeu
                 partie.Sauvegarder(dossier);
                 sauvegardeAJour = true;
                 // Ticket #50 : écrite ; dans un navigateur, on demande la confirmation d'IndexedDB.
-                SuiviDeSauvegarde.DeLaSeance.Ecrite(DateTime.UtcNow);
+                SuiviDeSauvegarde.DeLaSeance.Ecrite(HorlogeSysteme.MaintenantUtc());
                 EnregistrementDuNavigateur.Demander();
                 ViderLeJournal();
             }
             catch (Exception e)
             {
-                SuiviDeSauvegarde.DeLaSeance.EcritureRatee(DateTime.UtcNow);
+                SuiviDeSauvegarde.DeLaSeance.EcritureRatee(HorlogeSysteme.MaintenantUtc());
                 // Une écriture ratée (disque plein) ne doit pas arrêter la partie : on
                 // réessaiera dans dix secondes, et la sauvegarde précédente est intacte
                 // (écriture par fichier temporaire).

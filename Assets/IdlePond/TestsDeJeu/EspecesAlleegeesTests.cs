@@ -54,7 +54,9 @@ namespace IdlePond.TestsDeJeu
             var racine = document.rootVisualElement;
             var premiere = Especes.Toutes.OrderBy(e => e.Palier).First();
             var seconde = Especes.Toutes.Where(e => e.Palier > premiere.Palier).OrderBy(e => e.Palier).First();
-            var montrees = racine.Query<VisualElement>(className: "rangee-espece").ToList().Where(Montre).Select(c => c.name).ToList();
+            // Les rangées de bonus d'Explorer partagent la classe : on ne lit que celles des tribus.
+            var montrees = racine.Query<VisualElement>(className: "rangee-espece").ToList()
+                .Where(c => c.name != null && c.name.StartsWith("espece-")).Where(Montre).Select(c => c.name).ToList();
             Assert.That(montrees, Is.EqualTo(new[] { "espece-" + premiere.Id, "espece-" + seconde.Id }),
                 "le banc présent, puis l'indice de la prochaine rencontre, rien d'autre");
             Assert.That(Montre(racine.Q<VisualElement>("facon-de-monter")), Is.False, "rien à améliorer encore");

@@ -14,8 +14,9 @@ namespace IdlePond.Tests
     /// </summary>
     public class ComparaisonDesEspecesTests
     {
-        static readonly Espece PREMIERE = Especes.Toutes.Where(e => e.Palier == 0).ElementAt(0);
-        static readonly Espece SECONDE = Especes.Toutes.Where(e => e.Palier == 0).ElementAt(1);
+        // Les deux premières tribus de la Noue (une tous les trois creux : paliers 0 et 3).
+        static readonly Espece PREMIERE = Especes.Toutes[0];
+        static readonly Espece SECONDE = Especes.Toutes[1];
 
         static EtatJeu Avec(double mana, int niveauPremiere, int niveauSeconde)
         {
@@ -27,7 +28,8 @@ namespace IdlePond.Tests
             };
             return e with
             {
-                Cycle = e.Cycle with { Especes = especes, ManaCourant = new Decimal(mana) },
+                // Creusé jusqu'à la seconde tribu : les deux sont atteintes, et produisent.
+                Cycle = e.Cycle with { Especes = especes, ManaCourant = new Decimal(mana), PaliersOuverts = SECONDE.Palier + 1 },
                 Permanent = e.Permanent with { ContenanceMana = new Decimal(1e30) },
             };
         }

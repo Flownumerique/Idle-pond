@@ -106,7 +106,7 @@ namespace IdlePond.Jeu
         public void Recu(string issue)
         {
             echeance = -1f;
-            SuiviDeSauvegarde.DeLaSeance.Enregistrement(issue == "ok", DateTime.UtcNow);
+            SuiviDeSauvegarde.DeLaSeance.Enregistrement(issue == "ok", HorlogeSysteme.MaintenantUtc());
         }
 
         void Update()

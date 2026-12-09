@@ -34,7 +34,7 @@ namespace IdlePond.Tests
         {
             var neuve = Avec(1);
             var o = Objectifs.Choisir(neuve, guidageEnCours: false);
-            Assert.That(o.Genre, Is.EqualTo(GenreDObjectif.PremierBanc));
+            Assert.That(o.Genre, Is.EqualTo(GenreDObjectif.PremiereTribu));
             Assert.That(o.Ouvrir, Is.EqualTo(Jeu.UI.Tiroir.Especes));
             Assert.That(o.Prix.HasValue, Is.True, "le prix du banc le moins cher");
             Assert.That(Objectifs.Choisir(neuve, guidageEnCours: true), Is.Null, "le guidage #21 montre déjà le geste");
