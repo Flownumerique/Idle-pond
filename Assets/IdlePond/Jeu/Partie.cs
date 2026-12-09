@@ -233,6 +233,15 @@ namespace IdlePond.Jeu
         /// La partie vient d'un code collé dans les réglages (lot 6). Sans charge utile.
         public const string ANNONCE_D_IMPORT = "partie-reprise-du-code";
 
+        /// La proposition d'un aménagement vient de devenir connue (2026-12-09, D2) : son identifiant.
+        public const string ANNONCE_DE_PROPOSITION = "amenagement-propose:";
+
+        /// Un aménagement vient d'être réalisé (2026-12-09, D3) : son identifiant.
+        public const string ANNONCE_D_AMENAGEMENT = "amenagement-realise:";
+
+        /// Une mise en scène unique vient de commencer (2026-12-09, D7, #77) : son identifiant.
+        public const string ANNONCE_DE_SCENE = "scene:";
+
         static string AnnonceDeRetour(RetourDExpedition retour) =>
             ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique
             + "|" + retour.Credite + "|" + retour.Expire + "|" + (retour.PremiereDecouverte ? "1" : "0");
@@ -260,6 +269,20 @@ namespace IdlePond.Jeu
                 foreach (var chapitre in Chapitres.Tous)
                     if (apres.Permanent.Chapitres.ContainsKey(chapitre.Id) && !avant.Permanent.Chapitres.ContainsKey(chapitre.Id))
                         aAnnoncer.Add(ANNONCE_DE_CHAPITRE + chapitre.Id);
+            // Les aménagements (2026-12-09) : une annonce à la découverte, une à la réalisation —
+            // au présent comme au retour d'une absence, une seule fois chacune.
+            if (!ReferenceEquals(avant.Permanent.Amenagements, apres.Permanent.Amenagements))
+                foreach (var amenagement in Amenagements.Tous)
+                {
+                    if (Refuges.EstDecouvert(apres, amenagement.Id) && !Refuges.EstDecouvert(avant, amenagement.Id))
+                        aAnnoncer.Add(ANNONCE_DE_PROPOSITION + amenagement.Id);
+                    if (Refuges.EstRealise(apres, amenagement.Id) && !Refuges.EstRealise(avant, amenagement.Id))
+                        aAnnoncer.Add(ANNONCE_D_AMENAGEMENT + amenagement.Id);
+                }
+            // Une mise en scène unique (D7) se dit quand elle commence.
+            if (!ReferenceEquals(avant.Permanent.ScenesJouees, apres.Permanent.ScenesJouees))
+                foreach (var scene in apres.Permanent.ScenesJouees)
+                    if (!avant.Permanent.ScenesJouees.Contains(scene)) aAnnoncer.Add(ANNONCE_DE_SCENE + scene);
         }
 
         void Signaler(EtatJeu avant, EtatJeu apres, bool automatique = false)
@@ -336,6 +359,12 @@ namespace IdlePond.Jeu
         public void AcheterUnBonus(string id) => Appliquer(etat => Reducteur.AcheterUnBonus(etat, id));
 
         public void Renaitre(IReadOnlyList<string> gardees = null) => Appliquer(e => Renaissance.Renaitre(e, gardees));
+
+        /// Aménager (2026-12-09) : payé une fois ; un second appui ne paie rien (le noyau refuse).
+        public void Amenager(string id) => Appliquer(e => Reducteur.Amenager(e, id));
+
+        /// Consigner une mise en scène unique dès qu'elle commence (D7) : idempotent.
+        public void ConsignerUneScene(string id) => Appliquer(e => Reducteur.ConsignerUneScene(e, id));
 
         public void PartirEnExpedition(string especeId, string assiseId) =>
             Appliquer(e => Reducteur.PartirEnExpedition(e, especeId, assiseId));

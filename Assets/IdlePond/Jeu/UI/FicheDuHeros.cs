@@ -29,6 +29,7 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement portrait;
         readonly VisualElement tete;
         readonly PortraitDuHeros dessin;
+        readonly MarquesDuHeros marques;
         readonly Label libelle;
         readonly Label sejour;
         readonly Label captation;
@@ -60,7 +61,7 @@ namespace IdlePond.Jeu.UI
             portrait = Elements.Conteneur("portrait-du-heros", "portrait-du-heros");
             Elements.Montrer(portrait, false);
             vignette.Add(portrait);
-            dessin = new PortraitDuHeros(portrait, catalogue, mouvementReduit);
+            dessin = new PortraitDuHeros(portrait, catalogue, mouvementReduit, id => marques.Choisir(id));
             tete.Add(vignette);
             var noms = Elements.Conteneur("fiche-noms");
             noms.Add(Elements.Texte("titre lg", E.HEROS));
@@ -68,6 +69,8 @@ namespace IdlePond.Jeu.UI
             noms.Add(libelle);
             tete.Add(noms);
             racine.Add(tete);
+            // Ticket #20 : les marques des lieux, nommées, sous le portrait et ses points.
+            marques = new MarquesDuHeros(racine, id => dessin.Choisir(id));
 
             var carte = Elements.Conteneur("carte");
             var ligne = Elements.Conteneur("rangee entre");
@@ -138,6 +141,7 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             PoserLePortrait(etat);
+            marques.Rafraichir(etat);
             var plein = Economie.EstSature(etat);
             Elements.Poser(libelle, Format.LibelleDuHeros(etat.Cycle.NiveauDuHeros));
             var acquis = (int)Math.Round(etat.Cycle.AcquisDeSejour * 100, MidpointRounding.AwayFromZero);

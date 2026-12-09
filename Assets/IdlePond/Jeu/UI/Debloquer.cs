@@ -48,10 +48,13 @@ namespace IdlePond.Jeu.UI
         readonly List<CarteDeLieu> cartes = new List<CarteDeLieu>();
         readonly Label lieuxAtteints;
         readonly VisualElement aVenir;
+        /// Le refuge (2026-12-09, #74) : sa fiche vit dans la carte de la Noue, son lieu.
+        readonly FicheDuRefuge refuge;
 
         static IEnumerable<Assise> LieuxLivres() => Assises.Toutes.Where(a => a.IndexPremierPalier < Assises.PALIERS_LIVRES);
 
-        public Debloquer(VisualElement racine)
+        /// `surAmenager` : l'identifiant de l'aménagement que le joueur réalise (2026-12-09).
+        public Debloquer(VisualElement racine, Action<string> surAmenager = null)
         {
             racine.AddToClassList("panneau");
 
@@ -63,6 +66,11 @@ namespace IdlePond.Jeu.UI
                 var carte = CreerCarteDeLieu(lieu);
                 lieux.Add(carte.Racine);
                 cartes.Add(carte);
+                if (refuge == null && lieu.Id == Amenagements.ParId(Amenagements.REFUGE)?.Lieu)
+                {
+                    refuge = new FicheDuRefuge(surAmenager);
+                    carte.Racine.Add(refuge.Racine);
+                }
             }
             aVenir = Elements.Conteneur("lieu-a-venir");
             aVenir.Add(new Icone(Icones.CADENAS));
@@ -162,6 +170,7 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(carte.SousTitre, Format.Remplir(E.LIEU_FERME_CONDITION, Format.NomDeLAssise(precedent.Id)));
                 precedent = lieu;
             }
+            refuge?.Rafraichir(etat);
             Elements.Poser(lieuxAtteints, Format.Remplir(E.LIEUX_ATTEINTS, atteints, Assises.Toutes.Count));
             Elements.Montrer(aVenir, premierFerme && Assises.Toutes.Any(a => a.IndexPremierPalier >= Assises.PALIERS_LIVRES));
         }

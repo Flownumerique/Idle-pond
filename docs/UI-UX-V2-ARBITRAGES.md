@@ -146,3 +146,9 @@ Rien de cela n'a encore été compilé ni joué dans Unity.
 ## #44 (revue Renaissance) : bilan immédiat du retour
 
 Après « Rentrer », la fiche de l'œuf montre un bilan refermable : Souffle réellement gagné et réserve, capacité de mana avant → après, « plus dense » seulement si une densité a monté, reliques gardées. Il se lit sur l'état d'avant et l'état rendu par le noyau, une fois par renaissance, sans rien sauvegarder : un rechargement ne le rejoue pas et ne rend aucun gain. La transition animée (œuf, larve, alevin) attend l'art validé.
+
+## #20 (revue Alevin) : les marques du héros nommées (arbitrage du 2026-12-09)
+
+La fiche Héros nomme désormais les marques réellement acquises : La Noue « Branchies de la Sève », Le Gour « Membranes du Courant », L'Aven « Lueur de l'Éclat », La Fosse « Écailles du Gel », La Faille « Cuirasse de la Braise ». La Saumure n'ajoute aucune marque corporelle (la pierre garde son rôle). Les identifiants internes (ceux des lieux) et la sauvegarde ne changent pas ; les libellés vivent dans `Textes.MARQUES_DU_HEROS`.
+
+Le portrait porte un point discret par marque acquise, à son ancrage (celui de la scène), et une liste équivalente en dessous (revue #51 : points + liste) ; toucher l'un ou l'autre ouvre la fiche de la marque : partie du corps, apparence, origine, magie, effet. Le noyau ne lit aucune marque : toutes disent « Sans effet sur la mare : une trace du voyage », jamais un bonus. Rien d'une marque non acquise n'est nommé ni dessiné. Deux notes distinguent ce qui n'est pas une marque : grandir (la forme du corps) et l'éveil (visible une fois commencé). Les améliorations corporelles du ticket #63 ne sont pas implémentées et n'ont aucune place dans la fiche. Le Codex est mis à jour à part.

@@ -68,6 +68,11 @@ namespace IdlePond.Noyau
         NiveauxCumules, ProductionParSeconde, Souffle, DensiteDePalier, PalierAuComplet,
         // Les offrandes faites à la pierre (2026-12-02) : un compte qui ne redescend pas.
         Offrandes,
+        // Le refuge (2026-12-09, spec du premier refuge permanent, D2 et D8). En queue, pour ne
+        // décaler aucune valeur. `Chapitre` : le chapitre nommé par `Espece` est ouvert — un
+        // seuil qui ne redescend pas. `AmenagementsRealises` : combien d'aménagements sont
+        // réalisés, toutes vies confondues. Aucun succès ne les utilise.
+        Chapitre, AmenagementsRealises,
     }
 
     /// Toujours un SEUIL relu sur l'état de fin de tick, jamais un événement
@@ -98,6 +103,35 @@ namespace IdlePond.Noyau
     /// profondeur la plus basse jamais atteinte…) : un chapitre ne se lit qu'une fois.
     /// </summary>
     public sealed record Chapitre(string Id, int Acte, DeclencheurDeSucces Declencheur);
+
+    /* ─── Les aménagements (2026-12-09, spec du premier refuge permanent) ──── */
+
+    /// La monnaie d'un aménagement. Le mana seul dans cette tranche (D3) ; le Souffle, plus tard,
+    /// pour stabiliser un territoire (D10), fera l'objet d'un arbitrage séparé.
+    public enum MonnaieDAmenagement { Mana }
+
+    /// <summary>
+    /// Le prix d'un aménagement : `Facteur × Economie.CoutBaseDuPalier(CreuxDAncrage)`, fixe — il
+    /// ne suit pas la profondeur de la vie — et sans aucun levier (technique, succès, bonus).
+    /// </summary>
+    public sealed record PrixDAmenagement(MonnaieDAmenagement Monnaie, int CreuxDAncrage, double Facteur);
+
+    /// <summary>
+    /// Un aménagement (Codex §5, « Les aménagements ») : un lieu que le récit a écrit, proposé par
+    /// un peuple, réalisé une fois par le héros quand il le choisit. `Creux` : l'index du creux où
+    /// il se trouve ; `Lieu` : l'id du lieu de ce creux ; `Decouverte` : le seuil qui rend la
+    /// proposition connue (un seuil qui ne redescend pas) ; `CreuxTenus` : combien de creux, depuis
+    /// la surface, restent ouverts à la renaissance une fois l'aménagement réalisé (`Creux + 1`
+    /// pour un refuge). Aucun effet de production, aucune baisse de coût.
+    /// </summary>
+    public sealed record Amenagement(string Id, int Acte, string Lieu, int Creux, DeclencheurDeSucces Decouverte,
+        int CreuxTenus, PrixDAmenagement Prix);
+
+    /// <summary>
+    /// Un aménagement connu de la partie : la vie (`NombreDeRenaissances`) où la proposition est
+    /// devenue connue, et celle où il a été réalisé — null tant que la proposition reste ouverte.
+    /// </summary>
+    public sealed record EntreeDAmenagement(int DecouvertAuCycle, int? RealiseAuCycle);
 
     /* ─── Contenu structurel ──────────────────────────────────────────────── */
 
@@ -203,7 +237,19 @@ namespace IdlePond.Noyau
         IReadOnlyDictionary<string, EntreeDeSucces> Chapitres,
         // Les offrandes faites à la pierre (2026-12-02, BACKEND lot 5), toutes vies confondues.
         // Elles font avancer les actes VII à IX ; aucun effet sur la production.
-        int Offrandes = 0);
+        int Offrandes = 0,
+        // Le refuge (2026-12-09, D12) : les aménagements connus, dans l'ordre du registre, et les
+        // mises en scène uniques déjà jouées (D7). Optionnels, en dernier : null se lit vide, et
+        // une save d'avant ne les porte pas.
+        IReadOnlyDictionary<string, EntreeDAmenagement> Amenagements = null,
+        IReadOnlyList<string> ScenesJouees = null)
+    {
+        public IReadOnlyDictionary<string, EntreeDAmenagement> Amenagements { get; init; } = Amenagements ?? AUCUN_AMENAGEMENT;
+        public IReadOnlyList<string> ScenesJouees { get; init; } = ScenesJouees ?? AUCUNE_SCENE;
+
+        static readonly IReadOnlyDictionary<string, EntreeDAmenagement> AUCUN_AMENAGEMENT = new Dictionary<string, EntreeDAmenagement>();
+        static readonly IReadOnlyList<string> AUCUNE_SCENE = new string[0];
+    }
 
     public sealed record MesureDeCycle(int Index, double DureeEcouleeSecondes, int PaliersOuverts,
         Decimal ProductionPicParSeconde, Decimal SouffleGagne);

@@ -311,7 +311,61 @@ namespace IdlePond.Jeu
                     ["intervallesEntreSucces"] = TableauDeNombres(t.IntervallesEntreSucces),
                 },
             };
+            // Le refuge (2026-12-09, D12) : deux clés OPTIONNELLES, écrites seulement quand elles
+            // portent quelque chose. Une partie sans aménagement s'écrit donc exactement comme
+            // avant, et `VERSION_SAVE` ne bouge pas.
+            var tablePermanente = (JObject)contenu["permanent"];
+            if (p.Amenagements.Count > 0) tablePermanente["amenagements"] = EcrireAmenagements(p.Amenagements);
+            if (p.ScenesJouees.Count > 0) tablePermanente["scenesJouees"] = Textes(MisesEnScene.Toutes.Where(id => p.ScenesJouees.Contains(id)));
             return new SaveSerialisee(etat.VersionSave, contenu);
+        }
+
+        /// Les aménagements dans l'ordre du registre ; `realiseAuCycle` absent tant que la
+        /// proposition reste ouverte.
+        static JObject EcrireAmenagements(IReadOnlyDictionary<string, EntreeDAmenagement> table)
+        {
+            var o = new JObject();
+            foreach (var amenagement in Amenagements.Tous)
+            {
+                if (!table.TryGetValue(amenagement.Id, out var entree)) continue;
+                var ligne = new JObject { ["decouvertAuCycle"] = entree.DecouvertAuCycle };
+                if (entree.RealiseAuCycle.HasValue) ligne["realiseAuCycle"] = entree.RealiseAuCycle.Value;
+                o[amenagement.Id] = ligne;
+            }
+            return o;
+        }
+
+        /// <summary>
+        /// Relit les aménagements, défensivement (D12) : un identifiant inconnu est oublié, une
+        /// date illisible ou négative aussi ; une entrée réalisée sans date de découverte est lue
+        /// découverte à la même vie ; l'ordre est celui du registre. Rien n'est jamais réalisé
+        /// par la lecture. Clé absente (toute save d'avant le refuge) : le repli, vide.
+        /// </summary>
+        static IReadOnlyDictionary<string, EntreeDAmenagement> LireAmenagements(JToken jeton, int renaissances,
+            IReadOnlyDictionary<string, EntreeDAmenagement> repli)
+        {
+            if (!(jeton is JObject table)) return repli;
+            var lus = new Dictionary<string, EntreeDAmenagement>();
+            foreach (var amenagement in Amenagements.Tous)
+            {
+                if (!(table[amenagement.Id] is JObject v)) continue;
+                int? realise = TenterEntier(v["realiseAuCycle"], out var r) && r >= 0 && r <= int.MaxValue ? (int)r : (int?)null;
+                int decouvert;
+                if (TenterEntier(v["decouvertAuCycle"], out var d) && d >= 0 && d <= int.MaxValue) decouvert = (int)d;
+                else decouvert = realise ?? Math.Max(0, renaissances);
+                // Une réalisation ne précède pas la découverte.
+                if (realise.HasValue && decouvert > realise.Value) decouvert = realise.Value;
+                lus[amenagement.Id] = new EntreeDAmenagement(decouvert, realise);
+            }
+            return lus;
+        }
+
+        /// Les mises en scène jouées : celles du registre seulement, sans doublon, dans son ordre.
+        static IReadOnlyList<string> LireScenesJouees(JToken jeton, IReadOnlyList<string> repli)
+        {
+            if (!(jeton is JArray)) return repli;
+            var lues = ListeDeTextes(jeton, repli);
+            return MisesEnScene.Toutes.Where(id => lues.Contains(id)).ToArray();
         }
 
         static string NomDeRegistre(PalierDeVoix palier) => palier.ToString().ToLowerInvariant();
@@ -511,7 +565,11 @@ namespace IdlePond.Jeu
                     ReliquesTrouvees: ListeDeTextes(permanent["reliquesTrouvees"], permanentRepli.ReliquesTrouvees),
                     Chapitres: chapitres,
                     // Absentes d'une save d'avant la pierre (2026-12-02) : aucune offrande.
-                    Offrandes: (int)Nombre(permanent["offrandes"], permanentRepli.Offrandes)),
+                    Offrandes: (int)Nombre(permanent["offrandes"], permanentRepli.Offrandes),
+                    // Absents d'une save d'avant le refuge (2026-12-09) : tables vides. Le premier pas
+                    // découvre ce que la partie a déjà mérité ; rien n'est réalisé par la lecture.
+                    Amenagements: LireAmenagements(permanent["amenagements"], renaissances, permanentRepli.Amenagements),
+                    ScenesJouees: LireScenesJouees(permanent["scenesJouees"], permanentRepli.ScenesJouees)),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: cycles,
                     SecondesDepuisDernierSucces: Nombre(telemetrie["secondesDepuisDernierSucces"], telemetrieRepli.SecondesDepuisDernierSucces),

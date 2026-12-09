@@ -515,6 +515,24 @@ choix sur deux vies de plus. Rien ne demande de réglage avant d'avoir joué.
 
 ---
 
+## Finding 15 — le prix du refuge sous les racines, mesuré (2026-12-09)
+
+Mesure `MesureDuRefugeTests.Mesurer_le_prix_et_l_effet_du_refuge` (10 cycles, graine 7, contenu complet ; politique qui épargne pour aménager dès la proposition, sinon identique au simulateur de référence). Prix = facteur × coût de base du creux 37. Le refuge est proposé à la vie 7 (chapitre « Un endroit ») ; le mana y vaut alors 7,0 × 10¹⁴, le creux suivant coûte 1,64 × 10¹⁵ ; la contenance, et non la production, borne ce qui est payable.
+
+| Facteur | Prix | Vie payée | Attente après la proposition | Part de la vie bloquée | Du paiement au creux suivant |
+|---|---|---|---|---|---|
+| 0,1 | 2,9 × 10¹⁴ | 7 | 0 h | 0 % | 1,17 h |
+| 0,2 | 5,8 × 10¹⁴ | 7 | 0 h | 0 % | 1,17 h |
+| 0,25 | 7,3 × 10¹⁴ | 7 | 0,03 h | 1 % | 1,13 h |
+| **0,3** | **8,8 × 10¹⁴** | **7** | **0,17 h** | **3 %** | **1,00 h** |
+| 0,4 | 1,2 × 10¹⁵ | 7 | 0,50 h | 9 % | 0,67 h |
+| 0,5 | 1,5 × 10¹⁵ | 7 | 0,88 h | 16 % | 0,28 h |
+| 1 | 2,9 × 10¹⁵ | 8 | 5,0 h (vie suivante) | 1 % | 0,02 h |
+
+Les vies 8 à 10 sont identiques, durée, creux, pic et Souffle, avec ou sans refuge : le réveil à six creux ne change rien au rythme mesuré, une vie y revenant de toute façon en quelques minutes.
+
+**Décision (critères de l'auteur du 2026-12-09)** : `FACTEUR_DE_PRIX_DU_REFUGE = 0,3`. Payable dans la vie de la découverte, environ 3 % de la vie bloquée (sous les 10 %), un prix d'environ la moitié du creux suivant : un vrai choix entre creuser et aménager, sans attente excessive. Impact sur les vies suivantes : nul à cette mesure. Les parties de référence ne bâtissent pas le refuge (D11, `PartDuManaPourAmenager = 0`) : parité inchangée. À confirmer sur une vraie partie (`outils/lire_releve.py`), le rythme du toucher réel pouvant décaler l'attente.
+
 ## Journal des références de parité
 
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
