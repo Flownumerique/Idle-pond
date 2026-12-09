@@ -109,7 +109,7 @@ namespace IdlePond.TestsDeJeu
             yield return new WaitForSeconds(0.5f);
             Assert.That(Visible(arbre.Q("apercu-vairon")), Is.True, "l'aperçu avant l'achat");
             // Le bouton d'un cran, pas « jusqu'au prochain bonus » (#35, dans le détail).
-            var bouton = arbre.Q("espece-vairon").Query(className: "bouton").ToList().First(b => !b.ClassListContains("bouton-au-seuil"));
+            var bouton = arbre.Q("espece-vairon").Query(className: "bouton").ToList().First(b => !b.ClassListContains("bouton-au-seuil") && !b.ClassListContains("bouton-lot"));
             yield return Doigt.Toucher(bouton);
             yield return null;
             Assert.That(partie.Etat.Cycle.Especes["vairon"].Niveau, Is.EqualTo(2), "l'achat a eu lieu");

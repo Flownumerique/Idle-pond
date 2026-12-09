@@ -61,6 +61,9 @@ namespace IdlePond.Jeu.UI
             public BoutonDAchat Achat;
             /// Dans le détail de la tribu (ticket #35) : monter d'un coup jusqu'au prochain bonus.
             public BoutonDAchat AchatAuSeuil;
+            /// Ticket #57 : dix niveaux d'un coup, ou autant que le mana en paie.
+            public BoutonDAchat AchatDix;
+            public BoutonDAchat AchatMax;
             /// Sous la fiche : où elle peut partir, ce qu'elle peut rapporter (spec du 2026-11-27).
             public Expedition Expedition;
         }
@@ -68,6 +71,8 @@ namespace IdlePond.Jeu.UI
         readonly Action<string> surDeblocage;
         readonly Action<string> surNiveau;
         readonly Action<string> surLot;
+        readonly Action<string, int> surLotDe;
+        readonly Action<string> surMaximum;
         readonly Action<string> surCaptation;
         readonly Func<string, UnityEngine.Sprite> portraitDe;
         readonly Action<string, string> surExpedition;
@@ -110,8 +115,10 @@ namespace IdlePond.Jeu.UI
         /// `surExpedition` : une tribu part (espèce, lieu).
         public Mare(VisualElement racine, Action<string> surDeblocage, Action<string> surNiveau,
             Action<string> surCaptation, Action<string> surLot = null, Func<string, UnityEngine.Sprite> portraitDe = null,
-            Action<string, string> surExpedition = null)
+            Action<string, string> surExpedition = null, Action<string, int> surLotDe = null, Action<string> surMaximum = null)
         {
+            this.surLotDe = surLotDe;
+            this.surMaximum = surMaximum;
             this.surExpedition = surExpedition ?? ((_, __) => { });
             this.portraitDe = portraitDe;
             this.surDeblocage = surDeblocage;
@@ -257,6 +264,8 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(carte.Achat.Racine, atteinte);
                 Elements.Montrer(carte.Detail, atteinte && niveau > 0);
                 Elements.Montrer(carte.AchatAuSeuil.Racine, atteinte && niveau > 0);
+                Elements.Montrer(carte.AchatDix.Racine, atteinte && niveau > 0 && surLotDe != null);
+                Elements.Montrer(carte.AchatMax.Racine, atteinte && niveau > 0 && surMaximum != null);
                 PoserLePortrait(carte, atteinte && niveau > 0 ? portraitDe?.Invoke(espece.Id) : null);
                 Elements.Montrer(carte.Indice, !(atteinte && niveau > 0));
                 Elements.Marquer(carte.Racine, "avec-expedition", carte.Expedition.Rafraichir(etat, atteinte && niveau > 0 && retenues.Contains(carte)));
@@ -297,6 +306,16 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(carte.AchatAuSeuil.Libelle, lot.Crans > 1 ? Format.Remplir(E.MONTER_PLUSIEURS, lot.Crans) : E.MONTER_JUSQU_AU_SEUIL);
                     Elements.Poser(carte.AchatAuSeuil.Cout, Format.Cout(lot.Cout));
                     carte.AchatAuSeuil.Expliquer(Disponibilites.EnMana(etat, lot.Cout));
+                    // Ticket #57 : ×10 et Max. Le niveau visé et le prix entier se lisent avant de
+                    // payer, sur les prix du noyau ; ×10 impayable garde le prix des dix et sa raison.
+                    var dix = Economie.LotDeNiveauxExact(etat, espece, CRANS_DU_LOT_DE_DIX);
+                    Elements.Poser(carte.AchatDix.Libelle, Format.Remplir(E.MONTER_X10, niveau, niveau + dix.Crans));
+                    Elements.Poser(carte.AchatDix.Cout, Format.Cout(dix.Cout));
+                    carte.AchatDix.Expliquer(Disponibilites.EnMana(etat, dix.Cout));
+                    var maximum = Economie.LotMaximalDeNiveaux(etat, espece);
+                    Elements.Poser(carte.AchatMax.Libelle, Format.Remplir(E.MONTER_MAX, niveau, niveau + Math.Max(1, maximum.Crans)));
+                    Elements.Poser(carte.AchatMax.Cout, Format.Cout(maximum.Cout));
+                    carte.AchatMax.Expliquer(Disponibilites.EnMana(etat, maximum.Cout));
                     // Ticket #57 : un lot que le mana arrête avant le seuil le dit.
                     if (LotEnDeca(niveau, lot.Crans) && texteDuSeuil != null)
                         texteDuSeuil = Format.Remplir(E.LOT_EN_DECA, texteDuSeuil, niveau + lot.Crans);
@@ -399,6 +418,9 @@ namespace IdlePond.Jeu.UI
 
         public const long DUREE_DE_LA_CONFIRMATION_MS = 4000;
 
+        /// Ticket #57 : la taille du lot « ×10 ». Un choix d'affichage, pas une règle du noyau.
+        public const int CRANS_DU_LOT_DE_DIX = 10;
+
         static int NiveauDe(EtatJeu etat, string espece) =>
             etat.Cycle.Especes.TryGetValue(espece, out var vivante) && vivante.Debloquee ? vivante.Niveau : 0;
 
@@ -452,6 +474,27 @@ namespace IdlePond.Jeu.UI
             carte.AchatAuSeuil.Racine.name = "au-seuil-" + espece.Id;
             carte.Detail.Add(carte.AchatAuSeuil.Racine);
             carte.AchatAuSeuil.PoserLaRaisonDans(carte.Detail);
+            carte.AchatDix = new BoutonDAchat("bouton-compact bouton-lot", E.MONTER_X10, () =>
+            {
+                if (dernier == null || NiveauDe(dernier, espece.Id) == 0 || surLotDe == null) return;
+                var avant = dernier;
+                surLotDe(espece.Id, CRANS_DU_LOT_DE_DIX);
+                Confirmer(carte, avant, dernier);
+            });
+            carte.AchatDix.Racine.name = "lot-dix-" + espece.Id;
+            carte.Detail.Add(carte.AchatDix.Racine);
+            carte.AchatDix.PoserLaRaisonDans(carte.Detail);
+            // Max ne bloque que faute d'un seul niveau : la raison est celle du bouton d'un cran.
+            carte.AchatMax = new BoutonDAchat("bouton-compact bouton-lot", E.MONTER_MAX, () =>
+            {
+                if (dernier == null || NiveauDe(dernier, espece.Id) == 0 || surMaximum == null) return;
+                var avant = dernier;
+                surMaximum(espece.Id);
+                Confirmer(carte, avant, dernier);
+            }) { TaireLeManque = true };
+            carte.AchatMax.Racine.name = "lot-max-" + espece.Id;
+            carte.Detail.Add(carte.AchatMax.Racine);
+            carte.AchatMax.PoserLaRaisonDans(carte.Detail);
             infos.Add(carte.Detail);
 
             carte.Indice = Elements.Texte("doux xs");

@@ -556,6 +556,41 @@ namespace IdlePond.Noyau
         }
 
         /// <summary>
+        /// Ticket #57 : monter une espèce d'exactement `crans` niveaux, ou de rien — pas d'achat
+        /// partiel. `Ameliorer`, répété, atomique : le même réducteur, le même prix, le même compteur.
+        /// L'état revient inchangé si un des crans n'est pas payable.
+        /// </summary>
+        public static EtatJeu AmeliorerDe(EtatJeu etat, string especeId, int crans)
+        {
+            if (crans <= 0 || !etat.Cycle.Especes.TryGetValue(especeId ?? "", out var avant) || !avant.Debloquee) return etat;
+            var courant = etat;
+            for (var i = 0; i < crans; i += 1)
+            {
+                var suivant = Ameliorer(courant, especeId);
+                if (ReferenceEquals(suivant, courant)) return etat;
+                courant = suivant;
+            }
+            return courant;
+        }
+
+        /// <summary>
+        /// Ticket #57 : « Max » — monter une espèce d'autant de niveaux que le mana en paie
+        /// (`Ameliorer`, répété). Rien de payable : l'état revient inchangé.
+        /// </summary>
+        public static EtatJeu AmeliorerAuMaximum(EtatJeu etat, string especeId)
+        {
+            if (!etat.Cycle.Especes.TryGetValue(especeId ?? "", out var avant) || !avant.Debloquee) return etat;
+            var courant = etat;
+            for (var i = 0; i < Economie.GARDE_DU_LOT_MAXIMAL; i += 1)
+            {
+                var suivant = Ameliorer(courant, especeId);
+                if (ReferenceEquals(suivant, courant)) break;
+                courant = suivant;
+            }
+            return courant;
+        }
+
+        /// <summary>
         /// Dépenser le Souffle d'un geste : le rang le moins cher d'abord, tant qu'un rang
         /// est payable. C'est `AcheterUneAmelioration`, répété — l'amélioration de séjour
         /// comprise, jusqu'à son dernier rang. Rien de payable : l'état revient inchangé.

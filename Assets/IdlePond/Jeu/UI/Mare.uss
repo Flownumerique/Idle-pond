@@ -1963,6 +1963,11 @@
     margin-top: 8px;
 }
 
+/* Ticket #57 : x10 et Max, sous « jusqu au prochain bonus ». */
+.bouton-lot {
+    margin-top: 6px;
+}
+
 /* Le bilan d absence (ticket #24) : une ligne par chose qui a eu lieu ; le gain sous la duree ;
    le detail replie sous un lien ; Reprendre, un vrai bouton, en bas de la carte. */
 
