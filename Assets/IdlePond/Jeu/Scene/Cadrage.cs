@@ -26,6 +26,20 @@ namespace IdlePond.Jeu.Scene
     /// </summary>
     public static class Cadrage
     {
+        /// Le cadrage voisin quand la molette tourne (alternative à la souris, #29) : vers le haut,
+        /// on se rapproche (ensemble, lieu, héros) ; vers le bas, on recule (héros, lieu, ensemble,
+        /// ce dernier dès deux profondeurs). Sans mouvement, rien ne change.
+        public static ModeDeCadrage ApresLaMolette(ModeDeCadrage mode, float deltaY, bool ensemblePossible)
+        {
+            if (deltaY < 0f) return mode == ModeDeCadrage.Ensemble ? ModeDeCadrage.Lieu : ModeDeCadrage.Heros;
+            if (deltaY > 0f)
+            {
+                if (mode == ModeDeCadrage.Heros) return ModeDeCadrage.Lieu;
+                return ensemblePossible ? ModeDeCadrage.Ensemble : ModeDeCadrage.Lieu;
+            }
+            return mode;
+        }
+
         /// k est ENTIER : tous les pixels du dessin ont la même taille à l'écran. La texture
         /// tient dans le cadre ; le reste (moins de k pixels) prend le fond de #scene.
         public static DimensionsDuRendu Dimensions(int largeurPx, int hauteurPx)
