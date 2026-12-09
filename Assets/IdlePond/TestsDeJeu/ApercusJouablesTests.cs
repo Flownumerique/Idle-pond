@@ -11,8 +11,8 @@ using UnityEngine.UIElements;
 namespace IdlePond.TestsDeJeu
 {
     /// <summary>
-    /// Les aperçus et les confirmations à l'écran (tickets #19 et #25, 2026-12-07) : ce que la
-    /// descente ferait, sous « Creuser plus bas » ; l'achat confirmé dans la carte de l'espèce ;
+    /// Les aperçus et les confirmations à l'écran (tickets #19 et #25, 2026-12-07) : « Creuser
+    /// plus bas » épuré (ticket #71, son seul prix) ; l'achat confirmé dans la carte de l'espèce ;
     /// une annonce de chapitre qui mène à la Bibliothèque ; et les annonces qui attendent qu'un
     /// tiroir se referme.
     /// </summary>
@@ -61,23 +61,44 @@ namespace IdlePond.TestsDeJeu
             return true;
         }
 
-        [UnityTest]
-        public IEnumerator Creuser_dit_ou_l_on_va_et_le_debit_d_apres()
+        static Label RaisonDeCreuser(VisualElement arbre) => arbre.Q("creuser").Q<Label>(className: "raison-d-achat");
+
+        [UnityTest, Description("ticket #71 : autour de Creuser, le bouton et son prix ; ni aperçu, ni autre achat, ni lien de réduction")]
+        public IEnumerator Creuser_ne_dit_que_son_prix()
         {
-            var apercu = Apercus.DeLaDescente(partie.Etat);
-            var texte = arbre.Q<Label>("creuser-apercu").text;
-            Assert.That(texte, Does.Contain(Format.Profondeur(apercu.Apres)));
-            Assert.That(texte, Does.Contain(Format.Debits(apercu)));
-            Assert.That(Visible(arbre.Q("creuser-autre-achat")), Is.True, "l'autre achat se lit aussi");
+            var creuser = arbre.Q("creuser");
+            Assert.That(creuser.Q("creuser-apercus"), Is.Null);
+            Assert.That(creuser.Q("creuser-autre-achat"), Is.Null);
+            Assert.That(creuser.Q("creuser-moins-cher"), Is.Null, "le lien vit dans Explorer");
+            var prix = Economie.CoutDeDescente(partie.Etat, partie.Etat.Cycle.PaliersOuverts);
+            Assert.That(arbre.Q(className: "bouton-creuser").Q<Label>(className: "bouton-cout").text, Is.EqualTo(Format.Cout(prix)));
             yield break;
         }
 
-        [UnityTest]
-        public IEnumerator L_autre_achat_ouvre_Especes()
+        [UnityTest, Description("ticket #71 : sous le prix, Creuser s'éteint sans écrire ce qui manque ni l'attente ; au-dessus, il creuse et débite son prix")]
+        public IEnumerator Creuser_s_eteint_sans_texte_puis_creuse_au_prix_affiche()
         {
-            yield return Doigt.Toucher(arbre.Q("creuser-autre-achat"));
+            var palier = partie.Etat.Cycle.PaliersOuverts;
+            var prix = Economie.CoutDeDescente(partie.Etat, palier);
+            partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { ManaCourant = prix.Mul(new IdlePond.Noyau.Decimal(0.5)) } });
             yield return null;
-            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
+            yield return null;
+            var bouton = arbre.Q(className: "bouton-creuser");
+            Assert.That(bouton.ClassListContains("inactif"), Is.True, "éteint, faute de mana");
+            var raison = RaisonDeCreuser(arbre);
+            Assert.That(raison == null || !Visible(raison), Is.True, "ni le manque ni l'attente sous le bouton");
+
+            var solde = prix.Mul(new IdlePond.Noyau.Decimal(2));
+            partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { ManaCourant = solde } });
+            yield return null;
+            yield return null;
+            Assert.That(bouton.ClassListContains("inactif"), Is.False, "allumé dès que le prix est réuni");
+            yield return Doigt.Toucher(bouton);
+            yield return null;
+            Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(palier + 1), "la descente a eu lieu");
+            // Le mana a pu gagner un peu entre deux images (débit, toucher) : le prix est parti.
+            var debite = solde.Sub(partie.Etat.Cycle.ManaCourant);
+            Assert.That(debite.Gte(prix.Mul(0.9)) && debite.Lte(prix), Is.True, "le prix affiché est débité");
         }
 
         [UnityTest]

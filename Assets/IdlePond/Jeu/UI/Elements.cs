@@ -127,13 +127,18 @@ namespace IdlePond.Jeu.UI
             Progresser(d.Payable ? d.Prix : d.Prix.Sub(d.Manque), d.Prix);
             if (d.Cause == CauseDeBlocage.Maximum || d.Cause == CauseDeBlocage.Condition) Elements.RegleLaLargeur(remplissage, d.Part);
             Regler(d.Payable);
-            var raison = Format.RaisonDeBlocage(d);
+            var manque = d.Cause == CauseDeBlocage.ManqueDeMana || d.Cause == CauseDeBlocage.ProductionNulle;
+            var raison = TaireLeManque && manque ? null : Format.RaisonDeBlocage(d);
             if (raison != null && Raison.parent == null && Racine.parent != null)
                 Racine.parent.Insert(Racine.parent.IndexOf(Racine) + 1, Raison);
             Elements.Montrer(Raison, raison != null);
             if (raison != null) Elements.Poser(Raison, raison);
             Elements.Marquer(Raison, "raison-bloquante", d.Cause == CauseDeBlocage.Contenance || d.Cause == CauseDeBlocage.ProductionNulle);
         }
+
+        /// Ticket #71 : ne pas écrire le mana qui manque ni l'attente sous le bouton (Creuser,
+        /// sur la mare) ; l'état éteint et le remplissage suffisent. Les impasses se disent.
+        public bool TaireLeManque { get; set; }
 
         /// Dans une rangée (bouton à droite), la cause va sous les infos, pas à côté du bouton.
         public void PoserLaRaisonDans(VisualElement conteneur) => conteneur.Add(Raison);

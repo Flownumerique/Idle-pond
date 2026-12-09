@@ -72,6 +72,7 @@ namespace IdlePond.Jeu.UI
         AmeliorationsDeRenaissance ameliorations;
         Debloquer debloquer;
         LienDeReduction ameliorerMoinsCher;
+        LienDeReduction creuserMoinsCher;
         Annonces annonces;
         Accueil accueil;
         Pause pause;
@@ -202,8 +203,7 @@ namespace IdlePond.Jeu.UI
             // La roue ouvre la pause (2026-12-01) ; les réglages sont un geste de la pause.
             barre = new Barre(racine.Q<VisualElement>("barre"), BasculerLaPause);
             lieu = new Lieu(racine.Q<VisualElement>("lieu"), SceneDessinee);
-            creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser(),
-                () => dock?.Choisir(Tiroir.Especes), surReductions: () => OuvrirLesReductions(VueDeDebloquer.Creuser));
+            creusement = new Creusement(racine.Q<VisualElement>("creuser"), () => p.Creuser());
             // Ticket #32 : en tête des espèces, ce qui rend Améliorer moins cher (Geste sûr).
             ameliorerMoinsCher = new LienDeReduction("ameliorer-moins-cher", E.POUR_AMELIORER, Reductions.PourAmeliorer,
                 () => OuvrirLesReductions(VueDeDebloquer.Ameliorer));
@@ -226,6 +226,10 @@ namespace IdlePond.Jeu.UI
             versLaCarte.Add(Elements.Texte("base titre", E.EXPLORER_LA_CARTE));
             versLaCarte.AddManipulator(new Clickable(OuvrirLaCarte));
             racine.Q<VisualElement>("tiroir-debloquer")?.Insert(0, versLaCarte);
+            // Ticket #71 : « Creuser moins cher » quitte la mare pour les améliorations d'Explorer.
+            creuserMoinsCher = new LienDeReduction("creuser-moins-cher", E.POUR_CREUSER, Reductions.PourCreuser,
+                () => OuvrirLesReductions(VueDeDebloquer.Creuser));
+            racine.Q<VisualElement>("tiroir-debloquer")?.Insert(1, creuserMoinsCher.Racine);
 
             // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
             voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
@@ -360,7 +364,7 @@ namespace IdlePond.Jeu.UI
                 barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
-                ameliorerMoinsCher.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
+                ameliorerMoinsCher.Rafraichir, creuserMoinsCher.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
             };
             AppliquerLeTiroir();
         }
