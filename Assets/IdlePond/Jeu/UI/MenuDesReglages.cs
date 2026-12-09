@@ -299,6 +299,11 @@ namespace IdlePond.Jeu.UI
             var aPropos = Ligne(page, E.A_PROPOS, null);
             var identite = IdentiteDuBuild.DuJeu();
             aPropos.Add(Elements.Texte("chiffre doux sm reglages-detail", Format.Identite(identite), "a-propos-version"));
+            // Revue #66 §10 : le format reconnu et celui choisi, le même qu'à Affichage.
+            var format = Elements.Texte("doux sm reglages-detail", "", "a-propos-format");
+            aPropos.Add(format);
+            rafraichisseurs.Add(r => Elements.Poser(format, Format.Remplir(E.A_PROPOS_FORMAT,
+                NomDu(formatReconnu()), r.Affichage == FormatDAffichage.Auto ? E.FORMAT_AUTO : NomDu(r.Affichage))));
             // #48 : le SHA complet, dans un champ où il se sélectionne (le presse-papiers n'est pas sûr partout).
             if (identite.Connue)
             {

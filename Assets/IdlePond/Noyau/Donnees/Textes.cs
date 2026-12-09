@@ -1120,6 +1120,8 @@ namespace IdlePond.Noyau.Donnees
             /// #50 : le presse-papiers n'a pas confirmé — le code est là, à sélectionner.
             public const string CODE_A_SELECTIONNER = "Le code est ci-dessous : sélectionne-le pour le copier.";
             /// #48 : le commit complet, sélectionnable, pour un signalement.
+            /// Revue #66 : le format reconnu de l'écran, et celui qui est choisi.
+            public const string A_PROPOS_FORMAT = "Écran reconnu : {0} · choisi : {1}";
             public const string A_PROPOS_COMMIT = "Commit complet";
             public const string REPRENDRE_UN_CODE = "Reprendre une partie";
             public const string REPRENDRE_DETAIL = "Colle un code ici. Il remplace ta partie ; une copie de celle-ci est gardée à côté de la sauvegarde.";
