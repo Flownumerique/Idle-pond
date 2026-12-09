@@ -828,6 +828,11 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUFFLE_APRES_LE_RETOUR = "Réserve {0} → {1} après le retour";
             public const string GAIN_NUL = "Rien encore : le débit de cette vie est resté trop faible pour laisser du Souffle. Tu peux rentrer quand même.";
             public const string RENTRER = "Rentrer";
+            /// Bilan immédiat du retour (revue Renaissance) : ce que le noyau a réellement compté.
+            public const string BILAN_TITRE = "Tu es revenu de l’œuf";
+            public const string BILAN_SOUFFLE = "Souffle gagné : {0} (réserve {1})";
+            public const string BILAN_RELIQUES = "Reliques gardées : {0}";
+            public const string BILAN_FERMER = "Fermer";
             public const string RESTER = "Rester";
 
             /* — Les succès ———————————————————————————————————————————————————————— */
