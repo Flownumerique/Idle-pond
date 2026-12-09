@@ -51,6 +51,36 @@
     --haut-de-barre: 20px;
 }
 
+/* Ticket #51 : au doigt (téléphone, tablette), la cible reste d'au moins 44 pt en paysage
+   comme en portrait. Le petit côté du panneau y est la hauteur, donc le point CSS y vaut
+   autant d'unités qu'en portrait : 136 px laisse une marge sur 44 pt. Au PC (souris),
+   la disposition dense du paysage reste. Le dock, la roue, les boutons du volet et les pas
+   des curseurs suivent : on grandit la zone, pas les pictogrammes. */
+.paysage.telephone,
+.paysage.tablette {
+    --h-bouton: 136px;
+    --h-dock: 136px;
+    --h-cible: 136px;
+}
+
+.paysage.telephone .barre-reglages,
+.paysage.tablette .barre-reglages {
+    width: var(--h-cible);
+    height: var(--h-cible);
+}
+
+.paysage.telephone .volet-bouton,
+.paysage.tablette .volet-bouton {
+    width: var(--h-cible);
+    height: var(--h-cible);
+}
+
+.paysage.telephone .pas-bouton,
+.paysage.tablette .pas-bouton {
+    width: var(--h-cible);
+    height: var(--h-cible);
+}
+
 /* ─── Le texte ──────────────────────────────────────────────────────────────────── */
 
 .texte {
@@ -3122,4 +3152,48 @@
 /* — PC : épinglé, le volet se marque d un liseré — */
 .pc.volet-epingle .tiroir {
     border-left-color: var(--couleur-mana);
+}
+
+/* Ticket #20 : les points de marque du portrait, un anneau clair et discret, plein quand choisi. */
+.portrait-point {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.75);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.portrait-point.choisi {
+    background-color: rgba(242, 199, 110, 0.55);
+    border-color: rgb(242, 199, 110);
+}
+
+/* La liste des marques, alternative aux points, et la fiche de la marque choisie. */
+.marque-ligne {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    margin-top: 4px;
+    border-radius: 12px;
+    background-color: var(--couleur-surface);
+}
+
+.marque-ligne.choisi {
+    border-width: 2px;
+    border-color: rgb(242, 199, 110);
+}
+
+.marque-fiche {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background-color: var(--couleur-surface);
+}
+
+.marques-note {
+    margin-top: 6px;
 }

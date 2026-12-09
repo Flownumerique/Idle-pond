@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IdlePond.Noyau;
 using UnityEngine;
 using UnityEngine.UIElements;
+using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
 {
@@ -54,19 +56,47 @@ namespace IdlePond.Jeu.UI
         readonly Func<bool> mouvementReduit;
         readonly List<(VisualElement Element, int X, int Y, int L, int H)> calques = new List<(VisualElement, int, int, int, int)>();
         readonly List<VisualElement> etoiles = new List<VisualElement>();
+        readonly List<(VisualElement Element, LectureDesMarques.Marque Marque, int Rang)> points =
+            new List<(VisualElement, LectureDesMarques.Marque, int)>();
+        readonly Action<string> surMarque;
+        string marqueChoisie;
         float secondes;
         VisualElement corps;
         VisualElement voile;
         string pose;
         int stade;
+        int marge;
         Scene.Cadre cadre;
         int image;
 
         /// Le portrait est-il dessiné ? Sans catalogue (un test d'interface seul), non.
         public bool Dessine { get; private set; }
 
-        public PortraitDuHeros(VisualElement racine, Func<Scene.CatalogueDArt> catalogue, Func<bool> mouvementReduit)
+        /// Le côté (en pixels d'écran) d'un point de marque : assez grand pour un doigt, discret
+        /// par son dessin (un anneau clair, pas un bouton plein).
+        public const float COTE_DE_POINT = 28f;
+
+        /// Les points de marque, un par marque acquise, dans l'ordre des lieux : rien pour une
+        /// marque pas encore gagnée. Ils n'existent que lorsque le portrait est dessiné.
+        public IReadOnlyList<VisualElement> Points => points.Select(p => p.Element).ToList();
+
+        /// Où tombe, en pixels de la toile, le centre du point d'une marque : le pixel d'ancrage
+        /// du corps du stade (origine en bas à gauche dans le sprite, en haut à gauche dans la
+        /// toile), décalé de la marge d'éveil. Les marques qui partagent un ancrage s'écartent
+        /// d'un `rang` de points vers l'avant, pour ne pas se recouvrir.
+        public static (float X, float Y) CentreDePoint(int stade, int decalage, Scene.AncrageId ancrage, int rang, float echelle)
         {
+            var c = Scene.Gabarits.CadreDuCorps(stade);
+            var a = Scene.Gabarits.Ancrage(stade, ancrage);
+            var x = (decalage + a.X + 0.5f) * echelle + rang * (COTE_DE_POINT + 2f);
+            var y = (decalage + c.Hauteur - a.Y - 0.5f) * echelle;
+            return (x, y);
+        }
+
+        public PortraitDuHeros(VisualElement racine, Func<Scene.CatalogueDArt> catalogue, Func<bool> mouvementReduit,
+            Action<string> surMarque = null)
+        {
+            this.surMarque = surMarque;
             this.racine = racine;
             this.catalogue = catalogue;
             this.mouvementReduit = mouvementReduit;
@@ -93,10 +123,12 @@ namespace IdlePond.Jeu.UI
             toile.Clear();
             calques.Clear();
             etoiles.Clear();
+            points.Clear();
             corps = voile = null;
             if (!Dessine) return false;
 
             stade = s;
+            marge = Disposition(s, eveil).Decalage;
             var (toileDuStade, m) = Disposition(s, eveil);
             cadre = toileDuStade;
             var c = Scene.Gabarits.CadreDuCorps(s);
@@ -113,8 +145,35 @@ namespace IdlePond.Jeu.UI
                 if (marque != null) Ajouter("portrait-marque-" + assise, marque, m, m, c.Largeur, c.Hauteur);
             }
             if (eveil >= 1 && ev?.Runes != null) Ajouter("portrait-runes", ev.Runes, m, m, c.Largeur, c.Hauteur);
+            PoserLesPoints(couches);
             Disposer();
             return true;
+        }
+
+        /// Un point discret par marque acquise, au-dessus de tous les calques.
+        void PoserLesPoints(IReadOnlyList<string> acquises)
+        {
+            var marques = LectureDesMarques.Acquises(acquises);
+            var rangs = LectureDesMarques.RangsSurLAncrage(marques);
+            for (var i = 0; i < marques.Count; i++)
+            {
+                var marque = marques[i];
+                var point = Elements.Conteneur("portrait-point", "portrait-point-" + marque.Id);
+                point.focusable = true;
+                point.tooltip = Format.Remplir(E.MARQUES_POINT, marque.Libelle);
+                var id = marque.Id;
+                point.AddManipulator(new Clickable(() => surMarque?.Invoke(id)));
+                toile.Add(point);
+                points.Add((point, marque, rangs[i]));
+            }
+            Choisir(marqueChoisie);
+        }
+
+        /// Met en valeur le point de la marque choisie (null : aucun).
+        public void Choisir(string id)
+        {
+            marqueChoisie = id;
+            foreach (var (element, marque, _) in points) Elements.Marquer(element, "choisi", marque.Id == id);
         }
 
         VisualElement Ajouter(string nom, Sprite sprite, int x, int y, int largeur = -1, int hauteur = -1)
@@ -154,6 +213,15 @@ namespace IdlePond.Jeu.UI
                 element.style.height = h * k;
             }
             PlacerLesEtoiles(k);
+            var decalage = marge;
+            foreach (var (element, marque, rang) in points)
+            {
+                var (cx, cy) = CentreDePoint(stade, decalage, marque.Ancrage, rang, k);
+                element.style.width = COTE_DE_POINT;
+                element.style.height = COTE_DE_POINT;
+                element.style.left = cx - COTE_DE_POINT / 2f;
+                element.style.top = cy - COTE_DE_POINT / 2f;
+            }
         }
 
         /// Les étoiles tournent sur l'anneau ; en mouvement réduit, elles restent à leur départ.
