@@ -97,6 +97,18 @@ C'est la seule vraie décision du jeu : **partir maintenant pour la profondeur, 
 
 **Tout se repaie au prix d'origine.** `f` = 1. `[P5]` fermé : il n'y a pas de tarif réduit à la redescente, comme dans n'importe quel idle.
 
+> **Amendé le 2026-12-09 — le refuge, exception volontaire (#73, décisions D1–D14 de l'auteur).**
+> Une fois le refuge réalisé (payé une seule fois en mana, jamais débité de nouveau), la renaissance
+> ne remet plus les paliers creusés à zéro mais au **point de réveil** : les six paliers de la Noue,
+> où se trouve le refuge, restent ouverts, et le héros s'y réveille quelle qu'ait été la profondeur
+> de la vie qui s'achève. Tout ce qui est plus bas se referme comme avant. **Rien d'autre ne change
+> dans ce tableau** : mana, espèces, niveaux d'espèce et bonus de lieu sont remis à zéro, y compris
+> sous le refuge ; densité, contenance, Souffle et technique se calculent comme sans refuge. Sans
+> refuge réalisé, la renaissance est exactement celle d'avant (parité). L'état gagne des clés
+> permanentes **optionnelles**, sans nouvelle version de sauvegarde (§8.3 : aucun champ existant ne
+> change de sens). Le détail, les tests et la mesure du prix :
+> `docs/superpowers/specs/2026-12-09-premier-refuge-permanent-design.md`.
+
 ## 3.2 Les deux gains
 
 **La contenance** monte en fonction de ce qui a été atteint pendant la vie. C'est ce qui autorise à descendre plus bas au cycle suivant.
