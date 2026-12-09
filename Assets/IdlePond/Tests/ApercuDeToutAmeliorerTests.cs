@@ -31,11 +31,23 @@ namespace IdlePond.Tests
             Assert.That(lecture.Vide, Is.False);
             Assert.That(S(lecture.Restant), Is.EqualTo(S(apres.Permanent.Souffle)));
             Assert.That(S(lecture.Depense), Is.EqualTo(S(etat.Permanent.Souffle.Sub(apres.Permanent.Souffle))));
-            foreach (var entree in lecture.Entrees)
+            foreach (var entree in lecture.Entrees.Where(e => !e.Anonyme))
                 Assert.That(entree.Apres, Is.EqualTo(Economie.RangDAmelioration(apres, entree.Amelioration.Id)), entree.Amelioration.Id);
             var achetees = IdlePond.Noyau.Donnees.AmeliorationsDeRenaissance.Toutes
                 .Count(a => Economie.RangDAmelioration(apres, a.Id) > Economie.RangDAmelioration(etat, a.Id));
-            Assert.That(lecture.Entrees.Count, Is.EqualTo(achetees), "ni oubli ni doublon");
+            Assert.That(lecture.Signature.Split('|')[0].Split(';').Length, Is.EqualTo(achetees), "ni oubli ni doublon");
+        }
+
+        [Test]
+        public void Les_couts_des_lignes_font_la_depense()
+        {
+            var etat = AvecSouffle(1e12);
+            var lecture = ApercuDeToutAmeliorer.Lire(etat);
+            var somme = Decimal.Zero;
+            foreach (var entree in lecture.Entrees) somme = somme.Add(entree.Cout);
+            Assert.That(Format.Cout(somme), Is.EqualTo(Format.Cout(lecture.Depense)));
+            foreach (var entree in lecture.Entrees.Where(e => !e.Anonyme))
+                Assert.That(entree.Cout.Gt(0), entree.Nom);
         }
 
         [Test]
@@ -58,16 +70,32 @@ namespace IdlePond.Tests
         }
 
         [Test]
-        public void Une_tribu_jamais_approchee_n_est_pas_nommee()
+        public void Une_tribu_inconnue_n_est_ni_nommee_ni_comptee()
         {
             var etat = AvecSouffle(1e12);
             var lecture = ApercuDeToutAmeliorer.Lire(etat);
-            var lointaines = lecture.Entrees.Where(e => e.Amelioration.Portee == PorteeDAmelioration.Ciblee
-                && Especes.Toutes.First(s => s.Id == e.Amelioration.Espece).Palier >= etat.Cycle.PaliersOuverts).ToList();
-            Assert.That(lointaines, Is.Not.Empty, "assez de Souffle pour toucher une tribu lointaine");
-            Assert.That(lointaines.All(e => e.Nom == E.APERCU_TOUT_TRIBU_A_VENIR), Is.True);
-            foreach (var entree in lointaines)
-                Assert.That(entree.Nom, Does.Not.Contain(Format.NomDeLEspece(entree.Amelioration.Espece)));
+            var anonymes = lecture.Entrees.Where(e => e.Anonyme).ToList();
+            Assert.That(anonymes, Has.Count.EqualTo(1), "une seule ligne, quel que soit leur nombre");
+            Assert.That(anonymes[0].Nom, Is.EqualTo(E.APERCU_TOUT_TRIBUS_INCONNUES));
+            Assert.That(anonymes[0].Effet, Is.Null);
+            foreach (var entree in lecture.Entrees)
+                foreach (var espece in Especes.Toutes.Where(s => VueDesTribus.De(etat, s) == VueDeTribu.Inconnue))
+                {
+                    Assert.That(entree.Nom, Does.Not.Contain(Format.NomDeLEspece(espece.Id)));
+                    if (entree.Effet != null) Assert.That(entree.Effet, Does.Not.Contain(Format.NomDeLEspece(espece.Id)));
+                }
+        }
+
+        [Test]
+        public void L_effet_sur_la_mare_vient_du_noyau()
+        {
+            var e = AvecSouffle(1e6);
+            var especes = new System.Collections.Generic.Dictionary<string, EtatEspece>(e.Cycle.Especes) { [Especes.Toutes[0].Id] = new EtatEspece(true, 5) };
+            var etat = e with { Cycle = e.Cycle with { Especes = especes } };
+            var lecture = ApercuDeToutAmeliorer.Lire(etat);
+            var apres = Reducteur.AcheterToutesLesAmeliorations(etat);
+            Assert.That(lecture.EffetSurLaMare, Is.EqualTo(Format.Remplir(E.APERCU_TOUT_EFFET_MARE,
+                Format.Production(Economie.ProductionTotaleParSeconde(etat)), Format.Production(Economie.ProductionTotaleParSeconde(apres)))));
         }
 
         [Test]

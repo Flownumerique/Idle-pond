@@ -58,14 +58,17 @@ namespace IdlePond.Tests
         }
 
         [Test]
-        public void Au_maximum_ou_sans_effet_visible_rien_n_est_annonce()
+        public void Au_maximum_rien_n_est_annonce_et_une_lointaine_reste_anonyme()
         {
             var etat = Reducteur.EtatInitial(1);
             var toucher = AmeliorationsDeRenaissance.ParId(AmeliorationsDeRenaissance.TOUCHER_ID);
             Assert.That(Ecran.Effet(AuRang(etat, toucher.Id, Constantes.RANG_MAX_DE_L_AMELIORATION_DU_TOUCHER), toucher), Is.Null);
-            // Une espèce pas encore accueillie : sa ciblée ne change rien qui se voie maintenant.
+            // Revue 2026-12-09 : une espèce pas encore accueillie dit son effet de fond exact,
+            // le multiplicateur du noyau, sans jamais la nommer.
             var lointaine = Especes.Toutes.Last();
-            Assert.That(Ecran.Effet(etat, AmeliorationsDeRenaissance.CibleeDe(lointaine.Id)), Is.Null);
+            var effet = Ecran.Effet(etat, AmeliorationsDeRenaissance.CibleeDe(lointaine.Id));
+            Assert.That(effet, Does.StartWith("×1 »"));
+            Assert.That(effet, Does.Not.Contain(IdlePond.Jeu.UI.Format.NomDeLEspece(lointaine.Id)));
         }
     }
 }

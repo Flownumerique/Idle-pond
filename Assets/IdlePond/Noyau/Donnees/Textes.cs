@@ -928,6 +928,24 @@ namespace IdlePond.Noyau.Donnees
             public const string APERCU_TOUT_CONFIRMER = "Tout améliorer";
             public const string APERCU_TOUT_ANNULER = "Annuler";
             public const string APERCU_TOUT_TRIBU_A_VENIR = "Une tribu pas encore rencontrée";
+            /// Décision auteur du 2026-12-09 : les tribus inconnues en une ligne, sans nombre.
+            public const string APERCU_TOUT_TRIBUS_INCONNUES = "Des tribus pas encore rencontrées";
+            public const string APERCU_TOUT_RANGS_ET_COUT = "{0} → {1} · {2} de Souffle";
+            public const string APERCU_TOUT_EFFET_MARE = "Toute la mare : {0} » {1} / s";
+            /// #58, quatre cartes et un sous-écran des tribus rangé par lieu.
+            public const string AMELIORATIONS_DES_TRIBUS = "Les tribus, une à une";
+            public const string AMELIORATIONS_DES_TRIBUS_DETAIL = "Une amélioration par tribu, rangée par lieu.";
+            public const string VERS_LA_SUITE = "›";
+            public const string RETOUR_AUX_QUATRE = "‹ Les quatre améliorations";
+            public const string PORTEE = "Portée : {0}";
+            public const string PORTEE_UNE_TRIBU = "une tribu";
+            public const string RANG_SEUL = "rang {0}";
+            public const string TRIBU_RALLIEE = "Ralliée dans cette vie : son rang agit.";
+            public const string TRIBU_CONNUE_PAS_RALLIEE = "Connue, pas encore ralliée dans cette vie : son rang l’attend.";
+            public const string TRIBU_APERCUE = "Aperçue, pas encore ralliée : son nom viendra avec elle.";
+            public const string TRIBU_APERCUE_NOM = "Une tribu aperçue {0}";
+            public const string APERCU_MULTIPLICATEUR = "×{0} » ×{1} sur ce qu’elle capte";
+            public const string EFFET_DE_FOND_DE_L_EAU = "Rien ne capte encore : l’effet agira dès qu’une tribu sera ralliée.";
             /* — L'œuf en deux pages (ticket #58) ———————————————————————————————————— */
             public const string PAGE_DE_L_OEUF_RENTRER = "Préparer la renaissance";
             public const string PAGE_DE_L_OEUF_SOUFFLE = "Dépenser le Souffle";

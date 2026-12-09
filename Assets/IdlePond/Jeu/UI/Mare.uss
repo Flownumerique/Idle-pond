@@ -2604,6 +2604,30 @@
     margin-top: 2px;
 }
 
+/* #58, décision du 2026-12-09 : quatre cartes, puis l'entrée vers les tribus par lieu. */
+.portee-d-amelioration {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.etat-de-tribu {
+    margin-top: 2px;
+}
+
+.carte-vers-les-tribus {
+    border-width: 2px;
+    border-color: var(--couleur-souffle-fond);
+}
+
+.retour-aux-quatre {
+    align-self: flex-start;
+    margin-bottom: 8px;
+}
+
+.groupe-de-lieu {
+    margin-bottom: 6px;
+}
+
 /* Ticket #35 : filtres de la liste, lieux repliables. */
 .filtres-especes {
     margin-bottom: 8px;
@@ -2822,7 +2846,11 @@
 }
 
 .apercu-de-tout-ligne {
-    padding: 2px 0;
+    padding: 3px 0;
+}
+
+.apercu-de-tout-effet {
+    margin-top: 6px;
 }
 
 .apercu-de-tout-bilan {
