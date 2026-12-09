@@ -183,9 +183,24 @@ namespace IdlePond.TestsDeJeu
                     scene.Recentrer();
                 }
             }
-            // TODO #74 : la troisième couche (refuge réalisé) se capturera quand
-            // `VueDeScene.RefugeRealiseDans` lira `EtatPermanent.Amenagements`.
-        }
+            // La troisième couche : la même Noue naturelle (la vie vient de recommencer), le refuge réalisé.
+            foreach (var cadre in CADRES)
+            {
+                scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
+                var etat = ScenePixelTests.EtatDeLaNoue(16, false);
+                var amenagements = new System.Collections.Generic.Dictionary<string, IdlePond.Noyau.EntreeDAmenagement>
+                {
+                    [IdlePond.Noyau.Donnees.Amenagements.REFUGE] = new IdlePond.Noyau.EntreeDAmenagement(0, 0),
+                };
+                partie.Remplacer(etat with { Permanent = etat.Permanent with { Amenagements = amenagements } });
+                scene.Choisir(ModeDeCadrage.Lieu);
+                scene.Recentrer();
+                yield return new WaitForSeconds(1.2f);
+                Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-refuge-{cadre.Nom}-lieu.png"));
+                scene.Choisir(ModeDeCadrage.Ensemble);
+                yield return new WaitForSeconds(0.3f);
+                Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-refuge-{cadre.Nom}-ensemble.png"));
+            }
         }
 
         /// La texture, agrandie de k au plus proche voisin : la capture montre ce que voit le

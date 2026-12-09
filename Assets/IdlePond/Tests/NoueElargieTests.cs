@@ -216,7 +216,7 @@ namespace IdlePond.Tests
         [Test, Description("la faune du bras : seulement quand il existe, et dedans")]
         public void La_faune_du_bras_reste_dans_le_bras()
         {
-            Assert.That(NoueElargie.FleursDuBras(new VueDeLaNoue(Herbier: 5), 6), Is.Empty, "pas de bras : pas d'herbier du bras");
+            Assert.That(NoueElargie.FleursDuBras(new VueDeLaNoue(Herbier: 2), 6), Is.Empty, "pas de bras (rangs 2 : Noue naturelle) : pas d'herbier du bras");
             Assert.That(NoueElargie.FleursDuBras(EPANOUIE, 6).Count, Is.EqualTo(4));
             for (var s = 0.0; s < 20; s += 0.7)
             {

@@ -129,11 +129,10 @@ namespace IdlePond.Jeu.Scene
 
         /// <summary>
         /// Le refuge sous les racines est-il réalisé ? Lu dans l'état PERMANENT, jamais dans la vie :
-        /// il survit à la renaissance. TODO #74 : quand `EtatPermanent.Amenagements` sera sur main
-        /// (branche `claude/73-refuge-premiere-tranche`), lire l'entrée `refuge-sous-les-racines` et
-        /// rendre `RealiseAuCycle != null`. D'ici là, jamais réalisé.
+        /// il survit à la renaissance : l'entrée `refuge-sous-les-racines` d'`EtatPermanent.Amenagements`.
         /// </summary>
-        public static bool RefugeRealiseDans(EtatJeu etat) => false;
+        public static bool RefugeRealiseDans(EtatJeu etat) =>
+            IdlePond.Noyau.Refuges.EstRealise(etat, IdlePond.Noyau.Donnees.Amenagements.REFUGE);
 
         static Palier DuPalier(int index) => IdlePond.Noyau.Donnees.Paliers.Tous[index];
 
