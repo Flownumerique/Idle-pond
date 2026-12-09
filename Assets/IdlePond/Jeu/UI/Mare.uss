@@ -3114,3 +3114,47 @@
 .pc.volet-epingle .tiroir {
     border-left-color: var(--couleur-mana);
 }
+
+/* Ticket #20 : les points de marque du portrait, un anneau clair et discret, plein quand choisi. */
+.portrait-point {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.75);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.portrait-point.choisi {
+    background-color: rgba(242, 199, 110, 0.55);
+    border-color: rgb(242, 199, 110);
+}
+
+/* La liste des marques, alternative aux points, et la fiche de la marque choisie. */
+.marque-ligne {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    margin-top: 4px;
+    border-radius: 12px;
+    background-color: var(--couleur-surface);
+}
+
+.marque-ligne.choisi {
+    border-width: 2px;
+    border-color: rgb(242, 199, 110);
+}
+
+.marque-fiche {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background-color: var(--couleur-surface);
+}
+
+.marques-note {
+    margin-top: 6px;
+}

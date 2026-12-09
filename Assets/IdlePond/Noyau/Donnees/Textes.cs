@@ -64,6 +64,24 @@ namespace IdlePond.Noyau.Donnees
             ["saumure"] = "la Saumure",
         };
 
+        /// <summary>
+        /// Les marques du héros nommées dans sa fiche (ticket #20, arbitrage du 2026-12-09).
+        /// Clef : l'identifiant interne de la marque, qui est celui du lieu d'origine et ne change
+        /// pas (il est écrit dans les sauvegardes). La Saumure n'a pas d'entrée : elle n'ajoute
+        /// aucune marque corporelle, la pierre garde son rôle propre.
+        /// `Apparence` dit ce qu'on voit sur le corps, `Magie` d'où vient la transformation. Aucune
+        /// n'a d'effet sur la mare (le noyau ne les lit pas : seule la scène les dessine).
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, (string Libelle, string Corps, string Apparence, string Magie)> MARQUES_DU_HEROS =
+            new Dictionary<string, (string Libelle, string Corps, string Apparence, string Magie)>
+            {
+                ["noue"] = ("Branchies de la Sève", "les branchies", "De fines branchies vertes, de chaque côté de la tête.", "la Sève"),
+                ["gour"] = ("Membranes du Courant", "les nageoires du dos", "Des membranes bleues, tendues entre les rayons.", "le Courant"),
+                ["aven"] = ("Lueur de l’Éclat", "le flanc", "Des points violets qui luisent le long du flanc.", "l’Éclat"),
+                ["fosse"] = ("Écailles du Gel", "le haut du dos", "Des cristaux de givre argentés, alignés sur le dos.", "le Gel"),
+                ["faille"] = ("Cuirasse de la Braise", "le bas du flanc", "Des plaques de croûte fendues de feu ; le corps entier un peu plus chaud.", "la Braise"),
+            };
+
         /// Le même nom après « de » : la préposition se contracte avec l'article, et c'est au
         /// français de le dire, pas à `Format` (« rentre du Gour », « de la Noue »).
         public static readonly IReadOnlyDictionary<string, string> DU_LIEU = new Dictionary<string, string>
@@ -968,6 +986,20 @@ namespace IdlePond.Noyau.Donnees
             public const string APERCU_SEJOUR = "te faire à l’eau : {0} % » {1} % du temps";
             public const string APERCU_RELIQUES = "reliques gardées : {0} » {1}";
             public const string TOUTES = "toutes";
+            /// Les marques du héros (ticket #20) : le portrait à points, la liste, la fiche d'une marque.
+            public const string MARQUES_TITRE = "Ce que ton corps garde des lieux";
+            public const string MARQUES_AUCUNE = "Aucune marque pour l’instant : ton corps n’a encore rien gardé d’un lieu.";
+            public const string MARQUES_AIDE = "Touche un point du portrait, ou un nom de la liste.";
+            public const string MARQUES_CORPS = "Partie du corps : {0}";
+            public const string MARQUES_APPARENCE = "Apparence : {0}";
+            public const string MARQUES_ORIGINE = "Origine : {0}";
+            public const string MARQUES_MAGIE = "Magie : {0}";
+            public const string MARQUES_EFFET = "Effet : {0}";
+            public const string MARQUES_SANS_EFFET = "Sans effet sur la mare : une trace du voyage.";
+            public const string MARQUES_POINT = "Marque : {0}";
+            /// Ce qui n'est pas une marque : la croissance et l'éveil se lisent ailleurs.
+            public const string MARQUES_NOTE_CROISSANCE = "Grandir est autre chose : c’est la forme de ton corps, pas une marque d’un lieu.";
+            public const string MARQUES_NOTE_EVEIL = "L’éveil aussi : il vient de tes renaissances (runes, voile, anneau, étoiles), pas des lieux.";
             /// Le tiroir « Toi » : ce que le héros a appris, et ce qui vient ensuite.
             public const string SAVOIR_TITRE = "Ce que tu sais";
             public const string SAVOIR_RIEN_ENCORE = "Rien encore. Ça vient en faisant.";
@@ -1418,6 +1450,13 @@ namespace IdlePond.Noyau.Donnees
             foreach (var assise in Assises.Toutes)
                 if (NOM_DES_ASSISES.TryGetValue(assise.Id, out var nom))
                     yield return ($"assise {assise.Id}.nom", nom);
+            foreach (var (id, marque) in MARQUES_DU_HEROS)
+            {
+                yield return ($"marque {id}.libelle", marque.Libelle);
+                yield return ($"marque {id}.corps", marque.Corps);
+                yield return ($"marque {id}.apparence", marque.Apparence);
+                yield return ($"marque {id}.magie", marque.Magie);
+            }
             foreach (var assise in Assises.Toutes)
                 if (DU_LIEU.TryGetValue(assise.Id, out var du))
                     yield return ($"assise {assise.Id}.du", du);
