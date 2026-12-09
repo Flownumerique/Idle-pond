@@ -52,7 +52,7 @@ namespace IdlePond.Tests
         public void Un_banc_n_est_nomme_qu_une_fois_accueilli()
         {
             var espece = Paliers.EspeceDuPalier(0);
-            Assume.That(espece, Is.Not.Null);
+            Assert.That(espece, Is.Not.Null);
             Assert.That(LectureDeLaCarte.Lire(Avec(2), null)[0].Accueillie, Is.False);
             Assert.That(LectureDeLaCarte.Lire(Avec(2, espece.Id), null)[0].Accueillie, Is.True);
         }
@@ -82,6 +82,20 @@ namespace IdlePond.Tests
                     if (d.ProchaineMaitrise.HasValue) Assert.That(d.ProchaineMaitrise.Value, Is.GreaterThan(d.Maitrise), lieu);
                 }
             }
+        }
+
+        [Test, Description("ticket #41 : un compte de bancs accueillis par lieu, sans nom, sans creux fermé")]
+        public void Chaque_lieu_compte_ses_bancs_accueillis()
+        {
+            var premier = Paliers.EspeceDuPalier(0);
+            Assert.That(premier, Is.Not.Null);
+            var lieu = Assises.DuPalier(0).Id;
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(2), lieu), Is.EqualTo(0));
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(2, premier.Id), lieu), Is.EqualTo(1));
+            // Un banc accueilli dans un creux pas (ou plus) ouvert ne compte pas.
+            var second = Paliers.EspeceDuPalier(1);
+            Assert.That(second, Is.Not.Null);
+            Assert.That(LectureDeLaCarte.Accueillis(Avec(1, premier.Id, second.Id), lieu), Is.EqualTo(1));
         }
     }
 }

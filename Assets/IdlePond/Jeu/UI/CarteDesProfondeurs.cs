@@ -68,6 +68,21 @@ namespace IdlePond.Jeu.UI
             return new EtatDuLieu(Economie.MaitriseDuLieu(etat, assise), assise.NombreDePaliers, aPrendre, prochaine);
         }
 
+        /// Combien de bancs un lieu atteint accueille déjà, parmi ses creux ouverts (ticket #41 :
+        /// « indiquer les espèces présentes »). Un compte : aucun nom, aucun banc non accueilli.
+        public static int Accueillis(EtatJeu etat, string lieu)
+        {
+            var ouvertes = Math.Min(etat.Cycle.PaliersOuverts, Constantes.NOMBRE_DE_PALIERS);
+            var n = 0;
+            for (var b = 0; b < ouvertes; b++)
+            {
+                if (Assises.DuPalier(b).Id != lieu) continue;
+                var espece = Paliers.EspeceDuPalier(b);
+                if (espece != null && etat.Cycle.Especes.TryGetValue(espece.Id, out var v) && v.Debloquee) n++;
+            }
+            return n;
+        }
+
         /// Reste-t-il de la roche sous le fond ? Elle se dit « ??? », sans nom ni faune.
         public static bool RocheAVenir(EtatJeu etat) => !Economie.ToutEstCreuse(etat);
     }
@@ -81,6 +96,7 @@ namespace IdlePond.Jeu.UI
             public VisualElement Lieu;
             public Label Maitrise;
             public Label Bonus;
+            public Label Accueillis;
             public Label Profondeur;
             public Label Faune;
             public Label Marque;
@@ -154,7 +170,9 @@ namespace IdlePond.Jeu.UI
             r.Lieu = Elements.Conteneur("carte-etat-du-lieu");
             r.Maitrise = Elements.Texte("doux xs carte-maitrise", "", "carte-maitrise-" + index);
             r.Bonus = Elements.Texte("souffle-doux xs carte-bonus", "", "carte-bonus-" + index);
+            r.Accueillis = Elements.Texte("doux xs carte-accueillis", "", "carte-accueillis-" + index);
             r.Lieu.Add(r.Maitrise);
+            r.Lieu.Add(r.Accueillis);
             r.Lieu.Add(r.Bonus);
             if (surBonus != null)
             {
@@ -207,6 +225,9 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(r.EnTete, Format.NomDeLAssiseCapitale(l.Lieu));
                     var lieu = LectureDeLaCarte.DuLieu(etat, l.Lieu);
                     Elements.Poser(r.Maitrise, Format.Remplir(E.CARTE_MAITRISE, lieu.Maitrise, lieu.Creux));
+                    var accueillis = LectureDeLaCarte.Accueillis(etat, l.Lieu);
+                    Elements.Montrer(r.Accueillis, accueillis > 0);
+                    if (accueillis > 0) Elements.Poser(r.Accueillis, accueillis == 1 ? E.CARTE_UNE_TRIBU_ACCUEILLIE : Format.Remplir(E.CARTE_TRIBUS_ACCUEILLIES, accueillis));
                     var bonus = lieu.BonusAPrendre > 1 ? Format.Remplir(E.CARTE_BONUS_A_PRENDRE, lieu.BonusAPrendre)
                         : lieu.BonusAPrendre == 1 ? E.CARTE_UN_BONUS_A_PRENDRE
                         : lieu.ProchaineMaitrise.HasValue ? Format.Remplir(E.CARTE_BONUS_S_OUVRE, lieu.ProchaineMaitrise.Value)
