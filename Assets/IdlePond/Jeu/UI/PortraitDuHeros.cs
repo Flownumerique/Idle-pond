@@ -8,7 +8,7 @@ namespace IdlePond.Jeu.UI
 {
     /// <summary>
     /// Le portrait de la fiche du héros (tickets #20, revue Alevin) : la même apparence que dans
-    /// la mare — le corps du stade, ses marques et son éveil (runes, voile, anneau, aura) — posée
+    /// la mare — le corps du stade, ses marques et son éveil (runes, voile, anneau, étoiles, aura) — posée
     /// sur une seule toile de pixels, pour que chaque calque tombe là où la scène le met. Il nage
     /// (les quatre images de la nage, le voile qui ondule) sauf en mouvement réduit.
     ///
@@ -33,11 +33,27 @@ namespace IdlePond.Jeu.UI
 
         public const long PAS_DE_NAGE_MS = 1000 / 6;
 
+        /// Où se pose l'étoile `i` sur `n` à l'instant `secondes`, en pixels de la toile d'éveil :
+        /// la même ellipse et la même vitesse que dans la mare (`HerosEnPixels.AnimerLEveil`),
+        /// décalées de la marge d'éveil. Toujours au pixel entier, toujours dans la toile.
+        public static (int X, int Y) PositionDEtoile(int stade, int i, int n, float secondes)
+        {
+            var c = Scene.Gabarits.CadreDuCorps(stade);
+            var m = Scene.Gabarits.MARGES_D_EVEIL[stade];
+            var demi = Scene.Gabarits.COTE_D_ETOILE / 2;
+            float cx = c.Largeur / 2f, cy = c.Hauteur / 2f;
+            float rx = c.Largeur / 2f + m - 2, ry = c.Hauteur / 2f + m - 2;
+            var a = secondes * 0.6f + i * Mathf.PI * 2f / Mathf.Max(1, n);
+            return (Mathf.RoundToInt(cx + rx * Mathf.Cos(a)) - demi + m, Mathf.RoundToInt(cy + ry * Mathf.Sin(a)) - demi + m);
+        }
+
         readonly VisualElement racine;
         readonly VisualElement toile;
         readonly Func<Scene.CatalogueDArt> catalogue;
         readonly Func<bool> mouvementReduit;
         readonly List<(VisualElement Element, int X, int Y, int L, int H)> calques = new List<(VisualElement, int, int, int, int)>();
+        readonly List<VisualElement> etoiles = new List<VisualElement>();
+        float secondes;
         VisualElement corps;
         VisualElement voile;
         string pose;
@@ -67,13 +83,15 @@ namespace IdlePond.Jeu.UI
             var s = Scene.Gabarits.StadeDuNiveau(etat.Cycle.NiveauDuHeros);
             var couches = etat.Permanent.Couches ?? Array.Empty<string>();
             var eveil = Scene.Gabarits.EveilDe(etat.Permanent.NombreDeRenaissances);
+            var nombreDEtoiles = Scene.Gabarits.EtoilesDe(etat.Permanent.NombreDeRenaissances);
             var premier = art != null ? art.CorpsDe(s, 0) : null;
-            var clef = premier == null ? "" : s + "|" + eveil + "|" + string.Join(",", couches) + "|" + art.GetInstanceID();
+            var clef = premier == null ? "" : s + "|" + eveil + "|" + nombreDEtoiles + "|" + string.Join(",", couches) + "|" + art.GetInstanceID();
             if (clef == pose) return Dessine;
             pose = clef;
             Dessine = premier != null;
             toile.Clear();
             calques.Clear();
+            etoiles.Clear();
             corps = voile = null;
             if (!Dessine) return false;
 
@@ -82,7 +100,7 @@ namespace IdlePond.Jeu.UI
             cadre = toileDuStade;
             var c = Scene.Gabarits.CadreDuCorps(s);
             var ev = art.EveilDe(s);
-            // Dans l'ordre de rendu de la scène : aura, anneau, rubans, corps, marques, runes.
+            // Dans l'ordre de rendu de la scène : aura, anneau, rubans, corps, marques, runes, étoiles.
             if (eveil >= 4 && ev?.Aura != null) Ajouter("portrait-aura", ev.Aura, 0, 0);
             if (eveil >= 3 && ev?.Anneau != null) Ajouter("portrait-anneau", ev.Anneau, 0, 0);
             if (eveil >= 2 && ev != null && ev.Voile.Length > 0) voile = Ajouter("portrait-voile", ev.Voile[0], 0, 0);
@@ -134,6 +152,21 @@ namespace IdlePond.Jeu.UI
                 element.style.width = l * k;
                 element.style.height = h * k;
             }
+            PlacerLesEtoiles(k);
+        }
+
+        /// Les étoiles tournent sur l'anneau ; en mouvement réduit, elles restent à leur départ.
+        void PlacerLesEtoiles(float k)
+        {
+            var cote = Scene.Gabarits.COTE_D_ETOILE * k;
+            for (var i = 0; i < etoiles.Count; i++)
+            {
+                var (x, y) = PositionDEtoile(stade, i, etoiles.Count, secondes);
+                etoiles[i].style.left = x * k;
+                etoiles[i].style.top = y * k;
+                etoiles[i].style.width = cote;
+                etoiles[i].style.height = cote;
+            }
         }
 
         /// Six images par seconde pour la nage, trois pour le voile — comme dans la mare.
@@ -142,10 +175,21 @@ namespace IdlePond.Jeu.UI
             if (!Dessine || corps == null || racine.panel == null) return;
             if (mouvementReduit != null && mouvementReduit())
             {
-                if (image == 0) return;
+                if (image == 0 && secondes == 0f) return;
                 image = 0;
+                secondes = 0f;
             }
-            else image = (image + 1) % (Scene.Gabarits.IMAGES_DE_NAGE * 2);
+            else
+            {
+                image = (image + 1) % (Scene.Gabarits.IMAGES_DE_NAGE * 2);
+                // Un tour complet de l'anneau, puis on repart : la précision ne dérive pas.
+                secondes = (secondes + PAS_DE_NAGE_MS / 1000f) % (Mathf.PI * 2f / 0.6f);
+            }
+            if (etoiles.Count > 0 && cadre != null)
+            {
+                var k = Echelle(racine.contentRect.width, racine.contentRect.height, cadre);
+                if (k > 0) PlacerLesEtoiles(k);
+            }
             var art = catalogue?.Invoke();
             if (art == null) return;
             var sprite = art.CorpsDe(stade, image % Scene.Gabarits.IMAGES_DE_NAGE);

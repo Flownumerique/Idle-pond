@@ -27,6 +27,7 @@ namespace IdlePond.Jeu.UI
         readonly Func<Scene.CatalogueDArt> catalogue;
         readonly Icone icone;
         readonly VisualElement portrait;
+        readonly VisualElement tete;
         readonly PortraitDuHeros dessin;
         readonly Label libelle;
         readonly Label sejour;
@@ -52,8 +53,8 @@ namespace IdlePond.Jeu.UI
             this.racine = racine;
             this.catalogue = catalogue;
 
-            var tete = Elements.Conteneur("fiche-tete");
-            var vignette = Elements.Conteneur("vignette vignette-heros");
+            tete = Elements.Conteneur("fiche-tete");
+            var vignette = Elements.Conteneur("vignette vignette-heros", "vignette-heros");
             icone = new Icone(Icones.TOI);
             vignette.Add(icone);
             portrait = Elements.Conteneur("portrait-du-heros", "portrait-du-heros");
@@ -129,6 +130,9 @@ namespace IdlePond.Jeu.UI
             var dessine = dessin.Poser(etat);
             Elements.Montrer(portrait, dessine);
             Elements.Montrer(icone, !dessine);
+            // Revue #20 : dessiné, le portrait devient le centre de la fiche — grand, en tête,
+            // le nom dessous ; l'icône seule garde la petite vignette.
+            Elements.Marquer(tete, "fiche-tete-grande", dessine);
         }
 
         public void Rafraichir(EtatJeu etat)

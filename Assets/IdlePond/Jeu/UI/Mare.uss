@@ -1059,6 +1059,29 @@
     bottom: 16px;
 }
 
+/* Revue #20 : dessiné, le portrait est le centre de la fiche — sur toute la largeur, le nom
+   dessous. Assez de marge pour l'aura et les étoiles : la toile entière tient dedans. */
+.fiche-tete.fiche-tete-grande {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.fiche-tete.fiche-tete-grande > .vignette-heros {
+    width: auto;
+    height: 300px;
+    margin-right: 0;
+    margin-bottom: 12px;
+}
+
+.pc .fiche-tete.fiche-tete-grande > .vignette-heros {
+    height: 260px;
+}
+
+.fiche-tete.fiche-tete-grande > .fiche-noms {
+    align-items: center;
+    margin-left: 0;
+}
+
 /* Ticket #20 : une toile de pixels, chaque calque à sa place (PortraitDuHeros). */
 .portrait-toile {
     position: absolute;

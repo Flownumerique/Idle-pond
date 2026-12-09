@@ -113,6 +113,10 @@ namespace IdlePond.TestsDeJeu
             var marque = portrait.Q("portrait-marque-noue").layout;
             var corps = portrait.Q("portrait-corps").layout;
             Assert.That(marque.position, Is.EqualTo(corps.position), "la marque tombe sur le corps");
+            // Revue #20 : dessiné, le portrait est le centre de la fiche, plus large que la vignette.
+            var vignette = document.rootVisualElement.Q("vignette-heros");
+            Assert.That(vignette.parent.ClassListContains("fiche-tete-grande"), "le portrait prend la tête de la fiche");
+            Assert.That(vignette.layout.width, Is.GreaterThan(176f), "et toute sa largeur");
 
             // Il redevient petit (une renaissance) : la fiche suit la mare.
             partie.Remplacer(ScenePixelTests.EtatDeLaNoue(1, false));
