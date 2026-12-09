@@ -1,0 +1,56 @@
+# La validation automatique
+
+**Décidé par l'auteur le 2026-12-09 (Q5)** : retrouver une validation automatisée, sans dépense de
+licence Unity. Voie retenue : un **runner GitHub auto-hébergé sur le PC** qui a Unity, plus un
+runner GitHub ordinaire pour ce qui ne demande pas Unity. Une session MCP for Unity reste la voie
+interactive, éditeur ouvert.
+
+Workflow : `.github/workflows/tests.yml`. Rapport : `outils/rapport_ci.py`.
+
+## Ce qui tourne, et quand
+
+| Déclencheur | Gabarit WebGL (runner GitHub) | Unity (runner du PC) |
+|---|---|---|
+| Push sur une branche de travail | oui | **rapide** : compilation + EditMode |
+| Push sur `main` | oui | **complète** : EditMode, PlayMode, captures |
+| Lancement manuel (Actions ▸ Tests ▸ Run workflow) | oui | au choix rapide / complète, **build WebGL** en option |
+
+- Tests rapides après chaque lot : automatiques au push.
+- Suite complète **avant une fusion importante** : lancer le workflow à la main sur la branche.
+- **Avant une publication** : lancement manuel avec « build » coché ; le build et le rapport sont
+  gardés comme artefacts du run (`webgl-<sha>`, `resultats-<sha>`).
+- Chaque run écrit un **rapport rattaché au commit** (résumé du run et `Logs/rapport.md`) : suites,
+  effectifs, échecs, tests ignorés avec leur motif.
+
+## Installer le runner sur le PC (une fois)
+
+1. GitHub ▸ dépôt ▸ Settings ▸ Actions ▸ Runners ▸ **New self-hosted runner** ▸ Windows x64 : suivre
+   les commandes données (télécharger, `config.cmd`). Ajouter les étiquettes **`windows,unity`**.
+   Le dossier de travail doit être **distinct** du clone où vous ouvrez l'éditeur.
+2. Lancer le runner (`run.cmd`), ou l'installer en service. Git Bash et Python doivent être dans
+   le `PATH` du compte qui l'exécute ; Unity est cherché au chemin de `outils/unity.sh` (variable
+   `UNITY` pour un autre chemin).
+3. Settings ▸ Secrets and variables ▸ Actions ▸ **Variables** : créer `RUNNER_UNITY` = `oui`. Tant
+   qu'elle n'existe pas, le travail Unity est sauté (aucun run ne reste en file).
+4. Premier run : Actions ▸ Tests ▸ Run workflow, suite complète. Le premier import de `Library/`
+   est long ; les suivants le réutilisent (`clean: false`).
+
+## Sécurité — le dépôt est public
+
+Un runner auto-hébergé exécute le code du dépôt sur le PC. Pour qu'un inconnu ne puisse pas s'en
+servir :
+
+- le workflow n'a **aucun déclencheur `pull_request`** : une PR venue d'un fork ne l'atteint pas ;
+  seuls un push d'un collaborateur et un lancement manuel le font. Ne pas en ajouter ;
+- Settings ▸ Actions ▸ General : garder « Require approval for all outside collaborators » ;
+- le runner tourne sous un compte Windows sans droits d'administrateur, sans accès à vos fichiers
+  personnels.
+
+## Limites
+
+- **L'éditeur ouvert bloque le runner** : Unity refuse d'ouvrir en batch un projet déjà ouvert.
+  Le runner travaille dans son propre dossier, pas dans votre clone : les deux coexistent.
+- PC éteint : le run attend un runner puis échoue au bout de 24 h. C'est un signal, pas une panne.
+- Les captures demandent une session avec affichage (pas de `-nographics`) : le runner doit
+  tourner dans une session ouverte, pas en service sans bureau, si l'on veut les captures.
+- Rien de cela ne remplace la recette sur appareil réel (`RECETTE-WEBGL.md`).

@@ -90,3 +90,14 @@ contre une implémentation JavaScript de référence) :
 1. La distribution exacte : **uniforme entière 95..125 % proposée** ; ou pondérée vers le haut.
 2. L'avantage moyen accepté : +10 % de B au lieu de +20 % (uniforme).
 3. La règle de tirage du §3 et la migration du §4 — proposées, réversibles tant que rien n'est codé.
+
+## 7. Décision de l'auteur (2026-12-09)
+
+Proposition validée telle quelle : distribution **uniforme entière de 95 à 125 % inclus**
+(moyenne 110 %), tirage déterministe au départ (§3), caché jusqu'au retour, enregistré avec le
+voyage et stable au rechargement, aucun reroll ; probabilités et ordre de tirage des reliques
+inchangés ; voyages partis avant la mise à jour honorés à leur promesse (§4). La baisse du retour
+brut moyen (−8,33 % contre le facteur fixe 1,20) est acceptée comme première cible : les reliques
+restent un intérêt des expéditions. **Avant intégration** : le modèle est consigné dans la spec
+`2026-11-27-expeditions-et-reliques-design.md` ; le déterminisme, la migration et l'impact sur le
+rythme (§5) sont vérifiés par les tests et le simulateur.

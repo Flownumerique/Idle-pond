@@ -562,6 +562,23 @@ Appliqué le 2026-12-09 dans cette même PR :
 | Le verbe « Aménager » nommait au GDD un puits de redescente jamais construit | **Tranché** : le verbe appartient aux aménagements (Codex fait foi) ; le GDD signale le sens ancien. |
 | Le nœud de technique `recrutement-refuge` (« Le refuge est connu ») porte le même mot, sans lien avec l'acte IV | **Résolu le 2026-12-09** : libellé visible renommé « La renommée grandit » ; identifiant, effet et conditions inchangés. |
 
+## 11. Décisions du 2026-12-09 (bis) pour la suite du royaume
+
+Réponses de l'auteur aux questions de la roadmap (voir `QUESTIONS-AUTEUR-2026-12-09.md`). Elles **ne lèvent pas** la règle
+d'engagement : rien de ce qui suit n'est construit avant que ce refuge ait été joué dans une vraie
+partie ; la conception et les prototypes graphiques peuvent avancer.
+
+| Sujet | Décision |
+|---|---|
+| **#75 — découverte de l'abri** | Événement déterministe : le **premier retour réussi d'une expédition éligible des Lamproies vers le Gour**, après les prérequis narratifs et la fondation du refuge. Jamais lié au tirage d'une relique. Les Lamproies proposent par un geste reconnaissable ; la proposition reste ouverte, le joueur choisit quand réaliser, à un emplacement fixe. |
+| **#75 — abri et renaissance** | Aménagement permanent (acquisition et architecture conservées, visible quand son lieu est ouvert), **pas un point de réveil**. Les galeries non stabilisées régressent ; une expédition en cours reste annulée par la renaissance ; le réveil reste au refuge ou à la halte stabilisée la plus profonde. Des voyages qui traversent les vies : seulement si un besoin apparaît. |
+| **#76 — emplacement** | **La Saumure** (Codex, chapitre `la-frontiere`) ; la Faille peut annoncer la transition par des indices environnementaux, sans anticiper. La halte marque un changement important dans la capacité du héros à stabiliser les profondeurs. |
+| **#76 — prix en Souffle** | Jamais un prix fixe arbitraire. Fondé sur le Souffle normalement accessible à ce stade ; références à comparer en scénarios : gain d'une renaissance représentative à cette profondeur, prix des améliorations permanentes accessibles, réserve après les achats habituels. Une fois fixé, le prix est **stable et lisible** et ne monte pas avec l'épargne du joueur. Le Souffle stabilise un territoire découvert et creusé, **jamais** une profondeur inconnue. |
+| **#76 — déclencheur** | Pas d'attente obligatoire de 12 à 24 h pour un jalon du récit. Les longues expéditions ordinaires restent. À étudier : un déclencheur déterministe (par ex. une reconnaissance scénarisée après la découverte de la frontière), dont la durée est justifiée par les mesures. Les autres durées ne bougent pas. |
+| **#78 — prérequis** | (1) le premier refuge fondé ; (2) les Carapaces réellement rencontrées dans le récit de l'acte VIII. Dans n'importe quel ordre ; l'alcôve devient disponible quand les deux sont réunis. Aucun indice sur les Carapaces avant leur révélation. |
+| **#78 — l'écaille** | Objet physique dans l'alcôve, à la silhouette de l'arche du refuge ; sa réalisation ouvre un **chapitre illustré** du Carnet. Ni relique économique, ni sixième rayon, ni inventaire. L'arche est dessinée d'abord (refuge, Noue élargie) ; l'écaille en dérive. |
+| **Égarés** | D'abord ceux qui font vivre le refuge : habitants d'ambiance non producteurs, dont la personnalité se lit dans leurs comportements et leur occupation du lieu. Leurs espèces ou rôles économiques propres (lot 4) restent un chantier distinct. Textes et fiches proposés par l'agent, validés avant intégration. |
+
 ## Hors de cette tranche
 
 L'abri des départs (#75), la halte des eaux salées et toute dépense de Souffle (#76), l'alcôve et

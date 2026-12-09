@@ -1,213 +1,125 @@
-# IdlePond — roadmap des tickets ouverts
+# IdlePond — annexe : l'état des tickets
 
-**Établie le** : 2026-12-09, à partir des 62 tickets ouverts sur GitHub, de `ROADMAP.md`
-(tenue au 2026-12-02), de `UI-UX-V2-ARBITRAGES.md`, de la spec du premier refuge et des études
-du 9 décembre.
-**Objet** : ranger tout ce qui reste à faire en phases ordonnées, dire ce qui est déjà
-partiellement livré et ce qui attend une décision.
-**Complément** : les décisions à prendre sont rassemblées dans
-[`QUESTIONS-AUTEUR-2026-12-09.md`](QUESTIONS-AUTEUR-2026-12-09.md) (identifiants **Q1…**,
-cités ci-dessous).
-`ROADMAP.md` reste le journal détaillé des chantiers ; ce document ordonne les tickets.
+**Tenue au** : 2026-12-09. Annexe opérationnelle de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre
+et les principes. Ce tableau reprend les étiquettes GitHub `état : …` et `priorité : …` posées le
+2026-12-09 et le commentaire « État au 2026-12-09 » de chaque ticket (travail restant, PR, tests).
+Quand une étiquette change sur GitHub, ce tableau suit ; en cas d'écart, **GitHub fait foi**.
 
----
+Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QUESTIONS-AUTEUR-2026-12-09.md`](QUESTIONS-AUTEUR-2026-12-09.md).
 
-## 1. Le constat
-
-| | État |
+| État | Tickets |
 |---|---|
-| Contenu | Complet sur le papier et dans la donnée : 6 lieux, 62 paliers, 21 tribus, 21 chapitres, la fin et le générique. Tribus III à VI, textes, seuils du récit : **provisoires**. |
-| Code écrit hors de l'éditeur | Beaucoup. La vague UI/UX V2 du 8-9 décembre (PR #54 à #129) n'a, selon `UI-UX-V2-ARBITRAGES.md`, **pas été compilée ni jouée dans Unity** dans son ensemble. |
-| Vraie partie | **Aucune** jouée sur téléphone. Le relevé (`journal.jsonl`, `lire_releve.py`) est prêt depuis le 2026-12-02. |
-| Tickets ouverts | 62. Environ 25 sont **partiellement livrés** (le code a avancé, le ticket reste ouvert pour l'art, l'appareil réel ou une validation). Environ 30 sont des **tickets de conception** créés le 9 décembre (#83 à #124), surtout le « royaume ». |
-| `ROADMAP.md` | Arrêtée au 2026-12-02 : ne connaît ni la vague UI/UX V2, ni le refuge, ni la Noue élargie. |
-| CI | Aucune (pas de licence Unity en batch distant). Tout repose sur des courses locales. |
+| à concevoir | 37 |
+| prêt à développer | 8 |
+| en développement | 14 |
+| en attente d'art | 4 |
+| en attente de recette | 11 |
 
-**Le risque principal** : l'écart grandit entre ce qui est écrit et ce qui est vérifié. Chaque
-nouvelle couche (royaume, aménagements, mystères) se pose sur une interface et une économie qui
-n'ont jamais été éprouvées en vraie partie. La règle d'engagement du GDD §12 (« aucune assise
-n'est produite avant que la précédente ait été mesurée ») a déjà été levée trois fois.
+## Phase 0 — Consolider
 
-## 2. Les principes d'ordre
+| # | Ticket | Priorité | État | Reste |
+|---|---|---|---|---|
+| #48 | Identifier le commit et la date du build WebGL déployé | P0 | en attente de recette | Comparer l'écran À propos, `version.json` et le SHA construit après deux publications successives (`PUBLIER.md`). |
+| #49 | Rendre le chargement WebGL résilient et permettre de réessayer | P0 | en attente de recette | Simuler loader inaccessible, coupure réseau et navigateur incompatible sur Safari iOS et Chromium réels. Le test du gabarit passe (`node outils/test_gabarit_webgl.js`, 15 scénarios, 2026-12-09). |
+| #50 | Afficher l’état de sauvegarde et fiabiliser la reprise sur navigateur | P0 | en attente de recette | Fermetures rapides et forcées, verrouillage, changement d'onglet, rechargement sur Safari et Chromium réels ; échec de stockage simulé ; tests PlayMode à faire tourner dans Unity. |
+| #51 | Valider les zones sûres, la lisibilité et l’accessibilité tactile sur mobile | P0 | en attente de recette | Matériel réel (décision Q6) : iPhone Safari, iPad Safari, ordinateur Chromium, Android Chrome dès que disponible ; encoche, barre d'accueil, rotation, dernière ligne de chaque panneau. Largeurs de conception 390 / 360 / 320 px CSS (Q36). |
+| #52 | Mesurer les performances WebGL et l’efficacité du mode économie d’énergie | P0 | prêt à développer | Protocole de mesure (version, appareil, navigateur, état de la mare), FPS, mémoire, bénéfice de l'économie d'énergie, sur appareils réels. Fluidité et lisibilité avant lumières et effets (Q36). |
+| #53 | Organiser la recette WebGL complète et les tests de non-régression après intégration | P0 | en attente de recette | Dérouler `RECETTE-WEBGL.md` sur le build publié, une fois les suites Unity vertes ; compléter l'inventaire des appareils avec l'auteur (Q6). |
+| #130 | Rétablir la validation automatique : runner auto-hébergé sur le PC Unity | P0 | en développement | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #139 | Faisabilité des builds Android et iOS | P2 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 
-1. **Vérifier avant d'empiler.** On consolide et on joue avant d'ouvrir de nouveaux systèmes.
-2. **Une tranche verticale à la fois.** Le royaume avance par le refuge de la Noue (#74), joué
-   et validé, avant l'abri (#75), la halte (#76) et l'alcôve (#78).
-3. **Concevoir n'est pas construire.** Les tickets d'étude P2 restent des documents tant qu'une
-   vraie partie n'a pas montré le besoin.
-4. **Aucune constante, aucune partie de référence** ne bouge sans arbitrage consigné (règle
-   commune à tous les tickets).
+## Phase 1 — Jouer et mesurer
 
----
+| # | Ticket | Priorité | État | Reste |
+|---|---|---|---|---|
+| #21 | Guider les premiers gestes par la mare et la pente | P1 | en attente de recette | Code livré (préambule, onde du premier toucher, guidage). Reste : mesurer sur partie neuve le temps jusqu'à la première descente, actif et peu sollicité (hypothèse : 3 min), puis essai avec des joueurs neufs (Q7). |
+| #104 | Cartographier et équilibrer le rythme des découvertes par assise | P1 | à concevoir | Carte de rythme pilotée sur une assise, avec simulateur et relevés. |
+| #110 | Mesurer la qualité des sessions et la fatigue des renaissances sur de vraies parties | P1 | à concevoir | Protocole de la vraie partie (Q7) : partie principale naturelle sur téléphone, sans accélération ; sauvegardes de test avancées en parallèle ; deux ou trois joueurs extérieurs à terme. |
+| #115 | Évaluer la pertinence des investissements et l'arbitrage rester ou renaître | P1 | à concevoir | Étude « rester ou renaître » ; aucune constante ne bouge sans arbitrage (Q9 à Q11 : attendre les mesures). |
 
-## 3. Les phases
+## Phase 2 — La mare lisible
 
-### Phase 0 — Consolider ce qui est écrit · *bloquant pour tout le reste*
+| # | Ticket | Priorité | État | Reste |
+|---|---|---|---|---|
+| #55 | UI/UX V2 — formaliser le design system, le HUD et les repères de navigation | P0 | en développement | Composants communs (catalogue dans un atelier), HUD, révélation Mare / Explorer / Carnet à tester sur partie neuve, au seuil et sur sauvegarde avancée. |
+| #56 | UI/UX V2 — standardiser les achats, l'attente et les causes de blocage | P0 | en développement | Temps estimé et causes de blocage sur toutes les cartes d'achat ; vérifier abordable / inabordable dans la mare et les panneaux. |
+| #20 | Faire reconnaître l’alevin du joueur dans la mare et sa fiche | P1 | en attente de recette | Portrait et marques livrés. Reste : taille du portrait sur petit mobile, et l'essai « montrer son alevin sans explication » avec un joueur neuf. |
+| #22 | Faire ressentir l’ouverture de la première brasse | P1 | en attente de recette | Séquence livrée, mouvement réduit compris. Reste : validation sur build. |
+| #28 | Permettre de remonter et de revisiter chaque étage découvert | P1 | en développement | Pan horizontal dans les habitats élargis (#30 livré), accès depuis la fiche d'espèce et la carte ; à jouer sur build. |
+| #29 | Dézoomer pour voir la mare entière et retrouver ses espèces | P1 | en développement | Trois cadrages dans la Noue élargie, largeurs acquises visibles ; à jouer sur build. |
+| #31 | Afficher le niveau et le mana par seconde de chaque espèce, avec une action Améliorer | P1 | prêt à développer | Ligne d'espèce (niveau, production, « Améliorer ») et fiche complète de la tribu ; le contenu canonique de la fiche vient des fiches de tribus (Q30). |
+| #34 | Recadrer la mare sur le poisson et l’étage actif en format portrait | P1 | en développement | Vue du lieu majoritaire (~50 % de l'écran) avec la Noue élargie ; 390 × 844, petit téléphone, tablette, rotations. |
+| #41 | Ajouter une carte verticale des profondeurs et des lieux découverts | P1 | en développement | Accès à chaque étage et retour au fond depuis la carte ; fiche de lieu illustrée. |
+| #43 | Centraliser le suivi des expéditions et mettre en scène leur retour | P1 | en attente d'art | Code livré (widget du voyage, retour chiffré). Reste l'animation discrète du retour : voir le ticket d'art lié. |
+| #44 | Mettre en scène la renaissance et l’éclosion de l’alevin | P1 | en attente d'art | Code livré (préparer / dépenser séparés, bilan immédiat). Reste l'animation de l'éclosion (œuf, larve, alevin) : voir le ticket d'art lié. |
+| #59 | UI/UX V2 — harmoniser le game feel visuel et sonore | P1 | prêt à développer | Trois intensités de retour, retours propres à chaque peuple ; sons d'interface discrets (Q28, ticket lié). |
+| #66 | UI/UX V2 — repenser l’accueil, le menu et l’organisation des réglages | P1 | en développement | Accueil avec la vraie mare ; pictogrammes des six catégories (Q25) ; focus clavier visible ; import / export par fichier en P2 (Q24, ticket lié). |
+| #124 | Restaurer le contexte de jeu à la reprise sans interrompre la mare | P1 | à concevoir | Restaurer le contexte de jeu à la reprise ; toute nouvelle persistance exige un arbitrage. |
+| #135 | Disposition PC dédiée en trois colonnes, navigation clavier et focus visible | P1 | prêt à développer | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #39 | Réorganiser la Bibliothèque en encyclopédie et journal du récit | P2 | en développement | Illustrations des chapitres et thème papier (art) ; accès aux vies depuis le Carnet. |
+| #45 | Conserver un historique consultable des vies précédentes | P2 | en attente de recette | « Tes vies » livré, sans nouvelle donnée de sauvegarde (Q13 : on garde « non relevé »). Reste : recette. |
+| #46 | Ajouter un mode contemplation et un affichage minimaliste de la mare | P2 | en attente de recette | Pan dans l'habitat étendu ; essais tablette et rotation. |
+| #57 | UI/UX V2 — approfondir les achats groupés et l'observatoire économique optionnel | P2 | en attente de recette | ×10 et Max livrés ; recette. |
+| #136 | Sons d'interface très discrets | P2 | prêt à développer | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #137 | Import et export de la partie par fichier | P2 | prêt à développer | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #138 | Notifications locales facultatives | P2 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 
-But : que `main` compile, passe ses suites et se joue dans un navigateur, et que les tickets
-reflètent la réalité.
+## Phase 3 — Le premier refuge
 
-| Ticket | Ce qui reste | État |
-|---|---|---|
-| — | Lancer `outils/unity.sh tests EditMode` et `PlayMode`, les captures, `node outils/test_gabarit_webgl.js` ; corriger les régressions. | à faire |
-| #53 | Dérouler la recette `RECETTE-WEBGL.md` sur le build publié (partie neuve, progression, absence, partie avancée). | doc livré (PR #117) |
-| #48 | Vérifier `version.json` et l'affichage À propos après deux publications. | livré, à vérifier |
-| #49 | Recette du chargement résilient sur Safari et Chromium réels. | livré (PR #106), à vérifier |
-| #50 | Tests de fermeture forcée, verrouillage, IndexedDB ; message d'échec de stockage. | partiel (PR #107) |
-| #51 | Encoche iOS, barre d'accueil, rotation, dernière ligne de chaque panneau, sur matériel réel. | partiel (PR #113, #126) |
-| #52 | Protocole de mesure, FPS / mémoire, bénéfice de l'économie d'énergie. Décide aussi du repli 320 px. | à faire |
-| — | Trier les tickets partiellement livrés : clore, ou réduire au reste (Q1). Mettre `ROADMAP.md` à jour (Q2). | à faire |
+| # | Ticket | Priorité | État | Reste |
+|---|---|---|---|---|
+| #30 | Élargir les étages et peupler les extensions dans la continuité du lieu | P1 | en développement | Trois couches et seuils validés (Q34). Reste : recette DA dans Unity (nage à travers l'ancien bord, passage, coutures), geste de glisser, aperçu avant / après. Le Gour ensuite. |
+| #73 | Faire du premier refuge permanent le passage de la mare au royaume | P1 | en développement | Première tranche du code livrée. Reste : #74 et #77 joués et vécus dans une partie (règle d'engagement étendue au royaume, Q3). |
+| #74 | Aménager le refuge sous les racines et y vivre la première renaissance permanente | P1 | en développement | Reste : l'arche dessinée en deux états (avant tout dérivé, Q21), les égarés d'ambiance (Q35, ticket lié), la première éclosion au refuge (avec #44), la recette. |
+| #75 | Aménager l’abri des départs et rendre les expéditions visibles dans la mare | P1 | à concevoir | Décidé (Q15, Q16) : premier retour réussi d'une expédition des Lamproies vers le Gour ; abri permanent, pas un point de réveil. Construction après le refuge vécu (Q3). |
+| #77 | Mettre en scène le premier retour à La Noue après la fondation du refuge | P1 | en développement | Reste : la mise en scène du premier retour, vue sur build, portrait et mouvement réduit. |
+| #114 | Formaliser le catalogue commun des événements, découvertes et prérequis du royaume | P1 | à concevoir | Peut avancer dès maintenant, en document, sans moteur générique d'événements (Q4). |
+| #116 | Structurer la production de contenu en fiches complètes par territoire | P1 | à concevoir | Fiche complète de la Noue d'abord. |
+| #133 | Les égarés du refuge : habitants d'ambiance, fiches et comportements | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #76 | Stabiliser avec du Souffle un relais à la frontière des eaux salées | P2 | à concevoir | Décidé (Q17-Q19) : la Saumure ; prix en Souffle par scénarios, stable ; déclencheur déterministe sans attente de 12 à 24 h. Construction après le refuge vécu. |
+| #78 | Aménager l’alcôve de mémoire des Carapaces et y déposer l’écaille du refuge | P2 | à concevoir | Décidé (Q20, Q21) : refuge fondé + Carapaces rencontrées à l'acte VIII ; l'écaille ouvre un chapitre illustré. Construction après le refuge vécu. |
 
-**Sortie de phase** : suites vertes, recette WebGL écrite avec ses « non testé », tickets à jour.
+## Phase 4 — Arbitrages économiques
 
-### Phase 1 — Jouer et mesurer une vraie partie · *chantier 1 de ROADMAP.md*
+| # | Ticket | Priorité | État | Reste |
+|---|---|---|---|---|
+| #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | prêt à développer | Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
+| #65 | Étudier le rendement variable des expéditions (95–125 %) | P1 | prêt à développer | Modèle décidé (Q8) et consigné dans la spec des expéditions. Reste : l'implémenter, tests de déterminisme et de migration, mesure du rythme au simulateur. |
 
-But : la première donnée réelle. Condition de tout réglage économique et de la levée de la
-règle d'engagement.
+## Phase 5 — Contenu et DA
 
-| Ticket | Ce qui reste |
-|---|---|
-| #110 | Protocole (profils actif, mixte, passif ; sessions de 30 s à 1 h), relevés, classement des causes de fatigue. |
-| #21 | Mesurer le temps jusqu'à la première descente (actif et peu sollicité) ; l'hypothèse des 3 min. |
-| #104 | Carte de rythme des découvertes, pilotée sur une assise, avec les relevés. |
-| #115 | Étude « rester ou renaître » et pertinence des achats, simulateur + relevés. |
+| # | Ticket | Priorité | État | Reste |
+|---|---|---|---|---|
+| #42 | Renforcer la personnalité visuelle des espèces et des bancs | P1 | à concevoir | Après les fiches de tribus (Q30). |
+| #61 | DA — préparer et valider les dix sources Aseprite pour le bestiaire fantasy | P1 | en développement | Grenouille dorée : vérifier dans le rendu réel (animations, contraste) avant import ; droits documentés avant toute publication commerciale (Q33). |
+| #102 | Donner aux reliques une identité narrative et visuelle | P1 | à concevoir | — |
+| #131 | Fiches de validation des tribus III à VI, lieu par lieu (l'Aven d'abord) | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #132 | Reprendre les textes du récit, actes I à III d'abord | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #134 | Les quatre éveils du héros : runes, voile, étincelles et anneau, aura | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #140 | Art : l'animation de l'éclosion (œuf, larve, alevin) | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #141 | Art : l'animation discrète du retour d'expédition | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #89 | Différencier l'identité visuelle, sonore et exploratoire des territoires | P2 | à concevoir | Le Gour après la Noue (Q34). |
+| #109 | Concevoir une identité musicale évolutive et les signatures sensorielles des six magies | P2 | à concevoir | — |
 
-**Sortie de phase** : un relevé jusqu'à la première renaissance, puis sur plusieurs jours ;
-une note qui dit si la durée de 1 à 5 semaines tient (Q7).
+## Phase 6 — Le royaume (études)
 
-### Phase 2 — Finir la mare lisible · *UI/UX V2, P0 et P1*
-
-Peut commencer en parallèle de la phase 1 dès que la phase 0 est sortie. L'essentiel du code
-existe ; il reste les compléments, l'art et l'appareil.
-
-| Priorité | Ticket | Ce qui reste |
-|---|---|---|
-| P0 | #56 | Achats : temps estimé, causes de blocage sur toutes les cartes ; vérifier abordable / inabordable. |
-| P0 | #55 | Design system (composants communs dans un atelier), HUD, révélation Mare / Explorer / Carnet à tester sur partie neuve et avancée. |
-| P1 | #31 | Ligne d'espèce : niveau, production effective, « Améliorer » ; fiche complète de la tribu (contenu canonique, Q30). |
-| P1 | #28 #29 #34 | Pan horizontal et trois cadrages dans les habitats élargis ; dépend de #30. |
-| P1 | #41 | Carte : accès à chaque étage, retour au fond, fiche de lieu illustrée. |
-| P1 | #43 | Animation discrète du retour d'expédition (art). |
-| P1 | #20 #22 | Validation sur build ; taille du portrait sur petit mobile. |
-| P1 | #59 | Trois intensités de feedback ; retours propres à chaque peuple (art). |
-| P1 | #66 | Restes de l'accueil et des réglages (accueil avec la vraie mare, focus clavier). |
-| P1 | #124 | Restaurer le contexte à la reprise, sans empiler de fenêtres. |
-| P2 | #35 #39 #45 #46 #47 #57 | Restes mineurs (vue compacte mémorisée, accès aux vies depuis le Carnet, champs non relevés Q13, pan en contemplation). |
-
-### Phase 3 — Le premier refuge, tranche verticale du royaume
-
-But : la première renaissance « permanente » jouée et validée, avant tout autre aménagement.
-
-| Ordre | Ticket | Ce qui reste | Bloqué par |
-|---|---|---|---|
-| 1 | #30 | Validation DA des trois couches de la Noue élargie ; le geste de glisser ; aperçu avant/après (#32). | Q34 |
-| 2 | #73 #74 | Les deux états dessinés de l'arche, les égarés et leurs gestes, la première éclosion au refuge (avec #44), la mesure du prix (spec §5). | art, phase 1 |
-| 3 | #77 | Le premier retour à la Noue : le banc descend vers le refuge. | #74 |
-| 4 | #116 | Fiche complète de la Noue (première fiche de territoire) et plan de production. | #30 |
-| 5 | #114 | Catalogue commun des événements, découvertes et prérequis ; chaîne pilote. | #74 joué |
-| 6 | #75 | L'abri des départs. | Q15, Q16 |
-| 7 | #76 | La halte des eaux salées, stabilisée au Souffle. | Q17, Q18, Q19 |
-| 8 | #78 | L'alcôve de mémoire des Carapaces (acte VIII). | Q20, Q21 |
-
-### Phase 4 — Les arbitrages économiques
-
-À trancher avec les relevés de la phase 1 en main. Aucun code avant décision consignée.
-
-| Ticket / chantier | Décision |
-|---|---|
-| #65 | Distribution du rendement des expéditions (Q8). |
-| ROADMAP chantier 2 | Les bonus de lieu après la troisième vie (Q9). |
-| ROADMAP chantier 3 | Les ~4 verbes réservés aux succès (Q10) ; « Galeries connues » et « Tout le monde suit » plus tôt (Q11). |
-| #63 | Les quatre associations corporelles de la phase A ; phase B ou non (Q12). |
-| — | Monétisation et avance rapide (Q14). |
-
-### Phase 5 — Contenu définitif et direction artistique
-
-Ce qui remplace le provisoire. Largement parallélisable, dépend surtout de qui produit (Q32).
-
-| Ticket / chantier | Ce qui reste |
-|---|---|
-| — | Valider les tribus III à VI (noms, couleurs, comportements, textes) (Q30). |
-| — | Le héros qui s'éveille : seuils, runes et marques, dessin final (Q31). |
-| #61 | Sources Aseprite : droits, planche de la grenouille dorée, import (Q33). |
-| #42 | Personnalité des espèces et des bancs. |
-| #89 | Identité de chaque territoire (après la Noue). |
-| #44 | Animation de l'éclosion (art). |
-| #102 | Identité des reliques (fiche, illustration). |
-| — | Les égarés (BACKEND lot 4) et leurs textes (Q35) ; le dessin de la pierre ; le son d'offrande. |
-| — | Les vrais sons ; les ambiances des lieux III à VI ; les sons d'interface (Q28). |
-| #109 | Identité musicale et signatures des six magies. |
-| — | Le vrai dessin, fichier par fichier (`docs/da/gabarits.md`). |
-
-### Phase 6 — L'enrichissement du royaume · *conception d'abord*
-
-Tickets d'étude créés le 9 décembre. Livrable attendu : un document et un prototype de
-conception chacun, **pas de code** avant arbitrage. Proposition : n'en ouvrir que les P1, après
-la phase 3 (Q4).
-
-| Priorité | Tickets |
-|---|---|
-| P1 | #83 synergies de savoir · #84 découvertes d'expédition · #86 mystères · #87 transmission entre vies · #98 intentions de vie · #99 automatismes visibles · #100 stades des aménagements · #108 vie collective · #122 observation contextuelle |
-| P2 | #85 phénomènes contemplatifs · #88 faune rare · #90 interactions contemplatives · #91 grands aménagements · #92 monuments · #101 exploits · #103 changements pendant l'absence · #105 après le générique · #123 variantes cosmétiques |
-
-### Hors tickets — la réserve
-
-- Build Android / iOS (modules absents) et cible de publication (Q37).
-- CI : revenir à des tests automatiques distants (Q5).
-- Notifications locales qui ne punissent pas l'absence (BACKEND lot 6) (Q29).
-- Temples, portails, miracles, défiscalisation (GDD, gelés ou non spécifiés).
-- La branche Construction de l'arbre, muette tant que ces systèmes n'existent pas.
-
----
-
-## 4. Calendrier indicatif
-
-Sans date ferme : l'ordre compte plus que la durée.
-
-```
-Phase 0  Consolider        ████
-Phase 1  Vraie partie          ████████████  (jouée sur plusieurs jours)
-Phase 2  Mare lisible          ██████████
-Phase 3  Premier refuge              ████████████
-Phase 4  Arbitrages éco.                 ████  (dès les premiers relevés)
-Phase 5  Contenu & DA          ░░░░░░░░░░░░░░░░░░░░  (en continu, selon Q32)
-Phase 6  Royaume (études)                      ░░░░░░░░
-```
-
-## 5. Index des 62 tickets
-
-| # | Phase | État |
-|---|---|---|
-| 20 | 2 | partiel |
-| 21 | 1 (mesure), 2 | partiel |
-| 22 | 2 | partiel |
-| 28, 29, 34 | 2 | partiel, attend #30 |
-| 30 | 3 | prototype à valider |
-| 31 | 2 | à faire |
-| 35 | 2 | partiel |
-| 39 | 2 | partiel |
-| 41 | 2 | partiel |
-| 42 | 5 | à faire |
-| 43 | 2 | partiel, attend l'art |
-| 44 | 2, 5 | partiel, attend l'art |
-| 45 | 2 | partiel, Q13 |
-| 46 | 2 | partiel |
-| 47 | 2 | partiel |
-| 48, 49, 50 | 0 | livré ou partiel, à vérifier |
-| 51, 52, 53 | 0 | recette |
-| 55, 56 | 2 (P0) | partiel |
-| 57 | 2 | partiel |
-| 59 | 2 | à faire |
-| 61 | 5 | partiel, Q33 |
-| 63 | 4 | étude livrée, Q12 |
-| 65 | 4 | étude livrée, Q8 |
-| 66 | 2 | partiel |
-| 73, 74, 77 | 3 | première tranche du code livrée (PR #128) |
-| 75, 76, 78 | 3 | bloqués par des questions |
-| 83 à 92 | 6 | conception |
-| 98 à 105 | 6 | conception |
-| 104, 110, 115 | 1 | mesure |
-| 108, 109 | 6, 5 | conception |
-| 114, 116 | 3 | conception |
-| 122, 123 | 6 | conception |
-| 124 | 2 | à faire |
+| # | Ticket | Priorité | État | Reste |
+|---|---|---|---|---|
+| #83 | Concevoir les synergies de savoir entre peuples et leurs aménagements | P1 | à concevoir | — |
+| #84 | Diversifier les découvertes des expéditions au-delà du mana et des reliques | P1 | à concevoir | — |
+| #86 | Concevoir des mystères environnementaux à révélation progressive | P1 | à concevoir | — |
+| #87 | Étudier la transmission des connaissances entre les vies du héros | P1 | à concevoir | — |
+| #98 | Proposer des intentions facultatives pour chaque vie de l'alevin | P1 | à concevoir | — |
+| #99 | Rendre visibles dans le royaume les automatismes déjà acquis | P1 | à concevoir | — |
+| #100 | Concevoir les stades successifs des aménagements du royaume | P1 | à concevoir | — |
+| #108 | Mettre en scène la vie collective et la reconnaissance du héros par les peuples | P1 | à concevoir | — |
+| #122 | Concevoir l'observation contextuelle et les manifestations magiques interactives | P1 | à concevoir | — |
+| #85 | Enrichir la mare par des phénomènes naturels et magiques contemplatifs | P2 | à concevoir | — |
+| #88 | Concevoir les découvertes naturalistes rares et variantes de faune | P2 | à concevoir | — |
+| #90 | Ajouter des interactions contemplatives sans récompense économique | P2 | à concevoir | — |
+| #91 | Concevoir les grands aménagements collectifs de plusieurs peuples | P2 | à concevoir | — |
+| #92 | Étendre la mémoire visible du royaume par des monuments liés au parcours | P2 | à concevoir | — |
+| #101 | Enrichir les succès par des exploits facultatifs liés au parcours | P2 | à concevoir | — |
+| #103 | Valoriser les changements réellement survenus pendant l'absence | P2 | à concevoir | — |
+| #105 | Définir l'accomplissement facultatif du royaume après le générique | P2 | à concevoir | Décidé (Q26) : continuation libre, objectifs facultatifs ; la fin reste une vraie fin. |
+| #123 | Concevoir des variantes cosmétiques limitées aux aménagements facultatifs | P2 | à concevoir | — |

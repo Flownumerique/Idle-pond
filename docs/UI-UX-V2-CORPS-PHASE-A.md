@@ -56,7 +56,18 @@ toucher, de séjour, des reliques ; Grandir), sans second bouton d'achat ni prix
 Écartés de la phase A : l'eau, les tribus et les lieux ne passent pas par le corps ; les
 techniques et l'arbre non plus. La Saumure n'ajoute aucune marque.
 
-## 4. Ce qui reste à décider
+## 4. Décision de l'auteur (2026-12-09)
+
+Les quatre associations sont validées comme **base de travail de la phase A** : (1) Prendre plus
+fort — l'onde et l'éclat au toucher, seuils visuels 1, 4, 7, 10 ; (2) Apprendre à porter — une
+teinte discrète du ventre, sans confusion avec la croissance ni les marques ; (3) la garde des
+reliques — éventuellement les reliques réellement tenues, sans surcharge ; (4) Grandir — une
+apparence enrichie entre les quatre tailles, notamment des niveaux 16 à 255. Ces seuils servent
+aux prototypes : **ce ne sont pas des seuils économiques**. Pendeloques : lisibilité d'abord, pas
+quatre gros ornements sur un petit héros. La **phase B** (de vraies améliorations corporelles à
+effet de jeu) reste une piste importante, étudiée après évaluation de la phase A.
+
+## 5. Ce qui restait à décider (avant le 2026-12-09)
 
 - Valider ou rejeter chacune des quatre associations, et leurs paliers visuels.
 - Phase B (rangs corporels indépendants) : **pas engagée**. Elle n'est utile que si la phase A

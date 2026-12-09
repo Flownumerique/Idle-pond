@@ -242,6 +242,15 @@ du lieu traversé — les branchies en vert de Sève, les membranes en bleu de C
 entre les rayons de ses nageoires, qui restent orange. En descendant, son corps devient la carte
 des magies qu'il a traversées. Les couleurs exactes sont dans `docs/da/gabarits.md`.
 
+### L'éveil du héros (2026-12-09)
+
+Décision de l'auteur du 2026-12-09 (Q31). Base de travail, ajustable après une vraie partie :
+quatre éveils clairement distincts, aux renaissances **1, 3, 6 et 10** — **les runes**, **le
+voile** magique, **les étincelles et l'anneau**, **l'aura**. Les marques des lieux gardent leur
+identité propre ; les runes restent surtout sur le corps, pour ne pas masquer les transformations
+des nageoires. Les quatre tailles physiques et la lignée artistique du héros sont conservées.
+L'éveil ne fait pas de lui, avant l'heure, un dieu ni un souverain (§4, les trois états).
+
 ### Les marques du héros nommées (2026-12-09)
 
 Décision de l'auteur du 2026-12-09 (#20), **évolution volontaire du lexique** : jusqu'ici une

@@ -203,7 +203,17 @@ Captures (`outils/unity.sh captures`, dans `Logs/captures/`) :
 creux de la Noue ouverts, même profondeur, même cadrage (pas de `a-gauche`/`a-droite` pour la
 Noue naturelle, qui ne se parcourt pas). La couche 3 se capturera quand #74 branchera l'entrée.
 
-## 9. Ce qui reste (hors de ce lot)
+## 9. Décision de l'auteur (2026-12-09)
+
+Les trois couches sont validées (géométrie naturelle, extensions de la vie, aménagements
+permanents), ainsi que les seuils du §3 comme **première base** (576 / 636 / 696 / 756 px),
+ajustables après recette. Les transformations de la vase, de l'herbier, des racines et de l'eau
+calme restent distinctes ; le refuge et ses abords sont permanents, les extensions temporaires
+régressent. À vérifier particulièrement : la nage à travers l'ancien bord, la lisibilité du
+passage, l'absence de couture. **Le Gour** est le deuxième lieu enrichi, après validation complète
+de la Noue.
+
+## 10. Ce qui reste (hors de ce lot)
 
 - Validation DA des trois états (captures) et des seuils.
 - Les autres lieux (Gour, Aven…) d'après la Bible du monde, une fois la Noue validée.

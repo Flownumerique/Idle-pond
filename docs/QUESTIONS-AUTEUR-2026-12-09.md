@@ -1,6 +1,6 @@
 # Questions pour l'auteur — 2026-12-09
 
-**Statut** : roadmap validée dans son organisation en phases le 2026-12-09. Objectif fixé par l'auteur : un jeu réellement jouable, cohérent et agréable avant de multiplier les mécaniques. Q1 à Q25 répondues ; Q26 partielle ; Q27 à Q37 en attente.
+**Statut** : toutes les questions ont reçu leur réponse le 2026-12-09 ; roadmap validée dans son organisation en phases. Objectif : un jeu réellement jouable, cohérent et agréable avant de multiplier les mécaniques. Les décisions sont reportées dans les documents qui font foi (voir la fin de ce document).
 
 Compagnon de [`ROADMAP-TICKETS.md`](ROADMAP-TICKETS.md). Chaque question bloque ou oriente une
 phase. Pour chacune : le contexte, les options, **une recommandation** (à défaut de réponse,
@@ -151,51 +151,67 @@ refuge sont PROVISOIRES. Qui les valide, et dans quel ordre ?
 
 **Q26 — Après le générique (#105).** La mare continue (décidé). Voulez-vous des objectifs
 facultatifs après la fin, ou une continuation sans objectif ?
-- **Réponse (2026-12-09)** : *(réponse interrompue)* le jeu continue librement après le générique ; des objectifs facultatifs paraissent intéressants : « Compléter… » — suite à recevoir.
+- **Réponse (2026-12-09)** : le jeu continue librement. Objectifs facultatifs : compléter les collections, développer les territoires, finaliser des aménagements, observer les évolutions du monde, accomplissements supplémentaires. La fin du récit reste une vraie fin : ni nouvelle menace, ni progression infinie obligatoire, ni prestige supplémentaire.
 
 **Q27 — Le PC est-il une cible de premier rang ?** Si oui, la vraie disposition PC en paysage (#26)
 et le focus clavier visible (#51, #66) passent en P1.
-- **Réponse** :
+- **Réponse (2026-12-09)** : oui, cible importante au même titre que tablettes et téléphones. Disposition dédiée en trois colonnes (mare centrale, panneau de gestion indépendant) ; navigation clavier, focus visible, fenêtres redimensionnées font partie de la qualité. Jamais une interface mobile agrandie.
 
 **Q28 — Les sons de l'interface** (boutons, tiroirs) : en veut-on ?
-- **Réponse** :
+- **Réponse (2026-12-09)** : oui, très discrets : ouverture / fermeture des panneaux, sélection, achat normal, action indisponible, achat ou découverte importante. Pas de fatigue pendant les achats successifs ; volumes et silence respectés.
 
 **Q29 — Les notifications locales** (BACKEND lot 6), qui ne punissent pas l'absence : à faire, et
 avec quels messages ?
-- **Réponse** :
+- **Réponse (2026-12-09)** : oui à terme, facultatives et désactivées tant que le joueur ne les a pas activées. Exemples : expédition rentrée, découverte importante disponible, contenance atteinte. Rien de culpabilisant, aucune récompense perdue ; un événement réel ou une estimation présentée comme telle.
 
 ## F. Direction artistique et contenu
 
 **Q30 — Les tribus III à VI.** Noms de tribu et de représentant, couleurs, comportements, textes :
 tous provisoires. Pouvez-vous les valider (ou les corriger) lieu par lieu ? La fiche complète d'une
 tribu (#31) attend ce contenu.
-- **Réponse** :
+- **Réponse (2026-12-09)** : lieu par lieu, en reprenant les propositions existantes. Une fiche par tribu : nom d'espèce et de tribu, représentant, animal d'origine, dérivation fantastique, magie, silhouette et palette, comportement individuel et collectif, architecture ou empreinte, animation, texte du Carnet. Commencer par l'Aven, puis dans l'ordre des profondeurs ; validation par lots. Le provisoire n'est pas une validation.
 
 **Q31 — Le héros qui s'éveille.** Restent à trancher : les seuils d'éveil (renaissances 1, 3, 6, 10
 à l'essai), le partage du corps entre runes et marques, le dessin final.
-- **Réponse** :
+- **Réponse (2026-12-09)** : seuils 1, 3, 6, 10 renaissances comme base. Quatre éveils distincts : runes, voile magique, étincelles et anneau, aura. Les marques gardent leur identité ; les runes restent surtout sur le corps pour ne pas masquer les nageoires. Quatre tailles et lignée artistique conservées. Pas de dieu ni de souverain prématuré. Seuils ajustables après la vraie partie.
 
 **Q32 ⚑ — Qui produit le vrai dessin et les vrais sons ?** Vous, un artiste, ou le provisoire
 généré par script le plus longtemps possible ? Cela fixe le rythme de toute la phase 5 et des tickets
 bloqués « par l'art » (#43, #44, #59, #74…).
-- **Réponse** :
+- **Réponse (2026-12-09)** : méthode hybride : l'agent produit prototypes, sprites de travail, déclinaisons, planches de comparaison, propositions sonores ; l'auteur valide la direction avant intégration définitive. Distinguer ressources provisoires, prototypes approuvés, définitives, et à droits vérifiés. Ne pas attendre un artiste externe ; fichiers remplaçables un à un. Aucune prestation payante sans validation.
 
 **Q33 — #61, les sources Aseprite.** Les droits de diffusion sont-ils confirmés ? La planche de la
 grenouille dorée est-elle validée pour import ?
-- **Réponse** :
+- **Réponse (2026-12-09)** : poursuivre la dérivation. La grenouille dorée est candidate comme variante des grenouilles-chantres : vérifier la planche dans le rendu réel, ses animations, son contraste et sa cohérence avant import. Provenance et droits documentés avant toute publication commerciale ; une validation graphique ne vaut pas licence. Les autres créatures entrent selon leurs rôles canoniques.
 
 **Q34 — #30, la Noue élargie.** Validez-vous les trois couches de décor et les seuils
 (`etudes/2026-12-09-noue-elargie.md`) ? Quel lieu ensuite : le Gour ?
-- **Réponse** :
+- **Réponse (2026-12-09)** : trois couches validées (géométrie naturelle, extensions de la vie, aménagements permanents). Seuils visuels validés comme base : 0-2 rangs cumulés 576 px, 3-7 636 px, 8-12 696 px, 13-18 756 px, ajustables après recette. Transformations de la vase, de l'herbier, des racines et de l'eau calme distinctes ; refuge et abords permanents, extensions temporaires qui régressent. Vérifier la nage à travers l'ancien bord, la lisibilité du passage, l'absence de couture. Le Gour ensuite, après validation complète de la Noue.
 
 **Q35 — Les égarés** (BACKEND lot 4, lieux IV et V) : quand les produire, et qui écrit leurs textes ?
 Le refuge (#74) les met en scène avant qu'ils existent comme espèces.
-- **Réponse** :
+- **Réponse (2026-12-09)** : d'abord les égarés nécessaires à la vie du refuge, habitants d'ambiance non producteurs, personnalité lisible par leurs comportements et leur occupation du lieu. Espèces ou rôles économiques propres : plus tard, à part. L'agent propose textes et fiches artistiques, validés avant intégration.
 
 **Q36 — Le téléphone de référence.** Sur quel appareil le plus modeste le jeu doit-il tenir (pour
 le budget de lumières, la largeur de 360 px ou le repli à 320 px, #52) ?
-- **Réponse** :
+- **Réponse (2026-12-09)** : confortable sur téléphones modestes. Cibles de conception : 390 px CSS (courant), 360 px (compact), 320 px (repli). Performances mesurées sur appareils réels ; fluidité et lisibilité avant lumières et effets. Modèle de référence choisi après l'inventaire des appareils.
 
 **Q37 — Les builds natifs.** Quand installer les modules Android / iOS, et vise-t-on une
 publication en magasin (et à quel horizon) ?
-- **Réponse** :
+- **Réponse (2026-12-09)** : WebGL prioritaire. Android et iOS gardés comme objectifs à terme : test de faisabilité quand boucle, sauvegarde, interface mobile et performances seront stables. Ni date de publication ni frais de distribution avant.
+
+---
+
+## Où chaque décision est consignée
+
+| Questions | Document |
+|---|---|
+| Q1 à Q7, Q9 à Q11, Q22, Q30, Q32 | `ROADMAP.md` (méthode, états des tickets, phases) |
+| Q3, Q9, Q14, Q16, Q17, Q26, Q29 | `GDD.md`, journal, amendement du 2026-12-09 (bis) |
+| Q8 | `etudes/RENDEMENT-EXPEDITIONS.md` §6 et spec `2026-11-27-expeditions-et-reliques-design.md` |
+| Q12 | `UI-UX-V2-CORPS-PHASE-A.md` §4 |
+| Q15, Q16, Q18 à Q21, Q35 | spec `2026-12-09-premier-refuge-permanent-design.md`, §10 ; `etudes/2026-12-09-inventaire-amenagements-du-royaume.md` §7 |
+| Q31 | `CODEX.md` §2, « L'éveil du héros (2026-12-09) » |
+| Q34 | `etudes/2026-12-09-noue-elargie.md` |
+| Q13, Q23 à Q25, Q27, Q28, Q36, Q37 | `UI-UX-V2-ARBITRAGES.md`, « Décisions de l'auteur du 2026-12-09 » |
+| Q5 | `docs/CI.md` |
