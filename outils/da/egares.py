@@ -1,11 +1,14 @@
 """Les égarés du refuge — prototypes de travail (#133, validés dans leur principe le 2026-12-10).
 
-    python -I outils/da/egares.py     # écrit docs/da/travail/2026-12-10-egares/
+    python -I outils/da/egares.py     # écrit Assets/IdlePond/Art/Faune/egare-*.png
+                                      # et la planche de travail docs/da/travail/2026-12-10-egares/
 
 Trois habitants d'ambiance, sous des noms de travail jamais affichés : le Lobé, la Feuille, le
 Bossu. Dessinés au pixel comme la faune (`faune.py`), regard à droite, à l'échelle de la scène
-de 360 px. Rien n'est écrit dans Assets/ : ce sont des propositions, à valider avant d'entrer
-dans le jeu.
+de 360 px. Depuis le 2026-12-10 (« continue l'utilisation des assets »), ils entrent dans le jeu
+comme faune d'ambiance PROVISOIRE (`Faune.EGARE_*`, `HabitantsDuRefuge`) : chaque bête dans un
+cadre commun à ses images, posée en bas à gauche, comme la faune. Leurs couleurs sont dans
+`RegistreDArt.FAUNE_DESSINEE`.
 
 Contraintes de l'auteur :
 - le Lobé s'inspire d'un jeune cœlacanthe, SANS la silhouette ni la palette définitives des
@@ -22,11 +25,12 @@ import os
 from PIL import Image, ImageDraw
 
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ART = os.path.join(RACINE, "Assets", "IdlePond", "Art", "Faune")
 SORTIE = os.path.join(RACINE, "docs", "da", "travail", "2026-12-10-egares")
 HEROS = os.path.join(RACINE, "Assets", "IdlePond", "Art", "Heros", "corps-s0-i0.png")
 
 COULEURS = {
-    "k": "#1A1F24",  # contour
+    "k": "#121C1A",  # contour, celui de la faune (RegistreDArt.CONTOUR)
     # le Lobé : ardoise, ventre vert-d'eau, taches crème ; l'œil grand, juvénile
     "a": "#4E6470", "A": "#6F8C96", "v": "#9CC4B8", "c": "#E8E0C8", "e": "#0E1214", "E": "#F4F4EC",
     # la Feuille : verre pâle, trait froid, points d'argent
@@ -154,6 +158,13 @@ def image(grille):
     return im
 
 
+def dans_son_cadre(grille, largeur, hauteur):
+    """Comme `faune.py` : posée en bas à gauche d'un cadre commun à toutes les images."""
+    im = Image.new("RGBA", (largeur, hauteur), (0, 0, 0, 0))
+    im.alpha_composite(image(grille), (0, hauteur - len(grille)))
+    return im
+
+
 def fond_du_refuge(largeur, hauteur):
     """Un fond de travail : la cavité sous les racines (brun sombre, racines, sol de vase), pour
     juger la lisibilité. Ce n'est pas le décor du jeu."""
@@ -184,9 +195,15 @@ def coller(fond, im, x, y):
 def main():
     os.makedirs(SORTIE, exist_ok=True)
     images = {nom: [image(g) for g in grilles] for nom, grilles in DESSINS.items()}
-    for nom, ims in images.items():
-        for i, im in enumerate(ims):
-            im.save(os.path.join(SORTIE, f"{nom}-i{i}.png"))
+    cadres, palette = {}, set()
+    for nom, grilles in DESSINS.items():
+        largeur = max(len(l) for g in grilles for l in g)
+        hauteur = max(len(g) for g in grilles)
+        cadres["egare-" + nom] = [largeur, hauteur, len(grilles)]
+        for i, g in enumerate(grilles):
+            palette |= {"0x" + COULEURS[c][1:].upper() for l in g for c in l if c != "."}
+            dans_son_cadre(g, largeur, hauteur).save(os.path.join(ART, f"egare-{nom}-i{i}.png"))
+    print({"cadres": cadres, "palette": sorted(palette)})
 
     # La planche : chaque égaré sur le fond de travail, à côté de l'alevin (stade 0) pour
     # l'échelle ; en haut à ×1 (taille réelle à 360 px), en bas à ×6.
@@ -223,7 +240,6 @@ def main():
         trames.append(im.resize((L * 4, H * 4), Image.NEAREST).convert("P", palette=Image.ADAPTIVE))
     trames[0].save(os.path.join(SORTIE, "egares-anime.gif"), save_all=True, append_images=trames[1:],
                    duration=120, loop=0, disposal=2)
-    print(SORTIE)
 
 
 main()

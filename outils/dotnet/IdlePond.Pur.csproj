@@ -64,6 +64,8 @@
     <Compile Remove="$(IdlePond)/Tests/EvenementsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ExplicationsDuHerosTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FauneTests.cs" />
+    <!-- Scène (RegistreDArt → Palette, Unity) : vérifié hors CI le 2026-12-10, à faire tourner dans Unity. -->
+    <Compile Remove="$(IdlePond)/Tests/HabitantsDuRefugeTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FiltresDEspecesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FinTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FormatTests.cs" />

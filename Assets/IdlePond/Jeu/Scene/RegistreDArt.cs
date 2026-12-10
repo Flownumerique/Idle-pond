@@ -563,6 +563,9 @@ namespace IdlePond.Jeu.Scene
             0xE8F4FF, 0xF4A8C8, 0xF6C840, 0xFFD0E4, 0xFFE070, 0xFFF0A0, 0xFFF0C0,
             // la luciole d'eau de l'Aven (2026-12-01)
             0x6A58C8, 0xE0C0FF, 0xFFFFFF,
+            // les égarés du refuge (#133, 2026-12-10, `outils/da/egares.py`) : le Lobé, la Feuille, le Bossu
+            0x0E1214, 0x4E6470, 0x6F8C96, 0x7A6A5C, 0x7FA6B4, 0x9C8A78, 0x9CC4B8, 0xC89488, 0xC8B8A0,
+            0xD6EEF0, 0xE8E0C8, 0xE8F6FF, 0xF4F4EC,
         };
 
         public static IReadOnlyList<int> PaletteDeLaFaune() => FAUNE_DESSINEE.Append(CONTOUR).Distinct().ToList();

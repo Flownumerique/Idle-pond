@@ -43,12 +43,14 @@ namespace IdlePond.Jeu.Scene
         string clef;
 
         public VueDeScene(IReadOnlyList<VueDePalier> paliers, VueDuHeros heros, bool eauTroublee, bool sature,
-            IReadOnlyList<VueDeRoche> roches = null, VueDeLaNoue noue = null, bool refugeRealise = false)
+            IReadOnlyList<VueDeRoche> roches = null, VueDeLaNoue noue = null, bool refugeRealise = false,
+            PresenceDesEgares egares = PresenceDesEgares.Aucun)
         {
             Paliers = paliers;
             Roches = roches ?? Array.Empty<VueDeRoche>();
             Noue = noue ?? VueDeLaNoue.NATURELLE;
             RefugeRealise = refugeRealise;
+            Egares = egares;
             Heros = heros;
             EauTroublee = eauTroublee;
             Sature = sature;
@@ -63,6 +65,8 @@ namespace IdlePond.Jeu.Scene
         /// La troisième couche de la Noue (#30, décisions complémentaires du 2026-12-09) : le refuge
         /// réalisé, qui reste d'une vie à l'autre — sa cavité aménagée et ses abords.
         public bool RefugeRealise { get; }
+        /// Les égarés qui habitent la cavité (#133), déduits de l'état du refuge.
+        public PresenceDesEgares Egares { get; }
         public VueDuHeros Heros { get; }
         public bool EauTroublee { get; }
         public bool Sature { get; }
@@ -124,7 +128,8 @@ namespace IdlePond.Jeu.Scene
                 IndicesDeRoche(etat.Cycle.PaliersOuverts, etat.LimiteDeContenu)
                     .Select(i => new VueDeRoche(i, Assises.DuPalier(i).Id)).ToArray(),
                 NoueElargie.Lire(etat.Cycle.Bonus),
-                RefugeRealiseDans(etat));
+                RefugeRealiseDans(etat),
+                HabitantsDuRefuge.Presence(etat));
         }
 
         /// <summary>
@@ -161,7 +166,8 @@ namespace IdlePond.Jeu.Scene
                   .Append('|').Append(EauTroublee ? 1 : 0).Append(Sature ? 1 : 0)
                   .Append("|n").Append(Noue.Vase).Append(':').Append(Noue.Herbier)
                   .Append(':').Append(Noue.Racines).Append(':').Append(Noue.EauCalme)
-                  .Append(RefugeRealise ? "|r" : "");
+                  .Append(RefugeRealise ? "|r" : "")
+                  .Append(Egares != PresenceDesEgares.Aucun ? "|e" + (int)Egares : "");
                 return clef = sb.ToString();
             }
         }

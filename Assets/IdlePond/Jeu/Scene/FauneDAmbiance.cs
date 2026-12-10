@@ -32,6 +32,7 @@ namespace IdlePond.Jeu.Scene
         readonly List<int> bandesDeLaNoue = new List<int>();
         int renaissances;
         int bandesOuvertes;
+        PresenceDesEgares egares;
         // La Noue de cette vie (#30) : ses rangs, sa largeur.
         VueDeLaNoue noue = VueDeLaNoue.NATURELLE;
         readonly List<SpriteRenderer> glace = new List<SpriteRenderer>();
@@ -39,6 +40,9 @@ namespace IdlePond.Jeu.Scene
 
         /// La saison du calendrier de l'appareil (décision du 2026-11-18), posée par la scène.
         public Saison Saison { get; set; } = Saison.Aucune;
+
+        /// Le réglage « mouvement réduit », posé par la scène : les égarés gardent leur pose.
+        public System.Func<bool> MouvementReduit { get; set; }
 
         public FauneDAmbiance(Transform parent, CatalogueDArt catalogue)
         {
@@ -55,6 +59,7 @@ namespace IdlePond.Jeu.Scene
             renaissances = vue.Heros != null ? vue.Heros.Renaissances : 0;
             bandesOuvertes = vue.Paliers.Count;
             noue = vue.Noue ?? VueDeLaNoue.NATURELLE;
+            egares = vue.Egares;
             foreach (var p in vue.Paliers)
             {
                 // Les jardins de la Sève ne poussent que dans la Noue.
@@ -116,6 +121,11 @@ namespace IdlePond.Jeu.Scene
                 // Épanouie, la Noue a une libellule de plus, au-dessus du bras.
                 if (surfaceDeLaNoue && premiere <= 0 && belleSaison && noue.Aspect == AspectDuLieu.Epanoui)
                     Poser(NoueElargie.LibelluleDuBras(secondes, noue.Extension), OrdreDeRendu.SURFACE);
+                // Les égarés du refuge (#133), dans la cavité sous les racines, quand sa bande se voit.
+                var bandeDuRefuge = HabitantsDuRefuge.Bande;
+                if (egares != PresenceDesEgares.Aucun && bandeDuRefuge >= premiere && bandeDuRefuge <= derniere)
+                    foreach (var p in HabitantsDuRefuge.Poses(egares, bandesOuvertes, secondes, MouvementReduit?.Invoke() ?? false))
+                        Poser(p, OrdreDeRendu.EGARES);
                 // La crue : des feuilles mortes que le courant emporte.
                 if (Saison == Saison.Crue)
                     for (var n = 0; n < Saisons.FEUILLES; n++)
