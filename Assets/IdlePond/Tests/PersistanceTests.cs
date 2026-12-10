@@ -586,5 +586,68 @@ namespace IdlePond.Tests
                 Assert.That(import.Refus, Is.EqualTo(refus), code);
             }
         }
+
+        /* ─── Le fichier de partie (#137) ───────────────────────────────────────────*/
+
+        [Test, Description("#137 : un fichier exporté rend la même partie")]
+        public void Un_fichier_de_partie_fait_l_aller_retour()
+        {
+            var etat = EtatRiche();
+            var texte = Persistance.ExporterEnFichier(etat, 42);
+
+            var import = Persistance.ImporterUnFichier(texte, Horloge2026);
+
+            Assert.That(import.Reussi, Is.True, import.Refus);
+            AssertEtatsIdentiques(import.Etat, etat);
+        }
+
+        [Test, Description("#137 : le fichier exporté est le format de la sauvegarde, et un code gardé dans un fichier se lit")]
+        public void Le_fichier_est_le_format_de_la_sauvegarde_et_accepte_un_code()
+        {
+            var etat = EtatRiche();
+            var dossier = Path.Combine(Path.GetTempPath(), "idlepond-fichier-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dossier);
+            try
+            {
+                File.WriteAllText(Persistance.CheminDeLaSauvegarde(dossier), Persistance.ExporterEnFichier(etat, 42));
+                AssertEtatsIdentiques(Persistance.Charger(dossier, Horloge2026).Etat, etat);
+            }
+            finally { Directory.Delete(dossier, true); }
+
+            var code = "\uFEFF" + Persistance.Exporter(etat, 42) + "\r\n";
+            var import = Persistance.ImporterUnFichier(code, Horloge2026);
+            Assert.That(import.Reussi, Is.True, import.Refus);
+            AssertEtatsIdentiques(import.Etat, etat);
+        }
+
+        [Test, Description("#137 : le nom proposé porte l'horodatage UTC")]
+        public void Le_nom_du_fichier_exporte_porte_l_horodatage()
+        {
+            Assert.That(Persistance.NomDuFichierExporte(0), Is.EqualTo("idlepond-partie-19700101-000000.json"));
+        }
+
+        [Test, Description("#137 : un fichier faux est refusé avec sa raison, sans lever")]
+        public void Un_fichier_faux_est_refuse_avec_sa_raison()
+        {
+            var bon = Persistance.ExporterEnFichier(EtatRiche(), 42);
+            var cas = new (string Texte, string Refus)[]
+            {
+                (null, Textes.Ecran.FICHIER_VIDE),
+                ("  \n", Textes.Ecran.FICHIER_VIDE),
+                ("bonjour", Textes.Ecran.FICHIER_INCONNU),
+                (new string('{', Persistance.TAILLE_MAX_D_UN_FICHIER + 1), Textes.Ecran.FICHIER_INCONNU),
+                (bon.Substring(0, bon.Length / 2), Textes.Ecran.FICHIER_ABIME),
+                ("{\"versionSave\": 99, \"contenu\": {}}", Textes.Ecran.FICHIER_ABIME),
+                ("[1, 2]", Textes.Ecran.FICHIER_INCONNU),
+                (Persistance.PREFIXE_DU_CODE + "@@@", Textes.Ecran.CODE_ABIME),
+            };
+            foreach (var (texte, refus) in cas)
+            {
+                Import import = null;
+                Assert.DoesNotThrow(() => import = Persistance.ImporterUnFichier(texte, Horloge2026), texte?.Substring(0, Math.Min(40, texte.Length)));
+                Assert.That(import.Reussi, Is.False, texte?.Substring(0, Math.Min(40, texte.Length)));
+                Assert.That(import.Refus, Is.EqualTo(refus), texte?.Substring(0, Math.Min(40, texte.Length)));
+            }
+        }
     }
 }

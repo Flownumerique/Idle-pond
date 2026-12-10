@@ -796,6 +796,48 @@ namespace IdlePond.Jeu
             }
         }
 
+        /* ─── Le fichier de partie (#137, décision Q24 du 2026-12-09) ─────────────────*/
+
+        /// Au-delà, un fichier choisi n'est pas une partie : on ne le lit pas.
+        public const int TAILLE_MAX_D_UN_FICHIER = 4 * 1024 * 1024;
+
+        /// <summary>
+        /// La partie en fichier : le même texte que la sauvegarde `idlepond.json`, mis en
+        /// forme pour rester lisible. Un fichier exporté se relit donc aussi en le renommant
+        /// `idlepond.json` dans le dossier de sauvegarde, et un `idlepond.json` copié à la
+        /// main s'importe comme un fichier exporté.
+        /// </summary>
+        public static string ExporterEnFichier(EtatJeu etat, long instantMs) =>
+            ComposerLeFichier(Serialiser(etat), instantMs).ToString(Formatting.Indented);
+
+        /// Le nom proposé au fichier exporté : `idlepond-partie-AAAAMMJJ-HHMMSS.json`, en UTC.
+        public static string NomDuFichierExporte(long instantMs) =>
+            "idlepond-partie-" + DateTimeOffset.FromUnixTimeMilliseconds(instantMs).UtcDateTime
+                .ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".json";
+
+        /// <summary>
+        /// Relit un fichier choisi, avec les mêmes garanties que le code : ne lève jamais, et
+        /// rien n'est écrit ici. Un fichier qui contient un code de partie (un code gardé dans
+        /// un `.txt`) se lit comme un code.
+        /// </summary>
+        public static Import ImporterUnFichier(string texte, IHorloge horloge)
+        {
+            if (string.IsNullOrWhiteSpace(texte)) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_VIDE);
+            if (texte.Length > TAILLE_MAX_D_UN_FICHIER) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_INCONNU);
+            var net = texte.Trim().TrimStart('\uFEFF');
+            if (net.StartsWith(PREFIXE_DU_CODE, StringComparison.Ordinal)) return Importer(net, horloge);
+            if (!net.StartsWith("{", StringComparison.Ordinal)) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_INCONNU);
+            try
+            {
+                var (etat, _) = LireLaPartie(net, Partie.NouvelEtat(horloge), horloge.MaintenantMs());
+                return new Import(etat, null);
+            }
+            catch (Exception)
+            {
+                return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_ABIME);
+            }
+        }
+
         /// <summary>
         /// Copie la sauvegarde du dossier en `idlepond.avant-import-&lt;horodatage&gt;.json`
         /// avant qu'un import ne la remplace, comme avant une réinitialisation.

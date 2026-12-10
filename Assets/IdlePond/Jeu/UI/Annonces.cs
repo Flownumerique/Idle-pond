@@ -124,7 +124,7 @@ namespace IdlePond.Jeu.UI
         /// ce qui se raconte, et ne doit pas s'éteindre sans avoir été vu.
         public static bool EstNarrative(string id) =>
             id.StartsWith(Partie.ANNONCE_DE_CHAPITRE) || id.StartsWith(Partie.ANNONCE_DE_LIEU)
-            || id == Partie.ANNONCE_DES_EXPEDITIONS || id == Partie.ANNONCE_DE_SECOURS || id == Partie.ANNONCE_D_IMPORT
+            || id == Partie.ANNONCE_DES_EXPEDITIONS || id == Partie.ANNONCE_DE_SECOURS || id == Partie.ANNONCE_D_IMPORT || id == Partie.ANNONCE_D_IMPORT_DE_FICHIER
             // Le refuge (2026-12-09) : sa proposition, sa réalisation, le premier retour (#77).
             || id.StartsWith(Partie.ANNONCE_DE_PROPOSITION) || id.StartsWith(Partie.ANNONCE_D_AMENAGEMENT)
             || id.StartsWith(Partie.ANNONCE_DE_SCENE);
@@ -148,6 +148,7 @@ namespace IdlePond.Jeu.UI
             if (id.StartsWith(Partie.ANNONCE_DE_CHAPITRE))
                 return Format.Remplir(Textes.Ecran.CHAPITRE_OUVERT, Textes.DuChapitre(id.Substring(Partie.ANNONCE_DE_CHAPITRE.Length)).Titre);
             if (id == Partie.ANNONCE_D_IMPORT) return Textes.Ecran.PARTIE_REPRISE_DU_CODE;
+            if (id == Partie.ANNONCE_D_IMPORT_DE_FICHIER) return Textes.Ecran.PARTIE_REPRISE_DU_FICHIER;
             if (id.StartsWith(Partie.ANNONCE_DE_LIEU)) return Textes.ArriveeDans(id.Substring(Partie.ANNONCE_DE_LIEU.Length));
             if (id.StartsWith(Partie.ANNONCE_D_EXPEDITION))
             {

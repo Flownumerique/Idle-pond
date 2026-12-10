@@ -1204,6 +1204,19 @@ namespace IdlePond.Noyau.Donnees
             public const string CODE_VIDE = "Colle d’abord un code.";
             public const string CODE_INCONNU = "Ce texte n’est pas un code de partie.";
             public const string CODE_ABIME = "Ce code est incomplet ou abîmé : rien n’a changé.";
+            /// #137 (Q24) : le fichier, à côté du code.
+            public const string ENREGISTRER_UN_FICHIER = "Enregistrer dans un fichier";
+            public const string FICHIER_ENREGISTRE = "Fichier enregistré : {0}";
+            public const string FICHIER_TELECHARGE = "Fichier téléchargé.";
+            public const string FICHIER_ECHEC = "Le fichier n’a pas pu être écrit.";
+            public const string OUVRIR_UN_FICHIER = "Ouvrir un fichier";
+            public const string FICHIERS_DU_DOSSIER = "Fichiers trouvés dans {0}";
+            public const string AUCUN_FICHIER = "Aucun fichier de partie dans {0}. Places-y un fichier exporté, puis réessaie.";
+            public const string FICHIER_CONTIENT = "Ce fichier contient";
+            public const string FICHIER_VIDE = "Ce fichier est vide.";
+            public const string FICHIER_INCONNU = "Ce fichier n’est pas une partie d’IdlePond.";
+            public const string FICHIER_ABIME = "Ce fichier est incomplet ou abîmé : rien n’a changé.";
+            public const string PARTIE_REPRISE_DU_FICHIER = "La partie reprend du fichier choisi.";
             public const string PARTIE_REPRISE_DU_CODE = "La partie reprend du code collé.";
             public const string PARTIE_REPRISE_DU_SECOURS = "Ta sauvegarde ne se lisait plus : la partie reprend de sa dernière copie.";
             public const string RETABLIR_LES_REGLAGES = "Rétablir les réglages";

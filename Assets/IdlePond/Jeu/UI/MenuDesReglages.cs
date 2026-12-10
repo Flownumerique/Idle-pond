@@ -74,6 +74,16 @@ namespace IdlePond.Jeu.UI
             public Action<Action<string>> EnvoyerLeReleve;
             /// Sauvegarder maintenant (#50, #66) : faux si la demande est refusée (une autre attend).
             public Func<bool> SauvegarderMaintenant;
+            /// #137 : enregistre la partie dans un fichier ; rend le texte que le bouton dit.
+            public Func<string> EnregistrerUnFichier;
+            /// #137, navigateur : ouvre le sélecteur ; le rappel reçoit le texte, ou null.
+            public Action<Action<string>> ChoisirUnFichier;
+            /// #137, ailleurs : le dossier et les fichiers qu'on peut ouvrir, et leur lecture.
+            public Func<(string Dossier, IReadOnlyList<string> Fichiers)> FichiersProposes;
+            public Func<string, string> LireUnFichier;
+            /// #137 : comme `Examiner` et `Importer`, pour le texte d'un fichier.
+            public Func<string, (string Refus, ResumeDeLaPartie Resume)> ExaminerUnFichier;
+            public Func<string, string> ImporterUnFichier;
         }
 
         /// Le temps où « Copié. » remplace le libellé du bouton.
@@ -345,6 +355,22 @@ namespace IdlePond.Jeu.UI
             }));
             emporter.Add(copier);
             emporter.Add(code);
+            if (transfert.EnregistrerUnFichier != null)
+            {
+                // #137 (Q24) : le fichier, à côté du code.
+                var enregistrer = Elements.Conteneur("bouton bouton-sobre reglages-action", "enregistrer-un-fichier");
+                enregistrer.Add(Elements.Texte("base titre", E.ENREGISTRER_UN_FICHIER));
+                var issueDuFichier = Elements.Texte("doux sm reglages-detail", "", "issue-du-fichier");
+                Elements.Montrer(issueDuFichier, false);
+                enregistrer.AddManipulator(new Clickable(() =>
+                {
+                    Elements.Poser(issueDuFichier, transfert.EnregistrerUnFichier());
+                    Elements.Montrer(issueDuFichier, true);
+                }));
+                emporter.Add(enregistrer);
+                emporter.Add(issueDuFichier);
+                annulations.Add(() => Elements.Montrer(issueDuFichier, false));
+            }
             // Le code d'une partie vieillit avec elle : le tiroir refermé, on le cache.
             annulations.Add(() => Elements.Montrer(code, false));
 
@@ -358,12 +384,18 @@ namespace IdlePond.Jeu.UI
             // et seulement alors proposer de remplacer la partie, avec une confirmation.
             var examen = Elements.Conteneur("carte reglages-examen", "code-examen");
             var resume = Elements.Texte("sm reglages-detail", "", "code-resume");
-            examen.Add(Elements.Texte("titre base", E.CODE_CONTIENT));
+            // #137 : le texte d'un fichier en attente de confirmation ; null pour le code collé.
+            string fichierLu = null;
+            var titreDeLExamen = Elements.Texte("titre base", E.CODE_CONTIENT, "code-examen-titre");
+            examen.Add(titreDeLExamen);
             examen.Add(resume);
             examen.Add(Elements.Texte("doux sm reglages-detail", E.CODE_AVANT_DE_REMPLACER));
             var remplacer = BoutonAConfirmer(E.REPRENDRE_CE_CODE, "reprendre-le-code", "bouton-danger", () =>
             {
-                var raison = transfert.Importer(colle.value);
+                var raison = fichierLu != null && transfert.ImporterUnFichier != null
+                    ? transfert.ImporterUnFichier(fichierLu)
+                    : transfert.Importer(colle.value);
+                fichierLu = null;
                 Elements.Poser(refus, raison ?? "");
                 Elements.Montrer(refus, raison != null);
                 Elements.Montrer(examen, false);
@@ -385,6 +417,8 @@ namespace IdlePond.Jeu.UI
             lire.AddManipulator(new Clickable(() =>
             {
                 Fermer();
+                fichierLu = null;
+                Elements.Poser(titreDeLExamen, E.CODE_CONTIENT);
                 if (transfert.Examiner == null)
                 {
                     Elements.Montrer(examen, true);
@@ -398,15 +432,78 @@ namespace IdlePond.Jeu.UI
                 if (raison == null) Elements.Poser(resume, DecrireLImport(lu));
             }));
             reprendre.Add(lire);
+
+            // #137 : ouvrir un fichier mène au même examen, puis à la même confirmation.
+            VisualElement listeDesFichiers = null;
+            if (transfert.ExaminerUnFichier != null && (transfert.ChoisirUnFichier != null || transfert.FichiersProposes != null))
+            {
+                void ExaminerLeTexte(string texte)
+                {
+                    Fermer();
+                    if (listeDesFichiers != null) Elements.Montrer(listeDesFichiers, false);
+                    var (raison, lu) = transfert.ExaminerUnFichier(texte ?? "");
+                    fichierLu = raison == null ? texte : null;
+                    Elements.Poser(titreDeLExamen, E.FICHIER_CONTIENT);
+                    Elements.Poser(refus, raison ?? "");
+                    Elements.Montrer(refus, raison != null);
+                    Elements.Montrer(examen, raison == null);
+                    if (raison == null) Elements.Poser(resume, DecrireLImport(lu));
+                }
+
+                var ouvrir = Elements.Conteneur("bouton bouton-sobre reglages-action", "ouvrir-un-fichier");
+                ouvrir.Add(Elements.Texte("base titre", E.OUVRIR_UN_FICHIER));
+                reprendre.Add(ouvrir);
+                if (transfert.ChoisirUnFichier != null)
+                {
+                    ouvrir.AddManipulator(new Clickable(() => transfert.ChoisirUnFichier(texte =>
+                    {
+                        // Annulé : rien ne change, rien ne se dit.
+                        if (texte != null) ExaminerLeTexte(texte);
+                    })));
+                }
+                else
+                {
+                    listeDesFichiers = Elements.Conteneur("reglages-fichiers", "fichiers-proposes");
+                    Elements.Montrer(listeDesFichiers, false);
+                    reprendre.Add(listeDesFichiers);
+                    ouvrir.AddManipulator(new Clickable(() =>
+                    {
+                        listeDesFichiers.Clear();
+                        var (dossier, fichiers) = transfert.FichiersProposes();
+                        if (fichiers.Count == 0)
+                            listeDesFichiers.Add(Elements.Texte("doux sm reglages-detail", Format.Remplir(E.AUCUN_FICHIER, dossier)));
+                        else
+                        {
+                            listeDesFichiers.Add(Elements.Texte("doux sm reglages-detail", Format.Remplir(E.FICHIERS_DU_DOSSIER, dossier)));
+                            foreach (var chemin in fichiers)
+                            {
+                                var choix = Elements.Conteneur("bouton bouton-sobre bouton-compact reglages-action", "fichier-propose");
+                                choix.Add(Elements.Texte("sm", System.IO.Path.GetFileName(chemin)));
+                                var lu = chemin;
+                                choix.AddManipulator(new Clickable(() => ExaminerLeTexte(transfert.LireUnFichier?.Invoke(lu))));
+                                listeDesFichiers.Add(choix);
+                            }
+                        }
+                        Elements.Montrer(listeDesFichiers, true);
+                    }));
+                    annulations.Add(() => Elements.Montrer(listeDesFichiers, false));
+                }
+            }
+
             reprendre.Add(refus);
             reprendre.Add(examen);
             colle.RegisterValueChangedCallback(_ =>
             {
+                fichierLu = null;
                 Elements.Montrer(refus, false);
                 Elements.Montrer(examen, false);
             });
             // Le tiroir refermé, un examen en attente ne survit pas : il faudra relire le code.
-            annulations.Add(() => Elements.Montrer(examen, false));
+            annulations.Add(() =>
+            {
+                fichierLu = null;
+                Elements.Montrer(examen, false);
+            });
         }
 
         /// Ce que contient la partie d'un code : le lieu le plus bas, le mana, la vie s'il y en a eu plusieurs.

@@ -232,6 +232,8 @@ namespace IdlePond.Jeu
 
         /// La partie vient d'un code collé dans les réglages (lot 6). Sans charge utile.
         public const string ANNONCE_D_IMPORT = "partie-reprise-du-code";
+        /// #137 : la partie reprise d'un fichier choisi.
+        public const string ANNONCE_D_IMPORT_DE_FICHIER = "partie-reprise-du-fichier";
 
         /// La proposition d'un aménagement vient de devenir connue (2026-12-09, D2) : son identifiant.
         public const string ANNONCE_DE_PROPOSITION = "amenagement-propose:";
@@ -535,9 +537,24 @@ namespace IdlePond.Jeu
         /// Lit un code sans rien écrire ni remplacer (revue #66) : pour montrer ce qu'il contient.
         public Import Examiner(string code) => Persistance.Importer(code, horloge);
 
-        public Import Importer(string code, string dossier)
+        public Import Importer(string code, string dossier) => Reprendre(Persistance.Importer(code, horloge), dossier, ANNONCE_D_IMPORT);
+
+        /// La partie en fichier (#137) : le texte de la sauvegarde, et le nom proposé.
+        public (string Texte, string Nom) ExporterEnFichier()
         {
-            var import = Persistance.Importer(code, horloge);
+            var maintenant = horloge.MaintenantMs();
+            return (Persistance.ExporterEnFichier(Etat, maintenant), Persistance.NomDuFichierExporte(maintenant));
+        }
+
+        /// Lit un fichier choisi sans rien écrire (#137), comme `Examiner` pour un code.
+        public Import ExaminerUnFichier(string texte) => Persistance.ImporterUnFichier(texte, horloge);
+
+        /// Reprendre la partie d'un fichier (#137) : le même chemin qu'un code, copie comprise.
+        public Import ImporterUnFichier(string texte, string dossier) =>
+            Reprendre(Persistance.ImporterUnFichier(texte, horloge), dossier, ANNONCE_D_IMPORT_DE_FICHIER);
+
+        Import Reprendre(Import import, string dossier, string annonce)
+        {
             if (!import.Reussi) return import;
             Sauvegarder(dossier);
             Persistance.CopierAvantImport(dossier, horloge.MaintenantMs());
@@ -545,7 +562,7 @@ namespace IdlePond.Jeu
             Retour = null;
             Rapport = null;
             Remplacer(import.Etat);
-            aAnnoncer.Add(ANNONCE_D_IMPORT);
+            aAnnoncer.Add(annonce);
             Sauvegarder(dossier);
             return import;
         }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
@@ -337,6 +338,24 @@ namespace IdlePond.Jeu.UI
                         return (null, ResumeDeLaPartie.De(lu.Etat, null, premiereFois: false));
                     },
                     EnvoyerLeReleve = EnvoyerLeReleve,
+                    // #137 (Q24) : la partie en fichier, à côté du code.
+                    EnregistrerUnFichier = () =>
+                    {
+                        var (texte, nom) = partie.ExporterEnFichier();
+                        return FichierDePartie.Enregistrer(texte, nom, Boucle.DossierDeSauvegarde());
+                    },
+                    ChoisirUnFichier = FichierDePartie.ParLeNavigateur ? recu => FichierDePartie.Obtenir().Choisir(recu) : (Action<Action<string>>)null,
+                    FichiersProposes = FichierDePartie.ParLeNavigateur ? null
+                        : (Func<(string, IReadOnlyList<string>)>)(() => (FichierDePartie.Dossier(Boucle.DossierDeSauvegarde()),
+                            FichierDePartie.Proposes(Boucle.DossierDeSauvegarde()))),
+                    LireUnFichier = FichierDePartie.Lire,
+                    ExaminerUnFichier = texte =>
+                    {
+                        var lu = partie.ExaminerUnFichier(texte);
+                        if (!lu.Reussi) return (lu.Refus, null);
+                        return (null, ResumeDeLaPartie.De(lu.Etat, null, premiereFois: false));
+                    },
+                    ImporterUnFichier = ImporterLaPartieDUnFichier,
                     SauvegarderMaintenant = Boucle.SauvegarderMaintenant,
                 });
             // Une autre catégorie se lit depuis son début.
@@ -701,9 +720,13 @@ namespace IdlePond.Jeu.UI
         /// partie part avec elle, l'accueil ouvert parle de la nouvelle, et le tiroir se ferme
         /// sur la mare, où l'annonce le dit.
         /// </summary>
-        string ImporterLaPartie(string code)
+        string ImporterLaPartie(string code) => ApresLImport(partie.Importer(code, Boucle.DossierDeSauvegarde()));
+
+        /// #137 : reprendre la partie d'un fichier, comme d'un code.
+        string ImporterLaPartieDUnFichier(string texte) => ApresLImport(partie.ImporterUnFichier(texte, Boucle.DossierDeSauvegarde()));
+
+        string ApresLImport(Import import)
         {
-            var import = partie.Importer(code, Boucle.DossierDeSauvegarde());
             if (!import.Reussi) return import.Refus;
             Boucle.JournalCourant?.Coupure("importee", partie.Etat);
             retour.Afficher(partie.Retour, partie.Rapport);
