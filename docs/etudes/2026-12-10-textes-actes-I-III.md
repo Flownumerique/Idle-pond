@@ -1,5 +1,15 @@
 # Textes du récit — lot 1 : actes I à III (#132)
 
+> **TRANCHÉ par l'auteur le 2026-12-10, et appliqué dans le jeu** : « tu » et accords au
+> masculin ; variante **A** partout, sauf **La pente : C**, et **Rentrer : A corrigé** —
+> « Tu contenais plus que tu ne pouvais porter. Tu es rentré dans ton œuf, et tu as rendu à
+> l'eau tout ce que tu avais pris. Rien de neuf n'est né : c'est toi qui en es ressorti, plus
+> petit, mais changé. Pendant que tu étais scellé, quelque chose s'est déposé. » (pour que
+> « plus grand » ne se lise pas comme une croissance du corps). **La roche oublie** garde son
+> titre et « Le monde se souvient de la densité. La roche ne se souvient pas des galeries. » ;
+> l'exception des racines ne se révèle qu'à l'acte IV. Les actes IV à IX passent au « tu »
+> sans changer leur structure ni leurs révélations (fait le même jour).
+
 > **Statut : PROPOSITION.** Décision Q22 du 2026-12-09 : garder la structure narrative,
 > reprendre les textes par lots, l'agent propose, l'auteur valide les textes importants.
 > Les titres des chapitres et leur ordre ne changent pas. Aucun identifiant ni aucune

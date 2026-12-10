@@ -1,5 +1,22 @@
 # Les égarés d'ambiance du refuge — fiches proposées (#133)
 
+> **VALIDÉ par l'auteur le 2026-12-10**, avec ces précisions (elles priment sur la suite) :
+> - Les trois noms sont des **noms de travail internes**, jamais affichés. Aucun dialogue
+>   prématuré, aucune production, aucune gestion individuelle ; pas de système générique de
+>   population.
+> - **Lobé** : garder l'inspiration du jeune cœlacanthe, mais **ne pas** afficher de nom
+>   d'espèce, ne mentionner ni la Saumure ni la mer close, ne pas reprendre exactement la
+>   silhouette et la palette définitives des Gardiens ; apparence juvénile, singulière,
+>   mystérieuse. La ressemblance, découverte des actes plus tard, est une récompense implicite.
+> - **Feuille** : validée ; craintive, se rapproche peu à peu du Lobé ; silhouette inhabituelle ;
+>   doit rester visible sur les fonds du refuge malgré sa transparence.
+> - **Bossu** : arrive **après** la réalisation du refuge ; attachant et maladroit, jamais
+>   caricatural ni seulement comique ; il trouve naturellement sa place.
+> - Ordre : le Lobé découvre la cavité → la Feuille le rejoint → l'aménagement est réalisé →
+>   le Bossu s'installe → les renaissances gardent refuge et habitants (vie permanente même
+>   quand la production repart de zéro).
+> - Les prototypes graphiques et les animations peuvent commencer.
+
 > **Statut : PROPOSITION, soumise à validation** (décision Q35 du 2026-12-09 : produire
 > d'abord les égarés nécessaires à la vie du refuge, #74). Ce sont des **habitants
 > d'ambiance** : ni production, ni coût, ni fiche dans Tribus, ni sauvegarde propre (spec

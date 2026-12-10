@@ -1,6 +1,6 @@
 # IdlePond — la bible du monde
 
-**Version** : 0.3 — 2026-11-23
+**Version** : 0.4 — 2026-12-10
 **Statut** : espace des **propositions** de monde, avant validation par l'auteur. Ce qui est
 validé passe dans `docs/CODEX.md` (fiction) et `docs/da/gabarits.md` (dessin), et sort d'ici.
 
@@ -113,8 +113,20 @@ celui qui franchit et revient.
 - **Les marques des lieux et les runes ne se partagent plus les nageoires** : les runes sont
   sur le corps seulement, les membranes du Gour sur les nageoires (un test le garde).
 
-### Ce que l'auteur doit trancher
+### Ce que l'auteur a tranché
 
-Les quatre éveils et leurs seuils (1, 3, 6, 10 proposés, pour un parcours visé de 14) ; le
-partage du corps entre runes et marques, tel qu'il est en jeu ; faire le dessin final avant
-ou avec le passage à 360 px.
+**2026-12-09 (Q31)** : les quatre éveils aux seuils 1, 3, 6, 10 (Codex §2, « L'éveil du héros »).
+
+**2026-12-10 (#134)** : chaque éveil doit se reconnaître au cadrage normal de la mare.
+
+| Éveil | Direction |
+|---|---|
+| I | des runes lisibles sur le corps — deux ou trois glyphes sur le flanc plutôt que des points — sans masquer les marques |
+| II | des rubans fluides et assez longs ; longueur et cadrage corrigés |
+| III | un anneau et des étoiles clairement distincts |
+| IV | une aura surtout **autour** du corps, majestueuse, qui ne masque pas le héros |
+
+La silhouette dorée reste reconnaissable à tous les stades. Les combinaisons croissance ×
+marques × éveils se vérifient dans la mare et dans le portrait animé. Reprise faite le
+2026-12-10 dans `outils/da/heros.py` ; planches dans `docs/da/travail/2026-12-10-eveils/`.
+**Reste** : la vérification dans Unity (mare et portrait).

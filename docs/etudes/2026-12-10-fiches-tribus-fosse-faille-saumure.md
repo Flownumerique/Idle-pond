@@ -1,5 +1,12 @@
 # Fiches des tribus de la Fosse, de la Faille et de la Saumure — lots 2 à 4 (#131)
 
+> **VALIDÉ par l'auteur le 2026-12-10** : noms des tribus et des représentants, silhouettes,
+> comportements individuels et collectifs, empreintes, comme bases de production artistique ;
+> « Comme toi » (Dormeurs de boue) est **conservé** — le parallèle avec la renaissance arrive
+> assez tard. Mêmes exigences que l'Aven (identité lisible par le comportement, empreintes
+> liées à des états réels et à des emplacements prédéfinis). Les **textes longs** de ces trois
+> lieux sont proposés en fin de document, à valider. Le statut ci-dessous est historique.
+
 > **Statut : PROPOSITION, soumise à la validation de l'auteur**, à relire **après** le lot
 > de l'Aven (`2026-12-10-fiches-tribus-aven.md`, Q30 : l'Aven d'abord). Ces lots reprennent
 > le Codex §2 (« Les lieux IV à VI », « Les quinze espèces à venir ») et
@@ -62,7 +69,31 @@ dans ce rôle au GDD §6.5) et ne laisse **pas de marque** : sa marque, c'est la
 | Empreinte sur le lieu *(ajout)* | des croûtes de sel sur les fissures de la pierre : ce qu'elles ont scellé | aucune ; leur passage ne laisse rien | des traces de pas dans la vase, qui ne s'effacent pas |
 | Texte du Carnet | « Pâles et sans mâchoire, les plus anciennes de toutes. Elles scellent ce qu'elles touchent. » | « À demi transparentes, aux yeux d'argent. Elles semblent appartenir à deux mondes. » | « Les gardiens de la mer close. Ils marchent sur le fond, et rien n'est plus vieux qu'eux. » |
 
-## Questions pour l'auteur (lots 2 à 4)
+Note du 2026-12-10 (#133) : l'égaré « Lobé », recueilli au refuge dès l'acte IV, s'inspire
+d'un jeune cœlacanthe. Il **ne reprend ni la silhouette ni la palette définitives** des
+Gardiens : la ressemblance doit rester un rapprochement que le joueur fait seul, des actes
+plus tard.
+
+## Textes longs du Carnet, lots 2 à 4 — PROPOSITION (2026-12-10)
+
+Écrits sur le modèle des textes de l'auteur pour l'Aven : suggérer, ne pas expliquer, aucune
+parole rapportée. Rien ne nomme la pierre, l'esprit, la marraine ni l'extérieur.
+
+| Tribu | Texte long proposé |
+|---|---|
+| Tailleurs de givre | « Leurs cités ne sont jamais finies. Le Maître tailleur reprend chaque nuit une arche que personne n'a vue s'effondrer. » |
+| Chant des aveugles | « Leur chant revient parfois changé, comme s'il avait touché une paroi qui n'est sur aucune de leurs cartes. Le Premier Chanteur se tait alors longtemps. » |
+| Dormeurs de la Fosse | « Le givre sur l'Ancêtre a l'épaisseur de plusieurs vies. Quand il ouvre les yeux, les plus jeunes s'écartent, et attendent une réponse qui ne vient pas encore. » |
+| Esturgeons de quartz | « La plaque fendue du Gardien des eaux n'a jamais repoussé. Il suit le même chemin depuis si longtemps que le fond en garde la forme. » |
+| Braises vives | « L'Étincelle ne s'arrête jamais au même endroit. Là où elle a tourné, l'eau reste chaude un moment, puis l'oublie. » |
+| Salamandres | « On a vu la Mère des braises perdre ses branchies dans une coulée, et les retrouver le lendemain, plus sombres. Elle ne semble pas avoir souffert. » |
+| Dormeurs de boue | « Les coques ouvertes sont plus nombreuses que les dormeurs. Le Scellé garde au flanc un éclat de la sienne, et ne s'en défait pas. » |
+| Dragonnets | « La crête du Vieux Dragon est ébréchée en trois endroits. Les jeunes soufflent leur vapeur vers lui, comme pour lui rendre quelque chose. » |
+| Myxines scelleuses | « Ce que la Plus-Ancienne a scellé ne s'ouvre plus. Le sel sur sa peau est plus vieux que la mer qui l'entoure. » |
+| Chimères | « L'Œil d'argent regarde parfois un point où il n'y a rien. Les autres attendent, puis reprennent leur dérive. » |
+| Gardiens de la mer close | « Leurs traces ne s'effacent pas. Certaines vont vers des endroits où plus aucun d'eux ne va. » |
+
+## Questions pour l'auteur (lots 2 à 4) — répondues le 2026-12-10
 
 1. Les noms de tribu et de représentant de ces trois lieux passent-ils de PROVISOIRE à
    **approuvé**, lieu par lieu ?

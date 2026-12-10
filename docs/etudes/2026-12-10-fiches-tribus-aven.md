@@ -1,5 +1,14 @@
 # Fiches des tribus de l'Aven — premier lot (#131)
 
+> **VALIDÉ par l'auteur le 2026-12-10** : noms des tribus et des représentants, silhouettes,
+> comportements, manifestations et empreintes comme **bases de production artistique** ; les
+> Hachettes-miroirs sont conservées. Les textes longs sont **ceux de l'auteur** (ci-dessous).
+> Exigences : une tribu est plus qu'un poisson d'une autre couleur — comportements,
+> représentant et aménagements la font reconnaître ; constructions et empreintes restent liées
+> à des états réels de progression et à des emplacements prédéfinis. Les textes suggèrent des
+> histoires sans expliquer la nature du monde, et ne rapportent aucune conversation que le
+> joueur ne devrait pas encore comprendre. Le statut ci-dessous est historique.
+
 > **Statut : PROPOSITION, soumise à la validation de l'auteur** (décision Q30 du
 > 2026-12-09 : l'Aven d'abord, en reprenant les propositions du Codex §2 « Les quatre
 > tribus de l'Aven à l'écran », pas en repartant de zéro).
@@ -39,7 +48,7 @@ Torpillon (creux 27), de la plus petite à la plus puissante.
 | Empreinte sur le lieu | *(ajout)* aucune construction : sur la paroi du récif, des traces de lumière qui s'éteignent dans l'ordre où elles ont été écrites, après un seuil seulement |
 | Animation | nage collective en figure ; éclair du trait cyan, une étoile à la fois, sur le seuil |
 | Texte du Carnet | « Mille éclats qui n'en font qu'un. Elles écrivent avec leur lumière, et ce qu'elles écrivent s'efface. » |
-| Texte long du Carnet *(ajout)* | « On leur a demandé ce qu'elles écrivaient. L'Étoile-mère a répondu : *ce qui a eu lieu*. Puis la figure s'est éteinte, et personne ne s'en souvenait plus. » |
+| Texte long du Carnet | « Leurs figures semblent retenir quelque chose de ce qui a eu lieu. Puis les étoiles s'éteignent, une à une, et l'eau retrouve son silence. » *(texte de l'auteur, 2026-12-10)* |
 
 ## 2. Les Archers du récif
 
@@ -57,7 +66,7 @@ Torpillon (creux 27), de la plus petite à la plus puissante.
 | Empreinte sur le lieu | *(ajout)* des postes : une encoche polie dans le corail mort, sous chaque arête où un archer se tient |
 | Animation | tir : un trait bref, une seule fois par ralliement, sans dégâts ni cible touchée |
 | Texte du Carnet | « Ils veillent sur le récif mort. Leur trait d'eau ne manque jamais rien de ce qui bouge. » |
-| Texte long du Carnet *(ajout)* | « Ils n'ont jamais tiré sur personne. Le trait salue : *je t'ai vu*. Dans l'Aven, être vu est déjà une protection. » |
+| Texte long du Carnet | « Leurs traits de lumière ne blessent personne. Ils signalent les présences nouvelles et accompagnent ceux qui traversent le récif. Dans l'Aven, être remarqué semble déjà être une protection. » *(texte de l'auteur, 2026-12-10)* |
 
 > Point d'attention : le Codex dit que le héros **n'a jamais rien détruit** et qu'il n'y a
 > pas de combat. Le trait de l'archer est un **salut**, jamais une attaque ; le texte long
@@ -79,7 +88,7 @@ Torpillon (creux 27), de la plus petite à la plus puissante.
 | Empreinte sur le lieu | *(ajout)* des reflets : là où elles passent, une tache de lumière glisse sur le fond, seulement pendant le bond |
 | Animation | bond en éclair (locomotion latérale brève), reflet du ventre au sommet du bond |
 | Texte du Carnet | « Leur ventre renvoie la lumière d'en haut. On dit qu'elles voient l'autre côté de la surface. » |
-| Texte long du Carnet *(ajout)* | « Le Miroir ancien ne regarde plus la lumière d'en haut. Il dit qu'elle ment. Il regarde celle qui vient d'en bas, et ne dit pas ce qu'il y voit. » |
+| Texte long du Carnet | « Le Miroir ancien ne regarde plus seulement la lumière d'en haut. Parfois, il s'immobilise et tourne son flanc vers les profondeurs. Nul ne sait ce qu'il y distingue. » *(texte de l'auteur, 2026-12-10)* |
 
 > Le texte long touche au récit (ce qui vient d'en bas). Il ne nomme rien et ne révèle
 > aucun lieu : à valider au regard de la voix de l'acte V et des règles de révélation.
@@ -100,7 +109,7 @@ Torpillon (creux 27), de la plus petite à la plus puissante.
 | Empreinte sur le lieu | *(ajout)* le corail noirci en étoile autour des creux où ils se reposent |
 | Animation | ondulation ; arc de foudre bref sur le seuil, sans flash plein écran (mouvement réduit : l'arc est remplacé par un changement de couleur du flanc) |
 | Texte du Carnet | « Ils gardent la foudre dans leurs flancs. Personne ne les approche deux fois. » |
-| Texte long du Carnet *(ajout)* | « Le Grand Foudroyé a reçu la foudre avant le récif. Il dit qu'il l'a gardée pour qu'elle ne retombe pas ailleurs. Personne ne sait s'il la garde, ou si c'est elle qui le garde. » |
+| Texte long du Carnet | « Une ancienne cicatrice traverse le flanc du Grand Foudroyé. À chaque décharge, elle retrouve son éclat. Nul ne sait s'il porte la foudre ou si c'est elle qui le porte. » *(texte de l'auteur, 2026-12-10)* |
 
 ---
 
