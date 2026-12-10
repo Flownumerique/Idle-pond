@@ -32,9 +32,10 @@ Les études et les prototypes avancent en parallèle. On **n'empile pas** de nou
 | Contenu | Six lieux jouables (la Noue, le Gour, l'Aven, la Fosse, la Faille, la Saumure), 62 paliers, 21 tribus, 118 succès, 21 chapitres, la fin (offrandes, générique, la mare continue). Tribus III à VI, textes, seuils du récit : **provisoires**. |
 | Interface | Écran téléphone en portrait (mare au centre, dock, volet à trois hauteurs), paysage, trois cadrages, carte des profondeurs, Carnet, œuf, réglages en six catégories. Vague UI/UX V2 des 8 et 9 décembre (PR #54 à #129). |
 | Royaume | Première tranche du refuge sous les racines (PR #128) et Noue élargie (PR #129) : dans le code, pas encore vécues en partie. |
-| Vérifié | Les **462 tests purs** sous .NET 8, parité comprise (`outils/dotnet`, 2026-12-09) ; le gabarit WebGL (15 scénarios Playwright). Dernière course complète des suites Unity sur `main` : à refaire — une grande partie de la vague UI/UX V2 a été écrite hors de l'éditeur. Effectifs indicatifs : ~963 EditMode, ~99 PlayMode (`RECETTE-WEBGL.md`). |
+| Vérifié | Les **471 tests purs** sous .NET 8, parité comprise (`outils/dotnet`, 2026-12-10) ; le gabarit WebGL (15 scénarios Playwright). Dernière course complète des suites Unity sur `main` : à refaire — une grande partie de la vague UI/UX V2 a été écrite hors de l'éditeur. Effectifs indicatifs : ~963 EditMode, ~99 PlayMode (`RECETTE-WEBGL.md`). |
 | Vraie partie | **Aucune.** Le relevé (`journal.jsonl`, `outils/lire_releve.py`) est prêt depuis le 2026-12-02. |
 | Validation automatique | `.github/workflows/tests.yml` (`docs/CI.md`) : tests purs .NET et gabarit sur runner GitHub à chaque push ; Unity sur un runner auto-hébergé **à installer** sur le PC. |
+| Lot du 2026-12-10 | Livrés sans passage dans Unity, **à recetter** : fichier de partie (#137), sons d'interface (#136), clavier et volet épinglé au PC (#135), mesure des performances (#52). Rédigés, **à valider** : fiches des tribus III à VI (#131), matrice de game feel (#59), planche des éveils (#134). |
 | Prototype | WebGL (navigateur, Vercel à la main : `PUBLIER.md`), Windows. Android / iOS : plus tard (ci-dessous). |
 
 ---

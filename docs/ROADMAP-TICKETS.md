@@ -9,11 +9,14 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 
 | État | Tickets |
 |---|---|
-| à concevoir | 37 |
-| prêt à développer | 7 |
-| en développement | 14 |
-| en attente d'art | 4 |
-| en attente de recette | 12 |
+| à concevoir | 35 |
+| prêt à développer | 2 |
+| en développement | 15 |
+| en attente d'art | 5 |
+| en attente de recette | 17 |
+
+Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52, #59, #131, #134,
+#135, #136, #137). Le code d'interface de ce lot n'a pas été compilé dans Unity.
 
 ## Phase 0 — Consolider
 
@@ -23,7 +26,7 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | #49 | Rendre le chargement WebGL résilient et permettre de réessayer | P0 | en attente de recette | Simuler loader inaccessible, coupure réseau et navigateur incompatible sur Safari iOS et Chromium réels. Le test du gabarit passe (`node outils/test_gabarit_webgl.js`, 15 scénarios, 2026-12-09). |
 | #50 | Afficher l’état de sauvegarde et fiabiliser la reprise sur navigateur | P0 | en attente de recette | Fermetures rapides et forcées, verrouillage, changement d'onglet, rechargement sur Safari et Chromium réels ; échec de stockage simulé ; tests PlayMode à faire tourner dans Unity. |
 | #51 | Valider les zones sûres, la lisibilité et l’accessibilité tactile sur mobile | P0 | en attente de recette | Matériel réel (décision Q6) : iPhone Safari, iPad Safari, ordinateur Chromium, Android Chrome dès que disponible ; encoche, barre d'accueil, rotation, dernière ligne de chaque panneau. Largeurs de conception 390 / 360 / 320 px CSS (Q36). |
-| #52 | Mesurer les performances WebGL et l’efficacité du mode économie d’énergie | P0 | prêt à développer | Protocole de mesure (version, appareil, navigateur, état de la mare), FPS, mémoire, bénéfice de l'économie d'énergie, sur appareils réels. Fluidité et lisibilité avant lumières et effets (Q36). |
+| #52 | Mesurer les performances WebGL et l’efficacité du mode économie d’énergie | P0 | en attente de recette | Outil de mesure livré (Réglages ▸ À propos), protocole `docs/etudes/PROTOCOLE-PERFORMANCES.md` ; mesures sur appareils réels à faire. |
 | #53 | Organiser la recette WebGL complète et les tests de non-régression après intégration | P0 | en attente de recette | Dérouler `RECETTE-WEBGL.md` sur le build publié, une fois les suites Unity vertes ; compléter l'inventaire des appareils avec l'auteur (Q6). |
 | #130 | Rétablir la validation automatique : runner auto-hébergé sur le PC Unity | P0 | en développement | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #139 | Faisabilité des builds Android et iOS | P2 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
@@ -52,16 +55,16 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | #41 | Ajouter une carte verticale des profondeurs et des lieux découverts | P1 | en développement | Accès à chaque étage et retour au fond depuis la carte ; fiche de lieu illustrée. |
 | #43 | Centraliser le suivi des expéditions et mettre en scène leur retour | P1 | en attente d'art | Code livré (widget du voyage, retour chiffré). Reste l'animation discrète du retour : voir le ticket d'art lié. |
 | #44 | Mettre en scène la renaissance et l’éclosion de l’alevin | P1 | en attente d'art | Code livré (préparer / dépenser séparés, bilan immédiat). Reste l'animation de l'éclosion (œuf, larve, alevin) : voir le ticket d'art lié. |
-| #59 | UI/UX V2 — harmoniser le game feel visuel et sonore | P1 | prêt à développer | Trois intensités de retour, retours propres à chaque peuple ; sons d'interface discrets (Q28, ticket lié). |
+| #59 | UI/UX V2 — harmoniser le game feel visuel et sonore | P1 | en développement | Sons d'interface (#136) répartis ; matrice `docs/UI-UX-V2-GAME-FEEL.md`. Reste : retours propres à chaque peuple (art #61), vibration du héros qui grandit (à valider), recette. |
 | #66 | UI/UX V2 — repenser l’accueil, le menu et l’organisation des réglages | P1 | en développement | Accueil avec la vraie mare ; pictogrammes des six catégories (Q25) ; focus clavier visible ; import / export par fichier en P2 (Q24, ticket lié). |
 | #124 | Restaurer le contexte de jeu à la reprise sans interrompre la mare | P1 | à concevoir | Restaurer le contexte de jeu à la reprise ; toute nouvelle persistance exige un arbitrage. |
-| #135 | Disposition PC dédiée en trois colonnes, navigation clavier et focus visible | P1 | prêt à développer | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #135 | Disposition PC dédiée en trois colonnes, navigation clavier et focus visible | P1 | en attente de recette | Clavier complet (Tab, Entrée, Espace), focus visible, volet épinglé par défaut au PC. À vérifier dans Unity. |
 | #39 | Réorganiser la Bibliothèque en encyclopédie et journal du récit | P2 | en développement | Illustrations des chapitres et thème papier (art) ; accès aux vies depuis le Carnet. |
 | #45 | Conserver un historique consultable des vies précédentes | P2 | en attente de recette | « Tes vies » livré, sans nouvelle donnée de sauvegarde (Q13 : on garde « non relevé »). Reste : recette. |
 | #46 | Ajouter un mode contemplation et un affichage minimaliste de la mare | P2 | en attente de recette | Pan dans l'habitat étendu ; essais tablette et rotation. |
 | #57 | UI/UX V2 — approfondir les achats groupés et l'observatoire économique optionnel | P2 | en attente de recette | ×10 et Max livrés ; recette. |
-| #136 | Sons d'interface très discrets | P2 | prêt à développer | Créé le 2026-12-09 à partir des décisions de l'auteur. |
-| #137 | Import et export de la partie par fichier | P2 | prêt à développer | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #136 | Sons d'interface très discrets | P2 | en attente de recette | Six sons provisoires, limiteur de rafale, catalogue à jour. À écouter dans Unity. |
+| #137 | Import et export de la partie par fichier | P2 | en attente de recette | Export et import par fichier (navigateur et PC), même examen et copie de secours que le code. À vérifier dans Unity et WebGL. |
 | #138 | Notifications locales facultatives | P2 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 
 ## Phase 3 — Le premier refuge
@@ -93,9 +96,9 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | #42 | Renforcer la personnalité visuelle des espèces et des bancs | P1 | à concevoir | Après les fiches de tribus (Q30). |
 | #61 | DA — préparer et valider les dix sources Aseprite pour le bestiaire fantasy | P1 | en développement | Grenouille dorée : vérifier dans le rendu réel (animations, contraste) avant import ; droits documentés avant toute publication commerciale (Q33). |
 | #102 | Donner aux reliques une identité narrative et visuelle | P1 | à concevoir | — |
-| #131 | Fiches de validation des tribus III à VI, lieu par lieu (l'Aven d'abord) | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #131 | Fiches de validation des tribus III à VI, lieu par lieu (l'Aven d'abord) | P1 | en attente de recette | Fiches rédigées : Aven (lot 1) et Fosse, Faille, Saumure (lots 2 à 4), dans `docs/etudes/2026-12-10-fiches-tribus-*.md`. Validation de l'auteur attendue. |
 | #132 | Reprendre les textes du récit, actes I à III d'abord | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
-| #134 | Les quatre éveils du héros : runes, voile, étincelles et anneau, aura | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #134 | Les quatre éveils du héros : runes, voile, étincelles et anneau, aura | P1 | en attente d'art | Planche de comparaison `docs/da/travail/2026-12-10-eveils/` : runes (I) trop discrètes, voile du stade 2 à vérifier. |
 | #140 | Art : l'animation de l'éclosion (œuf, larve, alevin) | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #141 | Art : l'animation discrète du retour d'expédition | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #89 | Différencier l'identité visuelle, sonore et exploratoire des territoires | P2 | à concevoir | Le Gour après la Noue (Q34). |
