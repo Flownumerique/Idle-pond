@@ -132,6 +132,8 @@ namespace IdlePond.Jeu.UI
             ConstruirePanneaux();
 
             racine.RegisterCallback<GeometryChangedEvent>(SurGeometrie);
+            // #136 : un bouton indisponible qu'on touche le dit d'un son sourd, sans rien faire.
+            racine.RegisterCallback<PointerUpEvent>(SurToucherDUnBouton, TrickleDown.TrickleDown);
             partie.EtatChange += SurEtat;
             partie.SuccesDeclenches += SurSucces;
             partie.RetourAffiche += SurRetour;
@@ -181,6 +183,7 @@ namespace IdlePond.Jeu.UI
             classeDeFormat = null;
             reglagesAppliques = null;
             racine?.UnregisterCallback<GeometryChangedEvent>(SurGeometrie);
+            racine?.UnregisterCallback<PointerUpEvent>(SurToucherDUnBouton, TrickleDown.TrickleDown);
             racine = null;
             CadreDeScene = null;
             partie = null;
@@ -1088,6 +1091,9 @@ namespace IdlePond.Jeu.UI
             // Ticket #32 : Mare refermée, ses améliorations reviendront au lieu actuel.
             if (tiroirPrecedent == Tiroir.Especes && actif != Tiroir.Especes) ameliorationsDuLieu?.Viser(null);
             var changeDeTiroir = tiroirPrecedent != actif;
+            // #136 : ouvrir, fermer ou passer d'un tiroir à l'autre se fait entendre, très bas.
+            var sonDuTiroir = Scene.Sons.EffetDuTiroir(tiroirPrecedent != Tiroir.Aucun, actif != Tiroir.Aucun, !changeDeTiroir);
+            if (sonDuTiroir != null) JouerLInterface(sonDuTiroir.Value);
             tiroirPrecedent = actif;
             // Quitter les réglages, même pour un autre tiroir, désarme ce qui attendait une
             // confirmation : un seul toucher au retour ne doit rien effacer.
@@ -1229,6 +1235,24 @@ namespace IdlePond.Jeu.UI
             }).StartingIn(50);
         }
         CarteDesProfondeurs carteDesProfondeurs;
+
+        /// #136 : joue un son d'interface, si la scène et son joueur de sons sont là.
+        void JouerLInterface(Scene.Effet effet) => SceneDessinee()?.JoueurDeSons?.Interface(effet, Time.realtimeSinceStartupAsDouble);
+
+        /// <summary>
+        /// #136 : un toucher sur un bouton marqué `inactif` (un achat hors de portée, une action
+        /// indisponible) joue le son « indisponible ». Le bouton lui-même ne change pas : son
+        /// prix et son bénéfice restent lisibles, comme avant.
+        /// </summary>
+        void SurToucherDUnBouton(PointerUpEvent evt)
+        {
+            for (var e = evt.target as VisualElement; e != null && e != racine; e = e.parent)
+            {
+                if (!e.ClassListContains("bouton")) continue;
+                if (e.ClassListContains("inactif")) JouerLInterface(Scene.Effet.Indisponible);
+                return;
+            }
+        }
 
         Scene.SceneDeLaMare SceneDessinee()
         {

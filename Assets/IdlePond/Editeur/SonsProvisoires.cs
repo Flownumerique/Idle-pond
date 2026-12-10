@@ -24,6 +24,8 @@ namespace IdlePond.Editeur
             // En queue (2026-12-01) : les noms déjà là gardent leur rang.
             "ambiance-aven",
             "ambiance-fosse", "ambiance-faille", "ambiance-saumure",
+            // #136 (Q28, 2026-12-09) : les sons d'interface, très discrets.
+            "ui-ouverture", "ui-fermeture", "ui-selection", "ui-achat", "ui-indisponible", "ui-important",
         };
 
         /// Chemin relatif à `Art/` → octets WAV.
@@ -44,6 +46,12 @@ namespace IdlePond.Editeur
                 ["ambiance-fosse"] = AmbianceFosse,
                 ["ambiance-faille"] = AmbianceFaille,
                 ["ambiance-saumure"] = AmbianceSaumure,
+                ["ui-ouverture"] = UiOuverture,
+                ["ui-fermeture"] = UiFermeture,
+                ["ui-selection"] = UiSelection,
+                ["ui-achat"] = UiAchat,
+                ["ui-indisponible"] = UiIndisponible,
+                ["ui-important"] = UiImportant,
             };
             var sortie = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
             foreach (var nom in NOMS) sortie[Chemin(nom)] = Wav.Encoder(EnFlottants(sons[nom]()));
@@ -197,6 +205,76 @@ namespace IdlePond.Editeur
             for (var k = 0; k < 5; k++)
                 foreach (var (h, a) in new[] { (1.0, 0.05), (2.0, 0.03), (3.0, 0.02) })
                     Sinus(x, debut + k * 0.045, 0.04, _ => hauteur * h, t => a * Math.Sin(Math.PI * t / 0.04));
+        }
+
+        // ── Les sons d'interface (#136) ───────────────────────────────────────────────────
+        // Courts, doux, sans attaque sèche : de l'eau et du bois plutôt que des clics. Ils
+        // sont joués bas (`JoueurDeSons.BASE_INTERFACE`) ; la crête ici reste celle des autres
+        // pour que le test « ni muet » s'applique à tous.
+
+        /// Un panneau qui s'ouvre : un souffle d'eau qui monte, une petite note claire.
+        static double[] UiOuverture()
+        {
+            var x = Effet(0.3);
+            var souffle = PasseBas(BruitBlanc(x.Length, 101), i => 600 + 2400 * Math.Min(1, i / F / 0.2));
+            Multiplier(souffle, t => Math.Min(1, t / 0.08) * Math.Exp(-t / 0.09));
+            Ajouter(x, souffle, 0.6);
+            Sinus(x, 0.04, 0.25, t => 660 + 220 * Math.Min(1, t / 0.08), Percussion(0.35, 0.01, 0.07));
+            return Finir(x, 0.5, 0.03);
+        }
+
+        /// Un panneau qui se ferme : le même souffle, qui descend.
+        static double[] UiFermeture()
+        {
+            var x = Effet(0.28);
+            var souffle = PasseBas(BruitBlanc(x.Length, 103), i => 2600 - 2000 * Math.Min(1, i / F / 0.2));
+            Multiplier(souffle, t => Math.Min(1, t / 0.03) * Math.Exp(-t / 0.08));
+            Ajouter(x, souffle, 0.6);
+            Sinus(x, 0.0, 0.22, t => 660 - 220 * Math.Min(1, t / 0.1), Percussion(0.3, 0.008, 0.06));
+            return Finir(x, 0.5, 0.03);
+        }
+
+        /// Une sélection : une goutte de bois, très brève.
+        static double[] UiSelection()
+        {
+            var x = Effet(0.12);
+            Sinus(x, 0, 0.12, _ => 1046.5, Percussion(0.6, 0.002, 0.025));
+            Sinus(x, 0, 0.12, _ => 2093.0, Percussion(0.15, 0.002, 0.012));
+            return Finir(x, 0.45, 0.01);
+        }
+
+        /// Un achat ordinaire : deux notes qui montent d'une quinte, rondes.
+        static double[] UiAchat()
+        {
+            var x = Effet(0.32);
+            Sinus(x, 0.0, 0.2, _ => 784.0, Percussion(0.5, 0.004, 0.05));
+            Sinus(x, 0.07, 0.25, _ => 1174.7, Percussion(0.45, 0.004, 0.07));
+            return Finir(x, 0.5, 0.03);
+        }
+
+        /// Une action indisponible : un « tok » sourd et bas, sans reproche.
+        static double[] UiIndisponible()
+        {
+            var x = Effet(0.18);
+            Sinus(x, 0, 0.18, t => 220 - 60 * t, Percussion(0.7, 0.003, 0.04));
+            var grain = PasseBas(BruitBlanc(x.Length, 107), 500);
+            Multiplier(grain, t => Math.Exp(-t / 0.02));
+            Ajouter(x, grain, 0.3);
+            return Finir(x, 0.45, 0.02);
+        }
+
+        /// Un achat ou une découverte importante : trois notes en arpège et un halo.
+        static double[] UiImportant()
+        {
+            var x = Effet(0.9);
+            var notes = new[] { 659.25, 880.0, 1318.5 };
+            for (var k = 0; k < notes.Length; k++)
+            {
+                var f = notes[k];
+                Sinus(x, k * 0.08, 0.9 - k * 0.08, _ => f, Percussion(0.4, 0.006, 0.22));
+            }
+            Sinus(x, 0.16, 0.7, _ => 2637.0, Percussion(0.06, 0.05, 0.25));
+            return Finir(x, 0.55, 0.06);
         }
 
         // ── Les effets ────────────────────────────────────────────────────────────────────

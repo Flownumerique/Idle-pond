@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 3337263ff61a4780bb2c5b809f9b1ef4
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 1
+    quality: 1
+    conversionMode: 0
+    preloadAudioData: 0
+  platformSettingOverrides: {}
+  forceToMono: 1
+  normalize: 0
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData: idlepond:provisoire:9898294AD2A567CF8CE4785E1496D236FEB2DE86
+  assetBundleName: 
+  assetBundleVariant: 
