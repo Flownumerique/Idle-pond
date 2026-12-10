@@ -53,5 +53,39 @@ namespace IdlePond.Tests
             Assert.That(Rappels.AttenteDeLaMarePleine(pleine), Is.Null);
             Assert.That(Rappels.Prevoir(pleine).Any(r => r.Genre == GenreDeRappel.MarePleine), Is.False);
         }
-    }
+    
+        [Test, Description("2026-12-10 : une renaissance qui rappelle l'expédition annule son rappel")]
+        public void Ce_qui_n_a_plus_lieu_est_annule()
+        {
+            var etat = EtatDeTravail.Creer();
+            var enRoute = etat with { Cycle = etat.Cycle with { Expedition = new EtatExpedition("vairon", "gour", 3600, new Decimal(10)) } };
+            var programmes = Rappels.Programmer(enRoute, 0);
+            var sans = etat with { Cycle = etat.Cycle with { Expedition = null } };
+            var r = Rappels.Reconcilier(programmes, Rappels.Programmer(sans, 1000));
+            Assert.That(r.Annuler.Any(x => x.Genre == GenreDeRappel.ExpeditionRentree), Is.True);
+            Assert.That(r.Programmer.Any(x => x.Genre == GenreDeRappel.ExpeditionRentree), Is.False);
+        }
+
+        [Test, Description("rien ne bouge : rien à faire ; l'instant bouge : on reprogramme")]
+        public void Reconcilier_ne_touche_que_ce_qui_change()
+        {
+            var a = new RappelProgramme(GenreDeRappel.ExpeditionRentree, 3_600_000, "x", false);
+            var stable = Rappels.Reconcilier(new[] { a }, new[] { a with { InstantMs = a.InstantMs + 1000 } });
+            Assert.That(stable.Annuler, Is.Empty);
+            Assert.That(stable.Programmer, Is.Empty);
+            var bouge = Rappels.Reconcilier(new[] { a }, new[] { a with { InstantMs = a.InstantMs + 600_000 } });
+            Assert.That(bouge.Annuler.Count, Is.EqualTo(1));
+            Assert.That(bouge.Programmer.Single().InstantMs, Is.EqualTo(a.InstantMs + 600_000));
+        }
+
+        [Test, Description("prévoir ne touche pas à la partie : un rappel ne crédite rien")]
+        public void Prevoir_ne_change_rien()
+        {
+            var etat = EtatDeTravail.Creer();
+            etat = etat with { Cycle = etat.Cycle with { Expedition = new EtatExpedition("vairon", "gour", 3600, new Decimal(10)) } };
+            var avant = Persistance.Exporter(etat, 0);
+            Rappels.Programmer(etat, 0);
+            Assert.That(Persistance.Exporter(etat, 0), Is.EqualTo(avant));
+        }
+}
 }
