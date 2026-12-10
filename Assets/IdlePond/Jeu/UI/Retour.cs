@@ -83,7 +83,7 @@ namespace IdlePond.Jeu.UI
             // Un lien vers la Bibliothèque, seulement quand il y a de quoi y lire.
             versLaBibliotheque = Elements.Conteneur("lien retour-voir-detail", "retour-bibliotheque");
             versLaBibliotheque.Add(Elements.Texte("sm", E.RETOUR_VOIR_LA_BIBLIOTHEQUE));
-            if (surBibliotheque != null) versLaBibliotheque.AddManipulator(new Clickable(surBibliotheque));
+            if (surBibliotheque != null) versLaBibliotheque.AddManipulator(new Clic(surBibliotheque));
             Elements.Montrer(versLaBibliotheque, false);
             if (surBibliotheque != null) carte.Add(versLaBibliotheque);
 
@@ -92,7 +92,7 @@ namespace IdlePond.Jeu.UI
             voirLeDetail = Elements.Conteneur("lien retour-voir-detail", "retour-voir-detail");
             libelleDuDetail = Elements.Texte("sm", E.RETOUR_VOIR_DETAIL);
             voirLeDetail.Add(libelleDuDetail);
-            voirLeDetail.AddManipulator(new Clickable(() => Deplier(!detailOuvert)));
+            voirLeDetail.AddManipulator(new Clic(() => Deplier(!detailOuvert)));
             carte.Add(voirLeDetail);
             detail = Elements.Conteneur("retour-replie", "retour-detail");
             // Le séjour rapporté, et la jauge de ses tranches : le joueur voit sans lire de
@@ -127,7 +127,7 @@ namespace IdlePond.Jeu.UI
 
             var reprendre = Elements.Conteneur("bouton retour-reprendre", "retour-reprendre");
             reprendre.Add(Elements.Texte("base titre texte", E.RETOUR_REPRENDRE));
-            reprendre.AddManipulator(new Clickable(Fermer));
+            reprendre.AddManipulator(new Clic(Fermer));
             carte.Add(reprendre);
 
             racine.Add(carte);

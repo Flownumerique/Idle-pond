@@ -76,7 +76,7 @@ namespace IdlePond.Jeu.UI
                 var apercu = Elements.Texte("doux xs expedition-apercu", "", "apercu-" + espece.Id + "-" + lieu.Id);
                 bouton.Add(apercu);
                 var cible = lieu.Id;
-                bouton.AddManipulator(new Clickable(() => surDepart(espece.Id, cible)));
+                bouton.AddManipulator(new Clic(() => surDepart(espece.Id, cible)));
                 departs.Add(bouton);
                 boutons.Add((lieu, bouton, apercu));
             }

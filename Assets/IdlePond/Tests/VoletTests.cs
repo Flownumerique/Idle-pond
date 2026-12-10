@@ -73,5 +73,17 @@ namespace IdlePond.Tests
             Assert.That(Volet.Epingle, Is.False);
             Assert.That(Volet.Replie, Is.False);
         }
+
+        [Test, Description("#135 (Q27) : au PC, le volet est épinglé tant que le joueur n'a rien choisi")]
+        public void Au_pc_le_volet_est_epingle_par_defaut()
+        {
+            Volet.Oublier();
+            Assert.That(Volet.EpingleAuPc, Is.True);
+            Assert.That(Volet.Epingle, Is.False, "hors PC, rien n'est épinglé par défaut");
+            Volet.Epingle = !Volet.EpingleAuPc;
+            Assert.That(Volet.EpingleAuPc, Is.False, "le choix du joueur l'emporte");
+            Volet.Oublier();
+            Assert.That(Volet.EpingleAuPc, Is.True);
+        }
     }
 }

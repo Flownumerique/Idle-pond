@@ -52,7 +52,7 @@ namespace IdlePond.Jeu.UI
             Racine = Elements.Conteneur("bouton " + classe, nom);
             texte = Elements.Texte("base titre", libelle);
             Racine.Add(texte);
-            Racine.AddManipulator(new Clickable(() =>
+            Racine.AddManipulator(new Clic(() =>
             {
                 if (confirmation.Toucher(0))
                 {

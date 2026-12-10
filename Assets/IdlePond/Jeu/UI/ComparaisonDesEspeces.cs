@@ -96,7 +96,7 @@ namespace IdlePond.Jeu.UI
             var lien = Elements.Conteneur("lien comparaison-bascule", "comparaison-bascule");
             bascule = Elements.Texte("sm", E.COMPARER);
             lien.Add(bascule);
-            lien.AddManipulator(new Clickable(() => Ouvrir(!Ouverte)));
+            lien.AddManipulator(new Clic(() => Ouvrir(!Ouverte)));
             Racine.Add(lien);
 
             panneau = Elements.Conteneur("carte comparaison-panneau", "comparaison-panneau");
@@ -122,7 +122,7 @@ namespace IdlePond.Jeu.UI
         {
             var puce = Elements.Conteneur("filtre", "tri-" + tri.ToString().ToLowerInvariant());
             puce.Add(Elements.Texte("sm", libelle));
-            puce.AddManipulator(new Clickable(() => Trier(tri)));
+            puce.AddManipulator(new Clic(() => Trier(tri)));
             tris.Add(puce);
             puces[tri] = puce;
         }

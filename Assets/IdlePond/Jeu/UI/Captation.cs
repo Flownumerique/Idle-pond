@@ -54,7 +54,7 @@ namespace IdlePond.Jeu.UI
 
             var fermer = Elements.Conteneur("lien");
             fermer.Add(Elements.Texte("tu base", E.FERMER));
-            fermer.AddManipulator(new Clickable(surFermeture));
+            fermer.AddManipulator(new Clic(surFermeture));
             haut.Add(fermer);
             racine.Add(haut);
 

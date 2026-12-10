@@ -227,7 +227,7 @@ namespace IdlePond.Jeu.UI
             // Navigation du 2026-12-08 : Explorer mène à la carte, dès deux profondeurs ouvertes.
             versLaCarte = Elements.Conteneur("bouton bouton-sobre explorer-carte", "explorer-carte");
             versLaCarte.Add(Elements.Texte("base titre", E.EXPLORER_LA_CARTE));
-            versLaCarte.AddManipulator(new Clickable(OuvrirLaCarte));
+            versLaCarte.AddManipulator(new Clic(OuvrirLaCarte));
             racine.Q<VisualElement>("tiroir-debloquer")?.Insert(0, versLaCarte);
 
             // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
@@ -395,7 +395,7 @@ namespace IdlePond.Jeu.UI
             });
             ConstruireLaTeteDuTiroir(racine.Q<VisualElement>("tiroir-tete"));
             // Toucher la mare voilée referme le tiroir : on revient à la vue sans viser.
-            voile.AddManipulator(new Clickable(() => dock.Fermer()));
+            voile.AddManipulator(new Clic(() => dock.Fermer()));
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
@@ -427,8 +427,8 @@ namespace IdlePond.Jeu.UI
             var fermer = Elements.Conteneur("tiroir-fermer", "tiroir-fermer");
             fermer.Add(new Icone(Icones.CROIX));
             fermer.tooltip = E.VOLET_FERMER;
-            fermer.AddManipulator(new Clickable(() => dock.Fermer()));
-            ClavierDuVolet.Activer(fermer, () => dock.Fermer());
+            // `Clic` donne aussi le clavier (focus, Entrée, Espace) : #135.
+            fermer.AddManipulator(new Clic(() => dock.Fermer()));
             tete.Add(fermer);
             // Le menu se pose sur le tiroir, après la liste : il la recouvre au lieu de se glisser dessous.
             voletMenu = Elements.Conteneur("volet-menu", "volet-menu");
@@ -444,7 +444,7 @@ namespace IdlePond.Jeu.UI
             });
             voletEpingler = CommandeDuVolet(voletMenu, Icones.EPINGLE, "volet-epingler", E.VOLET_EPINGLER, () =>
             {
-                Volet.Epingle = !Volet.Epingle;
+                Volet.Epingle = !Volet.EpingleAuPc;
                 OuvrirLeMenuDuVolet(false);
                 AppliquerLeVolet();
             });
@@ -465,8 +465,7 @@ namespace IdlePond.Jeu.UI
             var bouton = Elements.Conteneur("volet-bouton", nom);
             bouton.Add(new Icone(grille));
             bouton.tooltip = libelle;
-            bouton.AddManipulator(new Clickable(action));
-            ClavierDuVolet.Activer(bouton, action);
+            bouton.AddManipulator(new Clic(action));
             parent.Add(bouton);
             return bouton;
         }
@@ -518,7 +517,7 @@ namespace IdlePond.Jeu.UI
             Volet.Replie = replie;
             AppliquerLeVolet();
         }
-        public bool VoletEpingle => Volet.Epingle && EstAuPc;
+        public bool VoletEpingle => Volet.EpingleAuPc && EstAuPc;
         public bool VoletReplie => Volet.Replie && EstAuPc;
         bool EstAuPc => racine != null && racine.ClassListContains(Adaptation.CLASSE_PC);
 

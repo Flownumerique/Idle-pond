@@ -66,7 +66,7 @@ namespace IdlePond.Jeu.UI
             lecteur = Elements.Conteneur("carte journal-lecteur", "journal-lecteur");
             var retour = Elements.Conteneur("lien journal-retour", "journal-retour");
             retour.Add(Elements.Texte("sm", E.JOURNAL_TOUS_LES_CHAPITRES));
-            retour.AddManipulator(new Clickable(() => Lire(null)));
+            retour.AddManipulator(new Clic(() => Lire(null)));
             lecteur.Add(retour);
             lecteurActe = Elements.Texte("doux xs journal-acte", "", "journal-lecteur-acte");
             lecteurTitre = Elements.Texte("titre lg", "", "journal-lecteur-titre");
@@ -77,10 +77,10 @@ namespace IdlePond.Jeu.UI
             var navigation = Elements.Conteneur("rangee entre journal-navigation");
             precedent = Elements.Conteneur("lien journal-precedent", "journal-precedent");
             precedent.Add(Elements.Texte("sm", E.JOURNAL_PRECEDENT));
-            precedent.AddManipulator(new Clickable(() => Voisin(-1)));
+            precedent.AddManipulator(new Clic(() => Voisin(-1)));
             suivant = Elements.Conteneur("lien journal-suivant", "journal-suivant");
             suivant.Add(Elements.Texte("sm", E.JOURNAL_SUIVANT));
-            suivant.AddManipulator(new Clickable(() => Voisin(1)));
+            suivant.AddManipulator(new Clic(() => Voisin(1)));
             navigation.Add(precedent);
             navigation.Add(suivant);
             lecteur.Add(navigation);
@@ -138,7 +138,7 @@ namespace IdlePond.Jeu.UI
             carte.Add(Elements.Texte("titre base", titre));
             if (avecExtrait) carte.Add(Elements.Texte("sm journal-texte journal-extrait", Extrait(texte)));
             var id = chapitre.Id;
-            carte.AddManipulator(new Clickable(() => Lire(id)));
+            carte.AddManipulator(new Clic(() => Lire(id)));
             return carte;
         }
 

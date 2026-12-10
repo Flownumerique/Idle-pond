@@ -203,7 +203,7 @@ namespace IdlePond.Jeu.UI
                 var id = lieu.Id;
                 page.Puce = Elements.Conteneur("filtre", "ameliorations-lieu-" + id);
                 page.Puce.Add(Elements.Texte("sm", Format.NomDeLAssiseCapitale(id)));
-                page.Puce.AddManipulator(new Clickable(() => Viser(id)));
+                page.Puce.AddManipulator(new Clic(() => Viser(id)));
                 puces.Add(page.Puce);
                 page.Liste = new ListeDeBonus(RegistreDesBonus.DuLieu(id), surAchat);
                 page.Racine = page.Liste.Racine;
@@ -296,7 +296,7 @@ namespace IdlePond.Jeu.UI
         {
             var puce = Elements.Conteneur("filtre", nom);
             puce.Add(Elements.Texte("sm", libelle));
-            puce.AddManipulator(new Clickable(() => Ouvrir(page)));
+            puce.AddManipulator(new Clic(() => Ouvrir(page)));
             barre.Add(puce);
             puces[page] = puce;
             return puce;

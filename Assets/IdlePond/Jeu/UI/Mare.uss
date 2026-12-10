@@ -3203,3 +3203,18 @@
 .marques-note {
     margin-top: 6px;
 }
+
+/* #135 (Q27) : au clavier, tout ce qui se clique se voit quand il a le focus (Tab, Maj+Tab,
+   puis Entree ou Espace). Un liseré de la couleur du mana, sans changer la taille. */
+.bouton:focus,
+.dock-bouton:focus,
+.carte:focus,
+.lien:focus,
+.filtre:focus,
+.puce:focus,
+.onglet:focus,
+.marque-ligne:focus,
+.portrait-point:focus {
+    border-width: 3px;
+    border-color: var(--couleur-mana);
+}

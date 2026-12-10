@@ -38,7 +38,7 @@ namespace IdlePond.Jeu.UI
         {
             var puce = Elements.Conteneur("filtre", nom);
             puce.Add(Elements.Texte("sm", libelle));
-            puce.AddManipulator(new Clickable(() => Ouvrir(page)));
+            puce.AddManipulator(new Clic(() => Ouvrir(page)));
             barre.Add(puce);
             puces[page] = puce;
         }

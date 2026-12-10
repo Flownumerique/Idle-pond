@@ -87,14 +87,33 @@ namespace IdlePond.Jeu.UI
         /// Retenir le choix du joueur pour ce tiroir, le temps de la session.
         public static void Retenir(Tiroir tiroir, HauteurDuVolet hauteur) => choisies[tiroir] = hauteur;
 
-        public static bool Epingle { get; set; }
+        /// <summary>
+        /// #135 (décision Q27 du 2026-12-09) : au PC, le volet de gestion est une colonne à
+        /// part entière, pas un tiroir de téléphone agrandi : il s'épingle de lui-même, tant que
+        /// le joueur n'a pas choisi autrement pendant la session.
+        /// </summary>
+        public const bool EPINGLE_PAR_DEFAUT_AU_PC = true;
+
+        /// Le choix du joueur pendant la session ; null tant qu'il n'a rien choisi.
+        public static bool? EpingleChoisi { get; set; }
+
+        /// Épinglé par choix explicite (hors PC, rien ne s'épingle par défaut).
+        public static bool Epingle
+        {
+            get => EpingleChoisi ?? false;
+            set => EpingleChoisi = value;
+        }
+
+        /// Épinglé au PC : le choix du joueur, sinon `EPINGLE_PAR_DEFAUT_AU_PC`.
+        public static bool EpingleAuPc => EpingleChoisi ?? EPINGLE_PAR_DEFAUT_AU_PC;
+
         public static bool Replie { get; set; }
 
         /// Pour les tests : la session repart des valeurs d'origine.
         public static void Oublier()
         {
             choisies.Clear();
-            Epingle = false;
+            EpingleChoisi = null;
             Replie = false;
         }
     }

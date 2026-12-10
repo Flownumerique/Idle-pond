@@ -108,7 +108,7 @@ namespace IdlePond.Jeu.UI
             var tete = Elements.Conteneur("reglages-tete", "reglages-tete");
             retour = Elements.Conteneur("bouton bouton-sobre bouton-compact reglages-retour", "reglages-retour");
             retour.Add(Elements.Texte("sm", E.REGLAGES_RETOUR));
-            retour.AddManipulator(new Clickable(() => Ouvrir(CategorieDeReglages.Sommaire)));
+            retour.AddManipulator(new Clic(() => Ouvrir(CategorieDeReglages.Sommaire)));
             tete.Add(retour);
             titreDeLaPage = Elements.Texte("titre lg reglages-titre", "", "reglages-titre");
             tete.Add(titreDeLaPage);
@@ -147,7 +147,7 @@ namespace IdlePond.Jeu.UI
             textes.Add(Elements.Texte("doux sm", detail));
             carte.Add(textes);
             carte.Add(Elements.Texte("titre lg doux", "›"));
-            carte.AddManipulator(new Clickable(() => Ouvrir(categorie)));
+            carte.AddManipulator(new Clic(() => Ouvrir(categorie)));
             sommaire.Add(carte);
         }
 
@@ -285,7 +285,7 @@ namespace IdlePond.Jeu.UI
                 maintenant.EnableInClassList("inactif", enCours);
                 Elements.Poser(libelleMaintenant, enCours ? E.SAUVEGARDE_EN_COURS_BOUTON : E.SAUVEGARDER_MAINTENANT);
             }
-            maintenant?.AddManipulator(new Clickable(() =>
+            maintenant?.AddManipulator(new Clic(() =>
             {
                 if (transfert.SauvegarderMaintenant()) LireLaSauvegarde();
             }));
@@ -343,7 +343,7 @@ namespace IdlePond.Jeu.UI
             var libelle = Elements.Texte("base titre", E.COPIER_LE_CODE);
             copier.Add(libelle);
             IVisualElementScheduledItem minuterie = null;
-            copier.AddManipulator(new Clickable(() =>
+            copier.AddManipulator(new Clic(() =>
             {
                 var texte = transfert.Exporter();
                 code.value = texte;
@@ -362,7 +362,7 @@ namespace IdlePond.Jeu.UI
                 enregistrer.Add(Elements.Texte("base titre", E.ENREGISTRER_UN_FICHIER));
                 var issueDuFichier = Elements.Texte("doux sm reglages-detail", "", "issue-du-fichier");
                 Elements.Montrer(issueDuFichier, false);
-                enregistrer.AddManipulator(new Clickable(() =>
+                enregistrer.AddManipulator(new Clic(() =>
                 {
                     Elements.Poser(issueDuFichier, transfert.EnregistrerUnFichier());
                     Elements.Montrer(issueDuFichier, true);
@@ -404,7 +404,7 @@ namespace IdlePond.Jeu.UI
             examen.Add(remplacer);
             var annuler = Elements.Conteneur("bouton bouton-sobre reglages-action", "code-annuler");
             annuler.Add(Elements.Texte("base titre", E.ANNULER));
-            annuler.AddManipulator(new Clickable(() =>
+            annuler.AddManipulator(new Clic(() =>
             {
                 Elements.Montrer(examen, false);
                 Fermer();
@@ -414,7 +414,7 @@ namespace IdlePond.Jeu.UI
 
             var lire = Elements.Conteneur("bouton bouton-sobre reglages-action", "lire-le-code");
             lire.Add(Elements.Texte("base titre", E.LIRE_CE_CODE));
-            lire.AddManipulator(new Clickable(() =>
+            lire.AddManipulator(new Clic(() =>
             {
                 Fermer();
                 fichierLu = null;
@@ -455,7 +455,7 @@ namespace IdlePond.Jeu.UI
                 reprendre.Add(ouvrir);
                 if (transfert.ChoisirUnFichier != null)
                 {
-                    ouvrir.AddManipulator(new Clickable(() => transfert.ChoisirUnFichier(texte =>
+                    ouvrir.AddManipulator(new Clic(() => transfert.ChoisirUnFichier(texte =>
                     {
                         // Annulé : rien ne change, rien ne se dit.
                         if (texte != null) ExaminerLeTexte(texte);
@@ -466,7 +466,7 @@ namespace IdlePond.Jeu.UI
                     listeDesFichiers = Elements.Conteneur("reglages-fichiers", "fichiers-proposes");
                     Elements.Montrer(listeDesFichiers, false);
                     reprendre.Add(listeDesFichiers);
-                    ouvrir.AddManipulator(new Clickable(() =>
+                    ouvrir.AddManipulator(new Clic(() =>
                     {
                         listeDesFichiers.Clear();
                         var (dossier, fichiers) = transfert.FichiersProposes();
@@ -480,7 +480,7 @@ namespace IdlePond.Jeu.UI
                                 var choix = Elements.Conteneur("bouton bouton-sobre bouton-compact reglages-action", "fichier-propose");
                                 choix.Add(Elements.Texte("sm", System.IO.Path.GetFileName(chemin)));
                                 var lu = chemin;
-                                choix.AddManipulator(new Clickable(() => ExaminerLeTexte(transfert.LireUnFichier?.Invoke(lu))));
+                                choix.AddManipulator(new Clic(() => ExaminerLeTexte(transfert.LireUnFichier?.Invoke(lu))));
                                 listeDesFichiers.Add(choix);
                             }
                         }
@@ -533,7 +533,7 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(issue, false);
             var enCours = false;
             IVisualElementScheduledItem minuterie = null;
-            bouton.AddManipulator(new Clickable(() =>
+            bouton.AddManipulator(new Clic(() =>
             {
                 if (enCours) return;
                 enCours = true;
@@ -639,8 +639,8 @@ namespace IdlePond.Jeu.UI
 
             // Le cran se compte en entiers : 0,1 ajouté dix fois ne fait pas tout à fait 1.
             double Crans(Reglages r, int sens) => Math.Round(lire(r) / cran + sens) * cran;
-            moins.AddManipulator(new Clickable(() => magasin.Modifier(r => ecrire(r, Math.Max(min, Crans(r, -1))))));
-            plus.AddManipulator(new Clickable(() => magasin.Modifier(r => ecrire(r, Math.Min(max, Crans(r, +1))))));
+            moins.AddManipulator(new Clic(() => magasin.Modifier(r => ecrire(r, Math.Max(min, Crans(r, -1))))));
+            plus.AddManipulator(new Clic(() => magasin.Modifier(r => ecrire(r, Math.Min(max, Crans(r, +1))))));
 
             rafraichisseurs.Add(r =>
             {
@@ -681,7 +681,7 @@ namespace IdlePond.Jeu.UI
                 var puce = Elements.Conteneur("filtre", option.Nom);
                 puce.Add(Elements.Texte("sm", option.Libelle));
                 var choisir = option.Choisir;
-                puce.AddManipulator(new Clickable(() => magasin.Modifier(choisir)));
+                puce.AddManipulator(new Clic(() => magasin.Modifier(choisir)));
                 puces.Add(puce);
                 var estActive = option.EstActive;
                 rafraichisseurs.Add(r => Elements.Marquer(puce, "actif", estActive(r)));

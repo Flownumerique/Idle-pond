@@ -49,7 +49,7 @@ namespace IdlePond.Jeu.UI
 
             var reprendre = Elements.Conteneur("bouton accueil-principal", "pause-reprendre");
             reprendre.Add(Elements.Texte("base titre accueil-principal-texte", E.REPRENDRE));
-            reprendre.AddManipulator(new Clickable(Fermer));
+            reprendre.AddManipulator(new Clic(Fermer));
             colonne.Add(reprendre);
             // Ticket #46 : regarder la mare sans l'interface, ou avec le seul mana.
             if (surVue != null)
@@ -87,7 +87,7 @@ namespace IdlePond.Jeu.UI
         {
             var bouton = Elements.Conteneur("bouton bouton-sobre", nom);
             bouton.Add(Elements.Texte("base titre", libelle));
-            bouton.AddManipulator(new Clickable(agir));
+            bouton.AddManipulator(new Clic(agir));
             return bouton;
         }
 
@@ -100,7 +100,7 @@ namespace IdlePond.Jeu.UI
             puce.Add(new Icone(pictogramme));
             var texte = Elements.Texte("sm", libelle, nom + "-etat");
             puce.Add(texte);
-            puce.AddManipulator(new Clickable(() => magasin.Modifier(r => ecrire(r, !lire(r)))));
+            puce.AddManipulator(new Clic(() => magasin.Modifier(r => ecrire(r, !lire(r)))));
             parent.Add(puce);
             rafraichisseurs.Add(r =>
             {

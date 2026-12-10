@@ -86,7 +86,7 @@ namespace IdlePond.Jeu.UI
                 var chapitre = suivante.Substring(Partie.ANNONCE_DE_CHAPITRE.Length);
                 ligne.AddToClassList("annonce-de-chapitre");
                 ligne.pickingMode = PickingMode.Position;
-                ligne.AddManipulator(new Clickable(() => surChapitre(chapitre)));
+                ligne.AddManipulator(new Clic(() => surChapitre(chapitre)));
             }
             lignes[suivante] = ligne;
             racine.Add(ligne);

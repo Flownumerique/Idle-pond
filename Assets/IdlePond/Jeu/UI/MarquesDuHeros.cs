@@ -92,7 +92,7 @@ namespace IdlePond.Jeu.UI
                 ligne.Add(Elements.Texte("base", marque.Libelle));
                 ligne.Add(Elements.Texte("doux xs", Format.Capitale(marque.Corps)));
                 var id = marque.Id;
-                ligne.AddManipulator(new Clickable(() => Choisir(id)));
+                ligne.AddManipulator(new Clic(() => Choisir(id)));
                 liste.Add(ligne);
                 rangees.Add((ligne, marque));
             }

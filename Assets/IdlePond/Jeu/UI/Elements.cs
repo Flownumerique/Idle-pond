@@ -108,7 +108,7 @@ namespace IdlePond.Jeu.UI
             Cout = Elements.Texte("chiffre tu sm bouton-cout");
             Racine.Add(Libelle);
             Racine.Add(Cout);
-            Racine.AddManipulator(new Clickable(() => { if (actif) surClic(); }));
+            Racine.AddManipulator(new Clic(() => { if (actif) surClic(); }));
         }
 
         /// `SetEnabled(false)` coupe aussi les événements de pointeur ; la garde du clic

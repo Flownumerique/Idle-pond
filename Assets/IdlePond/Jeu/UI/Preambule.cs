@@ -51,7 +51,7 @@ namespace IdlePond.Jeu.UI
 
             var entrer = Elements.Conteneur("bouton accueil-principal", "preambule-entrer");
             entrer.Add(Elements.Texte("base titre accueil-principal-texte", E.PREAMBULE_ENTRER));
-            entrer.AddManipulator(new Clickable(Fermer));
+            entrer.AddManipulator(new Clic(Fermer));
             colonne.Add(entrer);
 
             var defilement = new ScrollView(ScrollViewMode.Vertical) { name = "preambule-defilement" };
@@ -59,7 +59,7 @@ namespace IdlePond.Jeu.UI
             defilement.Add(colonne);
             racine.Add(defilement);
             // Passable : un toucher n'importe où suffit.
-            racine.AddManipulator(new Clickable(Fermer));
+            racine.AddManipulator(new Clic(Fermer));
             Elements.Montrer(racine, false);
         }
 
