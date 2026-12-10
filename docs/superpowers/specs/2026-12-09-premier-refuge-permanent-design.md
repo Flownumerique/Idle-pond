@@ -258,8 +258,8 @@ Rien n'est à construire dans le noyau. Le jeu :
 
 ### 4.1 Le déclencheur (D2)
 
-L'ouverture de `chapitre-un-endroit` (acte IV ; « il bâtira un endroit où l'être ne coûte pas la
-vie »). Lue par `QuoiDeclencheur.Chapitre` (2.1). Conséquences : rien avant ce chapitre ; la
+L'ouverture de `chapitre-un-endroit` (acte IV ; « tu bâtiras un endroit où l'être ne coûte pas la
+vie », au « tu » depuis le 2026-12-10). Lue par `QuoiDeclencheur.Chapitre` (2.1). Conséquences : rien avant ce chapitre ; la
 découverte arrive dans le même pas que lui ; un joueur qui charge une save où le chapitre est déjà
 ouvert voit la proposition au premier pas.
 
@@ -273,6 +273,15 @@ coût, sans fiche dans Tribus. Ils ne préjugent pas du lot 4.
 |---|---|
 | découvert, non réalisé | un, puis deux égarés vont et viennent sous l'arche affaissée, s'arrêtent devant la racine fendue, y reviennent : **le geste est la proposition** |
 | réalisé | plusieurs égarés traversent l'arche tenue et s'installent dans la cavité aménagée |
+
+**Précisé par l'auteur le 2026-12-10 (#133).** Trois habitants, noms de travail jamais affichés
+(`docs/etudes/2026-12-10-egares-d-ambiance.md`, prototypes dans
+`docs/da/travail/2026-12-10-egares/`) : le *Lobé* découvre et fréquente la cavité (le « un ») ; la
+*Feuille* le rejoint peu à peu (le « puis deux ») ; le joueur réalise l'aménagement ; le *Bossu*
+vient alors s'installer (le « plusieurs ») ; les renaissances suivantes gardent refuge et
+habitants. Leur présence se déduit de l'état réel du refuge (`decouvert`, `realise`), à des
+places prédéfinies ; aucun dialogue, aucune production, aucune gestion individuelle, aucune
+nouvelle donnée de sauvegarde.
 | vies suivantes | ils sont là au réveil, chaque fois ; leur nombre et les détails de la cavité ne dépendent que de l'état permanent (par exemple des renaissances depuis la réalisation, borné) — jamais des tribus ou des bonus de la vie |
 
 Aucun mot n'est prononcé : la voix n'a pas de dialogue avant l'acte VIII (Codex §4). La fiche de

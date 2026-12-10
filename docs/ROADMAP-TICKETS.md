@@ -9,14 +9,14 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 
 | État | Tickets |
 |---|---|
-| à concevoir | 34 |
+| à concevoir | 32 |
 | prêt à développer | 2 |
-| en développement | 16 |
+| en développement | 17 |
 | en attente d'art | 5 |
-| en attente de recette | 17 |
+| en attente de recette | 18 |
 
 Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52, #59, #131, #134,
-#135, #136, #137), puis #56, #66, #132, #133, #138. Le code d'interface de ce lot n'a pas été compilé dans Unity.
+#135, #136, #137), puis #56, #66, #132, #133, #138 ; le soir, décisions de l'auteur appliquées (#130, #131 à #134, #138). Le code d'interface de ce lot n'a pas été compilé dans Unity.
 
 ## Phase 0 — Consolider
 
@@ -28,7 +28,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #51 | Valider les zones sûres, la lisibilité et l’accessibilité tactile sur mobile | P0 | en attente de recette | Matériel réel (décision Q6) : iPhone Safari, iPad Safari, ordinateur Chromium, Android Chrome dès que disponible ; encoche, barre d'accueil, rotation, dernière ligne de chaque panneau. Largeurs de conception 390 / 360 / 320 px CSS (Q36). |
 | #52 | Mesurer les performances WebGL et l’efficacité du mode économie d’énergie | P0 | en attente de recette | Outil de mesure livré (Réglages ▸ À propos), protocole `docs/etudes/PROTOCOLE-PERFORMANCES.md` ; mesures sur appareils réels à faire. |
 | #53 | Organiser la recette WebGL complète et les tests de non-régression après intégration | P0 | en attente de recette | Dérouler `RECETTE-WEBGL.md` sur le build publié, une fois les suites Unity vertes ; compléter l'inventaire des appareils avec l'auteur (Q6). |
-| #130 | Rétablir la validation automatique : runner auto-hébergé sur le PC Unity | P0 | en développement | Créé le 2026-12-09 à partir des décisions de l'auteur. |
+| #130 | Rétablir la validation automatique : runner auto-hébergé sur le PC Unity | P0 | en développement | 2026-12-10 (décision de l'auteur) : vérification du poste (`outils/verifier_poste_unity.sh`), travail Unity après les tests purs, rapport par niveaux de validation ; reste l'installation sur le PC. Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #139 | Faisabilité des builds Android et iOS | P2 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 
 ## Phase 1 — Jouer et mesurer
@@ -45,7 +45,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | # | Ticket | Priorité | État | Reste |
 |---|---|---|---|---|
 | #55 | UI/UX V2 — formaliser le design system, le HUD et les repères de navigation | P0 | en développement | Composants communs (catalogue dans un atelier), HUD, révélation Mare / Explorer / Carnet à tester sur partie neuve, au seuil et sur sauvegarde avancée. |
-| #56 | UI/UX V2 — standardiser les achats, l'attente et les causes de blocage | P0 | en développement | 2026-12-10 : la pierre dit aussi l'attente avant de pouvoir dédier. Temps estimé et causes de blocage sur toutes les cartes d'achat ; vérifier abordable / inabordable dans la mare et les panneaux. |
+| #56 | UI/UX V2 — standardiser les achats, l'attente et les causes de blocage | P0 | en développement | 2026-12-10 (soir) : l'attente de Dédier suit `Pierre.PeutDedier` (contenance du moment), sans estimation trompeuse. 2026-12-10 : la pierre dit aussi l'attente avant de pouvoir dédier. Temps estimé et causes de blocage sur toutes les cartes d'achat ; vérifier abordable / inabordable dans la mare et les panneaux. |
 | #20 | Faire reconnaître l’alevin du joueur dans la mare et sa fiche | P1 | en attente de recette | Portrait et marques livrés. Reste : taille du portrait sur petit mobile, et l'essai « montrer son alevin sans explication » avec un joueur neuf. |
 | #22 | Faire ressentir l’ouverture de la première brasse | P1 | en attente de recette | Séquence livrée, mouvement réduit compris. Reste : validation sur build. |
 | #28 | Permettre de remonter et de revisiter chaque étage découvert | P1 | en développement | Pan horizontal dans les habitats élargis (#30 livré), accès depuis la fiche d'espèce et la carte ; à jouer sur build. |
@@ -56,7 +56,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #43 | Centraliser le suivi des expéditions et mettre en scène leur retour | P1 | en attente d'art | Code livré (widget du voyage, retour chiffré). Reste l'animation discrète du retour : voir le ticket d'art lié. |
 | #44 | Mettre en scène la renaissance et l’éclosion de l’alevin | P1 | en attente d'art | Code livré (préparer / dépenser séparés, bilan immédiat). Reste l'animation de l'éclosion (œuf, larve, alevin) : voir le ticket d'art lié. |
 | #59 | UI/UX V2 — harmoniser le game feel visuel et sonore | P1 | en développement | Sons d'interface (#136) répartis ; matrice `docs/UI-UX-V2-GAME-FEEL.md`. Reste : retours propres à chaque peuple (art #61), vibration du héros qui grandit (à valider), recette. |
-| #66 | UI/UX V2 — repenser l’accueil, le menu et l’organisation des réglages | P1 | en développement | 2026-12-10 : pictogrammes des six catégories posés (à recetter). Accueil avec la vraie mare ; pictogrammes des six catégories (Q25) ; focus clavier visible ; import / export par fichier en P2 (Q24, ticket lié). |
+| #66 | UI/UX V2 — repenser l’accueil, le menu et l’organisation des réglages | P1 | en développement | 2026-12-10 (soir) : pictogrammes validés dans leur principe ; coffre et accessibilité redessinés pour la lisibilité. 2026-12-10 : pictogrammes des six catégories posés (à recetter). Accueil avec la vraie mare ; pictogrammes des six catégories (Q25) ; focus clavier visible ; import / export par fichier en P2 (Q24, ticket lié). |
 | #124 | Restaurer le contexte de jeu à la reprise sans interrompre la mare | P1 | à concevoir | Restaurer le contexte de jeu à la reprise ; toute nouvelle persistance exige un arbitrage. |
 | #135 | Disposition PC dédiée en trois colonnes, navigation clavier et focus visible | P1 | en attente de recette | Clavier complet (Tab, Entrée, Espace), focus visible, volet épinglé par défaut au PC. À vérifier dans Unity. |
 | #39 | Réorganiser la Bibliothèque en encyclopédie et journal du récit | P2 | en développement | Illustrations des chapitres et thème papier (art) ; accès aux vies depuis le Carnet. |
@@ -65,7 +65,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #57 | UI/UX V2 — approfondir les achats groupés et l'observatoire économique optionnel | P2 | en attente de recette | ×10 et Max livrés ; recette. |
 | #136 | Sons d'interface très discrets | P2 | en attente de recette | Six sons provisoires, limiteur de rafale, catalogue à jour. À écouter dans Unity. |
 | #137 | Import et export de la partie par fichier | P2 | en attente de recette | Export et import par fichier (navigateur et PC), même examen et copie de secours que le code. À vérifier dans Unity et WebGL. |
-| #138 | Notifications locales facultatives | P2 | en développement | Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : planificateur pur (expédition rentrée, mare pleine estimée) ; programmation native et réglage attendent #139. |
+| #138 | Notifications locales facultatives | P2 | en développement | 2026-12-10 (soir) : direction validée ; réconciliation pure (annuler / reprogrammer après renaissance, import, expédition) ; aucun crédit par un rappel. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : planificateur pur (expédition rentrée, mare pleine estimée) ; programmation native et réglage attendent #139. |
 
 ## Phase 3 — Le premier refuge
 
@@ -78,7 +78,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #77 | Mettre en scène le premier retour à La Noue après la fondation du refuge | P1 | en développement | Reste : la mise en scène du premier retour, vue sur build, portrait et mouvement réduit. |
 | #114 | Formaliser le catalogue commun des événements, découvertes et prérequis du royaume | P1 | à concevoir | Peut avancer dès maintenant, en document, sans moteur générique d'événements (Q4). |
 | #116 | Structurer la production de contenu en fiches complètes par territoire | P1 | à concevoir | Fiche complète de la Noue d'abord. |
-| #133 | Les égarés du refuge : habitants d'ambiance, fiches et comportements | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : trois fiches proposées (docs/etudes/2026-12-10-egares-d-ambiance.md), à arbitrer. |
+| #133 | Les égarés du refuge : habitants d'ambiance, fiches et comportements | P1 | en développement | 2026-12-10 : concepts **validés** ; prototypes graphiques et animation dans `docs/da/travail/2026-12-10-egares/` ; reste la validation des dessins puis l'intégration au refuge. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : trois fiches proposées (docs/etudes/2026-12-10-egares-d-ambiance.md), à arbitrer. |
 | #76 | Stabiliser avec du Souffle un relais à la frontière des eaux salées | P2 | à concevoir | Décidé (Q17-Q19) : la Saumure ; prix en Souffle par scénarios, stable ; déclencheur déterministe sans attente de 12 à 24 h. Construction après le refuge vécu. |
 | #78 | Aménager l’alcôve de mémoire des Carapaces et y déposer l’écaille du refuge | P2 | à concevoir | Décidé (Q20, Q21) : refuge fondé + Carapaces rencontrées à l'acte VIII ; l'écaille ouvre un chapitre illustré. Construction après le refuge vécu. |
 
@@ -96,9 +96,9 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #42 | Renforcer la personnalité visuelle des espèces et des bancs | P1 | à concevoir | Après les fiches de tribus (Q30). |
 | #61 | DA — préparer et valider les dix sources Aseprite pour le bestiaire fantasy | P1 | en développement | Grenouille dorée : vérifier dans le rendu réel (animations, contraste) avant import ; droits documentés avant toute publication commerciale (Q33). |
 | #102 | Donner aux reliques une identité narrative et visuelle | P1 | à concevoir | — |
-| #131 | Fiches de validation des tribus III à VI, lieu par lieu (l'Aven d'abord) | P1 | en attente de recette | Fiches rédigées : Aven (lot 1) et Fosse, Faille, Saumure (lots 2 à 4), dans `docs/etudes/2026-12-10-fiches-tribus-*.md`. Validation de l'auteur attendue. |
-| #132 | Reprendre les textes du récit, actes I à III d'abord | P1 | à concevoir | Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : actes I–III passés au « tu » dans le jeu ; variantes dans docs/etudes/2026-12-10-textes-actes-I-III.md, à arbitrer. |
-| #134 | Les quatre éveils du héros : runes, voile, étincelles et anneau, aura | P1 | en attente d'art | Planche de comparaison `docs/da/travail/2026-12-10-eveils/` : runes (I) trop discrètes, voile du stade 2 à vérifier. |
+| #131 | Fiches de validation des tribus III à VI, lieu par lieu (l'Aven d'abord) | P1 | en attente d'art | 2026-12-10 : **validé** par l'auteur (noms, représentants, silhouettes, comportements, empreintes) ; textes longs de l'Aven écrits par l'auteur ; textes longs des lots 2 à 4 proposés, à valider ; dessins à reprendre. Fiches rédigées : Aven (lot 1) et Fosse, Faille, Saumure (lots 2 à 4), dans `docs/etudes/2026-12-10-fiches-tribus-*.md`. Validation de l'auteur attendue. |
+| #132 | Reprendre les textes du récit, actes I à III d'abord | P1 | en attente de recette | 2026-12-10 : **tranché** et appliqué (A partout, La pente C, Rentrer corrigé) ; actes IV à IX passés au « tu » ; à relire en jeu. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : actes I–III passés au « tu » dans le jeu ; variantes dans docs/etudes/2026-12-10-textes-actes-I-III.md, à arbitrer. |
+| #134 | Les quatre éveils du héros : runes, voile, étincelles et anneau, aura | P1 | en attente de recette | 2026-12-10 : runes en glyphes, rubans recadrés, aura autour du corps (`heros.py`) ; planche des combinaisons ; à vérifier dans Unity (mare, portrait). Planche de comparaison `docs/da/travail/2026-12-10-eveils/` : runes (I) trop discrètes, voile du stade 2 à vérifier. |
 | #140 | Art : l'animation de l'éclosion (œuf, larve, alevin) | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #141 | Art : l'animation discrète du retour d'expédition | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #89 | Différencier l'identité visuelle, sonore et exploratoire des territoires | P2 | à concevoir | Le Gour après la Noue (Q34). |
