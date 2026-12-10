@@ -12,8 +12,8 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | à concevoir | 32 |
 | prêt à développer | 2 |
 | en développement | 17 |
-| en attente d'art | 5 |
-| en attente de recette | 18 |
+| en attente d'art | 4 |
+| en attente de recette | 19 |
 
 Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52, #59, #131, #134,
 #135, #136, #137), puis #56, #66, #132, #133, #138 ; le soir, décisions de l'auteur appliquées (#130, #131 à #134, #138). Le code d'interface de ce lot n'a pas été compilé dans Unity.
@@ -78,7 +78,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #77 | Mettre en scène le premier retour à La Noue après la fondation du refuge | P1 | en développement | Reste : la mise en scène du premier retour, vue sur build, portrait et mouvement réduit. |
 | #114 | Formaliser le catalogue commun des événements, découvertes et prérequis du royaume | P1 | à concevoir | Peut avancer dès maintenant, en document, sans moteur générique d'événements (Q4). |
 | #116 | Structurer la production de contenu en fiches complètes par territoire | P1 | à concevoir | Fiche complète de la Noue d'abord. |
-| #133 | Les égarés du refuge : habitants d'ambiance, fiches et comportements | P1 | en développement | 2026-12-10 : concepts **validés** ; prototypes graphiques et animation dans `docs/da/travail/2026-12-10-egares/` ; reste la validation des dessins puis l'intégration au refuge. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : trois fiches proposées (docs/etudes/2026-12-10-egares-d-ambiance.md), à arbitrer. |
+| #133 | Les égarés du refuge : habitants d'ambiance, fiches et comportements | P1 | en développement | 2026-12-10 : concepts **validés** ; prototypes graphiques et animation dans `docs/da/travail/2026-12-10-egares/` ; 2026-12-10 (nuit) : intégrés au refuge (`HabitantsDuRefuge`, Lobé → Feuille → réalisation → Bossu), mouvement réduit respecté ; reste la validation des dessins et la recette dans Unity. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : trois fiches proposées (docs/etudes/2026-12-10-egares-d-ambiance.md), à arbitrer. |
 | #76 | Stabiliser avec du Souffle un relais à la frontière des eaux salées | P2 | à concevoir | Décidé (Q17-Q19) : la Saumure ; prix en Souffle par scénarios, stable ; déclencheur déterministe sans attente de 12 à 24 h. Construction après le refuge vécu. |
 | #78 | Aménager l’alcôve de mémoire des Carapaces et y déposer l’écaille du refuge | P2 | à concevoir | Décidé (Q20, Q21) : refuge fondé + Carapaces rencontrées à l'acte VIII ; l'écaille ouvre un chapitre illustré. Construction après le refuge vécu. |
 
@@ -96,7 +96,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #42 | Renforcer la personnalité visuelle des espèces et des bancs | P1 | à concevoir | Après les fiches de tribus (Q30). |
 | #61 | DA — préparer et valider les dix sources Aseprite pour le bestiaire fantasy | P1 | en développement | Grenouille dorée : vérifier dans le rendu réel (animations, contraste) avant import ; droits documentés avant toute publication commerciale (Q33). |
 | #102 | Donner aux reliques une identité narrative et visuelle | P1 | à concevoir | — |
-| #131 | Fiches de validation des tribus III à VI, lieu par lieu (l'Aven d'abord) | P1 | en attente d'art | 2026-12-10 : **validé** par l'auteur (noms, représentants, silhouettes, comportements, empreintes) ; textes longs de l'Aven écrits par l'auteur ; textes longs des lots 2 à 4 proposés, à valider ; dessins à reprendre. Fiches rédigées : Aven (lot 1) et Fosse, Faille, Saumure (lots 2 à 4), dans `docs/etudes/2026-12-10-fiches-tribus-*.md`. Validation de l'auteur attendue. |
+| #131 | Fiches de validation des tribus III à VI, lieu par lieu (l'Aven d'abord) | P1 | en attente de recette | 2026-12-10 (nuit) : les quinze tribus **redessinées** d'après les fiches (`docs/da/travail/2026-12-10-tribus/`, avant/après), cadre et six premières tribus inchangés ; textes longs de l'Aven visibles au Carnet au seuil de 25 ; reste la validation à l'œil. 2026-12-10 : **validé** par l'auteur (noms, représentants, silhouettes, comportements, empreintes) ; textes longs de l'Aven écrits par l'auteur ; textes longs des lots 2 à 4 proposés, à valider ; dessins à reprendre. Fiches rédigées : Aven (lot 1) et Fosse, Faille, Saumure (lots 2 à 4), dans `docs/etudes/2026-12-10-fiches-tribus-*.md`. Validation de l'auteur attendue. |
 | #132 | Reprendre les textes du récit, actes I à III d'abord | P1 | en attente de recette | 2026-12-10 : **tranché** et appliqué (A partout, La pente C, Rentrer corrigé) ; actes IV à IX passés au « tu » ; à relire en jeu. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : actes I–III passés au « tu » dans le jeu ; variantes dans docs/etudes/2026-12-10-textes-actes-I-III.md, à arbitrer. |
 | #134 | Les quatre éveils du héros : runes, voile, étincelles et anneau, aura | P1 | en attente de recette | 2026-12-10 : runes en glyphes, rubans recadrés, aura autour du corps (`heros.py`) ; planche des combinaisons ; à vérifier dans Unity (mare, portrait). Planche de comparaison `docs/da/travail/2026-12-10-eveils/` : runes (I) trop discrètes, voile du stade 2 à vérifier. |
 | #140 | Art : l'animation de l'éclosion (œuf, larve, alevin) | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
