@@ -32,14 +32,15 @@ namespace IdlePond.Jeu.UI
         const double CRAN_DE_TAILLE = 0.05;
 
         /// Les noms des entrées du sommaire gardent ceux des anciens onglets quand ils existaient.
-        static readonly (CategorieDeReglages Categorie, string Titre, string Detail, string Nom)[] CATEGORIES =
+        /// #66 (Q25) : chaque catégorie a son pictogramme, à gauche de son titre.
+        static readonly (CategorieDeReglages Categorie, string Titre, string Detail, string Nom, string[] Picto)[] CATEGORIES =
         {
-            (CategorieDeReglages.Son, E.CATEGORIE_SON, E.CATEGORIE_SON_DETAIL, "onglet-son"),
-            (CategorieDeReglages.Affichage, E.CATEGORIE_AFFICHAGE, E.CATEGORIE_AFFICHAGE_DETAIL, "onglet-affichage"),
-            (CategorieDeReglages.Experience, E.CATEGORIE_EXPERIENCE, E.CATEGORIE_EXPERIENCE_DETAIL, "onglet-jeu"),
-            (CategorieDeReglages.Accessibilite, E.CATEGORIE_ACCESSIBILITE, E.CATEGORIE_ACCESSIBILITE_DETAIL, "onglet-accessibilite"),
-            (CategorieDeReglages.Sauvegarde, E.CATEGORIE_SAUVEGARDE, E.CATEGORIE_SAUVEGARDE_DETAIL, "onglet-sauvegarde"),
-            (CategorieDeReglages.APropos, E.CATEGORIE_A_PROPOS, E.CATEGORIE_A_PROPOS_DETAIL, "onglet-a-propos"),
+            (CategorieDeReglages.Son, E.CATEGORIE_SON, E.CATEGORIE_SON_DETAIL, "onglet-son", Icones.HAUT_PARLEUR),
+            (CategorieDeReglages.Affichage, E.CATEGORIE_AFFICHAGE, E.CATEGORIE_AFFICHAGE_DETAIL, "onglet-affichage", Icones.ECRAN),
+            (CategorieDeReglages.Experience, E.CATEGORIE_EXPERIENCE, E.CATEGORIE_EXPERIENCE_DETAIL, "onglet-jeu", Icones.MANETTE),
+            (CategorieDeReglages.Accessibilite, E.CATEGORIE_ACCESSIBILITE, E.CATEGORIE_ACCESSIBILITE_DETAIL, "onglet-accessibilite", Icones.SILHOUETTE),
+            (CategorieDeReglages.Sauvegarde, E.CATEGORIE_SAUVEGARDE, E.CATEGORIE_SAUVEGARDE_DETAIL, "onglet-sauvegarde", Icones.COFFRE),
+            (CategorieDeReglages.APropos, E.CATEGORIE_A_PROPOS, E.CATEGORIE_A_PROPOS_DETAIL, "onglet-a-propos", Icones.INFO),
         };
 
         readonly MagasinDeReglages magasin;
@@ -102,7 +103,7 @@ namespace IdlePond.Jeu.UI
             racine.AddToClassList("reglages");
 
             sommaire = Elements.Conteneur("reglages-sommaire", "reglages-sommaire");
-            foreach (var c in CATEGORIES) AjouterAuSommaire(c.Categorie, c.Titre, c.Detail, c.Nom);
+            foreach (var c in CATEGORIES) AjouterAuSommaire(c.Categorie, c.Titre, c.Detail, c.Nom, c.Picto);
             var pied = Ligne(sommaire, E.RETABLIR_LES_REGLAGES, E.RETABLIR_DETAIL);
             pied.Add(BoutonAConfirmer(E.RETABLIR_LES_REGLAGES, "retablir-reglages", "bouton-sobre",
                 () => magasin.Modifier(_ => Reglages.ParDefaut)));
@@ -142,9 +143,15 @@ namespace IdlePond.Jeu.UI
         /* ─── Le sommaire et les pages ──────────────────────────────────────────────── */
 
         /// Une entrée du sommaire : une carte, son titre et ce qu'on y trouve.
-        void AjouterAuSommaire(CategorieDeReglages categorie, string titre, string detail, string nom)
+        void AjouterAuSommaire(CategorieDeReglages categorie, string titre, string detail, string nom, string[] picto)
         {
             var carte = Elements.Conteneur("carte reglages-categorie", nom);
+            if (picto != null)
+            {
+                var icone = new Icone(picto);
+                icone.AddToClassList("reglages-picto");
+                carte.Add(icone);
+            }
             var textes = Elements.Conteneur("reglages-categorie-textes");
             textes.Add(Elements.Texte("titre base", titre));
             textes.Add(Elements.Texte("doux sm", detail));

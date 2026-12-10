@@ -706,12 +706,100 @@ namespace IdlePond.Jeu.UI
         };
 
         /// Les icônes qui ne sont pas au dock mais se dessinent de même : à vérifier aussi.
+        /* ─── #66 (Q25) : les pictogrammes des catégories de réglages ─────────────── */
+
+        /// Affichage : un écran sur son pied.
+        public static readonly string[] ECRAN =
+        {
+            "............",
+            "############",
+            "#..........#",
+            "#..........#",
+            "#..........#",
+            "#..........#",
+            "#..........#",
+            "############",
+            ".....##.....",
+            ".....##.....",
+            "...######...",
+            "............",
+        };
+
+        /// Expérience de jeu : une manette.
+        public static readonly string[] MANETTE =
+        {
+            "............",
+            "............",
+            "............",
+            ".##########.",
+            "##.######..#",
+            "#...####.#.#",
+            "##.######..#",
+            "############",
+            "####....####",
+            ".##......##.",
+            "............",
+            "............",
+        };
+
+        /// Accessibilité : une silhouette, bras ouverts.
+        public static readonly string[] SILHOUETTE =
+        {
+            ".....##.....",
+            ".....##.....",
+            "............",
+            "############",
+            "....####....",
+            "....####....",
+            "....####....",
+            "....#..#....",
+            "...##..##...",
+            "...#....#...",
+            "..##....##..",
+            "............",
+        };
+
+        /// Sauvegarde et données : un coffre.
+        public static readonly string[] COFFRE =
+        {
+            "............",
+            "..########..",
+            ".#........#.",
+            "############",
+            "#....##....#",
+            "#...#..#...#",
+            "#....##....#",
+            "#..........#",
+            "#..........#",
+            "############",
+            "............",
+            "............",
+        };
+
+        /// À propos : un « i » dans un cercle.
+        public static readonly string[] INFO =
+        {
+            "....####....",
+            "..##....##..",
+            ".#...##...#.",
+            ".#...##...#.",
+            "#..........#",
+            "#...###....#",
+            "#....##....#",
+            "#....##....#",
+            ".#...##...#.",
+            ".#..####..#.",
+            "..##....##..",
+            "....####....",
+        };
+
         public static readonly IReadOnlyList<(string Nom, string[] Grille)> Autres = new[]
         {
             ("cadenas", CADENAS), ("croix", CROIX), ("goutte", GOUTTE), ("etincelle", ETINCELLE),
             ("engrenage", ENGRENAGE), ("baisse", BAISSE), ("sablier", SABLIER),
             ("debloquer", DEBLOQUER), ("haut-parleur", HAUT_PARLEUR), ("pile", PILE), ("vibreur", VIBREUR),
             ("agrandir", AGRANDIR), ("reduire", REDUIRE), ("epingle", EPINGLE), ("replier", REPLIER), ("points", POINTS),
+            ("ecran", ECRAN), ("manette", MANETTE), ("silhouette", SILHOUETTE), ("coffre", COFFRE), ("info", INFO),
         };
 
         /// Les cases pleines, en (colonne, ligne) depuis le coin haut gauche.
