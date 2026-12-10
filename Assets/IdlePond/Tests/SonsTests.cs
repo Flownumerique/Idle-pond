@@ -27,6 +27,48 @@ namespace IdlePond.Tests
             Assert.That(De(GenreDEvenement.BonusAchete, 1, "x"), Is.Null);
         }
 
+        [Test, Description("#136 : les achats sonnent « achat », les découvertes « important », jamais en double ni en automatique")]
+        public void Les_sons_d_interface_des_evenements()
+        {
+            Effet? I(GenreDEvenement g, double v = 0, string s = null, bool auto = false) =>
+                Sons.EffetDInterface(new EvenementDeJeu(g, s, v, auto));
+            Assert.That(I(GenreDEvenement.CransMontes, 3, "vairon"), Is.EqualTo(Effet.Achat));
+            Assert.That(I(GenreDEvenement.BonusAchete, 1, "x"), Is.EqualTo(Effet.Achat));
+            Assert.That(I(GenreDEvenement.AmeliorationAchetee, 1, "x"), Is.EqualTo(Effet.Achat));
+            Assert.That(I(GenreDEvenement.TechniqueApprise, 0, "x"), Is.EqualTo(Effet.Important));
+            Assert.That(I(GenreDEvenement.AmenagementRealise, 0, "x"), Is.EqualTo(Effet.Important));
+            Assert.That(I(GenreDEvenement.CransMontes, 3, "vairon", auto: true), Is.Null, "la main sûre ne cliquette pas");
+            foreach (GenreDEvenement g in System.Enum.GetValues(typeof(GenreDEvenement)))
+            {
+                var e = new EvenementDeJeu(g, "vairon", 10);
+                if (Sons.EffetDe(e) != null) Assert.That(Sons.EffetDInterface(e), Is.Null, g + " a déjà son son de jeu");
+                var dInterface = Sons.EffetDInterface(e);
+                if (dInterface != null) Assert.That(Sons.EstDInterface(dInterface.Value), Is.True, g.ToString());
+            }
+        }
+
+        [Test, Description("#136 : ouvrir, fermer, passer d'un tiroir à l'autre")]
+        public void Les_sons_des_tiroirs()
+        {
+            Assert.That(Sons.EffetDuTiroir(false, true, false), Is.EqualTo(Effet.Ouverture));
+            Assert.That(Sons.EffetDuTiroir(true, false, false), Is.EqualTo(Effet.Fermeture));
+            Assert.That(Sons.EffetDuTiroir(true, true, false), Is.EqualTo(Effet.Selection));
+            Assert.That(Sons.EffetDuTiroir(true, true, true), Is.Null);
+            Assert.That(Sons.EffetDuTiroir(false, false, true), Is.Null);
+        }
+
+        [Test, Description("#136 : une rafale d'achats baisse jusqu'au plancher, une pause rend le volume")]
+        public void Une_rafale_d_interface_ne_fatigue_pas()
+        {
+            var r = new RafaleDInterface();
+            Assert.That(r.Volume(0.0), Is.EqualTo(1f));
+            Assert.That(r.Volume(0.01), Is.EqualTo(0f), "trop rapproché : rien");
+            var volumes = Enumerable.Range(1, 12).Select(i => r.Volume(i * 0.2)).ToList();
+            for (var i = 1; i < volumes.Count; i++) Assert.That(volumes[i], Is.LessThanOrEqualTo(volumes[i - 1]));
+            Assert.That(volumes.Last(), Is.EqualTo(RafaleDInterface.PLANCHER).Within(1e-6));
+            Assert.That(r.Volume(10.0), Is.EqualTo(1f), "après une pause, le volume entier");
+        }
+
         [Test, Description("le nom d'un effet est celui de son fichier")]
         public void Les_noms()
         {

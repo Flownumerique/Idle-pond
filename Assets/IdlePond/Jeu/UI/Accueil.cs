@@ -64,7 +64,7 @@ namespace IdlePond.Jeu.UI
             var bouton = Elements.Conteneur("bouton accueil-principal", "accueil-principal");
             principal = Elements.Texte("base titre accueil-principal-texte", "", "accueil-principal-libelle");
             bouton.Add(principal);
-            bouton.AddManipulator(new Clickable(Entrer));
+            bouton.AddManipulator(new Clic(Entrer));
             colonne.Add(bouton);
 
             colonne.Add(BoutonSobre(E.REGLAGES, "accueil-reglages", reglages));
@@ -80,7 +80,7 @@ namespace IdlePond.Jeu.UI
         {
             var bouton = Elements.Conteneur("bouton bouton-sobre", nom);
             bouton.Add(Elements.Texte("base titre", libelle));
-            bouton.AddManipulator(new Clickable(agir));
+            bouton.AddManipulator(new Clic(agir));
             return bouton;
         }
 

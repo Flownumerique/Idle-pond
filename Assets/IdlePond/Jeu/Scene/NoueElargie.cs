@@ -470,6 +470,236 @@ namespace IdlePond.Jeu.Scene
             return pixels;
         }
 
+        /* ─── L'arche du refuge (spec du refuge §6.1, #74 ; reprise demandée par l'auteur le 2026-12-10) ── */
+
+        /// <summary>
+        /// L'arche de racines à la bouche de la cavité. Les trois états doivent se distinguer d'un
+        /// coup d'œil, sur un petit téléphone, sans connaître les autres (auteur, 2026-12-10) :
+        /// <list type="bullet">
+        /// <item>cachée : la cavité naturelle seule — aucun signe de construction (#71) ;</item>
+        /// <item>affaissée (découverte) : le haut de la bouche s'est effondré, l'ouverture est
+        /// basse ; des racines cassées pendent de l'éboulis, l'une est tombée en travers du
+        /// seuil ; un début de tressage reste en plan à côté des brindilles déposées par les
+        /// égarés — une structure inachevée ;</item>
+        /// <item>tenue (réalisée) : une arche plus haute que la cavité, de deux racines épaisses
+        /// tressées, aux pieds enracinés ; l'ouverture est dégagée jusque sous l'arche ; des
+        /// lueurs de Sève y pendent, une natte de racines tient le seuil, la mousse a pris au
+        /// sommet. Organique, jamais un bâtiment.</item>
+        /// </list>
+        /// Les égarés y vivent (`HabitantsDuRefuge`) ; la toucher ouvrira la proposition.
+        /// </summary>
+        public static IReadOnlyList<PixelColore> Arche(int bandesOuvertes, EtatDeLArche etat)
+        {
+            var pixels = new List<PixelColore>();
+            var c = RegistreDArt.CAVITE_DU_REFUGE;
+            if (etat == EtatDeLArche.Cachee || bandesOuvertes <= c.Bande) return pixels;
+            // Tenue, l'arche s'élargit vers le fond : une voûte ronde, pas une porte.
+            var g = new GeometrieDeLArche(c, etat == EtatDeLArche.Tenue ? ELARGISSEMENT_DE_L_ARCHE_TENUE : 0);
+            if (etat == EtatDeLArche.Affaissee) ArcheAffaissee(pixels, g);
+            else ArcheTenue(pixels, g);
+            return pixels;
+        }
+
+        /// L'arche tenue, pour ce qui s'y accroche (l'éclair de Sève de la réalisation, `Gerbes`) :
+        /// le milieu de son seuil, sa demi-largeur et sa hauteur, en pixels de la scène.
+        public sealed record MesureDeLArche(Pixel Seuil, int DemiLargeur, int Hauteur);
+
+        public static MesureDeLArche MesureDeLArcheTenue
+        {
+            get
+            {
+                var g = new GeometrieDeLArche(RegistreDArt.CAVITE_DU_REFUGE, ELARGISSEMENT_DE_L_ARCHE_TENUE);
+                return new MesureDeLArche(new Pixel((int)Math.Round(g.Milieu), g.Bas), (int)Math.Round(g.DemiLargeur), g.Haut + HAUSSE_DE_L_ARCHE_TENUE - g.Bas);
+            }
+        }
+
+        /// Tenue, l'arche s'élargit vers le fond et monte au-dessus de la cavité.
+        const int ELARGISSEMENT_DE_L_ARCHE_TENUE = 10;
+        const int HAUSSE_DE_L_ARCHE_TENUE = 6;
+
+        /// La bouche de la cavité et l'arc qui l'encadre, mesurés sur `CAVITE_DU_REFUGE`.
+        readonly struct GeometrieDeLArche
+        {
+            public readonly int CentreY, Bas, Haut, Gauche, Droite;
+            public GeometrieDeLArche(CaviteDArt c, int elargir)
+            {
+                CentreY = -(c.Bande + 1) * Gabarits.HAUTEUR_DE_BANDE + c.Hauteur;
+                Bas = CentreY - c.DemiHauteur * 2 / 3;
+                Haut = CentreY + c.DemiHauteur - 1;
+                Gauche = Puits.BordDroit(Bas) - 2;
+                Droite = c.X - 2 + elargir;
+            }
+            public double Milieu => (Gauche + Droite) / 2.0;
+            public double DemiLargeur => (Droite - Gauche) / 2.0;
+
+            /// Le point de l'arc au paramètre t (0 : pied côté courant, 1 : pied au fond), d'un
+            /// arc de sommet `sommet`.
+            public (double X, double Y) Point(double t, int sommet)
+            {
+                var angle = Math.PI * (1 - t);
+                return (Milieu + DemiLargeur * Math.Cos(angle), Bas + (sommet - Bas) * Math.Sin(angle));
+            }
+
+            /// Dans la cavité creusée (la même ellipse que `Cavite`) ?
+            public bool DansLaCavite(int x, int y)
+            {
+                var c = RegistreDArt.CAVITE_DU_REFUGE;
+                var v = (y - CentreY) / (double)c.DemiHauteur;
+                if (Math.Abs(v) > 1) return false;
+                var demi = c.DemiLargeur * Math.Sqrt(1 - v * v);
+                return x > Puits.BordDroit(y) && x >= c.X - (int)Math.Round(demi) && x <= c.X + (int)Math.Round(demi);
+            }
+        }
+
+        static void Disque(List<PixelColore> pixels, double x, double y, int couleur, bool large)
+        {
+            var xi = (int)Math.Round(x); var yi = (int)Math.Round(y);
+            pixels.Add(new PixelColore(xi, yi, couleur));
+            pixels.Add(new PixelColore(xi + 1, yi, couleur));
+            if (!large) return;
+            pixels.Add(new PixelColore(xi, yi + 1, couleur));
+            pixels.Add(new PixelColore(xi + 1, yi + 1, couleur));
+        }
+
+        static void ArcheAffaissee(List<PixelColore> pixels, GeometrieDeLArche g)
+        {
+            var d = RegistreDArt.DecorDe(LIEU);
+            var racine = d.Racines[0];
+            var clair = d.Roche[2];
+            var sombre = d.Roche[3];
+            var c = RegistreDArt.CAVITE_DU_REFUGE;
+            // Le plafond effondré : de la paroi jusqu'au milieu de la cavité, la terre a coulé et
+            // ne laisse qu'une ouverture basse — plus basse côté courant.
+            int Plafond(int x)
+            {
+                var u = Math.Max(0, Math.Min(1, (x - g.Gauche) / (double)(c.X + 6 - g.Gauche)));
+                return g.Bas + (int)Math.Round((g.Haut - g.Bas) * (0.38 + 0.5 * u * u));
+            }
+            for (var y = g.Bas; y <= g.Haut + 2; y++)
+                for (var x = g.Gauche - 1; x <= c.X + 6; x++)
+                {
+                    if (!g.DansLaCavite(x, y) || y <= Plafond(x)) continue;
+                    var bord = y == Plafond(x) + 1;
+                    var couleur = bord ? sombre : (Hacher(x * 131 + y, 17) % 5u == 0 ? clair : ((x + y) % 3 == 0 ? d.Roche[0] : d.Roche[1]));
+                    pixels.Add(new PixelColore(x, y, couleur));
+                }
+            // L'arc rompu : seul le côté du fond tient encore, bas, sous l'éboulis.
+            var sommet = Plafond((int)g.Milieu) - 2;
+            for (var t = 0.55; t <= 1.0; t += 0.02)
+            {
+                var (x, y) = g.Point(t, sommet);
+                Disque(pixels, x, y, racine, true);
+                pixels.Add(new PixelColore((int)Math.Round(x) + 1, (int)Math.Round(y) + 1, sombre));
+            }
+            var (cx, cy) = g.Point(0.55, sommet);
+            // La cassure fraîche, claire.
+            Disque(pixels, cx - 1, cy, clair, false);
+            // La racine tombée en travers du seuil : de la cassure au sol, côté courant.
+            for (var i = 0; i <= 14; i++)
+            {
+                var x = cx - 2 - i * 1.2; var y = cy - 1 - i * (cy - g.Bas) / 14.0;
+                Disque(pixels, x, y, i % 4 == 3 ? sombre : racine, true);
+            }
+            Disque(pixels, cx - 2 - 14 * 1.2 - 1, g.Bas, clair, false);
+            // Les racines cassées qui pendent de l'éboulis, le bout clair.
+            foreach (var (dx, longueur) in new[] { (4, 6), (11, 4), (17, 7), (24, 3) })
+            {
+                var x = g.Gauche + dx;
+                var haut = Plafond(x);
+                for (var i = 0; i < longueur; i++)
+                    pixels.Add(new PixelColore(x + (i > 3 ? 1 : 0), haut - i, i == longueur - 1 ? clair : racine));
+            }
+            // L'éboulis au pied, dans le courant : un tas de terre qui déborde de la bouche.
+            for (var rang = 0; rang < 4; rang++)
+                for (var x = g.Gauche - 9 + 2 * rang; x <= g.Gauche + 3 - rang; x++)
+                    pixels.Add(new PixelColore(x, g.Bas - 1 + rang, rang == 3 ? clair : (x % 2 == 0 ? d.Roche[1] : d.Roche[0])));
+            // L'inachevé : au fond, un pied d'arche tressé à moitié, ses brins défaits, et les
+            // brindilles déposées à côté.
+            var pied = g.Droite - 3;
+            for (var i = 0; i < 9; i++)
+            {
+                var o = (int)Math.Round(1.2 * Math.Sin(i * 1.1));
+                pixels.Add(new PixelColore(pied + o, g.Bas + i, racine));
+                pixels.Add(new PixelColore(pied - o + 1, g.Bas + i, i % 2 == 0 ? clair : racine));
+            }
+            pixels.Add(new PixelColore(pied - 1, g.Bas + 9, racine));
+            pixels.Add(new PixelColore(pied - 2, g.Bas + 10, racine));
+            pixels.Add(new PixelColore(pied + 3, g.Bas + 9, clair));
+            pixels.Add(new PixelColore(pied + 4, g.Bas + 10, clair));
+            for (var k = 0; k < 3; k++)
+                for (var i = 0; i < 4; i++)
+                    pixels.Add(new PixelColore(pied - 9 + 3 * k + i / 2, g.Bas + i, k == 1 ? clair : racine));
+        }
+
+        static void ArcheTenue(List<PixelColore> pixels, GeometrieDeLArche g)
+        {
+            var d = RegistreDArt.DecorDe(LIEU);
+            var racine = d.Racines[0];
+            var clair = d.Roche[2];
+            var sombre = d.Roche[3];
+            var eau = d.Eau[d.Eau.Count - 1];
+            var seve = d.Bourgeon ?? d.Herbes[0];
+            var pollen = d.Grains.Count > 0 ? d.Grains[0] : seve;
+            var mousse = d.Herbes.Count > 1 ? d.Herbes[1] : seve;
+            var sommet = g.Haut + HAUSSE_DE_L_ARCHE_TENUE;
+            // L'ouverture dégagée : sous l'arche, la terre a été ôtée jusqu'à son sommet.
+            var ry = sommet - g.Bas - 2;
+            for (var y = g.Bas; y <= sommet - 2; y++)
+                for (var x = g.Gauche; x <= g.Droite; x++)
+                {
+                    var u = (x - g.Milieu) / (g.DemiLargeur - 2);
+                    var v = (y - g.Bas) / (double)ry;
+                    if (u * u + v * v > 1 || x <= Puits.BordDroit(y) || g.DansLaCavite(x, y)) continue;
+                    pixels.Add(new PixelColore(x, y, eau));
+                }
+            // Deux racines épaisses, tressées : elles passent l'une sur l'autre, sept fois.
+            for (var t = 0.0; t <= 1.0; t += 0.008)
+            {
+                var (x, y) = g.Point(t, sommet);
+                var (x2, y2) = g.Point(Math.Min(1, t + 0.01), sommet);
+                var nx = -(y2 - y); var ny = x2 - x;
+                var n = Math.Sqrt(nx * nx + ny * ny); if (n > 0) { nx /= n; ny /= n; }
+                var phase = Math.Sin(t * Math.PI * 14);
+                var dessus = Math.Cos(t * Math.PI * 14) > 0;
+                // Le contour sombre, de part et d'autre de la tresse.
+                Disque(pixels, x + nx * 3.2, y + ny * 3.2, sombre, false);
+                Disque(pixels, x - nx * 3.2, y - ny * 3.2, sombre, false);
+                var a = (x + nx * 1.6 * phase, y + ny * 1.6 * phase);
+                var b = (x - nx * 1.6 * phase, y - ny * 1.6 * phase);
+                var (premier, second) = dessus ? (b, a) : (a, b);
+                Disque(pixels, premier.Item1, premier.Item2, racine, true);
+                Disque(pixels, second.Item1, second.Item2, dessus ? clair : racine, true);
+            }
+            // Les pieds enracinés : trois radicelles étalées au sol de chaque côté.
+            foreach (var pied in new[] { g.Gauche, g.Droite })
+                for (var k = -1; k <= 1; k++)
+                    for (var i = 0; i < 5; i++)
+                        pixels.Add(new PixelColore(pied + k * (i + 1), g.Bas - 1 - (k == 0 ? i / 2 : i / 3), racine));
+            // La natte du seuil : une rangée tressée, claire et sombre en alternance.
+            for (var x = g.Gauche + 3; x <= g.Droite - 3; x++)
+            {
+                pixels.Add(new PixelColore(x, g.Bas - 1, x % 2 == 0 ? clair : racine));
+                pixels.Add(new PixelColore(x, g.Bas - 2, x % 2 == 0 ? racine : sombre));
+            }
+            // Les lueurs de Sève qui pendent sous l'arche.
+            foreach (var t in new[] { 0.3, 0.5, 0.7 })
+            {
+                var (x, y) = g.Point(t, sommet);
+                var xi = (int)Math.Round(x);
+                var longueur = t == 0.5 ? 5 : 3;
+                for (var i = 4; i < 4 + longueur; i++) pixels.Add(new PixelColore(xi, (int)Math.Round(y) - i, racine));
+                var bas = (int)Math.Round(y) - 4 - longueur;
+                Disque(pixels, xi - 0.5, bas - 1, pollen, true);
+                pixels.Add(new PixelColore(xi, bas - 1, seve));
+            }
+            // La mousse qui a pris au sommet de l'arche.
+            for (var t = 0.38; t <= 0.62; t += 0.03)
+            {
+                var (x, y) = g.Point(t, sommet);
+                pixels.Add(new PixelColore((int)Math.Round(x), (int)Math.Round(y) + 3 + ((int)(t * 100) % 2), mousse));
+            }
+        }
+
         static uint Hacher(int a, uint sel)
         {
             var h = (uint)(a * 7919) + sel * 104729u;

@@ -32,14 +32,15 @@ namespace IdlePond.Jeu.UI
         const double CRAN_DE_TAILLE = 0.05;
 
         /// Les noms des entrées du sommaire gardent ceux des anciens onglets quand ils existaient.
-        static readonly (CategorieDeReglages Categorie, string Titre, string Detail, string Nom)[] CATEGORIES =
+        /// #66 (Q25) : chaque catégorie a son pictogramme, à gauche de son titre.
+        static readonly (CategorieDeReglages Categorie, string Titre, string Detail, string Nom, string[] Picto)[] CATEGORIES =
         {
-            (CategorieDeReglages.Son, E.CATEGORIE_SON, E.CATEGORIE_SON_DETAIL, "onglet-son"),
-            (CategorieDeReglages.Affichage, E.CATEGORIE_AFFICHAGE, E.CATEGORIE_AFFICHAGE_DETAIL, "onglet-affichage"),
-            (CategorieDeReglages.Experience, E.CATEGORIE_EXPERIENCE, E.CATEGORIE_EXPERIENCE_DETAIL, "onglet-jeu"),
-            (CategorieDeReglages.Accessibilite, E.CATEGORIE_ACCESSIBILITE, E.CATEGORIE_ACCESSIBILITE_DETAIL, "onglet-accessibilite"),
-            (CategorieDeReglages.Sauvegarde, E.CATEGORIE_SAUVEGARDE, E.CATEGORIE_SAUVEGARDE_DETAIL, "onglet-sauvegarde"),
-            (CategorieDeReglages.APropos, E.CATEGORIE_A_PROPOS, E.CATEGORIE_A_PROPOS_DETAIL, "onglet-a-propos"),
+            (CategorieDeReglages.Son, E.CATEGORIE_SON, E.CATEGORIE_SON_DETAIL, "onglet-son", Icones.HAUT_PARLEUR),
+            (CategorieDeReglages.Affichage, E.CATEGORIE_AFFICHAGE, E.CATEGORIE_AFFICHAGE_DETAIL, "onglet-affichage", Icones.ECRAN),
+            (CategorieDeReglages.Experience, E.CATEGORIE_EXPERIENCE, E.CATEGORIE_EXPERIENCE_DETAIL, "onglet-jeu", Icones.MANETTE),
+            (CategorieDeReglages.Accessibilite, E.CATEGORIE_ACCESSIBILITE, E.CATEGORIE_ACCESSIBILITE_DETAIL, "onglet-accessibilite", Icones.SILHOUETTE),
+            (CategorieDeReglages.Sauvegarde, E.CATEGORIE_SAUVEGARDE, E.CATEGORIE_SAUVEGARDE_DETAIL, "onglet-sauvegarde", Icones.COFFRE),
+            (CategorieDeReglages.APropos, E.CATEGORIE_A_PROPOS, E.CATEGORIE_A_PROPOS_DETAIL, "onglet-a-propos", Icones.INFO),
         };
 
         readonly MagasinDeReglages magasin;
@@ -74,6 +75,19 @@ namespace IdlePond.Jeu.UI
             public Action<Action<string>> EnvoyerLeReleve;
             /// Sauvegarder maintenant (#50, #66) : faux si la demande est refusée (une autre attend).
             public Func<bool> SauvegarderMaintenant;
+            /// #137 : enregistre la partie dans un fichier ; rend le texte que le bouton dit.
+            public Func<string> EnregistrerUnFichier;
+            /// #137, navigateur : ouvre le sélecteur ; le rappel reçoit le texte, ou null.
+            public Action<Action<string>> ChoisirUnFichier;
+            /// #137, ailleurs : le dossier et les fichiers qu'on peut ouvrir, et leur lecture.
+            public Func<(string Dossier, IReadOnlyList<string> Fichiers)> FichiersProposes;
+            public Func<string, string> LireUnFichier;
+            /// #137 : comme `Examiner` et `Importer`, pour le texte d'un fichier.
+            public Func<string, (string Refus, ResumeDeLaPartie Resume)> ExaminerUnFichier;
+            public Func<string, string> ImporterUnFichier;
+            /// #52 : lance ou arrête la mesure des performances ; rend vrai si elle tourne.
+            public Func<bool> BasculerLaMesure;
+            public Func<bool> MesureEnCours;
         }
 
         /// Le temps où « Copié. » remplace le libellé du bouton.
@@ -89,7 +103,7 @@ namespace IdlePond.Jeu.UI
             racine.AddToClassList("reglages");
 
             sommaire = Elements.Conteneur("reglages-sommaire", "reglages-sommaire");
-            foreach (var c in CATEGORIES) AjouterAuSommaire(c.Categorie, c.Titre, c.Detail, c.Nom);
+            foreach (var c in CATEGORIES) AjouterAuSommaire(c.Categorie, c.Titre, c.Detail, c.Nom, c.Picto);
             var pied = Ligne(sommaire, E.RETABLIR_LES_REGLAGES, E.RETABLIR_DETAIL);
             pied.Add(BoutonAConfirmer(E.RETABLIR_LES_REGLAGES, "retablir-reglages", "bouton-sobre",
                 () => magasin.Modifier(_ => Reglages.ParDefaut)));
@@ -98,7 +112,7 @@ namespace IdlePond.Jeu.UI
             var tete = Elements.Conteneur("reglages-tete", "reglages-tete");
             retour = Elements.Conteneur("bouton bouton-sobre bouton-compact reglages-retour", "reglages-retour");
             retour.Add(Elements.Texte("sm", E.REGLAGES_RETOUR));
-            retour.AddManipulator(new Clickable(() => Ouvrir(CategorieDeReglages.Sommaire)));
+            retour.AddManipulator(new Clic(() => Ouvrir(CategorieDeReglages.Sommaire)));
             tete.Add(retour);
             titreDeLaPage = Elements.Texte("titre lg reglages-titre", "", "reglages-titre");
             tete.Add(titreDeLaPage);
@@ -129,15 +143,21 @@ namespace IdlePond.Jeu.UI
         /* ─── Le sommaire et les pages ──────────────────────────────────────────────── */
 
         /// Une entrée du sommaire : une carte, son titre et ce qu'on y trouve.
-        void AjouterAuSommaire(CategorieDeReglages categorie, string titre, string detail, string nom)
+        void AjouterAuSommaire(CategorieDeReglages categorie, string titre, string detail, string nom, string[] picto)
         {
             var carte = Elements.Conteneur("carte reglages-categorie", nom);
+            if (picto != null)
+            {
+                var icone = new Icone(picto);
+                icone.AddToClassList("reglages-picto");
+                carte.Add(icone);
+            }
             var textes = Elements.Conteneur("reglages-categorie-textes");
             textes.Add(Elements.Texte("titre base", titre));
             textes.Add(Elements.Texte("doux sm", detail));
             carte.Add(textes);
             carte.Add(Elements.Texte("titre lg doux", "›"));
-            carte.AddManipulator(new Clickable(() => Ouvrir(categorie)));
+            carte.AddManipulator(new Clic(() => Ouvrir(categorie)));
             sommaire.Add(carte);
         }
 
@@ -275,7 +295,7 @@ namespace IdlePond.Jeu.UI
                 maintenant.EnableInClassList("inactif", enCours);
                 Elements.Poser(libelleMaintenant, enCours ? E.SAUVEGARDE_EN_COURS_BOUTON : E.SAUVEGARDER_MAINTENANT);
             }
-            maintenant?.AddManipulator(new Clickable(() =>
+            maintenant?.AddManipulator(new Clic(() =>
             {
                 if (transfert.SauvegarderMaintenant()) LireLaSauvegarde();
             }));
@@ -312,7 +332,28 @@ namespace IdlePond.Jeu.UI
                 commit.AddToClassList("code-champ");
                 aPropos.Add(commit);
             }
+            if (transfert?.BasculerLaMesure != null) ConstruireLaMesure(page, transfert);
             if (transfert?.EnvoyerLeReleve != null) ConstruireLEnvoi(page, transfert.EnvoyerLeReleve);
+        }
+
+        /// <summary>
+        /// #52 : mesurer les performances sur cet appareil. La mesure affiche une ligne en haut
+        /// de l'écran ; le relevé envoyé ensuite l'emporte. Rien n'est gardé dans la partie.
+        /// </summary>
+        void ConstruireLaMesure(VisualElement page, Transfert transfert)
+        {
+            var ligne = Ligne(page, E.MESURER_LES_PERFORMANCES, E.MESURER_DETAIL);
+            var bouton = Elements.Conteneur("bouton bouton-sobre reglages-action", "mesurer-les-performances");
+            var libelle = Elements.Texte("base titre", "");
+            bouton.Add(libelle);
+            void Poser() => Elements.Poser(libelle, transfert.MesureEnCours?.Invoke() == true ? E.ARRETER_LA_MESURE : E.LANCER_LA_MESURE);
+            bouton.AddManipulator(new Clic(() =>
+            {
+                transfert.BasculerLaMesure();
+                Poser();
+            }));
+            Poser();
+            ligne.Add(bouton);
         }
 
         /// <summary>
@@ -333,7 +374,7 @@ namespace IdlePond.Jeu.UI
             var libelle = Elements.Texte("base titre", E.COPIER_LE_CODE);
             copier.Add(libelle);
             IVisualElementScheduledItem minuterie = null;
-            copier.AddManipulator(new Clickable(() =>
+            copier.AddManipulator(new Clic(() =>
             {
                 var texte = transfert.Exporter();
                 code.value = texte;
@@ -345,6 +386,22 @@ namespace IdlePond.Jeu.UI
             }));
             emporter.Add(copier);
             emporter.Add(code);
+            if (transfert.EnregistrerUnFichier != null)
+            {
+                // #137 (Q24) : le fichier, à côté du code.
+                var enregistrer = Elements.Conteneur("bouton bouton-sobre reglages-action", "enregistrer-un-fichier");
+                enregistrer.Add(Elements.Texte("base titre", E.ENREGISTRER_UN_FICHIER));
+                var issueDuFichier = Elements.Texte("doux sm reglages-detail", "", "issue-du-fichier");
+                Elements.Montrer(issueDuFichier, false);
+                enregistrer.AddManipulator(new Clic(() =>
+                {
+                    Elements.Poser(issueDuFichier, transfert.EnregistrerUnFichier());
+                    Elements.Montrer(issueDuFichier, true);
+                }));
+                emporter.Add(enregistrer);
+                emporter.Add(issueDuFichier);
+                annulations.Add(() => Elements.Montrer(issueDuFichier, false));
+            }
             // Le code d'une partie vieillit avec elle : le tiroir refermé, on le cache.
             annulations.Add(() => Elements.Montrer(code, false));
 
@@ -358,12 +415,18 @@ namespace IdlePond.Jeu.UI
             // et seulement alors proposer de remplacer la partie, avec une confirmation.
             var examen = Elements.Conteneur("carte reglages-examen", "code-examen");
             var resume = Elements.Texte("sm reglages-detail", "", "code-resume");
-            examen.Add(Elements.Texte("titre base", E.CODE_CONTIENT));
+            // #137 : le texte d'un fichier en attente de confirmation ; null pour le code collé.
+            string fichierLu = null;
+            var titreDeLExamen = Elements.Texte("titre base", E.CODE_CONTIENT, "code-examen-titre");
+            examen.Add(titreDeLExamen);
             examen.Add(resume);
             examen.Add(Elements.Texte("doux sm reglages-detail", E.CODE_AVANT_DE_REMPLACER));
             var remplacer = BoutonAConfirmer(E.REPRENDRE_CE_CODE, "reprendre-le-code", "bouton-danger", () =>
             {
-                var raison = transfert.Importer(colle.value);
+                var raison = fichierLu != null && transfert.ImporterUnFichier != null
+                    ? transfert.ImporterUnFichier(fichierLu)
+                    : transfert.Importer(colle.value);
+                fichierLu = null;
                 Elements.Poser(refus, raison ?? "");
                 Elements.Montrer(refus, raison != null);
                 Elements.Montrer(examen, false);
@@ -372,7 +435,7 @@ namespace IdlePond.Jeu.UI
             examen.Add(remplacer);
             var annuler = Elements.Conteneur("bouton bouton-sobre reglages-action", "code-annuler");
             annuler.Add(Elements.Texte("base titre", E.ANNULER));
-            annuler.AddManipulator(new Clickable(() =>
+            annuler.AddManipulator(new Clic(() =>
             {
                 Elements.Montrer(examen, false);
                 Fermer();
@@ -382,9 +445,11 @@ namespace IdlePond.Jeu.UI
 
             var lire = Elements.Conteneur("bouton bouton-sobre reglages-action", "lire-le-code");
             lire.Add(Elements.Texte("base titre", E.LIRE_CE_CODE));
-            lire.AddManipulator(new Clickable(() =>
+            lire.AddManipulator(new Clic(() =>
             {
                 Fermer();
+                fichierLu = null;
+                Elements.Poser(titreDeLExamen, E.CODE_CONTIENT);
                 if (transfert.Examiner == null)
                 {
                     Elements.Montrer(examen, true);
@@ -398,15 +463,78 @@ namespace IdlePond.Jeu.UI
                 if (raison == null) Elements.Poser(resume, DecrireLImport(lu));
             }));
             reprendre.Add(lire);
+
+            // #137 : ouvrir un fichier mène au même examen, puis à la même confirmation.
+            VisualElement listeDesFichiers = null;
+            if (transfert.ExaminerUnFichier != null && (transfert.ChoisirUnFichier != null || transfert.FichiersProposes != null))
+            {
+                void ExaminerLeTexte(string texte)
+                {
+                    Fermer();
+                    if (listeDesFichiers != null) Elements.Montrer(listeDesFichiers, false);
+                    var (raison, lu) = transfert.ExaminerUnFichier(texte ?? "");
+                    fichierLu = raison == null ? texte : null;
+                    Elements.Poser(titreDeLExamen, E.FICHIER_CONTIENT);
+                    Elements.Poser(refus, raison ?? "");
+                    Elements.Montrer(refus, raison != null);
+                    Elements.Montrer(examen, raison == null);
+                    if (raison == null) Elements.Poser(resume, DecrireLImport(lu));
+                }
+
+                var ouvrir = Elements.Conteneur("bouton bouton-sobre reglages-action", "ouvrir-un-fichier");
+                ouvrir.Add(Elements.Texte("base titre", E.OUVRIR_UN_FICHIER));
+                reprendre.Add(ouvrir);
+                if (transfert.ChoisirUnFichier != null)
+                {
+                    ouvrir.AddManipulator(new Clic(() => transfert.ChoisirUnFichier(texte =>
+                    {
+                        // Annulé : rien ne change, rien ne se dit.
+                        if (texte != null) ExaminerLeTexte(texte);
+                    })));
+                }
+                else
+                {
+                    listeDesFichiers = Elements.Conteneur("reglages-fichiers", "fichiers-proposes");
+                    Elements.Montrer(listeDesFichiers, false);
+                    reprendre.Add(listeDesFichiers);
+                    ouvrir.AddManipulator(new Clic(() =>
+                    {
+                        listeDesFichiers.Clear();
+                        var (dossier, fichiers) = transfert.FichiersProposes();
+                        if (fichiers.Count == 0)
+                            listeDesFichiers.Add(Elements.Texte("doux sm reglages-detail", Format.Remplir(E.AUCUN_FICHIER, dossier)));
+                        else
+                        {
+                            listeDesFichiers.Add(Elements.Texte("doux sm reglages-detail", Format.Remplir(E.FICHIERS_DU_DOSSIER, dossier)));
+                            foreach (var chemin in fichiers)
+                            {
+                                var choix = Elements.Conteneur("bouton bouton-sobre bouton-compact reglages-action", "fichier-propose");
+                                choix.Add(Elements.Texte("sm", System.IO.Path.GetFileName(chemin)));
+                                var lu = chemin;
+                                choix.AddManipulator(new Clic(() => ExaminerLeTexte(transfert.LireUnFichier?.Invoke(lu))));
+                                listeDesFichiers.Add(choix);
+                            }
+                        }
+                        Elements.Montrer(listeDesFichiers, true);
+                    }));
+                    annulations.Add(() => Elements.Montrer(listeDesFichiers, false));
+                }
+            }
+
             reprendre.Add(refus);
             reprendre.Add(examen);
             colle.RegisterValueChangedCallback(_ =>
             {
+                fichierLu = null;
                 Elements.Montrer(refus, false);
                 Elements.Montrer(examen, false);
             });
             // Le tiroir refermé, un examen en attente ne survit pas : il faudra relire le code.
-            annulations.Add(() => Elements.Montrer(examen, false));
+            annulations.Add(() =>
+            {
+                fichierLu = null;
+                Elements.Montrer(examen, false);
+            });
         }
 
         /// Ce que contient la partie d'un code : le lieu le plus bas, le mana, la vie s'il y en a eu plusieurs.
@@ -436,7 +564,7 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(issue, false);
             var enCours = false;
             IVisualElementScheduledItem minuterie = null;
-            bouton.AddManipulator(new Clickable(() =>
+            bouton.AddManipulator(new Clic(() =>
             {
                 if (enCours) return;
                 enCours = true;
@@ -542,8 +670,8 @@ namespace IdlePond.Jeu.UI
 
             // Le cran se compte en entiers : 0,1 ajouté dix fois ne fait pas tout à fait 1.
             double Crans(Reglages r, int sens) => Math.Round(lire(r) / cran + sens) * cran;
-            moins.AddManipulator(new Clickable(() => magasin.Modifier(r => ecrire(r, Math.Max(min, Crans(r, -1))))));
-            plus.AddManipulator(new Clickable(() => magasin.Modifier(r => ecrire(r, Math.Min(max, Crans(r, +1))))));
+            moins.AddManipulator(new Clic(() => magasin.Modifier(r => ecrire(r, Math.Max(min, Crans(r, -1))))));
+            plus.AddManipulator(new Clic(() => magasin.Modifier(r => ecrire(r, Math.Min(max, Crans(r, +1))))));
 
             rafraichisseurs.Add(r =>
             {
@@ -584,7 +712,7 @@ namespace IdlePond.Jeu.UI
                 var puce = Elements.Conteneur("filtre", option.Nom);
                 puce.Add(Elements.Texte("sm", option.Libelle));
                 var choisir = option.Choisir;
-                puce.AddManipulator(new Clickable(() => magasin.Modifier(choisir)));
+                puce.AddManipulator(new Clic(() => magasin.Modifier(choisir)));
                 puces.Add(puce);
                 var estActive = option.EstActive;
                 rafraichisseurs.Add(r => Elements.Marquer(puce, "actif", estActive(r)));

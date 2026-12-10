@@ -93,8 +93,8 @@ namespace IdlePond.TestsDeJeu
             // Revue Expéditions §3 : l'aperçu dit ce que le départ promet et ce qu'il suspend, chiffres du noyau.
             var chabot = Especes.ParId("chabot");
             var gour = Assises.Toutes[1];
-            var attendu = Format.Remplir(Textes.Ecran.APERCU_DU_DEPART,
-                Format.Montant(Expeditions.ManaPromis(partie.Etat, chabot, gour)),
+            var (bas, haut) = Expeditions.Fourchette(partie.Etat, chabot, gour);
+            var attendu = Format.Remplir(Textes.Ecran.APERCU_DU_DEPART, Format.Montant(bas), Format.Montant(haut),
                 Format.Montant(Economie.ProductionDeLEspece(partie.Etat, chabot).Mul(Expeditions.DureeSecondes(gour))));
             Assert.That(arbre.Q<Label>("apercu-chabot-" + gour.Id).text, Is.EqualTo(attendu));
             yield return Amener(depart);

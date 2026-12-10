@@ -24,7 +24,8 @@ namespace IdlePond.Jeu
         /// L'ancien fichier de télémétrie, une ligne par renaissance, écrit jusqu'au 2026-12-02.
         public const string ANCIENNE_TELEMETRIE = "telemetrie.jsonl";
 
-        public static string Construire(string dossier, long envoyeLeMs, string plateforme, string ecran)
+        /// `performances` : la mesure en cours (#52), si le joueur l'a lancée ; sinon rien.
+        public static string Construire(string dossier, long envoyeLeMs, string plateforme, string ecran, JObject performances = null)
         {
             var paquet = new JObject
             {
@@ -36,6 +37,7 @@ namespace IdlePond.Jeu
                 ["telemetrieAncienne"] = Objets(LignesDe(Path.Combine(dossier, ANCIENNE_TELEMETRIE))),
                 ["partie"] = LaPartie(Persistance.CheminDeLaSauvegarde(dossier)),
             };
+            if (performances != null) paquet["performances"] = performances;
             return paquet.ToString(Formatting.None);
         }
 

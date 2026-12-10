@@ -1,6 +1,6 @@
 # IdlePond — le Codex
 
-**Version** : 1.7 — 2026-12-09
+**Version** : 1.8 — 2026-12-10
 **Objet** : la fiction et le lexique. Ce que le monde est, ce que le héros devient, et
 comment chaque chose s'appelle — à l'écran comme dans le code.
 **Remplace** : `idlepond-histoire-v0.1.md`, absorbé et archivé.
@@ -180,12 +180,34 @@ dans `docs/da/gabarits.md`.
 fins traits bleu clair dans le Gour (le Courant). **Une tribu brille en éclair, jamais en
 continu** : un ornement est une couleur ; la lumière ne vient que sur un événement.
 
-### Les quatre tribus de l'Aven à l'écran (2026-12-01) — PROVISOIRE
+### Les quatre tribus de l'Aven à l'écran (2026-12-01) — validées le 2026-12-10
 
-**Proposé par Claude, à valider par l'auteur**, dans l'esprit des six autres. L'Éclat est violet
-électrique et blanc ; une tribu brille en éclair, jamais en continu. Tout est provisoire : les
-noms de tribu et de représentant, les couleurs, les comportements, les textes, et les dessins
-(`outils/da/especes.py`).
+**Validé par l'auteur le 2026-12-10 (#131)** : les noms de tribu et de représentant, les
+silhouettes, les comportements individuels et collectifs, les manifestations magiques et les
+empreintes sur le lieu, comme **bases de production artistique** (fiches complètes :
+`docs/etudes/2026-12-10-fiches-tribus-aven.md`). L'Éclat est violet électrique et blanc ; une
+tribu brille en éclair, jamais en continu. Les dessins (`outils/da/especes.py`) restent à
+reprendre.
+
+**Une tribu est plus qu'un poisson d'une autre couleur** : ses comportements, son représentant
+et ses aménagements doivent suffire à la reconnaître. Ses constructions et ses empreintes sur le
+lieu restent liées à des **états réels de progression** et à des **emplacements prédéfinis**.
+
+**Les textes longs du Carnet** sont conservés : ils suggèrent une histoire sans expliquer la
+nature du monde, et ne rapportent aucune conversation que le joueur ne devrait pas encore
+comprendre. Ceux de l'Aven sont de l'auteur :
+
+- *Constellation des néonelles* — « Leurs figures semblent retenir quelque chose de ce qui a eu
+  lieu. Puis les étoiles s'éteignent, une à une, et l'eau retrouve son silence. »
+- *Archers du récif* — « Leurs traits de lumière ne blessent personne. Ils signalent les
+  présences nouvelles et accompagnent ceux qui traversent le récif. Dans l'Aven, être remarqué
+  semble déjà être une protection. »
+- *Hachettes-miroirs* — « Le Miroir ancien ne regarde plus seulement la lumière d'en haut.
+  Parfois, il s'immobilise et tourne son flanc vers les profondeurs. Nul ne sait ce qu'il y
+  distingue. »
+- *Torpillons* — « Une ancienne cicatrice traverse le flanc du Grand Foudroyé. À chaque
+  décharge, elle retrouve son éclat. Nul ne sait s'il porte la foudre ou si c'est elle qui le
+  porte. »
 
 | Tribu | Représentant | À l'œil | Ce qu'elle fait à l'écran | Son texte |
 |---|---|---|---|---|
@@ -198,7 +220,7 @@ noms de tribu et de représentant, les couleurs, les comportements, les textes, 
 long du bas du flanc, deux au premier stade, huit au dernier, et une petite lumière à elle : la
 première marque qui luit.
 
-### Les lieux IV à VI (2026-12-01) — noms fixés, tribus PROVISOIRES
+### Les lieux IV à VI (2026-12-01) — noms fixés, tribus validées le 2026-12-10
 
 **Noms fixés par l'auteur le 2026-12-01** : **la Fosse**, /fos/ (le Gel), **la Faille**, /faj/ (la
 Braise), **la Saumure**, /so.myʁ/ (le Sel) — des mots réels, de plus en plus sourds. Identifiants
@@ -206,8 +228,12 @@ Braise), **la Saumure**, /so.myʁ/ (le Sel) — des mots réels, de plus en plus
 petite à la plus puissante : `givrin`, `aveugle`, `silure`, `esturgeon` ; `cyprin`, `salamandre`,
 `dormeur`, `bichir` ; `myxine`, `chimere`, `coelacanthe`.
 
-**Proposé par Claude, à valider** : les noms de tribu et de représentant, les couleurs, les textes
-(`Textes.TEXTES_DES_TRIBUS`), les dessins (`outils/da/especes.py`). À l'écran, chaque tribu réagit
+**Validé par l'auteur le 2026-12-10 (#131)** : les noms de tribu et de représentant ci-dessous,
+les silhouettes, comportements et empreintes des fiches
+(`docs/etudes/2026-12-10-fiches-tribus-fosse-faille-saumure.md`), aux mêmes exigences que
+l'Aven. « Comme toi » (les Dormeurs de boue) est conservé : le parallèle avec la renaissance
+arrive assez tard. Leurs textes longs sont proposés dans la fiche, à valider ; les dessins
+(`outils/da/especes.py`) restent à reprendre. À l'écran, chaque tribu réagit
 par un éclat à sa couleur, sur son moment (`Tribus.ECLATS`) — moins singulier que les réactions des
 dix premières, à reprendre une par une.
 
@@ -241,6 +267,19 @@ le bleu nuit : écume en pointillés, galets moussus, grosses pierres, méduses 
 du lieu traversé — les branchies en vert de Sève, les membranes en bleu de Courant, tendues
 entre les rayons de ses nageoires, qui restent orange. En descendant, son corps devient la carte
 des magies qu'il a traversées. Les couleurs exactes sont dans `docs/da/gabarits.md`.
+
+### L'éveil du héros (2026-12-09)
+
+Décision de l'auteur du 2026-12-09 (Q31), précisée le 2026-12-10 (#134) : chaque éveil se
+reconnaît **au cadrage normal de la mare** — I des runes lisibles (deux ou trois glyphes sur le
+flanc) sans masquer les marques ; II des rubans fluides et assez longs ; III un anneau et des
+étoiles bien distincts ; IV une aura **autour** du corps, qui ne le couvre pas. La silhouette
+dorée reste reconnaissable à tous les stades. Base de travail, ajustable après une vraie partie :
+quatre éveils clairement distincts, aux renaissances **1, 3, 6 et 10** — **les runes**, **le
+voile** magique, **les étincelles et l'anneau**, **l'aura**. Les marques des lieux gardent leur
+identité propre ; les runes restent surtout sur le corps, pour ne pas masquer les transformations
+des nageoires. Les quatre tailles physiques et la lignée artistique du héros sont conservées.
+L'éveil ne fait pas de lui, avant l'heure, un dieu ni un souverain (§4, les trois états).
 
 ### Les marques du héros nommées (2026-12-09)
 
@@ -432,8 +471,8 @@ ce n'est pas une fin : c'est le seul geste volontaire de toute sa vie.
 Il rentre dans son œuf et **expire dans l'eau tout ce qu'il a accumulé.**
 
 **Il ne pond pas.** Rien de neuf ne naît, aucune descendance, aucune âme ne passe dans un
-autre corps. C'est le sien qu'il refait, et c'est le même qui ressort — plus grand, et
-marqué d'une couche de plus. *Il n'est pas réincarné, il est renouvelé.* Son corps est le
+autre corps. C'est le sien qu'il refait, et c'est le même qui ressort — plus petit, mais
+changé, et marqué d'une couche de plus. *Il n'est pas réincarné, il est renouvelé.* Son corps est le
 registre de son histoire ; s'il en changeait, il perdrait le compte.
 
 Ce que ça fait au monde : une libération massive en un point. Le champ des possibles
@@ -501,6 +540,25 @@ de galerie vide.
 
 Le refuge ne révèle aucun peuple de l'eau : les Carapaces restent réservées à l'acte VIII, et
 leur alcôve n'existe pas à la fondation du refuge.
+
+**L'exception se découvre à l'acte IV, jamais avant** (2026-12-10). L'acte III dit seulement :
+*le monde se souvient de la densité, la roche ne se souvient pas des galeries* ; aucun texte de
+l'acte III ne laisse entendre qu'une chose bâtie pourrait tenir. La formule des racines marque,
+à l'acte IV, le passage vers la civilisation durable.
+
+**Les habitants du refuge** (#133, 2026-12-10). Trois égarés d'ambiance, sous des noms de
+travail internes jamais affichés (*Lobé*, *Feuille*, *Bossu*), arrivent dans cet ordre : le
+premier découvre et fréquente la cavité ; le deuxième, craintif, le rejoint peu à peu ; le
+joueur réalise l'aménagement ; le troisième vient alors s'installer — le refuge est devenu assez
+accueillant pour qu'on y vienne vivre. Les renaissances suivantes gardent le refuge et ses
+habitants : ils donnent une impression de vie permanente, même quand la production repart de
+zéro. Aucun dialogue, aucune production, aucune gestion individuelle. *Lobé* est un indice à
+très long terme : un jeune être singulier dont l'origine ne se comprend que bien plus tard ; il
+n'affiche aucun nom d'espèce, ne nomme ni la Saumure ni la mer close, et ne reprend pas la
+silhouette ni la palette définitives des Gardiens — la ressemblance est une récompense que le
+joueur trouve seul. *Bossu* est attachant et maladroit, jamais caricatural. D'autres habitants
+pourront plus tard rejoindre les territoires stabilisés ; pas de système de population pour
+l'instant.
 
 À mesure que les bassins voisins se relient au sien, les éveillés des autres eaux
 convergent vers lui. Sa mare devient la plus dense du réseau parce qu'elle est la plus
@@ -885,6 +943,12 @@ identifiant ni dans une sauvegarde : les réécrire ne touche aucune autre ligne
 **Aucun nom propre définitif pour les figures.** `[le héros]`, `[la marraine]`,
 `[l'esprit]` restent des termes de conception. Le récit et les phrases adressées au joueur disent **toi** ; le libellé de navigation est **Héros** (décision du 2026-12-08).
 
+**Le récit est au « tu »** (décision du 2026-12-10), accords au masculin pour le héros
+(« tu es sorti », « rentré », « scellé »), à tous les actes, sans changer leur structure ni leurs
+conditions de révélation. Le ton : immersif, plutôt concis, mystérieux, parfois poétique. On ne
+raccourcit pas un chapitre seulement parce que le jeu se lit sur un téléphone : un chapitre est
+aussi une récompense. Ce Codex, document de conception, garde la troisième personne.
+
 **Pas de chiffre dans la fiction.** Ce document n'en contient aucun. Les ordres de grandeur
 vivent dans `RESULTATS.md`, les graines dans `constantes.ts`.
 
@@ -916,6 +980,14 @@ système et vivant comme terme de fiction. Aucun identifiant ne le porte.
 ---
 
 ## Journal
+
+**v1.8 — 2026-12-10.** Décisions de l'auteur. Les quinze tribus et leurs représentants sont
+validés (#131), avec les silhouettes, comportements, manifestations et empreintes comme bases
+de production ; textes longs du Carnet conservés, ceux de l'Aven écrits par l'auteur ; « Comme
+toi » conservé. L'éveil précisé (#134). Le récit passe au « tu » à tous les actes (#132) ;
+l'acte III dit le héros ressorti « plus petit, mais changé » ; l'exception des racines ne se
+découvre qu'à l'acte IV. Les habitants du refuge (#133) : trois égarés d'ambiance, leur ordre
+d'arrivée, *Lobé* comme indice lointain. Aucun identifiant ni aucune sauvegarde ne change.
 
 **v1.7 — 2026-12-09.** Décisions de l'auteur (#73, #20). L'acte IV gagne **le refuge**, première
 chose bâtie qui tient pendant une renaissance : exception volontaire à la régression de l'acte

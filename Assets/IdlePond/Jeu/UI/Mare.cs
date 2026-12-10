@@ -148,7 +148,7 @@ namespace IdlePond.Jeu.UI
             {
                 var groupe = EnTeteDeLieu(lieu);
                 var id = lieu.Id;
-                groupe.Tete.AddManipulator(new Clickable(() =>
+                groupe.Tete.AddManipulator(new Clic(() =>
                 {
                     if (!lieuxReplies.Remove(id)) lieuxReplies.Add(id);
                     if (dernier != null) Rafraichir(dernier);
@@ -171,7 +171,7 @@ namespace IdlePond.Jeu.UI
         {
             var puce = Elements.Conteneur("filtre", nom);
             puce.Add(Elements.Texte("sm", libelle));
-            puce.AddManipulator(new Clickable(() =>
+            puce.AddManipulator(new Clic(() =>
             {
                 Filtrer(filtre);
                 if (dernier != null) Rafraichir(dernier);
@@ -450,7 +450,7 @@ namespace IdlePond.Jeu.UI
             var captation = Elements.Conteneur("lien");
             captation.Add(carte.Production);
             // Le détail de captation ne s'ouvre qu'à qui sait compter les siens.
-            captation.AddManipulator(new Clickable(() =>
+            captation.AddManipulator(new Clic(() =>
             {
                 if (dernier != null && Economie.LitLesDebits(dernier)) surCaptation(espece.Id);
             }));

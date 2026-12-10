@@ -162,7 +162,7 @@ namespace IdlePond.Jeu.UI
                 point.focusable = true;
                 point.tooltip = Format.Remplir(E.MARQUES_POINT, marque.Libelle);
                 var id = marque.Id;
-                point.AddManipulator(new Clickable(() => surMarque?.Invoke(id)));
+                point.AddManipulator(new Clic(() => surMarque?.Invoke(id)));
                 toile.Add(point);
                 points.Add((point, marque, rangs[i]));
             }

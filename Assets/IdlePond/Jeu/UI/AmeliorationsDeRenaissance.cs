@@ -78,7 +78,7 @@ namespace IdlePond.Jeu.UI
             toutAmeliorer.Add(Elements.Texte("base", E.TOUT_AMELIORER));
             // Revue Renaissance : le geste se lit d'abord (rangs, coût, effets, Souffle restant),
             // puis se confirme ; rien n'est dépensé tant qu'on regarde.
-            toutAmeliorer.AddManipulator(new Clickable(() => OuvrirLApercu(dernier)));
+            toutAmeliorer.AddManipulator(new Clic(() => OuvrirLApercu(dernier)));
             racine.Add(toutAmeliorer);
             this.surTout = surTout;
             apercuDeTout = Elements.Conteneur("carte apercu-de-tout", "apercu-de-tout");
@@ -94,10 +94,10 @@ namespace IdlePond.Jeu.UI
             var boutons = Elements.Conteneur("rangee apercu-de-tout-boutons");
             var confirmer = Elements.Conteneur("bouton bouton-souffle", "apercu-de-tout-confirmer");
             confirmer.Add(Elements.Texte("base", E.APERCU_TOUT_CONFIRMER));
-            confirmer.AddManipulator(new Clickable(Confirmer));
+            confirmer.AddManipulator(new Clic(Confirmer));
             var annuler = Elements.Conteneur("bouton bouton-sobre", "apercu-de-tout-annuler");
             annuler.Add(Elements.Texte("base", E.APERCU_TOUT_ANNULER));
-            annuler.AddManipulator(new Clickable(FermerLApercu));
+            annuler.AddManipulator(new Clic(FermerLApercu));
             boutons.Add(confirmer);
             boutons.Add(annuler);
             apercuDeTout.Add(boutons);
@@ -114,7 +114,7 @@ namespace IdlePond.Jeu.UI
             teteDEntree.Add(Elements.Texte("doux sm", E.VERS_LA_SUITE));
             entree.Add(teteDEntree);
             entree.Add(Elements.Texte("tu xs", E.AMELIORATIONS_DES_TRIBUS_DETAIL));
-            entree.AddManipulator(new Clickable(() => OuvrirLesTribus(true)));
+            entree.AddManipulator(new Clic(() => OuvrirLesTribus(true)));
             principales.Add(entree);
             racine.Add(principales);
 
@@ -122,7 +122,7 @@ namespace IdlePond.Jeu.UI
             sousEcranDesTribus = Elements.Conteneur("liste ameliorations-des-tribus", "ameliorations-des-tribus");
             var retour = Elements.Conteneur("bouton bouton-sobre retour-aux-quatre", "retour-aux-quatre");
             retour.Add(Elements.Texte("base", E.RETOUR_AUX_QUATRE));
-            retour.AddManipulator(new Clickable(() => OuvrirLesTribus(false)));
+            retour.AddManipulator(new Clic(() => OuvrirLesTribus(false)));
             sousEcranDesTribus.Add(retour);
             sousEcranDesTribus.Add(Elements.Texte("tu xs", AMELIORATION_CIBLEE_EFFET));
             foreach (var (assise, membres) in TribusParLieu())

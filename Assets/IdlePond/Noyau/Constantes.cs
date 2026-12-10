@@ -794,9 +794,24 @@ namespace IdlePond.Noyau
         /// d'assise. À régler au simulateur.
         public static readonly IReadOnlyList<double> CHANCES_DE_RELIQUE = new[] { 0.30, 0.30, 0.30, 0.30, 0.30, 0.30 };
 
-        /// [P] graine — `K`, la part du mana qu'une expédition rapporte, en multiple de ce que
-        /// la tribu aurait produit sur place. À régler au simulateur.
+        /// L'ancien `K` fixe : la part du mana qu'une expédition rapportait, en multiple de ce que
+        /// la tribu aurait produit sur place. Remplacé le 2026-12-09 par le rendement variable
+        /// ci-dessous ; plus lu par le départ. Gardé comme mémoire de ce que promettent les voyages
+        /// partis avant (leur `ManaPromis` est figé, honoré tel quel) et comme point de comparaison
+        /// des mesures (`etudes/RENDEMENT-EXPEDITIONS.md`).
         public const double PART_DU_MANA_D_EXPEDITION = 1.2;
+
+        /// Le rendement d'une expédition (décidé par l'auteur le 2026-12-09, #65 ; spec
+        /// `2026-11-27-expeditions-et-reliques-design.md`, amendement) : un entier R de 95 à 125
+        /// inclus, équiprobable (moyenne 110), le retour valant B × R / 100. Ce ne sont pas des
+        /// graines : c'est la plage choisie. Le retour brut moyen baisse de 8,33 % contre l'ancien
+        /// K = 1,20, sciemment : les reliques restent l'autre intérêt du voyage.
+        public const int RENDEMENT_MIN_POURCENT = 95;
+        public const int RENDEMENT_MAX_POURCENT = 125;
+
+        /// Le sel du rendement : R se lit sur la graine courante XOR ce sel, sans faire avancer le
+        /// flux du noyau. Les tirages des reliques, à l'arrivée, restent exactement les mêmes.
+        public const uint SEL_DU_RENDEMENT = 0x52454E44;
 
         /* ─── Le refuge (2026-12-09, spec du premier refuge permanent, D3) ──────────*/
 

@@ -67,7 +67,7 @@ namespace IdlePond.Jeu.UI
             var geste = Elements.Conteneur("visite-geste", nom);
             libelle = Elements.Texte("sm", texte);
             geste.Add(libelle);
-            geste.AddManipulator(new Clickable(action));
+            geste.AddManipulator(new Clic(action));
             racine.Add(geste);
             return geste;
         }
@@ -77,7 +77,7 @@ namespace IdlePond.Jeu.UI
         {
             var puce = Elements.Conteneur("visite-geste visite-cadrage", nom);
             puce.Add(Elements.Texte("sm", texte));
-            puce.AddManipulator(new Clickable(action));
+            puce.AddManipulator(new Clic(action));
             parent.Add(puce);
             return puce;
         }

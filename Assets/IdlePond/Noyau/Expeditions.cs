@@ -53,11 +53,36 @@ namespace IdlePond.Noyau
         public static IReadOnlyList<Relique> ReliquesARapporter(EtatJeu etat, Espece espece, Assise lieu) =>
             ReliquesPossibles(espece, lieu).Where(r => !etat.Cycle.Reliques.Contains(r.Id)).ToList();
 
-        /// Ce que la tribu rapportera, figé au départ : sa production d'alors, sur la durée, majorée.
+        /// B : ce que la tribu aurait capté sur place pendant le voyage, à sa production d'alors.
+        public static Decimal Base(EtatJeu etat, Espece espece, Assise lieu) =>
+            Economie.ProductionDeLEspece(etat, espece).Mul(DureeSecondes(lieu));
+
+        /// <summary>
+        /// R, le rendement du prochain départ, entier de `RENDEMENT_MIN_POURCENT` à
+        /// `RENDEMENT_MAX_POURCENT` (#65). Lu sur la graine courante salée, **sans faire avancer**
+        /// le flux : rien n'est tiré de plus, les reliques gardent leurs tirages. Le flux n'avance
+        /// qu'à une arrivée ; d'ici là, repartir, changer de tribu ou de lieu, ou recharger redonne
+        /// le même R — aucun moyen de relancer le dé.
+        /// </summary>
+        public static int RendementAuDepart(EtatJeu etat)
+        {
+            var etendue = Constantes.RENDEMENT_MAX_POURCENT - Constantes.RENDEMENT_MIN_POURCENT + 1;
+            var (valeur, _) = Prng.Tirer(new EtatPrng(etat.Prng.Graine ^ Constantes.SEL_DU_RENDEMENT));
+            // `valeur` est dans [0, 1[ : le Min ne garde que la forme.
+            return Constantes.RENDEMENT_MIN_POURCENT + Math.Min((int)(valeur * etendue), etendue - 1);
+        }
+
+        /// Ce que la tribu rapportera si elle part maintenant : B × R / 100. Figé au départ ; R
+        /// n'est **pas** montré avant le retour — l'écran montre la fourchette.
         public static Decimal ManaPromis(EtatJeu etat, Espece espece, Assise lieu) =>
-            Economie.ProductionDeLEspece(etat, espece)
-                .Mul(DureeSecondes(lieu))
-                .Mul(Constantes.PART_DU_MANA_D_EXPEDITION);
+            Base(etat, espece, lieu).Mul(RendementAuDepart(etat) / 100.0);
+
+        /// Ce que l'écran annonce avant le départ : de 0,95 B à 1,25 B, sans dire où tombera le retour.
+        public static (Decimal Bas, Decimal Haut) Fourchette(EtatJeu etat, Espece espece, Assise lieu)
+        {
+            var b = Base(etat, espece, lieu);
+            return (b.Mul(Constantes.RENDEMENT_MIN_POURCENT / 100.0), b.Mul(Constantes.RENDEMENT_MAX_POURCENT / 100.0));
+        }
 
         public static bool EnVoyage(EtatJeu etat, string especeId) =>
             etat.Cycle.Expedition != null && etat.Cycle.Expedition.Espece == especeId;
@@ -117,7 +142,7 @@ namespace IdlePond.Noyau
             if (credite.Lt(0)) credite = Decimal.Zero;
             var premiere = trouvee != null && !etat.Permanent.ReliquesTrouvees.Contains(trouvee);
             return (rentree, new RetourDExpedition(espece.Id, lieu.Id, expedition.ManaPromis, trouvee,
-                credite, expire.Gt(0) ? expire : Decimal.Zero, premiere));
+                credite, expire.Gt(0) ? expire : Decimal.Zero, premiere, expedition.RendementPourcent));
         }
     }
 }

@@ -302,44 +302,75 @@ def toile_d_eveil(im, s):
     return Image.new("RGBA", (im.width + 2 * m, im.height + 2 * m), (0, 0, 0, 0)), m
 
 
-def runes(im, s, queue, ox, oy, tronc):
-    """I · les runes : une spirale turquoise sur le flanc, et une ligne de points le long du
-    dos — sur le corps seulement, les nageoires sont aux membranes du Gour. Même cadre que le corps."""
+# Les glyphes de l'éveil I (2026-12-10, décision de l'auteur sur #134) : deux ou trois signes
+# lisibles sur le flanc plutôt qu'une ligne de points. « 1 » turquoise, « 2 » turquoise clair.
+GLYPHES = {
+    3: [["1.1", "121", ".1."], [".1.", "121", ".1."], ["11.", "121", ".11"]],
+    4: [["1.1", "121", ".1.", ".1."], [".1.", "1.1", ".2.", "1.1"], ["11.", "12.", ".21", ".11"]],
+    5: [["1..1", "1221", ".11.", ".11.", "..1."], [".11.", "1..1", ".22.", "1..1", ".11."], ["111.", "..21", ".21.", "12..", ".111"]],
+}
+TAILLE_DES_GLYPHES = [3, 3, 4, 5]
+NOMBRE_DE_GLYPHES = [2, 2, 3, 3]
+
+
+def runes(im, s, queue, ox, oy, tronc, evites=()):
+    """I · les runes : deux ou trois glyphes turquoise sur le flanc, en ligne entre la queue et
+    l'œil — sur le corps seulement (ni contour, ni membranes, ni pixel d'une marque : `evites`).
+    Même cadre que le corps."""
     px = im.load(); pt = tronc.resize(im.size, Image.BOX).load()
     out = Image.new("RGBA", im.size, (0, 0, 0, 0)); po = out.load()
-    def corps(x, y): return 0 <= x < im.width and 0 <= y < im.height and px[x, y][3] and px[x, y][:3] != CONTOUR
-    # la spirale, au milieu du flanc
-    cx, cy = (queue + ox) // 2 + 1, oy + max(1, round(0.08 * im.height))
-    motif = {0: [(0, 0), (1, 0)], 1: [(0, 0), (1, 0), (1, 1), (0, 1)],
-             2: [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 1), (1, 1)],
-             3: [(0, 0), (1, 0), (2, 0), (3, 0), (3, 1), (3, 2), (3, 3), (2, 3), (1, 3), (0, 3), (0, 2), (1, 1), (2, 1)]}[s]
-    for i, (dx, dy) in enumerate(motif):
-        if corps(cx + dx, cy + dy): po[cx + dx, cy + dy] = TURQUOISE_CLAIR if i == len(motif) - 1 else TURQUOISE
-    # Le long du dos, sous le contour et dans le tronc : un point sur deux. Les nageoires
-    # restent aux membranes du Gour.
-    for x in range(queue + 3, ox - 1, 2):
-        haut = min((y for y in range(im.height) if corps(x, y) and pt[x, y] >= 128), default=None)
-        if haut is not None and haut + 1 < im.height and corps(x, haut + 1): po[x, haut + 1] = TURQUOISE
+    pris = set()
+    for e in evites:
+        pe = e.load()
+        pris |= {(x, y) for y in range(e.height) for x in range(e.width) if pe[x, y][3]}
+    def libre(x, y): return (0 <= x < im.width and 0 <= y < im.height and px[x, y][3] == 255
+                             and px[x, y][:3] != CONTOUR and pt[x, y] >= 128 and (x, y) not in pris)
+    taille = TAILLE_DES_GLYPHES[s]; glyphes = GLYPHES[taille][:NOMBRE_DE_GLYPHES[s]]
+    largeur = len(glyphes[0][0])
+    # la ligne du flanc : un peu sous l'œil (oy compte depuis le haut de l'image)
+    y_flanc = oy + max(1, round(0.10 * im.height))
+    debut, fin = queue + 3, ox - largeur - 2
+    pas = max(largeur + 1, (fin - debut) // max(1, len(glyphes)))
+    x = debut + max(0, (fin - debut - pas * (len(glyphes) - 1) - largeur) // 2)
+    for g in glyphes:
+        pose = False
+        for dy in (0, -1, 1, -2, 2, -3, 3):
+            for dx in (0, 1, -1, 2, -2):
+                pts = [(x + dx + i, y_flanc + dy + j, c) for j, ligne in enumerate(g) for i, c in enumerate(ligne) if c != "."]
+                if all(libre(a, b) for a, b, _ in pts):
+                    for a, b, c in pts: po[a, b] = TURQUOISE_CLAIR if c == "2" else TURQUOISE
+                    pose = True; break
+            if pose: break
+        x += pas
     return out
 
 
 def voile(im, s, image):
     """II · le voile : trois rubans qui sortent de la queue et ondulent ; crème dehors,
-    turquoise au milieu ; deux images, la phase décalée."""
+    turquoise au milieu ; deux images, la phase décalée. Chaque ruban part du bord de la
+    nageoire caudale, à sa hauteur (haut, milieu, bas de la queue), et court jusqu'au bord de
+    la toile : aussi long que le cadre le permet, à tous les stades (#134, 2026-12-10)."""
     import math
     t, m = toile_d_eveil(im, s); pt = t.load(); px = im.load()
-    gauche = min(x for x in range(im.width) for y in range(im.height) if px[x, y][3])
-    colonne = [y for y in range(im.height) if px[gauche + 1, y][3]] or [im.height // 2]
-    haut, bas = min(colonne), max(colonne)
-    longueur = m + max(4, round(im.width * 0.25))
-    for r, (y0, couleur) in enumerate([(haut + 1, CREME_PALE), ((haut + bas) // 2, TURQUOISE_CLAIR), (bas - 1, CREME_PALE)]):
+    # la queue : le quart arrière du corps ; ses rangées pleines donnent la hauteur des rubans
+    arriere = max(3, im.width // 4)
+    rangees = [y for y in range(im.height) if any(px[x, y][3] for x in range(arriere))] or [im.height // 2]
+    haut, bas = min(rangees), max(rangees)
+    ecart = max(2, round((bas - haut) * 0.30))
+    milieu = (haut + bas) // 2
+    def bord(y):
+        return min((x for x in range(im.width) if px[x, y][3]), default=arriere)
+    amplitude = 1 + s * 0.5
+    for r, (y0, couleur) in enumerate([(milieu - ecart, CREME_PALE), (milieu, TURQUOISE_CLAIR), (milieu + ecart, CREME_PALE)]):
+        depart = m + bord(y0) + 1
+        longueur = depart - 1
         for i in range(longueur):
-            x = m + gauche + 2 - i
-            y = m + y0 + round(math.sin(i * 0.45 + r * 1.9 + image * math.pi) * (1 + i / longueur * 2))
-            if i > longueur * 0.55 and (i + r) % 2: continue  # le bout s'effiloche
+            x = depart - i
+            y = m + y0 + round(math.sin(i * 0.38 + r * 1.9 + image * math.pi) * (0.5 + amplitude * i / longueur))
+            if i > longueur * 0.6 and (i + r) % 2: continue  # le bout s'effiloche
             if 0 <= x < t.width and 0 <= y < t.height and not (m <= x < m + im.width and m <= y < m + im.height and px[x - m, y - m][3]):
                 pt[x, y] = couleur if i < longueur * 0.7 else (TURQUOISE if r == 1 else CREME_PALE)
-                if r == 1 and i < longueur * 0.4 and 0 <= y + 1 < t.height: pt[x, y + 1] = TURQUOISE
+                if r == 1 and i < longueur * 0.45 and 0 <= y + 1 < t.height: pt[x, y + 1] = TURQUOISE
     return t
 
 
@@ -358,18 +389,25 @@ def anneau(im, s):
 
 
 def aura(im, s):
-    """IV · l'aura : un ovale de lumière d'or — clairsemé près de lui, dense vers son bord,
-    comme un halo qui l'enveloppe."""
+    """IV · l'aura : une lumière d'or qui épouse sa silhouette — dense contre son corps, plus
+    clairsemée en s'éloignant, nulle au-delà d'une bande de quelques pixels. Elle est derrière
+    lui : elle l'entoure sans jamais le couvrir (#134, décision du 2026-12-10)."""
     t, m = toile_d_eveil(im, s); pt = t.load()
-    cx, cy = t.width / 2 - 0.5, t.height / 2 - 0.5
-    rx, ry = t.width / 2 - 1, t.height / 2 - 1
+    masque = Image.new("L", t.size, 0)
+    masque.paste(im.getchannel("A").point(lambda a: 255 if a else 0), (m, m))
+    bande = [2, 3, 4, 5][s]
+    couches = [masque]
+    for _ in range(bande):
+        couches.append(couches[-1].filter(ImageFilter.MaxFilter(3)))
+    pc = [c.load() for c in couches]
     for y in range(t.height):
         for x in range(t.width):
-            d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
-            if d > 1: continue
-            densite = 0.03 + 0.5 * max(0.0, d - 0.5) / 0.5
+            if pc[0][x, y]: continue
+            d = next((k for k in range(1, bande + 1) if pc[k][x, y]), None)
+            if d is None: continue
+            densite = 0.85 - 0.65 * (d - 1) / max(1, bande - 1)
             if densite > (BAYER[y & 3][x & 3] + .5) / 16:
-                pt[x, y] = ETOILE if (x + y) % 3 else OR_CLAIR
+                pt[x, y] = ETOILE if d > 1 or (x + y) % 3 else OR_CLAIR
     return t
 
 
@@ -436,16 +474,19 @@ def main():
         queue = pedoncule(im)
         ox, oy = poser_oeil(im, *yeux[s], s)
         noue, gour = marques(im, s, queue, ox, oy, troncs[s])
+        aven = luminescence(im, s, queue, ox, oy, troncs[s])
+        fosse = mineralisation(im, s, queue, ox, oy, troncs[s])
+        faille = epaississement(im, s, queue, ox, oy, troncs[s])
         os.makedirs(os.path.join(ART, "eveil"), exist_ok=True)
-        runes(im, s, queue, ox, oy, troncs[s]).save(os.path.join(ART, "eveil", f"runes-s{s}.png"))
+        runes(im, s, queue, ox, oy, troncs[s], (noue, gour, aven, fosse, faille)).save(os.path.join(ART, "eveil", f"runes-s{s}.png"))
         for i in range(2): voile(im, s, i).save(os.path.join(ART, "eveil", f"voile-s{s}-i{i}.png"))
         anneau(im, s).save(os.path.join(ART, "eveil", f"anneau-s{s}.png"))
         aura(im, s).save(os.path.join(ART, "eveil", f"aura-s{s}.png"))
         noue.save(os.path.join(ART, "marques", f"noue-s{s}.png"))
         gour.save(os.path.join(ART, "marques", f"gour-s{s}.png"))
-        luminescence(im, s, queue, ox, oy, troncs[s]).save(os.path.join(ART, "marques", f"aven-s{s}.png"))
-        mineralisation(im, s, queue, ox, oy, troncs[s]).save(os.path.join(ART, "marques", f"fosse-s{s}.png"))
-        epaississement(im, s, queue, ox, oy, troncs[s]).save(os.path.join(ART, "marques", f"faille-s{s}.png"))
+        aven.save(os.path.join(ART, "marques", f"aven-s{s}.png"))
+        fosse.save(os.path.join(ART, "marques", f"fosse-s{s}.png"))
+        faille.save(os.path.join(ART, "marques", f"faille-s{s}.png"))
         for i, d in enumerate((0, 1, 0, -1)):
             battre(im, queue, d).save(os.path.join(ART, f"corps-s{s}-i{i}.png"))
         infos.append({"stade": s, "cadre": [im.width, im.height], "pedoncule": queue,

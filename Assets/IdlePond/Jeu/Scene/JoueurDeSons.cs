@@ -15,12 +15,17 @@ namespace IdlePond.Jeu.Scene
         public const double FONDU = 2.0;
         const float BASE_AMBIANCE = 0.6f;
         const float BASE_EFFETS = 0.8f;
+        /// #136 (Q28) : les sons d'interface, très en dessous des effets de jeu.
+        const float BASE_INTERFACE = 0.35f;
 
         readonly CatalogueDeSons catalogue;
         readonly AudioSource[] ambiances = new AudioSource[2];
         readonly SourceSonore[] reglagesDesAmbiances = new SourceSonore[2];
         readonly AudioSource[] voix = new AudioSource[VOIX];
         readonly Limiteur limiteur = new Limiteur();
+        /// #136 : une source à part pour l'interface, qui ne prend pas de voix aux effets de jeu.
+        readonly AudioSource sourceDInterface;
+        readonly RafaleDInterface rafale = new RafaleDInterface();
         /// L'ordre des voix, de la plus ancienne à la plus récente.
         readonly List<int> ordreDesVoix = new List<int>();
         int touchers;
@@ -43,6 +48,22 @@ namespace IdlePond.Jeu.Scene
                 ambiances[i].loop = true;
             }
             for (var i = 0; i < VOIX; i++) voix[i] = Source(racine, "voix-" + i, Canal.Effets, BASE_EFFETS).Item1;
+            sourceDInterface = Source(racine, "interface", Canal.Effets, BASE_INTERFACE).Item1;
+        }
+
+        /// <summary>
+        /// Un son d'interface (#136) : sur sa propre source, en `PlayOneShot`, plus bas à chaque
+        /// son d'une rafale. Le volume des effets et le mode silencieux s'appliquent par la
+        /// `SourceSonore` de la source, comme pour les autres.
+        /// </summary>
+        public void Interface(Effet effet, double instant)
+        {
+            if (!Sons.EstDInterface(effet) || sourceDInterface == null) return;
+            var clip = catalogue != null ? catalogue.De(Sons.Nom(effet)) : null;
+            if (clip == null) return;
+            var volume = rafale.Volume(instant);
+            if (volume <= 0f) return;
+            sourceDInterface.PlayOneShot(clip, volume);
         }
 
         static (AudioSource, SourceSonore) Source(Transform racine, string nom, Canal canal, float volume)
@@ -98,7 +119,12 @@ namespace IdlePond.Jeu.Scene
             foreach (var e in evenements)
             {
                 var effet = Sons.EffetDe(e);
-                if (effet == null) continue;
+                if (effet == null)
+                {
+                    var dInterface = Sons.EffetDInterface(e);
+                    if (dInterface != null) Interface(dInterface.Value, instant);
+                    continue;
+                }
                 // Une renaissance coupe ce qui sonnait encore de la vie d'avant.
                 if (effet == Effet.Renaissance) foreach (var v in voix) v.Stop();
                 Jouer(effet.Value, instant, 1f);

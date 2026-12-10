@@ -125,7 +125,7 @@ namespace IdlePond.Jeu.UI
             tete.Add(Elements.Texte("titre base", E.CARTE_DES_PROFONDEURS));
             var fermer = Elements.Conteneur("carte-des-profondeurs-fermer", "carte-fermer");
             fermer.Add(new Icone(Icones.CROIX));
-            fermer.AddManipulator(new Clickable(() => Ouvrir(false)));
+            fermer.AddManipulator(new Clic(() => Ouvrir(false)));
             tete.Add(fermer);
             racine.Add(tete);
             liste = new ScrollView(ScrollViewMode.Vertical) { name = "carte-liste" };
@@ -137,7 +137,7 @@ namespace IdlePond.Jeu.UI
             aVenir.Add(Elements.Texte("doux sm", E.INCONNU));
             var auFond = Elements.Conteneur("lien carte-au-fond", "carte-au-fond");
             auFond.Add(Elements.Texte("sm", E.VISITE_AU_FOND));
-            auFond.AddManipulator(new Clickable(() => Aller(null)));
+            auFond.AddManipulator(new Clic(() => Aller(null)));
             racine.Add(auFond);
             Elements.Montrer(racine, false);
         }
@@ -193,7 +193,7 @@ namespace IdlePond.Jeu.UI
             ligne.Add(r.Faune);
             ligne.Add(r.Marque);
             r.Racine.Add(ligne);
-            r.Racine.AddManipulator(new Clickable(() => Aller(r.Bande)));
+            r.Racine.AddManipulator(new Clic(() => Aller(r.Bande)));
             return r;
         }
 

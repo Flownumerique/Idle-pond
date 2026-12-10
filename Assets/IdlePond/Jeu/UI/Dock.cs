@@ -61,7 +61,7 @@ namespace IdlePond.Jeu.UI
             var bouton = Elements.Conteneur("dock-bouton", nom);
             bouton.Add(new Icone(grille));
             bouton.Add(Elements.Texte("xs dock-libelle", libelle));
-            bouton.AddManipulator(new Clickable(() => Choisir(Actif == tiroir ? Tiroir.Aucun : tiroir)));
+            bouton.AddManipulator(new Clic(() => Choisir(Actif == tiroir ? Tiroir.Aucun : tiroir)));
             parent.Add(bouton);
             boutons[tiroir] = bouton;
             return bouton;

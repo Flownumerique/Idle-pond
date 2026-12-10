@@ -63,7 +63,7 @@ namespace IdlePond.Jeu.UI
             droite.Add(pastille);
             var roue = Elements.Conteneur("barre-reglages", "roue-reglages");
             roue.Add(new Icone(Icones.ENGRENAGE));
-            roue.AddManipulator(new Clickable(surReglages));
+            roue.AddManipulator(new Clic(surReglages));
             droite.Add(roue);
             haut.Add(droite);
             racine.Add(haut);

@@ -62,6 +62,10 @@ namespace IdlePond.Jeu
     /// </summary>
     public static class Evenements
     {
+        /// Le sujet d'un `HerosGrandi` quand son corps change de stade (4, 16, 256) : une
+        /// transformation physique, qui vibre un peu plus qu'un niveau (2026-12-10).
+        public const string SUJET_TRANSFORMATION = "transformation";
+
         static readonly IReadOnlyList<EvenementDeJeu> AUCUN = new EvenementDeJeu[0];
 
         public static IReadOnlyList<EvenementDeJeu> Entre(EtatJeu avant, EtatJeu apres, bool automatique = false)
@@ -107,7 +111,10 @@ namespace IdlePond.Jeu
             }
 
             if (apres.Cycle.NiveauDuHeros > avant.Cycle.NiveauDuHeros)
-                Noter(GenreDEvenement.HerosGrandi, null, apres.Cycle.NiveauDuHeros);
+                Noter(GenreDEvenement.HerosGrandi,
+                    Scene.Gabarits.StadeDuNiveau(apres.Cycle.NiveauDuHeros) > Scene.Gabarits.StadeDuNiveau(avant.Cycle.NiveauDuHeros)
+                        ? SUJET_TRANSFORMATION : null,
+                    apres.Cycle.NiveauDuHeros);
 
             if (!ReferenceEquals(avant.Cycle.Bonus, apres.Cycle.Bonus))
             {

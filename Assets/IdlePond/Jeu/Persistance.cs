@@ -212,8 +212,42 @@ namespace IdlePond.Jeu
             var lieu = Assises.ParId((string)o["lieu"]);
             if (Especes.ParId((string)o["espece"]) == null || lieu == null) return null;
             if (lieu.Rang < 1 || lieu.Rang > Math.Min(Constantes.DUREES_D_EXPEDITION_SECONDES.Count, Constantes.CHANCES_DE_RELIQUE.Count)) return null;
+            // #65 : le rendement et la base, absents d'un voyage parti avant le rendement variable.
+            // Un rendement hors de la plage, ou sans sa base, est ignoré : le voyage garde sa
+            // promesse figée, comme un ancien, plutôt qu'un rendement inventé.
+            int? rendement = null;
+            Decimal? b = null;
+            if (o["rendementPourcent"]?.Type == JTokenType.Integer && o["base"] != null)
+            {
+                var r = (long)o["rendementPourcent"];
+                if (r >= Constantes.RENDEMENT_MIN_POURCENT && r <= Constantes.RENDEMENT_MAX_POURCENT)
+                {
+                    rendement = (int)r;
+                    b = DeserialiserDecimal(o["base"], Decimal.Zero);
+                }
+            }
             return new EtatExpedition((string)o["espece"], (string)o["lieu"], secondes,
-                DeserialiserDecimal(o["manaPromis"], Decimal.Zero));
+                DeserialiserDecimal(o["manaPromis"], Decimal.Zero), rendement, b);
+        }
+
+        /// Null quand aucune expédition n'est en route. Le rendement et la base ne s'écrivent que
+        /// s'ils existent : un ancien voyage se réécrit à l'identique.
+        static JObject SerialiserExpedition(EtatExpedition e)
+        {
+            if (e == null) return null;
+            var o = new JObject
+            {
+                ["espece"] = e.Espece,
+                ["lieu"] = e.Assise,
+                ["secondesRestantes"] = N(e.SecondesRestantes),
+                ["manaPromis"] = SerialiserDecimal(e.ManaPromis),
+            };
+            if (e.RendementPourcent.HasValue && e.Base.HasValue)
+            {
+                o["rendementPourcent"] = e.RendementPourcent.Value;
+                o["base"] = SerialiserDecimal(e.Base.Value);
+            }
+            return o;
         }
 
         /* ─── Sérialisation ─────────────────────────────────────────────────────────*/
@@ -269,13 +303,7 @@ namespace IdlePond.Jeu
                     ["bonus"] = bonus,
                     ["creuxDemandes"] = c.CreuxDemandes,
                     // Null quand aucune expédition n'est en route.
-                    ["expedition"] = c.Expedition == null ? null : new JObject
-                    {
-                        ["espece"] = c.Expedition.Espece,
-                        ["lieu"] = c.Expedition.Assise,
-                        ["secondesRestantes"] = N(c.Expedition.SecondesRestantes),
-                        ["manaPromis"] = SerialiserDecimal(c.Expedition.ManaPromis),
-                    },
+                    ["expedition"] = SerialiserExpedition(c.Expedition),
                     ["reliques"] = Textes(c.Reliques),
                 },
                 ["permanent"] = new JObject
@@ -765,6 +793,48 @@ namespace IdlePond.Jeu
             catch (Exception)
             {
                 return new Import(null, Noyau.Donnees.Textes.Ecran.CODE_ABIME);
+            }
+        }
+
+        /* ─── Le fichier de partie (#137, décision Q24 du 2026-12-09) ─────────────────*/
+
+        /// Au-delà, un fichier choisi n'est pas une partie : on ne le lit pas.
+        public const int TAILLE_MAX_D_UN_FICHIER = 4 * 1024 * 1024;
+
+        /// <summary>
+        /// La partie en fichier : le même texte que la sauvegarde `idlepond.json`, mis en
+        /// forme pour rester lisible. Un fichier exporté se relit donc aussi en le renommant
+        /// `idlepond.json` dans le dossier de sauvegarde, et un `idlepond.json` copié à la
+        /// main s'importe comme un fichier exporté.
+        /// </summary>
+        public static string ExporterEnFichier(EtatJeu etat, long instantMs) =>
+            ComposerLeFichier(Serialiser(etat), instantMs).ToString(Formatting.Indented);
+
+        /// Le nom proposé au fichier exporté : `idlepond-partie-AAAAMMJJ-HHMMSS.json`, en UTC.
+        public static string NomDuFichierExporte(long instantMs) =>
+            "idlepond-partie-" + DateTimeOffset.FromUnixTimeMilliseconds(instantMs).UtcDateTime
+                .ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".json";
+
+        /// <summary>
+        /// Relit un fichier choisi, avec les mêmes garanties que le code : ne lève jamais, et
+        /// rien n'est écrit ici. Un fichier qui contient un code de partie (un code gardé dans
+        /// un `.txt`) se lit comme un code.
+        /// </summary>
+        public static Import ImporterUnFichier(string texte, IHorloge horloge)
+        {
+            if (string.IsNullOrWhiteSpace(texte)) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_VIDE);
+            if (texte.Length > TAILLE_MAX_D_UN_FICHIER) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_INCONNU);
+            var net = texte.Trim().TrimStart('\uFEFF');
+            if (net.StartsWith(PREFIXE_DU_CODE, StringComparison.Ordinal)) return Importer(net, horloge);
+            if (!net.StartsWith("{", StringComparison.Ordinal)) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_INCONNU);
+            try
+            {
+                var (etat, _) = LireLaPartie(net, Partie.NouvelEtat(horloge), horloge.MaintenantMs());
+                return new Import(etat, null);
+            }
+            catch (Exception)
+            {
+                return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_ABIME);
             }
         }
 

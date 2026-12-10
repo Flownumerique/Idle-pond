@@ -180,3 +180,28 @@ entre elles.
 L'ordre des lots, les noms des types et des fichiers, la forme exacte de l'état, la place des
 textes ; les valeurs **[P]**, une fois le simulateur branché. Les noms et textes des six
 reliques passent par l'auteur.
+
+## Amendement du 2026-12-09 — le rendement variable (#65)
+
+Décidé par l'auteur ; étude : `docs/etudes/RENDEMENT-EXPEDITIONS.md` (§3, §4, §7).
+
+- **Référence** B = production de la tribu au départ × durée du voyage.
+- **Rendement** R, entier de 95 à 125 inclus, équiprobable. Lu au départ sur la graine courante
+  du PRNG salée (`SEL = 0x52454E44`), **sans faire avancer le flux** :
+  `R = 95 + min(⌊Tirer(Graine ⊕ SEL).Valeur × 31⌋, 30)`.
+- **Mana promis** = B × R / 100, enregistré avec le voyage (`EtatExpedition.RendementPourcent`,
+  `Base`) ; R n'est montré qu'au retour ; avant le départ, la fourchette 0,95 B – 1,25 B.
+- **Pas de reroll** : le flux n'avance qu'à l'arrivée ; annuler, changer de tribu ou recharger
+  redonne le même R jusqu'au prochain retour.
+- **Reliques** : mêmes tirages, même graine, même ordre qu'avant.
+- **Migration** : champs optionnels ; un voyage sans `RendementPourcent` garde son `ManaPromis`
+  figé (1,20 B) et s'affiche « ancien voyage », sans pourcentage inventé.
+- **Parité** : les parties de référence n'envoient pas d'expédition ; elles ne doivent pas bouger.
+- **Implémenté le 2026-12-09** (`Expeditions.RendementAuDepart`, `Base`, `Fourchette` ;
+  `EtatExpedition.RendementPourcent`, `Base` ; persistance ; aperçu « De … à … au retour » ;
+  retour « Le voyage a rendu N % … ») avec `RendementDesExpeditionsTests` (11 tests), verts sous
+  .NET avec toute la suite pure ; rythme mesuré : `RESULTATS.md`, Finding 16. L'interface reste à
+  voir dans Unity.
+- **À vérifier avant fusion** : tests de bornes, d'équiprobabilité, de reproductibilité, de
+  rechargement, d'absence et de migration ; mesure du rythme au simulateur (K fixe 1,20 contre R),
+  consignée dans `RESULTATS.md`.

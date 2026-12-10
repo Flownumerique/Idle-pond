@@ -38,7 +38,9 @@ Le C# est la seule vérité de la mécanique ; l'ancienne version web (React,
 Phaser, Vite) dort dans [`archive/web/`](archive/web/README.md) et ne sert plus
 ni à jouer ni à tester.
 
-Ce qui reste à faire, dans l'ordre : [`docs/ROADMAP.md`](docs/ROADMAP.md). Le
+Ce qui reste à faire, dans l'ordre : [`docs/ROADMAP.md`](docs/ROADMAP.md).
+L'état de chaque ticket : [`docs/ROADMAP-TICKETS.md`](docs/ROADMAP-TICKETS.md) ; les décisions de
+l'auteur du 2026-12-09 : [`docs/QUESTIONS-AUTEUR-2026-12-09.md`](docs/QUESTIONS-AUTEUR-2026-12-09.md). Le
 lexique et la fiction : [`docs/CODEX.md`](docs/CODEX.md). Qui fait foi sur quoi :
 [`docs/PRESEANCE.md`](docs/PRESEANCE.md).
 
@@ -88,8 +90,12 @@ Les scènes (`Assets/IdlePond/Scenes/`) sont **produites par le générateur**,
 menu « IdlePond ▸ Générer les scènes », et versionnées telles quelles. On ne les
 retouche jamais à la main : on modifie `GenerateurDeScenes.cs` et on relance.
 
-**Pas de CI** pour l'instant (retirée le 2026-11-23, faute de licence Unity fournie) : les
-tests EditMode et PlayMode se lancent en local, `outils/unity.sh tests EditMode|PlayMode`.
+**Validation automatique** (2026-12-09, `docs/CI.md`) : le workflow `.github/workflows/tests.yml`
+teste le gabarit WebGL sur un runner GitHub et, sur un runner auto-hébergé du PC qui a Unity,
+compile et lance EditMode (à chaque push), PlayMode et les captures (sur `main` ou à la demande),
+avec un rapport par commit (`outils/rapport_ci.py`). Sans ce runner, tout se lance en local :
+`outils/unity.sh tests EditMode|PlayMode`. Les tests purs (462, parité comprise) tournent aussi
+sans Unity : `dotnet test outils/dotnet/IdlePond.Pur.csproj` (SDK .NET 8).
 
 **Prototype en ligne** : le WebGL se construit sur le PC (Unity en batch) et part sur
 Vercel en une commande, `outils/publier-webgl.sh` — voir `docs/PUBLIER.md`. `vercel.json`, à

@@ -50,7 +50,7 @@ namespace IdlePond.Jeu.UI
             fermer.Add(new Icone(Icones.CROIX));
             fermer.tooltip = E.OBJECTIF_REPLIER;
             fermer.RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
-            fermer.AddManipulator(new Clickable(() => this.replier?.Invoke(true)));
+            fermer.AddManipulator(new Clic(() => this.replier?.Invoke(true)));
             tete.Add(fermer);
             carte.Add(tete);
             var pied = Elements.Conteneur("objectif-pied");
@@ -63,7 +63,7 @@ namespace IdlePond.Jeu.UI
             prix = Elements.Texte("chiffre mana xs objectif-prix", "", "objectif-prix");
             pied.Add(prix);
             carte.Add(pied);
-            carte.AddManipulator(new Clickable(() =>
+            carte.AddManipulator(new Clic(() =>
             {
                 if (courant != null && courant.Ouvrir != Tiroir.Aucun) this.ouvrir?.Invoke(courant.Ouvrir);
             }));
@@ -71,7 +71,7 @@ namespace IdlePond.Jeu.UI
 
             pastille = Elements.Conteneur("objectif-pastille", "objectif-pastille");
             pastille.Add(Elements.Texte("xs", E.OBJECTIF));
-            pastille.AddManipulator(new Clickable(() => this.replier?.Invoke(false)));
+            pastille.AddManipulator(new Clic(() => this.replier?.Invoke(false)));
             racine.Add(pastille);
             Elements.Montrer(racine, false);
         }

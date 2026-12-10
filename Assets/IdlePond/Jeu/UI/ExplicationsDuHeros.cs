@@ -102,7 +102,7 @@ namespace IdlePond.Jeu.UI
             racine = Elements.Conteneur("carte explications", "explications");
             var tete = Elements.Conteneur("rangee entre lien explications-tete", "explications-tete");
             tete.Add(Elements.Texte("titre doux base", E.EXPLICATIONS_TITRE));
-            tete.AddManipulator(new Clickable(() =>
+            tete.AddManipulator(new Clic(() =>
             {
                 ouverte = !ouverte;
                 Elements.Montrer(corps, ouverte);

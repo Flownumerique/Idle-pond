@@ -18,7 +18,8 @@ namespace IdlePond.Jeu
         Connue,
     }
 
-    public sealed record EntreeDeTribu(Espece Espece, EtatDeTribu Etat);
+    /// `Histoire` : son texte long, quand la bibliothèque l'a ouvert (sinon null).
+    public sealed record EntreeDeTribu(Espece Espece, EtatDeTribu Etat, string Histoire = null);
 
     /// Une bête de la faune d'ambiance dans la bibliothèque : son identifiant (celui de
     /// `Textes.TEXTES_DE_LA_FAUNE`), son lieu, si on l'a déjà vue, et l'image de son portrait.
@@ -45,14 +46,24 @@ namespace IdlePond.Jeu
         /// tribu convaincue une fois et montée à dix ne s'oublie plus, même après la renaissance.
         public const int NIVEAU_QUI_FAIT_CONNAITRE = 10;
 
+        /// Le texte long d'une tribu (#131) s'ouvre à son succès de seuil 25 : une récompense qui
+        /// reste, comme le succès lui-même. Aucune donnée nouvelle.
+        public const int NIVEAU_QUI_OUVRE_L_HISTOIRE = 25;
+
         public static IReadOnlyList<EntreeDeTribu> Tribus(EtatJeu etat)
         {
             var lieux = RegleDesSucces.AssisesAtteintes(etat);
             return Especes.Toutes
                 .Where(e => lieux.Contains(e.Assise) && Textes.DeLaTribu(e.Id) != null)
-                .Select(e => new EntreeDeTribu(e, EstConnue(etat, e.Id) ? EtatDeTribu.Connue : EtatDeTribu.Apercue))
+                .Select(e => EstConnue(etat, e.Id)
+                    ? new EntreeDeTribu(e, EtatDeTribu.Connue, HistoireOuverte(etat, e.Id) ? Textes.HistoireDeLaTribu(e.Id) : null)
+                    : new EntreeDeTribu(e, EtatDeTribu.Apercue))
                 .ToList();
         }
+
+        public static bool HistoireOuverte(EtatJeu etat, string espece) =>
+            Textes.HistoireDeLaTribu(espece) != null
+            && RegleDesSucces.EstAcquis(etat, $"seuil-{espece}-{NIVEAU_QUI_OUVRE_L_HISTOIRE}");
 
         public static bool EstConnue(EtatJeu etat, string espece) =>
             etat.Cycle.Especes.TryGetValue(espece, out var vivante) && vivante.Debloquee && vivante.Niveau > 0

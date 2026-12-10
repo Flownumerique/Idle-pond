@@ -68,7 +68,7 @@ namespace IdlePond.Jeu.Scene
             Voile = new Voile(transform, catalogue);
             Heros = new HerosEnPixels(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
             Tribus = new ComportementsDesTribus(transform, catalogue);
-            FauneDAmbiance = new FauneDAmbiance(transform, catalogue);
+            FauneDAmbiance = new FauneDAmbiance(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
             RetoursVisuels = new RetoursVisuels(transform, catalogue);
             Passages = new PassagesEntreLieux(transform, catalogue);
             EauVivante = new EauVivante(transform, catalogue);

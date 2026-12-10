@@ -46,6 +46,16 @@ namespace IdlePond.Tests
             Assert.That(paquet["partie"].Type, Is.EqualTo(JTokenType.Null));
         });
 
+        [Test, Description("#52 : la mesure des performances part avec le relevé, seulement si elle tourne")]
+        public void La_mesure_des_performances_part_avec_le_releve() => DansUnDossier(dossier =>
+        {
+            Assert.That(JObject.Parse(PaquetDeReleve.Construire(dossier, DEPART, "WebGLPlayer", "1x1")).ContainsKey("performances"), Is.False);
+            var mesure = new MesureDesImages();
+            mesure.Image(0.02);
+            var paquet = JObject.Parse(PaquetDeReleve.Construire(dossier, DEPART, "WebGLPlayer", "1x1", mesure.EnJson()));
+            Assert.That((long)paquet["performances"]["images"], Is.EqualTo(1));
+        });
+
         [Test, Description("une ligne tronquée (plantage en pleine écriture) est sautée")]
         public void Une_ligne_tronquee_est_sautee() => DansUnDossier(dossier =>
         {

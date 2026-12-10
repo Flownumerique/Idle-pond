@@ -2197,6 +2197,14 @@
     margin-bottom: 4px;
 }
 
+/* #131 : le texte long d'une tribu, ouvert à son seuil de 25 — un paragraphe à part. */
+.histoire-de-tribu {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top-width: 1px;
+    border-top-color: rgba(255, 255, 255, 0.12);
+}
+
 .carte-de-tribu.apercue {
     opacity: 0.8;
 }
@@ -3202,4 +3210,33 @@
 
 .marques-note {
     margin-top: 6px;
+}
+
+/* #135 (Q27) : au clavier, tout ce qui se clique se voit quand il a le focus (Tab, Maj+Tab,
+   puis Entree ou Espace). Un liseré de la couleur du mana, sans changer la taille. */
+.bouton:focus,
+.dock-bouton:focus,
+.carte:focus,
+.lien:focus,
+.filtre:focus,
+.puce:focus,
+.onglet:focus,
+.marque-ligne:focus,
+.portrait-point:focus {
+    border-width: 3px;
+    border-color: var(--couleur-mana);
+}
+
+/* #66 (Q25) : le pictogramme d une categorie de reglages, a gauche de son titre. */
+.reglages-picto {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    margin-right: 24px;
+    color: var(--couleur-jour-doux);
+}
+
+.reglages-categorie:hover > .reglages-picto,
+.reglages-categorie:focus > .reglages-picto {
+    color: var(--couleur-mana);
 }

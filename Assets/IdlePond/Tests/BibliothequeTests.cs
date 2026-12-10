@@ -134,5 +134,21 @@ namespace IdlePond.Tests
             var renee = etat with { Permanent = etat.Permanent with { NombreDeRenaissances = 1 } };
             Assert.That(Bibliotheque.Faune(renee).Single(f => f.Id == "jardins").Rencontree, Is.True);
         }
-    }
+    
+        [Test, Description("#131 : le texte long d'une tribu s'ouvre à son seuil de 25, et seulement s'il existe")]
+        public void L_histoire_s_ouvre_au_seuil_de_25()
+        {
+            var etat = Reducteur.EtatInitial(1);
+            Assert.That(Bibliotheque.HistoireOuverte(etat, "neonelle"), Is.False);
+            var succes = new Dictionary<string, EntreeDeSucces>(etat.Permanent.Succes)
+            {
+                ["seuil-neonelle-25"] = new EntreeDeSucces(0, default),
+                ["seuil-vairon-25"] = new EntreeDeSucces(0, default),
+            };
+            var apres = etat with { Permanent = etat.Permanent with { Succes = succes } };
+            Assert.That(Bibliotheque.HistoireOuverte(apres, "neonelle"), Is.True);
+            Assert.That(Bibliotheque.HistoireOuverte(apres, "vairon"), Is.False, "pas de texte long : rien à ouvrir");
+            Assert.That(Textes.TEXTES_LONGS_DES_TRIBUS.Keys, Is.EquivalentTo(new[] { "neonelle", "archer", "hachette", "torpillon" }));
+        }
+}
 }

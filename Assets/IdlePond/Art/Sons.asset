@@ -39,3 +39,15 @@ MonoBehaviour:
     Son: {fileID: 8300000, guid: eaf9fd0af8897b1a6913e24350e15387, type: 3}
   - Nom: ambiance-saumure
     Son: {fileID: 8300000, guid: 365a7cb5436ae707d444135a5f66f256, type: 3}
+  - Nom: ui-ouverture
+    Son: {fileID: 8300000, guid: 078945766a32419cbd72e1793246bc5a, type: 3}
+  - Nom: ui-fermeture
+    Son: {fileID: 8300000, guid: 06943769329649428d47a174f076d7d2, type: 3}
+  - Nom: ui-selection
+    Son: {fileID: 8300000, guid: 8217d55e63294ed1aee3cce090c53759, type: 3}
+  - Nom: ui-achat
+    Son: {fileID: 8300000, guid: d6c69cbc2e4f43ce877dca9715178eb5, type: 3}
+  - Nom: ui-indisponible
+    Son: {fileID: 8300000, guid: 3337263ff61a4780bb2c5b809f9b1ef4, type: 3}
+  - Nom: ui-important
+    Son: {fileID: 8300000, guid: e62301873c964d219ddbebbc6d7aced5, type: 3}

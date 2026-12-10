@@ -48,14 +48,14 @@ namespace IdlePond.Jeu.UI
             this.surChangement = surChangement;
             retour = Elements.Conteneur("retour-de-vue", "retour-de-vue");
             retour.Add(Elements.Texte("sm", E.REVENIR_A_LA_MARE));
-            retour.AddManipulator(new Clickable(() => Choisir(VueDeLaMare.Normale)));
+            retour.AddManipulator(new Clic(() => Choisir(VueDeLaMare.Normale)));
             racine?.Add(retour);
             Elements.Montrer(retour, false);
 
             cadrer = Elements.Conteneur("retour-de-vue cadrer-la-vue", "cadrer-la-vue");
             libelleDeCadrer = Elements.Texte("sm", E.CADRER_LA_VUE);
             cadrer.Add(libelleDeCadrer);
-            cadrer.AddManipulator(new Clickable(() => DemanderLeCadrage(!CadrageDemande)));
+            cadrer.AddManipulator(new Clic(() => DemanderLeCadrage(!CadrageDemande)));
             racine?.Add(cadrer);
             Elements.Montrer(cadrer, false);
         }

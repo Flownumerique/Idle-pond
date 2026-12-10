@@ -214,7 +214,12 @@ namespace IdlePond.Noyau
 
     /// Une expédition en route : l'espèce partie, l'assise visée, le temps qu'il lui
     /// reste, et le mana promis au retour (fixé au départ).
-    public sealed record EtatExpedition(string Espece, string Assise, double SecondesRestantes, Decimal ManaPromis);
+    /// Depuis le 2026-12-09 (#65) : `RendementPourcent` (95 à 125, tiré au départ, caché jusqu'au
+    /// retour) et `Base` (B, la production de la tribu au départ sur la durée), avec
+    /// `ManaPromis = B × R / 100`. Absents (null) pour un voyage parti avant : sa promesse figée
+    /// (1,20 B) est honorée telle quelle, sans rendement inventé.
+    public sealed record EtatExpedition(string Espece, string Assise, double SecondesRestantes, Decimal ManaPromis,
+        int? RendementPourcent = null, Decimal? Base = null);
 
     public sealed record EtatPermanent(
         IReadOnlyList<double> Densites,

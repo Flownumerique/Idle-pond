@@ -533,7 +533,21 @@ Les vies 8 à 10 sont identiques, durée, creux, pic et Souffle, avec ou sans re
 
 **Décision (critères de l'auteur du 2026-12-09)** : `FACTEUR_DE_PRIX_DU_REFUGE = 0,3`. Payable dans la vie de la découverte, environ 3 % de la vie bloquée (sous les 10 %), un prix d'environ la moitié du creux suivant : un vrai choix entre creuser et aménager, sans attente excessive. Impact sur les vies suivantes : nul à cette mesure. Les parties de référence ne bâtissent pas le refuge (D11, `PartDuManaPourAmenager = 0`) : parité inchangée. À confirmer sur une vraie partie (`outils/lire_releve.py`), le rythme du toucher réel pouvant décaler l'attente.
 
-## Journal des références de parité
+## Finding 16 — le rendement variable des expéditions ne change pas le rythme (2026-12-09)
+
+Décision de l'auteur (#65, Q8) : R entier de 95 à 125 %, équiprobable, au lieu de K = 1,20 fixe.
+Mesure `MesureDesExpeditionsTests` (quinze vies, graine 7, cinq profils de présence), relancée
+**sous .NET 8 hors de l'éditeur** (`outils/dotnet/IdlePond.Pur.csproj`) avant et après le
+changement : **le tableau est identique** à la deuxième décimale — jours, présence, reliques (3 à 4
+d'expédition selon le profil), paliers moyens, profondeur, pic de production et Souffle (log10).
+Attendu : le mana d'une expédition pèse peu devant une production qui croît d'un facteur 10¹¹⁰ sur
+la partie, et les tirages des reliques sont restés les mêmes (même graine, même ordre ; le
+rendement se lit sur la graine salée sans avancer le flux). Le retour brut moyen baisse de 8,33 %
+voyage par voyage ; cela ne se voit pas à l'échelle d'une partie simulée. Ce qui reste à éprouver
+est le **ressenti** d'une série de retours modestes, en vraie partie. Aucune référence de parité ne
+bouge (les parties de référence n'envoient pas d'expédition) : les 462 tests purs passent, parité
+comprise.
+
 
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#

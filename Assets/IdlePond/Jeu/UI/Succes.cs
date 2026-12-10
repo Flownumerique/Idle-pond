@@ -114,7 +114,7 @@ namespace IdlePond.Jeu.UI
             rayons[RayonDeLaBibliotheque.Sommaire] = sommaire;
             retourAuSommaire = Elements.Conteneur("lien bibliotheque-retour", "bibliotheque-retour");
             retourAuSommaire.Add(Elements.Texte("sm", E.BIBLIOTHEQUE_RETOUR));
-            retourAuSommaire.AddManipulator(new Clickable(() => Ouvrir(RayonDeLaBibliotheque.Sommaire)));
+            retourAuSommaire.AddManipulator(new Clic(() => Ouvrir(RayonDeLaBibliotheque.Sommaire)));
             racine.Add(retourAuSommaire);
             accueilDuDernierChapitre = Elements.Conteneur("bibliotheque-dernier", "bibliotheque-dernier");
             Elements.Montrer(accueilDuDernierChapitre, false);
@@ -166,7 +166,7 @@ namespace IdlePond.Jeu.UI
                 var indice = i;
                 var puce = Elements.Conteneur("filtre");
                 puce.Add(Elements.Texte("sm", FILTRES[i].Libelle));
-                puce.AddManipulator(new Clickable(() => Filtrer(indice)));
+                puce.AddManipulator(new Clic(() => Filtrer(indice)));
                 filtres.Add(puce);
                 puces.Add(puce);
             }
@@ -193,7 +193,7 @@ namespace IdlePond.Jeu.UI
             var compte = Elements.Texte("doux xs bibliotheque-acces-compte");
             Elements.Montrer(compte, false);
             tuile.Add(compte);
-            tuile.AddManipulator(new Clickable(() => Ouvrir(rayon)));
+            tuile.AddManipulator(new Clic(() => Ouvrir(rayon)));
             sommaire.Add(tuile);
             comptesDuSommaire[rayon] = compte;
         }
@@ -249,7 +249,7 @@ namespace IdlePond.Jeu.UI
                 Format.Remplir(E.ACTE, Format.Romain(chapitre.Acte), Textes.TitreDeLActe(chapitre.Acte))));
             carte.Add(Elements.Texte("titre base", titre));
             var id = chapitre.Id;
-            carte.AddManipulator(new Clickable(() => LireLeChapitre(id)));
+            carte.AddManipulator(new Clic(() => LireLeChapitre(id)));
             accueilDuDernierChapitre.Add(carte);
         }
 
@@ -398,7 +398,7 @@ namespace IdlePond.Jeu.UI
                     var id = relique.Id;
                     var niche = Elements.Conteneur("niche manquante", "niche-" + id);
                     niche.Add(new Icone(Icones.DeLaRelique(id)));
-                    niche.AddManipulator(new Clickable(() =>
+                    niche.AddManipulator(new Clic(() =>
                     {
                         choisie = choisie == id ? null : id;
                         signatureDesReliques = null;
@@ -532,6 +532,8 @@ namespace IdlePond.Jeu.UI
                 infos.Add(Elements.Texte("souffle-doux xs", Format.Capitale(texte.Representant)));
                 infos.Add(Elements.Texte("doux xs", texte.Moeurs));
                 infos.Add(Elements.Texte("tu xs italique", "« " + texte.Citation + " »"));
+                // Son texte long (#131), ouvert à son seuil de 25 : une récompense du Carnet.
+                if (entree.Histoire != null) infos.Add(Elements.Texte("doux xs histoire-de-tribu", entree.Histoire));
             }
             else
             {
@@ -561,7 +563,7 @@ namespace IdlePond.Jeu.UI
                 if (d.NoteDansLaVie.HasValue) detail.Add(Elements.Texte("tu xs", Format.Remplir(E.DETAIL_NOTE, d.NoteDansLaVie.Value)));
             }
             Montrer(ouvert == entree.Succes.Id);
-            carte.AddManipulator(new Clickable(() =>
+            carte.AddManipulator(new Clic(() =>
             {
                 ouvert = ouvert == entree.Succes.Id ? null : entree.Succes.Id;
                 if (dernier != null) Reconstruire(dernier);

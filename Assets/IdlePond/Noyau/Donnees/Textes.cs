@@ -142,8 +142,8 @@ namespace IdlePond.Noyau.Donnees
                 "Quand une tribu est convaincue, une ombre laisse son mirage.",
                 "On les voit passer, jamais arriver. Leur voile dit ce qui vient d’avoir lieu."),
 
-            // L'Aven (2026-12-01) : PROVISOIRES, proposés à l'auteur (Codex §2, « Les quatre tribus
-            // de l'Aven »). Une tribu brille en éclair, jamais en continu.
+            // L'Aven (2026-12-01) : noms validés par l'auteur le 2026-12-10 (#131 ; Codex §2, « Les
+            // quatre tribus de l'Aven »). Une tribu brille en éclair, jamais en continu.
             ["neonelle"] = new("la Constellation des néonelles", "l’Étoile-mère",
                 "À chaque seuil, elles s’assemblent en une figure de lumière, puis se défont.",
                 "Mille éclats qui n’en font qu’un. Elles écrivent avec leur lumière, et ce qu’elles écrivent s’efface."),
@@ -259,93 +259,94 @@ namespace IdlePond.Noyau.Donnees
             new Dictionary<string, (string, string)>
             {
                 ["chapitre-la-premiere-heure"] = ("La première heure",
-                    "Des œufs ordinaires, d’une espèce ordinaire. Rien ne devait en sortir de particulier. " +
-                    "Un alevin en est sorti quand même, et il a pris ce que les autres œufs n’avaient pas gardé. " +
-                    "Il est vivant parce que d’autres ne le sont pas. Il le sait, c’est tout."),
+                    "Des œufs ordinaires, d’une espèce ordinaire. Rien ne devait en sortir de particulier. Tu en es " +
+                    "sorti quand même, et tu as pris ce que les autres œufs n’avaient pas gardé. Tu es vivant parce " +
+                    "que d’autres ne le sont pas. Tu le sais, c’est tout."),
                 ["chapitre-ceux-qu-on-chasse"] = ("Ceux qu’on chasse",
-                    "Les poissons ordinaires errent sans but, portés par l’instinct, et cela leur suffit. " +
-                    "Ceux qui ont acquis quelque chose de plus, le banc les chasse et les laisse seuls. " +
-                    "Il l’a vu dès le premier jour. Ceux-là viennent, quand il les appelle."),
+                    "Les poissons ordinaires errent sans but, portés par l’instinct, et cela leur suffit. Ceux qui " +
+                    "ont acquis quelque chose de plus, le banc les chasse et les laisse seuls. Tu l’as vu dès le " +
+                    "premier jour. Ceux-là viennent, quand tu les appelles."),
                 ["chapitre-la-pente"] = ("La pente",
-                    "Quelque chose pèse, en bas. Pas une voix : une pente. " +
-                    "Une direction, du côté où l’eau est plus lourde."),
+                    "En bas, l’eau est plus lourde. Ce n’est pas une voix. " +
+                    "C’est une pente, et tu la sens."),
                 ["chapitre-elargir"] = ("Élargir",
-                    "Il n’y a qu’une façon de descendre : élargir. Ouvrir la roche, faire de la place, " +
-                    "et convaincre le vivant d’y venir. Plus il creuse, plus il peut peupler ; " +
-                    "plus il peuple, plus il peut creuser. Rien ne se détruit."),
+                    "Il n’y a qu’une façon de descendre : élargir. Ouvrir la roche, faire de la place, et convaincre " +
+                    "le vivant d’y venir. Plus tu creuses, plus tu peux peupler ; plus tu peuples, plus tu peux " +
+                    "creuser. Rien ne se détruit."),
                 ["chapitre-l-eau-s-alourdit"] = ("L’eau s’alourdit",
                     "L’eau s’alourdit à chaque heure, et ce qui y vit change. Un poisson avec une nageoire de trop, " +
-                    "puis des choses moins drôles. Il fabrique un monde, et il ne le tient pas."),
+                    "puis des choses moins drôles. Tu fabriques un monde, et tu ne le tiens pas."),
                 ["chapitre-une-intention"] = ("Une intention",
                     "Un banc qui se détourne juste au bon endroit. Une paroi plus tendre qu’elle ne devrait. " +
                     "Une lumière dans une direction. Rien qui se prouve."),
                 ["chapitre-rentrer"] = ("Rentrer",
-                    "Il contenait plus qu’il ne pouvait porter. Il est rentré dans son œuf, et il a rendu à l’eau " +
-                    "tout ce qu’il avait pris. Rien de neuf n’est né : c’est le même qui est ressorti, " +
-                    "plus grand, et marqué une fois de plus. Pendant qu’il était scellé, quelque chose s’est déposé."),
+                    "Tu contenais plus que tu ne pouvais porter. Tu es rentré dans ton œuf, et tu as rendu à l’eau " +
+                    "tout ce que tu avais pris. Rien de neuf n’est né : c’est toi qui en es ressorti, plus petit, " +
+                    "mais changé. Pendant que tu étais scellé, quelque chose s’est déposé."),
                 ["chapitre-la-roche-oublie"] = ("La roche oublie",
-                    "Les parois se sont refermées, les galeries effondrées. Son peuple ne se souvient pas, " +
-                    "ou pas de la même façon : il faudra reconvaincre. Le monde se souvient de la densité. " +
-                    "La roche ne se souvient pas des galeries."),
+                    "Les parois se sont refermées, les galeries effondrées. Ton peuple ne se souvient pas, ou pas de " +
+                    "la même façon : il faudra reconvaincre. Le monde se souvient de la densité. La roche ne se " +
+                    "souvient pas des galeries."),
                 ["chapitre-des-signes"] = ("Des signes",
-                    "La pente est plus nette, maintenant. Ce ne sont plus des coïncidences : " +
-                    "ce sont des signes, et il apprend à les lire."),
+                    "La pente est plus nette, maintenant. Ce ne sont plus des coïncidences : ce sont des signes, et " +
+                    "tu apprends à les lire."),
 
-                // Actes IV à IX (2026-12-02) : PROVISOIRES, d'après le Codex §4. Avant l'acte VII, la
+                // Actes IV à IX (2026-12-02) : PROVISOIRES, d'après le Codex §4. Passés au « tu » le
+                // 2026-12-10 (décision de l'auteur), sans autre changement de structure ni de révélation. Avant l'acte VII, la
                 // pierre n'est pas nommée ; avant l'acte VIII, ni la marraine ni l'extérieur.
                 ["chapitre-la-fissure"] = ("La fissure",
                     "Par une fissure, au fond, quelque chose remonte d’un en-dessous dont personne ne sait rien. " +
                     "Des égarés : mal faits pour cette eau, seuls, sans congénères. Ils ne menacent personne. " +
                     "Ils sont pathétiques, et c’est ce qui les rend justes."),
                 ["chapitre-un-endroit"] = ("Un endroit",
-                    "Les poissons ordinaires n’ont besoin de rien. Pour ceux qui deviennent différents, il bâtira " +
-                    "un endroit où l’être ne coûte pas la vie. Il ne veut pas régner : il veut représenter. " +
+                    "Les poissons ordinaires n’ont besoin de rien. Pour ceux qui deviennent différents, tu bâtiras " +
+                    "un endroit où l’être ne coûte pas la vie. Tu ne veux pas régner : tu veux représenter. " +
                     "Personne n’occupait cette place."),
                 // Le refuge réalisé (2026-12-09, D8, D14) : PROVISOIRE. Ni les Carapaces ni aucun
                 // peuple de l'eau ne sont nommés avant l'acte VIII.
                 ["chapitre-l-arche-tient"] = ("L’arche tient",
                     "Sous les racines, l’arche affaissée tient de nouveau : des racines entrelacées portent l’ouverture, " +
-                    "et les égarés y sont entrés les premiers. Ce n’est pas grand. C’est le premier endroit qu’il bâtit " +
-                    "pour durer : quand il rentrera dans l’œuf, c’est ici qu’il se réveillera."),
+                    "et les égarés y sont entrés les premiers. Ce n’est pas grand. C’est le premier endroit que tu bâtis " +
+                    "pour durer : quand tu rentreras dans l’œuf, c’est ici que tu te réveilleras."),
                 ["chapitre-des-mots"] = ("Des mots",
-                    "Ce qu’il prenait pour la pente de l’eau a des bords, maintenant. " +
+                    "Ce que tu prenais pour la pente de l’eau a des bords, maintenant. " +
                     "Des impératifs isolés d’abord, sans syntaxe. Puis une voix."),
                 ["chapitre-quelqu-un"] = ("Quelqu’un",
                     "Il y a quelqu’un. Elle n’explique rien, elle ne sait pas expliquer : elle pousse. " +
-                    "C’est sa seule façon de vouloir quelque chose. Il sait qu’il est guidé ; il ne sait pas vers quoi."),
+                    "C’est sa seule façon de vouloir quelque chose. Tu sais que tu es guidé ; tu ne sais pas vers quoi."),
                 ["chapitre-la-frontiere"] = ("La frontière",
                     "Plus bas, l’eau change de nature : salée, plus lourde, plus vieille. Il y a une frontière " +
                     "que rien de la surface ne franchit sans y laisser quelque chose."),
                 ["chapitre-une-mer-scellee"] = ("Une mer scellée",
                     "De l’autre côté, une mer entière, scellée sous la roche depuis une époque dont plus rien " +
-                    "ne témoigne. Ce qui y vit ne descend pas de ce qu’il connaît. Pour la première fois, " +
-                    "ce n’est pas une version plus profonde de ce qu’il a traversé."),
+                    "ne témoigne. Ce qui y vit ne descend pas de ce que tu connais. Pour la première fois, " +
+                    "ce n’est pas une version plus profonde de ce que tu as traversé."),
                 ["chapitre-la-source"] = ("La source",
-                    "Sous la mer, les cavités continuent, noyées. Et il la trouve : la pierre. La source, " +
-                    "celle dont la pente le tirait depuis sa naissance. Elle fait de l’eau depuis des ères, " +
+                    "Sous la mer, les cavités continuent, noyées. Et tu la trouves : la pierre. La source, " +
+                    "celle dont la pente te tirait depuis ta naissance. Elle fait de l’eau depuis des ères, " +
                     "et autour d’elle l’eau est pure — la chose la plus rare de ce monde."),
                 ["chapitre-donner"] = ("Donner",
-                    "Plus il dédie de mana à la pierre, plus l’eau qu’elle rend est pure. Pendant des vies, " +
-                    "il a amassé pour creuser ; ici, il donne. Il n’amassait pas une fortune : il se préparait à en dédier une."),
+                    "Plus tu dédies de mana à la pierre, plus l’eau qu’elle rend est pure. Pendant des vies, " +
+                    "tu as amassé pour creuser ; ici, tu donnes. Tu n’amassais pas une fortune : tu te préparais à en dédier une."),
                 ["chapitre-quelque-chose-repond"] = ("Quelque chose répond",
                     "Ce n’est pas un simple minéral : c’est un reste d’œuf, et un œuf a eu un occupant. " +
-                    "Il dédie tout ce mana à celui qui en est sorti. Une offrande, pas une prière : " +
-                    "il n’a pas de mot, il a juste énormément de mana et une adresse. Et quelque chose répond."),
+                    "Tu dédies tout ce mana à celui qui en est sorti. Une offrande, pas une prière : " +
+                    "tu n’as pas de mot, tu as juste énormément de mana et une adresse. Et quelque chose répond."),
                 ["chapitre-l-esprit-vient"] = ("L’esprit vient",
-                    "Il ne monte pas le chercher : c’est l’esprit qui vient, intrigué, par ce même canal. " +
+                    "Tu ne montes pas le chercher : c’est l’esprit qui vient, intrigué, par ce même canal. " +
                     "L’esprit du Sel. Ni bienveillant ni hostile : curieux, ancien, et avec un but, comme tout le reste."),
                 ["chapitre-le-relais"] = ("Le relais",
-                    "Il met en relation l’esprit et celle qui le guide depuis toujours. L’une n’a jamais su parler ; " +
-                    "l’autre sait parler, et ne savait pas à qui. Alors tout lui est dit : ce qu’elle est, " +
-                    "pourquoi elle l’a choisi, ce qu’elle attend, et ceux qui sont venus avant lui."),
+                    "Tu mets en relation l’esprit et celle qui te guide depuis toujours. L’une n’a jamais su parler ; " +
+                    "l’autre sait parler, et ne savait pas à qui. Alors tout t’est dit : ce qu’elle est, " +
+                    "pourquoi elle t’a choisi, ce qu’elle attend, et ceux qui sont venus avant toi."),
                 ["chapitre-plus-petit"] = ("Plus petit",
-                    "Ce n’est pas le monde : c’est ce continent. Il n’a pas été remarqué par la puissance du monde ; " +
-                    "il a été recruté par une puissance qui décline, sur un continent parmi d’autres, et qui " +
+                    "Ce n’est pas le monde : c’est ce continent. Tu n’as pas été remarqué par la puissance du monde ; " +
+                    "tu as été recruté par une puissance qui décline, sur un continent parmi d’autres, et qui " +
                     "franchise des bassins parce qu’elle ne peut plus grandir autrement. Rien n’était faux. Tout était plus petit."),
                 ["chapitre-franchir"] = ("Franchir",
-                    "Trois choses lui manquaient, et il les a réunies : l’eau pure, à la pierre, et en quantité ; " +
-                    "la bénédiction de l’esprit ; et l’indication de sa marraine, la manière de franchir sans se défaire, " +
-                    "qu’il fallait une bouche pour transmettre. Il franchit. Et il garde son corps."),
+                    "Trois choses te manquaient, et tu les as réunies : l’eau pure, à la pierre, et en quantité ; " +
+                    "la bénédiction de l’esprit ; et l’indication de ta marraine, la manière de franchir sans se défaire, " +
+                    "qu’il fallait une bouche pour transmettre. Tu franchis. Et tu gardes ton corps."),
             };
 
         public static (string Titre, string Texte) DuChapitre(string id) =>
@@ -369,6 +370,27 @@ namespace IdlePond.Noyau.Donnees
 
         public static string ArriveeDans(string lieu) =>
             lieu != null && ARRIVEE_DANS_LE_LIEU.TryGetValue(lieu, out var texte) ? texte : ARRIVEE_AILLEURS;
+
+        /// <summary>
+        /// Les textes longs du Carnet (#131, décision de l'auteur du 2026-12-10) : ils suggèrent
+        /// une histoire sans expliquer la nature du monde. Ceux de l'Aven sont de l'auteur. La
+        /// bibliothèque les ouvre quand la tribu atteint son seuil de 25 (`Bibliotheque`). Les
+        /// autres lieux attendent la validation de leurs textes.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, string> TEXTES_LONGS_DES_TRIBUS = new Dictionary<string, string>
+        {
+            ["neonelle"] = "Leurs figures semblent retenir quelque chose de ce qui a eu lieu. Puis les étoiles s’éteignent, " +
+                           "une à une, et l’eau retrouve son silence.",
+            ["archer"] = "Leurs traits de lumière ne blessent personne. Ils signalent les présences nouvelles et accompagnent " +
+                         "ceux qui traversent le récif. Dans l’Aven, être remarqué semble déjà être une protection.",
+            ["hachette"] = "Le Miroir ancien ne regarde plus seulement la lumière d’en haut. Parfois, il s’immobilise et " +
+                           "tourne son flanc vers les profondeurs. Nul ne sait ce qu’il y distingue.",
+            ["torpillon"] = "Une ancienne cicatrice traverse le flanc du Grand Foudroyé. À chaque décharge, elle retrouve son " +
+                            "éclat. Nul ne sait s’il porte la foudre ou si c’est elle qui le porte.",
+        };
+
+        public static string HistoireDeLaTribu(string espece) =>
+            espece != null && TEXTES_LONGS_DES_TRIBUS.TryGetValue(espece, out var texte) ? texte : null;
 
         public static TexteDeTribu DeLaTribu(string espece) =>
             TEXTES_DES_TRIBUS.TryGetValue(espece, out var texte) ? texte : null;
@@ -724,6 +746,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RETOUR_RELIQUE_PREMIERE = "Une première.";
             public const string RETOUR_RELIQUE_RETROUVEE = "Retrouvée.";
             public const string RETOUR_MANA_CREDITE = "+{0} mana.";
+            /// #65 : le rendement exact, dit au retour seulement (95 à 125 ; jamais avant le départ).
+            public const string RETOUR_RENDEMENT = "Le voyage a rendu {0} % de ce qu’elle aurait capté sur place.";
             public const string RETOUR_MANA_DEBORDE = "{0} n’ont pas tenu dans ta contenance et retournent à l’eau.";
             public const string RELIQUE_D_EXPLOIT = "{0} te revient.";
             public const string RETOUR_UN_SUCCES = "Une chose consignée au journal.";
@@ -942,7 +966,8 @@ namespace IdlePond.Noyau.Donnees
             /// Sous chaque départ (revue Expéditions §3, aperçu avant départ) : ce que la tribu
             /// rapportera, à côté de ce qu'elle aurait produit en restant — sa production est
             /// suspendue pendant le voyage. {0} : le mana promis, {1} : la production sur la durée.
-            public const string APERCU_DU_DEPART = "{0} au retour, au lieu de {1} en restant";
+            /// #65 : la fourchette (0,95 B à 1,25 B), jamais le rendement tiré.
+            public const string APERCU_DU_DEPART = "De {0} à {1} au retour, au lieu de {2} en restant";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
             public const string UNE_TRIBU_EN_VOYAGE = "{0} est en voyage : une seule tribu part à la fois.";
             /// Le voyage en cours, sur la mare (ticket #43) : « Vairon › le Gour · 3 min ».
@@ -1191,6 +1216,14 @@ namespace IdlePond.Noyau.Donnees
             public const string CODE_CONTIENT = "Ce code contient";
             public const string CODE_AVANT_DE_REMPLACER = "Ta partie actuelle sera remplacée. Pour pouvoir y revenir ailleurs, copie d’abord son code (Emporter ta partie, juste au-dessus).";
             public const string ANNULER = "Annuler";
+            /// #138 (Q29) : les rappels hors du jeu, facultatifs, désactivés par défaut. Sans reproche.
+            public const string RAPPEL_EXPEDITION = "Une expédition est rentrée à la mare.";
+            public const string RAPPEL_MARE_PLEINE = "La mare devrait avoir atteint sa contenance (estimation).";
+            /// #52 : la mesure des performances, à la demande.
+            public const string MESURER_LES_PERFORMANCES = "Mesurer les performances";
+            public const string MESURER_DETAIL = "Affiche la fluidité et la mémoire en haut de l’écran. Le relevé envoyé ensuite emporte la mesure.";
+            public const string LANCER_LA_MESURE = "Lancer la mesure";
+            public const string ARRETER_LA_MESURE = "Arrêter la mesure";
             public const string ENVOYER_LE_RELEVE = "Envoyer le relevé";
             public const string ENVOYER_DETAIL = "Pour mesurer la partie : envoie au PC ce que le jeu a noté.";
             public const string ENVOI_EN_COURS = "Envoi…";
@@ -1201,6 +1234,19 @@ namespace IdlePond.Noyau.Donnees
             public const string CODE_VIDE = "Colle d’abord un code.";
             public const string CODE_INCONNU = "Ce texte n’est pas un code de partie.";
             public const string CODE_ABIME = "Ce code est incomplet ou abîmé : rien n’a changé.";
+            /// #137 (Q24) : le fichier, à côté du code.
+            public const string ENREGISTRER_UN_FICHIER = "Enregistrer dans un fichier";
+            public const string FICHIER_ENREGISTRE = "Fichier enregistré : {0}";
+            public const string FICHIER_TELECHARGE = "Fichier téléchargé.";
+            public const string FICHIER_ECHEC = "Le fichier n’a pas pu être écrit.";
+            public const string OUVRIR_UN_FICHIER = "Ouvrir un fichier";
+            public const string FICHIERS_DU_DOSSIER = "Fichiers trouvés dans {0}";
+            public const string AUCUN_FICHIER = "Aucun fichier de partie dans {0}. Places-y un fichier exporté, puis réessaie.";
+            public const string FICHIER_CONTIENT = "Ce fichier contient";
+            public const string FICHIER_VIDE = "Ce fichier est vide.";
+            public const string FICHIER_INCONNU = "Ce fichier n’est pas une partie d’IdlePond.";
+            public const string FICHIER_ABIME = "Ce fichier est incomplet ou abîmé : rien n’a changé.";
+            public const string PARTIE_REPRISE_DU_FICHIER = "La partie reprend du fichier choisi.";
             public const string PARTIE_REPRISE_DU_CODE = "La partie reprend du code collé.";
             public const string PARTIE_REPRISE_DU_SECOURS = "Ta sauvegarde ne se lisait plus : la partie reprend de sa dernière copie.";
             public const string RETABLIR_LES_REGLAGES = "Rétablir les réglages";
@@ -1550,6 +1596,8 @@ namespace IdlePond.Noyau.Donnees
                 yield return ($"tribu {tribu.Key}.moeurs", tribu.Value.Moeurs);
                 yield return ($"tribu {tribu.Key}.citation", tribu.Value.Citation);
             }
+            foreach (var histoire in TEXTES_LONGS_DES_TRIBUS)
+                yield return ($"tribu {histoire.Key}.histoire", histoire.Value);
 
             foreach (var succes in RegistreDesSucces.Tous)
             {

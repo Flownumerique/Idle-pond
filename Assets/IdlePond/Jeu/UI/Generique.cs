@@ -36,7 +36,7 @@ namespace IdlePond.Jeu.UI
 
             var continuer = Elements.Conteneur("bouton accueil-principal", "generique-continuer");
             continuer.Add(Elements.Texte("base titre accueil-principal-texte", E.GENERIQUE_CONTINUER));
-            continuer.AddManipulator(new Clickable(Fermer));
+            continuer.AddManipulator(new Clic(Fermer));
             colonne.Add(continuer);
 
             // Le texte est long pour un téléphone en paysage : il défile, et le bouton reste atteignable.

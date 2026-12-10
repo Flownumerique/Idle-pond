@@ -402,6 +402,8 @@ La seule donnée : la télémétrie de la partie de référence (`parties.json`,
 
 ## 7. Questions pour l'auteur
 
+> **Toutes répondues le 2026-12-09 (bis)** : voir la spec du premier refuge, §11. Q2 → premier retour réussi d'une expédition des Lamproies vers le Gour (couple A), déterministe ; Q3 → l'abri est permanent sans être un point de réveil, l'expédition en cours reste annulée ; Q4 → la Saumure ; Q5 → prix en scénarios, stable, fondé sur le Souffle accessible ; Q6 → pas de voyage obligatoire de 12 à 24 h, déclencheur déterministe à étudier ; Q7 → chapitre illustré du Carnet, l'arche d'abord.
+
 Réponses du 2026-12-09 : Q1 — acte VIII, pas d'alcôve à la fondation, le reste en arbitrage
 séparé ; Q4 — le mot est **la halte**, l'emplacement de la frontière est un arbitrage séparé ; Q5 —
 le Souffle pourra stabiliser, jamais creuser, prix en arbitrage séparé. Q2, Q3, Q6 (#75, #76) et

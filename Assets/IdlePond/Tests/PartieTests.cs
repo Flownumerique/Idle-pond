@@ -480,6 +480,33 @@ namespace IdlePond.Tests
             AssertEtatsIdentiques(Persistance.Charger(dossier, horloge).Etat, partie.Etat);
         });
 
+        [Test, Description("#137 : importer un fichier suit le chemin d'un code, copie et annonce comprises")]
+        public void Importer_un_fichier_remplace_la_partie_et_garde_une_copie() => DansUnDossier(dossier =>
+        {
+            var horloge = new HorlogeFigee(DEPART);
+            var ailleurs = new Partie(horloge, EtatAise());
+            ailleurs.Creuser();
+            var (texte, nom) = ailleurs.ExporterEnFichier();
+            Assert.That(nom, Does.StartWith("idlepond-partie-").And.EndsWith(".json"));
+
+            var partie = new Partie(horloge, EtatDeTravail.Creer());
+            var avant = partie.Etat;
+            Assert.That(partie.ExaminerUnFichier(texte).Reussi, Is.True);
+            Assert.That(partie.Etat, Is.SameAs(avant), "examiner ne remplace rien");
+            Assert.That(Directory.GetFiles(dossier), Is.Empty, "examiner n'écrit rien");
+
+            var refuse = partie.ImporterUnFichier("bonjour", dossier);
+            Assert.That(refuse.Reussi, Is.False);
+            Assert.That(partie.Etat, Is.SameAs(avant));
+
+            var import = partie.ImporterUnFichier(texte, dossier);
+
+            Assert.That(import.Reussi, Is.True, import.Refus);
+            AssertEtatsIdentiques(partie.Etat, ailleurs.Etat);
+            Assert.That(partie.AAnnoncer, Is.EqualTo(new[] { Partie.ANNONCE_D_IMPORT_DE_FICHIER }));
+            Assert.That(Directory.GetFiles(dossier, "idlepond.avant-import-*.json").Length, Is.EqualTo(1));
+        });
+
         [Test, Description("importer un code remplace la partie, garde une copie de l'ancienne, et s'annonce")]
         public void Importer_un_code_remplace_la_partie_et_garde_une_copie() => DansUnDossier(dossier =>
         {

@@ -76,7 +76,7 @@ namespace IdlePond.Jeu.UI
                 var apercu = Elements.Texte("doux xs expedition-apercu", "", "apercu-" + espece.Id + "-" + lieu.Id);
                 bouton.Add(apercu);
                 var cible = lieu.Id;
-                bouton.AddManipulator(new Clickable(() => surDepart(espece.Id, cible)));
+                bouton.AddManipulator(new Clic(() => surDepart(espece.Id, cible)));
                 departs.Add(bouton);
                 boutons.Add((lieu, bouton, apercu));
             }
@@ -102,15 +102,16 @@ namespace IdlePond.Jeu.UI
         }
 
         /// <summary>
-        /// Ce que le départ promet, calculé par le noyau (`Expeditions.ManaPromis`), à côté de ce
-        /// que la tribu aurait produit sur place pendant la même durée : le joueur voit ce qu'il
-        /// suspend. La phrase ne se refait que si un des deux montants affichés change.
+        /// Ce que le départ peut rapporter, la fourchette du noyau (`Expeditions.Fourchette`, #65 :
+        /// jamais le rendement tiré, qui ne se dit qu'au retour), à côté de ce que la tribu aurait
+        /// produit sur place pendant la même durée : le joueur voit ce qu'il suspend. La phrase ne
+        /// se refait que si un des montants affichés change.
         /// </summary>
         void PoserLApercu(EtatJeu etat, Assise lieu, Label apercu)
         {
-            var aDemeure = Economie.ProductionDeLEspece(etat, espece).Mul(Expeditions.DureeSecondes(lieu));
-            var texte = Format.Remplir(E.APERCU_DU_DEPART,
-                Format.Montant(Expeditions.ManaPromis(etat, espece, lieu)), Format.Montant(aDemeure));
+            var aDemeure = Expeditions.Base(etat, espece, lieu);
+            var (bas, haut) = Expeditions.Fourchette(etat, espece, lieu);
+            var texte = Format.Remplir(E.APERCU_DU_DEPART, Format.Montant(bas), Format.Montant(haut), Format.Montant(aDemeure));
             if (apercusPoses.TryGetValue(lieu.Id, out var pose) && pose == texte) return;
             apercusPoses[lieu.Id] = texte;
             Elements.Poser(apercu, texte);

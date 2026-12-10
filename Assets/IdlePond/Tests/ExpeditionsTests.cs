@@ -82,7 +82,7 @@ namespace IdlePond.Tests
         {
             var avant = EtatDeTravail.AvecExpeditions(EtatDeTravail.Creer());
             var apres = Reducteur.PartirEnExpedition(avant, "epinoche", Gour);
-            var attendu = Economie.ProductionDeLEspece(avant, Epinoche).Mul(7200).Mul(1.2);
+            var attendu = Economie.ProductionDeLEspece(avant, Epinoche).Mul(7200).Mul(Expeditions.RendementAuDepart(avant) / 100.0);
             Assert.AreEqual(attendu.ToString(), apres.Cycle.Expedition.ManaPromis.ToString());
             Assert.AreEqual(7200, apres.Cycle.Expedition.SecondesRestantes);
             Assert.IsTrue(Expeditions.EnVoyage(apres, "epinoche"));

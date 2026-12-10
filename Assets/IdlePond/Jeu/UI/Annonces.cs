@@ -86,7 +86,7 @@ namespace IdlePond.Jeu.UI
                 var chapitre = suivante.Substring(Partie.ANNONCE_DE_CHAPITRE.Length);
                 ligne.AddToClassList("annonce-de-chapitre");
                 ligne.pickingMode = PickingMode.Position;
-                ligne.AddManipulator(new Clickable(() => surChapitre(chapitre)));
+                ligne.AddManipulator(new Clic(() => surChapitre(chapitre)));
             }
             lignes[suivante] = ligne;
             racine.Add(ligne);
@@ -124,7 +124,7 @@ namespace IdlePond.Jeu.UI
         /// ce qui se raconte, et ne doit pas s'éteindre sans avoir été vu.
         public static bool EstNarrative(string id) =>
             id.StartsWith(Partie.ANNONCE_DE_CHAPITRE) || id.StartsWith(Partie.ANNONCE_DE_LIEU)
-            || id == Partie.ANNONCE_DES_EXPEDITIONS || id == Partie.ANNONCE_DE_SECOURS || id == Partie.ANNONCE_D_IMPORT
+            || id == Partie.ANNONCE_DES_EXPEDITIONS || id == Partie.ANNONCE_DE_SECOURS || id == Partie.ANNONCE_D_IMPORT || id == Partie.ANNONCE_D_IMPORT_DE_FICHIER
             // Le refuge (2026-12-09) : sa proposition, sa réalisation, le premier retour (#77).
             || id.StartsWith(Partie.ANNONCE_DE_PROPOSITION) || id.StartsWith(Partie.ANNONCE_D_AMENAGEMENT)
             || id.StartsWith(Partie.ANNONCE_DE_SCENE);
@@ -148,14 +148,18 @@ namespace IdlePond.Jeu.UI
             if (id.StartsWith(Partie.ANNONCE_DE_CHAPITRE))
                 return Format.Remplir(Textes.Ecran.CHAPITRE_OUVERT, Textes.DuChapitre(id.Substring(Partie.ANNONCE_DE_CHAPITRE.Length)).Titre);
             if (id == Partie.ANNONCE_D_IMPORT) return Textes.Ecran.PARTIE_REPRISE_DU_CODE;
+            if (id == Partie.ANNONCE_D_IMPORT_DE_FICHIER) return Textes.Ecran.PARTIE_REPRISE_DU_FICHIER;
             if (id.StartsWith(Partie.ANNONCE_DE_LIEU)) return Textes.ArriveeDans(id.Substring(Partie.ANNONCE_DE_LIEU.Length));
             if (id.StartsWith(Partie.ANNONCE_D_EXPEDITION))
             {
                 var morceaux = id.Substring(Partie.ANNONCE_D_EXPEDITION.Length).Split('|');
                 var relique = morceaux.Length > 2 ? morceaux[2] : null;
                 if (morceaux.Length < 6) return Format.RetourDExpedition(morceaux[0], morceaux.Length > 1 ? morceaux[1] : null, relique);
+                // #65 : un septième morceau porte le rendement ; vide ou absent (annonce ancienne) : rien.
+                int? rendement = morceaux.Length > 6 && int.TryParse(morceaux[6], System.Globalization.NumberStyles.Integer,
+                    System.Globalization.CultureInfo.InvariantCulture, out var r) ? r : (int?)null;
                 return Format.RetourDExpedition(morceaux[0], morceaux[1], relique,
-                    Decimal.Parse(morceaux[3]), Decimal.Parse(morceaux[4]), morceaux[5] == "1");
+                    Decimal.Parse(morceaux[3]), Decimal.Parse(morceaux[4]), morceaux[5] == "1", rendement);
             }
             if (id.StartsWith(Partie.ANNONCE_D_EXPLOIT)) return Format.ReliqueDExploit(id.Substring(Partie.ANNONCE_D_EXPLOIT.Length));
             // Un seul aménagement et une seule mise en scène dans cette tranche : leur texte.

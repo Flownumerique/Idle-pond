@@ -449,9 +449,11 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("volet-menu")), Is.True);
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Toi), "ouvrir le menu ne ferme rien");
 
-            // L'épingle est dans le menu, au PC ; l'activer range le menu et garde le panneau.
+            // L'épingle est dans le menu, au PC ; épinglé par défaut (#135, Q27), la toucher
+            // désépingle, range le menu et garde le panneau.
+            Assert.That(racine.VoletEpingle, Is.True, "au PC, le volet est épinglé par défaut");
             yield return Doigt.Toucher(arbre.Q("volet-epingler"));
-            Assert.That(racine.VoletEpingle, Is.True);
+            Assert.That(racine.VoletEpingle, Is.False);
             Assert.That(racine.MenuDuVoletOuvert, Is.False, "le choix fait, le menu se range");
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Toi));
 
@@ -461,6 +463,28 @@ namespace IdlePond.TestsDeJeu
             racine.Ouvrir(Tiroir.Especes);
             yield return null;
             Assert.That(racine.MenuDuVoletOuvert, Is.False);
+        }
+
+        [UnityTest, Description("#135 (Q27) : les boutons du dock et des panneaux se prennent au clavier (Tab, Entrée, Espace)")]
+        public IEnumerator Le_dock_et_les_boutons_se_prennent_au_clavier()
+        {
+            yield return new WaitForSecondsRealtime(0.5f);
+            var dockToi = arbre.Q("dock-toi");
+            Assert.That(dockToi.focusable, Is.True, "le dock prend le focus");
+            Assert.That(dockToi.tabIndex, Is.GreaterThanOrEqualTo(0));
+            Touche(dockToi, KeyCode.Return);
+            yield return null;
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Toi), "Entrée ouvre le panneau");
+            Touche(dockToi, KeyCode.Space);
+            yield return null;
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun), "Espace le referme");
+
+            racine.Ouvrir(Tiroir.Especes);
+            yield return new WaitForSecondsRealtime(0.5f);
+            var boutons = arbre.Q("tiroir").Query(className: "bouton").ToList()
+                .Where(b => b.resolvedStyle.display == DisplayStyle.Flex).ToList();
+            Assert.That(boutons, Is.Not.Empty);
+            foreach (var b in boutons) Assert.That(b.focusable, Is.True, b.name + " prend le focus");
         }
 
         [UnityTest, Description("arbitrage du 2026-12-09 (#26) : la fermeture directe ferme le panneau d'un geste")]

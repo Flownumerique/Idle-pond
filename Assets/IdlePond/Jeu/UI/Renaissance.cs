@@ -81,7 +81,7 @@ namespace IdlePond.Jeu.UI
             bilan.Add(bilanReliques);
             var fermerLeBilan = Elements.Conteneur("bouton bouton-renaissance", "fermer-le-bilan");
             fermerLeBilan.Add(Elements.Texte("base", E.BILAN_FERMER));
-            fermerLeBilan.AddManipulator(new Clickable(() => Elements.Montrer(bilan, false)));
+            fermerLeBilan.AddManipulator(new Clic(() => Elements.Montrer(bilan, false)));
             bilan.Add(fermerLeBilan);
             racine.Add(bilan);
             Elements.Montrer(bilan, false);
@@ -151,7 +151,7 @@ namespace IdlePond.Jeu.UI
                 libelle.Add(Elements.Texte("doux xs", Format.EffetDeRelique(relique), "effet-" + relique.Id));
                 ligne.Add(libelle);
                 var id = relique.Id;
-                ligne.AddManipulator(new Clickable(() => Basculer(id)));
+                ligne.AddManipulator(new Clic(() => Basculer(id)));
                 garde.Add(ligne);
                 cases.Add((relique, ligne));
             }
@@ -163,7 +163,7 @@ namespace IdlePond.Jeu.UI
 
             ouvrir = Elements.Conteneur("bouton bouton-souffle bouton-renaissance pressant", "ouvrir-l-oeuf");
             ouvrir.Add(Elements.Texte("base gras", E.RENTRER_DANS_L_OEUF));
-            ouvrir.AddManipulator(new Clickable(() =>
+            ouvrir.AddManipulator(new Clic(() =>
             {
                 if (confirmer == null || confirmer()) Confirmer(true);
                 else Rentrer();
@@ -173,10 +173,10 @@ namespace IdlePond.Jeu.UI
             choix = Elements.Conteneur("rangee");
             var rentrer = Elements.Conteneur("bouton bouton-souffle bouton-large", "rentrer-dans-l-oeuf");
             rentrer.Add(Elements.Texte("base gras", E.RENTRER));
-            rentrer.AddManipulator(new Clickable(Rentrer));
+            rentrer.AddManipulator(new Clic(Rentrer));
             var rester = Elements.Conteneur("bouton bouton-renaissance");
             rester.Add(Elements.Texte("base", E.RESTER));
-            rester.AddManipulator(new Clickable(() => Confirmer(false)));
+            rester.AddManipulator(new Clic(() => Confirmer(false)));
             choix.Add(rentrer);
             choix.Add(rester);
             racine.Add(choix);

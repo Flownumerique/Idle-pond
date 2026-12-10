@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
@@ -131,6 +132,8 @@ namespace IdlePond.Jeu.UI
             ConstruirePanneaux();
 
             racine.RegisterCallback<GeometryChangedEvent>(SurGeometrie);
+            // #136 : un bouton indisponible qu'on touche le dit d'un son sourd, sans rien faire.
+            racine.RegisterCallback<PointerUpEvent>(SurToucherDUnBouton, TrickleDown.TrickleDown);
             partie.EtatChange += SurEtat;
             partie.SuccesDeclenches += SurSucces;
             partie.RetourAffiche += SurRetour;
@@ -180,6 +183,7 @@ namespace IdlePond.Jeu.UI
             classeDeFormat = null;
             reglagesAppliques = null;
             racine?.UnregisterCallback<GeometryChangedEvent>(SurGeometrie);
+            racine?.UnregisterCallback<PointerUpEvent>(SurToucherDUnBouton, TrickleDown.TrickleDown);
             racine = null;
             CadreDeScene = null;
             partie = null;
@@ -223,7 +227,7 @@ namespace IdlePond.Jeu.UI
             // Navigation du 2026-12-08 : Explorer mène à la carte, dès deux profondeurs ouvertes.
             versLaCarte = Elements.Conteneur("bouton bouton-sobre explorer-carte", "explorer-carte");
             versLaCarte.Add(Elements.Texte("base titre", E.EXPLORER_LA_CARTE));
-            versLaCarte.AddManipulator(new Clickable(OuvrirLaCarte));
+            versLaCarte.AddManipulator(new Clic(OuvrirLaCarte));
             racine.Q<VisualElement>("tiroir-debloquer")?.Insert(0, versLaCarte);
 
             // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
@@ -337,6 +341,33 @@ namespace IdlePond.Jeu.UI
                         return (null, ResumeDeLaPartie.De(lu.Etat, null, premiereFois: false));
                     },
                     EnvoyerLeReleve = EnvoyerLeReleve,
+                    // #137 (Q24) : la partie en fichier, à côté du code.
+                    EnregistrerUnFichier = () =>
+                    {
+                        var (texte, nom) = partie.ExporterEnFichier();
+                        return FichierDePartie.Enregistrer(texte, nom, Boucle.DossierDeSauvegarde());
+                    },
+                    ChoisirUnFichier = FichierDePartie.ParLeNavigateur ? recu => FichierDePartie.Obtenir().Choisir(recu) : (Action<Action<string>>)null,
+                    FichiersProposes = FichierDePartie.ParLeNavigateur ? null
+                        : (Func<(string, IReadOnlyList<string>)>)(() => (FichierDePartie.Dossier(Boucle.DossierDeSauvegarde()),
+                            FichierDePartie.Proposes(Boucle.DossierDeSauvegarde()))),
+                    LireUnFichier = FichierDePartie.Lire,
+                    ExaminerUnFichier = texte =>
+                    {
+                        var lu = partie.ExaminerUnFichier(texte);
+                        if (!lu.Reussi) return (lu.Refus, null);
+                        return (null, ResumeDeLaPartie.De(lu.Etat, null, premiereFois: false));
+                    },
+                    ImporterUnFichier = ImporterLaPartieDUnFichier,
+                    // #52 : la mesure des performances, à la demande.
+                    BasculerLaMesure = () => MesureDePerformance.Basculer(cle => cle switch
+                    {
+                        "energie" => reglages.Courants.EconomieDEnergie ? "oui" : "non",
+                        "cadence" => Application.targetFrameRate.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        "creux" => partie.Etat.Cycle.PaliersOuverts.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        _ => null,
+                    }),
+                    MesureEnCours = () => MesureDePerformance.EnCours,
                     SauvegarderMaintenant = Boucle.SauvegarderMaintenant,
                 });
             // Une autre catégorie se lit depuis son début.
@@ -373,7 +404,7 @@ namespace IdlePond.Jeu.UI
             });
             ConstruireLaTeteDuTiroir(racine.Q<VisualElement>("tiroir-tete"));
             // Toucher la mare voilée referme le tiroir : on revient à la vue sans viser.
-            voile.AddManipulator(new Clickable(() => dock.Fermer()));
+            voile.AddManipulator(new Clic(() => dock.Fermer()));
 
             rafraichisseurs = new Action<EtatJeu>[]
             {
@@ -405,8 +436,8 @@ namespace IdlePond.Jeu.UI
             var fermer = Elements.Conteneur("tiroir-fermer", "tiroir-fermer");
             fermer.Add(new Icone(Icones.CROIX));
             fermer.tooltip = E.VOLET_FERMER;
-            fermer.AddManipulator(new Clickable(() => dock.Fermer()));
-            ClavierDuVolet.Activer(fermer, () => dock.Fermer());
+            // `Clic` donne aussi le clavier (focus, Entrée, Espace) : #135.
+            fermer.AddManipulator(new Clic(() => dock.Fermer()));
             tete.Add(fermer);
             // Le menu se pose sur le tiroir, après la liste : il la recouvre au lieu de se glisser dessous.
             voletMenu = Elements.Conteneur("volet-menu", "volet-menu");
@@ -422,7 +453,7 @@ namespace IdlePond.Jeu.UI
             });
             voletEpingler = CommandeDuVolet(voletMenu, Icones.EPINGLE, "volet-epingler", E.VOLET_EPINGLER, () =>
             {
-                Volet.Epingle = !Volet.Epingle;
+                Volet.Epingle = !Volet.EpingleAuPc;
                 OuvrirLeMenuDuVolet(false);
                 AppliquerLeVolet();
             });
@@ -443,8 +474,7 @@ namespace IdlePond.Jeu.UI
             var bouton = Elements.Conteneur("volet-bouton", nom);
             bouton.Add(new Icone(grille));
             bouton.tooltip = libelle;
-            bouton.AddManipulator(new Clickable(action));
-            ClavierDuVolet.Activer(bouton, action);
+            bouton.AddManipulator(new Clic(action));
             parent.Add(bouton);
             return bouton;
         }
@@ -496,7 +526,7 @@ namespace IdlePond.Jeu.UI
             Volet.Replie = replie;
             AppliquerLeVolet();
         }
-        public bool VoletEpingle => Volet.Epingle && EstAuPc;
+        public bool VoletEpingle => Volet.EpingleAuPc && EstAuPc;
         public bool VoletReplie => Volet.Replie && EstAuPc;
         bool EstAuPc => racine != null && racine.ClassListContains(Adaptation.CLASSE_PC);
 
@@ -701,9 +731,13 @@ namespace IdlePond.Jeu.UI
         /// partie part avec elle, l'accueil ouvert parle de la nouvelle, et le tiroir se ferme
         /// sur la mare, où l'annonce le dit.
         /// </summary>
-        string ImporterLaPartie(string code)
+        string ImporterLaPartie(string code) => ApresLImport(partie.Importer(code, Boucle.DossierDeSauvegarde()));
+
+        /// #137 : reprendre la partie d'un fichier, comme d'un code.
+        string ImporterLaPartieDUnFichier(string texte) => ApresLImport(partie.ImporterUnFichier(texte, Boucle.DossierDeSauvegarde()));
+
+        string ApresLImport(Import import)
         {
-            var import = partie.Importer(code, Boucle.DossierDeSauvegarde());
             if (!import.Reussi) return import.Refus;
             Boucle.JournalCourant?.Coupure("importee", partie.Etat);
             retour.Afficher(partie.Retour, partie.Rapport);
@@ -726,7 +760,8 @@ namespace IdlePond.Jeu.UI
                 var journal = Boucle.JournalCourant;
                 if (journal != null) JournalSurDisque.Ajouter(dossier, journal.Vider());
                 var maintenant = new HorlogeSysteme().MaintenantMs();
-                var paquet = PaquetDeReleve.Construire(dossier, maintenant, Application.platform.ToString(), $"{Screen.width}x{Screen.height}");
+                var paquet = PaquetDeReleve.Construire(dossier, maintenant, Application.platform.ToString(), $"{Screen.width}x{Screen.height}",
+                    MesureDePerformance.Courante?.EnJson());
                 EnvoiDuReleve.Obtenir().Envoyer(paquet, PaquetDeReleve.NomDeFichier(maintenant), dossier,
                     issue => fini(EnvoiDuReleve.Libelle(issue)));
             }
@@ -1065,6 +1100,9 @@ namespace IdlePond.Jeu.UI
             // Ticket #32 : Mare refermée, ses améliorations reviendront au lieu actuel.
             if (tiroirPrecedent == Tiroir.Especes && actif != Tiroir.Especes) ameliorationsDuLieu?.Viser(null);
             var changeDeTiroir = tiroirPrecedent != actif;
+            // #136 : ouvrir, fermer ou passer d'un tiroir à l'autre se fait entendre, très bas.
+            var sonDuTiroir = Scene.Sons.EffetDuTiroir(tiroirPrecedent != Tiroir.Aucun, actif != Tiroir.Aucun, !changeDeTiroir);
+            if (sonDuTiroir != null) JouerLInterface(sonDuTiroir.Value);
             tiroirPrecedent = actif;
             // Quitter les réglages, même pour un autre tiroir, désarme ce qui attendait une
             // confirmation : un seul toucher au retour ne doit rien effacer.
@@ -1206,6 +1244,24 @@ namespace IdlePond.Jeu.UI
             }).StartingIn(50);
         }
         CarteDesProfondeurs carteDesProfondeurs;
+
+        /// #136 : joue un son d'interface, si la scène et son joueur de sons sont là.
+        void JouerLInterface(Scene.Effet effet) => SceneDessinee()?.JoueurDeSons?.Interface(effet, Time.realtimeSinceStartupAsDouble);
+
+        /// <summary>
+        /// #136 : un toucher sur un bouton marqué `inactif` (un achat hors de portée, une action
+        /// indisponible) joue le son « indisponible ». Le bouton lui-même ne change pas : son
+        /// prix et son bénéfice restent lisibles, comme avant.
+        /// </summary>
+        void SurToucherDUnBouton(PointerUpEvent evt)
+        {
+            for (var e = evt.target as VisualElement; e != null && e != racine; e = e.parent)
+            {
+                if (!e.ClassListContains("bouton")) continue;
+                if (e.ClassListContains("inactif")) JouerLInterface(Scene.Effet.Indisponible);
+                return;
+            }
+        }
 
         Scene.SceneDeLaMare SceneDessinee()
         {

@@ -53,7 +53,7 @@ namespace IdlePond.Jeu.UI
             carte.Add(titre);
             carte.Add(reste);
             carte.Add(rail);
-            carte.AddManipulator(new Clickable(() =>
+            carte.AddManipulator(new Clic(() =>
             {
                 if (especeAffichee != null) surFiche?.Invoke(especeAffichee);
             }));

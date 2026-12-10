@@ -132,6 +132,21 @@ def resumer(paquet):
     for numero, lignes in enumerate(decouper(paquet), start=1):
         sortie.append(f"Partie {numero}")
         sortie.extend(_resumer_une_partie(lignes))
+    perf = paquet.get("performances")
+    if perf:
+        # #52 : la mesure faite à la demande sur l'appareil.
+        ctx = perf.get("contexte") or {}
+        sortie.append("Performances mesurées"
+                      f" ({ctx.get('appareil', '?')}, {ctx.get('ecran', '?')}, économie d'énergie : {ctx.get('energie', '?')})")
+        sortie.append(f"  {perf.get('images', 0)} images en {_heures(perf.get('secondes', 0))},"
+                      f" {_nombre(perf.get('imagesParSeconde', 0))} i/s ;"
+                      f" médiane {perf.get('medianeMs', 0)} ms, 95 % {perf.get('centile95Ms', 0)} ms,"
+                      f" 99 % {perf.get('centile99Ms', 0)} ms, pire {perf.get('pireMs', 0)} ms ;"
+                      f" saccades {perf.get('saccades', 0)}")
+        if perf.get("memoireMaxOctets"):
+            mo = lambda o: _nombre(o / 1048576)
+            sortie.append(f"  mémoire {mo(perf.get('memoireDebutOctets', 0))} → {mo(perf.get('memoireFinOctets', 0))} Mo"
+                          f" (max {mo(perf['memoireMaxOctets'])})")
     anciennes = paquet.get("telemetrieAncienne") or []
     if anciennes:
         sortie.append("Ancienne télémétrie (une ligne par renaissance) :")

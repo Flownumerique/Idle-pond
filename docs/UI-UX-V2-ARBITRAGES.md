@@ -152,3 +152,26 @@ Après « Rentrer », la fiche de l'œuf montre un bilan refermable : Souffle r�
 La fiche Héros nomme désormais les marques réellement acquises : La Noue « Branchies de la Sève », Le Gour « Membranes du Courant », L'Aven « Lueur de l'Éclat », La Fosse « Écailles du Gel », La Faille « Cuirasse de la Braise ». La Saumure n'ajoute aucune marque corporelle (la pierre garde son rôle). Les identifiants internes (ceux des lieux) et la sauvegarde ne changent pas ; les libellés vivent dans `Textes.MARQUES_DU_HEROS`.
 
 Le portrait porte un point discret par marque acquise, à son ancrage (celui de la scène), et une liste équivalente en dessous (revue #51 : points + liste) ; toucher l'un ou l'autre ouvre la fiche de la marque : partie du corps, apparence, origine, magie, effet. Le noyau ne lit aucune marque : toutes disent « Sans effet sur la mare : une trace du voyage », jamais un bonus. Rien d'une marque non acquise n'est nommé ni dessiné. Deux notes distinguent ce qui n'est pas une marque : grandir (la forme du corps) et l'éveil (visible une fois commencé). Les améliorations corporelles du ticket #63 ne sont pas implémentées et n'ont aucune place dans la fiche. Le Codex est mis à jour à part.
+
+## Décisions de l'auteur du 2026-12-09 (questions de la roadmap)
+
+Texte complet : `QUESTIONS-AUTEUR-2026-12-09.md`.
+
+| Sujet | Décision |
+|---|---|
+| Historique des vies (#45) | Aucune donnée de sauvegarde nouvelle pour l'instant ; « non relevé » quand l'information manque. |
+| « D'où viennent tes chiffres » (#47) | Intitulés : **Mana par toucher**, **Mana par seconde**, **Contenance**, **Acquis de séjour**, **Coûts et réductions** (quand l'information existe). Conformes aux savoirs débloqués ; multiplicateurs et formules à la demande. |
+| Import / export par fichier | Oui, en P2, en plus du code ; format compatible avec les sauvegardes existantes ; validation de l'import, copie de secours et protection contre l'écrasement d'abord. |
+| Pictogrammes des réglages | Oui : une iconographie commune aux six catégories, dans le style des pictogrammes du jeu ; ils complètent les libellés. |
+| PC | Cible importante, au même titre que tablette et téléphone. Disposition dédiée **en trois colonnes** (mare centrale, panneau de gestion indépendant) ; navigation clavier, focus visible, fenêtres redimensionnées. Jamais une interface mobile agrandie. |
+| Sons d'interface | Oui, très discrets : ouverture / fermeture d'un panneau, sélection, achat normal, action indisponible, achat ou découverte importante. Jamais fatigants en rafale ; volumes et silence respectés. |
+| Largeurs de conception | **390 px CSS** (courant), **360 px** (compact), **320 px** (repli). Performances mesurées sur appareils réels ; fluidité et lisibilité avant lumières et effets. |
+| Builds natifs | WebGL prioritaire ; faisabilité Android / iOS quand boucle, sauvegarde, interface mobile et performances seront stables. Ni date ni frais avant. |
+| Textes provisoires | Structure du récit gardée ; textes repris par actes (I-III, IV, V-VI, VII-IX) ; l'agent propose des formulations, l'auteur valide les textes importants ; le développement n'attend pas chaque phrase. |
+
+## #65 : le rendement variable, à l'écran (2026-12-09)
+
+Appliqué : sous chaque bouton de départ, « De {0,95 B} à {1,25 B} au retour, au lieu de {B} en
+restant » (`Expeditions.Fourchette`, `Base`) — jamais le rendement tiré. Au retour, l'annonce et
+le bilan d'absence ajoutent « Le voyage a rendu N % de ce qu'elle aurait capté sur place. » ; un
+voyage parti avant le changement n'a pas de rendement et n'en affiche pas. À voir dans Unity.

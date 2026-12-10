@@ -37,6 +37,11 @@ namespace IdlePond.Jeu.Scene
         public const string GLACE = "glace";
         public const string OEUFS = "oeufs";
         public const string FEUILLE = "feuille";
+        /// Les égarés du refuge (#133, 2026-12-10) : des noms de TRAVAIL, jamais affichés
+        /// (`HabitantsDuRefuge`, `outils/da/egares.py`). PROVISOIRES.
+        public const string EGARE_LOBE = "egare-lobe";
+        public const string EGARE_FEUILLE = "egare-feuille";
+        public const string EGARE_BOSSU = "egare-bossu";
 
         /// Les dessins (`outils/da/faune.py`) : le cadre commun de chaque bête et son nombre
         /// d'images.
@@ -55,6 +60,9 @@ namespace IdlePond.Jeu.Scene
                 [OEUFS] = (new Cadre(7, 5), 1),
                 [FEUILLE] = (new Cadre(6, 4), 2),
                 [FLEUR] = (new Cadre(7, 9), 3),
+                [EGARE_LOBE] = (new Cadre(18, 9), 3),
+                [EGARE_FEUILLE] = (new Cadre(18, 7), 2),
+                [EGARE_BOSSU] = (new Cadre(17, 10), 3),
             };
 
         public const int LIBELLULES = 2;

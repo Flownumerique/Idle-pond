@@ -67,7 +67,7 @@ namespace IdlePond.Jeu.UI
             racine = Elements.Conteneur("carte historique-des-vies", "historique-des-vies");
             var tete = Elements.Conteneur("rangee entre lien explications-tete", "historique-tete");
             tete.Add(Elements.Texte("titre doux base", E.VIES_TITRE));
-            tete.AddManipulator(new Clickable(() =>
+            tete.AddManipulator(new Clic(() =>
             {
                 ouvert = !ouvert;
                 Elements.Montrer(corps, ouvert);
