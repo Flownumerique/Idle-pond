@@ -359,6 +359,15 @@ namespace IdlePond.Jeu.UI
                         return (null, ResumeDeLaPartie.De(lu.Etat, null, premiereFois: false));
                     },
                     ImporterUnFichier = ImporterLaPartieDUnFichier,
+                    // #52 : la mesure des performances, à la demande.
+                    BasculerLaMesure = () => MesureDePerformance.Basculer(cle => cle switch
+                    {
+                        "energie" => reglages.Courants.EconomieDEnergie ? "oui" : "non",
+                        "cadence" => Application.targetFrameRate.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        "creux" => partie.Etat.Cycle.PaliersOuverts.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        _ => null,
+                    }),
+                    MesureEnCours = () => MesureDePerformance.EnCours,
                     SauvegarderMaintenant = Boucle.SauvegarderMaintenant,
                 });
             // Une autre catégorie se lit depuis son début.
@@ -751,7 +760,8 @@ namespace IdlePond.Jeu.UI
                 var journal = Boucle.JournalCourant;
                 if (journal != null) JournalSurDisque.Ajouter(dossier, journal.Vider());
                 var maintenant = new HorlogeSysteme().MaintenantMs();
-                var paquet = PaquetDeReleve.Construire(dossier, maintenant, Application.platform.ToString(), $"{Screen.width}x{Screen.height}");
+                var paquet = PaquetDeReleve.Construire(dossier, maintenant, Application.platform.ToString(), $"{Screen.width}x{Screen.height}",
+                    MesureDePerformance.Courante?.EnJson());
                 EnvoiDuReleve.Obtenir().Envoyer(paquet, PaquetDeReleve.NomDeFichier(maintenant), dossier,
                     issue => fini(EnvoiDuReleve.Libelle(issue)));
             }

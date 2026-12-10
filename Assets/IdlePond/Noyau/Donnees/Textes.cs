@@ -1194,6 +1194,11 @@ namespace IdlePond.Noyau.Donnees
             public const string CODE_CONTIENT = "Ce code contient";
             public const string CODE_AVANT_DE_REMPLACER = "Ta partie actuelle sera remplacée. Pour pouvoir y revenir ailleurs, copie d’abord son code (Emporter ta partie, juste au-dessus).";
             public const string ANNULER = "Annuler";
+            /// #52 : la mesure des performances, à la demande.
+            public const string MESURER_LES_PERFORMANCES = "Mesurer les performances";
+            public const string MESURER_DETAIL = "Affiche la fluidité et la mémoire en haut de l’écran. Le relevé envoyé ensuite emporte la mesure.";
+            public const string LANCER_LA_MESURE = "Lancer la mesure";
+            public const string ARRETER_LA_MESURE = "Arrêter la mesure";
             public const string ENVOYER_LE_RELEVE = "Envoyer le relevé";
             public const string ENVOYER_DETAIL = "Pour mesurer la partie : envoie au PC ce que le jeu a noté.";
             public const string ENVOI_EN_COURS = "Envoi…";

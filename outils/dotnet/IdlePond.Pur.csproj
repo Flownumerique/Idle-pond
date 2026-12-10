@@ -35,6 +35,8 @@
     <Compile Remove="$(IdlePond)/Jeu/Bibliotheque.cs" />
     <Compile Remove="$(IdlePond)/Jeu/Boucle.cs" />
     <Compile Remove="$(IdlePond)/Jeu/EnvoiDuReleve.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/FichierDePartie.cs" />
+    <Compile Remove="$(IdlePond)/Jeu/MesureDePerformance.cs" />
     <Compile Remove="$(IdlePond)/Jeu/IdentiteDuBuild.cs" />
     <Compile Remove="$(IdlePond)/Jeu/IsExternalInit.cs" />
     <Compile Remove="$(IdlePond)/Jeu/ServicesDePartie.cs" />

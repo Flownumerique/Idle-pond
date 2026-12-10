@@ -84,6 +84,9 @@ namespace IdlePond.Jeu.UI
             /// #137 : comme `Examiner` et `Importer`, pour le texte d'un fichier.
             public Func<string, (string Refus, ResumeDeLaPartie Resume)> ExaminerUnFichier;
             public Func<string, string> ImporterUnFichier;
+            /// #52 : lance ou arrête la mesure des performances ; rend vrai si elle tourne.
+            public Func<bool> BasculerLaMesure;
+            public Func<bool> MesureEnCours;
         }
 
         /// Le temps où « Copié. » remplace le libellé du bouton.
@@ -322,7 +325,28 @@ namespace IdlePond.Jeu.UI
                 commit.AddToClassList("code-champ");
                 aPropos.Add(commit);
             }
+            if (transfert?.BasculerLaMesure != null) ConstruireLaMesure(page, transfert);
             if (transfert?.EnvoyerLeReleve != null) ConstruireLEnvoi(page, transfert.EnvoyerLeReleve);
+        }
+
+        /// <summary>
+        /// #52 : mesurer les performances sur cet appareil. La mesure affiche une ligne en haut
+        /// de l'écran ; le relevé envoyé ensuite l'emporte. Rien n'est gardé dans la partie.
+        /// </summary>
+        void ConstruireLaMesure(VisualElement page, Transfert transfert)
+        {
+            var ligne = Ligne(page, E.MESURER_LES_PERFORMANCES, E.MESURER_DETAIL);
+            var bouton = Elements.Conteneur("bouton bouton-sobre reglages-action", "mesurer-les-performances");
+            var libelle = Elements.Texte("base titre", "");
+            bouton.Add(libelle);
+            void Poser() => Elements.Poser(libelle, transfert.MesureEnCours?.Invoke() == true ? E.ARRETER_LA_MESURE : E.LANCER_LA_MESURE);
+            bouton.AddManipulator(new Clic(() =>
+            {
+                transfert.BasculerLaMesure();
+                Poser();
+            }));
+            Poser();
+            ligne.Add(bouton);
         }
 
         /// <summary>

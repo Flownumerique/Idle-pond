@@ -63,6 +63,18 @@ class LireReleveTests(unittest.TestCase):
         self.assertEqual(len(lignes), 4)
         self.assertTrue(lignes[0].startswith("t,"))
 
+    def test_le_resume_dit_les_performances_mesurees(self):
+        paquet = {"version": 1, "journal": [], "telemetrieAncienne": [], "partie": None,
+                  "performances": {"images": 600, "secondes": 20, "imagesParSeconde": 30, "medianeMs": 33,
+                                   "centile95Ms": 40, "centile99Ms": 60, "pireMs": 120, "saccades": 2,
+                                   "memoireDebutOctets": 104857600, "memoireFinOctets": 115343360,
+                                   "memoireMaxOctets": 125829120,
+                                   "contexte": {"appareil": "Pixel", "ecran": "1080x2400", "energie": "oui"}}}
+        resume = lire_releve.resumer(paquet)
+        self.assertIn("Performances mesurées (Pixel, 1080x2400", resume)
+        self.assertIn("95 % 40 ms", resume)
+        self.assertIn("max 120", resume)
+
     def test_un_paquet_vide_se_resume_sans_erreur(self):
         resume = lire_releve.resumer({"version": 1, "journal": [], "telemetrieAncienne": [], "partie": None})
         self.assertIn("0 session", resume)
