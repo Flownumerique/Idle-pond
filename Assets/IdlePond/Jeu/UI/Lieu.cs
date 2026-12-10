@@ -70,11 +70,11 @@ namespace IdlePond.Jeu.UI
             var atteinte = Pierre.Atteinte(etat);
             Elements.Montrer(racine, atteinte);
             if (!atteinte) return;
-            var contenance = Economie.Contenance(etat);
             Elements.Poser(bouton.Cout, E.DEDIER_QUAND_PLEINE);
             // Ticket #56 : comme les autres achats, la pierre dit ce qui manque et l'attente
-            // estimée avant que la mare soit pleine — son prix, c'est la contenance.
-            bouton.Expliquer(Disponibilites.EnMana(etat, contenance));
+            // estimée — sur sa vraie condition (`Pierre.PeutDedier`, la contenance du moment),
+            // jamais une estimation qui ne mènerait pas à l'offrande (2026-12-10).
+            bouton.Expliquer(Disponibilites.PourDedier(etat));
             var offrandes = etat.Permanent.Offrandes;
             Elements.Montrer(compte, offrandes > 0);
             Elements.Poser(compte, Format.Offrandes(offrandes));

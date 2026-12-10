@@ -106,5 +106,28 @@ namespace IdlePond.Tests
             Assert.That(d.Payable, Is.False);
             Assert.That(Format.RaisonDeBlocage(d), Is.Not.Null.And.Not.Empty);
         }
-    }
+    
+        static EtatJeu ALaPierre(double mana)
+        {
+            var e = Productif(mana, 1e6);
+            return e with { Cycle = e.Cycle with { PaliersOuverts = Constantes.NOMBRE_DE_PALIERS } };
+        }
+
+        [Test, Description("#56, 2026-12-10 : dédier suit la vraie condition de la pierre")]
+        public void Dedier_suit_la_condition_de_la_pierre()
+        {
+            var pleine = ALaPierre(0);
+            pleine = pleine with { Cycle = pleine.Cycle with { ManaCourant = Economie.Contenance(pleine) } };
+            Assert.That(Disponibilites.PourDedier(pleine).Payable, Is.EqualTo(Pierre.PeutDedier(pleine)));
+
+            var vide = ALaPierre(0);
+            var d = Disponibilites.PourDedier(vide);
+            Assert.That(d.Payable, Is.False);
+            if (d.AttenteSecondes is double t)
+                Assert.That(Pierre.PeutDedier(Reducteur.Tick(vide, t * 1.01 + 1)), Is.True, "l'attente mène vraiment à l'offrande");
+
+            var loin = Productif(0, 1e6);
+            Assert.That(Disponibilites.PourDedier(loin).AttenteSecondes, Is.Null, "pierre non atteinte : pas d'estimation");
+        }
+}
 }

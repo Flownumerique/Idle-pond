@@ -60,6 +60,29 @@ namespace IdlePond.Jeu.UI
             return new Disponibilite(CauseDeBlocage.ManqueDeMana, prix, manque, part, AttenteEnMana(etat, prix));
         }
 
+        /// <summary>
+        /// Dédier à la pierre (#56, précision de l'auteur du 2026-12-10) : la vraie condition est
+        /// `Pierre.PeutDedier` — la mare pleine à la contenance DU MOMENT, qui peut encore monter
+        /// avec l'acquis de séjour. L'attente est donc cherchée sur cette condition même, rejouée
+        /// par le réducteur, et non sur la contenance d'aujourd'hui. Hors de portée (pierre non
+        /// atteinte), ou si rien n'y mène dans l'horizon : pas d'estimation.
+        /// </summary>
+        public static Disponibilite PourDedier(EtatJeu etat)
+        {
+            var contenance = Economie.Contenance(etat);
+            if (!Pierre.Atteinte(etat)) return SousCondition(contenance, null);
+            var mana = etat.Cycle.ManaCourant;
+            var part = Progression.Part(mana, contenance);
+            if (Pierre.PeutDedier(etat)) return new Disponibilite(CauseDeBlocage.Aucune, contenance, Decimal.Zero, 1);
+            var manque = contenance.Sub(mana);
+            if (!Economie.ProductionTotaleParSeconde(etat).Gt(0))
+                return new Disponibilite(CauseDeBlocage.ProductionNulle, contenance, manque, part);
+            var attente = Attente(etat, Pierre.PeutDedier, contenance);
+            return attente == null
+                ? new Disponibilite(CauseDeBlocage.Contenance, contenance, manque, part)
+                : new Disponibilite(CauseDeBlocage.ManqueDeMana, contenance, manque, part, attente);
+        }
+
         /// Un achat en Souffle : il ne s'attend pas, il se gagne en rentrant dans l'œuf.
         public static Disponibilite EnSouffle(EtatJeu etat, Decimal prix)
         {
@@ -94,9 +117,18 @@ namespace IdlePond.Jeu.UI
         public static double? AttenteEnMana(EtatJeu etat, Decimal prix)
         {
             if (etat.Cycle.ManaCourant.Gte(prix)) return 0;
+            return Attente(etat, e => e.Cycle.ManaCourant.Gte(prix), prix);
+        }
+
+        /// Le temps avant que `condition` tienne en laissant faire la partie (le réducteur sur une
+        /// copie) ; `cible` donne la première estimation à débit constant. Null au-delà de l'horizon.
+        static double? Attente(EtatJeu etat, Func<EtatJeu, bool> condition, Decimal cible)
+        {
+            if (condition(etat)) return 0;
             var production = Economie.ProductionTotaleParSeconde(etat);
             if (!production.Gt(0)) return null;
-            bool Atteint(double t) => Reducteur.Tick(etat, t).Cycle.ManaCourant.Gte(prix);
+            bool Atteint(double t) => condition(Reducteur.Tick(etat, t));
+            var prix = cible;
 
             var direct = prix.Sub(etat.Cycle.ManaCourant).Div(production).ToNumber();
             if (double.IsNaN(direct) || direct > HORIZON_S) return null;
