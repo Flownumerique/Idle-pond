@@ -132,7 +132,7 @@ namespace IdlePond.Jeu.Scene
                     Decoupes.Paver(racine, "Fond du bras", vase, G, gaucheDeLaNoue, NoueElargie.JOINT_DU_PILIER,
                         NoueElargie.FondDuBras(bandesDeLaNoue), (int)vase.rect.height, OrdreDeRendu.LIT);
             }
-            PoserLeRelief(noue, bandesDeLaNoue, vue.RefugeRealise);
+            PoserLeRelief(noue, bandesDeLaNoue, vue.RefugeRealise, HabitantsDuRefuge.Arche(vue.Egares));
             // La lèvre de la vasque de chaque lieu qui s'ouvre par une cassure (2026-11-25),
             // qu'il soit déjà ouvert ou encore dans la roche qu'on voit venir.
             foreach (var index in vue.Paliers.Select(p => (p.Index, p.Assise)).Concat(vue.Roches.Select(r => (r.Index, r.Assise))))
@@ -194,18 +194,20 @@ namespace IdlePond.Jeu.Scene
 
         /// Le relief peint de la Noue (#30), ses trois couches l'une sur l'autre : la cavité
         /// creusée (le relief naturel), ce que les rangs de la vie ajoutent, les abords du refuge
-        /// réalisé (permanents). Repeint seulement quand ce qui le dessine change.
-        void PoserLeRelief(VueDeLaNoue noue, int bandesDeLaNoue, bool refugeRealise)
+        /// réalisé (permanents), et l'arche de la cavité dans son état (#74). Repeint seulement
+        /// quand ce qui le dessine change.
+        void PoserLeRelief(VueDeLaNoue noue, int bandesDeLaNoue, bool refugeRealise, EtatDeLArche arche)
         {
             var clef = noue.Vase + ":" + noue.Herbier + ":" + noue.Racines + ":" + noue.EauCalme + ":" + bandesDeLaNoue
-                       + (refugeRealise ? ":r" : "");
+                       + (refugeRealise ? ":r" : "") + ":a" + (int)arche;
             if (clef != clefDuRelief)
             {
                 Decoupes.Liberer(relief.Texture, relief.Sprite);
                 relief = Decoupes.Peindre("Relief de la Noue",
                     NoueElargie.Cavite(bandesDeLaNoue)
                         .Concat(NoueElargie.Relief(noue, bandesDeLaNoue))
-                        .Concat(NoueElargie.Abords(bandesDeLaNoue, refugeRealise)));
+                        .Concat(NoueElargie.Abords(bandesDeLaNoue, refugeRealise))
+                        .Concat(NoueElargie.Arche(bandesDeLaNoue, arche)));
                 clefDuRelief = clef;
             }
             if (relief.Sprite != null) Briques.Poser(racine, "Relief de la Noue", relief.Sprite, relief.X, relief.Y, OrdreDeRendu.RELIEF);

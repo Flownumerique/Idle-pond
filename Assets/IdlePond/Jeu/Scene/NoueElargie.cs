@@ -470,6 +470,112 @@ namespace IdlePond.Jeu.Scene
             return pixels;
         }
 
+        /* ─── L'arche du refuge (spec du refuge §6.1, #74) ────────────────────────── */
+
+        /// <summary>
+        /// L'arche de racines qui encadre la bouche de la cavité. Même silhouette dans ses deux
+        /// états, la différence se lit sur une image fixe (spec §6.1) :
+        /// <list type="bullet">
+        /// <item>cachée : rien — aucun indice avant la découverte (#71) ;</item>
+        /// <item>affaissée (découverte) : la moitié côté courant a cédé — la racine est fendue,
+        /// son bout retombe dans l'eau, l'ouverture s'est tassée ;</item>
+        /// <item>tenue (réalisée) : l'arc entier, doublé d'une seconde racine entrelacée, lié
+        /// aux pieds et au sommet.</item>
+        /// </list>
+        /// Les égarés y font leurs gestes (`HabitantsDuRefuge`) ; la toucher ouvre la proposition.
+        /// </summary>
+        public static IReadOnlyList<PixelColore> Arche(int bandesOuvertes, EtatDeLArche etat)
+        {
+            var pixels = new List<PixelColore>();
+            var c = RegistreDArt.CAVITE_DU_REFUGE;
+            if (etat == EtatDeLArche.Cachee || bandesOuvertes <= c.Bande) return pixels;
+            var d = RegistreDArt.DecorDe(LIEU);
+            var racine = d.Racines[0];
+            var clair = d.Roche[2];
+            var sombre = d.Roche[3];
+            var a = Arc();
+            for (var i = 0; i < a.Count; i++)
+            {
+                var (x, y) = a[i];
+                var t = i / (double)(a.Count - 1);
+                // Affaissée : de la tête au tiers côté courant, l'arc a cédé.
+                if (etat == EtatDeLArche.Affaissee && t < FENTE) continue;
+                // Une racine de deux pixels d'épaisseur ; le dessus prend la lumière par endroits,
+                // le dessous reste dans l'ombre.
+                pixels.Add(new PixelColore(x, y, racine));
+                pixels.Add(new PixelColore(x + 1, y, racine));
+                pixels.Add(new PixelColore(x, y - 1, racine));
+                pixels.Add(new PixelColore(x + 1, y - 1, sombre));
+                pixels.Add(new PixelColore(x, y + 1, i % 4 == 0 ? clair : racine));
+                if (etat == EtatDeLArche.Tenue)
+                {
+                    // La seconde racine, entrelacée : elle passe d'un côté puis de l'autre.
+                    var dy = (int)Math.Round(2 * Math.Sin(t * Math.PI * 7));
+                    pixels.Add(new PixelColore(x, y + dy - 2, dy > 0 ? sombre : clair));
+                }
+            }
+            var (pied, _) = a[0];
+            var (sommetX, sommetY) = a[a.Count / 2];
+            var (autrePied, basY) = a[a.Count - 1];
+            if (etat == EtatDeLArche.Affaissee)
+            {
+                // La racine fendue : l'éclat reste accroché à la cassure, le bout pend et retombe
+                // dans le courant, au-dessus de la vase tassée de l'entrée.
+                var (fx, fy) = a[(int)Math.Ceiling(FENTE * (a.Count - 1))];
+                pixels.Add(new PixelColore(fx - 1, fy + 1, clair));
+                pixels.Add(new PixelColore(fx - 2, fy + 2, clair));
+                for (var i = 0; i < 16; i++)
+                {
+                    var x = fx - 3 - i / 3 - (i > 10 ? 1 : 0);
+                    var y = fy - 1 - i;
+                    pixels.Add(new PixelColore(x, y, i % 5 == 4 ? sombre : racine));
+                    pixels.Add(new PixelColore(x + 1, y, i < 9 ? racine : sombre));
+                }
+                // Le morceau tombé, couché au pied.
+                for (var x = pied - 6; x <= pied + 2; x++)
+                {
+                    pixels.Add(new PixelColore(x, basY - 1, racine));
+                    pixels.Add(new PixelColore(x, basY - 2, x % 3 == 0 ? clair : sombre));
+                }
+            }
+            else
+            {
+                // Les liens : trois nœuds clairs, aux deux pieds et au sommet.
+                foreach (var (x, y) in new[] { (pied, basY + 3), (sommetX, sommetY), (autrePied, basY + 3) })
+                    for (var dx = -1; dx <= 1; dx++)
+                    {
+                        pixels.Add(new PixelColore(x + dx, y, clair));
+                        pixels.Add(new PixelColore(x + dx, y - 1, sombre));
+                    }
+            }
+            return pixels;
+        }
+
+        /// Là où l'arc affaissé a cédé, en part de sa longueur depuis le pied côté courant.
+        const double FENTE = 0.32;
+
+        /// L'arc, du pied côté courant (sur la face de la paroi, au seuil de la bouche) au pied au
+        /// fond de l'ouverture, en passant sous le linteau.
+        static List<(int X, int Y)> Arc()
+        {
+            var c = RegistreDArt.CAVITE_DU_REFUGE;
+            var centreY = -(c.Bande + 1) * Gabarits.HAUTEUR_DE_BANDE + c.Hauteur;
+            var bas = centreY - c.DemiHauteur * 2 / 3;
+            var haut = centreY + c.DemiHauteur - 1;
+            var gauche = Puits.BordDroit(bas) - 2;
+            var droite = c.X - 4;
+            var milieu = (gauche + droite) / 2.0;
+            var rx = (droite - gauche) / 2.0;
+            var points = new List<(int, int)>();
+            for (var k = 0; k <= 48; k++)
+            {
+                var angle = Math.PI * (1 - k / 48.0);
+                var p = ((int)Math.Round(milieu + rx * Math.Cos(angle)), (int)Math.Round(bas + (haut - bas) * Math.Sin(angle)));
+                if (points.Count == 0 || points[points.Count - 1] != p) points.Add(p);
+            }
+            return points;
+        }
+
         static uint Hacher(int a, uint sel)
         {
             var h = (uint)(a * 7919) + sel * 104729u;

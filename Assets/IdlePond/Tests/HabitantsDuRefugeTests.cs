@@ -82,5 +82,33 @@ namespace IdlePond.Tests
             var lobe = HabitantsDuRefuge.Lobe(4, true, false);
             Assert.That(lobe.X, Is.GreaterThan(Puits.BordDroit(lobe.Y)));
         }
+    
+        [Test, Description("#74 : l'arche suit le refuge — rien avant la découverte, affaissée puis tenue, même silhouette")]
+        public void L_arche_a_deux_etats()
+        {
+            Assert.That(HabitantsDuRefuge.Arche(PresenceDesEgares.Aucun), Is.EqualTo(EtatDeLArche.Cachee));
+            Assert.That(HabitantsDuRefuge.Arche(PresenceDesEgares.Lobe), Is.EqualTo(EtatDeLArche.Affaissee));
+            Assert.That(HabitantsDuRefuge.Arche(PresenceDesEgares.LobeEtFeuille), Is.EqualTo(EtatDeLArche.Affaissee));
+            Assert.That(HabitantsDuRefuge.Arche(PresenceDesEgares.Tous), Is.EqualTo(EtatDeLArche.Tenue));
+            var bande = RegistreDArt.CAVITE_DU_REFUGE.Bande;
+            Assert.That(NoueElargie.Arche(9, EtatDeLArche.Cachee), Is.Empty, "aucun indice avant la découverte");
+            Assert.That(NoueElargie.Arche(bande, EtatDeLArche.Tenue), Is.Empty, "pas avant que le creux soit ouvert");
+            var affaissee = NoueElargie.Arche(bande + 1, EtatDeLArche.Affaissee);
+            var tenue = NoueElargie.Arche(bande + 1, EtatDeLArche.Tenue);
+            Assert.That(affaissee, Is.Not.Empty);
+            Assert.That(tenue, Is.Not.Empty);
+            Assert.That(affaissee.Select(p => (p.X, p.Y)).ToHashSet().SetEquals(tenue.Select(p => (p.X, p.Y))), Is.False,
+                "les deux états se distinguent sur une image fixe");
+            var palette = RegistreDArt.PaletteDuDecor(NoueElargie.LIEU);
+            foreach (var p in affaissee.Concat(tenue))
+            {
+                Assert.That(palette, Does.Contain(p.Couleur), "les couleurs du décor de la Noue");
+                Assert.That(p.Y, Is.LessThanOrEqualTo(-bande * Gabarits.HAUTEUR_DE_BANDE).And.GreaterThan(-(bande + 1) * Gabarits.HAUTEUR_DE_BANDE),
+                    "dans la bande de la cavité");
+            }
+            // Le côté du fond de l'arche (au-delà de la cassure) est le même dans les deux états.
+            var fond = tenue.Where(p => p.X > RegistreDArt.CAVITE_DU_REFUGE.X - 8).Select(p => (p.X, p.Y)).ToHashSet();
+            Assert.That(affaissee.Count(p => fond.Contains((p.X, p.Y))), Is.GreaterThan(fond.Count / 2), "même silhouette");
+        }
     }
 }

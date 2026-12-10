@@ -8,6 +8,10 @@ namespace IdlePond.Jeu.Scene
     /// Qui habite la cavité sous les racines, d'après l'état réel du refuge (#133).
     public enum PresenceDesEgares { Aucun, Lobe, LobeEtFeuille, Tous }
 
+    /// L'arche de la cavité (#74, spec du refuge §6.1) : sans indice avant la découverte,
+    /// affaissée une fois découverte, tenue une fois l'aménagement réalisé.
+    public enum EtatDeLArche { Cachee, Affaissee, Tenue }
+
     /// <summary>
     /// IdlePond — les égarés du refuge (#133 ; Codex v1.8 §4, décision de l'auteur du
     /// 2026-12-10). Trois habitants d'ambiance, sous des noms de travail jamais affichés : ils ne
@@ -40,6 +44,13 @@ namespace IdlePond.Jeu.Scene
             var plusBas = etat.Cycle.PaliersOuverts > refuge.Creux + CREUX_SOUS_LE_REFUGE_POUR_LA_FEUILLE;
             return vieSuivante || plusBas ? PresenceDesEgares.LobeEtFeuille : PresenceDesEgares.Lobe;
         }
+
+        /// L'arche suit le refuge comme ses habitants : rien avant la découverte, affaissée tant
+        /// qu'il n'est pas réalisé, tenue ensuite.
+        public static EtatDeLArche Arche(PresenceDesEgares presence) =>
+            presence == PresenceDesEgares.Aucun ? EtatDeLArche.Cachee
+            : presence == PresenceDesEgares.Tous ? EtatDeLArche.Tenue
+            : EtatDeLArche.Affaissee;
 
         /// Le bas de la bande de la cavité, et son centre (le repère de `NoueElargie.Cavite`).
         static int CentreY => -(RegistreDArt.CAVITE_DU_REFUGE.Bande + 1) * Gabarits.HAUTEUR_DE_BANDE + RegistreDArt.CAVITE_DU_REFUGE.Hauteur;
