@@ -10,9 +10,9 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | État | Tickets |
 |---|---|
 | à concevoir | 32 |
-| prêt à développer | 2 |
+| prêt à développer | 1 |
 | en développement | 17 |
-| en attente d'art | 4 |
+| en attente d'art | 5 |
 | en attente de recette | 19 |
 
 Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52, #59, #131, #134,
@@ -86,7 +86,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 
 | # | Ticket | Priorité | État | Reste |
 |---|---|---|---|---|
-| #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | prêt à développer | Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
+| #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | en attente d'art | 2026-12-10 (nuit) : prototypes visuels des quatre associations (`outils/da/planche_corps.py`, `docs/da/travail/2026-12-10-corps/`), à valider à l'œil avant toute intégration. Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
 | #65 | Étudier le rendement variable des expéditions (95–125 %) | P1 | en attente de recette | Implémenté et vérifié sous .NET (11 tests, parité, rythme inchangé : Finding 16). Reste : voir l.aperçu et le retour dans Unity. |
 
 ## Phase 5 — Contenu et DA
