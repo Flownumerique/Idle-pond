@@ -259,37 +259,37 @@ namespace IdlePond.Noyau.Donnees
             new Dictionary<string, (string, string)>
             {
                 ["chapitre-la-premiere-heure"] = ("La première heure",
-                    "Des œufs ordinaires, d’une espèce ordinaire. Rien ne devait en sortir de particulier. " +
-                    "Un alevin en est sorti quand même, et il a pris ce que les autres œufs n’avaient pas gardé. " +
-                    "Il est vivant parce que d’autres ne le sont pas. Il le sait, c’est tout."),
+                    "Des œufs ordinaires, d’une espèce ordinaire. Rien ne devait en sortir de particulier. Tu en es " +
+                    "sorti quand même, et tu as pris ce que les autres œufs n’avaient pas gardé. Tu es vivant parce " +
+                    "que d’autres ne le sont pas. Tu le sais, c’est tout."),
                 ["chapitre-ceux-qu-on-chasse"] = ("Ceux qu’on chasse",
-                    "Les poissons ordinaires errent sans but, portés par l’instinct, et cela leur suffit. " +
-                    "Ceux qui ont acquis quelque chose de plus, le banc les chasse et les laisse seuls. " +
-                    "Il l’a vu dès le premier jour. Ceux-là viennent, quand il les appelle."),
+                    "Les poissons ordinaires errent sans but, portés par l’instinct, et cela leur suffit. Ceux qui " +
+                    "ont acquis quelque chose de plus, le banc les chasse et les laisse seuls. Tu l’as vu dès le " +
+                    "premier jour. Ceux-là viennent, quand tu les appelles."),
                 ["chapitre-la-pente"] = ("La pente",
                     "Quelque chose pèse, en bas. Pas une voix : une pente. " +
                     "Une direction, du côté où l’eau est plus lourde."),
                 ["chapitre-elargir"] = ("Élargir",
-                    "Il n’y a qu’une façon de descendre : élargir. Ouvrir la roche, faire de la place, " +
-                    "et convaincre le vivant d’y venir. Plus il creuse, plus il peut peupler ; " +
-                    "plus il peuple, plus il peut creuser. Rien ne se détruit."),
+                    "Il n’y a qu’une façon de descendre : élargir. Ouvrir la roche, faire de la place, et convaincre " +
+                    "le vivant d’y venir. Plus tu creuses, plus tu peux peupler ; plus tu peuples, plus tu peux " +
+                    "creuser. Rien ne se détruit."),
                 ["chapitre-l-eau-s-alourdit"] = ("L’eau s’alourdit",
                     "L’eau s’alourdit à chaque heure, et ce qui y vit change. Un poisson avec une nageoire de trop, " +
-                    "puis des choses moins drôles. Il fabrique un monde, et il ne le tient pas."),
+                    "puis des choses moins drôles. Tu fabriques un monde, et tu ne le tiens pas."),
                 ["chapitre-une-intention"] = ("Une intention",
                     "Un banc qui se détourne juste au bon endroit. Une paroi plus tendre qu’elle ne devrait. " +
                     "Une lumière dans une direction. Rien qui se prouve."),
                 ["chapitre-rentrer"] = ("Rentrer",
-                    "Il contenait plus qu’il ne pouvait porter. Il est rentré dans son œuf, et il a rendu à l’eau " +
-                    "tout ce qu’il avait pris. Rien de neuf n’est né : c’est le même qui est ressorti, " +
-                    "plus grand, et marqué une fois de plus. Pendant qu’il était scellé, quelque chose s’est déposé."),
+                    "Tu contenais plus que tu ne pouvais porter. Tu es rentré dans ton œuf, et tu as rendu à l’eau " +
+                    "tout ce que tu avais pris. Rien de neuf n’est né : c’est toi qui es ressorti, plus grand, et " +
+                    "marqué une fois de plus. Pendant que tu étais scellé, quelque chose s’est déposé."),
                 ["chapitre-la-roche-oublie"] = ("La roche oublie",
-                    "Les parois se sont refermées, les galeries effondrées. Son peuple ne se souvient pas, " +
-                    "ou pas de la même façon : il faudra reconvaincre. Le monde se souvient de la densité. " +
-                    "La roche ne se souvient pas des galeries."),
+                    "Les parois se sont refermées, les galeries effondrées. Ton peuple ne se souvient pas, ou pas de " +
+                    "la même façon : il faudra reconvaincre. Le monde se souvient de la densité. La roche ne se " +
+                    "souvient pas des galeries."),
                 ["chapitre-des-signes"] = ("Des signes",
-                    "La pente est plus nette, maintenant. Ce ne sont plus des coïncidences : " +
-                    "ce sont des signes, et il apprend à les lire."),
+                    "La pente est plus nette, maintenant. Ce ne sont plus des coïncidences : ce sont des signes, et " +
+                    "tu apprends à les lire."),
 
                 // Actes IV à IX (2026-12-02) : PROVISOIRES, d'après le Codex §4. Avant l'acte VII, la
                 // pierre n'est pas nommée ; avant l'acte VIII, ni la marraine ni l'extérieur.
