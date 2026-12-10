@@ -1,6 +1,10 @@
 # Le corps de l'alevin, phase A — prototypes (#63) — 2026-12-10
 
-> **Statut : PROTOTYPES À VALIDER À L'ŒIL** (décision Q12 : les quatre associations sont la base
+> **Réponses de l'auteur (2026-12-10)** : teinte du ventre au rang 10 **discrète, validée** ;
+> pendeloques **lisibles, validées** ; paliers de croissance 48 / 96 / 160 / 220 **validés pour le
+> moment** (ajustables après la vraie partie). L'onde du toucher n'a pas fait l'objet d'une remarque.
+>
+> **Statut d'origine : PROTOTYPES À VALIDER À L'ŒIL** (décision Q12 : les quatre associations sont la base
 > de travail). Rien n'est écrit dans `Assets` ; aucune règle, aucun seuil économique, aucune
 > donnée de sauvegarde. Les seuils de la planche servent au dessin seulement.
 > Régénérer : `python3 -I outils/da/planche_corps.py`.
