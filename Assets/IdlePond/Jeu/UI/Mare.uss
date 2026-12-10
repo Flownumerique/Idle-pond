@@ -2197,6 +2197,14 @@
     margin-bottom: 4px;
 }
 
+/* #131 : le texte long d'une tribu, ouvert à son seuil de 25 — un paragraphe à part. */
+.histoire-de-tribu {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top-width: 1px;
+    border-top-color: rgba(255, 255, 255, 0.12);
+}
+
 .carte-de-tribu.apercue {
     opacity: 0.8;
 }

@@ -142,8 +142,8 @@ namespace IdlePond.Noyau.Donnees
                 "Quand une tribu est convaincue, une ombre laisse son mirage.",
                 "On les voit passer, jamais arriver. Leur voile dit ce qui vient d’avoir lieu."),
 
-            // L'Aven (2026-12-01) : PROVISOIRES, proposés à l'auteur (Codex §2, « Les quatre tribus
-            // de l'Aven »). Une tribu brille en éclair, jamais en continu.
+            // L'Aven (2026-12-01) : noms validés par l'auteur le 2026-12-10 (#131 ; Codex §2, « Les
+            // quatre tribus de l'Aven »). Une tribu brille en éclair, jamais en continu.
             ["neonelle"] = new("la Constellation des néonelles", "l’Étoile-mère",
                 "À chaque seuil, elles s’assemblent en une figure de lumière, puis se défont.",
                 "Mille éclats qui n’en font qu’un. Elles écrivent avec leur lumière, et ce qu’elles écrivent s’efface."),
@@ -370,6 +370,27 @@ namespace IdlePond.Noyau.Donnees
 
         public static string ArriveeDans(string lieu) =>
             lieu != null && ARRIVEE_DANS_LE_LIEU.TryGetValue(lieu, out var texte) ? texte : ARRIVEE_AILLEURS;
+
+        /// <summary>
+        /// Les textes longs du Carnet (#131, décision de l'auteur du 2026-12-10) : ils suggèrent
+        /// une histoire sans expliquer la nature du monde. Ceux de l'Aven sont de l'auteur. La
+        /// bibliothèque les ouvre quand la tribu atteint son seuil de 25 (`Bibliotheque`). Les
+        /// autres lieux attendent la validation de leurs textes.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, string> TEXTES_LONGS_DES_TRIBUS = new Dictionary<string, string>
+        {
+            ["neonelle"] = "Leurs figures semblent retenir quelque chose de ce qui a eu lieu. Puis les étoiles s’éteignent, " +
+                           "une à une, et l’eau retrouve son silence.",
+            ["archer"] = "Leurs traits de lumière ne blessent personne. Ils signalent les présences nouvelles et accompagnent " +
+                         "ceux qui traversent le récif. Dans l’Aven, être remarqué semble déjà être une protection.",
+            ["hachette"] = "Le Miroir ancien ne regarde plus seulement la lumière d’en haut. Parfois, il s’immobilise et " +
+                           "tourne son flanc vers les profondeurs. Nul ne sait ce qu’il y distingue.",
+            ["torpillon"] = "Une ancienne cicatrice traverse le flanc du Grand Foudroyé. À chaque décharge, elle retrouve son " +
+                            "éclat. Nul ne sait s’il porte la foudre ou si c’est elle qui le porte.",
+        };
+
+        public static string HistoireDeLaTribu(string espece) =>
+            espece != null && TEXTES_LONGS_DES_TRIBUS.TryGetValue(espece, out var texte) ? texte : null;
 
         public static TexteDeTribu DeLaTribu(string espece) =>
             TEXTES_DES_TRIBUS.TryGetValue(espece, out var texte) ? texte : null;
@@ -1575,6 +1596,8 @@ namespace IdlePond.Noyau.Donnees
                 yield return ($"tribu {tribu.Key}.moeurs", tribu.Value.Moeurs);
                 yield return ($"tribu {tribu.Key}.citation", tribu.Value.Citation);
             }
+            foreach (var histoire in TEXTES_LONGS_DES_TRIBUS)
+                yield return ($"tribu {histoire.Key}.histoire", histoire.Value);
 
             foreach (var succes in RegistreDesSucces.Tous)
             {

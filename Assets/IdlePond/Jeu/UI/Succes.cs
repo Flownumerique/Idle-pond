@@ -532,6 +532,8 @@ namespace IdlePond.Jeu.UI
                 infos.Add(Elements.Texte("souffle-doux xs", Format.Capitale(texte.Representant)));
                 infos.Add(Elements.Texte("doux xs", texte.Moeurs));
                 infos.Add(Elements.Texte("tu xs italique", "« " + texte.Citation + " »"));
+                // Son texte long (#131), ouvert à son seuil de 25 : une récompense du Carnet.
+                if (entree.Histoire != null) infos.Add(Elements.Texte("doux xs histoire-de-tribu", entree.Histoire));
             }
             else
             {
