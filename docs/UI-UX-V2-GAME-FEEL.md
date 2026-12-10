@@ -58,10 +58,12 @@ Un événement qui a déjà son son de jeu ne joue pas en plus un son d'interfac
 
 ## 4. Ce qui reste (à arbitrer ou à dessiner)
 
-1. **Le héros qui grandit, un nœud appris** sont des retours *Seuil* sans vibration. Faut-il
-  une vibration de 25 ms comme le seuil d'espèce ? Proposition : oui pour le héros qui
-  grandit (rare, corporel), non pour un nœud appris (acheté au menu). *Décision de
-  game feel, réversible ; à valider à l'oreille et en main.*
+1. ~~**Le héros qui grandit, un nœud appris** sont des retours *Seuil* sans vibration.~~
+  **Tranché le 2026-12-10, appliqué** (`Vibrations.cs`) : le héros qui grandit vibre **25 ms** ;
+  un **nouveau stade** de son corps (niveaux 4, 16, 256), transformation physique, **40 ms** ;
+  percée 60 ms et renaissance 90 ms restent distinctes ; un achat ordinaire et un nœud appris ne
+  vibrent pas. Un lot (achat ×10, Max) ne vibre qu'une fois, de sa durée la plus longue. Le
+  réglage du joueur et l'appareil décident en dernier.
 2. **Les retours propres à chaque peuple** au seuil et au ralliement : storyboards à faire
   avec les sources Aseprite approuvées (#61), sans lumière permanente.
 3. **La recette** : rafales, achats répétés, seuil, descente, ralliement, renaissance,
