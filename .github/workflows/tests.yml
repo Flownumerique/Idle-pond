@@ -55,7 +55,10 @@ jobs:
 
   unity:
     name: Unity (${{ github.event_name == 'workflow_dispatch' && inputs.suite || (github.ref == 'refs/heads/main' && 'complete' || 'rapide') }})
-    if: vars.RUNNER_UNITY == 'oui'
+    # Après les tests purs, pour que le rapport dise leur résultat ; Unity tourne même s'ils
+    # échouent (les deux niveaux de validation restent distincts).
+    needs: [noyau]
+    if: ${{ !cancelled() && vars.RUNNER_UNITY == 'oui' }}
     runs-on: [self-hosted, windows, unity]
     timeout-minutes: 180
     # Un seul Unity à la fois sur le PC.
@@ -64,6 +67,7 @@ jobs:
       cancel-in-progress: false
     env:
       SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || (github.ref == 'refs/heads/main' && 'complete' || 'rapide') }}
+      RESULTAT_TESTS_PURS: ${{ needs.noyau.result == 'success' && '✅ réussis' || format('❌ {0}', needs.noyau.result) }}
     defaults:
       run:
         shell: bash
@@ -74,6 +78,8 @@ jobs:
           clean: false
       - name: Nettoyer les résultats précédents
         run: rm -rf Logs/batch Logs/captures
+      - name: Vérifier le poste (Unity à la version du projet, outils)
+        run: outils/verifier_poste_unity.sh
       - name: EditMode (compilation comprise)
         run: outils/unity.sh tests EditMode
       - name: PlayMode
@@ -87,7 +93,7 @@ jobs:
         run: outils/unity.sh build webgl
       - name: Rapport
         if: ${{ always() }}
-        run: python outils/rapport_ci.py Logs/batch | tee Logs/rapport.md >> "$GITHUB_STEP_SUMMARY"
+        run: python outils/rapport_ci.py Logs/batch ${{ (github.event_name == 'workflow_dispatch' && inputs.build) && '--build=Build/webgl' || '' }} | tee Logs/rapport.md >> "$GITHUB_STEP_SUMMARY"
       - name: Garder les résultats
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

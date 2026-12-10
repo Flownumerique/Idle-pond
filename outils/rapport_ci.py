@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """IdlePond — rapport des suites Unity, rattaché au commit testé.
 
-    python outils/rapport_ci.py [dossier] > rapport.md
+    python outils/rapport_ci.py [dossier] [--build=Build/webgl] > rapport.md
 
 Lit les résultats NUnit d'Unity (`Logs/batch/resultats-*.xml`), écrit un rapport Markdown :
 commit, date, et pour chaque suite total / réussis / échoués / ignorés, puis la liste des
 échecs et des tests ignorés avec leur motif. Code de sortie 1 si une suite a échoué ou si
 aucun résultat n'est trouvé : un rapport vide ne passe jamais pour un succès.
+
+Le rapport commence par les **niveaux de validation** (décision de l'auteur du 2026-12-10) : tests
+purs, compilation Unity, tests dans Unity, captures, build WebGL, recette WebGL, appareils réels.
+Chacun dit ce que CE run en sait ; ce qu'il ne couvre pas est écrit « non couvert », jamais réussi.
 """
 import datetime
 import glob
@@ -42,7 +46,45 @@ def lire(chemin):
     return suite, racine, echecs, ignores, echoue
 
 
-def main(dossier):
+def niveaux(dossier, fichiers, build):
+    """Les niveaux de validation, du plus sûr au plus proche du joueur."""
+    par_suite = {}
+    for chemin in fichiers:
+        suite, racine, echecs, ignores, echoue = lire(chemin)
+        par_suite[suite] = (racine, echoue)
+
+    def suite(nom):
+        if nom not in par_suite:
+            return "non lancé"
+        racine, echoue = par_suite[nom]
+        return f"{'❌ échec' if echoue else '✅ réussi'} ({racine.get('passed')}/{racine.get('total')})"
+
+    compilation = "✅ réussie" if fichiers else "❌ échouée ou non lancée (aucun résultat)"
+    pur = os.environ.get("RESULTAT_TESTS_PURS")
+    if build is None:
+        construit = "non demandé"
+    else:
+        construit = "✅ produit" if os.path.isfile(os.path.join(build, "index.html")) else "❌ absent"
+    return [
+        "## Niveaux de validation",
+        "",
+        "| Niveau | Ce run |",
+        "|---|---|",
+        f"| Tests purs (.NET, hors Unity) | {pur or 'voir le travail « Tests purs » du même run'} |",
+        f"| Compilation Unity | {compilation} |",
+        f"| Tests Unity EditMode | {suite('EditMode')} |",
+        f"| Tests Unity PlayMode | {suite('PlayMode')} |",
+        f"| Captures | {suite('captures')} |",
+        f"| Build WebGL | {construit} |",
+        "| Recette WebGL (navigateurs) | non couvert : manuel, `docs/RECETTE-WEBGL.md` |",
+        "| Essais sur appareils réels | non couvert : manuel |",
+        "",
+        "Des tests purs réussis ne valident pas une fonctionnalité Unity.",
+        "",
+    ]
+
+
+def main(dossier, build=None):
     fichiers = sorted(glob.glob(os.path.join(dossier, "resultats-*.xml")))
     lignes = [
         "# Rapport des tests IdlePond",
@@ -50,7 +92,7 @@ def main(dossier):
         f"- Commit : `{commit()}`",
         f"- Date (UTC) : {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M}",
         "",
-    ]
+    ] + niveaux(dossier, fichiers, build)
     if not fichiers:
         lignes.append("**Aucun résultat trouvé** dans `%s` : la compilation a probablement échoué." % dossier)
         print("\n".join(lignes))
@@ -75,4 +117,6 @@ def main(dossier):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else os.path.join("Logs", "batch")))
+    arguments = [a for a in sys.argv[1:] if not a.startswith("--build=")]
+    build = next((a[len("--build="):] for a in sys.argv[1:] if a.startswith("--build=")), None)
+    sys.exit(main(arguments[0] if arguments else os.path.join("Logs", "batch"), build))

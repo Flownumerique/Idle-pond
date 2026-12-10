@@ -5,7 +5,25 @@ licence Unity. Voie retenue : un **runner GitHub auto-hébergé sur le PC** qui 
 runner GitHub ordinaire pour ce qui ne demande pas Unity. Une session MCP for Unity reste la voie
 interactive, éditeur ouvert.
 
-Workflow : `.github/workflows/tests.yml`. Rapport : `outils/rapport_ci.py`.
+Workflow : `.github/workflows/tests.yml`. Rapport : `outils/rapport_ci.py`. Vérification du poste :
+`outils/verifier_poste_unity.sh`.
+
+## Les niveaux de validation (décision de l'auteur du 2026-12-10)
+
+Ils ne se confondent jamais : un niveau réussi ne vaut pas pour le suivant. Le rapport de chaque
+run les liste un par un et écrit « non lancé » ou « non couvert » pour ce qu'il n'a pas fait.
+
+| Niveau | Où | Automatique | État au 2026-12-10 |
+|---|---|---|---|
+| 1. Tests purs (.NET, hors Unity) | runner GitHub | oui, à chaque push | **479 réussis** |
+| 2. Compilation Unity | runner du PC | oui, dès que le runner existe | **jamais faite** pour les lots de décembre |
+| 3. Tests dans Unity (EditMode, PlayMode, captures) | runner du PC | oui | **à faire** |
+| 4. Recette WebGL (gabarit testé + build joué dans les navigateurs) | runner GitHub + manuel | gabarit oui, build non | gabarit réussi ; build **à faire** |
+| 5. Essais sur appareils réels | manuel | non | **à faire** |
+
+Le but, à terme : compilation Unity, EditMode, PlayMode, test du gabarit WebGL, captures, build,
+et un rapport rattaché au commit testé — tout cela est déjà décrit dans le workflow et n'attend
+que le runner.
 
 ## Ce qui tourne, et quand
 
@@ -17,7 +35,7 @@ Workflow : `.github/workflows/tests.yml`. Rapport : `outils/rapport_ci.py`.
 
 **Les tests purs hors d'Unity** (2026-12-09) : `dotnet test outils/dotnet/IdlePond.Pur.csproj`
 compile le noyau, le simulateur, la partie et la persistance, et les tests EditMode qui ne touchent
-pas au moteur : **462 tests**, dont la parité, le canon, le lexique, l'équivalence de pas et la
+pas au moteur : **479 tests** (2026-12-10), dont la parité, le canon, le lexique, l'équivalence de pas et la
 sauvegarde, en un peu plus d'une minute. Ils tournent à chaque push sur un runner GitHub, **sans
 licence**, et en local avec le SDK .NET 8. Ils ne remplacent pas la suite Unity : l'interface, la
 scène, PlayMode et les captures n'y sont pas. Un nouveau fichier qui demande Unity s'ajoute à la
@@ -32,6 +50,12 @@ liste `Remove` du projet.
 
 ## Installer le runner sur le PC (une fois)
 
+Aucune dépense : le runner auto-hébergé de GitHub est gratuit pour un dépôt public, et la licence
+Unity reste celle du poste (pas de licence supplémentaire sans l'accord de l'auteur, Q5).
+
+0. Sur le PC, dans Git Bash, au clone du dépôt : `outils/verifier_poste_unity.sh`. Il dit ce qui
+   manque (Unity à la version de `ProjectSettings/ProjectVersion.txt`, module WebGL, Python, Node,
+   Git Bash, 20 Go libres) sans rien installer. Le workflow le relance à chaque run.
 1. GitHub ▸ dépôt ▸ Settings ▸ Actions ▸ Runners ▸ **New self-hosted runner** ▸ Windows x64 : suivre
    les commandes données (télécharger, `config.cmd`). Ajouter les étiquettes **`windows,unity`**.
    Le dossier de travail doit être **distinct** du clone où vous ouvrez l'éditeur.
@@ -40,7 +64,7 @@ liste `Remove` du projet.
    `UNITY` pour un autre chemin).
 3. Settings ▸ Secrets and variables ▸ Actions ▸ **Variables** : créer `RUNNER_UNITY` = `oui`. Tant
    qu'elle n'existe pas, le travail Unity est sauté (aucun run ne reste en file).
-4. Premier run : Actions ▸ Tests ▸ Run workflow, suite complète. Le premier import de `Library/`
+4. Premier run : Actions ▸ Tests ▸ Run workflow, suite complète, « build » coché. Le premier import de `Library/`
    est long ; les suivants le réutilisent (`clean: false`).
 
 ## Sécurité — le dépôt est public
