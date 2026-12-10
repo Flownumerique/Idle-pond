@@ -1194,6 +1194,9 @@ namespace IdlePond.Noyau.Donnees
             public const string CODE_CONTIENT = "Ce code contient";
             public const string CODE_AVANT_DE_REMPLACER = "Ta partie actuelle sera remplacée. Pour pouvoir y revenir ailleurs, copie d’abord son code (Emporter ta partie, juste au-dessus).";
             public const string ANNULER = "Annuler";
+            /// #138 (Q29) : les rappels hors du jeu, facultatifs, désactivés par défaut. Sans reproche.
+            public const string RAPPEL_EXPEDITION = "Une expédition est rentrée à la mare.";
+            public const string RAPPEL_MARE_PLEINE = "La mare devrait avoir atteint sa contenance (estimation).";
             /// #52 : la mesure des performances, à la demande.
             public const string MESURER_LES_PERFORMANCES = "Mesurer les performances";
             public const string MESURER_DETAIL = "Affiche la fluidité et la mémoire en haut de l’écran. Le relevé envoyé ensuite emporte la mesure.";
