@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using IdlePond.Jeu;
 using IdlePond.Jeu.Scene;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
@@ -118,5 +119,24 @@ namespace IdlePond.Tests
             Assert.That(tenue.Count(p => p.Couleur == RegistreDArt.DecorDe(NoueElargie.LIEU).Eau.Last() && p.Y > plafondDeLaCavite), Is.GreaterThan(10),
                 "l'ouverture dégagée jusque sous l'arche");
         }
-    }
+            [Test, Description("#74 : la construction du refuge s'éclaire — la Sève court le long de l'arche, en éclair")]
+        public void La_seve_court_le_long_de_l_arche_a_la_realisation()
+        {
+            var bande = RegistreDArt.CAVITE_DU_REFUGE.Bande;
+            var e = new EvenementDeJeu(GenreDEvenement.AmenagementRealise, Amenagements.REFUGE);
+            var gerbe = Gerbes.De(e, 10.0, bande + 1, null);
+            Assert.That(gerbe, Is.Not.Null);
+            Assert.That(gerbe.Genre, Is.EqualTo(GenreDeGerbe.Refuge));
+            Assert.That(gerbe.Origine, Is.EqualTo(NoueElargie.MesureDeLArcheTenue.Seuil));
+            Assert.That(Gerbes.De(e, 10.0, bande, null), Is.Null, "pas sans le creux du refuge à l'écran");
+            Assert.That(Gerbes.De(new EvenementDeJeu(GenreDEvenement.AmenagementRealise, "autre"), 10.0, bande + 1, null), Is.Null);
+            Assert.That(Gerbes.Brille(GenreDeGerbe.Refuge, 0), Is.True, "de la lumière");
+            // Elle monte : au début près des pieds, plus tard près du sommet ; puis elle s'éteint.
+            var arche = NoueElargie.MesureDeLArcheTenue;
+            double HauteurMoyenne(double t) => Gerbes.Points(gerbe, t).Average(p => p.Y - arche.Seuil.Y);
+            Assert.That(HauteurMoyenne(10.6), Is.GreaterThan(HauteurMoyenne(10.05) + 8));
+            Assert.That(Gerbes.Points(gerbe, 10.05).All(p => System.Math.Abs(p.X - arche.Seuil.X) <= arche.DemiLargeur + 2), Is.True, "le long de l'arche");
+            Assert.That(Gerbes.Points(gerbe, 10.0 + Gerbes.DureeDe(GenreDeGerbe.Refuge)), Is.Empty, "un éclair, jamais en continu");
+        }
+}
 }

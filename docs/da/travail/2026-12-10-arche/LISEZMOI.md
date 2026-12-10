@@ -21,5 +21,8 @@
 Organique d'un bout à l'autre : racines, terre, mousse, lueurs — pas de pierre taillée, pas de
 ligne droite hors de la natte du seuil.
 
-Reste : toucher l'arche dans la scène pour ouvrir la fiche ; la lueur de Sève **en éclair** au
-moment de la réalisation (la satisfaction de l'instant) ; la recette dans Unity.
+**L'éclair de la réalisation** (`eclair-de-seve.png`, six instants sur 2,4 s) : au paiement, la
+Sève court le long de l'arche, des deux pieds jusqu'au sommet, pétille et s'éteint (`Gerbes`,
+genre `Refuge`, sur l'événement `AmenagementRealise`). De la lumière en éclair, jamais en continu.
+
+Reste : toucher l'arche dans la scène pour ouvrir la fiche ; la recette dans Unity.

@@ -494,11 +494,28 @@ namespace IdlePond.Jeu.Scene
             var c = RegistreDArt.CAVITE_DU_REFUGE;
             if (etat == EtatDeLArche.Cachee || bandesOuvertes <= c.Bande) return pixels;
             // Tenue, l'arche s'élargit vers le fond : une voûte ronde, pas une porte.
-            var g = new GeometrieDeLArche(c, etat == EtatDeLArche.Tenue ? 10 : 0);
+            var g = new GeometrieDeLArche(c, etat == EtatDeLArche.Tenue ? ELARGISSEMENT_DE_L_ARCHE_TENUE : 0);
             if (etat == EtatDeLArche.Affaissee) ArcheAffaissee(pixels, g);
             else ArcheTenue(pixels, g);
             return pixels;
         }
+
+        /// L'arche tenue, pour ce qui s'y accroche (l'éclair de Sève de la réalisation, `Gerbes`) :
+        /// le milieu de son seuil, sa demi-largeur et sa hauteur, en pixels de la scène.
+        public sealed record MesureDeLArche(Pixel Seuil, int DemiLargeur, int Hauteur);
+
+        public static MesureDeLArche MesureDeLArcheTenue
+        {
+            get
+            {
+                var g = new GeometrieDeLArche(RegistreDArt.CAVITE_DU_REFUGE, ELARGISSEMENT_DE_L_ARCHE_TENUE);
+                return new MesureDeLArche(new Pixel((int)Math.Round(g.Milieu), g.Bas), (int)Math.Round(g.DemiLargeur), g.Haut + HAUSSE_DE_L_ARCHE_TENUE - g.Bas);
+            }
+        }
+
+        /// Tenue, l'arche s'élargit vers le fond et monte au-dessus de la cavité.
+        const int ELARGISSEMENT_DE_L_ARCHE_TENUE = 10;
+        const int HAUSSE_DE_L_ARCHE_TENUE = 6;
 
         /// La bouche de la cavité et l'arc qui l'encadre, mesurés sur `CAVITE_DU_REFUGE`.
         readonly struct GeometrieDeLArche
@@ -624,7 +641,7 @@ namespace IdlePond.Jeu.Scene
             var seve = d.Bourgeon ?? d.Herbes[0];
             var pollen = d.Grains.Count > 0 ? d.Grains[0] : seve;
             var mousse = d.Herbes.Count > 1 ? d.Herbes[1] : seve;
-            var sommet = g.Haut + 6;
+            var sommet = g.Haut + HAUSSE_DE_L_ARCHE_TENUE;
             // L'ouverture dégagée : sous l'arche, la terre a été ôtée jusqu'à son sommet.
             var ry = sommet - g.Bas - 2;
             for (var y = g.Bas; y <= sommet - 2; y++)

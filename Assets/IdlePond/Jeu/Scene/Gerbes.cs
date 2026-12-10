@@ -24,6 +24,9 @@ namespace IdlePond.Jeu.Scene
         Apport,
         /// Creuser est possible (ticket #21) : des particules glissent vers le fond.
         Pente,
+        /// Le refuge est construit (#74, spec §6.1) : la Sève court le long de l'arche tenue,
+        /// de ses deux pieds à son sommet, et s'éteint — la satisfaction de l'instant, en éclair.
+        Refuge,
     }
 
     /// `Origine` : d'où elle jaillit, en pixels de la scène ; `Debut` : l'instant de la scène.
@@ -49,6 +52,7 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Onde => 0.6,
             GenreDeGerbe.Apport => 1.4,
             GenreDeGerbe.Pente => 2.0,
+            GenreDeGerbe.Refuge => 2.4,
             _ => 1.6,
         };
 
@@ -61,6 +65,7 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Onde => 10,
             GenreDeGerbe.Apport => 5,
             GenreDeGerbe.Pente => 9,
+            GenreDeGerbe.Refuge => 30,
             _ => 18,
         };
 
@@ -75,6 +80,7 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Onde => new[] { 0xD8FFF0, 0xBFEAFF },
             GenreDeGerbe.Apport => new[] { 0xFFE070, 0xFFFBEA },
             GenreDeGerbe.Pente => new[] { 0xFFE070, 0xD8FFF0 },
+            GenreDeGerbe.Refuge => new[] { 0x8FE070, 0xFFE070, 0xDFFFA0 },
             _ => new[] { 0x4A3424, 0x6A4C30 },
         };
 
@@ -87,7 +93,7 @@ namespace IdlePond.Jeu.Scene
         public static bool Brille(GenreDeGerbe genre, int couleur) => genre switch
         {
             GenreDeGerbe.Percee => couleur < 3,
-            GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente => true,
+            GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente or GenreDeGerbe.Refuge => true,
             _ => false,
         };
 
@@ -154,6 +160,17 @@ namespace IdlePond.Jeu.Scene
                         dx = (u - 0.5) * 18;
                         dy = -(4 + v * 6 + 34 * a);
                         break;
+                    case GenreDeGerbe.Refuge:
+                        // La Sève monte le long de l'arche : chaque point part d'un pied (un sur
+                        // deux de chaque côté) et grimpe vers le sommet ; arrivée, elle pétille
+                        // et s'élève d'un rien. L'origine est le milieu du seuil.
+                        var arche = NoueElargie.MesureDeLArcheTenue;
+                        var cote = i % 2 == 0 ? -1 : 1;
+                        var monte = Math.Min(1, a * 1.6 + u * 0.15);
+                        var angleDArche = Math.PI / 2 * monte;
+                        dx = cote * Math.Cos(angleDArche) * arche.DemiLargeur + (v - 0.5) * 3;
+                        dy = Math.Sin(angleDArche) * arche.Hauteur + (monte >= 1 ? (a - 0.6) * 14 * v : 0);
+                        break;
                     case GenreDeGerbe.Percee:
                         // Une gerbe d'eau qui jaillit par la brèche et retombe en éventail.
                         dx = (u - 0.5) * 110 * Math.Sqrt(a);
@@ -191,6 +208,10 @@ namespace IdlePond.Jeu.Scene
                 case GenreDEvenement.EspeceConvaincue:
                     var espece = IdlePond.Noyau.Donnees.Especes.ParId(evenement.Sujet);
                     return espece != null ? new Gerbe(GenreDeGerbe.Ralliement, new Pixel(milieu, -espece.Palier * h - h / 2), instant) : null;
+                case GenreDEvenement.AmenagementRealise:
+                    return evenement.Sujet == IdlePond.Noyau.Donnees.Amenagements.REFUGE && bandesOuvertes > RegistreDArt.CAVITE_DU_REFUGE.Bande
+                        ? new Gerbe(GenreDeGerbe.Refuge, NoueElargie.MesureDeLArcheTenue.Seuil, instant)
+                        : null;
                 case GenreDEvenement.EauTroublee:
                     return new Gerbe(GenreDeGerbe.Trouble, new Pixel(milieu, -Math.Max(1, bandesOuvertes) * h + 4), instant);
                 default:
