@@ -742,37 +742,39 @@ namespace IdlePond.Jeu.UI
             "............",
         };
 
-        /// Accessibilité : une silhouette, bras ouverts.
+        /// Accessibilité : le symbole usuel, une silhouette bras ouverts dans un cercle
+        /// (redessiné le 2026-12-10 : seule, elle se lisait comme « profil »).
         public static readonly string[] SILHOUETTE =
         {
-            ".....##.....",
-            ".....##.....",
-            "............",
-            "############",
-            "....####....",
-            "....####....",
-            "....####....",
-            "....#..#....",
-            "...##..##...",
-            "...#....#...",
-            "..##....##..",
+            "...######...",
+            "..#......#..",
+            ".#...##...#.",
+            "#....##....#",
+            "#.########.#",
+            "#....##....#",
+            "#....##....#",
+            "#...#..#...#",
+            ".#.#....#.#.",
+            "..#......#..",
+            "...######...",
             "............",
         };
 
-        /// Sauvegarde et données : un coffre.
+        /// Sauvegarde et données : un coffre au couvercle bombé, sa ferrure et sa serrure
+        /// (redessiné le 2026-12-10 : l'ancien se lisait comme une corbeille).
         public static readonly string[] COFFRE =
         {
             "............",
-            "..########..",
+            "...######...",
+            "..#......#..",
             ".#........#.",
             "############",
             "#....##....#",
-            "#...#..#...#",
+            "#...####...#",
             "#....##....#",
             "#..........#",
-            "#..........#",
             "############",
-            "............",
+            ".#........#.",
             "............",
         };
 
