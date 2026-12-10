@@ -83,7 +83,7 @@ namespace IdlePond.Tests
             Assert.That(lobe.X, Is.GreaterThan(Puits.BordDroit(lobe.Y)));
         }
     
-        [Test, Description("#74 : l'arche suit le refuge — rien avant la découverte, affaissée puis tenue, même silhouette")]
+        [Test, Description("#74 : l'arche suit le refuge — rien avant la découverte, affaissée puis tenue, d'un coup d'œil")]
         public void L_arche_a_deux_etats()
         {
             Assert.That(HabitantsDuRefuge.Arche(PresenceDesEgares.Aucun), Is.EqualTo(EtatDeLArche.Cachee));
@@ -106,9 +106,17 @@ namespace IdlePond.Tests
                 Assert.That(p.Y, Is.LessThanOrEqualTo(-bande * Gabarits.HAUTEUR_DE_BANDE).And.GreaterThan(-(bande + 1) * Gabarits.HAUTEUR_DE_BANDE),
                     "dans la bande de la cavité");
             }
-            // Le côté du fond de l'arche (au-delà de la cassure) est le même dans les deux états.
-            var fond = tenue.Where(p => p.X > RegistreDArt.CAVITE_DU_REFUGE.X - 8).Select(p => (p.X, p.Y)).ToHashSet();
-            Assert.That(affaissee.Count(p => fond.Contains((p.X, p.Y))), Is.GreaterThan(fond.Count / 2), "même silhouette");
+            // Auteur, 2026-12-10 : la différence se voit sur un petit écran. Tenue, l'arche monte
+            // au-dessus de la cavité et en dégage l'ouverture ; affaissée, la bouche est basse,
+            // comblée par l'éboulis.
+            var c = RegistreDArt.CAVITE_DU_REFUGE;
+            var plafondDeLaCavite = -(c.Bande + 1) * Gabarits.HAUTEUR_DE_BANDE + c.Hauteur + c.DemiHauteur;
+            Assert.That(tenue.Max(p => p.Y), Is.GreaterThan(plafondDeLaCavite + 4), "l'arche tenue est plus haute que la cavité");
+            Assert.That(affaissee.Max(p => p.Y), Is.LessThanOrEqualTo(plafondDeLaCavite + 2), "l'arche affaissée reste sous le plafond");
+            var terre = RegistreDArt.DecorDe(NoueElargie.LIEU).Roche;
+            Assert.That(affaissee.Count(p => terre.Contains(p.Couleur)), Is.GreaterThan(200), "l'éboulis comble le haut de la bouche");
+            Assert.That(tenue.Count(p => p.Couleur == RegistreDArt.DecorDe(NoueElargie.LIEU).Eau.Last() && p.Y > plafondDeLaCavite), Is.GreaterThan(10),
+                "l'ouverture dégagée jusque sous l'arche");
         }
     }
 }

@@ -378,8 +378,15 @@ Intentions ; la DA valide les dessins. Tous les textes sont **PROVISOIRES** (D14
 | **avant** — découvert | la même silhouette d'arche, une racine fendue retombée dans le courant, l'ouverture affaissée ; les égarés y font leurs gestes (4.2) | toucher l'arche ouvre la proposition |
 | **après** — réalisé | la même arche tenue par des racines entrelacées ; la cavité aménagée et habitée ; une lueur de Sève **en éclair** à la réalisation seulement | toucher l'arche rappelle ce qu'elle tient (aucun bouton) |
 
-La silhouette de l'arche est la même dans les deux états ; la différence se lit sur une image
-fixe (forme de l'ouverture, présence d'habitants). Après une renaissance, l'état « après » est
+**Décision de l'auteur (2026-12-10, reprise de l'arche)** : la différence doit se percevoir
+**immédiatement, même sur un petit téléphone, sans connaître les trois états**. Non découverte :
+une cavité naturelle, sans signe de construction. Découverte : l'affaissement accentué — une
+ouverture plus basse, des racines cassées, une structure inachevée. Construite : une arche plus
+haute, des racines tressées plus épaisses, une ouverture dégagée et quelques signes discrets
+d'aménagement. On doit sentir que les habitants ont transformé le lieu naturel en refuge, dans
+une esthétique **organique** — jamais un bâtiment artificiel. La construction procure une
+satisfaction visuelle et matérialise l'investissement, d'autant qu'elle est permanente. (Ce
+paragraphe remplace « la silhouette de l'arche est la même dans les deux états ».) Après une renaissance, l'état « après » est
 intact : c'est la preuve visible de la civilisation durable.
 
 ### 6.2 La proposition

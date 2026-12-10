@@ -1,18 +1,25 @@
-# L'arche du refuge en deux états (#74) — 2026-12-10
+# L'arche du refuge — trois états lisibles d'un coup d'œil (#74) — 2026-12-10
 
-> **Statut : PROPOSITION À VALIDER À L'ŒIL** (spec du refuge §6.1). Dessinée en code
-> (`NoueElargie.Arche`), aux couleurs du décor de la Noue ; rien n'est figé.
+> **Reprise demandée par l'auteur le 2026-12-10** : la première version (même silhouette, une
+> racine cassée) ne se distinguait pas assez. Décision consignée dans la spec du refuge §6.1.
+> **Statut : PROPOSITION À VALIDER À L'ŒIL.** Dessinée en code (`NoueElargie.Arche`), aux
+> couleurs du décor de la Noue ; l'état se déduit de l'état permanent (aucune donnée nouvelle).
 
-`arche-trois-etats.png` (×5, paroi approximative) : de gauche à droite —
+`arche-trois-etats.png` (×5) et `arche-trois-etats-x2.png` (≈ taille téléphone), de gauche à droite :
 
-1. **non découverte** : la cavité seule, aucun indice (#71) ;
-2. **affaissée** (proposition connue) : le tiers côté courant a cédé, la racine fendue pend et
-   retombe dans l'eau, le morceau tombé est couché au seuil ; Lobé et Feuille y font leurs gestes ;
-3. **tenue** (refuge réalisé) : l'arc entier, doublé d'une seconde racine entrelacée, liée aux
-   pieds et au sommet ; les trois égarés habitent la cavité.
+1. **non découverte** — la cavité naturelle seule, aucun signe de construction ;
+2. **découverte, affaissée** — le haut de la bouche s'est effondré : l'éboulis de terre ne
+   laisse qu'une **ouverture basse** ; des **racines cassées** pendent, le bout clair de la
+   cassure fraîche ; une racine est **tombée en travers du seuil** ; l'éboulis déborde dans le
+   courant ; au fond, un **pied d'arche tressé à moitié**, brins défaits, et des brindilles
+   déposées par les égarés — **inachevé** ;
+3. **construite, tenue** — une **arche ronde plus haute que la cavité**, faite de **deux racines
+   épaisses tressées** (cerne sombre, reflets clairs), aux pieds enracinés ; **l'ouverture est
+   dégagée** jusque sous la voûte ; **trois lueurs de Sève** y pendent, une **natte de racines**
+   tient le seuil, la **mousse** a pris au sommet. Les trois égarés l'habitent.
 
-Le côté du fond de l'arche est identique dans les deux états (même silhouette) ; l'état se lit
-sur une image fixe. L'état se déduit de l'état permanent (aucune donnée nouvelle, Q13).
+Organique d'un bout à l'autre : racines, terre, mousse, lueurs — pas de pierre taillée, pas de
+ligne droite hors de la natte du seuil.
 
-Reste : toucher l'arche dans la scène pour ouvrir la fiche (aujourd'hui dans Explorer → la Noue) ;
-la lueur de Sève en éclair à la réalisation ; la recette dans Unity.
+Reste : toucher l'arche dans la scène pour ouvrir la fiche ; la lueur de Sève **en éclair** au
+moment de la réalisation (la satisfaction de l'instant) ; la recette dans Unity.
