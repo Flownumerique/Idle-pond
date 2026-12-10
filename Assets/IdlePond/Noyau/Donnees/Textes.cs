@@ -267,8 +267,8 @@ namespace IdlePond.Noyau.Donnees
                     "ont acquis quelque chose de plus, le banc les chasse et les laisse seuls. Tu l’as vu dès le " +
                     "premier jour. Ceux-là viennent, quand tu les appelles."),
                 ["chapitre-la-pente"] = ("La pente",
-                    "Quelque chose pèse, en bas. Pas une voix : une pente. " +
-                    "Une direction, du côté où l’eau est plus lourde."),
+                    "En bas, l’eau est plus lourde. Ce n’est pas une voix. " +
+                    "C’est une pente, et tu la sens."),
                 ["chapitre-elargir"] = ("Élargir",
                     "Il n’y a qu’une façon de descendre : élargir. Ouvrir la roche, faire de la place, et convaincre " +
                     "le vivant d’y venir. Plus tu creuses, plus tu peux peupler ; plus tu peuples, plus tu peux " +
@@ -281,8 +281,8 @@ namespace IdlePond.Noyau.Donnees
                     "Une lumière dans une direction. Rien qui se prouve."),
                 ["chapitre-rentrer"] = ("Rentrer",
                     "Tu contenais plus que tu ne pouvais porter. Tu es rentré dans ton œuf, et tu as rendu à l’eau " +
-                    "tout ce que tu avais pris. Rien de neuf n’est né : c’est toi qui es ressorti, plus grand, et " +
-                    "marqué une fois de plus. Pendant que tu étais scellé, quelque chose s’est déposé."),
+                    "tout ce que tu avais pris. Rien de neuf n’est né : c’est toi qui en es ressorti, plus petit, " +
+                    "mais changé. Pendant que tu étais scellé, quelque chose s’est déposé."),
                 ["chapitre-la-roche-oublie"] = ("La roche oublie",
                     "Les parois se sont refermées, les galeries effondrées. Ton peuple ne se souvient pas, ou pas de " +
                     "la même façon : il faudra reconvaincre. Le monde se souvient de la densité. La roche ne se " +
@@ -291,61 +291,62 @@ namespace IdlePond.Noyau.Donnees
                     "La pente est plus nette, maintenant. Ce ne sont plus des coïncidences : ce sont des signes, et " +
                     "tu apprends à les lire."),
 
-                // Actes IV à IX (2026-12-02) : PROVISOIRES, d'après le Codex §4. Avant l'acte VII, la
+                // Actes IV à IX (2026-12-02) : PROVISOIRES, d'après le Codex §4. Passés au « tu » le
+                // 2026-12-10 (décision de l'auteur), sans autre changement de structure ni de révélation. Avant l'acte VII, la
                 // pierre n'est pas nommée ; avant l'acte VIII, ni la marraine ni l'extérieur.
                 ["chapitre-la-fissure"] = ("La fissure",
                     "Par une fissure, au fond, quelque chose remonte d’un en-dessous dont personne ne sait rien. " +
                     "Des égarés : mal faits pour cette eau, seuls, sans congénères. Ils ne menacent personne. " +
                     "Ils sont pathétiques, et c’est ce qui les rend justes."),
                 ["chapitre-un-endroit"] = ("Un endroit",
-                    "Les poissons ordinaires n’ont besoin de rien. Pour ceux qui deviennent différents, il bâtira " +
-                    "un endroit où l’être ne coûte pas la vie. Il ne veut pas régner : il veut représenter. " +
+                    "Les poissons ordinaires n’ont besoin de rien. Pour ceux qui deviennent différents, tu bâtiras " +
+                    "un endroit où l’être ne coûte pas la vie. Tu ne veux pas régner : tu veux représenter. " +
                     "Personne n’occupait cette place."),
                 // Le refuge réalisé (2026-12-09, D8, D14) : PROVISOIRE. Ni les Carapaces ni aucun
                 // peuple de l'eau ne sont nommés avant l'acte VIII.
                 ["chapitre-l-arche-tient"] = ("L’arche tient",
                     "Sous les racines, l’arche affaissée tient de nouveau : des racines entrelacées portent l’ouverture, " +
-                    "et les égarés y sont entrés les premiers. Ce n’est pas grand. C’est le premier endroit qu’il bâtit " +
-                    "pour durer : quand il rentrera dans l’œuf, c’est ici qu’il se réveillera."),
+                    "et les égarés y sont entrés les premiers. Ce n’est pas grand. C’est le premier endroit que tu bâtis " +
+                    "pour durer : quand tu rentreras dans l’œuf, c’est ici que tu te réveilleras."),
                 ["chapitre-des-mots"] = ("Des mots",
-                    "Ce qu’il prenait pour la pente de l’eau a des bords, maintenant. " +
+                    "Ce que tu prenais pour la pente de l’eau a des bords, maintenant. " +
                     "Des impératifs isolés d’abord, sans syntaxe. Puis une voix."),
                 ["chapitre-quelqu-un"] = ("Quelqu’un",
                     "Il y a quelqu’un. Elle n’explique rien, elle ne sait pas expliquer : elle pousse. " +
-                    "C’est sa seule façon de vouloir quelque chose. Il sait qu’il est guidé ; il ne sait pas vers quoi."),
+                    "C’est sa seule façon de vouloir quelque chose. Tu sais que tu es guidé ; tu ne sais pas vers quoi."),
                 ["chapitre-la-frontiere"] = ("La frontière",
                     "Plus bas, l’eau change de nature : salée, plus lourde, plus vieille. Il y a une frontière " +
                     "que rien de la surface ne franchit sans y laisser quelque chose."),
                 ["chapitre-une-mer-scellee"] = ("Une mer scellée",
                     "De l’autre côté, une mer entière, scellée sous la roche depuis une époque dont plus rien " +
-                    "ne témoigne. Ce qui y vit ne descend pas de ce qu’il connaît. Pour la première fois, " +
-                    "ce n’est pas une version plus profonde de ce qu’il a traversé."),
+                    "ne témoigne. Ce qui y vit ne descend pas de ce que tu connais. Pour la première fois, " +
+                    "ce n’est pas une version plus profonde de ce que tu as traversé."),
                 ["chapitre-la-source"] = ("La source",
-                    "Sous la mer, les cavités continuent, noyées. Et il la trouve : la pierre. La source, " +
-                    "celle dont la pente le tirait depuis sa naissance. Elle fait de l’eau depuis des ères, " +
+                    "Sous la mer, les cavités continuent, noyées. Et tu la trouves : la pierre. La source, " +
+                    "celle dont la pente te tirait depuis ta naissance. Elle fait de l’eau depuis des ères, " +
                     "et autour d’elle l’eau est pure — la chose la plus rare de ce monde."),
                 ["chapitre-donner"] = ("Donner",
-                    "Plus il dédie de mana à la pierre, plus l’eau qu’elle rend est pure. Pendant des vies, " +
-                    "il a amassé pour creuser ; ici, il donne. Il n’amassait pas une fortune : il se préparait à en dédier une."),
+                    "Plus tu dédies de mana à la pierre, plus l’eau qu’elle rend est pure. Pendant des vies, " +
+                    "tu as amassé pour creuser ; ici, tu donnes. Tu n’amassais pas une fortune : tu te préparais à en dédier une."),
                 ["chapitre-quelque-chose-repond"] = ("Quelque chose répond",
                     "Ce n’est pas un simple minéral : c’est un reste d’œuf, et un œuf a eu un occupant. " +
-                    "Il dédie tout ce mana à celui qui en est sorti. Une offrande, pas une prière : " +
-                    "il n’a pas de mot, il a juste énormément de mana et une adresse. Et quelque chose répond."),
+                    "Tu dédies tout ce mana à celui qui en est sorti. Une offrande, pas une prière : " +
+                    "tu n’as pas de mot, tu as juste énormément de mana et une adresse. Et quelque chose répond."),
                 ["chapitre-l-esprit-vient"] = ("L’esprit vient",
-                    "Il ne monte pas le chercher : c’est l’esprit qui vient, intrigué, par ce même canal. " +
+                    "Tu ne montes pas le chercher : c’est l’esprit qui vient, intrigué, par ce même canal. " +
                     "L’esprit du Sel. Ni bienveillant ni hostile : curieux, ancien, et avec un but, comme tout le reste."),
                 ["chapitre-le-relais"] = ("Le relais",
-                    "Il met en relation l’esprit et celle qui le guide depuis toujours. L’une n’a jamais su parler ; " +
-                    "l’autre sait parler, et ne savait pas à qui. Alors tout lui est dit : ce qu’elle est, " +
-                    "pourquoi elle l’a choisi, ce qu’elle attend, et ceux qui sont venus avant lui."),
+                    "Tu mets en relation l’esprit et celle qui te guide depuis toujours. L’une n’a jamais su parler ; " +
+                    "l’autre sait parler, et ne savait pas à qui. Alors tout t’est dit : ce qu’elle est, " +
+                    "pourquoi elle t’a choisi, ce qu’elle attend, et ceux qui sont venus avant toi."),
                 ["chapitre-plus-petit"] = ("Plus petit",
-                    "Ce n’est pas le monde : c’est ce continent. Il n’a pas été remarqué par la puissance du monde ; " +
-                    "il a été recruté par une puissance qui décline, sur un continent parmi d’autres, et qui " +
+                    "Ce n’est pas le monde : c’est ce continent. Tu n’as pas été remarqué par la puissance du monde ; " +
+                    "tu as été recruté par une puissance qui décline, sur un continent parmi d’autres, et qui " +
                     "franchise des bassins parce qu’elle ne peut plus grandir autrement. Rien n’était faux. Tout était plus petit."),
                 ["chapitre-franchir"] = ("Franchir",
-                    "Trois choses lui manquaient, et il les a réunies : l’eau pure, à la pierre, et en quantité ; " +
-                    "la bénédiction de l’esprit ; et l’indication de sa marraine, la manière de franchir sans se défaire, " +
-                    "qu’il fallait une bouche pour transmettre. Il franchit. Et il garde son corps."),
+                    "Trois choses te manquaient, et tu les as réunies : l’eau pure, à la pierre, et en quantité ; " +
+                    "la bénédiction de l’esprit ; et l’indication de ta marraine, la manière de franchir sans se défaire, " +
+                    "qu’il fallait une bouche pour transmettre. Tu franchis. Et tu gardes ton corps."),
             };
 
         public static (string Titre, string Texte) DuChapitre(string id) =>

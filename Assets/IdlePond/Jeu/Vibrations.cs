@@ -11,12 +11,20 @@ namespace IdlePond.Jeu
     /// seuil d'espèce, une tribu ralliée, la percée vers un lieu, la renaissance. Creuser un
     /// palier ordinaire ne vibre pas — la file et les verbes de l'arbre creusent seuls, et
     /// un téléphone qui bourdonne sans qu'on l'ait touché se pose à l'envers sur la table.
-    /// Un lot d'événements ne vibre qu'une fois, de sa durée la plus longue.
+    /// Un lot d'événements ne vibre qu'une fois, de sa durée la plus longue : un achat ×10 ou
+    /// Max ne produit qu'un retour.
+    ///
+    /// La hiérarchie (décision de l'auteur, 2026-12-10) : un achat ordinaire ne vibre pas ; le
+    /// héros qui grandit, court (25 ms) ; une transformation de son corps (un nouveau stade), un
+    /// peu plus ; la percée et la renaissance, un retour distinct, sans excès. Le réglage du
+    /// joueur et l'appareil décident en dernier (`Vibreur`).
     /// </summary>
     public static class Vibrations
     {
         public const int TOUCHER_MS = 12;
         public const int SEUIL_MS = 25;
+        public const int HEROS_GRANDI_MS = 25;
+        public const int TRANSFORMATION_MS = 40;
         public const int RALLIEMENT_MS = 40;
         public const int PERCEE_MS = 60;
         public const int RENAISSANCE_MS = 90;
@@ -28,6 +36,8 @@ namespace IdlePond.Jeu
             {
                 case GenreDEvenement.CreuxOuvert: return Economie.EstUnePercee((int)e.Valeur) ? PERCEE_MS : 0;
                 case GenreDEvenement.SeuilFranchi: return SEUIL_MS;
+                case GenreDEvenement.HerosGrandi:
+                    return e.Sujet == Evenements.SUJET_TRANSFORMATION ? TRANSFORMATION_MS : HEROS_GRANDI_MS;
                 case GenreDEvenement.EspeceConvaincue: return RALLIEMENT_MS;
                 case GenreDEvenement.Renaissance: return RENAISSANCE_MS;
                 default: return 0;
