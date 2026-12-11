@@ -164,6 +164,7 @@ namespace IdlePond.Jeu.UI
 
         void Debrancher()
         {
+            Boucle.AvantDeSauvegarder -= EcrireLeRegard;
             if (partie != null)
             {
                 partie.EtatChange -= SurEtat;
@@ -193,6 +194,9 @@ namespace IdlePond.Jeu.UI
         void ConstruirePanneaux()
         {
             var p = partie;
+            // #124 : le dernier regard sur la mare part avec chaque sauvegarde.
+            Boucle.AvantDeSauvegarder -= EcrireLeRegard;
+            Boucle.AvantDeSauvegarder += EcrireLeRegard;
 
             defilement = racine.Q<ScrollView>("defilement");
             ConfigurerLeDefilement(defilement);
@@ -1011,6 +1015,7 @@ namespace IdlePond.Jeu.UI
         void Update()
         {
             if (racine == null || pause == null || accueil == null || reglages == null) return;
+            ReprendreLeRegard();
             // On écrit dans un champ (le code d'une partie) : le clavier est à lui.
             if (SaisieEnCours()) return;
             if (preambule != null && preambule.Ouvert)
@@ -1337,6 +1342,43 @@ namespace IdlePond.Jeu.UI
             }).StartingIn(50);
         }
         CarteDesProfondeurs carteDesProfondeurs;
+
+        /* ─── #124 : le dernier regard sur la mare (option B, décision du 2026-12-11) ─── */
+
+        bool regardRepris;
+        DernierRegard regardEcrit;
+
+        /// <summary>
+        /// Une fois, dès que la scène a dessiné ses bandes : le regard gardé, revalidé contre la
+        /// partie (`DernierRegard.Revalider` : creux fermé, lieu non atteint, renaissance depuis →
+        /// le fond). Seulement la caméra : aucun tiroir ne se rouvre, rien ne change au jeu.
+        /// </summary>
+        void ReprendreLeRegard()
+        {
+            if (regardRepris || partie == null) return;
+            var scene = SceneDessinee();
+            if (scene == null || scene.BandesOuvertes == 0) return;
+            regardRepris = true;
+            var cadre = DernierRegard.Revalider(DernierRegard.Lire(Boucle.DossierDeSauvegarde()), partie.Etat);
+            scene.Choisir(cadre.Mode);
+            scene.Observer(cadre.Bande);
+            scene.PoserLeDecalage(cadre.Decalage);
+            regardEcrit = RegardActuel(scene);
+        }
+
+        DernierRegard RegardActuel(Scene.SceneDeLaMare scene) =>
+            DernierRegard.Depuis(scene.Mode, scene.BandeObservee, scene.DecalageDuLieu, partie.Etat.Permanent.NombreDeRenaissances);
+
+        /// Avant chaque sauvegarde : le regard du moment, s'il a changé depuis la dernière écriture.
+        void EcrireLeRegard()
+        {
+            if (!regardRepris || partie == null) return;
+            var scene = SceneDessinee();
+            if (scene == null) return;
+            var regard = RegardActuel(scene);
+            if (regard == regardEcrit) return;
+            if (DernierRegard.Ecrire(Boucle.DossierDeSauvegarde(), regard)) regardEcrit = regard;
+        }
 
         /// <summary>
         /// Ticket #31 : « Observer la tribu ». La caméra va à la bande de son banc (comme la carte

@@ -262,9 +262,17 @@ namespace IdlePond.Jeu
             return true;
         }
 
+        /// <summary>
+        /// #124 : prévenu juste avant chaque sauvegarde (toutes les 10 s, en pause, à la sortie).
+        /// L'interface y écrit le dernier regard : dans un navigateur, il part ainsi dans le même
+        /// enregistrement IndexedDB que la partie.
+        /// </summary>
+        public static event Action AvantDeSauvegarder;
+
         void Sauvegarder()
         {
             depuisLaSauvegarde = 0;
+            Proteger(() => AvantDeSauvegarder?.Invoke());
             try
             {
                 partie.Sauvegarder(dossier);

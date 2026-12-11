@@ -1,6 +1,10 @@
 # La reprise du contexte de jeu (#124) — inventaire et options
 
-> **Statut : étude, à arbitrer.** Le ticket l'exige : « toute nouvelle persistance exige un
+> **Décision de l'auteur (2026-12-11) : option B** ; aucun tiroir ne se rouvre ; après une
+> renaissance, toujours le fond. **Implémenté** : `Jeu/DernierRegard.cs` (`regard.json`, à côté
+> des réglages), écrit avant chaque sauvegarde, repris une fois au démarrage et revalidé.
+>
+> **Statut d'origine : étude, à arbitrer.** Le ticket l'exige : « toute nouvelle persistance exige un
 > arbitrage préalable ». Rien n'est codé. Les options B et C ajoutent une donnée gardée entre
 > deux sessions ; l'option A n'en ajoute aucune.
 
