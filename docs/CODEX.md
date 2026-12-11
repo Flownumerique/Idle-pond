@@ -232,7 +232,8 @@ petite à la plus puissante : `givrin`, `aveugle`, `silure`, `esturgeon` ; `cypr
 les silhouettes, comportements et empreintes des fiches
 (`docs/etudes/2026-12-10-fiches-tribus-fosse-faille-saumure.md`), aux mêmes exigences que
 l'Aven. « Comme toi » (les Dormeurs de boue) est conservé : le parallèle avec la renaissance
-arrive assez tard. Leurs textes longs sont proposés dans la fiche, à valider ; les dessins
+arrive assez tard. Leurs textes longs, proposés dans la fiche, sont validés tels quels (2026-12-11) et
+sont au Carnet au seuil de 25 ; les dessins
 (`outils/da/especes.py`) restent à reprendre. À l'écran, chaque tribu réagit
 par un éclat à sa couleur, sur son moment (`Tribus.ECLATS`) — moins singulier que les réactions des
 dix premières, à reprendre une par une.

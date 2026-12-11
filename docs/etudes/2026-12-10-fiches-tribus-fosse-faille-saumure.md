@@ -74,7 +74,9 @@ d'un jeune cœlacanthe. Il **ne reprend ni la silhouette ni la palette définiti
 Gardiens : la ressemblance doit rester un rapprochement que le joueur fait seul, des actes
 plus tard.
 
-## Textes longs du Carnet, lots 2 à 4 — PROPOSITION (2026-12-10)
+## Textes longs du Carnet, lots 2 à 4 — proposés le 2026-12-10, VALIDÉS tels quels le 2026-12-11
+
+> Intégrés au jeu (`Textes.TEXTES_LONGS_DES_TRIBUS`) sur décision de l'auteur du 2026-12-11.
 
 Écrits sur le modèle des textes de l'auteur pour l'Aven : suggérer, ne pas expliquer, aucune
 parole rapportée. Rien ne nomme la pierre, l'esprit, la marraine ni l'extérieur.
