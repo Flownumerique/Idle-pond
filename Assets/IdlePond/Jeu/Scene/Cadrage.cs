@@ -255,6 +255,14 @@ namespace IdlePond.Jeu.Scene
             return bande < bandesOuvertes ? bande : (int?)null;
         }
 
+        /// Le pixel de la scène sous un point du champ, `x` et `y` comptés en pixels du dessin
+        /// depuis le coin haut gauche du champ ; null hors du champ (#74 : toucher l'arche).
+        public static Pixel PixelAuPoint(ChampDeCamera champ, int x, int y)
+        {
+            if (champ == null || x < 0 || y < 0 || x >= champ.Largeur || y >= champ.Hauteur) return null;
+            return new Pixel(champ.Gauche + x, champ.Haut - y);
+        }
+
         public static (int Premiere, int Derniere) BandesVisibles(ChampDeCamera champ, int nombreDeBandes)
         {
             if (nombreDeBandes <= 0) return (0, -1);

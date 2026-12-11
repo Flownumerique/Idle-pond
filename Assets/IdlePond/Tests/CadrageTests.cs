@@ -177,5 +177,16 @@ namespace IdlePond.Tests
             Assert.That(Cadrage.BandeAuPoint(new ChampDeCamera(0, 20, 360, 256), 5, 6), Is.Null, "au-dessus de la surface");
             Assert.That(Cadrage.BandeAuPoint(new ChampDeCamera(0, 0, 360, 256), 10, 6), Is.EqualTo(0));
         }
+
+        [Test, Description("#74 : un point du cadre dit le pixel de la scène qu'il montre, ou rien")]
+        public void Un_point_dit_son_pixel()
+        {
+            var champ = new ChampDeCamera(40, -166, 360, 256);
+            Assert.That(Cadrage.PixelAuPoint(champ, 0, 0), Is.EqualTo(new Pixel(40, -166)));
+            Assert.That(Cadrage.PixelAuPoint(champ, 10, 100), Is.EqualTo(new Pixel(50, -266)));
+            Assert.That(Cadrage.PixelAuPoint(champ, 360, 0), Is.Null, "hors du cadre");
+            Assert.That(Cadrage.PixelAuPoint(champ, 0, 256), Is.Null);
+            Assert.That(Cadrage.PixelAuPoint(champ, -1, 3), Is.Null);
+        }
     }
 }

@@ -84,6 +84,25 @@ namespace IdlePond.Tests
             Assert.That(lobe.X, Is.GreaterThan(Puits.BordDroit(lobe.Y)));
         }
     
+        [Test, Description("#74 : toucher l'arche, découverte ou tenue, ouvre sa fiche ; la cavité cachée n'est qu'une cavité")]
+        public void On_touche_l_arche()
+        {
+            var bandes = RegistreDArt.CAVITE_DU_REFUGE.Bande + 2;
+            foreach (var etat in new[] { EtatDeLArche.Affaissee, EtatDeLArche.Tenue })
+            {
+                var pixels = NoueElargie.Arche(bandes, etat);
+                Assert.That(pixels.All(p => NoueElargie.SurLArche(new Pixel(p.X, p.Y), etat, bandes)), Is.True,
+                    etat + " : tout ce qui est dessiné se touche");
+                Assert.That(NoueElargie.SurLArche(new Pixel(0, -8), etat, bandes), Is.False, "la berge n'est pas l'arche");
+                Assert.That(NoueElargie.SurLArche(new Pixel(pixels[0].X, pixels[0].Y), etat, RegistreDArt.CAVITE_DU_REFUGE.Bande), Is.False,
+                    "pas encore creusée : rien à toucher");
+            }
+            var c = RegistreDArt.CAVITE_DU_REFUGE;
+            var centre = new Pixel(c.X - 10, -(c.Bande + 1) * Gabarits.HAUTEUR_DE_BANDE + c.Hauteur);
+            Assert.That(NoueElargie.SurLArche(centre, EtatDeLArche.Cachee, bandes), Is.False);
+            Assert.That(NoueElargie.SurLArche(centre, EtatDeLArche.Tenue, bandes), Is.True);
+        }
+
         [Test, Description("#74 : l'arche suit le refuge — rien avant la découverte, affaissée puis tenue, d'un coup d'œil")]
         public void L_arche_a_deux_etats()
         {

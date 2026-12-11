@@ -50,6 +50,8 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement aVenir;
         /// Le refuge (2026-12-09, #74) : sa fiche vit dans la carte de la Noue, son lieu.
         readonly FicheDuRefuge refuge;
+        /// La fiche du refuge, pour y mener le défilement quand on touche l'arche (#74).
+        public VisualElement RacineDuRefuge => refuge?.Racine;
 
         static IEnumerable<Assise> LieuxLivres() => Assises.Toutes.Where(a => a.IndexPremierPalier < Assises.PALIERS_LIVRES);
 

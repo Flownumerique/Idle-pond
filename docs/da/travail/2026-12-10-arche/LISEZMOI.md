@@ -25,4 +25,4 @@ ligne droite hors de la natte du seuil.
 Sève court le long de l'arche, des deux pieds jusqu'au sommet, pétille et s'éteint (`Gerbes`,
 genre `Refuge`, sur l'événement `AmenagementRealise`). De la lumière en éclair, jamais en continu.
 
-Reste : toucher l'arche dans la scène pour ouvrir la fiche ; la recette dans Unity.
+Toucher l'arche dans la scène ouvre la fiche du refuge (2026-12-11) : une boîte autour de ce qui est dessiné, 6 pixels de marge pour le doigt. Reste : la recette dans Unity.
