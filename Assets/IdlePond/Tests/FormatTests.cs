@@ -229,7 +229,9 @@ namespace IdlePond.Tests
         public void L_unite_de_debit_ne_se_coupe_pas()
         {
             Assert.That(Format.UniteInsecable("niveau 2 · production 0 » 0,2 mana/s"),
-                Is.EqualTo("niveau 2 · production 0 » 0,2 mana/\u2060s"));
+                Is.EqualTo("niveau 2 · production 0 » 0,2\u00A0mana/\u2060s"));
+            Assert.That(Format.UniteInsecable("niveau 6 · production 4,36 k » 5,23 k mana/s"),
+                Is.EqualTo("niveau 6 · production 4,36 k » 5,23\u00A0k\u00A0mana/\u2060s"));
             Assert.That(Format.UniteInsecable("sans unité"), Is.EqualTo("sans unité"));
             Assert.That(Format.UniteInsecable(null), Is.Null);
         }

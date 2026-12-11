@@ -66,7 +66,17 @@ namespace IdlePond.Jeu.UI
             public BoutonDAchat AchatMax;
             /// Sous la fiche : où elle peut partir, ce qu'elle peut rapporter (spec du 2026-11-27).
             public Expedition Expedition;
+            /// Ticket #31 : les liens vers la mare (Observer) et le Carnet (son histoire).
+            public VisualElement Liens;
         }
+
+        /// <summary>
+        /// Ticket #31 (revue Espèces, §2) : depuis la fiche d'une tribu ralliée, aller voir son
+        /// banc dans la mare, ou son entrée du Carnet. Posés par la racine ; sans eux, pas de lien.
+        /// Ni l'un ni l'autre ne récolte ni ne dépense.
+        /// </summary>
+        public Action<string> SurObserver { get; set; }
+        public Action<string> SurHistoire { get; set; }
 
         readonly Action<string> surDeblocage;
         readonly Action<string> surNiveau;
@@ -321,6 +331,7 @@ namespace IdlePond.Jeu.UI
                         texteDuSeuil = Format.Remplir(E.LOT_EN_DECA, texteDuSeuil, niveau + lot.Crans);
                 }
                 if (texteDuSeuil != null) Elements.Poser(carte.Seuil, texteDuSeuil);
+                Elements.Montrer(carte.Liens, niveau > 0 && (SurObserver != null || SurHistoire != null));
                 Elements.Poser(carte.Achat.Libelle, libelle);
                 Elements.Poser(carte.Achat.Cout, Format.Cout(cout));
                 // Ticket #56 : payable, ou pourquoi pas — manque et attente, contenance.
@@ -495,6 +506,10 @@ namespace IdlePond.Jeu.UI
             carte.AchatMax.Racine.name = "lot-max-" + espece.Id;
             carte.Detail.Add(carte.AchatMax.Racine);
             carte.AchatMax.PoserLaRaisonDans(carte.Detail);
+            carte.Liens = Elements.Conteneur("rangee-espece-liens");
+            carte.Liens.Add(Lien(E.OBSERVER_LA_TRIBU, "observer-" + espece.Id, () => SurObserver?.Invoke(espece.Id)));
+            carte.Liens.Add(Lien(E.DECOUVRIR_SON_HISTOIRE, "histoire-" + espece.Id, () => SurHistoire?.Invoke(espece.Id)));
+            carte.Detail.Add(carte.Liens);
             infos.Add(carte.Detail);
 
             carte.Indice = Elements.Texte("doux xs");
@@ -524,6 +539,14 @@ namespace IdlePond.Jeu.UI
             groupe.Liste.Add(carte.Expedition.Racine);
 
             cartes.Add(carte);
+        }
+
+        static VisualElement Lien(string texte, string nom, Action surClic)
+        {
+            var lien = Elements.Conteneur("lien", nom);
+            lien.Add(Elements.Texte("sm", texte));
+            lien.AddManipulator(new Clic(surClic));
+            return lien;
         }
     }
 }

@@ -1503,6 +1503,17 @@
     margin-left: 12px;
 }
 
+/* Ticket #31 : Observer la tribu, Découvrir son histoire — sous les achats de la fiche. */
+.rangee-espece-liens {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.rangee-espece-liens > .lien {
+    margin: 0 24px 8px 0;
+}
+
 .renaissance-conseil {
     margin: 20px 0 30px 0;
 }
@@ -2260,9 +2271,13 @@
     flex-wrap: wrap;
 }
 
+/* Le libellé, puis l aperçu dessous (revue Expéditions §3) : `.bouton` est en ligne, ce
+   départ est en colonne — sinon les deux textes se collent et débordent (recette du 2026-12-11). */
 .expedition-depart {
+    flex-direction: column;
+    align-items: flex-start;
     margin: 12px 16px 0 0;
-    padding: 0 28px;
+    padding: 16px 28px;
 }
 
 /* Revue Expéditions §3 : sous le départ, ce qu il rapporte et ce qu il suspend. */

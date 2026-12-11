@@ -267,6 +267,17 @@ namespace IdlePond.Jeu.Scene
             if (bande.HasValue && Mode == ModeDeCadrage.Heros) Choisir(ModeDeCadrage.Lieu);
         }
 
+        /// Ticket #31 : la bande ouverte où vit le banc d'une espèce, ou null s'il n'y est pas
+        /// (pas encore creusée, ou pas encore ralliée).
+        public int? BandeDeLEspece(string espece)
+        {
+            var paliers = Vue?.Paliers;
+            if (paliers == null) return null;
+            for (var i = 0; i < paliers.Count; i++)
+                if (paliers[i].Espece?.Id == espece) return i;
+            return null;
+        }
+
         /// Choisir un cadrage. La vue d'ensemble demande deux profondeurs ; avant, le lieu la remplace.
         public void Choisir(ModeDeCadrage mode)
         {

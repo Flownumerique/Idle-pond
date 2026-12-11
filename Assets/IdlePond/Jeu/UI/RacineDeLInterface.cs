@@ -276,6 +276,8 @@ namespace IdlePond.Jeu.UI
                 (espece, lieu) => p.PartirEnExpedition(espece, lieu),
                 (id, crans) => p.MonterDe(id, crans),
                 id => p.MonterAuMaximum(id));
+            mare.SurObserver = ObserverLaTribu;
+            mare.SurHistoire = OuvrirLHistoireDeLaTribu;
             // Le gain prévu ne se calcule que tiroir de l'œuf ouvert : voir `Renaissance`.
             renaissance = new Renaissance(racine.Q<VisualElement>("renaissance"), gardees => p.Renaitre(gardees),
                 () => dock != null && dock.Actif == Tiroir.Oeuf,
@@ -1266,6 +1268,35 @@ namespace IdlePond.Jeu.UI
             }).StartingIn(50);
         }
         CarteDesProfondeurs carteDesProfondeurs;
+
+        /// <summary>
+        /// Ticket #31 : « Observer la tribu ». La caméra va à la bande de son banc (comme la carte
+        /// des profondeurs, #28) et le volet descend en compact pour rendre la mare, la fiche
+        /// toujours sous la main. Rien que la caméra : ni achat, ni récolte, le héros ne bouge pas.
+        /// </summary>
+        public void ObserverLaTribu(string espece)
+        {
+            var scene = SceneDessinee();
+            var bande = scene?.BandeDeLEspece(espece);
+            if (bande == null) return;
+            scene.MontrerLEnsemble(false);
+            scene.Observer(bande);
+            ChoisirLaHauteur(HauteurDuVolet.Compact);
+        }
+
+        /// <summary>
+        /// Ticket #31 : « Découvrir son histoire ». Le Carnet s'ouvre sur ses tribus, à l'entrée
+        /// de celle-ci ; elle n'y dit que ce que la partie a révélé (`Bibliotheque.Tribus`).
+        /// </summary>
+        public void OuvrirLHistoireDeLaTribu(string espece)
+        {
+            OuvrirLaBibliotheque(RayonDeLaBibliotheque.Tribus);
+            var entree = racine?.Q<VisualElement>("tribu-" + espece);
+            if (entree != null && defilement != null) defilement.schedule.Execute(() =>
+            {
+                if (dock != null && dock.Actif == Tiroir.Journal) defilement.ScrollTo(entree);
+            }).StartingIn(50);
+        }
 
         /// #136 : joue un son d'interface, si la scène et son joueur de sons sont là.
         void JouerLInterface(Scene.Effet effet) => SceneDessinee()?.JoueurDeSons?.Interface(effet);
