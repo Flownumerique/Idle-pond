@@ -30,7 +30,7 @@ namespace IdlePond.TestsDeJeu
         [TearDown]
         public void Ranger() => ServicesDePartie.Oublier();
 
-        static EtatJeu Epanouie()
+        internal static EtatJeu Epanouie()
         {
             var e = ScenePixelTests.EtatDeLaNoue(16, false);
             var bonus = new Dictionary<string, int>
