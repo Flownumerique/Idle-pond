@@ -493,7 +493,7 @@ namespace IdlePond.Tests
             var avant = partie.Etat;
             Assert.That(partie.ExaminerUnFichier(texte).Reussi, Is.True);
             Assert.That(partie.Etat, Is.SameAs(avant), "examiner ne remplace rien");
-            Assert.That(Directory.GetFiles(dossier), Is.Empty, "examiner n'écrit rien");
+            Assert.That(Directory.Exists(dossier) ? Directory.GetFiles(dossier) : Array.Empty<string>(), Is.Empty, "examiner n'écrit rien");
 
             var refuse = partie.ImporterUnFichier("bonjour", dossier);
             Assert.That(refuse.Reussi, Is.False);

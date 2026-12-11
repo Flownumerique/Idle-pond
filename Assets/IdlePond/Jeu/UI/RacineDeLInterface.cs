@@ -1268,7 +1268,7 @@ namespace IdlePond.Jeu.UI
         CarteDesProfondeurs carteDesProfondeurs;
 
         /// #136 : joue un son d'interface, si la scène et son joueur de sons sont là.
-        void JouerLInterface(Scene.Effet effet) => SceneDessinee()?.JoueurDeSons?.Interface(effet, Time.realtimeSinceStartupAsDouble);
+        void JouerLInterface(Scene.Effet effet) => SceneDessinee()?.JoueurDeSons?.Interface(effet);
 
         /// <summary>
         /// #136 : un toucher sur un bouton marqué `inactif` (un achat hors de portée, une action

@@ -56,6 +56,9 @@ namespace IdlePond.Jeu.Scene
         /// son d'une rafale. Le volume des effets et le mode silencieux s'appliquent par la
         /// `SourceSonore` de la source, comme pour les autres.
         /// </summary>
+        public void Interface(Effet effet) => Interface(effet, Time.realtimeSinceStartupAsDouble);
+
+        /// La même chose à un instant donné, en secondes du moteur (les tests tiennent l'instant).
         public void Interface(Effet effet, double instant)
         {
             if (!Sons.EstDInterface(effet) || sourceDInterface == null) return;
