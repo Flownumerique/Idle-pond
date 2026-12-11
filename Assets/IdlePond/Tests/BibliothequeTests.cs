@@ -148,7 +148,12 @@ namespace IdlePond.Tests
             var apres = etat with { Permanent = etat.Permanent with { Succes = succes } };
             Assert.That(Bibliotheque.HistoireOuverte(apres, "neonelle"), Is.True);
             Assert.That(Bibliotheque.HistoireOuverte(apres, "vairon"), Is.False, "pas de texte long : rien à ouvrir");
-            Assert.That(Textes.TEXTES_LONGS_DES_TRIBUS.Keys, Is.EquivalentTo(new[] { "neonelle", "archer", "hachette", "torpillon" }));
+            // L'Aven (textes de l'auteur), puis la Fosse, la Faille et la Saumure (validés le 2026-12-11) :
+            // chaque tribu des lieux III à VI a le sien, la Noue et le Gour n'en ont pas.
+            var lieuxAvecTextes = new[] { "aven", "fosse", "faille", "saumure" };
+            Assert.That(Textes.TEXTES_LONGS_DES_TRIBUS.Keys,
+                Is.EquivalentTo(Especes.Toutes.Where(e => lieuxAvecTextes.Contains(e.Assise)).Select(e => e.Id)));
+            Assert.That(Textes.TEXTES_LONGS_DES_TRIBUS.Values.All(t => !t.Contains("'")), Is.True, "l'apostrophe typographique");
         }
 }
 }

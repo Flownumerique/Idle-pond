@@ -373,9 +373,10 @@ namespace IdlePond.Noyau.Donnees
 
         /// <summary>
         /// Les textes longs du Carnet (#131, décision de l'auteur du 2026-12-10) : ils suggèrent
-        /// une histoire sans expliquer la nature du monde. Ceux de l'Aven sont de l'auteur. La
-        /// bibliothèque les ouvre quand la tribu atteint son seuil de 25 (`Bibliotheque`). Les
-        /// autres lieux attendent la validation de leurs textes.
+        /// une histoire sans expliquer la nature du monde. Ceux de l'Aven sont de l'auteur ; ceux
+        /// de la Fosse, de la Faille et de la Saumure, proposés, ont été validés tels quels le
+        /// 2026-12-11. La bibliothèque les ouvre quand la tribu atteint son seuil de 25
+        /// (`Bibliotheque`). Les tribus de la Noue et du Gour n'ont pas de texte long.
         /// </summary>
         public static readonly IReadOnlyDictionary<string, string> TEXTES_LONGS_DES_TRIBUS = new Dictionary<string, string>
         {
@@ -387,6 +388,18 @@ namespace IdlePond.Noyau.Donnees
                            "tourne son flanc vers les profondeurs. Nul ne sait ce qu’il y distingue.",
             ["torpillon"] = "Une ancienne cicatrice traverse le flanc du Grand Foudroyé. À chaque décharge, elle retrouve son " +
                             "éclat. Nul ne sait s’il porte la foudre ou si c’est elle qui le porte.",
+            // La Fosse, la Faille, la Saumure : proposés le 2026-12-10, intégrés tels quels sur décision de l'auteur du 2026-12-11.
+            ["givrin"] = "Leurs cités ne sont jamais finies. Le Maître tailleur reprend chaque nuit une arche que personne n’a vue s’effondrer.",
+            ["aveugle"] = "Leur chant revient parfois changé, comme s’il avait touché une paroi qui n’est sur aucune de leurs cartes. Le Premier Chanteur se tait alors longtemps.",
+            ["silure"] = "Le givre sur l’Ancêtre a l’épaisseur de plusieurs vies. Quand il ouvre les yeux, les plus jeunes s’écartent, et attendent une réponse qui ne vient pas encore.",
+            ["esturgeon"] = "La plaque fendue du Gardien des eaux n’a jamais repoussé. Il suit le même chemin depuis si longtemps que le fond en garde la forme.",
+            ["cyprin"] = "L’Étincelle ne s’arrête jamais au même endroit. Là où elle a tourné, l’eau reste chaude un moment, puis l’oublie.",
+            ["salamandre"] = "On a vu la Mère des braises perdre ses branchies dans une coulée, et les retrouver le lendemain, plus sombres. Elle ne semble pas avoir souffert.",
+            ["dormeur"] = "Les coques ouvertes sont plus nombreuses que les dormeurs. Le Scellé garde au flanc un éclat de la sienne, et ne s’en défait pas.",
+            ["bichir"] = "La crête du Vieux Dragon est ébréchée en trois endroits. Les jeunes soufflent leur vapeur vers lui, comme pour lui rendre quelque chose.",
+            ["myxine"] = "Ce que la Plus-Ancienne a scellé ne s’ouvre plus. Le sel sur sa peau est plus vieux que la mer qui l’entoure.",
+            ["chimere"] = "L’Œil d’argent regarde parfois un point où il n’y a rien. Les autres attendent, puis reprennent leur dérive.",
+            ["coelacanthe"] = "Leurs traces ne s’effacent pas. Certaines vont vers des endroits où plus aucun d’eux ne va.",
         };
 
         public static string HistoireDeLaTribu(string espece) =>
