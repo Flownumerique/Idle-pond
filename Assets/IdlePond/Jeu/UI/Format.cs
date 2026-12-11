@@ -375,10 +375,16 @@ namespace IdlePond.Jeu.UI
         /// <summary>
         /// « mana/s » ne se coupe pas au « / » en fin de ligne (recette du 2026-12-11 : « mana/ »
         /// puis « s » seul à la ligne). Un « word joiner » (U+2060, invisible) après le « / » :
-        /// la balise `nobr` essayée d'abord n'a rien changé à l'écran.
+        /// la balise `nobr` essayée d'abord n'a rien changé à l'écran. Le montant qui précède
+        /// reste avec son unité : espaces insécables entre le nombre, son suffixe et « mana/s »
+        /// (« 5,23 » puis « k mana/s » à la ligne, même recette).
         /// </summary>
         public static string UniteInsecable(string texte) =>
-            texte?.Replace("mana/s", "mana/\u2060s");
+            texte == null ? null
+                : UNITE_DE_DEBIT.Replace(texte, m => m.Groups[1].Value + "\u00A0" + (m.Groups[2].Success ? m.Groups[2].Value + "\u00A0" : "") + "mana/\u2060s");
+
+        static readonly System.Text.RegularExpressions.Regex UNITE_DE_DEBIT =
+            new System.Text.RegularExpressions.Regex(@"(\d) (?:([kMGTPE]) )?mana/s");
 
         /// Ticket #56 : la cause d'un achat qui attend, en une ligne ; null s'il est payable.
         public static string RaisonDeBlocage(Disponibilite d)

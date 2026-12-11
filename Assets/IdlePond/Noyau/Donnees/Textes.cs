@@ -826,6 +826,10 @@ namespace IdlePond.Noyau.Donnees
             public const string ESPECE_QUI_S_ATTARDE = "un banc s’attarde";
             public const string VERBE_DEBLOQUER = "Accueillir";
             public const string MONTER = "Améliorer";
+            /// Ticket #31 : depuis la fiche d'une tribu, aller voir son banc dans la mare, ou lire
+            /// son entrée du Carnet. Consulter ne dépense rien.
+            public const string OBSERVER_LA_TRIBU = "Observer la tribu";
+            public const string DECOUVRIR_SON_HISTOIRE = "Découvrir son histoire";
             /// Le bouton d'un lot de niveaux : « Améliorer · +7 niveaux ».
             public const string MONTER_PLUSIEURS = "Améliorer · +{0} niveaux";
             /// Les deux façons de monter, choisies en tête du tiroir « Espèces ».
