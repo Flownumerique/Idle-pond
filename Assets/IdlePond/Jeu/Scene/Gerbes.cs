@@ -27,6 +27,9 @@ namespace IdlePond.Jeu.Scene
         /// Le refuge est construit (#74, spec §6.1) : la Sève court le long de l'arche tenue,
         /// de ses deux pieds à son sommet, et s'éteint — la satisfaction de l'instant, en éclair.
         Refuge,
+        /// Observer une tribu (#31, revue Espèces §2) : un anneau d'eau claire s'ouvre lentement
+        /// autour de son banc, une fois. Un regard, pas une récompense : ni or, ni étoiles.
+        Regard,
     }
 
     /// `Origine` : d'où elle jaillit, en pixels de la scène ; `Debut` : l'instant de la scène.
@@ -53,6 +56,7 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Apport => 1.4,
             GenreDeGerbe.Pente => 2.0,
             GenreDeGerbe.Refuge => 2.4,
+            GenreDeGerbe.Regard => 1.4,
             _ => 1.6,
         };
 
@@ -66,6 +70,7 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Apport => 5,
             GenreDeGerbe.Pente => 9,
             GenreDeGerbe.Refuge => 30,
+            GenreDeGerbe.Regard => 16,
             _ => 18,
         };
 
@@ -81,6 +86,7 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Apport => new[] { 0xFFE070, 0xFFFBEA },
             GenreDeGerbe.Pente => new[] { 0xFFE070, 0xD8FFF0 },
             GenreDeGerbe.Refuge => new[] { 0x8FE070, 0xFFE070, 0xDFFFA0 },
+            GenreDeGerbe.Regard => new[] { 0xD8FFF0, 0xBFEAFF },
             _ => new[] { 0x4A3424, 0x6A4C30 },
         };
 
@@ -93,7 +99,8 @@ namespace IdlePond.Jeu.Scene
         public static bool Brille(GenreDeGerbe genre, int couleur) => genre switch
         {
             GenreDeGerbe.Percee => couleur < 3,
-            GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente or GenreDeGerbe.Refuge => true,
+            // Le regard aussi : un banc observé au fond, dans l'ombre, doit rester trouvable.
+            GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente or GenreDeGerbe.Refuge or GenreDeGerbe.Regard => true,
             _ => false,
         };
 
@@ -149,6 +156,13 @@ namespace IdlePond.Jeu.Scene
                         var rayonDOnde = 6 + 22 * a;
                         dx = Math.Cos(angleDOnde) * rayonDOnde;
                         dy = Math.Sin(angleDOnde) * rayonDOnde * 0.35;
+                        break;
+                    case GenreDeGerbe.Regard:
+                        // Un anneau plus large et plus lent que l'onde, aplati comme une surface.
+                        var angleDuRegard = 2 * Math.PI * i / NombreDe(gerbe.Genre);
+                        var rayonDuRegard = 12 + 26 * Math.Sqrt(a);
+                        dx = Math.Cos(angleDuRegard) * rayonDuRegard;
+                        dy = Math.Sin(angleDuRegard) * rayonDuRegard * 0.5;
                         break;
                     case GenreDeGerbe.Apport:
                         // Des grains qui montent en ondulant, de la tribu vers la surface.

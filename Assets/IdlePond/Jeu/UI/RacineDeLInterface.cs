@@ -514,11 +514,67 @@ namespace IdlePond.Jeu.UI
         }
 
         /// Navigation du 2026-12-08 (#26) : la hauteur du volet, gardée le temps de la session.
-        public void ChoisirLaHauteur(HauteurDuVolet hauteur)
+        public void ChoisirLaHauteur(HauteurDuVolet hauteur) => ChoisirLaHauteur(hauteur, null);
+
+        /// `garder` : l'élément à garder en vue (le lien touché), sinon le plus haut de la vue.
+        void ChoisirLaHauteur(HauteurDuVolet hauteur, VisualElement garder)
         {
+            var ancre = garder != null ? AncreSur(garder) : AncreDuDefilement();
             Volet.Retenir(TiroirOuvert, hauteur);
             Volet.Replie = false;
             AppliquerLeVolet();
+            Reancrer(ancre);
+        }
+
+        /// <summary>
+        /// Changer la taille du volet ne doit pas perdre la lecture (#31, recette du 2026-12-11) :
+        /// en paysage, le volet compact est une colonne étroite, le texte s'y replie et la liste
+        /// double de hauteur — un défilement gardé en pixels montrerait une autre carte. On retient
+        /// l'élément nommé le plus haut encore visible et sa distance au haut de la vue ; après la
+        /// mise en page, on le remet à la même distance.
+        /// </summary>
+        (VisualElement Element, float Ecart)? AncreDuDefilement()
+        {
+            if (defilement == null || TiroirOuvert == Tiroir.Aucun) return null;
+            var vue = defilement.contentViewport.worldBound;
+            if (!(vue.height > 0f)) return null;
+            VisualElement meilleur = null;
+            var ecart = float.MaxValue;
+            defilement.contentContainer.Query<VisualElement>().ForEach(e =>
+            {
+                if (string.IsNullOrEmpty(e.name) || e.resolvedStyle.display == DisplayStyle.None) return;
+                var b = e.worldBound;
+                if (!(b.height > 0f) || b.yMax <= vue.yMin || b.yMin >= vue.yMax) return;
+                var d = b.yMin - vue.yMin;
+                if (d >= -b.height && Mathf.Abs(d) < Mathf.Abs(ecart)) { meilleur = e; ecart = d; }
+            });
+            return meilleur == null ? null : (meilleur, ecart);
+        }
+
+        /// L'élément à garder, à sa distance du haut de la vue, bornée pour qu'il y tienne encore
+        /// quand la vue rétrécit (volet compact) : au plus au premier tiers.
+        (VisualElement Element, float Ecart)? AncreSur(VisualElement element)
+        {
+            if (defilement == null || element?.panel == null) return null;
+            var vue = defilement.contentViewport.worldBound;
+            var ecart = element.worldBound.yMin - vue.yMin;
+            return (element, Mathf.Clamp(ecart, 0f, vue.height / 3f));
+        }
+
+        void Reancrer((VisualElement Element, float Ecart)? ancre)
+        {
+            if (ancre == null) return;
+            var (element, ecart) = ancre.Value;
+            void Recaler()
+            {
+                if (defilement == null || element.panel == null) return;
+                var d = element.worldBound.yMin - defilement.contentViewport.worldBound.yMin;
+                if (Mathf.Abs(d - ecart) < 0.5f) return;
+                defilement.scrollOffset = new Vector2(defilement.scrollOffset.x, defilement.scrollOffset.y + d - ecart);
+            }
+            // Deux passes : la mise en page de la liste peut demander plus d'une image.
+            defilement.schedule.Execute(Recaler);
+            defilement.schedule.Execute(Recaler).StartingIn(120);
         }
 
         /// La hauteur du tiroir ouvert (ou celle d'ouverture, tiroir fermé).
@@ -1281,7 +1337,9 @@ namespace IdlePond.Jeu.UI
             if (bande == null) return;
             scene.MontrerLEnsemble(false);
             scene.Observer(bande);
-            ChoisirLaHauteur(HauteurDuVolet.Compact);
+            scene.Regarder(espece);
+            // La fiche reste sous la main dans le volet réduit : on garde son lien en vue.
+            ChoisirLaHauteur(HauteurDuVolet.Compact, racine?.Q<VisualElement>("observer-" + espece));
         }
 
         /// <summary>
