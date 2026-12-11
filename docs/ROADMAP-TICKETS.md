@@ -12,8 +12,8 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | à concevoir | 32 |
 | prêt à développer | 1 |
 | en développement | 17 |
-| en attente d'art | 5 |
-| en attente de recette | 19 |
+| en attente d'art | 4 |
+| en attente de recette | 20 |
 
 Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52, #59, #131, #134,
 #135, #136, #137), puis #56, #66, #132, #133, #138 ; le soir, décisions de l'auteur appliquées (#130, #131 à #134, #138). Le code d'interface de ce lot n'a pas été compilé dans Unity.
@@ -86,7 +86,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 
 | # | Ticket | Priorité | État | Reste |
 |---|---|---|---|---|
-| #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | en attente d'art | 2026-12-10 (nuit) : prototypes visuels des quatre associations (`outils/da/planche_corps.py`, `docs/da/travail/2026-12-10-corps/`), validés par l'auteur le 2026-12-10 (ventre, pendeloques, paliers de croissance pour le moment) ; reste l'intégration en calques dans `HerosEnPixels`. Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
+| #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | en attente de recette | 2026-12-11 : ventre, pendeloques (breloques des reliques tenues) et détails de croissance **intégrés** à la scène et au portrait (`Scene/CorpsDeLAlevin`, `Art/Heros/ameliorations/`), à voir dans Unity ; l'onde du toucher reste un prototype. 2026-12-10 (nuit) : prototypes visuels des quatre associations (`outils/da/planche_corps.py`, `docs/da/travail/2026-12-10-corps/`), validés par l'auteur le 2026-12-10 (ventre, pendeloques, paliers de croissance pour le moment) ; reste l'intégration en calques dans `HerosEnPixels`. Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
 | #65 | Étudier le rendement variable des expéditions (95–125 %) | P1 | en attente de recette | Implémenté et vérifié sous .NET (11 tests, parité, rythme inchangé : Finding 16). Reste : voir l.aperçu et le retour dans Unity. |
 
 ## Phase 5 — Contenu et DA

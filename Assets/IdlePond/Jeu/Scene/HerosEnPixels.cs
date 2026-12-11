@@ -44,6 +44,8 @@ namespace IdlePond.Jeu.Scene
         readonly List<Light2D> lueurs = new List<Light2D>();
         readonly List<Eclat> eclats = new List<Eclat>();
         readonly List<SpriteRenderer> eveil = new List<SpriteRenderer>();
+        /// Ce que son corps montre de ses achats (#63) : ventre, croissance, fils et breloques.
+        readonly List<SpriteRenderer> ameliorations = new List<SpriteRenderer>();
         readonly List<SpriteRenderer> etoiles = new List<SpriteRenderer>();
         SpriteRenderer corps;
         SpriteRenderer rubans;
@@ -96,6 +98,9 @@ namespace IdlePond.Jeu.Scene
         public int NombreDEtoiles => etoiles.Count;
         /// Les calques d'éveil posés : runes, rubans, anneau, aura (les étoiles à part).
         public int NombreDeCalquesDEveil => eveil.Count;
+
+        /// Les calques du corps posés (#63), pour les tests.
+        public int NombreDeCalquesDuCorps => ameliorations.Count;
         public bool EclairAllume => eclair != null && eclair.enabled;
         /// L'intensité de sa lumière propre ; 0 si elle est éteinte (près du jour).
         public float IntensiteDeSaLumiere => sienne != null && sienne.enabled ? sienne.intensity : 0f;
@@ -162,6 +167,7 @@ namespace IdlePond.Jeu.Scene
                 rang += 1;
             }
             corps.color = TeinteDuCorps(heros.Couches);
+            PoserSonCorps(heros.Corps, corps.color);
             PoserSonEveil(heros.Renaissances);
             if (EnRenouveau) Montrer(false);
         }
@@ -184,6 +190,7 @@ namespace IdlePond.Jeu.Scene
         {
             if (corps != null) corps.enabled = visible;
             foreach (var m in marques) if (m != null) m.enabled = visible;
+            foreach (var a in ameliorations) if (a != null) a.enabled = visible;
             foreach (var r in eveil) if (r != null) r.enabled = visible;
             foreach (var e in etoiles) if (e != null) e.enabled = visible;
         }
@@ -243,6 +250,40 @@ namespace IdlePond.Jeu.Scene
             var h = Mathf.RoundToInt(sprite.rect.height);
             renouveau.transform.localPosition = new Vector3((c.Largeur - w) / 2 + dx, (c.Hauteur - h) / 2, 0f);
         }
+
+        /// <summary>
+        /// Ce que son corps montre de ses achats (#63, phase A) : le ventre réchauffé et les
+        /// détails de croissance, teintés comme le corps, sous ses marques ; les fils des
+        /// pendeloques, et la breloque de chaque relique tenue, de la couleur de son lieu. Les
+        /// calques sont posés en avant de la queue : ils ne bougent pas pendant la nage. Les
+        /// fils dépassent sous le ventre : leur image a quatre pixels de plus, en bas.
+        /// </summary>
+        void PoserSonCorps(VueDuCorps vue, Color teinte)
+        {
+            foreach (var a in ameliorations) if (a != null) Object.Destroy(a.gameObject);
+            ameliorations.Clear();
+            var art = catalogue != null ? catalogue.AmeliorationsDe(stade) : null;
+            if (vue == null || art == null) return;
+            const int SOUS_LE_VENTRE = -4;
+            void PoserUnCalque(string nom, Sprite sprite, int y, int ordre, Color couleur)
+            {
+                if (sprite == null) return;
+                var rendu = Briques.Poser(racine, nom, sprite, 0, y, ordre);
+                rendu.color = couleur;
+                ameliorations.Add(rendu);
+            }
+            if (vue.Ventre > 0) PoserUnCalque("Ventre", Au(art.Ventre, vue.Ventre - 1), 0, OrdreDeRendu.VENTRE, teinte);
+            if (vue.Croissance > 0) PoserUnCalque("Croissance", Au(art.Croissance, vue.Croissance - 1), 0, OrdreDeRendu.CROISSANCE, teinte);
+            for (var e = 0; e < vue.Emplacements; e++)
+            {
+                PoserUnCalque("Fil " + e, Au(art.Fils, e), SOUS_LE_VENTRE, OrdreDeRendu.PENDELOQUES, Color.white);
+                if (vue.Breloques != null && e < vue.Breloques.Count)
+                    PoserUnCalque("Breloque " + e, Au(art.Breloques, e), SOUS_LE_VENTRE, OrdreDeRendu.PENDELOQUES + 1,
+                        Briques.Couleur(CorpsDeLAlevin.CouleurDeLaBreloque(vue.Breloques[e])));
+            }
+        }
+
+        static Sprite Au(Sprite[] images, int i) => images != null && i >= 0 && i < images.Length ? images[i] : null;
 
         /// Son éveil (bible v0.4, d'après da-3) : I les runes sur lui ; II les rubans du voile
         /// qui sortent de sa queue ; III l'anneau et les étoiles qui y tournent ; IV l'aura. Les

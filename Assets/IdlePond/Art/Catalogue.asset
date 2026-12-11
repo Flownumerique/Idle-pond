@@ -58,6 +58,75 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 1532e0811770afc4d9508264bdf1794b, type: 3}
     Anneau: {fileID: 21300000, guid: 2c371ff774a2aa7488378bce08c78e47, type: 3}
     Aura: {fileID: 21300000, guid: c76773ab650f58248984b96b1b0c9b6a, type: 3}
+  Ameliorations:
+  - Ventre:
+    - {fileID: 21300000, guid: d5d3007e6d2941fb9ae1abe11b85f787, type: 3}
+    - {fileID: 21300000, guid: f8349099df954ba4b1953d2c30ea8d19, type: 3}
+    - {fileID: 21300000, guid: e3a76728487840ecb0aa9703c5560aaa, type: 3}
+    - {fileID: 21300000, guid: 454a5d92d67b441ca8dff59a553bafe4, type: 3}
+    Croissance: []
+    Fils:
+    - {fileID: 21300000, guid: 152e8b410dd140429708a4edada41aea, type: 3}
+    - {fileID: 21300000, guid: 762c940ec0074427a62b2fadda756c13, type: 3}
+    - {fileID: 21300000, guid: e89805e5a8d5492e9550fb8187bf92b5, type: 3}
+    - {fileID: 21300000, guid: d1590ff946fc495684f0cb596db65829, type: 3}
+    Breloques:
+    - {fileID: 21300000, guid: d725fdd79d5d44f98393615ea5681ff9, type: 3}
+    - {fileID: 21300000, guid: 57d5ae723d5e4843a8fd14bf8264ce56, type: 3}
+    - {fileID: 21300000, guid: ce6f8995fb9b45179684b0f51138bc4f, type: 3}
+    - {fileID: 21300000, guid: 51de0db3d49748788635661d66359005, type: 3}
+  - Ventre:
+    - {fileID: 21300000, guid: d95fbfc6abfc4d0dba6e30d401d785d5, type: 3}
+    - {fileID: 21300000, guid: ff147c1e61d34b1cb8dd3807f3161222, type: 3}
+    - {fileID: 21300000, guid: cb1a9a59d4004aa99c9e24a2081944fa, type: 3}
+    - {fileID: 21300000, guid: 7b7de30dfb5944208e80ce59a18a143d, type: 3}
+    Croissance: []
+    Fils:
+    - {fileID: 21300000, guid: 6a40d38d86ce4622bd28bdeceedbe449, type: 3}
+    - {fileID: 21300000, guid: 306f65d30abc4a55acdbea35495978dd, type: 3}
+    - {fileID: 21300000, guid: 9cd1866396c34ead90d1e6802d399712, type: 3}
+    - {fileID: 21300000, guid: 1a6ba26c79ee452b83308f792d8b7e5e, type: 3}
+    Breloques:
+    - {fileID: 21300000, guid: f33dd48c1e5f47a89a6090e5ba850631, type: 3}
+    - {fileID: 21300000, guid: 0466f99afef04aafa00f1379a3999785, type: 3}
+    - {fileID: 21300000, guid: 8edb96a22cae409c8aa6fb553a70c1ee, type: 3}
+    - {fileID: 21300000, guid: 4463dfd251b8430baa8b3fe32d4638b5, type: 3}
+  - Ventre:
+    - {fileID: 21300000, guid: 5bfaebba7cbd4b569b37d747f76e4aa2, type: 3}
+    - {fileID: 21300000, guid: 28e4492a73054e78831f8b7025073c00, type: 3}
+    - {fileID: 21300000, guid: f73f213b614942e88b05e78e06abdcea, type: 3}
+    - {fileID: 21300000, guid: 2c0538426bff449ca7dc7257b2df5e38, type: 3}
+    Croissance:
+    - {fileID: 21300000, guid: 95ccf34ac4f0462e9769e2c94ebb54c5, type: 3}
+    - {fileID: 21300000, guid: 95696a89cd574eafa46320b88410c0ca, type: 3}
+    - {fileID: 21300000, guid: c6e18026e25748de92672870118c9495, type: 3}
+    - {fileID: 21300000, guid: e085d478407747619fe5ea9f877695eb, type: 3}
+    Fils:
+    - {fileID: 21300000, guid: f150733c7b0e4b599cf5d967edd13065, type: 3}
+    - {fileID: 21300000, guid: 7795218630a54ca380f3159c87c066c5, type: 3}
+    - {fileID: 21300000, guid: fbe066151e79497caa4658d5ce98ba85, type: 3}
+    - {fileID: 21300000, guid: a96599ea34bb4196b8c0b3e9a8ef3ab9, type: 3}
+    Breloques:
+    - {fileID: 21300000, guid: bc53935412fd4f5b8d14054ab60d9581, type: 3}
+    - {fileID: 21300000, guid: 9ddee58dadb14bf084491c7020c2cc6b, type: 3}
+    - {fileID: 21300000, guid: e53613612f864ac183c065f48582d676, type: 3}
+    - {fileID: 21300000, guid: 6d1518aa73da40938973ec2cafa8cb43, type: 3}
+  - Ventre:
+    - {fileID: 21300000, guid: 230338b20eef4653984cfc9224654684, type: 3}
+    - {fileID: 21300000, guid: 389edfd879ba47aa9d88c5f7acadcad5, type: 3}
+    - {fileID: 21300000, guid: 2fec267f2bb14a8b8e5265de307c4274, type: 3}
+    - {fileID: 21300000, guid: 0f383055f9a44615bc1e759606401cb6, type: 3}
+    Croissance: []
+    Fils:
+    - {fileID: 21300000, guid: c705c84893704f418136a6b60b957b07, type: 3}
+    - {fileID: 21300000, guid: 1c6f293b8a364a0baf0d9fd75175db4a, type: 3}
+    - {fileID: 21300000, guid: ebfb10e1053a43a486ce087529bc477f, type: 3}
+    - {fileID: 21300000, guid: 8496b503211242549c755cc296be94bc, type: 3}
+    Breloques:
+    - {fileID: 21300000, guid: f6361903a308415bac53b220cd3f8823, type: 3}
+    - {fileID: 21300000, guid: 58f331350d294cb190c05472b52c8022, type: 3}
+    - {fileID: 21300000, guid: b5d5dcf10485400a8e0f4208cab285ed, type: 3}
+    - {fileID: 21300000, guid: 131c157f710947d1a74a1a0d9914fe96, type: 3}
   Etoile: {fileID: 21300000, guid: 3082718ebcb913a4d878beed90868f88, type: 3}
   Oeuf: {fileID: 21300000, guid: ff3cbad166333244fbe64a8550c62907, type: 3}
   OeufFendu: {fileID: 21300000, guid: c026eda2ca6f7bc4386c993e89858547, type: 3}

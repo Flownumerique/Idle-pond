@@ -41,6 +41,16 @@ namespace IdlePond.Jeu.Scene
 
         public Images[] Corps = Array.Empty<Images>();
         public EveilDUnStade[] Eveils = Array.Empty<EveilDUnStade>();
+        /// Ce que le corps montre de ses achats (#63), par stade : le ventre (4 paliers), la
+        /// croissance (4 paliers, au stade 2 seulement), le fil et la breloque de chaque emplacement.
+        [Serializable] public sealed class AmeliorationsDUnStade
+        {
+            public Sprite[] Ventre = Array.Empty<Sprite>();
+            public Sprite[] Croissance = Array.Empty<Sprite>();
+            public Sprite[] Fils = Array.Empty<Sprite>();
+            public Sprite[] Breloques = Array.Empty<Sprite>();
+        }
+        public AmeliorationsDUnStade[] Ameliorations = Array.Empty<AmeliorationsDUnStade>();
         public Sprite Etoile;
         /// Le renouveau (bible v0.4, d'après da-1), joué à chaque renaissance : l'œuf, l'œuf
         /// fendu, les deux images de la larve.
@@ -70,6 +80,8 @@ namespace IdlePond.Jeu.Scene
         public Sprite CorpsDe(int stade, int image) => A(A(Corps, stade)?.Sprites, image);
 
         public EveilDUnStade EveilDe(int stade) => A(Eveils, stade);
+
+        public AmeliorationsDUnStade AmeliorationsDe(int stade) => A(Ameliorations, stade);
 
         public Sprite MarqueDe(string assise, int stade) =>
             A(Marques?.FirstOrDefault(m => m != null && m.Assise == assise)?.ParStade, stade);

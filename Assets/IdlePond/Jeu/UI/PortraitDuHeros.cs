@@ -116,7 +116,9 @@ namespace IdlePond.Jeu.UI
             var eveil = Scene.Gabarits.EveilDe(etat.Permanent.NombreDeRenaissances);
             var nombreDEtoiles = Scene.Gabarits.EtoilesDe(etat.Permanent.NombreDeRenaissances);
             var premier = art != null ? art.CorpsDe(s, 0) : null;
-            var clef = premier == null ? "" : s + "|" + eveil + "|" + nombreDEtoiles + "|" + string.Join(",", couches) + "|" + art.GetEntityId();
+            // Ce que son corps montre de ses achats (#63) : les mêmes données que la scène.
+            var vueDuCorps = Scene.CorpsDeLAlevin.De(etat);
+            var clef = premier == null ? "" : s + "|" + eveil + "|" + nombreDEtoiles + "|" + string.Join(",", couches) + "|" + vueDuCorps.Clef + "|" + art.GetEntityId();
             if (clef == pose) return Dessine;
             pose = clef;
             Dessine = premier != null;
@@ -138,7 +140,9 @@ namespace IdlePond.Jeu.UI
             if (eveil >= 3 && ev?.Anneau != null) Ajouter("portrait-anneau", ev.Anneau, 0, 0);
             if (eveil >= 2 && ev != null && ev.Voile.Length > 0) voile = Ajouter("portrait-voile", ev.Voile[0], 0, 0);
             corps = Ajouter("portrait-corps", premier, m, m, c.Largeur, c.Hauteur);
-            Calque(corps, premier, Scene.HerosEnPixels.TeinteDuCorps(couches));
+            var teinte = Scene.HerosEnPixels.TeinteDuCorps(couches);
+            Calque(corps, premier, teinte);
+            AjouterLeCorps(art.AmeliorationsDe(s), vueDuCorps, m, teinte);
             foreach (var assise in couches)
             {
                 var marque = art.MarqueDe(assise, s);
@@ -174,6 +178,27 @@ namespace IdlePond.Jeu.UI
         {
             marqueChoisie = id;
             foreach (var (element, marque, _) in points) Elements.Marquer(element, "choisi", marque.Id == id);
+        }
+
+        /// Le ventre et la croissance, teintés comme le corps ; les fils des pendeloques et leurs
+        /// breloques, de la couleur du lieu, qui dépassent de quatre pixels sous le ventre.
+        void AjouterLeCorps(Scene.CatalogueDArt.AmeliorationsDUnStade art, Scene.VueDuCorps vue, int m, Color teinte)
+        {
+            if (art == null || vue == null) return;
+            Sprite Au(Sprite[] images, int i) => images != null && i >= 0 && i < images.Length ? images[i] : null;
+            void PoserUnCalque(string nom, Sprite sprite, Color couleur)
+            {
+                if (sprite == null) return;
+                Calque(Ajouter(nom, sprite, m, m), sprite, couleur);
+            }
+            if (vue.Ventre > 0) PoserUnCalque("portrait-ventre", Au(art.Ventre, vue.Ventre - 1), teinte);
+            if (vue.Croissance > 0) PoserUnCalque("portrait-croissance", Au(art.Croissance, vue.Croissance - 1), teinte);
+            for (var e = 0; e < vue.Emplacements; e++)
+            {
+                PoserUnCalque("portrait-fil-" + e, Au(art.Fils, e), Color.white);
+                if (vue.Breloques != null && e < vue.Breloques.Count)
+                    PoserUnCalque("portrait-breloque-" + e, Au(art.Breloques, e), Scene.Briques.Couleur(Scene.CorpsDeLAlevin.CouleurDeLaBreloque(vue.Breloques[e])));
+            }
         }
 
         VisualElement Ajouter(string nom, Sprite sprite, int x, int y, int largeur = -1, int hauteur = -1)

@@ -35,7 +35,7 @@ que le runner.
 
 **Les tests purs hors d'Unity** (2026-12-09) : `dotnet test outils/dotnet/IdlePond.Pur.csproj`
 compile le noyau, le simulateur, la partie et la persistance, et les tests EditMode qui ne touchent
-pas au moteur : **479 tests** (2026-12-10), dont la parité, le canon, le lexique, l'équivalence de pas et la
+pas au moteur : **485 tests** (2026-12-10), dont la parité, le canon, le lexique, l'équivalence de pas et la
 sauvegarde, en un peu plus d'une minute. Ils tournent à chaque push sur un runner GitHub, **sans
 licence**, et en local avec le SDK .NET 8. Ils ne remplacent pas la suite Unity : l'interface, la
 scène, PlayMode et les captures n'y sont pas. Un nouveau fichier qui demande Unity s'ajoute à la

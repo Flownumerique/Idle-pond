@@ -402,6 +402,15 @@ namespace IdlePond.Tests
                 Assert.That(eveil.Voile.Length == 2 && eveil.Voile.All(v => v != null), Is.True);
                 Assert.That(eveil.Anneau, Is.Not.Null);
                 Assert.That(eveil.Aura, Is.Not.Null);
+                // Le corps de l'alevin (#63) : quatre paliers de ventre, un fil et une breloque par
+                // emplacement ; la croissance au stade 2 seulement.
+                var corps = catalogue.AmeliorationsDe(stade);
+                Assert.That(corps, Is.Not.Null, $"corps du stade {stade}");
+                Assert.That(corps.Ventre.Length == CorpsDeLAlevin.RANGS_DU_VENTRE.Count && corps.Ventre.All(v => v != null), Is.True, $"ventre du stade {stade}");
+                Assert.That(corps.Fils.Length == CorpsDeLAlevin.EMPLACEMENTS && corps.Fils.All(v => v != null), Is.True, $"fils du stade {stade}");
+                Assert.That(corps.Breloques.Length == CorpsDeLAlevin.EMPLACEMENTS && corps.Breloques.All(v => v != null), Is.True, $"breloques du stade {stade}");
+                Assert.That(corps.Croissance.Length, Is.EqualTo(stade == CorpsDeLAlevin.STADE_DE_LA_CROISSANCE ? CorpsDeLAlevin.NIVEAUX_DE_CROISSANCE.Count : 0));
+                Assert.That(corps.Croissance.All(v => v != null), Is.True);
             }
             foreach (var espece in Chemins.EspecesLivrees())
             {

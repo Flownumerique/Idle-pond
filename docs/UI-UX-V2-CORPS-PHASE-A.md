@@ -67,6 +67,13 @@ aux prototypes : **ce ne sont pas des seuils économiques**. Pendeloques : lisib
 quatre gros ornements sur un petit héros. La **phase B** (de vraies améliorations corporelles à
 effet de jeu) reste une piste importante, étudiée après évaluation de la phase A.
 
+## 4 bis. Calques validés et intégrés (2026-12-10, 2026-12-11)
+
+L'auteur a validé la teinte du ventre, les pendeloques et les paliers de croissance (48, 96, 160,
+220 — pour le moment) sur la planche `docs/da/travail/2026-12-10-corps/`. Ils sont posés dans la
+scène et le portrait (`Scene/CorpsDeLAlevin`, `Art/Heros/ameliorations/`). L'onde du toucher
+reste un prototype.
+
 ## 5. Ce qui restait à décider (avant le 2026-12-09)
 
 - Valider ou rejeter chacune des quatre associations, et leurs paliers visuels.
