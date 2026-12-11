@@ -38,6 +38,14 @@ const LOADERS = {
   attente: `window.createUnityInstance = function (c, conf, p) { p(0.3); return new Promise(function () {}); };`,
   banniere: `window.createUnityInstance = function (c, conf) {
                conf.showBanner("Unable to parse Build/j.framework.js.gz!", "error"); return new Promise(function () {}); };`,
+  // Données absentes (404) : Unity rejette ensuite avec une erreur sans rapport (vu en ligne le 2026-12-11).
+  donneesAbsentes: `window.createUnityInstance = function (c, conf, p) { p(0.1);
+               return fetch("Build/j.data").then(function (r) { return r.ok ? r.arrayBuffer() : undefined; })
+                 .then(function (d) { return d.subarray(0); }); };`,
+  // Connexion coupée en plein téléchargement du moteur : la promesse rejette avec un texte générique.
+  moteurCoupe: `window.createUnityInstance = function () {
+               return fetch("http://127.0.0.1:1/Build/j.wasm").catch(function () {
+                 return Promise.reject("Error: wasm trace at 0x1234 /secret/path"); }); };`,
 };
 
 async function servir(cas, versionJson) {
@@ -74,7 +82,7 @@ function verifier(nom, condition) { if (!condition) echecs.push(nom); console.lo
 (async () => {
   const navigateur = await playwright.chromium.launch();
   try {
-    for (const cas of ["ok", "absent", "rejet", "banniere", "sansWebgl", "attente", "contexte", "versionConnue"]) {
+    for (const cas of ["ok", "absent", "rejet", "banniere", "sansWebgl", "attente", "contexte", "versionConnue", "donneesAbsentes", "moteurCoupe"]) {
       const loader = cas === "sansWebgl" || cas === "contexte" ? "ok" : cas === "versionConnue" ? "rejet" : cas;
       const site = await servir(loader, cas === "versionConnue"
         ? { version: "1.0", commit: "4a8efc3d0123456789abcdef0123456789abcdef", date_utc: "2026-12-08T14:03:27Z" } : null);
@@ -126,6 +134,11 @@ function verifier(nom, condition) { if (!condition) echecs.push(nom); console.lo
         await page.waitForTimeout(200);
         const v = await lire(page);
         verifier("échec : l'identité du build pour le signalement", /version 1\.0 · 4a8efc3/.test(v.version));
+      } else if (cas === "donneesAbsentes" || cas === "moteurCoupe") {
+        const nom = cas === "donneesAbsentes" ? "données absentes" : "moteur coupé";
+        verifier(nom + " : le message du réseau, pas celui du démarrage", l.erreurVisible && /télécharg/.test(l.erreur));
+        verifier(nom + " : pas de trace à l'écran", !/0x1234|secret|subarray/.test(l.erreur));
+        verifier(nom + " : Réessayer", l.reessayer);
       } else if (cas === "sansWebgl") {
         verifier("sans WebGL : le dire", l.erreurVisible && /WebGL/.test(l.erreur));
         verifier("sans WebGL : pas de Réessayer inutile", !l.reessayer);
