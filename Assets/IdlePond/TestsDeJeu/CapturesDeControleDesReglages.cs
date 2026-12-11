@@ -234,6 +234,18 @@ namespace IdlePond.TestsDeJeu
                     yield return new WaitForSeconds(0.6f);
                     Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-percee-ouverte.png"));
 
+                    // #30 : Mare → Améliorations de la Noue, l'aperçu de ce que chaque achat change
+                    // dans le lieu ; deux rangs de vase : le prochain ouvre le premier élargissement.
+                    var bonusDeLaNoue = new System.Collections.Generic.Dictionary<string, int> { [IdlePond.Jeu.Scene.NoueElargie.VASE] = 2 };
+                    partie.Remplacer(auBord with
+                    {
+                        Cycle = auBord.Cycle with { Bonus = bonusDeLaNoue, CreuxDemandes = 0, ManaCourant = IdlePond.Noyau.Economie.Contenance(auBord) },
+                    });
+                    interfaceDeLaMare.OuvrirLesAmeliorations(IdlePond.Jeu.Scene.NoueElargie.LIEU);
+                    yield return new WaitForSeconds(0.6f);
+                    Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-ameliorations-noue.png"));
+                    interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
+
                     // Les expéditions (2026-11-27) : la fiche du chabot, où partir et ce qu'il peut
                     // rapporter (une relique tenue, l'autre en silhouette) ; puis le chabot en voyage.
                     var auGour = ExpeditionsJouablesTests.EtatAuGour();

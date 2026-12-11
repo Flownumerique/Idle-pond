@@ -1093,6 +1093,20 @@ namespace IdlePond.Noyau.Donnees
             public const string MAITRISE = "Maîtrise";
             public const string MAITRISE_SUR = "{0} / {1}";
             public const string BONUS_S_OUVRE_A = "s’ouvre à la maîtrise {0}";
+            /// #30 : ce que le prochain achat d'une amélioration de la Noue change dans le lieu
+            /// (`docs/etudes/2026-12-09-noue-elargie.md`, §3 et §4). Une description, pas un bonus.
+            public const string DANS_LA_NOUE_VASE = "Dans la Noue : un terrier de loches de plus.";
+            public const string DANS_LA_NOUE_HERBIER = "Dans la Noue : des herbes de plus sur les corniches.";
+            public const string DANS_LA_NOUE_RACINES = "Dans la Noue : une racine de plus pend de la berge.";
+            public const string DANS_LA_NOUE_EAU_CALME = "Dans la Noue : plus d’étincelles de Sève dans l’eau.";
+            public static readonly string[] LA_NOUE_S_ELARGIT =
+            {
+                "Et la Noue s’élargit : sa paroi gauche s’ouvre en fente.",
+                "Et la Noue s’élargit : la fente devient un bras d’eau.",
+                "Et la Noue s’élargit : le bras devient un bassin habité.",
+            };
+            public const string AVANT_D_ELARGIR_UN = "Encore une amélioration de la Noue avant qu’elle s’élargisse.";
+            public const string AVANT_D_ELARGIR = "Encore {0} améliorations de la Noue avant qu’elle s’élargisse.";
             public const string TECHNIQUE_S_OUVRE_A = "s’ouvre à {0} creux ouverts";
             public const string LIEU_FERME_CONDITION = "s’ouvre au fond de {0}, quand tout son peuple te suit";
             public const string BONUS_DU_LIEU_EXPLIQUE = "Ils ne valent que pour leur lieu, et restent ici quand tu rentres dans l’œuf.";

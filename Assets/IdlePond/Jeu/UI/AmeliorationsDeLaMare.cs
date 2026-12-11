@@ -26,6 +26,8 @@ namespace IdlePond.Jeu.UI
             public Label Niveau;
             public VisualElement Remplissage;
             public Label Effet;
+            /// #30 : ce que le prochain achat change dans la Noue (ses améliorations seulement).
+            public Label DansLeLieu;
             public Label Indice;
             public Label Max;
             public BoutonDAchat Achat;
@@ -77,6 +79,9 @@ namespace IdlePond.Jeu.UI
             infos.Add(rangee.Niveau);
             rangee.Effet = Elements.Texte("chiffre mana sm bonus-effet", "", "bonus-effet-" + bonus.Id);
             infos.Add(rangee.Effet);
+            rangee.DansLeLieu = Elements.Texte("souffle-doux xs bonus-dans-le-lieu", "", "dans-le-lieu-" + bonus.Id);
+            Elements.Montrer(rangee.DansLeLieu, false);
+            infos.Add(rangee.DansLeLieu);
             rangee.Indice = Elements.Texte("tu xs");
             infos.Add(rangee.Indice);
             rangee.Racine.Add(infos);
@@ -120,6 +125,37 @@ namespace IdlePond.Jeu.UI
             }
         }
 
+        /// <summary>
+        /// #30 : l'aperçu, dans la Noue, du prochain rang d'une de ses améliorations — ce qu'il
+        /// ajoute au lieu, et s'il franchit un pas d'élargissement (`NoueElargie.SEUILS_D_EXTENSION`,
+        /// sur la somme des rangs des quatre) ou combien il en reste avant le prochain. Null hors de
+        /// la Noue, ou au maximum. Rien ne s'achète ni ne change ici.
+        /// </summary>
+        public static string ApercuDansLeLieu(EtatJeu etat, Bonus bonus)
+        {
+            string ajout = bonus.Id switch
+            {
+                Scene.NoueElargie.VASE => E.DANS_LA_NOUE_VASE,
+                Scene.NoueElargie.HERBIER => E.DANS_LA_NOUE_HERBIER,
+                Scene.NoueElargie.RACINES => E.DANS_LA_NOUE_RACINES,
+                Scene.NoueElargie.EAU_CALME => E.DANS_LA_NOUE_EAU_CALME,
+                _ => null,
+            };
+            if (ajout == null || Economie.BonusAuMaximum(etat, bonus)) return null;
+            var rangs = Scene.NoueElargie.Lire(etat.Cycle.Bonus).Rangs;
+            var seuils = Scene.NoueElargie.SEUILS_D_EXTENSION;
+            for (var pas = 0; pas < seuils.Count; pas++)
+            {
+                if (rangs + 1 == seuils[pas]) return ajout + " " + E.LA_NOUE_S_ELARGIT[pas];
+                if (rangs + 1 < seuils[pas])
+                {
+                    var reste = seuils[pas] - rangs - 1;
+                    return ajout + " " + (reste == 1 ? E.AVANT_D_ELARGIR_UN : Format.Remplir(E.AVANT_D_ELARGIR, reste));
+                }
+            }
+            return ajout;
+        }
+
         /// Un rang qu'on peut acheter là, maintenant : ouvert, pas au maximum, payable.
         public static bool Achetable(EtatJeu etat, Bonus bonus) =>
             Economie.BonusOuvert(etat, bonus) && !Economie.BonusAuMaximum(etat, bonus)
@@ -142,6 +178,9 @@ namespace IdlePond.Jeu.UI
                 if (effet != null) Elements.Poser(rangee.Effet, effet);
                 Elements.Montrer(rangee.Indice, !ouvert);
                 Elements.Montrer(rangee.Max, ouvert && auMax);
+                var dansLeLieu = ouvert ? ApercuDansLeLieu(etat, bonus) : null;
+                Elements.Montrer(rangee.DansLeLieu, dansLeLieu != null);
+                if (dansLeLieu != null) Elements.Poser(rangee.DansLeLieu, dansLeLieu);
                 Elements.Montrer(rangee.Achat.Racine, ouvert && !auMax);
                 if (!ouvert)
                 {
