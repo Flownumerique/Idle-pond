@@ -96,6 +96,7 @@
     <Compile Remove="$(IdlePond)/Tests/Outils/GenerateurDeReferences.cs" />
     <Compile Remove="$(IdlePond)/Tests/PagesDeLOeufTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PartieTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/PlancheDesComposantsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PerceeTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PlongeeTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PortraitDuHerosTests.cs" />

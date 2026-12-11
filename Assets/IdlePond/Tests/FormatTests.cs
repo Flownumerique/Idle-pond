@@ -224,5 +224,14 @@ namespace IdlePond.Tests
             }
             finally { System.Threading.Thread.CurrentThread.CurrentCulture = avant; }
         }
+
+        [Test, Description("recette du 2026-12-11 : « mana/s » ne se coupe pas au « / »")]
+        public void L_unite_de_debit_ne_se_coupe_pas()
+        {
+            Assert.That(Format.UniteInsecable("niveau 2 · production 0 » 0,2 mana/s"),
+                Is.EqualTo("niveau 2 · production 0 » 0,2 mana/\u2060s"));
+            Assert.That(Format.UniteInsecable("sans unité"), Is.EqualTo("sans unité"));
+            Assert.That(Format.UniteInsecable(null), Is.Null);
+        }
     }
 }
