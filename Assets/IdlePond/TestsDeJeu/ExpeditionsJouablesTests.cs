@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
 using IdlePond.Jeu;
@@ -108,6 +109,21 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("partir-epinoche-" + Assises.Toutes[1].Id)), Is.False,
                 "une seule tribu part à la fois : plus de départ ailleurs");
             Assert.That(arbre.Q<Label>("voyage-chabot").text, Does.Contain(Format.NomDeLAssise(Assises.Toutes[1].Id)));
+        }
+
+        [UnityTest, Description("#41 : la carte des profondeurs dit, sur son lieu de destination, la tribu qui voyage")]
+        public IEnumerator La_carte_dit_le_voyage_en_cours()
+        {
+            partie.Remplacer(EtatAuGour());
+            var gour = Assises.Toutes[1];
+            partie.PartirEnExpedition("chabot", gour.Id);
+            yield return null;
+            racine.OuvrirLaCarte();
+            yield return new WaitForSecondsRealtime(0.5f);
+            var voyages = arbre.Query<Label>(className: "carte-voyage").ToList().Where(Visible).ToList();
+            Assert.That(voyages, Has.Count.EqualTo(1), "une seule ligne : le lieu de destination");
+            Assert.That(voyages[0].text, Does.StartWith(Format.Capitale(Format.NomDeLEspece("chabot"))));
+            Assert.That(partie.Etat.Cycle.Expedition, Is.Not.Null, "regarder la carte ne change rien au voyage");
         }
 
         [UnityTest]

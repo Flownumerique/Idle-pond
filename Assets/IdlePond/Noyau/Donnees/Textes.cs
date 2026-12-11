@@ -1000,6 +1000,8 @@ namespace IdlePond.Noyau.Donnees
             /// #65 : la fourchette (0,95 B à 1,25 B), jamais le rendement tiré.
             public const string APERCU_DU_DEPART = "De {0} à {1} au retour, au lieu de {2} en restant";
             public const string EN_EXPEDITION = "En expédition vers {0} — revient dans {1}";
+            /// #41 : sur la carte des profondeurs, le lieu où une tribu voyage.
+            public const string CARTE_EN_VOYAGE = "{0} y voyage — revient dans {1}";
             public const string UNE_TRIBU_EN_VOYAGE = "{0} est en voyage : une seule tribu part à la fois.";
             /// Le voyage en cours, sur la mare (ticket #43) : « Vairon › le Gour · 3 min ».
             public const string VOYAGE_SUR_LA_MARE = "{0} › {1}";
