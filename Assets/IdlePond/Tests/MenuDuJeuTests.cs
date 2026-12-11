@@ -41,12 +41,14 @@ namespace IdlePond.Tests
             var racine = new VisualElement();
             var pause = Construire(racine, magasin);
             var etat = racine.Q<Label>("pause-muet-etat");
-            Assert.That(etat.text, Is.EqualTo(string.Format(E.BASCULE_ETAT, E.SON_COUPE, E.NON)));
-
-            magasin.Modifier(r => r with { Muet = true });
-            pause.Rafraichir(magasin.Courants);
+            // Coupé par défaut (2026-12-11).
             Assert.That(etat.text, Is.EqualTo(string.Format(E.BASCULE_ETAT, E.SON_COUPE, E.OUI)));
             Assert.That(racine.Q<VisualElement>("pause-muet").ClassListContains("actif"), Is.True);
+
+            magasin.Modifier(r => r with { Muet = false });
+            pause.Rafraichir(magasin.Courants);
+            Assert.That(etat.text, Is.EqualTo(string.Format(E.BASCULE_ETAT, E.SON_COUPE, E.NON)));
+            Assert.That(racine.Q<VisualElement>("pause-muet").ClassListContains("actif"), Is.False);
         }
 
         [Test, Description("l'état de la sauvegarde est celui du suivi, et rien n'est annoncé avant d'être confirmé")]
