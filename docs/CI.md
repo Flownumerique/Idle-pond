@@ -16,8 +16,8 @@ run les liste un par un et écrit « non lancé » ou « non couvert » pour ce 
 | Niveau | Où | Automatique | État au 2026-12-10 |
 |---|---|---|---|
 | 1. Tests purs (.NET, hors Unity) | runner GitHub | oui, à chaque push | **479 réussis** |
-| 2. Compilation Unity | runner du PC | oui, dès que le runner existe | **jamais faite** pour les lots de décembre |
-| 3. Tests dans Unity (EditMode, PlayMode, captures) | runner du PC | oui | **à faire** |
+| 2. Compilation Unity | runner du PC | oui, dès que le runner existe | **réussie** en local le 2026-12-11 (build WebGL de `17ac826`) |
+| 3. Tests dans Unity (EditMode, PlayMode, captures) | runner du PC | oui | en local le 2026-12-11 : EditMode 1075/1084, PlayMode 102/104, 0 échec (PR #142) ; captures à faire |
 | 4. Recette WebGL (gabarit testé + build joué dans les navigateurs) | runner GitHub + manuel | gabarit oui, build non | gabarit réussi ; build **à faire** |
 | 5. Essais sur appareils réels | manuel | non | **à faire** |
 
