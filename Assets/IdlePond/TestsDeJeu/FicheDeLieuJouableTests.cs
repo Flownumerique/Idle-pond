@@ -82,6 +82,17 @@ namespace IdlePond.TestsDeJeu
             var tribus = IdlePond.Noyau.Donnees.Especes.Toutes.Count(e => e.Assise == "noue");
             Assert.That(arbre.Q<Label>("lieu-tribus-noue").text, Is.EqualTo(string.Format(E.TRIBUS_ACCUEILLIES, 2, tribus)));
             Assert.That(Visible(arbre.Q<VisualElement>("visiter-gour")), Is.False, "le Gour n'est pas atteint");
+            Assert.That(arbre.Q<Label>("lieu-magie-noue").text, Is.EqualTo(string.Format(E.MARQUES_MAGIE, "La Sève")));
+            Assert.That(Visible(arbre.Q<VisualElement>("lieu-magie-gour")), Is.False, "la magie d'un lieu fermé ne se dit pas");
+            Assert.That(arbre.Q<Label>("lieu-marque-noue").text,
+                Is.EqualTo(string.Format(E.LIEU_SA_MARQUE, IdlePond.Noyau.Donnees.Textes.MARQUES_DU_HEROS["noue"].Libelle)), "la marque acquise");
+
+            // Sans la marque de la Noue, la fiche n'en dit rien.
+            var etat = partie.Etat;
+            partie.Remplacer(etat with { Permanent = etat.Permanent with { Couches = System.Array.Empty<string>() } });
+            yield return null;
+            yield return null;
+            Assert.That(Visible(arbre.Q<VisualElement>("lieu-marque-noue")), Is.False, "une marque non acquise ne se nomme pas");
         }
 
         [UnityTest]

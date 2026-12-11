@@ -82,6 +82,20 @@ namespace IdlePond.Noyau.Donnees
                 ["faille"] = ("Cuirasse de la Braise", "le bas du flanc", "Des plaques de croûte fendues de feu ; le corps entier un peu plus chaud.", "la Braise"),
             };
 
+        /// <summary>
+        /// La magie de chaque lieu (Codex §2), telle que l'annonce d'arrivée la nomme
+        /// (`ARRIVEE_DANS_LE_LIEU`) : la fiche d'un lieu atteint la redit (#41).
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, string> MAGIE_DU_LIEU = new Dictionary<string, string>
+        {
+            ["noue"] = "la Sève",
+            ["gour"] = "le Courant",
+            ["aven"] = "l’Éclat",
+            ["fosse"] = "le Gel",
+            ["faille"] = "la Braise",
+            ["saumure"] = "le Sel",
+        };
+
         /// Le même nom après « de » : la préposition se contracte avec l'article, et c'est au
         /// français de le dire, pas à `Format` (« rentre du Gour », « de la Noue »).
         public static readonly IReadOnlyDictionary<string, string> DU_LIEU = new Dictionary<string, string>
@@ -1106,6 +1120,7 @@ namespace IdlePond.Noyau.Donnees
             /// #41 (revue Exploration) : la fiche d'un lieu atteint — ses tribus, et où aller.
             public const string TRIBUS_ACCUEILLIES = "Tribus accueillies : {0} / {1}";
             public const string LIEU_VISITER = "Visiter";
+            public const string LIEU_SA_MARQUE = "Sa marque, sur toi : {0}";
             public const string LIEU_SES_AMELIORATIONS = "Ses améliorations";
             public const string LIEU_AU_CARNET = "Au Carnet";
             public const string MAITRISE = "Maîtrise";

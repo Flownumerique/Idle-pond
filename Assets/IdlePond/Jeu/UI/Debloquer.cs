@@ -45,6 +45,9 @@ namespace IdlePond.Jeu.UI
             public readonly List<Jalon> Jalons = new List<Jalon>();
             /// #41 : ses tribus accueillies, et les liens Visiter / Ses améliorations / Au Carnet.
             public Label Tribus;
+            /// #41 : sa magie, et la marque que le héros en garde (si elle est acquise).
+            public Label Magie;
+            public Label Marque;
             public VisualElement Liens;
         }
 
@@ -145,6 +148,10 @@ namespace IdlePond.Jeu.UI
 
             carte.Tribus = Elements.Texte("doux sm carte-de-lieu-tribus", "", "lieu-tribus-" + lieu.Id);
             carte.Racine.Add(carte.Tribus);
+            carte.Magie = Elements.Texte("souffle-doux sm", "", "lieu-magie-" + lieu.Id);
+            carte.Racine.Add(carte.Magie);
+            carte.Marque = Elements.Texte("doux sm", "", "lieu-marque-" + lieu.Id);
+            carte.Racine.Add(carte.Marque);
             carte.Liens = Elements.Conteneur("rangee-espece-liens carte-de-lieu-liens");
             carte.Racine.Add(carte.Liens);
             return carte;
@@ -188,6 +195,13 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(carte.Ferme, !atteint);
                 Elements.Montrer(carte.Maitrise, atteint);
                 Elements.Montrer(carte.Tribus, atteint);
+                var magie = atteint && Textes.MAGIE_DU_LIEU.TryGetValue(lieu.Id, out var m) ? m : null;
+                Elements.Montrer(carte.Magie, magie != null);
+                if (magie != null) Elements.Poser(carte.Magie, Format.Remplir(E.MARQUES_MAGIE, Format.Capitale(magie)));
+                // La marque ne se nomme qu'acquise (#20) : avant, rien n'en est dit.
+                var marque = atteint ? LectureDesMarques.Acquises(etat.Permanent.Couches).FirstOrDefault(x => x.Id == lieu.Id) : null;
+                Elements.Montrer(carte.Marque, marque != null);
+                if (marque != null) Elements.Poser(carte.Marque, Format.Remplir(E.LIEU_SA_MARQUE, marque.Libelle));
                 Elements.Montrer(carte.Liens, atteint);
                 Elements.Poser(carte.Etat, atteint ? E.LIEU_OUVERT : E.VERROUILLE);
                 if (atteint)
