@@ -72,6 +72,15 @@ namespace IdlePond.TestsDeJeu
             yield return null;
         }
 
+        /// Le lien « Observer » de la fiche est dans la partie visible de la liste.
+        bool FicheEnVue(string espece)
+        {
+            var lien = arbre.Q<VisualElement>("observer-" + espece);
+            var vue = lien.GetFirstAncestorOfType<ScrollView>().contentViewport.worldBound;
+            var b = lien.worldBound;
+            return b.yMax > vue.yMin && b.yMin < vue.yMax;
+        }
+
         [UnityTest]
         public IEnumerator Observer_la_tribu_mene_a_son_banc_sans_rien_depenser()
         {
@@ -86,8 +95,19 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.BandeObservee, Is.EqualTo(attendue), "la caméra est allée à sa bande");
             Assert.That(scene.VueDEnsemble, Is.False);
             Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact), "le volet rend la mare");
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(FicheEnVue("vairon"), Is.True, "volet compact : la fiche observée reste sous la main");
+            Assert.That(scene.RetoursVisuels.EnCoursDe(GenreDeGerbe.Regard), Is.EqualTo(1), "le banc se signale une fois");
             Assert.That(partie.Etat.Cycle.Especes["vairon"].Niveau, Is.EqualTo(niveau), "rien d'acheté");
             Assert.That(partie.Etat.Cycle.ManaCourant.ToNumber(), Is.GreaterThanOrEqualTo(mana.ToNumber()), "rien de dépensé");
+
+            // Revenir à la liste : le volet remonte, la fiche est toujours sous les yeux (en
+            // paysage, le volet compact est une colonne étroite : la liste change de hauteur, un
+            // défilement en pixels ne suffit pas — on garde la carte, pas le nombre).
+            racine.ChoisirLaHauteur(HauteurDuVolet.Intermediaire);
+            yield return new WaitForSeconds(0.3f);
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "la fiche n'a pas été quittée");
+            Assert.That(FicheEnVue("vairon"), Is.True, "la fiche du vairon est encore dans la vue");
         }
 
         [UnityTest]

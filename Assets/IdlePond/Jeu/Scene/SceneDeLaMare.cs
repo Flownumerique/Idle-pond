@@ -278,6 +278,22 @@ namespace IdlePond.Jeu.Scene
             return null;
         }
 
+        /// <summary>
+        /// Ticket #31 : le banc observé se signale une fois, par un anneau d'eau claire autour de
+        /// son représentant (`GenreDeGerbe.Regard`), un instant après que la caméra s'est posée.
+        /// Pas d'étiquette permanente, rien qui touche à la partie. Faux si la tribu ne nage pas.
+        /// </summary>
+        public bool Regarder(string espece)
+        {
+            var centre = Nageurs?.CentreDuPremier(espece);
+            if (centre == null || RetoursVisuels == null) return false;
+            RetoursVisuels.Ajouter(new Gerbe(GenreDeGerbe.Regard, centre, Time.timeAsDouble + DELAI_DU_REGARD_S));
+            return true;
+        }
+
+        /// Le temps que la caméra arrive à la bande avant que l'anneau s'ouvre.
+        public const double DELAI_DU_REGARD_S = 0.3;
+
         /// Choisir un cadrage. La vue d'ensemble demande deux profondeurs ; avant, le lieu la remplace.
         public void Choisir(ModeDeCadrage mode)
         {
