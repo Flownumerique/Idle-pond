@@ -526,9 +526,13 @@ namespace IdlePond.Jeu.Scene
             return Canal(16) | Canal(8) | Canal(0);
         }
 
+        /// Les tons chauds du ventre (#63, validé le 2026-12-10) : la teinte que prend le ventre de
+        /// l'alevin qui apprend à porter, ramenée à six tons (`outils/da/planche_corps.py`).
+        public static readonly IReadOnlyList<int> TONS_DU_VENTRE = new[] { 0xF8D0B0, 0xF6BC9C, 0xF2A888, 0xEE9476, 0xE88066, 0xDC6C58 };
+
         public static IReadOnlyList<int> PaletteDuHeros() =>
             HEROS_DESSINE.Append(CONTOUR)
-                .Concat(MARQUES.Values.SelectMany(m => m.Couleurs)).Concat(EVEIL).Distinct().ToList();
+                .Concat(MARQUES.Values.SelectMany(m => m.Couleurs)).Concat(EVEIL).Concat(TONS_DU_VENTRE).Distinct().ToList();
 
         /// Les vingt et une tribus dessinées (`outils/da/especes.py` ; les six premières d'après la
         /// maquette validée, les quinze des lieux III à VI redessinées le 2026-12-10 d'après leurs

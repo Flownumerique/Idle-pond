@@ -247,7 +247,9 @@ namespace IdlePond.Jeu.UI
                     if (quel == Tiroir.Especes) pagesDeLaMare?.Ouvrir(PageDeLaMare.Tribus);
                     dock?.Choisir(quel);
                 });
-            _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(), visite.Intercepter);
+            // #74 : toucher l'arche du refuge ouvre sa fiche, dans la carte de la Noue (Explorer).
+            _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(),
+                point => visite.Intercepter(point) || OuvrirLeRefugeSiTouche(point));
             racine.Q<VisualElement>("toucher").RegisterCallback<WheelEvent>(
                 molette => { if (visite.Molette(molette.delta.y, molette.timestamp, molette.delta.x)) molette.StopPropagation(); });
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
@@ -631,6 +633,26 @@ namespace IdlePond.Jeu.UI
             SceneDessinee()?.MontrerLEnsemble(true);
             carteDesProfondeurs.Ouvrir(true);
             carteDesProfondeurs.Rafraichir(partie.Etat);
+        }
+
+        /// <summary>
+        /// #74 : un toucher sur l'arche (découverte ou tenue) ouvre Explorer sur la fiche du
+        /// refuge, au lieu de récolter. Rien que de la navigation : aucun achat.
+        /// </summary>
+        bool OuvrirLeRefugeSiTouche(Vector2 pointDuPanneau)
+        {
+            var s = SceneDessinee();
+            if (partie == null || s == null || !s.SurLArche(pointDuPanneau)) return false;
+            OuvrirLaFicheDuRefuge();
+            return true;
+        }
+
+        public void OuvrirLaFicheDuRefuge()
+        {
+            dock?.Choisir(Tiroir.Debloquer);
+            debloquer?.Rafraichir(partie.Etat);
+            var fiche = debloquer?.RacineDuRefuge;
+            if (fiche != null && defilement != null) defilement.schedule.Execute(() => defilement.ScrollTo(fiche));
         }
 
         /// La carte des profondeurs est-elle ouverte ? (tests)

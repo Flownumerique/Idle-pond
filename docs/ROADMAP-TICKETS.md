@@ -12,8 +12,8 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 | à concevoir | 32 |
 | prêt à développer | 1 |
 | en développement | 17 |
-| en attente d'art | 5 |
-| en attente de recette | 19 |
+| en attente d'art | 4 |
+| en attente de recette | 20 |
 
 Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52, #59, #131, #134,
 #135, #136, #137), puis #56, #66, #132, #133, #138 ; le soir, décisions de l'auteur appliquées (#130, #131 à #134, #138). Le code d'interface de ce lot n'a pas été compilé dans Unity.
@@ -73,7 +73,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 |---|---|---|---|---|
 | #30 | Élargir les étages et peupler les extensions dans la continuité du lieu | P1 | en développement | Trois couches et seuils validés (Q34). Reste : recette DA dans Unity (nage à travers l'ancien bord, passage, coutures), geste de glisser, aperçu avant / après. Le Gour ensuite. |
 | #73 | Faire du premier refuge permanent le passage de la mare au royaume | P1 | en développement | Première tranche du code livrée. Reste : #74 et #77 joués et vécus dans une partie (règle d'engagement étendue au royaume, Q3). |
-| #74 | Aménager le refuge sous les racines et y vivre la première renaissance permanente | P1 | en développement | 2026-12-10 (nuit) : l'arche est dessinée en deux états, puis **reprise à la demande de l'auteur** pour se lire d'un coup d'œil sur téléphone (affaissée : ouverture basse, éboulis, racines cassées, tressage inachevé ; tenue : arche haute, racines tressées épaisses, ouverture dégagée, lueurs, natte, mousse — `NoueElargie.Arche`, `docs/da/travail/2026-12-10-arche/`), à valider à l'œil ; égarés intégrés (#133). L'éclair de Sève de la réalisation court le long de l'arche (`Gerbes`, genre `Refuge`). Reste : toucher l'arche dans la scène, la première éclosion au refuge (avec #44), la recette. |
+| #74 | Aménager le refuge sous les racines et y vivre la première renaissance permanente | P1 | en développement | 2026-12-10 (nuit) : l'arche est dessinée en deux états, puis **reprise à la demande de l'auteur** pour se lire d'un coup d'œil sur téléphone (affaissée : ouverture basse, éboulis, racines cassées, tressage inachevé ; tenue : arche haute, racines tressées épaisses, ouverture dégagée, lueurs, natte, mousse — `NoueElargie.Arche`, `docs/da/travail/2026-12-10-arche/`), à valider à l'œil ; égarés intégrés (#133). L'éclair de Sève de la réalisation court le long de l'arche (`Gerbes`, genre `Refuge`). 2026-12-11 : toucher l'arche (affaissée ou tenue) dans la scène ouvre Explorer sur la fiche du refuge, au lieu de récolter (`NoueElargie.SurLArche`, `Cadrage.PixelAuPoint`, `SceneDeLaMare.SurLArche`) ; la cavité cachée ne se touche pas. Reste : la première éclosion au refuge (avec #44), la recette. |
 | #75 | Aménager l’abri des départs et rendre les expéditions visibles dans la mare | P1 | à concevoir | Décidé (Q15, Q16) : premier retour réussi d'une expédition des Lamproies vers le Gour ; abri permanent, pas un point de réveil. Construction après le refuge vécu (Q3). |
 | #77 | Mettre en scène le premier retour à La Noue après la fondation du refuge | P1 | en développement | Reste : la mise en scène du premier retour, vue sur build, portrait et mouvement réduit. |
 | #114 | Formaliser le catalogue commun des événements, découvertes et prérequis du royaume | P1 | à concevoir | Peut avancer dès maintenant, en document, sans moteur générique d'événements (Q4). |
@@ -86,7 +86,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 
 | # | Ticket | Priorité | État | Reste |
 |---|---|---|---|---|
-| #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | en attente d'art | 2026-12-10 (nuit) : prototypes visuels des quatre associations (`outils/da/planche_corps.py`, `docs/da/travail/2026-12-10-corps/`), validés par l'auteur le 2026-12-10 (ventre, pendeloques, paliers de croissance pour le moment) ; reste l'intégration en calques dans `HerosEnPixels`. Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
+| #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | en attente de recette | 2026-12-11 : ventre, pendeloques (breloques des reliques tenues) et détails de croissance **intégrés** à la scène et au portrait (`Scene/CorpsDeLAlevin`, `Art/Heros/ameliorations/`), à voir dans Unity ; l'onde du toucher reste un prototype. 2026-12-10 (nuit) : prototypes visuels des quatre associations (`outils/da/planche_corps.py`, `docs/da/travail/2026-12-10-corps/`), validés par l'auteur le 2026-12-10 (ventre, pendeloques, paliers de croissance pour le moment) ; reste l'intégration en calques dans `HerosEnPixels`. Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
 | #65 | Étudier le rendement variable des expéditions (95–125 %) | P1 | en attente de recette | Implémenté et vérifié sous .NET (11 tests, parité, rythme inchangé : Finding 16). Reste : voir l.aperçu et le retour dans Unity. |
 
 ## Phase 5 — Contenu et DA

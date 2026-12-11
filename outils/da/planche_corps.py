@@ -9,6 +9,12 @@ Quatre associations validées comme base de travail, chacune sur sa ligne :
 Ce sont des PROTOTYPES : les seuils de la planche ne sont pas des seuils économiques, rien n'est
 écrit dans Assets. Les calques partent des sprites réels du héros (`Art/Heros/corps-s*-i0.png`).
 Usage : python3 -I outils/da/planche_corps.py [sortie.png]
+        python3 -I outils/da/planche_corps.py --ecrire   # les calques validés, dans Art/Heros/ameliorations
+
+Validés par l'auteur le 2026-12-10 : la teinte du ventre, les pendeloques, les paliers de
+croissance (pour le moment). `--ecrire` produit leurs calques, ramenés à la palette du héros
+(`RegistreDArt.HEROS_DESSINE`, + `TONS_DU_VENTRE`), tous posés en avant de la queue : ils ne
+bougent pas pendant la nage (seul le quart arrière du corps bat).
 """
 import math
 import random
@@ -28,6 +34,22 @@ ONDE = (190, 250, 235)
 ECLAT = (255, 246, 200)
 VENTRE_CHAUD = (240, 130, 100)
 OR = (255, 214, 90)
+
+
+# La palette du héros (RegistreDArt.HEROS_DESSINE) et les tons chauds du ventre (RegistreDArt.TONS_DU_VENTRE).
+HEROS = [0x4A1E0C, 0x722813, 0xB2340C, 0xD23906, 0xDD4D06, 0xE4660B, 0xBE6A2F, 0xF06808, 0xF37C0C, 0xE78D2D,
+         0xFA951A, 0xFBAB2D, 0xE9A557, 0xFCC045, 0xF5C57A, 0xFCD981, 0xFCE4AE, 0x2A1408, 0xFFFBEA]
+TONS_DU_VENTRE = [0xF8D0B0, 0xF6BC9C, 0xF2A888, 0xEE9476, 0xE88066, 0xDC6C58]
+FIL = 0xB46D38          # le contour doux (déjà dans la palette du héros)
+BRELOQUE = 0xFFFBEA        # blanche : le jeu la teinte de la couleur du lieu de la relique
+OR_DE_LA_LIGNE = 0xFFE070
+
+
+def rgb(h): return ((h >> 16) & 255, (h >> 8) & 255, h & 255, 255)
+
+
+def proche(c, palette):
+    return rgb(min(palette, key=lambda h: sum((c[i] - rgb(h)[i]) ** 2 for i in range(3))))
 
 
 def corps(stade):
@@ -73,7 +95,7 @@ def ventre(im, rang):
     for x, (h, b) in tronc(im).items():
         for y in range(h + (b - h) * 2 // 3, b + 1):
             if px[x, y][3] and px[x, y] != CONTOUR:
-                px[x, y] = melanger(px[x, y], VENTRE_CHAUD, t)
+                px[x, y] = proche(melanger(px[x, y], VENTRE_CHAUD, t), HEROS + TONS_DU_VENTRE)
     return im
 
 
@@ -87,7 +109,7 @@ def pendeloques(im, stade, tenues, emplacements):
     t = tronc(im)
     xs = sorted(t)
     pas = max(2, len(xs) // 6)
-    fil = melanger(CONTOUR, (255, 255, 255, 255), 0.35)
+    fil = rgb(FIL)
     for i in range(emplacements):
         x = xs[-2 - i * pas]
         bas = t[x][1] + 1
@@ -95,11 +117,11 @@ def pendeloques(im, stade, tenues, emplacements):
         longueur = 1 + (stade >= 2) + (i % 2)
         for k in range(longueur): px[x, bas + k] = fil
         if i < len(tenues):
-            c = LIEUX[tenues[i]] + (255,)
+            c = LIEUX[tenues[i]] + (255,) if tenues[i] in LIEUX else rgb(BRELOQUE)
             y = bas + longueur
             if stade >= 2:
                 for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)): px[x + dx, y + dy] = c
-                px[x, y] = (255, 255, 255, 255)
+                if tenues[i] in LIEUX: px[x, y] = (255, 255, 255, 255)
             else:
                 px[x, y] = c
     return toile
@@ -122,14 +144,15 @@ def croissance(im, niveau):
         for y in range(h + 2, b - 1):
             dans = (x + (y // 3) * 2) % 4
             if (y % 3 == 0 and dans in (0, 1)) or (y % 3 == 1 and dans == 2):
-                px[x, y] = melanger(px[x, y], (140, 40, 0, 255), 0.45)
+                px[x, y] = proche(melanger(px[x, y], (140, 40, 0, 255), 0.45), HEROS)
     milieu = round(sum(h + (b - h) * 0.4 for h, b in t.values()) / len(t))
     if niveau >= 160:
         # La ligne d'or : droite, au tiers haut du tronc, de la nuque vers la queue.
         fin = xs[-1] - 2
-        depart = xs[0] - (xs[-1] - xs[0]) // 3 if niveau >= 220 else xs[len(xs) // 2]
+        # Jamais derrière le tronc : la queue bat, le calque ne bouge pas.
+        depart = xs[0] if niveau >= 220 else xs[len(xs) // 2]
         for x in range(depart, fin):
-            if px[x, milieu][3] and px[x, milieu] != CONTOUR: px[x, milieu] = OR + (255,)
+            if px[x, milieu][3] and px[x, milieu] != CONTOUR: px[x, milieu] = rgb(OR_DE_LA_LIGNE)
     if niveau >= 220:
         # Un liseré clair au bord des nageoires seulement (pas la tête, pas l'œil).
         h0 = min(h for h, _ in t.values()); b0 = max(b for _, b in t.values())
@@ -137,13 +160,13 @@ def croissance(im, niveau):
         for x in range(im.width):
             for y in range(im.height):
                 if px[x, y] != CONTOUR: continue
-                nageoire = x < xs[0] or y < h0 - 1 or y > b0 + 1
+                nageoire = x >= xs[0] and (y < h0 - 1 or y > b0 + 1)
                 if not nageoire: continue
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     xx, yy = x + dx, y + dy
                     if 0 <= xx < im.width and 0 <= yy < im.height and px[xx, yy][3] and px[xx, yy] != CONTOUR:
                         bord.append((xx, yy))
-        for (x, y) in bord: px[x, y] = melanger(px[x, y], (255, 250, 230, 255), 0.6)
+        for (x, y) in bord: px[x, y] = proche(melanger(px[x, y], (255, 250, 230, 255), 0.6), HEROS)
     return im
 
 
@@ -207,5 +230,45 @@ def main():
     planche(lignes, sortie)
 
 
+# Les paliers des calques, repris par Scene/CorpsDeLAlevin.cs.
+RANGS_DU_VENTRE = [1, 4, 7, 10]            # rang de l'amélioration de séjour → palier 1..4
+NIVEAUX_DE_CROISSANCE = [48, 96, 160, 220]  # niveau du héros, au stade 2 → palier 1..4
+EMPLACEMENTS = 4
+
+
+def calque(apres, avant):
+    """Ce qui change d'une image à l'autre : le reste transparent."""
+    out = Image.new("RGBA", apres.size, (0, 0, 0, 0))
+    a, b, o = apres.load(), avant.load(), out.load()
+    for x in range(apres.width):
+        for y in range(apres.height):
+            if a[x, y] != (b[x, y] if x < avant.width and y < avant.height else (0, 0, 0, 0)): o[x, y] = a[x, y]
+    return out
+
+
+def ecrire():
+    dossier = ART / "ameliorations"
+    dossier.mkdir(exist_ok=True)
+    noms = []
+    def sauver(im, nom):
+        im.save(dossier / nom); noms.append(nom)
+    for s in range(4):
+        c = corps(s)
+        for p, r in enumerate(RANGS_DU_VENTRE, 1):
+            sauver(calque(ventre(c, r), c), f"ventre-s{s}-p{p}.png")
+        vide = pendeloques(c, s, [], 0)
+        for e in range(EMPLACEMENTS):
+            # L'emplacement e seul : son fil, puis sa breloque (blanche, teintée par le jeu).
+            fil = calque(pendeloques(c, s, [], e + 1), pendeloques(c, s, [], e)) if e else calque(pendeloques(c, s, [], 1), vide)
+            sauver(fil, f"fil-s{s}-e{e}.png")
+            avec = pendeloques(c, s, ["?"] * (e + 1), e + 1)
+            sans = pendeloques(c, s, ["?"] * e, e + 1)
+            sauver(calque(avec, sans), f"breloque-s{s}-e{e}.png")
+    c = corps(2)
+    for p, n in enumerate(NIVEAUX_DE_CROISSANCE, 1):
+        sauver(calque(croissance(c, n), c), f"croissance-s2-p{p}.png")
+    print(len(noms), "calques dans", dossier)
+
+
 if __name__ == "__main__":
-    main()
+    ecrire() if "--ecrire" in sys.argv else main()

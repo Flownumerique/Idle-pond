@@ -60,6 +60,11 @@ namespace IdlePond.Jeu.Scene
         public const int ANNEAU = 36;
         public const int RUBANS = 38;
         public const int CORPS = 40;
+        /// Ce que le corps montre de ses achats (#63) : sur le corps, sous ses marques ; les
+        /// pendeloques (le fil, puis la breloque) pendent devant.
+        public const int VENTRE = 41;
+        public const int CROISSANCE = 42;
+        public const int PENDELOQUES = 44;
         public const int RUNES = 60;
         public const int ETOILES = 65;
         /// Une marque par couche : MARQUES + son rang dans l'ordre des assises traversées.

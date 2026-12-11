@@ -302,6 +302,33 @@ namespace IdlePond.Jeu.Scene
             return Cadrage.BandeAuPoint(Rendu.Champ, y, BandesOuvertes);
         }
 
+        /// Le pixel de la scène sous un point du panneau, ou null hors du dessin (#74). Le dessin
+        /// est centré dans le cadre, au facteur entier près, comme pour `BandeAuPoint`.
+        public Pixel PixelAuPoint(Vector2 pointDuPanneau)
+        {
+            if (cadre == null || cadre.panel == null || Rendu?.Dimensions == null || Rendu.Champ == null) return null;
+            var b = cadre.worldBound;
+            var panneau = cadre.panel.visualTree.worldBound;
+            if (!(panneau.width > 0f)) return null;
+            var parUnite = Screen.width / panneau.width;
+            var d = Rendu.Dimensions;
+            var largeurPx = Mathf.FloorToInt(b.width * parUnite);
+            var hauteurPx = Mathf.FloorToInt(b.height * parUnite);
+            var decalageX = (largeurPx - d.Largeur * d.Facteur) / 2;
+            var decalageY = (hauteurPx - d.Hauteur * d.Facteur) / 2;
+            var x = Mathf.FloorToInt(((pointDuPanneau.x - b.x) * parUnite - decalageX) / d.Facteur);
+            var y = Mathf.FloorToInt(((pointDuPanneau.y - b.y) * parUnite - decalageY) / d.Facteur);
+            return Cadrage.PixelAuPoint(Rendu.Champ, x, y);
+        }
+
+        /// Le toucher tombe-t-il sur l'arche du refuge, découverte ou tenue (#74) ?
+        public bool SurLArche(Vector2 pointDuPanneau)
+        {
+            if (Vue == null || VueDEnsemble) return false;
+            var point = PixelAuPoint(pointDuPanneau);
+            return point != null && NoueElargie.SurLArche(point, HabitantsDuRefuge.Arche(Vue.Egares), BandesOuvertes);
+        }
+
         /* ─── Explorer la Noue élargie (#30) ─── */
 
         /// Le décalage latéral du cadrage « le lieu », en pixels du monde (négatif : à gauche).

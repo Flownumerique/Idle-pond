@@ -21,3 +21,17 @@
 Points à trancher à l'œil : la teinte du ventre (corail) est-elle assez discrète au rang 10 du
 grand stade ? Les pendeloques se lisent-elles parmi les nageoires basses ? Les paliers de
 croissance (48, 96, 160, 220) sont-ils assez espacés ? Rien n'est intégré au jeu avant validation.
+
+## Intégration (2026-12-11)
+
+Les trois calques validés sont dans le jeu : `outils/da/planche_corps.py --ecrire` écrit
+`Art/Heros/ameliorations/` (ventre ×4 paliers ×4 stades, croissance ×4 au stade 2, un fil et une
+breloque blanche par emplacement), ramenés à la palette du héros + `RegistreDArt.TONS_DU_VENTRE`.
+`Scene/CorpsDeLAlevin` lit l'état (rang de séjour, rang des reliques, reliques tenues, niveau) ;
+`HerosEnPixels` et `PortraitDuHeros` posent les mêmes calques, la breloque teintée de la couleur
+du lieu de sa relique. Aucune donnée nouvelle, aucun seuil économique. L'onde du toucher n'est
+pas intégrée (pas de remarque de l'auteur à son sujet).
+
+Vocabulaire : « perle » et « corail » sont des mots morts du Codex §5 — on dit **breloque** et
+**tons chauds du ventre**.
+

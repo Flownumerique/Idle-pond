@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IdlePond.Noyau.Donnees;
 
 namespace IdlePond.Jeu.Scene
@@ -486,7 +487,7 @@ namespace IdlePond.Jeu.Scene
         /// lueurs de Sève y pendent, une natte de racines tient le seuil, la mousse a pris au
         /// sommet. Organique, jamais un bâtiment.</item>
         /// </list>
-        /// Les égarés y vivent (`HabitantsDuRefuge`) ; la toucher ouvrira la proposition.
+        /// Les égarés y vivent (`HabitantsDuRefuge`) ; la toucher ouvre sa fiche (`SurLArche`).
         /// </summary>
         public static IReadOnlyList<PixelColore> Arche(int bandesOuvertes, EtatDeLArche etat)
         {
@@ -512,6 +513,27 @@ namespace IdlePond.Jeu.Scene
                 return new MesureDeLArche(new Pixel((int)Math.Round(g.Milieu), g.Bas), (int)Math.Round(g.DemiLargeur), g.Haut + HAUSSE_DE_L_ARCHE_TENUE - g.Bas);
             }
         }
+
+        /// <summary>
+        /// Le toucher tombe-t-il sur l'arche (#74) ? Une boîte généreuse autour de ce qui est
+        /// dessiné — un doigt sur un petit téléphone, pas un pointeur au pixel. Cachée, il n'y a
+        /// rien à toucher : la cavité naturelle reste une cavité (#71).
+        /// </summary>
+        public static bool SurLArche(Pixel point, EtatDeLArche etat, int bandesOuvertes)
+        {
+            if (point == null || etat == EtatDeLArche.Cachee || bandesOuvertes <= RegistreDArt.CAVITE_DU_REFUGE.Bande) return false;
+            var (gauche, bas, droite, haut) = EtenduesDeLArche[(int)etat] ??= Etendue(Arche(bandesOuvertes, etat));
+            return point.X >= gauche - MARGE_DU_TOUCHER && point.X <= droite + MARGE_DU_TOUCHER
+                && point.Y >= bas - MARGE_DU_TOUCHER && point.Y <= haut + MARGE_DU_TOUCHER;
+        }
+
+        /// L'étendue de ce qui est dessiné, par état : le dessin ne dépend que de l'état.
+        static readonly (int, int, int, int)?[] EtenduesDeLArche = new (int, int, int, int)?[3];
+
+        static (int, int, int, int) Etendue(IReadOnlyList<PixelColore> pixels) =>
+            (pixels.Min(p => p.X), pixels.Min(p => p.Y), pixels.Max(p => p.X), pixels.Max(p => p.Y));
+
+        const int MARGE_DU_TOUCHER = 6;
 
         /// Tenue, l'arche s'élargit vers le fond et monte au-dessus de la cavité.
         const int ELARGISSEMENT_DE_L_ARCHE_TENUE = 10;
