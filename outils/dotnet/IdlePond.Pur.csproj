@@ -69,6 +69,7 @@
     <Compile Remove="$(IdlePond)/Tests/HabitantsDuRefugeTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FiltresDEspecesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FinTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/CortegeTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FormatTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/GabaritsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/GainAuToucherTests.cs" />

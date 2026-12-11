@@ -70,6 +70,7 @@ namespace IdlePond.Jeu.Scene
             Tribus = new ComportementsDesTribus(transform, catalogue);
             FauneDAmbiance = new FauneDAmbiance(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
             RetoursVisuels = new RetoursVisuels(transform, catalogue);
+            FileDuCortege = new FileDuCortege(transform, catalogue);
             Passages = new PassagesEntreLieux(transform, catalogue);
             EauVivante = new EauVivante(transform, catalogue);
             JoueurDeSons = new JoueurDeSons(transform, sons);
@@ -155,6 +156,7 @@ namespace IdlePond.Jeu.Scene
             var horloge = Time.timeAsDouble;
             Reactions.Avancer(horloge);
             Nageurs?.Animer(horloge, premiereVisible, derniereVisible, EtatDesTribus, Reactions);
+            FileDuCortege?.Animer(horloge);
             Tribus?.Animer(horloge, Reactions.EnCours, Nageurs);
             FauneDAmbiance?.Animer(horloge, premiereVisible, derniereVisible, Reactions.EnCours);
             Guider(horloge);
@@ -290,6 +292,19 @@ namespace IdlePond.Jeu.Scene
             RetoursVisuels.Ajouter(new Gerbe(GenreDeGerbe.Regard, centre, Time.timeAsDouble + DELAI_DU_REGARD_S));
             return true;
         }
+
+        /// <summary>
+        /// #77 : lance le cortège des vairons, de la berge au refuge. Il faut que le fond de la
+        /// Noue, où est l'arche, soit ouvert. Faux sinon.
+        /// </summary>
+        public bool LancerLeCortege()
+        {
+            if (FileDuCortege == null || BandesOuvertes <= RegistreDArt.CAVITE_DU_REFUGE.Bande) return false;
+            return FileDuCortege.Lancer(new Cortege(Time.timeAsDouble, MouvementReduitPermis()));
+        }
+
+        /// #77 : le dessin du cortège (ses propres vairons), à côté des nageurs de la partie.
+        public FileDuCortege FileDuCortege { get; private set; }
 
         /// Le temps que la caméra arrive à la bande avant que l'anneau s'ouvre.
         public const double DELAI_DU_REGARD_S = 0.3;

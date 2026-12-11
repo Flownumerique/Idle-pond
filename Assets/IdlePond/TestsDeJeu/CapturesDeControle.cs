@@ -201,6 +201,25 @@ namespace IdlePond.TestsDeJeu
                 yield return new WaitForSeconds(0.3f);
                 Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-refuge-{cadre.Nom}-ensemble.png"));
             }
+            // #77 : le cortège du premier retour, vu d'ensemble — en nage (trois instants), puis
+            // posé le long du chemin en mouvement réduit.
+            {
+                var cadre = CADRES[0];
+                scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
+                scene.Choisir(ModeDeCadrage.Ensemble);
+                scene.FileDuCortege.Lancer(new Cortege(Time.timeAsDouble, false));
+                // Trois instants du trajet : 1 s, 3,5 s et 6 s après le départ.
+                foreach (var (attente, nom) in new[] { (1.0f, "1s"), (2.5f, "3-5s"), (2.5f, "6s") })
+                {
+                    yield return new WaitForSeconds(attente);
+                    Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-cortege-{cadre.Nom}-{nom}.png"));
+                }
+                scene.FileDuCortege.Lancer(new Cortege(Time.timeAsDouble, true));
+                yield return new WaitForSeconds(0.3f);
+                Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-cortege-{cadre.Nom}-immobile.png"));
+                scene.FileDuCortege.Arreter();
+                scene.Choisir(ModeDeCadrage.Lieu);
+            }
         }
 
         /// La texture, agrandie de k au plus proche voisin : la capture montre ce que voit le
