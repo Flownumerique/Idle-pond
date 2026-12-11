@@ -392,7 +392,7 @@ namespace IdlePond.Jeu.UI
             var confirme = carte.Confirmation.style.display == DisplayStyle.Flex;
             Elements.Montrer(carte.Apercu, apercu != null && !confirme);
             if (apercu == null) return;
-            var texte = Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.ProductionsDeLApercu(apercu));
+            var texte = Format.UniteInsecable(Format.Remplir(E.APERCU, Format.Remplir(E.APERCU_CRAN, apercu.Apres), Format.ProductionsDeLApercu(apercu)));
             // Ce qui manque est dit sous le bouton, avec l'attente (ticket #56) : pas deux fois.
             Elements.Poser(carte.Apercu, texte);
         }

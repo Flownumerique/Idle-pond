@@ -372,6 +372,14 @@ namespace IdlePond.Jeu.UI
         /// Remplit les trous `{0}`, `{1}` d'une phrase de `Textes.Ecran`.
         public static string Remplir(string phrase, params object[] valeurs) => string.Format(Chiffres, phrase, valeurs);
 
+        /// <summary>
+        /// « mana/s » ne se coupe pas au « / » en fin de ligne (recette du 2026-12-11 : « mana/ »
+        /// puis « s » seul à la ligne). Un « word joiner » (U+2060, invisible) après le « / » :
+        /// la balise `nobr` essayée d'abord n'a rien changé à l'écran.
+        /// </summary>
+        public static string UniteInsecable(string texte) =>
+            texte?.Replace("mana/s", "mana/\u2060s");
+
         /// Ticket #56 : la cause d'un achat qui attend, en une ligne ; null s'il est payable.
         public static string RaisonDeBlocage(Disponibilite d)
         {
