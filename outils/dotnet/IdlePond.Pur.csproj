@@ -47,6 +47,7 @@
     <Compile Remove="$(IdlePond)/Tests/AdaptationTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/AffichageDeLApplicationTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/AnnoncesTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/ApercuDansLeLieuTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ApercuDeToutAmeliorerTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ApercusTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ArchitectureTests.cs" />
