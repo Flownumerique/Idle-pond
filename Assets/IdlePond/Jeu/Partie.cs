@@ -220,6 +220,9 @@ namespace IdlePond.Jeu
 
         /// Une relique rendue par l'exploit d'un lieu : son identifiant.
         public const string ANNONCE_D_EXPLOIT = "exploit:";
+        /// #99 (validé le 2026-12-11) : « Ton chemin se refait seul : N creux, N tribus. »
+        /// `chemin:creux|tribus`, une fois par vie, quand « Le chemin connu » a fini de refaire.
+        public const string ANNONCE_DU_CHEMIN = "chemin:";
 
         /// Les expéditions s'ouvrent (une seule fois : le déblocage est permanent). Sans charge utile.
         public const string ANNONCE_DES_EXPEDITIONS = "expeditions-ouvertes";
@@ -286,6 +289,54 @@ namespace IdlePond.Jeu
             if (!ReferenceEquals(avant.Permanent.ScenesJouees, apres.Permanent.ScenesJouees))
                 foreach (var scene in apres.Permanent.ScenesJouees)
                     if (!avant.Permanent.ScenesJouees.Contains(scene)) aAnnoncer.Add(ANNONCE_DE_SCENE + scene);
+        }
+
+        /* ─── #99 : ce que « Le chemin connu » refait seul, dit une fois par vie ─── */
+
+        public const string NOEUD_DU_CHEMIN_CONNU = "renaissance-chemin-connu";
+        /// Le temps de jeu sans rien refaire seul après quoi le chemin est dit refait.
+        public const double SILENCE_DU_CHEMIN_S = 10;
+        int cheminVie = -1;
+        int cheminCreux;
+        int cheminTribus;
+        double cheminSilence;
+        bool cheminDit;
+
+        /// <summary>
+        /// Les creux rouverts et les tribus réaccueillies par les verbes (`Automatismes`), comptés
+        /// dans la vie en cours ; quand rien ne se refait plus pendant `SILENCE_DU_CHEMIN_S`, une
+        /// annonce le dit, une fois. Seulement après une renaissance, et le nœud appris. Rien
+        /// n'est gardé : un rechargement au milieu ne la répète pas (le chemin est alors refait).
+        /// </summary>
+        void SuivreLeChemin(EtatJeu avantLesVerbes, EtatJeu apres, double dt)
+        {
+            var vie = apres.Permanent.NombreDeRenaissances;
+            if (vie != cheminVie)
+            {
+                cheminVie = vie;
+                cheminCreux = cheminTribus = 0;
+                cheminSilence = 0;
+                cheminDit = false;
+            }
+            if (cheminDit || vie == 0 || !apres.Permanent.NoeudsTechnique.Contains(NOEUD_DU_CHEMIN_CONNU)) return;
+            var creux = Math.Max(0, apres.Cycle.PaliersOuverts - avantLesVerbes.Cycle.PaliersOuverts);
+            var tribus = 0;
+            if (!ReferenceEquals(avantLesVerbes.Cycle.Especes, apres.Cycle.Especes))
+                foreach (var paire in apres.Cycle.Especes)
+                    if (paire.Value.Niveau > 0 && !(avantLesVerbes.Cycle.Especes.TryGetValue(paire.Key, out var v) && v.Niveau > 0))
+                        tribus++;
+            if (creux + tribus > 0)
+            {
+                cheminCreux += creux;
+                cheminTribus += tribus;
+                cheminSilence = 0;
+                return;
+            }
+            if (cheminCreux + cheminTribus == 0) return;
+            cheminSilence += dt;
+            if (cheminSilence < SILENCE_DU_CHEMIN_S) return;
+            cheminDit = true;
+            aAnnoncer.Add(ANNONCE_DU_CHEMIN + cheminCreux + "|" + cheminTribus);
         }
 
         void Signaler(EtatJeu avant, EtatJeu apres, bool automatique = false)
@@ -439,6 +490,7 @@ namespace IdlePond.Jeu
             // Les verbes des techniques jouent après le pas, jamais dedans (`Automatismes`).
             var apresLePas = RegleDesSucces.EnregistrerIntervalleDeSucces(resultat.Etat, resultat.Declenches);
             Etat = Automatismes.Appliquer(apresLePas);
+            SuivreLeChemin(apresLePas, Etat, dt);
             EtatChange?.Invoke(Etat);
             Signaler(avant, apresLePas);
             // Ce que les verbes ont fait est signalé à part, marqué comme tel.

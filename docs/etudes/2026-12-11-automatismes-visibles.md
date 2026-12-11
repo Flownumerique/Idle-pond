@@ -1,6 +1,11 @@
 # Rendre visibles les automatismes déjà acquis (#99) — inventaire et proposition
 
-> **Statut : étude.** Aucune règle nouvelle, aucune décision prise par les peuples, aucune
+> **Validé par l'auteur le 2026-12-11** : l'écho (main sûre, « Tout le monde suit »), la
+> poussière douce (Galeries connues) et la ligne du chemin connu. **Implémentés** :
+> `GenreDeGerbe.Echo` / `EchoFixe` / `Poussiere`, `Gerbes.EchoDeTrop`, `Partie.ANNONCE_DU_CHEMIN`.
+> L'entrée sans éclair des « habitudes tiennent » n'a pas été demandée : inchangée.
+>
+> **Statut d'origine : étude.** Aucune règle nouvelle, aucune décision prise par les peuples, aucune
 > persistance. Ce qui est proposé ne fait que **montrer** ce que le noyau fait déjà.
 
 ## 1. Les automatismes réellement implémentés (relevé du code, 2026-12-11)

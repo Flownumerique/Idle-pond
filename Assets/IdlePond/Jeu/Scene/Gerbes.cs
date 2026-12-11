@@ -30,6 +30,15 @@ namespace IdlePond.Jeu.Scene
         /// Observer une tribu (#31, revue Espèces §2) : un anneau d'eau claire s'ouvre lentement
         /// autour de son banc, une fois. Un regard, pas une récompense : ni or, ni étoiles.
         Regard,
+        /// Ce qui se fait seul (#99, validé le 2026-12-11) : un achat de la main sûre ou de
+        /// « Tout le monde suit » — un petit anneau pâle et bref sur le banc, plus discret que
+        /// tout ce que fait le joueur. Sans or : ce n'est pas une récompense.
+        Echo,
+        /// Le même écho en mouvement réduit : un seul point, immobile, une demi-seconde.
+        EchoFixe,
+        /// Un creux rouvert seul par « Galeries connues » (#99) : la roche cède en poussière
+        /// douce — moins d'éclats, plus courts, couleur de roche seulement.
+        Poussiere,
     }
 
     /// `Origine` : d'où elle jaillit, en pixels de la scène ; `Debut` : l'instant de la scène.
@@ -57,6 +66,9 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Pente => 2.0,
             GenreDeGerbe.Refuge => 2.4,
             GenreDeGerbe.Regard => 1.4,
+            GenreDeGerbe.Echo => 0.5,
+            GenreDeGerbe.EchoFixe => 0.5,
+            GenreDeGerbe.Poussiere => 0.9,
             _ => 1.6,
         };
 
@@ -71,6 +83,9 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Pente => 9,
             GenreDeGerbe.Refuge => 30,
             GenreDeGerbe.Regard => 16,
+            GenreDeGerbe.Echo => 6,
+            GenreDeGerbe.EchoFixe => 1,
+            GenreDeGerbe.Poussiere => 7,
             _ => 18,
         };
 
@@ -87,6 +102,8 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Pente => new[] { 0xFFE070, 0xD8FFF0 },
             GenreDeGerbe.Refuge => new[] { 0x8FE070, 0xFFE070, 0xDFFFA0 },
             GenreDeGerbe.Regard => new[] { 0xD8FFF0, 0xBFEAFF },
+            GenreDeGerbe.Echo or GenreDeGerbe.EchoFixe => new[] { 0xBFEAFF, 0xD8FFF0 },
+            GenreDeGerbe.Poussiere => RegistreDArt.DecorDe("noue").Roche,
             _ => new[] { 0x4A3424, 0x6A4C30 },
         };
 
@@ -100,7 +117,8 @@ namespace IdlePond.Jeu.Scene
         {
             GenreDeGerbe.Percee => couleur < 3,
             // Le regard aussi : un banc observé au fond, dans l'ombre, doit rester trouvable.
-            GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente or GenreDeGerbe.Refuge or GenreDeGerbe.Regard => true,
+            GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente or GenreDeGerbe.Refuge or GenreDeGerbe.Regard
+                or GenreDeGerbe.Echo or GenreDeGerbe.EchoFixe => true,
             _ => false,
         };
 
@@ -164,6 +182,23 @@ namespace IdlePond.Jeu.Scene
                         dx = Math.Cos(angleDuRegard) * rayonDuRegard;
                         dy = Math.Sin(angleDuRegard) * rayonDuRegard * 0.5;
                         break;
+                    case GenreDeGerbe.Echo:
+                        // Un anneau plus petit et plus bref que l'onde du toucher.
+                        var angleDEcho = 2 * Math.PI * i / NombreDe(gerbe.Genre);
+                        var rayonDEcho = 4 + 8 * a;
+                        dx = Math.Cos(angleDEcho) * rayonDEcho;
+                        dy = Math.Sin(angleDEcho) * rayonDEcho * 0.5;
+                        break;
+                    case GenreDeGerbe.EchoFixe:
+                        // Mouvement réduit : un point, qui ne bouge pas.
+                        dx = 0;
+                        dy = 0;
+                        break;
+                    case GenreDeGerbe.Poussiere:
+                        // La roche qui cède, en plus doux : moins loin, moins vite.
+                        dx = (u - 0.5) * 30 * a;
+                        dy = -(v * 4 * a + 18 * a * a);
+                        break;
                     case GenreDeGerbe.Apport:
                         // Des grains qui montent en ondulant, de la tribu vers la surface.
                         dx = (u - 0.5) * 10 + Math.Sin(age * 5 + i) * 2;
@@ -204,7 +239,25 @@ namespace IdlePond.Jeu.Scene
         /// D'où jaillit la gerbe d'un événement, quand il en a une ; null sinon. `bandesOuvertes`
         /// situe la vase au fond ; `centreDe` donne le milieu d'une tribu qui nage (son
         /// représentant), ou null.
-        public static Gerbe De(EvenementDeJeu evenement, double instant, int bandesOuvertes, Func<string, Pixel> centreDe)
+        /// <summary>
+        /// #99 : au plus un écho par banc et par seconde — une rafale d'achats automatiques ne
+        /// fait pas scintiller la mare. Vrai si `gerbe` est un écho et qu'un autre, sur le même
+        /// banc, a commencé il y a moins d'une seconde.
+        /// </summary>
+        public static bool EchoDeTrop(IEnumerable<Gerbe> enCours, Gerbe gerbe)
+        {
+            if (gerbe == null || (gerbe.Genre != GenreDeGerbe.Echo && gerbe.Genre != GenreDeGerbe.EchoFixe)) return false;
+            foreach (var g in enCours)
+                if ((g.Genre == GenreDeGerbe.Echo || g.Genre == GenreDeGerbe.EchoFixe) && g.Origine == gerbe.Origine
+                    && gerbe.Debut - g.Debut < ECART_ENTRE_ECHOS_S)
+                    return true;
+            return false;
+        }
+
+        public const double ECART_ENTRE_ECHOS_S = 1.0;
+
+        public static Gerbe De(EvenementDeJeu evenement, double instant, int bandesOuvertes, Func<string, Pixel> centreDe,
+            bool mouvementReduit = false)
         {
             var milieu = Gabarits.LARGEUR_VISEE / 2;
             var h = Gabarits.HAUTEUR_DE_BANDE;
@@ -213,9 +266,14 @@ namespace IdlePond.Jeu.Scene
                 case GenreDEvenement.CreuxOuvert:
                     var creux = (int)evenement.Valeur;
                     // La percée vers un nouveau lieu jaillit par la brèche de son seuil.
-                    return Lieux.OuvreUnLieu(creux)
-                        ? new Gerbe(GenreDeGerbe.Percee, new Pixel(Lieux.ACassure(creux) ? Lieux.XDeLaBreche : milieu, -creux * h - 4), instant)
-                        : new Gerbe(GenreDeGerbe.RocheQuiCede, new Pixel(milieu, -creux * h - 4), instant);
+                    if (Lieux.OuvreUnLieu(creux))
+                        return new Gerbe(GenreDeGerbe.Percee, new Pixel(Lieux.ACassure(creux) ? Lieux.XDeLaBreche : milieu, -creux * h - 4), instant);
+                    // #99 : rouvert seul (Galeries connues, le chemin connu), la roche cède en poussière.
+                    return new Gerbe(evenement.Automatique ? GenreDeGerbe.Poussiere : GenreDeGerbe.RocheQuiCede, new Pixel(milieu, -creux * h - 4), instant);
+                case GenreDEvenement.CransMontes when evenement.Automatique:
+                    // #99 : la main sûre, « Tout le monde suit » — l'écho, sur le banc.
+                    var surLaTribu = centreDe?.Invoke(evenement.Sujet);
+                    return surLaTribu != null ? new Gerbe(mouvementReduit ? GenreDeGerbe.EchoFixe : GenreDeGerbe.Echo, surLaTribu, instant) : null;
                 case GenreDEvenement.SeuilFranchi:
                     var centre = centreDe?.Invoke(evenement.Sujet);
                     return centre != null ? new Gerbe(GenreDeGerbe.Seuil, centre, instant) : null;
