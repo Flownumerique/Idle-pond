@@ -29,6 +29,8 @@ namespace IdlePond.Jeu
         double cumulDeLaMinute;
         int touchersDeLaMinute;
         int achatsAutoDeLaMinute;
+        /// #110 : les tiroirs ouverts dans la minute, par tiroir (navigation, réouvertures).
+        readonly SortedDictionary<string, int> tiroirsDeLaMinute = new SortedDictionary<string, int>();
 
         public Journal(IHorloge horloge) => this.horloge = horloge;
 
@@ -105,6 +107,18 @@ namespace IdlePond.Jeu
 
         public void Toucher() => touchersDeLaMinute++;
 
+        /// <summary>
+        /// #110 : un tiroir ouvert (Mare, Explorer, Carnet…), compté dans la minute comme les
+        /// touchers — de quoi mesurer les navigations et les réouvertures par vie. Rien d'autre
+        /// n'est noté : ni ce qu'on y regarde, ni où l'on touche.
+        /// </summary>
+        public void Navigation(string tiroir)
+        {
+            if (string.IsNullOrEmpty(tiroir)) return;
+            tiroirsDeLaMinute.TryGetValue(tiroir, out var n);
+            tiroirsDeLaMinute[tiroir] = n + 1;
+        }
+
         /// Le temps de mur au premier plan : chaque minute franchie fait sa ligne.
         public void Avancer(double secondesDeMur, EtatJeu etat)
         {
@@ -121,9 +135,11 @@ namespace IdlePond.Jeu
                 ligne["touchers"] = touchersDeLaMinute;
                 ligne["achatsAuto"] = achatsAutoDeLaMinute;
                 ligne["niveauHeros"] = etat.Cycle.NiveauDuHeros;
+                if (tiroirsDeLaMinute.Count > 0) ligne["tiroirs"] = JObject.FromObject(tiroirsDeLaMinute);
                 Ajouter(ligne);
                 touchersDeLaMinute = 0;
                 achatsAutoDeLaMinute = 0;
+                tiroirsDeLaMinute.Clear();
             }
         }
 
@@ -154,6 +170,7 @@ namespace IdlePond.Jeu
             cumulDeLaMinute = 0;
             touchersDeLaMinute = 0;
             achatsAutoDeLaMinute = 0;
+            tiroirsDeLaMinute.Clear();
         }
 
         public IReadOnlyList<string> Vider()

@@ -126,12 +126,57 @@ def _resumer_une_partie(lignes):
     return sortie
 
 
+def _vies(lignes):
+    """Les vies d'une partie (#110) : les lignes jusqu'à chaque renaissance, puis la vie en cours."""
+    vies, courante = [], []
+    for ligne in lignes:
+        courante.append(ligne)
+        if ligne["type"] == "renaissance":
+            vies.append((courante, True))
+            courante = []
+    if courante:
+        vies.append((courante, False))
+    return vies
+
+
+def _resumer_les_vies(lignes):
+    """#110 : par vie, de quoi lire la fatigue — achats (du joueur, des techniques), touchers,
+    navigations (tiroirs ouverts), temps avant le premier achat, succès et leur espacement."""
+    sortie = []
+    for numero, (vie, close) in enumerate(_vies(lignes), start=1):
+        if not vie:
+            continue
+        debut = vie[0].get("jeu", 0)
+        fin = next((l for l in vie if l["type"] == "renaissance"), None)
+        duree = fin.get("dureeSecondes", 0) if fin else vie[-1].get("jeu", 0) - debut
+        achats = [l for l in vie if l["type"] == "achat"]
+        minutes = [l for l in vie if l["type"] == "minute"]
+        tiroirs = Counter()
+        for m in minutes:
+            tiroirs.update(m.get("tiroirs") or {})
+        succes = sorted(l.get("jeu", 0) for l in vie if l["type"] == "succes")
+        morceaux = [f"{_heures(duree)} de jeu",
+                    f"achats {len(achats)} (techniques {sum(m.get('achatsAuto', 0) for m in minutes)})",
+                    f"touchers {sum(m.get('touchers', 0) for m in minutes)}",
+                    f"navigations {sum(tiroirs.values())}"
+                    + (" (" + ", ".join(f"{t} {n}" for t, n in tiroirs.most_common(3)) + ")" if tiroirs else "")]
+        if achats:
+            morceaux.append(f"premier achat après {_nombre((achats[0].get('jeu', 0) - debut) / 60)} min")
+        morceaux.append(_pluriel(len(succes), "succès").replace("succèss", "succès"))
+        if len(succes) >= 2:
+            ecarts = [b - a for a, b in zip(succes, succes[1:])]
+            morceaux.append(f"écart médian entre succès {_nombre(statistics.median(ecarts) / 60)} min")
+        sortie.append(f"    vie {numero}{'' if close else ' (en cours)'} : " + " ; ".join(morceaux))
+    return (["  Vies :"] + sortie) if sortie else []
+
+
 def resumer(paquet):
     """Le résumé d'un relevé, en texte."""
     sortie = [f"Relevé du {_date(paquet.get('envoyeLe'))} — {paquet.get('plateforme', '?')}, écran {paquet.get('ecran', '?')}"]
     for numero, lignes in enumerate(decouper(paquet), start=1):
         sortie.append(f"Partie {numero}")
         sortie.extend(_resumer_une_partie(lignes))
+        sortie.extend(_resumer_les_vies(lignes))
     perf = paquet.get("performances")
     if perf:
         # #52 : la mesure faite à la demande sur l'appareil.

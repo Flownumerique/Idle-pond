@@ -18,7 +18,9 @@ def paquet_d_exemple():
          "contenance": 100, "creux": 1, "achatsAuto": 0, "niveauHeros": 1},
         {"t": T0 + 90_000, "jeu": 90, "type": "achat", "genre": "CreuxOuvert", "sujet": None, "valeur": 2, "manaRestant": 1},
         {"t": T0 + 120_000, "jeu": 120, "type": "minute", "touchers": 12, "manaParSeconde": 2, "mana": 9,
-         "contenance": 100, "creux": 2, "achatsAuto": 3, "niveauHeros": 1},
+         "contenance": 100, "creux": 2, "achatsAuto": 3, "niveauHeros": 1, "tiroirs": {"Especes": 2, "Journal": 1}},
+        {"t": T0 + 125_000, "jeu": 125, "type": "succes", "id": "a"},
+        {"t": T0 + 245_000, "jeu": 245, "type": "succes", "id": "b"},
         {"t": T0 + 130_000, "jeu": 130, "type": "pleine"},
         {"t": T0 + 150_000, "jeu": 150, "type": "achat", "genre": "HerosGrandi", "sujet": None, "valeur": 2, "manaRestant": 0},
         {"t": T0 + 180_000, "jeu": 180, "type": "minute", "touchers": 30, "manaParSeconde": 3, "mana": 1,
@@ -57,6 +59,15 @@ class LireReleveTests(unittest.TestCase):
         self.assertIn("CreuxOuvert", resume)
         self.assertIn("achats des techniques : 3", resume)
         self.assertIn("mare pleine : 1 fois", resume)
+
+    def test_le_resume_dit_chaque_vie(self):
+        # #110 : la vie close par la renaissance, puis la vie en cours (après la coupure, une autre partie).
+        resume = lire_releve.resumer(paquet_d_exemple())
+        self.assertIn("vie 1 : 2,1 h de jeu ; achats 2 (techniques 3) ; touchers 42", resume)
+        self.assertIn("navigations 3 (Especes 2, Journal 1)", resume)
+        self.assertIn("premier achat après 1,5 min", resume)
+        self.assertIn("2 succès ; écart médian entre succès 2 min", resume)
+        self.assertIn("vie 1 (en cours)", resume)
 
     def test_les_minutes_en_csv(self):
         lignes = lire_releve.minutes_en_csv(paquet_d_exemple()).strip().splitlines()
