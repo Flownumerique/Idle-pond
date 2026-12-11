@@ -304,7 +304,12 @@ namespace IdlePond.Jeu.UI
             pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
                 racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
             // Le refuge (2026-12-09, #74) : sa fiche, dans la carte de la Noue.
-            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.Amenager(id));
+            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.Amenager(id))
+            {
+                SurVisiter = VisiterLeLieu,
+                SurAmeliorations = lieu => OuvrirLesAmeliorations(lieu),
+                SurCarnet = OuvrirLeCarnetDuLieu,
+            };
             // #77 : le premier retour à la berge après un réveil au refuge, joué une fois.
             premierRetour = new PremierRetourALaNoue(racine, SceneDessinee, id => p.ConsignerUneScene(id));
             // Ticket #32 (arbitrage du 2026-12-09) : la gestion locale dans Mare, en deux onglets ;
@@ -1348,6 +1353,32 @@ namespace IdlePond.Jeu.UI
             scene.Regarder(espece);
             // La fiche reste sous la main dans le volet réduit : on garde son lien en vue.
             ChoisirLaHauteur(HauteurDuVolet.Compact, racine?.Q<VisualElement>("observer-" + espece));
+        }
+
+        /// <summary>
+        /// #41 : « Visiter » un lieu atteint depuis sa fiche. La caméra va à son premier creux
+        /// (comme la carte des profondeurs, #28) et le volet rend la mare, la fiche sous la main.
+        /// Rien que la caméra.
+        /// </summary>
+        public void VisiterLeLieu(string lieu)
+        {
+            var scene = SceneDessinee();
+            var assise = Assises.ParId(lieu);
+            if (scene == null || assise == null || assise.IndexPremierPalier >= scene.BandesOuvertes) return;
+            scene.MontrerLEnsemble(false);
+            scene.Observer(assise.IndexPremierPalier);
+            ChoisirLaHauteur(HauteurDuVolet.Compact, racine?.Q<VisualElement>("visiter-" + lieu));
+        }
+
+        /// <summary>
+        /// #41 : « Au Carnet » depuis la fiche d'un lieu. Le Carnet s'ouvre sur ses tribus, à la
+        /// première de ce lieu ; il n'en dit que ce que la partie a révélé.
+        /// </summary>
+        public void OuvrirLeCarnetDuLieu(string lieu)
+        {
+            var premiere = IdlePond.Noyau.Donnees.Especes.Toutes.FirstOrDefault(e => e.Assise == lieu);
+            if (premiere != null) OuvrirLHistoireDeLaTribu(premiere.Id);
+            else OuvrirLaBibliotheque(RayonDeLaBibliotheque.Tribus);
         }
 
         /// <summary>

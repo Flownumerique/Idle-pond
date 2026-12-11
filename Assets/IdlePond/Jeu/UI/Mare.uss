@@ -1514,6 +1514,11 @@
     margin: 0 24px 8px 0;
 }
 
+/* #41 : la fiche d'un lieu atteint — ses tribus, détachées de la maîtrise, puis où aller. */
+.carte-de-lieu-tribus {
+    margin-top: 20px;
+}
+
 .renaissance-conseil {
     margin: 20px 0 30px 0;
 }

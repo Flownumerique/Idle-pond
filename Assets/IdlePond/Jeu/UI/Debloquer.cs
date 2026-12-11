@@ -43,7 +43,19 @@ namespace IdlePond.Jeu.UI
             public Label Compte;
             public VisualElement Remplissage;
             public readonly List<Jalon> Jalons = new List<Jalon>();
+            /// #41 : ses tribus accueillies, et les liens Visiter / Ses améliorations / Au Carnet.
+            public Label Tribus;
+            public VisualElement Liens;
         }
+
+        /// <summary>
+        /// #41 (revue Exploration, « fiche lieu ») : depuis la carte d'un lieu atteint, y aller
+        /// (la caméra), ouvrir ses améliorations, ou ses tribus au Carnet. Posés par la racine ;
+        /// sans eux, pas de lien. Consulter ne dépense rien.
+        /// </summary>
+        public Action<string> SurVisiter { get; set; }
+        public Action<string> SurAmeliorations { get; set; }
+        public Action<string> SurCarnet { get; set; }
 
         readonly List<CarteDeLieu> cartes = new List<CarteDeLieu>();
         readonly Label lieuxAtteints;
@@ -66,6 +78,7 @@ namespace IdlePond.Jeu.UI
             foreach (var lieu in LieuxLivres())
             {
                 var carte = CreerCarteDeLieu(lieu);
+                PoserLesLiens(carte);
                 lieux.Add(carte.Racine);
                 cartes.Add(carte);
                 if (refuge == null && lieu.Id == Amenagements.ParId(Amenagements.REFUGE)?.Lieu)
@@ -129,7 +142,29 @@ namespace IdlePond.Jeu.UI
                 carte.Jalons.Add(jalon);
             }
             carte.Racine.Add(carte.Maitrise);
+
+            carte.Tribus = Elements.Texte("doux sm carte-de-lieu-tribus", "", "lieu-tribus-" + lieu.Id);
+            carte.Racine.Add(carte.Tribus);
+            carte.Liens = Elements.Conteneur("rangee-espece-liens carte-de-lieu-liens");
+            carte.Racine.Add(carte.Liens);
             return carte;
+        }
+
+        void PoserLesLiens(CarteDeLieu carte)
+        {
+            var id = carte.Lieu.Id;
+            foreach (var (texte, nom, action) in new (string, string, Func<Action<string>>)[]
+            {
+                (E.LIEU_VISITER, "visiter-", () => SurVisiter),
+                (E.LIEU_SES_AMELIORATIONS, "vers-ameliorations-", () => SurAmeliorations),
+                (E.LIEU_AU_CARNET, "carnet-de-", () => SurCarnet),
+            })
+            {
+                var lien = Elements.Conteneur("lien", nom + id);
+                lien.Add(Elements.Texte("sm", texte));
+                lien.AddManipulator(new Clic(() => action()?.Invoke(id)));
+                carte.Liens.Add(lien);
+            }
         }
 
         /* ─── La mise à jour ──────────────────────────────────────────────────────── */
@@ -152,6 +187,8 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(carte.Ouvert, atteint);
                 Elements.Montrer(carte.Ferme, !atteint);
                 Elements.Montrer(carte.Maitrise, atteint);
+                Elements.Montrer(carte.Tribus, atteint);
+                Elements.Montrer(carte.Liens, atteint);
                 Elements.Poser(carte.Etat, atteint ? E.LIEU_OUVERT : E.VERROUILLE);
                 if (atteint)
                 {
@@ -160,6 +197,9 @@ namespace IdlePond.Jeu.UI
                     Elements.RegleLaLargeur(carte.Remplissage, maitrise / (double)lieu.NombreDePaliers);
                     var plusBas = Math.Max(0, Math.Min(etat.Cycle.PaliersOuverts, lieu.IndexPremierPalier + lieu.NombreDePaliers) - 1);
                     Elements.Poser(carte.SousTitre, Format.JusquA(plusBas));
+                    var tribus = Especes.Toutes.Where(e => e.Assise == lieu.Id).ToList();
+                    var accueillies = tribus.Count(e => etat.Cycle.Especes.TryGetValue(e.Id, out var v) && v.Debloquee && v.Niveau > 0);
+                    Elements.Poser(carte.Tribus, Format.Remplir(E.TRIBUS_ACCUEILLIES, accueillies, tribus.Count));
                     foreach (var jalon in carte.Jalons)
                     {
                         var ouvert = maitrise >= jalon.Bonus.MaitriseRequise;

@@ -1103,6 +1103,11 @@ namespace IdlePond.Noyau.Donnees
             public const string REDUCTION_CAPTER_ACTUEL = "Tes tribus captent : {0} par seconde";
             public const string LIEUX_ATTEINTS = "{0} sur {1} atteints";
             public const string LIEU_OUVERT = "ouvert";
+            /// #41 (revue Exploration) : la fiche d'un lieu atteint — ses tribus, et où aller.
+            public const string TRIBUS_ACCUEILLIES = "Tribus accueillies : {0} / {1}";
+            public const string LIEU_VISITER = "Visiter";
+            public const string LIEU_SES_AMELIORATIONS = "Ses améliorations";
+            public const string LIEU_AU_CARNET = "Au Carnet";
             public const string MAITRISE = "Maîtrise";
             public const string MAITRISE_SUR = "{0} / {1}";
             public const string BONUS_S_OUVRE_A = "s’ouvre à la maîtrise {0}";
