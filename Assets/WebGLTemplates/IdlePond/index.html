@@ -107,7 +107,26 @@
 
     // Diagnostic d'une erreur de démarrage, d'après son texte seulement (jamais affiché) :
     // mémoire, stockage, réseau (téléchargement du moteur ou des données coupé), sinon démarrage.
+    // Unity ne dit un téléchargement raté que dans la console (« Failed to download file ») ;
+    // l'erreur qui suit n'en garde rien (« reading 'subarray' »). On note donc soi-même tout
+    // téléchargement raté d'un fichier de Build/ : refusé (hors ligne, coupé) ou en erreur HTTP.
+    var telechargementRate = false;
+    if (typeof window.fetch === "function") {
+      var fetchDOrigine = window.fetch;
+      window.fetch = function (ressource) {
+        var url = String(ressource && ressource.url ? ressource.url : ressource);
+        var promesse = fetchDOrigine.apply(this, arguments);
+        if (!/(^|\/)Build\//.test(url)) return promesse;
+        return promesse.then(function (reponse) {
+          if (!reponse.ok) telechargementRate = true;
+          return reponse;
+        }, function (raison) { telechargementRate = true; throw raison; });
+      };
+    }
+
     function diagnostiquer(detail) {
+      // Un fichier du jeu n'est pas arrivé : quelle que soit l'erreur qui suit, c'est le réseau.
+      if (telechargementRate) return "loader";
       var t = String(detail && detail.message ? detail.message : detail || "");
       if (/out of memory|oom|cannot allocate|array buffer allocation/i.test(t)) return "memoire";
       if (/indexeddb|quota|storage|idbfs|securityerror/i.test(t)) return "stockage";
