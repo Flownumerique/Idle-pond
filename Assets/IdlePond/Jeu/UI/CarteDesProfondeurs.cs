@@ -97,6 +97,8 @@ namespace IdlePond.Jeu.UI
             public Label Maitrise;
             public Label Bonus;
             public Label Accueillis;
+            /// #41 : la tribu qui voyage vers ce lieu, et quand elle revient.
+            public Label Voyage;
             public Label Profondeur;
             public Label Faune;
             public Label Marque;
@@ -171,8 +173,10 @@ namespace IdlePond.Jeu.UI
             r.Maitrise = Elements.Texte("doux xs carte-maitrise", "", "carte-maitrise-" + index);
             r.Bonus = Elements.Texte("souffle-doux xs carte-bonus", "", "carte-bonus-" + index);
             r.Accueillis = Elements.Texte("doux xs carte-accueillis", "", "carte-accueillis-" + index);
+            r.Voyage = Elements.Texte("mana xs carte-voyage", "", "carte-voyage-" + index);
             r.Lieu.Add(r.Maitrise);
             r.Lieu.Add(r.Accueillis);
+            r.Lieu.Add(r.Voyage);
             r.Lieu.Add(r.Bonus);
             if (surBonus != null)
             {
@@ -234,6 +238,13 @@ namespace IdlePond.Jeu.UI
                         : null;
                     Elements.Montrer(r.Bonus, bonus != null);
                     if (bonus != null) Elements.Poser(r.Bonus, bonus);
+                    // #41 (revue Expéditions) : le voyage en cours, symboliquement, sur son lieu de
+                    // destination — sans position simulée, sans lien : la carte ne fait que le dire.
+                    var voyage = etat.Cycle.Expedition;
+                    var ici = voyage != null && voyage.Assise == l.Lieu;
+                    Elements.Montrer(r.Voyage, ici);
+                    if (ici) Elements.Poser(r.Voyage, Format.Remplir(E.CARTE_EN_VOYAGE,
+                        Format.Capitale(Format.NomDeLEspece(voyage.Espece)), Format.Duree(voyage.SecondesRestantes)));
                 }
                 Elements.Poser(r.Profondeur, Format.Profondeur(l.Bande));
                 Elements.Poser(r.Faune, l.Espece == null ? "" : l.Accueillie ? Format.Capitale(Format.NomDeLEspece(l.Espece)) : E.TRIBU_INCONNUE);
