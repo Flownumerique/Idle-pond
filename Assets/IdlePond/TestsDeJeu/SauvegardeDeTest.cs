@@ -23,6 +23,9 @@ namespace IdlePond.TestsDeJeu
             // pas se retrouver dans le suivant.
             var reglages = Path.Combine(dossier, MagasinDeReglages.NOM_DU_FICHIER);
             if (File.Exists(reglages)) File.Delete(reglages);
+            // #124 : le dernier regard non plus — chaque test part du cadrage par défaut.
+            var regard = Path.Combine(dossier, DernierRegard.NOM_DU_FICHIER);
+            if (File.Exists(regard)) File.Delete(regard);
             ServicesDePartie.RedirigerLaSauvegarde(dossier);
         }
     }

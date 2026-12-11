@@ -409,6 +409,9 @@ namespace IdlePond.Jeu.Scene
         /// Revenir au cadrage ordinaire du lieu, sans décalage.
         public void Recentrer() => DecalageDuLieu = 0;
 
+        /// #124 : reprendre un décalage gardé ; le cadrage le reborne aux limites réelles du décor.
+        public void PoserLeDecalage(int decalage) => DecalageDuLieu = decalage;
+
         /// Un pas d'exploration de ce côté, borné au décor.
         public void Explorer(int sens)
         {
