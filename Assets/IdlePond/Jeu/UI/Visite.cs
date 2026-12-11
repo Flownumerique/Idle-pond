@@ -123,6 +123,29 @@ namespace IdlePond.Jeu.UI
             return true;
         }
 
+        /// <summary>
+        /// Le glisser du doigt (#30) : un geste surtout horizontal et assez long explore la Noue
+        /// élargie d'un pas, comme les flèches — le doigt tire l'eau : glisser vers la gauche
+        /// montre ce qui est à droite. Le toucher du départ a déjà récolté (il récolte à l'appui) :
+        /// c'est le geste de base de la mare, glisser ne le retire pas. Faux si ce n'est pas un
+        /// glisser, ou s'il n'y a rien à voir de ce côté.
+        /// </summary>
+        public bool Glisser(Vector2 depart, Vector2 arrivee)
+        {
+            var s = scene();
+            var d = arrivee - depart;
+            if (s == null || s.VueDEnsemble || !EstUnGlisser(d)) return false;
+            var sens = d.x < 0 ? +1 : -1;
+            if (!s.PeutExplorer(sens)) return false;
+            Explorer(sens);
+            return true;
+        }
+
+        /// Assez long (en unités du panneau) et deux fois plus large que haut.
+        public static bool EstUnGlisser(Vector2 d) => Math.Abs(d.x) >= SEUIL_DU_GLISSER && Math.Abs(d.x) >= 2 * Math.Abs(d.y);
+
+        public const float SEUIL_DU_GLISSER = 80f;
+
         long derniereMolette = long.MinValue;
         const long PAUSE_DE_LA_MOLETTE_MS = 250;
 

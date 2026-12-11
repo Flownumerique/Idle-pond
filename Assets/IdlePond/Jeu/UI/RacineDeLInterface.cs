@@ -250,6 +250,14 @@ namespace IdlePond.Jeu.UI
             // #74 : toucher l'arche du refuge ouvre sa fiche, dans la carte de la Noue (Explorer).
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(),
                 point => visite.Intercepter(point) || OuvrirLeRefugeSiTouche(point));
+            // #30 : glisser le doigt sur l'eau explore la Noue élargie (le toucher, lui, récolte à l'appui).
+            var departDuGlisser = (Vector2?)null;
+            racine.Q<VisualElement>("toucher").RegisterCallback<PointerDownEvent>(e => departDuGlisser = e.position);
+            racine.Q<VisualElement>("toucher").RegisterCallback<PointerUpEvent>(e =>
+            {
+                if (departDuGlisser.HasValue) visite.Glisser(departDuGlisser.Value, e.position);
+                departDuGlisser = null;
+            });
             racine.Q<VisualElement>("toucher").RegisterCallback<WheelEvent>(
                 molette => { if (visite.Molette(molette.delta.y, molette.timestamp, molette.delta.x)) molette.StopPropagation(); });
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),

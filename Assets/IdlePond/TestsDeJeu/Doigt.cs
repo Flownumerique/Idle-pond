@@ -14,6 +14,21 @@ namespace IdlePond.TestsDeJeu
     {
         public static IEnumerator Toucher(VisualElement element) => ToucherEn(element, element.worldBound.center);
 
+        /// Appuyer en un point, glisser, relâcher en un autre (#30).
+        public static IEnumerator Glisser(VisualElement element, Vector2 depart, Vector2 arrivee)
+        {
+            var arbre = element.panel.visualTree;
+            using (var e = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, mousePosition = depart, button = 0, clickCount = 1 }))
+                arbre.SendEvent(e);
+            yield return null;
+            using (var e = PointerMoveEvent.GetPooled(new Event { type = EventType.MouseDrag, mousePosition = (depart + arrivee) / 2, button = 0 }))
+                arbre.SendEvent(e);
+            yield return null;
+            using (var e = PointerUpEvent.GetPooled(new Event { type = EventType.MouseUp, mousePosition = arrivee, button = 0, clickCount = 1 }))
+                arbre.SendEvent(e);
+            yield return null;
+        }
+
         /// Le même toucher, en un point donné du panneau plutôt qu'au centre de l'élément.
         public static IEnumerator ToucherEn(VisualElement element, Vector2 centre)
         {
