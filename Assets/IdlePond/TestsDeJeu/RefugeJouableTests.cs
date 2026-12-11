@@ -119,6 +119,10 @@ namespace IdlePond.TestsDeJeu
                 yield return null;
             Assert.That(partie.Etat.Permanent.ScenesJouees, Does.Contain(MisesEnScene.PREMIER_RETOUR_A_LA_NOUE), "consignée dès qu'elle commence");
             Assert.That(partie.AAnnoncer, Does.Contain(Partie.ANNONCE_DE_SCENE + MisesEnScene.PREMIER_RETOUR_A_LA_NOUE));
+            // #77 : les vairons du début quittent la berge en file vers l'arche.
+            Assert.That(scene.FileDuCortege.Cortege, Is.Not.Null, "le cortège est lancé");
+            yield return null;
+            Assert.That(scene.FileDuCortege.Visibles, Is.EqualTo(IdlePond.Jeu.Scene.Cortege.DANS_LA_FILE), "toute la file est sur la berge");
             yield return new WaitForSecondsRealtime((PremierRetourALaNoue.DELAI_AVANT_LA_DESCENTE_MS + 500) / 1000f);
             // Le refuge est au dernier creux ouvert : y descendre, c'est revenir au fond (null).
             Assert.That(scene.BandeObservee, Is.Null, "la caméra suit les vairons jusqu'au refuge");
@@ -129,6 +133,12 @@ namespace IdlePond.TestsDeJeu
             partie.Remplacer(partie.Etat);
             for (var i = 0; i < 10; i++) yield return null;
             Assert.That(partie.Etat.Permanent.ScenesJouees, Is.SameAs(etatApres.Permanent.ScenesJouees), "jouée une seule fois");
+            // Le cortège passe sous l'arche puis s'efface : la scène ne laisse rien derrière elle.
+            var cortege = scene.FileDuCortege.Cortege;
+            if (cortege != null)
+                yield return new WaitForSecondsRealtime((float)(cortege.Fin - Time.timeAsDouble) + 0.3f);
+            Assert.That(scene.FileDuCortege.Cortege, Is.Null, "fini");
+            Assert.That(scene.FileDuCortege.Visibles, Is.EqualTo(0), "plus aucun vairon du cortège");
         }
     }
 }

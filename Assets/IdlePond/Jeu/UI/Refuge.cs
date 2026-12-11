@@ -98,10 +98,10 @@ namespace IdlePond.Jeu.UI
     /// racines et descendent vers lui. Une seule fois : la scène est consignée dès qu'elle
     /// commence, dans l'état permanent, et ne se rejoue ni au rechargement ni après un import.
     ///
-    /// Cette tranche la joue simplement : une annonce, puis la caméra qui descend d'elle-même
-    /// jusqu'au refuge si le joueur est resté sur la berge. Rien ne bloque : quitter la berge
-    /// l'interrompt. La composition dessinée (les vairons alignés de la berge vers l'arche)
-    /// viendra avec la cavité du décor élargi (#30).
+    /// Une annonce ; les vairons quittent la berge en file et descendent vers l'arche
+    /// (`Scene.Cortege`, posés le long du chemin en mouvement réduit) ; la caméra les suit
+    /// d'elle-même jusqu'au refuge si le joueur est resté sur la berge. Rien ne bloque : quitter
+    /// la berge interrompt la caméra, pas les vairons.
     /// </summary>
     public sealed class PremierRetourALaNoue
     {
@@ -148,6 +148,7 @@ namespace IdlePond.Jeu.UI
             var s = scene?.Invoke();
             if (s == null || s.VueDEnsemble || !Commence(etat, s.BandeObservee)) return;
             lancee = true;
+            s.LancerLeCortege();
             var refuge = Amenagements.ParId(Amenagements.REFUGE);
             if (planificateur?.panel == null)
             {
