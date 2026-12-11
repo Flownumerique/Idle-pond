@@ -30,7 +30,9 @@ namespace IdlePond.Jeu
     /// </summary>
     public sealed record Reglages
     {
-        public const int VERSION = 1;
+        /// 2 (2026-12-11) : le son est coupé par défaut ; un fichier de version 1 relu est
+        /// remis en silence une fois (le reste est gardé), le joueur rallume d'un geste.
+        public const int VERSION = 2;
         public const double TAILLE_MIN = 0.9;
         public const double TAILLE_MAX = 1.3;
         /// Le pas du curseur de taille, en inverse : 20 crans par unité, soit 5 %.
@@ -39,7 +41,9 @@ namespace IdlePond.Jeu
         public double VolumeGeneral { get; init; } = 0.8;
         public double VolumeMusique { get; init; } = 0.7;
         public double VolumeEffets { get; init; } = 0.8;
-        public bool Muet { get; init; }
+        /// Coupé par défaut (décision de l'auteur du 2026-12-11 : les bruitages provisoires sont
+        /// insupportables tant que les vrais sons ne sont pas faits).
+        public bool Muet { get; init; } = true;
         public bool MuetEnArrierePlan { get; init; } = true;
 
         public FormatDAffichage Affichage { get; init; } = FormatDAffichage.Auto;
@@ -164,7 +168,8 @@ namespace IdlePond.Jeu
                 VolumeGeneral = Nombre(o["volumeGeneral"], d.VolumeGeneral),
                 VolumeMusique = Nombre(o["volumeMusique"], d.VolumeMusique),
                 VolumeEffets = Nombre(o["volumeEffets"], d.VolumeEffets),
-                Muet = Booleen(o["muet"], d.Muet),
+                // Version 1 : le son était actif par défaut ; il est recoupé une fois.
+                Muet = numero < 2 || Booleen(o["muet"], d.Muet),
                 MuetEnArrierePlan = Booleen(o["muetEnArrierePlan"], d.MuetEnArrierePlan),
                 Affichage = Enumere(o["affichage"], d.Affichage),
                 TailleDInterface = Nombre(o["tailleDInterface"], d.TailleDInterface),

@@ -91,10 +91,11 @@ namespace IdlePond.Tests
             // Un dossier au nom du fichier : l'écriture échoue à coup sûr.
             Directory.CreateDirectory(Chemin);
             var magasin = MagasinDeReglages.Ouvrir(dossier);
-            magasin.Modifier(r => r with { Muet = true });
+            // Le son est coupé par défaut (2026-12-11) : le premier changement le rallume.
+            magasin.Modifier(r => r with { Muet = false });
             Assert.That(() => magasin.Avancer(MagasinDeReglages.DELAI_D_ENREGISTREMENT_S), Throws.InstanceOf<IOException>());
             Assert.DoesNotThrow(() => magasin.Avancer(MagasinDeReglages.DELAI_D_ENREGISTREMENT_S * 10));
-            magasin.Modifier(r => r with { Muet = false });
+            magasin.Modifier(r => r with { Muet = true });
             Assert.That(() => magasin.Avancer(MagasinDeReglages.DELAI_D_ENREGISTREMENT_S), Throws.InstanceOf<IOException>());
         }
 

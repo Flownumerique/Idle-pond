@@ -23,7 +23,7 @@ namespace IdlePond.Tests
             Assert.That(d.VolumeGeneral, Is.EqualTo(0.8));
             Assert.That(d.VolumeMusique, Is.EqualTo(0.7));
             Assert.That(d.VolumeEffets, Is.EqualTo(0.8));
-            Assert.That(d.Muet, Is.False);
+            Assert.That(d.Muet, Is.True, "le son est coupé par défaut (2026-12-11)");
             Assert.That(d.MuetEnArrierePlan, Is.True);
             Assert.That(d.Affichage, Is.EqualTo(FormatDAffichage.Auto));
             Assert.That(d.TailleDInterface, Is.EqualTo(1.0));
@@ -77,6 +77,16 @@ namespace IdlePond.Tests
             Assert.That(relu, Is.EqualTo(r));
         }
 
+        [Test, Description("2026-12-11 : un fichier de version 1 est recoupé une fois ; en version 2, le choix du joueur tient")]
+        public void Le_son_est_recoupe_une_fois()
+        {
+            var ancien = Relire("{\"version\":1,\"muet\":false,\"volumeGeneral\":0.4}");
+            Assert.That(ancien.Muet, Is.True, "version 1 : remis en silence");
+            Assert.That(ancien.VolumeGeneral, Is.EqualTo(0.4), "le reste est gardé");
+            var rallume = Relire("{\"version\":2,\"muet\":false}");
+            Assert.That(rallume.Muet, Is.False, "rallumé par le joueur : il le reste");
+        }
+
         [Test, Description("un champ absent ou du mauvais type prend son défaut, les autres sont gardés")]
         public void Un_champ_absent_ou_faux_prend_son_defaut()
         {
@@ -96,7 +106,7 @@ namespace IdlePond.Tests
             Assert.That(r.TailleDInterface, Is.EqualTo(0.9).Within(1e-9));
         }
 
-        [TestCase("{\"version\":2,\"muet\":true}", Description = "version future")]
+        [TestCase("{\"version\":3,\"muet\":true}", Description = "version future")]
         [TestCase("{\"muet\":true}", Description = "sans version")]
         [TestCase("{\"version\":1,\"muet\":tr", Description = "tronqué")]
         [TestCase("[1,2]", Description = "racine qui n'est pas un objet")]
@@ -116,7 +126,7 @@ namespace IdlePond.Tests
         [Test, Description("le volume d'un canal est le produit du général et du sien")]
         public void Le_volume_d_un_canal_est_le_produit_du_general_et_du_sien()
         {
-            var r = Reglages.ParDefaut with { VolumeGeneral = 0.5, VolumeMusique = 0.4, VolumeEffets = 1 };
+            var r = Reglages.ParDefaut with { Muet = false, VolumeGeneral = 0.5, VolumeMusique = 0.4, VolumeEffets = 1 };
             Assert.That(Son.VolumeEffectif(Canal.Musique, r), Is.EqualTo(0.2f).Within(1e-6));
             Assert.That(Son.VolumeEffectif(Canal.Effets, r), Is.EqualTo(0.5f).Within(1e-6));
         }
