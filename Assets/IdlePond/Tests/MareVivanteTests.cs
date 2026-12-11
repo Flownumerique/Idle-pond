@@ -142,6 +142,8 @@ namespace IdlePond.Tests
         {
             foreach (GenreDeGerbe genre in System.Enum.GetValues(typeof(GenreDeGerbe)))
             {
+                // L'écho en mouvement réduit ne s'écarte pas, par définition : son test est à part.
+                if (genre == GenreDeGerbe.EchoFixe) continue;
                 var gerbe = new Gerbe(genre, new Pixel(180, -100), 10.0);
                 Assert.That(Gerbes.Points(gerbe, 9.9), Is.Empty, "pas avant");
                 Assert.That(Gerbes.Points(gerbe, 10.0 + Gerbes.DureeDe(genre)), Is.Empty, "pas après");
@@ -154,6 +156,43 @@ namespace IdlePond.Tests
                 Assert.That(Gerbes.Points(gerbe, 10.0 + Gerbes.DureeDe(genre) * 0.9).Count, Is.LessThan(debut.Count), "elle s'éteint en clignotant");
                 Assert.That(Gerbes.Points(gerbe, 10.3), Is.EqualTo(Gerbes.Points(gerbe, 10.3)), "déterministe");
             }
+        }
+
+        [Test, Description("#99 : ce qui se fait seul a son signe — l'écho sur le banc, la poussière sur la roche rouverte")]
+        public void Ce_qui_se_fait_seul_a_son_signe()
+        {
+            var banc = new Pixel(120, -40);
+            System.Func<string, Pixel> centre = _ => banc;
+            var auto = Gerbes.De(new EvenementDeJeu(GenreDEvenement.CransMontes, "vairon", 12, Automatique: true), 1, 3, centre);
+            Assert.That(auto.Genre, Is.EqualTo(GenreDeGerbe.Echo));
+            Assert.That(auto.Origine, Is.EqualTo(banc));
+            Assert.That(Gerbes.De(new EvenementDeJeu(GenreDEvenement.CransMontes, "vairon", 12), 1, 3, centre), Is.Null,
+                "un achat du joueur n'a pas d'écho");
+            Assert.That(Gerbes.De(new EvenementDeJeu(GenreDEvenement.CransMontes, "vairon", 12, Automatique: true), 1, 3, centre, mouvementReduit: true).Genre,
+                Is.EqualTo(GenreDeGerbe.EchoFixe));
+            Assert.That(Gerbes.De(new EvenementDeJeu(GenreDEvenement.CransMontes, "vairon", 12, Automatique: true), 1, 3, _ => null), Is.Null,
+                "une tribu qui ne nage pas n'a pas d'écho");
+
+            Assert.That(Gerbes.De(new EvenementDeJeu(GenreDEvenement.CreuxOuvert, null, 2, Automatique: true), 1, 3, null).Genre,
+                Is.EqualTo(GenreDeGerbe.Poussiere), "rouvert seul");
+            Assert.That(Gerbes.De(new EvenementDeJeu(GenreDEvenement.CreuxOuvert, null, 2), 1, 3, null).Genre,
+                Is.EqualTo(GenreDeGerbe.RocheQuiCede), "creusé par le joueur");
+        }
+
+        [Test, Description("#99 : au plus un écho par banc et par seconde ; l'écho fixe ne bouge pas")]
+        public void Un_echo_par_banc_et_par_seconde()
+        {
+            var banc = new Pixel(120, -40);
+            var premier = new Gerbe(GenreDeGerbe.Echo, banc, 10.0);
+            var enCours = new List<Gerbe> { premier };
+            Assert.That(Gerbes.EchoDeTrop(enCours, new Gerbe(GenreDeGerbe.Echo, banc, 10.5)), Is.True);
+            Assert.That(Gerbes.EchoDeTrop(enCours, new Gerbe(GenreDeGerbe.Echo, banc, 11.0)), Is.False, "une seconde après");
+            Assert.That(Gerbes.EchoDeTrop(enCours, new Gerbe(GenreDeGerbe.Echo, new Pixel(200, -40), 10.5)), Is.False, "un autre banc");
+            Assert.That(Gerbes.EchoDeTrop(enCours, new Gerbe(GenreDeGerbe.Seuil, banc, 10.5)), Is.False, "un seuil n'est pas un écho");
+
+            var fixe = new Gerbe(GenreDeGerbe.EchoFixe, banc, 10.0);
+            Assert.That(Gerbes.Points(fixe, 10.1).Single(), Is.EqualTo(Gerbes.Points(fixe, 10.3).Single()), "immobile");
+            Assert.That(Gerbes.Points(fixe, 10.0 + Gerbes.DureeDe(GenreDeGerbe.EchoFixe)), Is.Empty, "puis rien");
         }
     }
 }

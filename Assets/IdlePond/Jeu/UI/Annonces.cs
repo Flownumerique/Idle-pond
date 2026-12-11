@@ -141,6 +141,18 @@ namespace IdlePond.Jeu.UI
             return distinctes.Count > 0 ? distinctes[distinctes.Count - 1] : null;
         }
 
+        /// #99 : « Ton chemin se refait seul : 3 creux, 1 tribu. »
+        public static string TexteDuChemin(string comptes)
+        {
+            var morceaux = comptes.Split('|');
+            int.TryParse(morceaux[0], out var creux);
+            var tribus = 0;
+            if (morceaux.Length > 1) int.TryParse(morceaux[1], out tribus);
+            return Format.Remplir(Textes.Ecran.CHEMIN_REFAIT,
+                creux == 1 ? Textes.Ecran.CHEMIN_UN_CREUX : Format.Remplir(Textes.Ecran.CHEMIN_CREUX, creux),
+                tribus == 1 ? Textes.Ecran.CHEMIN_UNE_TRIBU : Format.Remplir(Textes.Ecran.CHEMIN_TRIBUS, tribus));
+        }
+
         public static string TexteDe(string id)
         {
             if (id == Partie.ANNONCE_DES_EXPEDITIONS) return Textes.Ecran.EXPEDITIONS_OUVERTES;
@@ -150,6 +162,7 @@ namespace IdlePond.Jeu.UI
             if (id == Partie.ANNONCE_D_IMPORT) return Textes.Ecran.PARTIE_REPRISE_DU_CODE;
             if (id == Partie.ANNONCE_D_IMPORT_DE_FICHIER) return Textes.Ecran.PARTIE_REPRISE_DU_FICHIER;
             if (id.StartsWith(Partie.ANNONCE_DE_LIEU)) return Textes.ArriveeDans(id.Substring(Partie.ANNONCE_DE_LIEU.Length));
+            if (id.StartsWith(Partie.ANNONCE_DU_CHEMIN)) return TexteDuChemin(id.Substring(Partie.ANNONCE_DU_CHEMIN.Length));
             if (id.StartsWith(Partie.ANNONCE_D_EXPEDITION))
             {
                 var morceaux = id.Substring(Partie.ANNONCE_D_EXPEDITION.Length).Split('|');

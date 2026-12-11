@@ -20,5 +20,12 @@ namespace IdlePond.Tests
             string Texte(string id) => id == "b2" ? "b" : id;
             Assert.That(Annonces.AMontrer(ids, Texte, 3), Is.EqualTo(new[] { "b", "c", "d" }));
         }
+
+        [Test, Description("#99 : le chemin refait se dit au singulier et au pluriel")]
+        public void Le_chemin_refait_se_dit()
+        {
+            Assert.That(Annonces.TexteDe(IdlePond.Jeu.Partie.ANNONCE_DU_CHEMIN + "3|1"), Is.EqualTo("Ton chemin se refait seul : 3 creux, 1 tribu."));
+            Assert.That(Annonces.TexteDe(IdlePond.Jeu.Partie.ANNONCE_DU_CHEMIN + "1|2"), Is.EqualTo("Ton chemin se refait seul : 1 creux, 2 tribus."));
+        }
     }
 }

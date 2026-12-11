@@ -34,13 +34,17 @@ namespace IdlePond.Jeu.Scene
 
         public int EnCours => enCours.Count;
 
+        /// #99 : l'écho des automatismes devient un point fixe en mouvement réduit.
+        public Func<bool> MouvementReduit { get; set; }
+
         public void Recevoir(IEnumerable<EvenementDeJeu> evenements, double instant, int bandesOuvertes, Func<string, Pixel> centreDe)
         {
+            var reduit = MouvementReduit != null && MouvementReduit();
             foreach (var e in evenements)
             {
                 if (e.Genre == GenreDEvenement.Renaissance) { enCours.Clear(); continue; }
-                var gerbe = Gerbes.De(e, instant, bandesOuvertes, centreDe);
-                if (gerbe == null) continue;
+                var gerbe = Gerbes.De(e, instant, bandesOuvertes, centreDe, reduit);
+                if (gerbe == null || Gerbes.EchoDeTrop(enCours, gerbe)) continue;
                 if (enCours.Count >= GERBES_AU_PLUS) enCours.RemoveAt(0);
                 enCours.Add(gerbe);
             }
