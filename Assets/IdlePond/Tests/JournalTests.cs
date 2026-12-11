@@ -89,6 +89,23 @@ namespace IdlePond.Tests
             Assert.That((int)Lignes(journal).Single()["touchers"], Is.EqualTo(0));
         }
 
+        [Test, Description("#110 : les tiroirs ouverts se comptent dans la minute, par tiroir, puis le compte repart")]
+        public void Les_tiroirs_ouverts_se_comptent_dans_la_minute()
+        {
+            var (journal, _, etat) = Neuf();
+            journal.Navigation("Especes");
+            journal.Navigation("Especes");
+            journal.Navigation("Journal");
+            journal.Navigation(null);
+            journal.Avancer(60, etat);
+            var tiroirs = (JObject)Lignes(journal).Single()["tiroirs"];
+            Assert.That((int)tiroirs["Especes"], Is.EqualTo(2));
+            Assert.That((int)tiroirs["Journal"], Is.EqualTo(1));
+            Assert.That(tiroirs.Count, Is.EqualTo(2));
+            journal.Avancer(60, etat);
+            Assert.That(Lignes(journal).Single()["tiroirs"], Is.Null, "une minute sans navigation n'en dit rien");
+        }
+
         [Test, Description("la mare pleine fait une ligne ; un succès ne fait pas deux lignes")]
         public void La_mare_pleine_fait_une_ligne_et_un_succes_n_en_fait_pas_deux()
         {

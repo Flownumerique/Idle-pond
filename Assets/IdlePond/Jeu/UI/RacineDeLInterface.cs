@@ -1195,6 +1195,8 @@ namespace IdlePond.Jeu.UI
             // Quitter la Bibliothèque : ce qu'elle racontait est lu.
             // Tickets #26, #35 : le tiroir qu'on quitte garde sa position de défilement.
             if (tiroirPrecedent != actif) defilements.Garder(tiroirPrecedent, defilement.scrollOffset);
+            // #110 : chaque tiroir ouvert se compte dans la minute du relevé (navigations, réouvertures).
+            if (tiroirPrecedent != actif && actif != Tiroir.Aucun) Boucle.JournalCourant?.Navigation(actif.ToString());
             // Ticket #32 : Mare refermée, ses améliorations reviendront au lieu actuel.
             if (tiroirPrecedent == Tiroir.Especes && actif != Tiroir.Especes) ameliorationsDuLieu?.Viser(null);
             var changeDeTiroir = tiroirPrecedent != actif;
