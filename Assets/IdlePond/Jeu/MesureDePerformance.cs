@@ -51,7 +51,7 @@ namespace IdlePond.Jeu
             c["processeur"] = SystemInfo.processorType;
             c["graphisme"] = SystemInfo.graphicsDeviceName;
             c["ecran"] = $"{Screen.width}x{Screen.height}";
-            c["debut"] = DateTime.UtcNow.ToString("o");
+            c["debut"] = HorlogeSysteme.MaintenantUtc().ToString("o");
             if (contexte != null)
                 foreach (var cle in new[] { "energie", "cadence", "creux", "tribus" })
                 {

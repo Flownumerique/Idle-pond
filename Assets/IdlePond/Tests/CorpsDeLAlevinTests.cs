@@ -70,7 +70,8 @@ namespace IdlePond.Tests
             Assert.That(tenues.Breloques, Is.EqualTo(new[] { r[0].Assise, r[3].Assise }), "dans l'ordre du registre, pas plus que d'emplacements");
             var max = CorpsDeLAlevin.De(Tenant(Rangs(Neuf(), 0, 99), r.Select(x => x.Id).ToArray()));
             Assert.That(max.Emplacements, Is.EqualTo(CorpsDeLAlevin.EMPLACEMENTS));
-            Assert.That(max.Breloques, Has.Count.EqualTo(CorpsDeLAlevin.EMPLACEMENTS));
+            // Un tableau n'a pas de propriété Count pour le NUnit de Unity : on lit celle de la liste.
+            Assert.That(max.Breloques.Count, Is.EqualTo(CorpsDeLAlevin.EMPLACEMENTS));
             Assert.That(CorpsDeLAlevin.De(Tenant(Rangs(Neuf(), 0, 4), "relique-inventee")).Breloques, Is.Empty, "jamais une relique inventée");
         }
 
