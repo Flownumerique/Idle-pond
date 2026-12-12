@@ -571,6 +571,52 @@ Aucune constante, aucun registre, aucune référence de parité n'a bougé ; `Po
 (nouveau, nul par défaut) laisse la mesure payer un autre prix que le registre. Choix soumis à
 l'auteur dans l'étude, §4.
 
+## Finding 18 — les techniques valent un creux par vie, et rien en durée (2026-12-12)
+
+Mesure `MesureDesTechniquesTests` (#163 ; douze vies, graine 7, sous .NET 8), étude :
+[`etudes/2026-12-12-mesure-techniques.md`](etudes/2026-12-12-mesure-techniques.md).
+
+- **Un creux de plus par vie, au plus**, à partir de la vie 3 (vie 2 seulement si tous les rangs
+  étaient gratuits). Les vies **s'allongent** de 1 à 6 minutes.
+- Le creux gagné monte le pic et le Souffle : ×1,4 (vie 3), ×4 (vie 8), ×22 à ×33 (vie 12).
+- **Tout est acheté** : 30 rangs tenus en vie 8 (opportuniste) ; un choix en vies 1 et 2 seulement.
+- **Approche** coûte plus qu'elle n'épargne en vies 1 et 2 (0,27 et 0,16) ; l'épargne utile (hors
+  mana perdu au plafond) ne dépasse jamais 0,17 du prix, puis tombe à 0.
+- **Recouvrements** : creuser ×0,21 cumulé (arbre, succès, techniques, lieu), niveaux ×0,04,
+  accueil ×0,15. **Patience** est inutile une fois la relève et la veille de l'arbre tenues.
+
+Aucune constante ni référence n'a bougé. Choix soumis à l'auteur dans l'étude, §4.
+
+## Finding 19 — le séjour est le seul achat de Souffle qui raccourcit la partie (2026-12-12)
+
+Mesure `MesureDuSouffleTests` (#165 ; quinze vies, graine 7), étude :
+[`etudes/2026-12-12-mesure-souffle.md`](etudes/2026-12-12-mesure-souffle.md).
+
+- Le séjour divise la partie par deux : **92 h → 44 h** (passif), **62 h → 30 h** (actif). Le fond
+  reste à la **vie 13** : ni séjour ni toucher ne changent le nombre de vies.
+- Le ratio du séjour (×100 000 au registre) ne déplace que le moment où les rangs tombent : dix rangs
+  en vie 9 au registre, en vie 6 à ×100 ; partie de 44 h à 39 h.
+- **Améliorer l'eau** (+0,05 au débit de base) vaut +25 % pour le vairon et presque rien au-delà du
+  Gour : c'est un bonus de Noue.
+- La **garde des reliques** est payable dès la fin de la vie 2.
+
+Aucune constante ni référence n'a bougé. Choix soumis à l'auteur dans l'étude, §4.
+
+## Finding 20 — l'arbre soulage les crans à l'heure, les creux trop tard (2026-12-12)
+
+Mesure `MesureDesConnaissancesTests` (#164 ; quinze vies, graine 7, passif et actif), étude :
+[`etudes/2026-12-12-mesure-connaissances.md`](etudes/2026-12-12-mesure-connaissances.md).
+
+- Calendrier des nœuds identique en passif et en actif ; Renaissance glisse d'une vie par rapport au
+  Finding 9 ; Construction ne tombe jamais.
+- Une vie ouvre **4 ou 5 creux neufs** et **1 ou 2 tribus neuves** ; le reste est de la redescente
+  (10 creux en vie 2, 45 en vie 11). **« Galeries connues » tombe à la vie 11**, après ~300 creux
+  rouverts à la main.
+- « Connue » (densité sur le creux) laisse passer **une** tribu jamais accueillie, en fin de vie 1.
+- Aucun réglage d'automatisme n'existe ; le chemin connu rachète n'importe quel bonus ouvert.
+
+Aucune constante, aucun nœud ni aucune référence n'a bougé. Choix soumis à l'auteur dans l'étude, §4.
+
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#
 (`GenerateurDeReferences`, menu « IdlePond ▸ Parité »), sur décision de l'utilisateur. Une
