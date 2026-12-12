@@ -617,6 +617,22 @@ Mesure `MesureDesConnaissancesTests` (#164 ; quinze vies, graine 7, passif et ac
 
 Aucune constante, aucun nœud ni aucune référence n'a bougé. Choix soumis à l'auteur dans l'étude, §4.
 
+## Finding 21 — les améliorations de lieu font l'échelle, pas le rythme (2026-12-12)
+
+Mesure `MesureDesTerritoiresTests` (#116, lot A ; quinze vies, graine 7, six lieux), étude :
+[`etudes/2026-12-12-mesure-territoires.md`](etudes/2026-12-12-mesure-territoires.md).
+
+- **Rythme inchangé** dans les onze variantes (aucune, registre, production seule ×2/×3/×4/×6) :
+  chaque lieu est atteint dans la même vie, le fond en vie 13, à 40 minutes près sur 44 h. Le mana
+  est à la contenance 100 % du temps dès la vie 2.
+- **Tout passe par le pic**, qui se compose par la densité : ×234 000 en vie 15 avec le registre
+  actuel, ×12 000 000 avec production seule ×3 ; Souffle total ×484 et ×3 530. Sans relever le pic,
+  la production seule ne change **rien** (variante témoin, Souffle ×1,00).
+- À la **première visite** d'un lieu, ses améliorations dépassent la contenance : 0 ou 1 rang
+  acheté ; elles se rachètent la vie suivante en quelques minutes.
+
+Aucune constante, aucun registre ni aucune référence n'a bougé. Choix soumis à l'auteur dans l'étude, §4.
+
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#
 (`GenerateurDeReferences`, menu « IdlePond ▸ Parité »), sur décision de l'utilisateur. Une
