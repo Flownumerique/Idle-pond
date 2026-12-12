@@ -1,5 +1,5 @@
 # Mare vivante — phénomènes naturels et magiques
-Statut : proposition détaillée #85, deuxième revue transversale. La direction de la [faune secondaire](2026-12-12-mare-vivante-faune-et-variantes.md) a reçu accord de poursuite ; nouvelles espèces et conditions restent à arbitrer. Voir [revue générale](2026-12-12-revue-des-systemes-de-progression.md), [Codex](../CODEX.md), [PRESEANCE](../PRESEANCE.md), [Bible](../BIBLE-DU-MONDE.md) et six fiches territoriales. Aucun changement de code, canon, économie, sauvegarde ou références ; aucun test de jeu réalisé.
+Statut : direction de conception acceptée pour poursuite par l'auteur ; déclencheurs, durées et observations à arbitrer, #85, deuxième revue transversale. La direction de la [faune secondaire](2026-12-12-mare-vivante-faune-et-variantes.md) a reçu accord de poursuite ; nouvelles espèces et conditions restent à arbitrer. Voir [revue générale](2026-12-12-revue-des-systemes-de-progression.md), [Codex](../CODEX.md), [PRESEANCE](../PRESEANCE.md), [Bible](../BIBLE-DU-MONDE.md) et six fiches territoriales. Aucun changement de code, canon, économie, sauvegarde ou références ; aucun test de jeu réalisé.
 
 ## 1. Intentions et limites
 La mare évolue même sans achat : ambiance contemplative, manifestation de magie et projection d'un état réel. Trois types :
