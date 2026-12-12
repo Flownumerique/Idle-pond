@@ -114,15 +114,15 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 |---|---|---|---|---|
 | #83 | Concevoir les synergies de savoir entre peuples et leurs aménagements | P1 | à concevoir | — |
 | #84 | Diversifier les découvertes des expéditions au-delà du mana et des reliques | P1 | à concevoir | — |
-| #86 | Concevoir des mystères environnementaux à révélation progressive | P1 | à concevoir | — |
+| #86 | Concevoir des mystères environnementaux à révélation progressive | P1 | à concevoir | 2026-12-12 : proposition (`docs/etudes/2026-12-12-mysteres-environnementaux.md`) : six mystères calés sur les actes, prototype « les runes de l'eau » (Noue), indices de la profondeur suivante (prototype Noue → Gour), état d'observation partagé avec #88. À arbitrer. |
 | #87 | Étudier la transmission des connaissances entre les vies du héros | P1 | à concevoir | — |
 | #98 | Proposer des intentions facultatives pour chaque vie de l'alevin | P1 | à concevoir | — |
 | #99 | Rendre visibles dans le royaume les automatismes déjà acquis | P1 | à concevoir | — |
 | #100 | Concevoir les stades successifs des aménagements du royaume | P1 | à concevoir | — |
 | #108 | Mettre en scène la vie collective et la reconnaissance du héros par les peuples | P1 | à concevoir | — |
 | #122 | Concevoir l'observation contextuelle et les manifestations magiques interactives | P1 | à concevoir | — |
-| #85 | Enrichir la mare par des phénomènes naturels et magiques contemplatifs | P2 | à concevoir | — |
-| #88 | Concevoir les découvertes naturalistes rares et variantes de faune | P2 | à concevoir | — |
+| #85 | Enrichir la mare par des phénomènes naturels et magiques contemplatifs | P2 | à concevoir | 2026-12-12 : proposition (`docs/etudes/2026-12-12-phenomenes-contemplatifs.md`) : huit phénomènes (un par lieu au moins), trois prototypes sans asset nouveau (floraison, remous, frôlement), aucun état persistant. À arbitrer. |
+| #88 | Concevoir les découvertes naturalistes rares et variantes de faune | P2 | à concevoir | 2026-12-12 : étude de l'auteur (`docs/etudes/2026-12-12-mare-vivante-faune-et-variantes.md`), direction acceptée ; trois pilotes à arbitrer. |
 | #90 | Ajouter des interactions contemplatives sans récompense économique | P2 | à concevoir | — |
 | #91 | Concevoir les grands aménagements collectifs de plusieurs peuples | P2 | à concevoir | — |
 | #92 | Étendre la mémoire visible du royaume par des monuments liés au parcours | P2 | à concevoir | — |
