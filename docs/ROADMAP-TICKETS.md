@@ -87,6 +87,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | # | Ticket | Priorité | État | Reste |
 |---|---|---|---|---|
 | #63 | Concevoir les améliorations corporelles de l'alevin — mutations visibles et effets de jeu | P1 | en attente de recette | 2026-12-11 : ventre, pendeloques (breloques des reliques tenues) et détails de croissance **intégrés** à la scène et au portrait (`Scene/CorpsDeLAlevin`, `Art/Heros/ameliorations/`), à voir dans Unity ; l'onde du toucher reste un prototype. 2026-12-10 (nuit) : prototypes visuels des quatre associations (`outils/da/planche_corps.py`, `docs/da/travail/2026-12-10-corps/`), validés par l'auteur le 2026-12-10 (ventre, pendeloques, paliers de croissance pour le moment) ; reste l'intégration en calques dans `HerosEnPixels`. Les quatre associations de la phase A sont validées (Q12) : prototypes visuels. Phase B après évaluation. |
+| #162 | La Noue — diversifier le catalogue d'améliorations et mesurer sa progression | P1 | à concevoir | 2026-12-12 : **mesuré** au simulateur (`docs/etudes/2026-12-12-mesure-noue.md`, Finding 17) : la Noue ne règle pas le rythme, aucun prix fixe ne tient deux vies. Reste : arbitrage de l'auteur (§4 : rôle du catalogue, prix, nouveaux achats), puis recette en vraie partie. |
 | #65 | Étudier le rendement variable des expéditions (95–125 %) | P1 | en attente de recette | Implémenté et vérifié sous .NET (11 tests, parité, rythme inchangé : Finding 16). Reste : voir l.aperçu et le retour dans Unity. |
 
 ## Phase 5 — Contenu et DA

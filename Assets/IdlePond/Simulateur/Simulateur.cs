@@ -89,7 +89,13 @@ namespace IdlePond.Simulateur
         // pour balayer le prix SANS toucher aux constantes. Pour la MESURE, pas pour le jeu.
         double PartDuManaPourAmenager = 0,
         bool EpargnerPourAmenager = false,
-        double? FacteurDePrixDAmenagement = null);
+        double? FacteurDePrixDAmenagement = null,
+        // Un acheteur de bonus fourni par la mesure (2026-12-12, #162) : appelé à chaque tour de
+        // la boucle de dépense, AVANT `PartDuManaPourUnBonus` ; il rend l'état après UN achat, ou
+        // l'état reçu tel quel (même référence) s'il n'achète rien. Il peut payer un autre prix que
+        // le registre, pour balayer le ratio SANS toucher aux constantes. Null, c'est la politique
+        // historique, et c'est ce que la parité fige. Pour la MESURE, pas pour le jeu.
+        Func<EtatJeu, EtatJeu> AcheterUnBonusSelon = null);
 
     /// Les quatre achats du noyau v1.0, chacun avec son coût et la production qu'il ajoute.
     public enum TypeDAchat { Creuser, Grandir, Debloquer, Niveau }
@@ -335,7 +341,7 @@ namespace IdlePond.Simulateur
         {
             var courant = AmenagerSelonLaPolitique(etat, politique);
             if (EpargnePourAmenager(courant, politique)) return courant;
-            return Depenser(courant, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde);
+            return Depenser(courant, politique.PartDuManaPourUnBonus, politique.ToucherParSeconde, politique.AcheterUnBonusSelon);
         }
 
         /// L'entrée du registre, au facteur de prix que la politique impose (null : celui du registre).
@@ -370,13 +376,23 @@ namespace IdlePond.Simulateur
             return false;
         }
 
-        static EtatJeu Depenser(EtatJeu etat, double partDuManaPourUnBonus = 0, double toucherParSeconde = 0)
+        static EtatJeu Depenser(EtatJeu etat, double partDuManaPourUnBonus = 0, double toucherParSeconde = 0,
+            Func<EtatJeu, EtatJeu> acheterUnBonus = null)
         {
             var courant = etat;
             for (var achats = 0; ; achats += 1)
             {
                 if (achats > 100_000)
                     throw new InvalidOperationException("Un relevé ne finit pas de dépenser : le noyau refuse-t-il un achat payable ?");
+                if (acheterUnBonus != null)
+                {
+                    var apres = acheterUnBonus(courant);
+                    if (!ReferenceEquals(apres, courant))
+                    {
+                        courant = apres;
+                        continue;
+                    }
+                }
                 if (partDuManaPourUnBonus > 0)
                 {
                     var bonus = BonusLeMoinsCher(courant, partDuManaPourUnBonus);

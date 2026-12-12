@@ -549,6 +549,28 @@ bouge (les parties de référence n'envoient pas d'expédition) : les 462 tests 
 comprise.
 
 
+## Finding 17 — la Noue ne règle pas le rythme ; aucun prix fixe ne tient deux vies (2026-12-12)
+
+Mesure `MesureDeLaNoueTests` (#162 ; huit vies, graine 7, refuge aménagé dès sa proposition, sous
+.NET 8), étude complète : [`etudes/2026-12-12-mesure-noue.md`](etudes/2026-12-12-mesure-noue.md).
+Deux catalogues (le registre, et le candidat « production seule » de la revue du 2026-12-12, émulé),
+quatre ratios (×2, ×3, ×4, ×6), cinq façons d'acheter, avec ou sans le reste des bonus.
+
+- **La Noue vit 25 minutes, puis une.** Creusée à 0,42 h en vie 1, à 0,02 h ensuite ; Gour à 0,45 h
+  puis 0,02 h. Durées de vie (3,13 / 3,48 / 3,78 h ; 5,97 h au refuge) **identiques** dans toutes les
+  variantes. Dès la vie 2, le mana est à la contenance **100 %** du temps (85 % en vie 1).
+- **Acheter retarde le Gour** (jusqu'à +8 min en vie 1), sans rien raccourcir.
+- **Remises du registre** : vase et racines rendent moins de 5 % de leur prix ; herbier 0,4 à 1,3 en
+  vie 1 ; eau calme 13 à 20, mais sur du mana perdu au plafond dès la vie 2.
+- **Production seule** : 0,2 à 0,6 de son prix en vie 1 (×3 à ×6), **0** ensuite.
+- **Ratio** : ne joue que sur la vie 1 ; dès la vie 2 tout est racheté en une ou deux minutes.
+- **Prix par amortissement** : la production de la Noue au moment des achats passe de ~1 /s (vie 1)
+  à 1,5 × 10⁹ /s (vie 2) ; un prix fixe par rang est un mur en vie 1 ou gratuit en vie 2.
+
+Aucune constante, aucun registre, aucune référence de parité n'a bougé ; `Politique.AcheterUnBonusSelon`
+(nouveau, nul par défaut) laisse la mesure payer un autre prix que le registre. Choix soumis à
+l'auteur dans l'étude, §4.
+
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#
 (`GenerateurDeReferences`, menu « IdlePond ▸ Parité »), sur décision de l'utilisateur. Une
