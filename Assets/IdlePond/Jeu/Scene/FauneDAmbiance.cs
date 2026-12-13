@@ -18,6 +18,8 @@ namespace IdlePond.Jeu.Scene
     {
         /// La rune d'un gerris : un point pâle sur l'eau.
         static readonly Color RUNE = Briques.Couleur(0xFFF0C0);
+        /// Les ronds de la pluie (#85) : l'eau claire de la surface.
+        static readonly Color GOUTTE = Briques.Couleur(0xDDF4FF, 0.85f);
         /// Les étincelles de Sève : le pollen d'or et le vert tendre de la Noue (bible v0.3).
         static readonly Color[] SEVE = { Briques.Couleur(0xDFFFA0), Briques.Couleur(0xFFE070) };
 
@@ -117,6 +119,15 @@ namespace IdlePond.Jeu.Scene
                 var ecoule = secondes - debutDeLaFloraison;
                 var enFloraison = vieDeLaFloraison == renaissances && Phenomenes.FloraisonEnCours(renaissances, ecoule, eauTroublee);
                 var reduit = MouvementReduit?.Invoke() ?? false;
+                // La pluie sur la Noue (#85) : des ronds à la surface, quelques minutes de calme
+                // entre deux ; jamais sur la glace du gel ni pendant la floraison.
+                if (surfaceDeLaNoue && premiere <= 0 && catalogue.Eclat != null)
+                    foreach (var goutte in Phenomenes.Pluie(secondes, Saison == Saison.Gel, enFloraison, eauTroublee, reduit))
+                    {
+                        var piece = Piece(catalogue.Eclat, OrdreDeRendu.SURFACE);
+                        piece.transform.localPosition = new Vector3(goutte.X, goutte.Y, 0f);
+                        piece.color = GOUTTE;
+                    }
                 foreach (var bande in bandesDeLaNoue)
                 {
                     if (bande < premiere || bande > derniere) continue;

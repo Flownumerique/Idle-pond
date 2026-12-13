@@ -20,19 +20,24 @@ namespace IdlePond.Jeu.Scene
         readonly List<(int Palier, string Assise)> bandes = new List<(int, string)>();
         readonly List<SpriteRenderer> pieces = new List<SpriteRenderer>();
         int utilisees;
-        // Les phénomènes (#85, prototypes du lot A) : l'eau troublée de la dernière vue, les grains
-        // de l'Aven de cette image et ceux que le héros a frôlés.
+        // Les phénomènes (#85, prototypes) : ce que la dernière vue a dit (l'eau troublée, les
+        // creux ouverts de chaque lieu, les renaissances), la première vue de l'Aven dans la vie,
+        // les lucioles de cette image et celles que le héros a frôlées.
         bool eauTroublee;
+        int renaissances;
+        readonly Dictionary<string, int> creuxParLieu = new Dictionary<string, int>();
+        int vieDesEchos = -1;
+        double debutDesEchos;
         readonly List<(int, Pixel)> grainsDeLAven = new List<(int, Pixel)>();
         readonly Phenomenes.Frolement frolement = new Phenomenes.Frolement();
 
-        /// La saison du calendrier de l'appareil, posée par la scène : la crue grossit le remous.
-        public Saison Saison { get; set; } = Saison.Aucune;
-        /// Le réglage « mouvement réduit », posé par la scène : le remous se fige, rien ne s'allume.
+        /// Le réglage « mouvement réduit », posé par la scène : les phénomènes se figent, rien ne
+        /// s'allume.
         public System.Func<bool> MouvementReduit { get; set; }
-        /// Le milieu du héros, en pixels de la scène : les grains de l'Aven qu'il frôle s'allument.
+        /// Le milieu du héros, en pixels de la scène : les lucioles de l'Aven qu'il frôle s'allument.
         public System.Func<Pixel> CentreDuHeros { get; set; }
-        /// Les rangs de l'amélioration de production du Gour dans cette vie (#30 : le remous se voit).
+        /// Les rangs de l'amélioration de production du Gour dans cette vie : la danse du Courant
+        /// en est plus riche (jamais nécessaires).
         public int RangsDuCourant { get; set; }
 
         public EauVivante(Transform parent, CatalogueDArt catalogue)
@@ -53,6 +58,10 @@ namespace IdlePond.Jeu.Scene
             bandes.Clear();
             if (vue == null || catalogue == null) return;
             eauTroublee = vue.EauTroublee;
+            renaissances = vue.Heros != null ? vue.Heros.Renaissances : 0;
+            creuxParLieu.Clear();
+            foreach (var p in vue.Paliers)
+                creuxParLieu[p.Assise] = (creuxParLieu.TryGetValue(p.Assise, out var n) ? n : 0) + 1;
             foreach (var p in vue.Paliers)
             {
                 bandes.Add((p.Index, p.Assise));
@@ -100,7 +109,18 @@ namespace IdlePond.Jeu.Scene
             utilisees = 0;
             grainsDeLAven.Clear();
             var reduit = MouvementReduit?.Invoke() ?? false;
-            var crue = Saison == Saison.Crue;
+            var creuxDuGour = creuxParLieu.TryGetValue(Phenomenes.COURANT.Lieu, out var g0) ? g0 : 0;
+            var creuxDeLAven = creuxParLieu.TryGetValue(Phenomenes.ECHOS.Lieu, out var a0) ? a0 : 0;
+            // La première vue de l'Aven dans la vie : les échos du récif y répondent.
+            var avenVisible = false;
+            foreach (var (palier, assise) in bandes)
+                if (assise == Phenomenes.ECHOS.Lieu && palier >= premiere && palier <= derniere) { avenVisible = true; break; }
+            if (avenVisible && creuxDeLAven >= Phenomenes.ECHOS.CreuxRequis && vieDesEchos != renaissances)
+            {
+                vieDesEchos = renaissances;
+                debutDesEchos = secondes;
+            }
+            double? depuisLaPremiereVue = vieDesEchos == renaissances ? secondes - debutDesEchos : (double?)null;
             if (catalogue != null && catalogue.Eclat != null)
                 foreach (var (palier, assise) in bandes)
                 {
@@ -120,7 +140,7 @@ namespace IdlePond.Jeu.Scene
                             // Un pixel, pas deux : le pollen est plus fin que les bulles.
                             if (g == null) continue;
                             Placer(g.X, g.Y, 0.5f, 0.5f, Briques.Couleur(couleurs[n % couleurs.Count], 0.9f));
-                            if (assise == Phenomenes.FROLEMENT.Lieu) grainsDeLAven.Add((palier * 100 + n, g));
+                            if (assise == Phenomenes.LIEU_DES_LUCIOLES) grainsDeLAven.Add((palier * 100 + n, g));
                         }
                     }
                     if (Eau.ACourant(assise))
@@ -132,16 +152,23 @@ namespace IdlePond.Jeu.Scene
                             // L'éclat fait 2 × 2 : un trait d'un pixel de haut, de sa longueur.
                             if (f != null) Placer(f.X, f.Y, f.Longueur / 2f, 0.5f, filet);
                         }
-                        // Le remous (#85) : un tourbillon lent, quelques secondes toutes les quatre minutes.
-                        if (assise == Phenomenes.REMOUS.Lieu)
-                            for (var n = 0; n < Phenomenes.PointsDuRemous(RangsDuCourant, crue); n++)
+                        // La danse du Courant (#85) : des filets qui tournent, huit secondes toutes les deux minutes.
+                        if (assise == Phenomenes.COURANT.Lieu)
+                            for (var n = 0; n < Phenomenes.PointsDuCourant(RangsDuCourant); n++)
                             {
-                                var r = Phenomenes.PointDuRemous(palier, n, secondes, RangsDuCourant, crue, eauTroublee, reduit);
+                                var r = Phenomenes.PointDuCourant(palier, n, secondes, RangsDuCourant, creuxDuGour, eauTroublee, reduit);
                                 if (r != null) Placer(r.X, r.Y, 0.5f, 0.5f, filet);
                             }
                     }
+                    // Les échos du récif (#85) : trois impulsions minérales qui partent d'une paroi.
+                    if (assise == Phenomenes.ECHOS.Lieu)
+                    {
+                        var magie = Briques.Couleur(RegistreDArt.DecorDe(assise).Magie ?? 0xC080FF, reduit ? 0.35f : 0.8f);
+                        foreach (var e in Phenomenes.Echos(palier, secondes, depuisLaPremiereVue, creuxDeLAven, eauTroublee, reduit))
+                            Placer(e.X, e.Y, 0.5f, 0.5f, magie);
+                    }
                 }
-            // Le frôlement (#85) : les grains de l'Aven que le héros frôle s'allument en éclair.
+            // Les lucioles d'eau de l'Aven (Codex, provisoires) s'allument quand le héros les frôle.
             var allumes = frolement.Animer(grainsDeLAven, CentreDuHeros?.Invoke(), secondes, eauTroublee, reduit);
             if (allumes.Count > 0 && catalogue != null && catalogue.Eclat != null)
             {

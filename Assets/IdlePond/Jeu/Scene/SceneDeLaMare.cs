@@ -91,7 +91,6 @@ namespace IdlePond.Jeu.Scene
             // activation de la scène, par l'horloge du jeu ; rien de la partie n'en dépend.
             var saison = Saisons.De(Horloge.MoisLocal(new HorlogeSysteme()));
             if (FauneDAmbiance != null) FauneDAmbiance.Saison = saison;
-            if (EauVivante != null) EauVivante.Saison = saison;
         }
 
         void OnDisable()
@@ -179,7 +178,7 @@ namespace IdlePond.Jeu.Scene
         void SurEtatChange(EtatJeu etat)
         {
             vueAJour = false;
-            // Le remous du Gour (#85) grossit avec son amélioration de production.
+            // La danse du Courant (#85) est plus riche avec l'amélioration de production du Gour.
             if (EauVivante != null) EauVivante.RangsDuCourant = Economie.RangDeBonus(etat, "gour-courant");
             // Une nouvelle étape se montre tout de suite ; la même garde son rythme.
             var etape = Guidage.Lire(etat);

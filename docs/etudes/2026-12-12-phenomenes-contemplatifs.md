@@ -111,19 +111,25 @@ genre, déclencheur, durée, transition, plafond, pose statique) et une classe p
 `Jeu/Scene` (le QUAND et le OÙ, testés comme `Faune` et `Saisons`), dessinée par une réserve de points
 comme `EauVivante`. Aucun champ de sauvegarde, aucun changement du noyau ni des références.
 
-### 5.1 Prototypes codés (2026-12-13)
+### 5.1 Prototypes codés, alignés sur la fiche de l'auteur (2026-12-13)
 
-Les trois prototypes du lot A sont codés, **à valider en jeu** :
-- `Assets/IdlePond/Jeu/Scene/Phenomenes.cs` : le QUAND et le OÙ, purs (floraison, remous, frôlement),
-  avec leurs fiches (`Phenomenes.TOUS`) ; testés par `PhenomenesTests` (15 tests, sous .NET : fenêtres,
-  fondu, plafonds, bandes, déterminisme, eau troublée, mouvement réduit).
-- Branchés dans la scène : la floraison dans `FauneDAmbiance` (fleurs d'un stade de plus et bouffée
-  d'étincelles à la première vue de la Noue dans une vie), le remous et le frôlement dans `EauVivante`
-  (réserve de points existante) ; `SceneDeLaMare` leur passe la saison, le mouvement réduit, le centre
-  du héros et les rangs de `gour-courant`.
-- Aucun état sauvegardé, aucun changement du noyau ni des références. **La compilation Unity et le rendu
-  n'ont pas été vérifiés** (pas d'éditeur dans cette session) : à faire sur le poste Unity (EditMode,
-  PlayMode, capture), avec les réglages de durée et de densité à l'œil.
+La direction validée est celle de la fiche [`2026-12-12-mare-vivante-phenomenes.md`](2026-12-12-mare-vivante-phenomenes.md) :
+ses trois pilotes (pluie sur la Noue, floraison de la Sève, échos du récif) remplacent ceux de cette
+proposition. Les prototypes codés le 2026-12-13 suivent la fiche, **à valider en jeu** :
+
+| Fiche | Code | Ce qu'il fait |
+|---|---|---|
+| phen-pluie (pilote) | `Phenomenes.Pluie` → `FauneDAmbiance` | toutes les 4 min de scène : 2 s d'annonce, 16 s de ronds à la surface, 3 s d'apaisement ; jamais sur la glace du gel, pendant la floraison ou dans l'eau troublée ; six ronds fixes en mouvement réduit. Les loches qui réagissent ne sont pas faites |
+| phen-floraison (pilote) | `Phenomenes.EtincelleDeFloraison` → `FauneDAmbiance` | 6 s au premier retour visible de la Noue dans une vie : fleurs d'un stade de plus, bouffée d'étincelles ; l'état permanent des jardins reste celui de `Faune.Jardin` |
+| phen-echos (pilote) | `Phenomenes.Echos` → `EauVivante` | 4 creux de l'Aven ouverts ; au premier retour visible de l'Aven dans une vie, puis toutes les 2 min 30 : trois impulsions en arc depuis une paroi (couleur de la magie du lieu) ; un arc pâle fixe en mouvement réduit |
+| phen-courant (lot B) | `Phenomenes.PointDuCourant` → `EauVivante` | 3 creux du Gour ouverts ; 8 s toutes les 2 min par bande ; plus riche avec les rangs de `gour-courant`, jamais nécessaires |
+| lucioles d'eau (Codex, #88) | `Phenomenes.Frolement` → `EauVivante` | les grains de l'Aven frôlés par le héros s'allument en éclair, huit au plus |
+
+Aucune dépendance à la date réelle (la crue ne module plus rien), aucun état sauvegardé, aucun PRNG du
+noyau, aucun changement des références. `PhenomenesTests` : 20 tests purs (suite pure : 512).
+**La compilation Unity et le rendu n'ont pas été vérifiés** (pas d'éditeur dans cette session) : à faire
+sur le poste Unity, avec les durées, densités et la position des impulsions (la paroi est approchée par
+une marge fixe, `MARGE_DE_LA_PAROI`) réglées à l'œil.
 
 ## 6. Ensuite
 
