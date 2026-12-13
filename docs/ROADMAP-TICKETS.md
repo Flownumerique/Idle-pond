@@ -121,7 +121,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #100 | Concevoir les stades successifs des aménagements du royaume | P1 | à concevoir | — |
 | #108 | Mettre en scène la vie collective et la reconnaissance du héros par les peuples | P1 | à concevoir | — |
 | #122 | Concevoir l'observation contextuelle et les manifestations magiques interactives | P1 | à concevoir | — |
-| #85 | Enrichir la mare par des phénomènes naturels et magiques contemplatifs | P2 | à concevoir | 2026-12-12 : proposition (`docs/etudes/2026-12-12-phenomenes-contemplatifs.md`) : huit phénomènes (un par lieu au moins), trois prototypes sans asset nouveau (floraison, remous, frôlement), aucun état persistant. À arbitrer. |
+| #85 | Enrichir la mare par des phénomènes naturels et magiques contemplatifs | P2 | à concevoir | 2026-12-12 : proposition (`docs/etudes/2026-12-12-phenomenes-contemplatifs.md`) : huit phénomènes (un par lieu au moins), trois prototypes sans asset nouveau (floraison, remous, frôlement), aucun état persistant. 2026-12-13 : les trois prototypes **codés** (`Phenomenes`, 15 tests purs) et branchés dans la scène ; compilation Unity et rendu à vérifier sur le poste Unity. À arbitrer. |
 | #88 | Concevoir les découvertes naturalistes rares et variantes de faune | P2 | à concevoir | 2026-12-12 : étude de l'auteur (`docs/etudes/2026-12-12-mare-vivante-faune-et-variantes.md`), direction acceptée ; trois pilotes à arbitrer. |
 | #90 | Ajouter des interactions contemplatives sans récompense économique | P2 | à concevoir | — |
 | #91 | Concevoir les grands aménagements collectifs de plusieurs peuples | P2 | à concevoir | — |

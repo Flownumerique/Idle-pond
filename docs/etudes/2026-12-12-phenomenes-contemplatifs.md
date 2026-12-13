@@ -111,6 +111,20 @@ genre, déclencheur, durée, transition, plafond, pose statique) et une classe p
 `Jeu/Scene` (le QUAND et le OÙ, testés comme `Faune` et `Saisons`), dessinée par une réserve de points
 comme `EauVivante`. Aucun champ de sauvegarde, aucun changement du noyau ni des références.
 
+### 5.1 Prototypes codés (2026-12-13)
+
+Les trois prototypes du lot A sont codés, **à valider en jeu** :
+- `Assets/IdlePond/Jeu/Scene/Phenomenes.cs` : le QUAND et le OÙ, purs (floraison, remous, frôlement),
+  avec leurs fiches (`Phenomenes.TOUS`) ; testés par `PhenomenesTests` (15 tests, sous .NET : fenêtres,
+  fondu, plafonds, bandes, déterminisme, eau troublée, mouvement réduit).
+- Branchés dans la scène : la floraison dans `FauneDAmbiance` (fleurs d'un stade de plus et bouffée
+  d'étincelles à la première vue de la Noue dans une vie), le remous et le frôlement dans `EauVivante`
+  (réserve de points existante) ; `SceneDeLaMare` leur passe la saison, le mouvement réduit, le centre
+  du héros et les rangs de `gour-courant`.
+- Aucun état sauvegardé, aucun changement du noyau ni des références. **La compilation Unity et le rendu
+  n'ont pas été vérifiés** (pas d'éditeur dans cette session) : à faire sur le poste Unity (EditMode,
+  PlayMode, capture), avec les réglages de durée et de densité à l'œil.
+
 ## 6. Ensuite
 
 - Lot B : l'averse, la montée des méduses, la respiration (formes simples, peu d'assets).

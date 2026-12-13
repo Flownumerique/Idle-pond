@@ -20,6 +20,20 @@ namespace IdlePond.Jeu.Scene
         readonly List<(int Palier, string Assise)> bandes = new List<(int, string)>();
         readonly List<SpriteRenderer> pieces = new List<SpriteRenderer>();
         int utilisees;
+        // Les phénomènes (#85, prototypes du lot A) : l'eau troublée de la dernière vue, les grains
+        // de l'Aven de cette image et ceux que le héros a frôlés.
+        bool eauTroublee;
+        readonly List<(int, Pixel)> grainsDeLAven = new List<(int, Pixel)>();
+        readonly Phenomenes.Frolement frolement = new Phenomenes.Frolement();
+
+        /// La saison du calendrier de l'appareil, posée par la scène : la crue grossit le remous.
+        public Saison Saison { get; set; } = Saison.Aucune;
+        /// Le réglage « mouvement réduit », posé par la scène : le remous se fige, rien ne s'allume.
+        public System.Func<bool> MouvementReduit { get; set; }
+        /// Le milieu du héros, en pixels de la scène : les grains de l'Aven qu'il frôle s'allument.
+        public System.Func<Pixel> CentreDuHeros { get; set; }
+        /// Les rangs de l'amélioration de production du Gour dans cette vie (#30 : le remous se voit).
+        public int RangsDuCourant { get; set; }
 
         public EauVivante(Transform parent, CatalogueDArt catalogue)
         {
@@ -38,6 +52,7 @@ namespace IdlePond.Jeu.Scene
             caustiques.Clear();
             bandes.Clear();
             if (vue == null || catalogue == null) return;
+            eauTroublee = vue.EauTroublee;
             foreach (var p in vue.Paliers)
             {
                 bandes.Add((p.Index, p.Assise));
@@ -83,6 +98,9 @@ namespace IdlePond.Jeu.Scene
             }
 
             utilisees = 0;
+            grainsDeLAven.Clear();
+            var reduit = MouvementReduit?.Invoke() ?? false;
+            var crue = Saison == Saison.Crue;
             if (catalogue != null && catalogue.Eclat != null)
                 foreach (var (palier, assise) in bandes)
                 {
@@ -100,7 +118,9 @@ namespace IdlePond.Jeu.Scene
                         {
                             var g = Eau.Grain(palier, n, secondes);
                             // Un pixel, pas deux : le pollen est plus fin que les bulles.
-                            if (g != null) Placer(g.X, g.Y, 0.5f, 0.5f, Briques.Couleur(couleurs[n % couleurs.Count], 0.9f));
+                            if (g == null) continue;
+                            Placer(g.X, g.Y, 0.5f, 0.5f, Briques.Couleur(couleurs[n % couleurs.Count], 0.9f));
+                            if (assise == Phenomenes.FROLEMENT.Lieu) grainsDeLAven.Add((palier * 100 + n, g));
                         }
                     }
                     if (Eau.ACourant(assise))
@@ -112,8 +132,24 @@ namespace IdlePond.Jeu.Scene
                             // L'éclat fait 2 × 2 : un trait d'un pixel de haut, de sa longueur.
                             if (f != null) Placer(f.X, f.Y, f.Longueur / 2f, 0.5f, filet);
                         }
+                        // Le remous (#85) : un tourbillon lent, quelques secondes toutes les quatre minutes.
+                        if (assise == Phenomenes.REMOUS.Lieu)
+                            for (var n = 0; n < Phenomenes.PointsDuRemous(RangsDuCourant, crue); n++)
+                            {
+                                var r = Phenomenes.PointDuRemous(palier, n, secondes, RangsDuCourant, crue, eauTroublee, reduit);
+                                if (r != null) Placer(r.X, r.Y, 0.5f, 0.5f, filet);
+                            }
                     }
                 }
+            // Le frôlement (#85) : les grains de l'Aven que le héros frôle s'allument en éclair.
+            var allumes = frolement.Animer(grainsDeLAven, CentreDuHeros?.Invoke(), secondes, eauTroublee, reduit);
+            if (allumes.Count > 0 && catalogue != null && catalogue.Eclat != null)
+            {
+                var eclair = Briques.Couleur(0xFFFFFF, 1f);
+                var frotes = new HashSet<int>(allumes);
+                foreach (var (numero, g) in grainsDeLAven)
+                    if (frotes.Contains(numero)) Placer(g.X, g.Y, 1f, 1f, eclair);
+            }
             for (var i = utilisees; i < pieces.Count; i++)
                 if (pieces[i] != null && pieces[i].gameObject.activeSelf) pieces[i].gameObject.SetActive(false);
         }

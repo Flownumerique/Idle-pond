@@ -72,7 +72,11 @@ namespace IdlePond.Jeu.Scene
             RetoursVisuels = new RetoursVisuels(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
             FileDuCortege = new FileDuCortege(transform, catalogue);
             Passages = new PassagesEntreLieux(transform, catalogue);
-            EauVivante = new EauVivante(transform, catalogue);
+            EauVivante = new EauVivante(transform, catalogue)
+            {
+                MouvementReduit = MouvementReduitPermis,
+                CentreDuHeros = () => Heros?.Centre,
+            };
             JoueurDeSons = new JoueurDeSons(transform, sons);
         }
 
@@ -85,7 +89,9 @@ namespace IdlePond.Jeu.Scene
             vueAJour = false;
             // La saison du calendrier de l'appareil (décision du 2026-11-18) : relue à chaque
             // activation de la scène, par l'horloge du jeu ; rien de la partie n'en dépend.
-            if (FauneDAmbiance != null) FauneDAmbiance.Saison = Saisons.De(Horloge.MoisLocal(new HorlogeSysteme()));
+            var saison = Saisons.De(Horloge.MoisLocal(new HorlogeSysteme()));
+            if (FauneDAmbiance != null) FauneDAmbiance.Saison = saison;
+            if (EauVivante != null) EauVivante.Saison = saison;
         }
 
         void OnDisable()
@@ -173,6 +179,8 @@ namespace IdlePond.Jeu.Scene
         void SurEtatChange(EtatJeu etat)
         {
             vueAJour = false;
+            // Le remous du Gour (#85) grossit avec son amélioration de production.
+            if (EauVivante != null) EauVivante.RangsDuCourant = Economie.RangDeBonus(etat, "gour-courant");
             // Une nouvelle étape se montre tout de suite ; la même garde son rythme.
             var etape = Guidage.Lire(etat);
             if (etape != EtapeDuGuidage) prochaineIndication = 0;

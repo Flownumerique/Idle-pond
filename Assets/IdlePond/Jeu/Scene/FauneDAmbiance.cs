@@ -37,6 +37,11 @@ namespace IdlePond.Jeu.Scene
         VueDeLaNoue noue = VueDeLaNoue.NATURELLE;
         readonly List<SpriteRenderer> glace = new List<SpriteRenderer>();
         int extensionDeLaGlace = -1;
+        // La floraison (#85, prototype) : la vie où elle a eu lieu, et quand. Une mémoire de la
+        // scène, pas de la sauvegarde : un rechargement peut la rejouer, il n'y a rien à rater.
+        bool eauTroublee;
+        int vieDeLaFloraison = -1;
+        double debutDeLaFloraison;
 
         /// La saison du calendrier de l'appareil (décision du 2026-11-18), posée par la scène.
         public Saison Saison { get; set; } = Saison.Aucune;
@@ -60,6 +65,7 @@ namespace IdlePond.Jeu.Scene
             bandesOuvertes = vue.Paliers.Count;
             noue = vue.Noue ?? VueDeLaNoue.NATURELLE;
             egares = vue.Egares;
+            eauTroublee = vue.EauTroublee;
             foreach (var p in vue.Paliers)
             {
                 // Les jardins de la Sève ne poussent que dans la Noue.
@@ -99,10 +105,23 @@ namespace IdlePond.Jeu.Scene
                             Poser(Faune.Grenouille(n, secondes, renaissances), OrdreDeRendu.SURFACE);
                     for (var n = 0; n < Faune.Hydres(renaissances); n++) Poser(Faune.Hydre(secondes, n), OrdreDeRendu.HYDRE);
                 }
+                // La floraison (#85) : à la première vue de la Noue dans une vie, les fleurs s'ouvrent
+                // d'un stade et une bouffée d'étincelles monte. Aucune avant la première renaissance.
+                var noueVisible = false;
+                foreach (var b in bandesDeLaNoue) if (b >= premiere && b <= derniere) { noueVisible = true; break; }
+                if (noueVisible && renaissances > 0 && vieDeLaFloraison != renaissances)
+                {
+                    vieDeLaFloraison = renaissances;
+                    debutDeLaFloraison = secondes;
+                }
+                var ecoule = secondes - debutDeLaFloraison;
+                var enFloraison = vieDeLaFloraison == renaissances && Phenomenes.FloraisonEnCours(renaissances, ecoule, eauTroublee);
+                var reduit = MouvementReduit?.Invoke() ?? false;
                 foreach (var bande in bandesDeLaNoue)
                 {
                     if (bande < premiere || bande > derniere) continue;
-                    foreach (var fleur in Faune.Jardin(bande, renaissances)) Poser(fleur, OrdreDeRendu.JARDINS);
+                    foreach (var fleur in Faune.Jardin(bande, renaissances))
+                        Poser(enFloraison ? fleur with { Image = Phenomenes.StadeEnFloraison(fleur.Image) } : fleur, OrdreDeRendu.JARDINS);
                     if (Saison == Saison.Frai) foreach (var grappe in Saisons.Frai(bande)) Poser(grappe, OrdreDeRendu.JARDINS);
                     // Les étincelles de Sève, de plus en plus nombreuses à chaque renaissance.
                     if (catalogue.Eclat != null)
@@ -112,6 +131,9 @@ namespace IdlePond.Jeu.Scene
                             Etincelle(Faune.Etincelle(bande, n, secondes), n);
                         for (var n = 0; n < NoueElargie.EtincellesDuBras(noue.EauCalme); n++)
                             Etincelle(NoueElargie.EtincelleDuBras(bande, n, secondes, noue.Extension), n);
+                        if (enFloraison)
+                            for (var n = 0; n < Phenomenes.EtincellesDeLaFloraison(renaissances); n++)
+                                Etincelle(Phenomenes.EtincelleDeFloraison(bande, n, renaissances, ecoule, eauTroublee, reduit), n);
                     }
                 }
                 // L'herbier du bras (#30) : ses fleurs sur la vase du fond de la Noue.
