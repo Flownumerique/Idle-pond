@@ -38,7 +38,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #21 | Guider les premiers gestes par la mare et la pente | P1 | en attente de recette | Code livré (préambule, onde du premier toucher, guidage). Reste : mesurer sur partie neuve le temps jusqu'à la première descente, actif et peu sollicité (hypothèse : 3 min), puis essai avec des joueurs neufs (Q7). |
 | #104 | Cartographier et équilibrer le rythme des découvertes par assise | P1 | à concevoir | Carte de rythme pilotée sur une assise, avec simulateur et relevés. |
 | #110 | Mesurer la qualité des sessions et la fatigue des renaissances sur de vraies parties | P1 | à concevoir | Protocole de la vraie partie (Q7) : partie principale naturelle sur téléphone, sans accélération ; sauvegardes de test avancées en parallèle ; deux ou trois joueurs extérieurs à terme. |
-| #115 | Évaluer la pertinence des investissements et l'arbitrage rester ou renaître | P1 | à concevoir | Étude « rester ou renaître » ; aucune constante ne bouge sans arbitrage (Q9 à Q11 : attendre les mesures). |
+| #115 | Évaluer la pertinence des investissements et l'arbitrage rester ou renaître | P1 | mesuré, à arbitrer | Seuil de renaissance mesuré (Finding 22, `etudes/2026-12-13-rester-ou-renaitre.md`) : au-delà de 75 % de l'acquis, rester n'avance plus le fond ; partir dès bloqué n'y arrive jamais. Reste : comparaison des investissements par phase, choix de l'auteur (§5) ; aucune constante ne bouge sans arbitrage. |
 
 ## Phase 2 — La mare lisible
 

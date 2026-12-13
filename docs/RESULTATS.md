@@ -633,6 +633,25 @@ Mesure `MesureDesTerritoiresTests` (#116, lot A ; quinze vies, graine 7, six lie
 
 Aucune constante, aucun registre ni aucune référence n'a bougé. Choix soumis à l'auteur dans l'étude, §4.
 
+---
+
+## Finding 22 — rester au-delà de 75 % de l'acquis n'achète aucune profondeur (2026-12-13)
+
+Mesure `MesureResterOuRenaitreTests` (#115 ; graine 7, jusqu'au fond, trois profils), étude :
+[`etudes/2026-12-13-rester-ou-renaitre.md`](etudes/2026-12-13-rester-ou-renaitre.md).
+
+- Le seuil de renaissance (part de `A∞` attendue une fois bloqué) balayé de 0 à 0,999 : le fond tombe
+  en **vie 13 pour tous les seuils de 0,75 à 0,999**. Joueur présent : **17 h** à 0,75, 37,5 h à 0,95
+  (la référence), 87 h à 0,999. Rester ne fait que la contenance (×37 → ×49 par vie).
+- **Partir dès qu'on est bloqué ne descend jamais** au fond (×6 par vie, 22 vies) ; à 0,5, deux vies
+  de plus. L'arbitrage est réel, sans pénalité inventée.
+- Le joueur **relâché** (relevé / 4 h) ne fait pas ce choix : l'acquis dépasse 75 % avant son premier
+  relevé bloqué ; descente en 8,5 à 11 jours, moins d'une heure d'écran.
+- Aucun contenu rendu définitivement inaccessible par une renaissance ; l'expédition en cours est
+  perdue, ce que l'écran de l'œuf dit déjà.
+
+Aucune constante, aucun registre ni aucune référence n'a bougé. Choix soumis à l'auteur dans l'étude, §5.
+
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#
 (`GenerateurDeReferences`, menu « IdlePond ▸ Parité »), sur décision de l'utilisateur. Une
