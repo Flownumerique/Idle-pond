@@ -170,7 +170,21 @@ indiquée est un code de `Logs/recette/`.
 | 61 | #77, #99 | réveil au refuge | premier retour à la Noue ; échos des achats automatiques, poussière douce, « Ton chemin se refait seul » | reveil-au-refuge | E |
 | 62 | #132 | récit des actes I à III | relu au Carnet, au « tu » | vie1-gour | E |
 
-Une grille interactive de ces 62 lignes (OK / KO / non testé, notes, codes à copier, rapport au
+### 3.9 Lot économique du 14 décembre (build `b29ca6f`)
+
+| # | Ticket | Scénario | Résultat attendu | Partie | App. |
+|---|---|---|---|---|---|
+| 63 | #162 | les quatre achats de la Noue | production seule ; 5 / 15 / 30 / 50 mana au premier rang, ×3 ensuite ; effet dit en captation ; élargissement 3 / 8 / 13 | vie1-deux-tribus | R |
+| 64 | #116 | premier achat du Gour | payable dès qu'il s'ouvre | vie1-gour | E |
+| 65 | #163 | techniques | Pelle et Geste 5 rangs, Approche 3 rangs à dix creux, plus de Patience | vie1-gour | E |
+| 66 | #165 | Souffle | Apprendre à porter ×100 par rang ; Améliorer l'eau monte toutes les tribus | expedition-en-route | E |
+| 67 | #115 | l'œuf au-delà de 90 % | « Rester n'élargit presque plus ta mare. », sans chiffre ni délai | vie1-prete-a-renaitre | E |
+| 68 | #164 | galeries connues | les creux déjà ouverts se rouvrent seuls dès la vie 2 | reveil-au-refuge | E |
+| 69 | #164 | retours seuls | seules les tribus accueillies reviennent ; le chemin connu ne rachète que le déjà acheté | reveil-au-refuge | E |
+| 70 | #164 | pause des automatismes | rien ne se fait seul, demandes en attente, reprise sans rattrapage, gardée au rechargement | reveil-au-refuge | R |
+| 71 | #164 | ancienne sauvegarde | import d'un code de `75b8d3c` sans erreur ; la file gardée avec les galeries | — | E |
+
+Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.
 
 ## 4. Après chaque correction
