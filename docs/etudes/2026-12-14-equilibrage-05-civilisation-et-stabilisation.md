@@ -53,3 +53,6 @@ P0 recetter refuge existant et premier réveil/retour #74/#77, portrait, mouveme
 - [ ] Vérifier tribus/niveaux/rangs/expédition reset, habitants non producteurs, libre remontée et ancien refuge, rendu portrait/desktop, mouvement réduit, WebGL réel et vraie partie, non-régression références.
 - [ ] Consigner résultats réellement exécutés et arbitrage auteur séparé avant code. Aucun test exécuté ici.
 Suivi #73/#74/#75/#76/#77/#78/#84/#91/#92/#104/#110/#114/#164/#165/#58/#105. Prochaine revue : durée des huit offrandes, fin du récit et accomplissement facultatif.
+
+## Précision de consolidation du 2026-12-14
+Les décisions Q15–Q21 du 9 décembre restent contraignantes : abri proposé au premier retour réussi éligible Lamproies → Gour après refuge et prérequis narratifs, pas un point de réveil ; halte en Saumure (Q17), donc 54 est uniquement un témoin de mesure, pas une alternative de production autorisée ; pas d'attente obligatoire de 12–24 h (Q19), 24h uniquement témoin ; alcôve après refuge et rencontre réelle des Carapaces à VIII dans n'importe quel ordre, réalisation ouvre un chapitre illustré (Q20–Q21). Aucun arbitrage de prix, de durée ou de persistance nouveau.
