@@ -1,6 +1,6 @@
 # Monde continu, cavités et progression territoriale — arbitrage auteur du 14 décembre 2026
 
-**Statut :** direction de conception validée par l'auteur à partir de ses deux croquis et de ses réponses aux huit questions. Dévoilement B + C validé ; interaction B (panneau contextuel) et absence de cadenas dans le décor validées lors du complément du 14 décembre. Ce document consigne les décisions et propose une première tranche de réalisation ; il ne signifie pas que les mécaniques sont déjà intégrées.
+**Statut :** direction de conception validée par l'auteur à partir de ses deux croquis et de ses réponses aux huit questions. Dévoilement B + C validé ; interaction B (panneau contextuel) et absence de cadenas dans le décor validées lors du complément du 14 décembre ; ouverture C (achat unique ou investissements successifs selon la cavité) validée. Ce document consigne les décisions et propose une première tranche de réalisation ; il ne signifie pas que les mécaniques sont déjà intégrées.
 
 À lire avec [PRESEANCE](PRESEANCE.md), [CODEX](CODEX.md), [BIBLE-DU-MONDE](BIBLE-DU-MONDE.md), [UI-UX-V2-EXPLORATION](UI-UX-V2-EXPLORATION.md) et le noyau. Les changements de règles, migrations et parties de référence doivent être explicitement consignés avant réalisation. Ne pas changer le canon, les valeurs économiques ou les identifiants au seul titre de la DA.
 
@@ -14,7 +14,11 @@ Le terrain combine de la matière réelle (terre, roche, obstacles transformable
 
 Trois déclencheurs coexistent selon la cavité : exploration, progression du héros/du jeu, expédition. Découvrir ne signifie pas automatiquement ouvrir. L'ouverture est une étape de jeu incrémental : coût en mana, expédition ou relique nécessaire selon la fiche. Ne pas transformer toutes les découvertes en récompenses gratuites. Le détail des combinaisons coût + prérequis, de la consommation éventuelle des reliques et des prix est à arbitrer par contenu ; aucune monnaie additionnelle.
 
-Interaction B validée : toucher la cavité ou son obstacle ouvre un panneau contextuel léger montrant le nom si connu, le prix réel ou la condition réelle, la raison du blocage et le résultat attendu. Une commande explicite dans ce panneau déclenche l'achat ou l'action autorisée ; aucun achat involontaire au toucher de récolte ou lors du déplacement. Pas de cadenas graphique ni de catalogue général obligatoire. Le caractère interactif et l'inaccessibilité doivent être lisibles dans le décor par des signes naturels (exemples à prototyper : racines, roche, sédiments, contrastes ou mouvement discret), sans dépendre uniquement de la couleur. Réutiliser la disponibilité et les aperçus du noyau (#56). L'ouverture n'a lieu qu'une fois et le débit, l'état et le changement de décor doivent correspondre.
+Interaction B validée : toucher la cavité ou son obstacle ouvre un panneau contextuel léger montrant le nom si connu, le prix réel ou la condition réelle, la raison du blocage et le résultat attendu. Une commande explicite dans ce panneau déclenche l'achat ou l'action autorisée ; aucun achat involontaire au toucher de récolte ou lors du déplacement. Pas de cadenas graphique ni de catalogue général obligatoire. Le caractère interactif et l'inaccessibilité doivent être lisibles dans le décor par des signes naturels (exemples à prototyper : racines, roche, sédiments, contrastes ou mouvement discret), sans dépendre uniquement de la couleur. Réutiliser la disponibilité et les aperçus du noyau (#56). Chaque étape est achetée une seule fois ; le débit, l'état et le changement de décor doivent correspondre.
+
+### Ouverture unique ou progressive — choix C validé
+
+Les petites cavités peuvent être ouvertes par un achat unique. Les grands passages et cavités majeures peuvent nécessiter plusieurs investissements successifs prédéfinis. Chaque achat transforme visiblement l'obstacle ou le milieu (racines qui se retirent, roche qui se désagrège, eau qui gagne de l'espace : exemples graphiques, non catalogue canonique). Le panneau contextuel indique l'étape actuelle, le coût ou prérequis suivant et l'effet réel. Le passage ne devient franchissable qu'au palier prévu ; la progression intermédiaire est sauvegardée et réinitialisée à la renaissance sauf conservation explicitement acquise. Aucun délai artificiel de construction ajouté : l'accumulation des ressources rythme l'ouverture, sans supprimer les durées des expéditions existantes. Nombre de paliers, coûts, conditions et éventuels accès intermédiaires à définir par fiche ; ne pas créer un deuxième système de creusement ni modifier les constantes existantes sans arbitrage.
 
 ## 3. États visuels — modèle proposé pour le prototype
 
@@ -22,7 +26,7 @@ Interaction B validée : toucher la cavité ou son obstacle ouvre un panneau con
 |---|---|---|
 | Inconnue | terrain opaque, pas de silhouette révélatrice | non |
 | Soupçonnée | signe discret, fissure ou indice naturel autorisé | non |
-| Découverte | silhouette de cavité lisible, passage naturellement obstrué ; condition dans le panneau | non |
+| Découverte | silhouette de cavité lisible, passage naturellement obstrué ou en cours d'ouverture ; prochain coût/condition dans le panneau | non |
 | Débloquée | connexion réellement ouverte, eau et relief continus | oui |
 | Développée | végétation, coraux, racines, faune, habitat ou aménagement selon état réel | oui |
 
@@ -56,7 +60,7 @@ Les cavités existantes évoluent aussi sur place : croissance des coraux et rac
 2. Produire une planche à partir des états réels et une maquette de coupe : mare initiale, cavité latérale verrouillée, ouverte, développée, premier accès inférieur connu, vue d'ensemble. Indiquer clairement les éléments illustratifs non canoniques.
 3. Définir la fiche de la première cavité canonique et du premier passage : ID, ancrage, géométrie, fonction, déclencheur de découverte, coût/condition, effet, état de sauvegarde, reset, conservation éventuelle, dépendances. S'appuyer sur #114/#116. Ne pas ajouter de localisation canonique sans arbitrage.
 4. Après validation de la planche et de la fiche, intégrer une tranche jouable avec les commandes de caméra, inaccessibilité réelle, panneau contextuel et feedback d'ouverture naturel. Séparer rendu et état autoritatif, pas de deuxième registre parallèle.
-5. Tester avant/après, lisibilité sans cadenas, panneau contextuel, mana insuffisant, prérequis, double toucher, réouverture, sauvegarde ancienne/reprise, absence, aller-retour, renaissance avec/sans conservation, performances sur téléphone et PC. Si aucun mécanisme de conservation de cette cavité n'est déjà validé, le scénario correspondant reste au stade de conception.
+5. Tester avant/après, lisibilité sans cadenas, panneau contextuel, achat unique et ouverture par étapes, sauvegarde/reprise à un palier intermédiaire, mana insuffisant, prérequis, double toucher, réouverture, sauvegarde ancienne/reprise, absence, aller-retour, renaissance avec/sans conservation, performances sur téléphone et PC. Si aucun mécanisme de conservation de cette cavité n'est déjà validé, le scénario correspondant reste au stade de conception.
 6. Étendre ensuite aux autres lieux canoniques, pas de refonte globale en une seule livraison.
 
 ## 8. Coordination
