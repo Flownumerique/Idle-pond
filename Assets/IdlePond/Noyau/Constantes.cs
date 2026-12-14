@@ -346,9 +346,13 @@ namespace IdlePond.Noyau
         /// | 100 000 | 3,3 h   | 2,4 h    | 3,1 h    | 44,8 h    |
         ///
         /// Le ratio ne déplace que le moment où les rangs tombent ; la durée totale tient
-        /// à la part par rang et au rang maximal. La durée visée reste à trancher.
+        /// à la part par rang et au rang maximal.
+        ///
+        /// ×100 depuis le 2026-12-14 (#165 Q1 ; Finding 19) : les dix rangs à la vie 6 au lieu
+        /// de la vie 9, l'effet senti dès la vie 3. ×10 les mettait tous à la vie 4 : le
+        /// dernier rang n'était plus un horizon.
         /// </summary>
-        public const double RATIO_COUT_D_AMELIORATION_DE_SEJOUR = 100000;
+        public const double RATIO_COUT_D_AMELIORATION_DE_SEJOUR = 100;
 
         /// <summary>
         /// [P] graine — le séjour en absence est dégressif (décision de l'auteur, 2026-11-27,
