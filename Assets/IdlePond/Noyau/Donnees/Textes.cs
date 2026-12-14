@@ -511,7 +511,6 @@ namespace IdlePond.Noyau.Donnees
             ["technique-geste"] = new("Geste sûr", "améliorer coûte {0} % de moins, par rang"),
             ["technique-approche"] = new("Approche", "accueillir une espèce coûte {0} % de moins, par rang"),
             ["technique-croissance"] = new("Mue facile", "grandir coûte {0} % de moins, par rang"),
-            ["technique-patience"] = new("Patience", "ton absence compte {0} % plus longtemps, par rang"),
         };
 
         public static readonly TexteDeBonus BONUS_INCONNU = new("—", "—");

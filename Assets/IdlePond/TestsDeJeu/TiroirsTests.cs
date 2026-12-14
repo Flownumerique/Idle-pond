@@ -333,7 +333,7 @@ namespace IdlePond.TestsDeJeu
             racine.Ouvrir(Tiroir.Toi);
             yield return null;
             yield return null;
-            Assert.That(arbre.Q<Label>("bonus-niveau-technique-pelle").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 2, 10)));
+            Assert.That(arbre.Q<Label>("bonus-niveau-technique-pelle").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 2, 5)));
             // Mare refermée, ses améliorations reviennent au lieu actuel.
             racine.Ouvrir(Tiroir.Especes);
             yield return null;

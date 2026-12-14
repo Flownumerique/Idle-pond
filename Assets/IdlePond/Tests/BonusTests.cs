@@ -206,20 +206,25 @@ namespace IdlePond.Tests
         {
             var etat = Creusee(4);
             var avec = AvecRangs(etat, ("technique-pelle", 3), ("technique-croissance", 1));
-            var facteur = System.Math.Pow(0.95, 3);
+            var facteur = System.Math.Pow(0.92, 3);
             Comparateur.ComparerATolerance(Economie.CoutDeDescente(avec, 4), Economie.CoutDeDescente(etat, 4).Mul(facteur));
             Comparateur.ComparerATolerance(Economie.CoutDeDescente(avec, 12), Economie.CoutDeDescente(etat, 12).Mul(facteur));
             Comparateur.ComparerATolerance(Economie.CoutDeCroissance(avec, 3), Economie.CoutDeCroissance(etat, 3).Mul(0.95));
         }
 
-        [Test, Description("la patience allonge l'absence comptée, sans dépasser le maximum")]
-        public void La_patience_allonge_l_absence_comptee()
+        [Test, Description("#163 : Patience n'est plus une technique ; le plafond d'absence est à l'arbre seul")]
+        public void Patience_n_est_plus_une_technique()
         {
-            var etat = Creusee();
-            Assert.That(HorsLigne.CapHorsLigneCourantHeures(AvecRangs(etat, ("technique-patience", 2))),
-                Is.EqualTo(Constantes.CAP_HORS_LIGNE_HEURES_INITIAL * 2).Within(1e-9));
-            Assert.That(Horloge.CapHorsLigneSecondes(HorsLigne.CapHorsLigneCourantHeures(AvecRangs(etat, ("technique-patience", 4)))),
-                Is.LessThanOrEqualTo(Constantes.CAP_HORS_LIGNE_HEURES_MAXIMUM * 3600));
+            Assert.That(RegistreDesBonus.ParId("technique-patience"), Is.Null);
+            Assert.That(HorsLigne.CapHorsLigneCourantHeures(Creusee()),
+                Is.EqualTo(Constantes.CAP_HORS_LIGNE_HEURES_INITIAL).Within(1e-9));
+        }
+
+        [Test, Description("#163 : l'approche ne s'ouvre qu'à dix creux, la deuxième tribu du Gour")]
+        public void L_approche_s_ouvre_a_la_deuxieme_tribu_du_Gour()
+        {
+            var approche = RegistreDesBonus.ParId("technique-approche");
+            Assert.That(approche.MaitriseRequise, Is.EqualTo(Especes.ParId("chabot").Palier + 1));
         }
 
         /* ─── La renaissance et la sauvegarde ─────────────────────────────────── */

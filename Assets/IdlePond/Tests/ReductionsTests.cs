@@ -119,7 +119,6 @@ namespace IdlePond.Tests
             var croissance = Reductions.De(etat, RegistreDesBonus.ParId("technique-croissance"));
             Assert.That(croissance, Is.Not.Null);
             Assert.That(croissance.Avant.Eq(Economie.CoutDeCroissance(etat, etat.Cycle.NiveauDuHeros)), Is.True);
-            Assert.That(Reductions.De(etat, RegistreDesBonus.ParId("technique-patience")), Is.Null, "un confort n'a pas de geste à chiffrer");
             foreach (var bonus in RegistreDesBonus.Tous) _ = Reductions.De(etat, bonus);
             Assert.That(etat.Cycle.ManaCourant.Eq(mana), Is.True);
             Assert.That(etat.Cycle.Bonus.Count, Is.EqualTo(0));
