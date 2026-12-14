@@ -29,8 +29,11 @@ Les trois calques validés sont dans le jeu : `outils/da/planche_corps.py --ecri
 breloque blanche par emplacement), ramenés à la palette du héros + `RegistreDArt.TONS_DU_VENTRE`.
 `Scene/CorpsDeLAlevin` lit l'état (rang de séjour, rang des reliques, reliques tenues, niveau) ;
 `HerosEnPixels` et `PortraitDuHeros` posent les mêmes calques, la breloque teintée de la couleur
-du lieu de sa relique. Aucune donnée nouvelle, aucun seuil économique. L'onde du toucher n'est
-pas intégrée (pas de remarque de l'auteur à son sujet).
+du lieu de sa relique. Aucune donnée nouvelle, aucun seuil économique.
+
+2026-12-14 : l'onde du toucher (association 1, base de travail Q12) est intégrée à celle de #59 :
+`VueDuCorps.Force` (palier de Prendre plus fort, rangs 1, 4, 7, 10) élargit l'anneau de 3 px par
+palier, ajoute un second cercle dès le deuxième et deux étincelles par palier (`Gerbes.cs`).
 
 Vocabulaire : « perle » et « corail » sont des mots morts du Codex §5 — on dit **breloque** et
 **tons chauds du ventre**.

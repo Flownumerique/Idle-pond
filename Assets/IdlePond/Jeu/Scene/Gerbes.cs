@@ -63,7 +63,9 @@ namespace IdlePond.Jeu.Scene
     /// montent de l'anneau, un par degré d'éveil. Rien de cela en mouvement réduit, sauf la taille
     /// et la couleur.
     /// </summary>
-    public sealed record OndeDuHeros(int Stade, int? Marque, int Eveil)
+    /// `Force` : le palier de Prendre plus fort (0 à 4, #63) : l'anneau s'élargit de trois pixels
+    /// par palier, un second cercle intérieur dès le deuxième, deux étincelles par palier.
+    public sealed record OndeDuHeros(int Stade, int? Marque, int Eveil, int Force = 0)
     {
         public static readonly OndeDuHeros NUE = new OndeDuHeros(0, null, 0);
 
@@ -76,7 +78,8 @@ namespace IdlePond.Jeu.Scene
                 var art = RegistreDArt.MarqueDe(assise);
                 if (art != null && art.Couleurs.Count > 0) marque = art.Couleurs[0];
             }
-            return new OndeDuHeros(Math.Max(0, heros.Stade), marque, mouvementReduit ? 0 : Gabarits.EveilDe(heros.Renaissances));
+            return new OndeDuHeros(Math.Max(0, heros.Stade), marque, mouvementReduit ? 0 : Gabarits.EveilDe(heros.Renaissances),
+                heros.Corps?.Force ?? 0);
         }
     }
 
@@ -182,9 +185,13 @@ namespace IdlePond.Jeu.Scene
             if (gerbe.Genre != GenreDeGerbe.Onde || gerbe.Heros == null) return base_;
             var couleurs = new List<int>(base_);
             if (gerbe.Heros.Marque.HasValue) couleurs.Add(gerbe.Heros.Marque.Value);
+            if (gerbe.Heros.Force > 0) couleurs.Add(ETINCELLE_DE_FORCE);
             if (gerbe.Heros.Eveil > 0) couleurs.Add(LUMIERE_D_EVEIL);
             return couleurs;
         }
+
+        /// Les étincelles de Prendre plus fort (#63) : l'éclat du prototype `planche_corps.py`.
+        public const int ETINCELLE_DE_FORCE = 0xFFF6C8;
 
         /// Les points de lumière de l'éveil : le crème de l'éveil (`RegistreDArt.EVEIL`).
         public const int LUMIERE_D_EVEIL = 0xFFFBEA;
@@ -210,7 +217,11 @@ namespace IdlePond.Jeu.Scene
             var couleurs = palette.Count;
             var heros = gerbe.Genre == GenreDeGerbe.Onde ? gerbe.Heros : null;
             // L'anneau tire ses couleurs sans la lumière d'éveil, réservée aux points qui montent.
-            var couleursDeLAnneau = heros != null && heros.Eveil > 0 ? couleurs - 1 : couleurs;
+            // L'anneau tire ses couleurs de l'eau et de la marque ; l'étincelle et la lumière d'éveil
+            // sont réservées à leurs points.
+            var couleursDeLAnneau = CouleursDe(gerbe.Genre).Count + (heros?.Marque != null ? 1 : 0);
+            var indiceDeForce = heros != null && heros.Force > 0 ? couleursDeLAnneau : -1;
+            var force = heros?.Force ?? 0;
             var graine = (uint)(gerbe.Origine.X * 73856093) ^ (uint)(gerbe.Origine.Y * 19349663) ^ (uint)gerbe.Genre;
             for (var i = 0; i < NombreDe(gerbe.Genre); i++)
             {
@@ -241,7 +252,7 @@ namespace IdlePond.Jeu.Scene
                         // est plus grand (#59).
                         var stade = heros?.Stade ?? 0;
                         var angleDOnde = 2 * Math.PI * i / NombreDe(gerbe.Genre);
-                        var rayonDOnde = 6 + 3 * stade + (22 + 4 * stade) * a;
+                        var rayonDOnde = 6 + 3 * stade + 3 * force + (22 + 4 * stade) * a;
                         dx = Math.Cos(angleDOnde) * rayonDOnde;
                         dy = Math.Sin(angleDOnde) * rayonDOnde * 0.35;
                         if (couleursDeLAnneau < couleurs || heros?.Marque != null)
@@ -335,6 +346,30 @@ namespace IdlePond.Jeu.Scene
                         break;
                 }
                 points.Add(new PointDeGerbe(gerbe.Origine.X + (int)Math.Round(dx), gerbe.Origine.Y + (int)Math.Round(dy), couleur ?? (int)(h >> 20) % couleurs));
+            }
+            // #63 : Prendre plus fort — un second cercle intérieur dès le deuxième palier, et deux
+            // étincelles par palier juste hors de l'anneau.
+            if (force > 0)
+            {
+                var stadeF = heros.Stade;
+                var rayon = 6 + 3 * stadeF + 3 * force + (22 + 4 * stadeF) * a;
+                var n = NombreDe(GenreDeGerbe.Onde);
+                for (var j = 0; force >= 2 && j < n; j++)
+                {
+                    if (a > 0.7 && (j + (int)(age * 20)) % 2 == 1) continue;
+                    var angle = 2 * Math.PI * (j + 0.5) / n;
+                    points.Add(new PointDeGerbe(gerbe.Origine.X + (int)Math.Round(Math.Cos(angle) * (rayon - 3)),
+                        gerbe.Origine.Y + (int)Math.Round(Math.Sin(angle) * (rayon - 3) * 0.35), 1));
+                }
+                for (var j = 0; j < 2 * force; j++)
+                {
+                    if (a > 0.7 && (j + (int)(age * 20)) % 2 == 0) continue;
+                    var h = Melanger(graine + 499u + (uint)j * 2654435761u);
+                    var angle = 2 * Math.PI * j / (2 * force) + ((h % 1000u) / 1000.0 - 0.5) * 0.4;
+                    var r = rayon + 2 + (j % 2) * 2;
+                    points.Add(new PointDeGerbe(gerbe.Origine.X + (int)Math.Round(Math.Cos(angle) * r),
+                        gerbe.Origine.Y + (int)Math.Round(Math.Sin(angle) * r * 0.35), indiceDeForce));
+                }
             }
             // #59 : l'éveil — un point de lumière par degré, qui monte de l'anneau et s'éteint.
             if (heros != null && heros.Eveil > 0)
