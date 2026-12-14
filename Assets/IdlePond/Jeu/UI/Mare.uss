@@ -2137,6 +2137,13 @@
 
 /* Toi : ce que tu sais (l arbre de technique). */
 
+/* #164, choix E : l organisme qui pousse, au-dessus de la liste. L image est en pixels nets. */
+.organisme-des-connaissances {
+    height: 440px;
+    margin-top: 8px;
+    background-size: contain;
+}
+
 .savoir-ligne {
     margin-top: 16px;
 }
