@@ -794,6 +794,11 @@ namespace IdlePond.Noyau
 
         public static bool PerceeOuverte(EtatJeu etat) => TribusARallierPourPercer(etat).Count == 0;
 
+        /// Rester n'élargit presque plus la mare : l'acquis de séjour a passé
+        /// `PART_DE_SEJOUR_PRESQUE_PLEIN` de `A∞` (#115). Ce que l'œuf dit, rien de plus.
+        public static bool SejourPresquePlein(EtatJeu etat) =>
+            etat.Cycle.AcquisDeSejour >= Constantes.PART_DE_SEJOUR_PRESQUE_PLEIN * Constantes.ACQUIS_MAX;
+
         public static bool EstBloque(EtatJeu etat)
         {
             if (ToutEstCreuse(etat)) return true;

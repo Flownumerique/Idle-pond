@@ -51,6 +51,23 @@ namespace IdlePond.Tests
             Assert.That(racine.Q<Label>("souffle-apres-le-retour").text, Is.EqualTo(attendu));
         }
 
+        [Test, Description("#115 : passé 90 % de l'acquis, l'œuf dit que rester n'élargit presque plus ; avant, rien")]
+        public void L_oeuf_dit_quand_rester_n_elargit_presque_plus()
+        {
+            var (racine, ecran) = Ecran();
+            var e = Reducteur.EtatInitial(1);
+            EtatJeu Avec(double part) => e with { Cycle = e.Cycle with { AcquisDeSejour = part * Constantes.ACQUIS_MAX } };
+
+            ecran.Rafraichir(Avec(0.89));
+            Assert.That(Montre(racine.Q("sejour-presque-plein")), Is.False);
+            ecran.Rafraichir(Avec(0.9));
+            Assert.That(Montre(racine.Q("sejour-presque-plein")), Is.True);
+            Assert.That(racine.Q("ouvrir-l-oeuf"), Is.Not.Null, "un constat : rien ne pousse à partir, rien ne bloque");
+            // Pas de compte à rebours, pas de conseil de partir.
+            Assert.That(E.SEJOUR_PRESQUE_PLEIN, Does.Not.Match("[0-9]"));
+            Assert.That(E.SEJOUR_PRESQUE_PLEIN, Does.Not.Contain("rentre").IgnoreCase);
+        }
+
         [Test]
         public void Le_conseil_ne_promet_rien_a_l_attente()
         {

@@ -40,6 +40,7 @@ namespace IdlePond.Jeu.UI
         readonly Label apres;
         readonly Label gainNul;
         readonly Label capaciteAvantApres;
+        readonly Label sejourPresquePlein;
         readonly Label densiteGagnee;
         readonly VisualElement garde;
         readonly Label compteDeLaGarde;
@@ -113,6 +114,9 @@ namespace IdlePond.Jeu.UI
             // la vraie renaissance appliquée à une copie — jamais recalculée ici.
             capaciteAvantApres = Elements.Texte("doux xs", "", "capacite-avant-apres");
             tuileDeContenance.Add(capaciteAvantApres);
+            // #115 : passé ~90 % de l'acquis, rester n'élargit presque plus la mare.
+            sejourPresquePlein = Elements.Texte("doux xs", E.SEJOUR_PRESQUE_PLEIN, "sejour-presque-plein");
+            tuileDeContenance.Add(sejourPresquePlein);
             grille.Add(tuileDeContenance);
             racine.Add(grille);
             // Un gain nul s'explique ; il ne bloque rien.
@@ -293,6 +297,7 @@ namespace IdlePond.Jeu.UI
             var apresRenaissance = NoyauRenaissance.Renaitre(etat).Permanent;
             Elements.Poser(capaciteAvantApres, Format.Remplir(E.CAPACITE_AVANT_APRES,
                 Format.Montant(etat.Permanent.ContenanceMana), Format.Montant(apresRenaissance.ContenanceMana)));
+            Elements.Montrer(sejourPresquePlein, Economie.SejourPresquePlein(etat));
             var plusDense = false;
             for (var i = 0; i < apresRenaissance.Densites.Count; i++)
                 if (apresRenaissance.Densites[i] > etat.Permanent.Densites[i]) plusDense = true;
