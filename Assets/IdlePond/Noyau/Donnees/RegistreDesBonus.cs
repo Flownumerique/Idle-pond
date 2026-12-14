@@ -62,11 +62,17 @@ namespace IdlePond.Noyau.Donnees
             new Bonus("saumure-memoire", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 61),
 
             /* — Les techniques : partout ——————————————————————————————————————————— */
-            new Bonus("technique-pelle", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.05, 10, 2, 2),
-            new Bonus("technique-geste", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.04, 10, 3, 3),
-            new Bonus("technique-approche", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.1, 5, 4, 4),
+            // Allégées le 2026-12-14 (#163, Finding 18) : moins de rangs, maxima presque égaux
+            // (pelle 10 × −5 % → 5 × −8 %, geste 10 × −4 % → 5 × −8 %, approche 5 × −10 % →
+            // 3 × −15 %), sans effet mesurable sur le rythme. L'approche s'ouvre à dix creux (la
+            // deuxième tribu du Gour) au lieu de quatre : achetée tôt, il ne restait presque rien
+            // à accueillir. Patience est retirée : le plafond d'absence est à l'arbre seul
+            // (relève, veille). Une save qui tenait plus de rangs est ramenée au plafond ; ses
+            // rangs de Patience se perdent sans bruit (ils sont de la vie).
+            new Bonus("technique-pelle", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 2, 2),
+            new Bonus("technique-geste", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.08, 5, 3, 3),
+            new Bonus("technique-approche", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.15, 3, 10, 4),
             new Bonus("technique-croissance", null, GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCroissance, 0.05, 5, 4, 4),
-            new Bonus("technique-patience", null, GenreDeBonus.Confort, TermeDeFormule.CapHorsLigne, 0.5, 4, 5, 5),
             // La main sûre et la sonde, d'abord vendues ici, sont passées dans l'arbre de
             // technique le 2026-11-13 (`NoeudsTechnique.cs`) : un verbe s'apprend pour toujours,
             // il ne se rachète pas à chaque vie. Une save qui les portait les perd sans bruit.

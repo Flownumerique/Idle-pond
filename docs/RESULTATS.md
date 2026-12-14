@@ -678,6 +678,16 @@ d'y ajouter `0,05 × rang` mana/s. Partie de référence (`parties.json`, quinze
   valaient plus rien en profondeur.
 - C'est l'emballement du pic que la mesure des territoires signale (Finding 21, Q1) : sans effet sur le rythme. Une
   borne de rangs serait un arbitrage distinct.
+## Finding 25 — techniques allégées : même rythme, 18 rangs au lieu de 30 (2026-12-14)
+
+Changement #163 Q1 à Q4 (brouillon) : pelle 5 × −8 %, geste 5 × −8 %, approche 3 × −15 % ouverte à dix creux (deuxième
+tribu du Gour), mue inchangée ; Patience retirée (plafond d'absence à l'arbre seul). Mesure `MesureDesTechniquesTests`
+(douze vies, graine 7) :
+
+- **Durées et creux** identiques à ceux du Finding 18 à quelques minutes près (vie 12 : 60 creux, 8,5 h) ; le creux
+  gagné reste en vie 2 et 3. Les 18 rangs sont tenus dès la vie 2 (opportuniste et « toutes »).
+- Recouvrements (facteur minimal par coût) inchangés : ×0,659 creuser, ×0,659 niveaux, ×0,614 accueil, ×0,774 croissance.
+- Aucune référence de parité ne bouge : la politique de référence n'achète pas de technique.
 
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#
