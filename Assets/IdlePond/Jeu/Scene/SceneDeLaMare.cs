@@ -459,6 +459,14 @@ namespace IdlePond.Jeu.Scene
                 bords = NoueElargie.Bords(extension);
                 centre = Cadrage.CentreDEnsemble(extension);
             }
+            // #140 : la sortie de l'œuf sous l'arche du refuge se regarde. Au lieu, la caméra suit
+            // l'œuf, puis l'alevin jusqu'à sa place, dans les bords du décor (la Noue de la vie
+            // nouvelle n'est pas encore élargie), sans toucher au décalage choisi.
+            if (Mode == ModeDeCadrage.Lieu && Heros?.XDeLaSortie is int xSortie)
+            {
+                bords ??= NoueElargie.Bords(extension);
+                decalage = Cadrage.DecalageBorne(CentreDuLieu, Rendu.Dimensions.Largeur, bords, xSortie - CentreDuLieu, Rendu.Dimensions.Rapproche);
+            }
             if (cadrageDe != Rendu.Dimensions || cadrageBandes != bandes || cadrageRoches != roches || cadrageObservee != BandeObservee
                 || cadrageDecalage != decalage || cadrageExtension != extension)
             {

@@ -1,12 +1,17 @@
 """Prototype de l'éclosion (#140, pour #44) : la séquence œuf → larve → alevin, image par image.
 
     python -I outils/da/eclosion.py            # écrit docs/da/travail/2026-12-14-eclosion/
+    python -I outils/da/eclosion.py --assets   # validé le 2026-12-14 : écrit les images du jeu
+                                               # dans Assets/IdlePond/Art/Heros/renouveau/
 
 N'invente aucun dessin : il part des sprites VALIDÉS du héros (`Assets/IdlePond/Art/Heros/`,
 écrits par heros.py) et de leur palette. Ce qu'il ajoute — la fêlure qui grandit, la coquille
 qui s'ouvre, la larve qui ondule, la silhouette de lumière — se fait avec ces pixels-là.
 
-Rien n'est écrit dans Assets : c'est une planche à valider par l'auteur (méthode hybride, Q32).
+Sans `--assets`, rien n'est écrit dans Assets : c'est la planche que l'auteur a validée (#140,
+2026-12-14 : 4,4 s, silhouette de lumière brève gardée, variante sous l'arche du refuge — la même
+séquence, posée ailleurs, ce que fait le jeu). Les durées des images sont recopiées dans
+`SortieDeLOeuf.cs` : `--assets` les imprime.
 """
 import math
 import os
@@ -18,7 +23,7 @@ SORTIE = os.path.join(RACINE, "docs", "da", "travail", "2026-12-14-eclosion")
 
 CONTOUR = (74, 30, 12, 255)          # le contour du héros (heros.py)
 CONTOUR_DOUX = (180, 109, 56, 255)   # celui de l'œuf et de la larve
-INTERIEUR = (120, 62, 24, 255)       # l'ombre dans la coquille ouverte : un brun du corps
+INTERIEUR = (114, 40, 19, 255)       # l'ombre dans la coquille ouverte : un brun du corps (#722813, palette du héros)
 LUMIERE = (255, 251, 234, 255)       # le crème de l'éveil (heros.py, teintes)
 EAU = (18, 40, 52, 255)              # le fond des planches
 LARGEUR, HAUTEUR = 48, 32            # la toile commune, assez grande pour l'œuf ouvert
@@ -208,7 +213,21 @@ def ecrire_planche(images, nom, colonnes=8):
     planche.save(os.path.join(SORTIE, nom))
 
 
+def ecrire_les_images_du_jeu():
+    """Chaque image de la séquence, sur la toile commune transparente : `sortie-iNN.png` et
+    `sortie-reduite-iN.png`. Les durées s'impriment pour `SortieDeLOeuf.cs`."""
+    import sys
+    for nom, images in (("sortie", sequence()), ("sortie-reduite", sequence_reduite())):
+        for i, (_, im, _) in enumerate(images):
+            im.save(os.path.join(HEROS, "renouveau", f"{nom}-i{i:02d}.png" if nom == "sortie" else f"{nom}-i{i}.png"))
+        print(nom, len(images), "images :", ", ".join(str(d) for _, _, d in images))
+
+
 def main():
+    import sys
+    if "--assets" in sys.argv:
+        ecrire_les_images_du_jeu()
+        return
     os.makedirs(SORTIE, exist_ok=True)
     normale, reduite = sequence(), sequence_reduite()
     ecrire_gif(normale, "eclosion.gif")

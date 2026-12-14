@@ -251,8 +251,28 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.Heros.RenouveauxJoues, Is.EqualTo(1), "il ressort de son œuf");
             Assert.That(scene.Heros.EnRenouveau, Is.True);
             Assert.That(scene.Heros.MuesJouees, Is.EqualTo(0), "et pas une mue");
-            yield return new WaitForSeconds(HerosEnPixels.DUREE_DU_RENOUVEAU + 0.3f);
+            Assert.That(scene.Heros.SousLArche, Is.False, "sans refuge, à sa place");
+            yield return new WaitForSeconds((float)SortieDeLOeuf.Duree(false) + 0.3f);
             Assert.That(scene.Heros.EnRenouveau, Is.False, "puis l'alevin paraît");
+        }
+
+        [UnityTest, Description("#140 : un toucher passe la sortie de l'œuf")]
+        public IEnumerator Un_toucher_passe_la_sortie_de_l_oeuf()
+        {
+            var e = EtatDeLaNoue(16, false);
+            partie.Remplacer(e with { Permanent = e.Permanent with { NombreDeRenaissances = 2 } });
+            SceneDeLaMare scene = null;
+            yield return ChargerLaMare(s => scene = s);
+            yield return null;
+            var renee = EtatDeLaNoue(1, false);
+            partie.Remplacer(renee with { Permanent = renee.Permanent with { NombreDeRenaissances = 3 } });
+            yield return null;
+            yield return null;
+            Assert.That(scene.Heros.EnRenouveau, Is.True);
+            scene.Heros.Sursauter(Time.timeAsDouble);
+            yield return null;
+            yield return null;
+            Assert.That(scene.Heros.EnRenouveau, Is.False, "passée : l'alevin est là");
         }
 
         [UnityTest]

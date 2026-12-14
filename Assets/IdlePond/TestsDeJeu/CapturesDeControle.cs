@@ -90,7 +90,7 @@ namespace IdlePond.TestsDeJeu
                 var eveil = ScenePixelTests.EtatDeLaNoue(256, false);
                 partie.Remplacer(eveil with { Permanent = eveil.Permanent with { NombreDeRenaissances = renaissances } });
                 // Une renaissance de plus joue le renouveau : on attend que l'alevin soit sorti.
-                yield return new WaitForSeconds(HerosEnPixels.DUREE_DU_RENOUVEAU + 0.5f);
+                yield return new WaitForSeconds((float)SortieDeLOeuf.Duree(false) + 0.5f);
                 Ecrire(scene.Rendu, Path.Combine(dossier, $"portrait-eveil-{renaissances}.png"));
             }
 
