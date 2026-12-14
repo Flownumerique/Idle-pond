@@ -43,6 +43,8 @@ namespace IdlePond.Jeu.UI
         // montrée quand le nœud est appris ; puis ce qu'il reste à faire pour le suivant.
         readonly List<(NoeudTechnique Noeud, VisualElement Ligne)> savoirs = new List<(NoeudTechnique, VisualElement)>();
         readonly Label savoirProchain;
+        // E (#164) : l'organisme qui pousse, au-dessus de la liste.
+        readonly ConnaissancesQuiPoussent organisme;
         // D (#164) : la pause générale, montrée dès qu'un verbe agit seul.
         readonly VisualElement pause;
         readonly Label libelleDeLaPause;
@@ -107,6 +109,7 @@ namespace IdlePond.Jeu.UI
 
             var savoir = Elements.Conteneur("carte", "savoir");
             savoir.Add(Elements.Texte("titre doux base", E.SAVOIR_TITRE));
+            organisme = new ConnaissancesQuiPoussent(savoir, mouvementReduit);
             foreach (var noeud in NoeudsTechnique.Tous)
             {
                 var texte = Textes.DuNoeud(noeud.Id);
@@ -170,6 +173,7 @@ namespace IdlePond.Jeu.UI
             explications.Rafraichir(etat);
             historique.Rafraichir(etat);
 
+            organisme.Rafraichir(etat);
             var appris = 0;
             foreach (var (noeud, ligneDeSavoir) in savoirs)
             {
