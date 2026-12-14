@@ -45,6 +45,8 @@ namespace IdlePond.Editeur
             catalogue.Oeuf = S(Chemins.OEUF);
             catalogue.OeufFendu = S(Chemins.OEUF_FENDU);
             catalogue.Larve = Enumerable.Range(0, 2).Select(i => S(Chemins.Larve(i))).ToArray();
+            catalogue.Sortie = Enumerable.Range(0, SortieDeLOeuf.NombreDImages(false)).Select(i => S(Chemins.SortieDeLOeuf(i))).ToArray();
+            catalogue.SortieReduite = Enumerable.Range(0, SortieDeLOeuf.NombreDImages(true)).Select(i => S(Chemins.SortieReduite(i))).ToArray();
             catalogue.Marques =RegistreDArt.ASSISES_DESSINEES.Select(a => new CatalogueDArt.MarqueDAssise
             {
                 Assise = a,

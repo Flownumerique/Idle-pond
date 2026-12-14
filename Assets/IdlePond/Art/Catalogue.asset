@@ -133,6 +133,39 @@ MonoBehaviour:
   Larve:
   - {fileID: 21300000, guid: 19433364e84563d48a25257d9b584234, type: 3}
   - {fileID: 21300000, guid: 5eafa317856c6cf4baaa8d9f0c99fa5c, type: 3}
+  Sortie:
+  - {fileID: 21300000, guid: 2035e07d118c5fc4f805993cc2a4c0cf, type: 3}
+  - {fileID: 21300000, guid: 7b3827676c032c44d881c866958be414, type: 3}
+  - {fileID: 21300000, guid: cb420de8866f6d14c93e73a8877c51c7, type: 3}
+  - {fileID: 21300000, guid: 1cd3795be3c26784b918355364489b68, type: 3}
+  - {fileID: 21300000, guid: 870810755c6dafe44a74f0053c1cf3a3, type: 3}
+  - {fileID: 21300000, guid: 6980dd56224a1974f8d0f634af348672, type: 3}
+  - {fileID: 21300000, guid: 91baed0282b8cd843b3ef9606b976bfb, type: 3}
+  - {fileID: 21300000, guid: 5545ee78d56465f4d9dbab3f50c5086b, type: 3}
+  - {fileID: 21300000, guid: bb448ebdb57b46e4ca57c165812f520d, type: 3}
+  - {fileID: 21300000, guid: ba068310642de4446926435d10e5cc99, type: 3}
+  - {fileID: 21300000, guid: 7aad3cfee77fe7944965bb1646fcbec0, type: 3}
+  - {fileID: 21300000, guid: 1361d667f9f2bee43934b7cd36d26287, type: 3}
+  - {fileID: 21300000, guid: fcd7a291d874c564190b7837b88698d6, type: 3}
+  - {fileID: 21300000, guid: 8de6df3af4c33034080c0fb69e336bdf, type: 3}
+  - {fileID: 21300000, guid: 28dd16167fb3bc344a425ab3d1fc6dd5, type: 3}
+  - {fileID: 21300000, guid: 654477d579c190b418dbbf4d626cad06, type: 3}
+  - {fileID: 21300000, guid: 0e39bc35e9a84784eb749ee7c5b095df, type: 3}
+  - {fileID: 21300000, guid: 4f460b826e4aee54ea4bf4a74df2a599, type: 3}
+  - {fileID: 21300000, guid: efac4d2d17f74f14faf074f8962dc5e0, type: 3}
+  - {fileID: 21300000, guid: 8947ee8e3262e5349aba6b2d283ab28a, type: 3}
+  - {fileID: 21300000, guid: 9e6893a0f5467c84cb43ec6fdcb31d85, type: 3}
+  - {fileID: 21300000, guid: 431ea5d97c5690b429ca2a328fd2ecb4, type: 3}
+  - {fileID: 21300000, guid: 88d280752267b6f47867ea0c5c5b74cb, type: 3}
+  - {fileID: 21300000, guid: 97f8d84e89de1bb41bcb07c85ecfd5c2, type: 3}
+  - {fileID: 21300000, guid: 6ed5246908ffbf742b3d40cf3fb5b676, type: 3}
+  - {fileID: 21300000, guid: b02c79a330a4dba49b07ed10fdeca58f, type: 3}
+  - {fileID: 21300000, guid: 1b20e3dda437f204e99ca2feff651bc4, type: 3}
+  SortieReduite:
+  - {fileID: 21300000, guid: 38068fcb2cc48264998289a2dd8ae94b, type: 3}
+  - {fileID: 21300000, guid: e1ab3b23143fdef45bb0f8a498b1ecb1, type: 3}
+  - {fileID: 21300000, guid: 34146ee054b1e4e4e87651c7a0392410, type: 3}
+  - {fileID: 21300000, guid: 0b3d3c856ea415743b9d3fc0ff76a11b, type: 3}
   Marques:
   - Assise: noue
     ParStade:

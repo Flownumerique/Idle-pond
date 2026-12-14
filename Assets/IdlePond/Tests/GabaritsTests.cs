@@ -250,6 +250,49 @@ namespace IdlePond.Tests
             }
         }
 
+        [Test, Description("#140 : chaque image de la sortie de l'œuf a la taille de la toile commune")]
+        public void Les_images_de_la_sortie_ont_la_toile_commune()
+        {
+            foreach (var reduit in new[] { false, true })
+                for (var i = 0; i < SortieDeLOeuf.NombreDImages(reduit); i++)
+                {
+                    var chemin = reduit ? Chemins.SortieReduite(i) : Chemins.SortieDeLOeuf(i);
+                    LirePng(Art(chemin), out var l, out var h);
+                    Assert.That((l, h), Is.EqualTo((SortieDeLOeuf.LARGEUR, SortieDeLOeuf.HAUTEUR)), chemin);
+                }
+        }
+
+        [Test, Description("#140 : 4,4 s, puis le corps ; 2,9 s en mouvement réduit")]
+        public void La_sortie_de_l_oeuf_suit_ses_images()
+        {
+            Assert.That(SortieDeLOeuf.Duree(false), Is.EqualTo(4.4).Within(0.02));
+            Assert.That(SortieDeLOeuf.Duree(true), Is.EqualTo(2.9).Within(1e-9));
+            Assert.That(SortieDeLOeuf.ImageA(0, false), Is.EqualTo(0));
+            Assert.That(SortieDeLOeuf.ImageA(0.55, false), Is.EqualTo(1));
+            var corps = SortieDeLOeuf.DebutDe(SortieDeLOeuf.PREMIERE_IMAGE_DU_CORPS, false);
+            Assert.That(SortieDeLOeuf.ImageA(corps - 0.01, false), Is.EqualTo(SortieDeLOeuf.PREMIERE_IMAGE_DU_CORPS - 1));
+            Assert.That(SortieDeLOeuf.ImageA(corps, false), Is.EqualTo(-1), "le vrai corps paraît");
+            Assert.That(SortieDeLOeuf.ImageA(10, false), Is.EqualTo(-1));
+            Assert.That(SortieDeLOeuf.EstFinie(SortieDeLOeuf.Duree(false), false), Is.True);
+            Assert.That(SortieDeLOeuf.EstFinie(SortieDeLOeuf.Duree(false) - 0.01, false), Is.False);
+            Assert.That(SortieDeLOeuf.ImageA(0.71, true), Is.EqualTo(1));
+            Assert.That(SortieDeLOeuf.ImageA(2.1, true), Is.EqualTo(-1));
+        }
+
+        [Test, Description("#140, au refuge : l'alevin reste sous l'arche, puis nage jusqu'à sa place en ralentissant")]
+        public void Au_refuge_l_alevin_nage_de_l_arche_a_sa_place()
+        {
+            var corps = SortieDeLOeuf.DebutDe(SortieDeLOeuf.PREMIERE_IMAGE_DU_CORPS, false);
+            Assert.That(SortieDeLOeuf.PartDuChemin(0, false), Is.EqualTo(0));
+            Assert.That(SortieDeLOeuf.PartDuChemin(corps - 0.01, false), Is.EqualTo(0));
+            var fin = SortieDeLOeuf.Duree(false);
+            var mi = SortieDeLOeuf.PartDuChemin((corps + fin) / 2, false);
+            Assert.That(mi, Is.GreaterThan(0.5).And.LessThan(1), "il ralentit en arrivant");
+            Assert.That(SortieDeLOeuf.PartDuChemin(fin, false), Is.EqualTo(1));
+            Assert.That(SortieDeLOeuf.PartDuChemin(SortieDeLOeuf.DebutDe(SortieDeLOeuf.PREMIERE_IMAGE_REDUITE_DU_CORPS, true), true), Is.EqualTo(1),
+                "en mouvement réduit, il est à sa place d'emblée");
+        }
+
         [Test, Description("le renouveau : l'œuf, puis fendu, puis la larve, puis finie")]
         public void Le_renouveau_suit_ses_phases()
         {
@@ -438,6 +481,8 @@ namespace IdlePond.Tests
             Assert.That(catalogue.Oeuf, Is.Not.Null);
             Assert.That(catalogue.OeufFendu, Is.Not.Null);
             Assert.That(catalogue.Larve, Has.Length.EqualTo(2).And.All.Not.Null);
+            Assert.That(catalogue.SortieComplete(false), Is.True, "#140 : la sortie de l'œuf");
+            Assert.That(catalogue.SortieComplete(true), Is.True, "#140 : la sortie de l'œuf, en mouvement réduit");
             Assert.That(catalogue.Eclat, Is.Not.Null);
             Assert.That(catalogue.Caustiques, Has.Length.EqualTo(Eau.COUCHES_DE_CAUSTIQUES).And.All.Not.Null);
         }

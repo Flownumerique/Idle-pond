@@ -57,6 +57,16 @@ namespace IdlePond.Jeu.Scene
         public Sprite Oeuf;
         public Sprite OeufFendu;
         public Sprite[] Larve = Array.Empty<Sprite>();
+        /// #140 : la sortie de l'œuf validée (`SortieDeLOeuf`), image par image ; et en mouvement réduit.
+        public Sprite[] Sortie = Array.Empty<Sprite>();
+        public Sprite[] SortieReduite = Array.Empty<Sprite>();
+
+        /// La sortie de l'œuf est-elle là en entier ? Sinon, le renouveau d'avant se joue.
+        public bool SortieComplete(bool reduit)
+        {
+            var images = reduit ? SortieReduite : Sortie;
+            return images != null && images.Length == SortieDeLOeuf.NombreDImages(reduit) && Array.TrueForAll(images, s => s != null);
+        }
         public MarqueDAssise[] Marques = Array.Empty<MarqueDAssise>();
         public ImagesDEspece[] Especes = Array.Empty<ImagesDEspece>();
         /// Le représentant de chaque tribu (Codex v1.4) : quatre images de nage, comme le héros.

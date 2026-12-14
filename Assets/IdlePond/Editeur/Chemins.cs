@@ -30,6 +30,9 @@ namespace IdlePond.Editeur
         public const string OEUF = "Heros/renouveau/oeuf.png";
         public const string OEUF_FENDU = "Heros/renouveau/oeuf-fendu.png";
         public static string Larve(int image) => $"Heros/renouveau/larve-i{image}.png";
+        /// #140 : la sortie de l'œuf validée, écrite par `outils/da/eclosion.py --assets`.
+        public static string SortieDeLOeuf(int image) => $"Heros/renouveau/sortie-i{image:00}.png";
+        public static string SortieReduite(int image) => $"Heros/renouveau/sortie-reduite-i{image}.png";
         public static string ImageDEspece(string espece, int image) => $"Especes/{espece}-i{image}.png";
         public static string ImageDuRepresentant(string espece, int image) => $"Especes/representants/{espece}-i{image}.png";
         public static string ImageDeFaune(string nom, int image) => $"Faune/{nom}-i{image}.png";

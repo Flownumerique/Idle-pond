@@ -53,6 +53,12 @@ namespace IdlePond.Jeu.Scene
         bool renouveauPendant;
         double debutDuRenouveau = -10.0;
         bool larveSortie;
+        /// #140 : la sortie de l'œuf se joue sous l'arche du refuge bâti (décidé à la renaissance).
+        bool sousLArche;
+        /// Le jeu de la séquence décidé à son début : le mouvement réduit ne change pas en route.
+        bool sortieReduite;
+        bool sortieDeLOeuf;
+        bool passerDemande;
         Light2D eclair;
         Light2D sienne;
         bool muePendante;
@@ -126,6 +132,9 @@ namespace IdlePond.Jeu.Scene
                 RenouveauxJoues += 1;
                 renouveauPendant = true;
                 EnRenouveau = true;
+                passerDemande = false;
+                // #140 : au refuge bâti, et sa cavité ouverte, l'œuf est posé sous l'arche.
+                sousLArche = vue.RefugeRealise && vue.Paliers.Count > RegistreDArt.CAVITE_DU_REFUGE.Bande;
             }
             RenaissancesAffichees = heros.Renaissances;
             stade = heros.Stade;
@@ -149,6 +158,9 @@ namespace IdlePond.Jeu.Scene
             }
             else if (BandeAffichee.HasValue && bandeDuBas < BandeAffichee.Value) chuteDeLaPlongee = 0;
             BandeAffichee = bandeDuBas;
+            // #140 : la sortie sous l'arche n'a de sens que s'il vit près du refuge ; si les galeries
+            // rouvertes l'emmènent plus bas, la caméra le suit : la séquence revient à sa place.
+            if (sousLArche && bandeDuBas - RegistreDArt.CAVITE_DU_REFUGE.Bande > ECART_DE_BANDES_SOUS_L_ARCHE) sousLArche = false;
             x = Gabarits.X_DU_HEROS - cadre.Largeur / 2;
             y = -(bandeDuBas + 1) * Gabarits.HAUTEUR_DE_BANDE + (Gabarits.HAUTEUR_DE_BANDE - cadre.Hauteur) / 2;
 
@@ -195,6 +207,48 @@ namespace IdlePond.Jeu.Scene
             foreach (var e in etoiles) if (e != null) e.enabled = visible;
         }
 
+        /// Au plus une bande entre la cavité du refuge et la sienne : l'arche reste dans le champ.
+        public const int ECART_DE_BANDES_SOUS_L_ARCHE = 1;
+
+        /// La sortie de l'œuf joue-t-elle sous l'arche ? Pour les tests.
+        public bool SousLArche => EnRenouveau && sousLArche;
+
+        /// #140 : où la caméra doit regarder pendant la sortie sous l'arche (le milieu de l'œuf, puis
+        /// de l'alevin qui nage jusqu'à sa place), en pixels de la scène ; null sinon.
+        public int? XDeLaSortie { get; private set; }
+
+        /// #140 : un toucher passe la sortie de l'œuf ; l'alevin est aussitôt à sa place.
+        public void PasserLeRenouveau()
+        {
+            if (EnRenouveau) passerDemande = true;
+        }
+
+        /// <summary>
+        /// Au refuge, d'où part la toile de la sortie (en pixels de la scène, relatif à sa place) :
+        /// l'œuf posé au milieu du seuil de l'arche. Hors du refuge, à sa place : la toile centrée
+        /// sur son corps.
+        /// </summary>
+        Vector2Int DecalageSousLArche()
+        {
+            if (!sousLArche) return Vector2Int.zero;
+            var seuil = NoueElargie.MesureDeLArcheTenue.Seuil;
+            var c = Gabarits.CadreDuCorps(stade);
+            var baseX = x + (c.Largeur - SortieDeLOeuf.LARGEUR) / 2;
+            var baseY = y + (c.Hauteur - SortieDeLOeuf.HAUTEUR) / 2;
+            return new Vector2Int(seuil.X - SortieDeLOeuf.LARGEUR / 2 - baseX, seuil.Y - SortieDeLOeuf.BAS_DE_L_OEUF - baseY);
+        }
+
+        /// Le décalage de son corps pendant qu'il nage de l'arche à sa place.
+        Vector2Int DecalageDuReveil(double horloge)
+        {
+            if (!EnRenouveau || !sortieDeLOeuf || !sousLArche || renouveauPendant) return Vector2Int.zero;
+            // Pendant les images de l'œuf, c'est la toile qui est sous l'arche, pas lui.
+            if (SortieDeLOeuf.ImageA(horloge - debutDuRenouveau, sortieReduite) >= 0) return Vector2Int.zero;
+            var reste = 1 - SortieDeLOeuf.PartDuChemin(horloge - debutDuRenouveau, sortieReduite);
+            var d = DecalageSousLArche();
+            return new Vector2Int(Mathf.RoundToInt((float)(d.x * reste)), Mathf.RoundToInt((float)(d.y * reste)));
+        }
+
         void AnimerLeRenouveau(double horloge)
         {
             if (renouveauPendant)
@@ -203,8 +257,20 @@ namespace IdlePond.Jeu.Scene
                 debutDuRenouveau = horloge;
                 larveSortie = false;
                 if (renouveau == null) renouveau = Briques.Poser(racine, "Renouveau", null, 0, 0, OrdreDeRendu.CORPS);
+                sortieReduite = MouvementReduit?.Invoke() ?? false;
+                sortieDeLOeuf = catalogue != null && catalogue.SortieComplete(sortieReduite);
             }
             if (!EnRenouveau) return;
+            if (passerDemande)
+            {
+                passerDemande = false;
+                debutDuRenouveau = double.NegativeInfinity;
+            }
+            if (sortieDeLOeuf)
+            {
+                AnimerLaSortieDeLOeuf(horloge);
+                return;
+            }
             var age = (float)(horloge - debutDuRenouveau);
             var phase = PhaseA(age);
             if (phase == PhaseDuRenouveau.Finie)
@@ -249,6 +315,34 @@ namespace IdlePond.Jeu.Scene
             var w = Mathf.RoundToInt(sprite.rect.width);
             var h = Mathf.RoundToInt(sprite.rect.height);
             renouveau.transform.localPosition = new Vector3((c.Largeur - w) / 2 + dx, (c.Hauteur - h) / 2, 0f);
+        }
+
+        /// #140 : la séquence validée, image par image ; le vrai corps dès qu'il paraît.
+        void AnimerLaSortieDeLOeuf(double horloge)
+        {
+            var age = horloge - debutDuRenouveau;
+            if (SortieDeLOeuf.EstFinie(age, sortieReduite))
+            {
+                EnRenouveau = false;
+                renouveau.enabled = false;
+                Montrer(true);
+                return;
+            }
+            var image = SortieDeLOeuf.ImageA(age, sortieReduite);
+            if (image < 0)
+            {
+                renouveau.enabled = false;
+                Montrer(true);
+                return;
+            }
+            Montrer(false);
+            var sprite = (sortieReduite ? catalogue.SortieReduite : catalogue.Sortie)[image];
+            renouveau.enabled = true;
+            renouveau.sprite = sprite;
+            var c = Gabarits.CadreDuCorps(stade);
+            var d = DecalageSousLArche();
+            renouveau.transform.localPosition = new Vector3(
+                (c.Largeur - SortieDeLOeuf.LARGEUR) / 2 + d.x, (c.Hauteur - SortieDeLOeuf.HAUTEUR) / 2 + d.y, 0f);
         }
 
         /// <summary>
@@ -377,6 +471,8 @@ namespace IdlePond.Jeu.Scene
         /// reprend une sauvegarde le rejoue, pour qu'on le retrouve parmi les vairons.
         public void Sursauter(double horloge)
         {
+            // #140 : pendant la sortie de l'œuf, le toucher la passe.
+            if (EnRenouveau) PasserLeRenouveau();
             debutDuSursaut = horloge;
             premierSursaut = false;
             if (PremierToucherRecu || corps == null || EnRenouveau) return;
@@ -420,7 +516,11 @@ namespace IdlePond.Jeu.Scene
             }
             var plongee = DecalageDePlongee(horloge);
             if (plongee == 0 && chuteDeLaPlongee > 0 && horloge - debutDeLaPlongee >= Plongee.DUREE) chuteDeLaPlongee = 0;
-            racine.localPosition = new Vector3(x, y + monte + sursaut + plongee, 0f);
+            var reveil = DecalageDuReveil(horloge);
+            XDeLaSortie = SousLArche && sortieDeLOeuf
+                ? x + Gabarits.CadreDuCorps(stade).Largeur / 2 + (SortieDeLOeuf.ImageA(horloge - debutDuRenouveau, sortieReduite) >= 0 ? DecalageSousLArche().x : reveil.x)
+                : (int?)null;
+            racine.localPosition = new Vector3(x + reveil.x, y + monte + sursaut + plongee + reveil.y, 0f);
             AnimerLEveil(secondes);
             AnimerLeRenouveau(horloge);
             AnimerLaMue(horloge);
