@@ -40,7 +40,12 @@ namespace IdlePond.Tests
         {
             var densites = etat.Permanent.Densites.ToArray();
             foreach (var palier in paliers) densites[palier] = 1;
-            return etat with { Permanent = etat.Permanent with { Densites = densites } };
+            // Une vraie vie passée a aussi accueilli les tribus de ces creux et les a montées à
+            // dix : c'est ce qui les fait connaître (#164 Q2).
+            var succes = new Dictionary<string, EntreeDeSucces>(etat.Permanent.Succes);
+            foreach (var espece in Especes.Toutes.Where(e => paliers.Contains(e.Palier)))
+                succes[$"seuil-{espece.Id}-{Automatismes.NIVEAU_QUI_FAIT_CONNAITRE}"] = new EntreeDeSucces(0, PalierDeVoix.Pente);
+            return etat with { Permanent = etat.Permanent with { Densites = densites, Succes = succes } };
         }
 
         static IReadOnlyList<string> Branche(BrancheTechnique branche, int combien) =>

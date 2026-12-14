@@ -85,7 +85,21 @@ namespace IdlePond.Noyau
         public static bool PalierConnu(EtatJeu etat, int palier) =>
             palier >= 0 && palier < etat.Permanent.Densites.Count && etat.Permanent.Densites[palier] > 0;
 
-        public static bool EstConnue(EtatJeu etat, Espece espece) => PalierConnu(etat, espece.Palier);
+        /// <summary>
+        /// Le niveau qui fait une tribu connue pour toujours : son premier succès de seuil
+        /// (`Bibliotheque` lit le même).
+        /// </summary>
+        public const int NIVEAU_QUI_FAIT_CONNAITRE = 10;
+
+        /// <summary>
+        /// Connue : accueillie dans une vie passée, et montée jusqu'à son premier seuil (#164 Q2,
+        /// 2026-12-14). Jusque-là, une tribu était connue si son PALIER portait de la densité ;
+        /// mais une renaissance en laisse sur tous les creux ouverts, et une tribu dont le creux
+        /// avait été ouvert sans qu'on l'accueille revenait seule à la vie suivante (Finding 20).
+        /// La première rencontre reste un geste. Les creux, eux, restent connus par la densité.
+        /// </summary>
+        public static bool EstConnue(EtatJeu etat, Espece espece) =>
+            RegleDesSucces.EstAcquis(etat, $"seuil-{espece.Id}-{NIVEAU_QUI_FAIT_CONNAITRE}");
 
         /// « Les habitudes tiennent » (Recrutement) : une espèce déjà connue revient seule
         /// dès qu'elle est à portée et payable. Une par appel.

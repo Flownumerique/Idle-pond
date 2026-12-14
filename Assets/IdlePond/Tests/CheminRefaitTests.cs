@@ -18,12 +18,16 @@ namespace IdlePond.Tests
             var e = Reducteur.EtatInitial(7);
             var densites = e.Permanent.Densites.ToArray();
             foreach (var palier in new[] { 0, 1, 2, 3 }) densites[palier] = 1;
+            // Les tribus de ces creux, accueillies et montées à dix (#164 Q2).
+            var succes = new System.Collections.Generic.Dictionary<string, EntreeDeSucces>(e.Permanent.Succes);
+            foreach (var espece in IdlePond.Noyau.Donnees.Especes.Toutes.Where(t => t.Palier <= 3))
+                succes[$"seuil-{espece.Id}-{Automatismes.NIVEAU_QUI_FAIT_CONNAITRE}"] = new EntreeDeSucces(0, PalierDeVoix.Pente);
             return e with
             {
                 Cycle = e.Cycle with { ManaCourant = Decimal.Parse("1e9"), PaliersOuverts = 1 },
                 Permanent = e.Permanent with
                 {
-                    ContenanceMana = Decimal.Parse("1e300"), Densites = densites,
+                    ContenanceMana = Decimal.Parse("1e300"), Densites = densites, Succes = succes,
                     NoeudsTechnique = noeuds, NombreDeRenaissances = renaissances,
                 },
             };
