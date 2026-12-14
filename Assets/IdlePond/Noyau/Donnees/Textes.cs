@@ -248,6 +248,15 @@ namespace IdlePond.Noyau.Donnees
         };
 
         /// <summary>
+        /// #88 (pilote du 2026-12-14) : ce que l'observation ajoute à la fiche d'une bête, une fois
+        /// qu'on l'a observée. Texte candidat de l'étude `2026-12-12-mare-vivante-faune-et-variantes`.
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, string> OBSERVATIONS_DE_LA_FAUNE = new Dictionary<string, string>
+        {
+            ["gerris"] = "De petits pas écrivent dans l’eau, puis le courant les efface.",
+        };
+
+        /// <summary>
         /// Les titres des actes (Codex §4). Le journal les écrit au-dessus de leurs chapitres.
         /// </summary>
         public static readonly IReadOnlyDictionary<int, string> TITRES_DES_ACTES = new Dictionary<int, string>
@@ -956,7 +965,11 @@ namespace IdlePond.Noyau.Donnees
             public const string RAYON_CHAPITRES = "{0} chapitres";
             public const string RAYON_NOUVEAUX = "{0} · {1} à lire";
             /// Une bête d'un lieu atteint qu'on n'a pas encore vue.
-            public const string FAUNE_APERCUE = "Quelque chose bouge, qu’on n’a pas encore vu."; 
+            public const string FAUNE_APERCUE = "Quelque chose bouge, qu’on n’a pas encore vu.";
+            /// #88 : une bête qu'on observe en la touchant, pas encore observée.
+            public const string FAUNE_A_OBSERVER = "Touche-les à la surface pour les observer de près.";
+            /// #88 : la première observation, annoncée une fois.
+            public const string FAUNE_OBSERVEE = "Au Carnet : {0}, observés de près."; 
             /// Une tribu d'un lieu atteint, pas encore convaincue : sa silhouette, rien d'autre.
             public const string TRIBU_APERCUE = "Une silhouette, au loin. Accueille-la pour la connaître.";
             /// Le détail d'un succès, à la demande : la condition, l'effet chiffré, la vie.
@@ -1652,6 +1665,7 @@ namespace IdlePond.Noyau.Donnees
                 yield return ($"faune {id}.nom", texte.Nom);
                 yield return ($"faune {id}.description", texte.Description);
             }
+            foreach (var paire in OBSERVATIONS_DE_LA_FAUNE) yield return ($"faune {paire.Key}.observation", paire.Value);
 
             foreach (var tribu in TEXTES_DES_TRIBUS)
             {

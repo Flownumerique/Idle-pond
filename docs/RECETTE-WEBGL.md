@@ -197,6 +197,7 @@ indiquée est un code de `Logs/recette/`.
 | 78 | #140 | sortie de l'œuf | 4,4 s : tremblement, fêlure en trois temps, calotte, larve, silhouette de lumière brève, alevin ; un toucher la passe ; mouvement réduit : quatre images | vie1-prete-a-renaitre | R |
 | 79 | #140 | au refuge | l'œuf sous l'arche, la caméra l'y suit, puis l'alevin nage à sa place (automatismes en pause, sinon les galeries l'emmènent plus bas) | refuge-realise | R |
 | 80 | — | flèche « → » | les aperçus « avant → après » (Grandir, L'œuf, Monter ×10) sans carré | vie1-gour | E |
+| 81 | #88 | observer les gerris-scribes | toucher un gerris à la surface : anneau de regard, aucune récolte, « Au Carnet : les gerris-scribes, observés de près. » une fois ; fiche complétée au Carnet ; gardé après renaissance et rechargement ; ensuite le toucher récolte normalement | partie neuve | R |
 
 Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.

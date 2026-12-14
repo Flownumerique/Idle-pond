@@ -495,7 +495,7 @@ namespace IdlePond.Jeu.UI
         void RafraichirLaFaune(EtatJeu etat)
         {
             var liste = Bibliotheque.Faune(etat);
-            var cle = string.Join(",", liste.Select(f => f.Id + ":" + (f.Rencontree ? 1 : 0)));
+            var cle = string.Join(",", liste.Select(f => f.Id + ":" + (f.Rencontree ? 1 : 0) + (Observations.EstObservee(etat, f.Id) ? "o" : "")));
             if (cle == signatureDeLaFaune) return;
             signatureDeLaFaune = cle;
             faune.Clear();
@@ -504,7 +504,19 @@ namespace IdlePond.Jeu.UI
                 var carte = Fiche("carte-de-faune", "faune-" + entree.Id, imageDeFaune?.Invoke(entree.Dessin, entree.Image), entree.Rencontree);
                 var infos = Elements.Conteneur("carte-de-tribu-infos");
                 var texte = Textes.TEXTES_DE_LA_FAUNE.First(f => f.Id == entree.Id).Texte;
-                if (entree.Rencontree)
+                if (entree.Rencontree && Observations.EstObservable(entree.Id))
+                {
+                    // #88 : une bête du pilote se lit entière une fois observée ; avant, comment faire.
+                    infos.Add(Elements.Texte("titre sm", Format.Capitale(texte.Nom)));
+                    if (Observations.EstObservee(etat, entree.Id))
+                    {
+                        infos.Add(Elements.Texte("doux xs", texte.Description));
+                        if (Textes.OBSERVATIONS_DE_LA_FAUNE.TryGetValue(entree.Id, out var observation))
+                            infos.Add(Elements.Texte("tu xs italique", observation, "observation-" + entree.Id));
+                    }
+                    else infos.Add(Elements.Texte("tu xs", E.FAUNE_A_OBSERVER, "a-observer-" + entree.Id));
+                }
+                else if (entree.Rencontree)
                 {
                     infos.Add(Elements.Texte("titre sm", Format.Capitale(texte.Nom)));
                     infos.Add(Elements.Texte("doux xs", texte.Description));
