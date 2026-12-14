@@ -2,7 +2,7 @@
 
 Date : 2026-12-14. Statut : **ordre validé par l'auteur le 2026-12-14** ; les arbitrages du §3 restent à rendre. Une fois validée, elle remplace
 l'ordre de [`ROADMAP.md`](../ROADMAP.md) (tenue au 2026-12-09) et [`ROADMAP-TICKETS.md`](../ROADMAP-TICKETS.md)
-se remet à jour. Rien n'est décidé ici : les arbitrages listés au §3 restent à trancher.
+se remet à jour. Les arbitrages listés au §3 restent à trancher. Voir la [consolidation des 25 sujets](2026-12-14-consolidation-des-decisions.md) : décisions antérieures, index, critères de passage et nuance concernant le pic/Souffle.
 
 Base de l'analyse : les 78 tickets ouverts, les 26 études et mesures arrivées du 2026-12-12 au
 2026-12-14 (Findings 17 à 22), les décisions du 2026-12-09 et du 2026-12-10, et l'état du build
@@ -56,8 +56,7 @@ Les six mesures au simulateur (Findings 17 à 22) convergent :
    pic (et donc le Souffle) de ×234 000 à ×12 000 000 en quinze vies (F21).
 
 Conséquence : les catalogues enrichis (270 rangs de territoire, nouveaux achats de la Noue,
-spécialités ciblées) n'ont **aucun effet économique** après la vie 1. Ils ne se justifient que par
-ce qu'ils montrent (décor, récit, collection). Ce n'est pas une raison de les abandonner, mais
+spécialités ciblées) n'ont **presque aucun effet sur le mana utilisable ni sur le rythme** après la vie 1 dans ces mesures. Le pic, la densité et le Souffle peuvent néanmoins croître fortement ; les rangs supplémentaires ne sont pas encore mesurés. Leur intérêt visuel et narratif reste à évaluer. Ce n'est pas une raison de les abandonner, mais
 c'en est une de ne pas les coder avant d'avoir réglé ce qui compte : le séjour, la reconquête et
 la vie 1.
 
