@@ -53,7 +53,32 @@ namespace IdlePond.Jeu.Scene
     }
 
     /// `Origine` : d'où elle jaillit, en pixels de la scène ; `Debut` : l'instant de la scène.
-    public sealed record Gerbe(GenreDeGerbe Genre, Pixel Origine, double Debut);
+    /// `Heros` : pour l'onde du toucher seulement, ce qu'elle montre de lui (#59) ; null : l'onde nue.
+    public sealed record Gerbe(GenreDeGerbe Genre, Pixel Origine, double Debut, OndeDuHeros Heros = null);
+
+    /// <summary>
+    /// #59, cinquième passe (« le plaisir de jouer ») : l'onde du toucher dit ce que le héros a
+    /// réellement acquis, sans rien rapporter de plus. Plus grand, son anneau part plus large ;
+    /// marqué, il prend la couleur de sa dernière marque ; éveillé, quelques points de lumière
+    /// montent de l'anneau, un par degré d'éveil. Rien de cela en mouvement réduit, sauf la taille
+    /// et la couleur.
+    /// </summary>
+    public sealed record OndeDuHeros(int Stade, int? Marque, int Eveil)
+    {
+        public static readonly OndeDuHeros NUE = new OndeDuHeros(0, null, 0);
+
+        public static OndeDuHeros De(VueDuHeros heros, bool mouvementReduit = false)
+        {
+            if (heros == null) return NUE;
+            int? marque = null;
+            foreach (var assise in heros.Couches ?? Array.Empty<string>())
+            {
+                var art = RegistreDArt.MarqueDe(assise);
+                if (art != null && art.Couleurs.Count > 0) marque = art.Couleurs[0];
+            }
+            return new OndeDuHeros(Math.Max(0, heros.Stade), marque, mouvementReduit ? 0 : Gabarits.EveilDe(heros.Renaissances));
+        }
+    }
 
     /// Un point d'une gerbe : où, et le rang de sa couleur dans `Gerbes.CouleursDe`.
     public sealed record PointDeGerbe(int X, int Y, int Couleur);
@@ -149,6 +174,21 @@ namespace IdlePond.Jeu.Scene
         /// durée en virgule flottante.
         const double TOLERANCE = 1e-6;
 
+        /// Les couleurs d'une gerbe donnée : celles de son genre, plus, pour l'onde du toucher, la
+        /// couleur de la marque du héros et la lumière de son éveil.
+        public static IReadOnlyList<int> CouleursDe(Gerbe gerbe)
+        {
+            var base_ = CouleursDe(gerbe.Genre);
+            if (gerbe.Genre != GenreDeGerbe.Onde || gerbe.Heros == null) return base_;
+            var couleurs = new List<int>(base_);
+            if (gerbe.Heros.Marque.HasValue) couleurs.Add(gerbe.Heros.Marque.Value);
+            if (gerbe.Heros.Eveil > 0) couleurs.Add(LUMIERE_D_EVEIL);
+            return couleurs;
+        }
+
+        /// Les points de lumière de l'éveil : le crème de l'éveil (`RegistreDArt.EVEIL`).
+        public const int LUMIERE_D_EVEIL = 0xFFFBEA;
+
         public static bool EstFinie(Gerbe gerbe, double instant) => instant - gerbe.Debut >= DureeDe(gerbe.Genre) - TOLERANCE;
 
         static uint Melanger(uint x)
@@ -166,7 +206,11 @@ namespace IdlePond.Jeu.Scene
             var duree = DureeDe(gerbe.Genre);
             if (age < 0 || age >= duree - TOLERANCE) return points;
             var a = age / duree;
-            var couleurs = CouleursDe(gerbe.Genre).Count;
+            var palette = CouleursDe(gerbe);
+            var couleurs = palette.Count;
+            var heros = gerbe.Genre == GenreDeGerbe.Onde ? gerbe.Heros : null;
+            // L'anneau tire ses couleurs sans la lumière d'éveil, réservée aux points qui montent.
+            var couleursDeLAnneau = heros != null && heros.Eveil > 0 ? couleurs - 1 : couleurs;
             var graine = (uint)(gerbe.Origine.X * 73856093) ^ (uint)(gerbe.Origine.Y * 19349663) ^ (uint)gerbe.Genre;
             for (var i = 0; i < NombreDe(gerbe.Genre); i++)
             {
@@ -193,11 +237,15 @@ namespace IdlePond.Jeu.Scene
                         dy = Math.Sin(angle) * rayon * 0.6;
                         break;
                     case GenreDeGerbe.Onde:
-                        // Un anneau d'eau qui s'écarte, aplati comme une surface.
+                        // Un anneau d'eau qui s'écarte, aplati comme une surface ; plus large s'il
+                        // est plus grand (#59).
+                        var stade = heros?.Stade ?? 0;
                         var angleDOnde = 2 * Math.PI * i / NombreDe(gerbe.Genre);
-                        var rayonDOnde = 6 + 22 * a;
+                        var rayonDOnde = 6 + 3 * stade + (22 + 4 * stade) * a;
                         dx = Math.Cos(angleDOnde) * rayonDOnde;
                         dy = Math.Sin(angleDOnde) * rayonDOnde * 0.35;
+                        if (couleursDeLAnneau < couleurs || heros?.Marque != null)
+                            couleur = (int)(h >> 20) % couleursDeLAnneau;
                         break;
                     case GenreDeGerbe.Regard:
                         // Un anneau plus large et plus lent que l'onde, aplati comme une surface.
@@ -288,6 +336,18 @@ namespace IdlePond.Jeu.Scene
                 }
                 points.Add(new PointDeGerbe(gerbe.Origine.X + (int)Math.Round(dx), gerbe.Origine.Y + (int)Math.Round(dy), couleur ?? (int)(h >> 20) % couleurs));
             }
+            // #59 : l'éveil — un point de lumière par degré, qui monte de l'anneau et s'éteint.
+            if (heros != null && heros.Eveil > 0)
+                for (var j = 0; j < heros.Eveil; j++)
+                {
+                    if (a > 0.7 && (j + (int)(age * 20)) % 2 == 0) continue;
+                    var h = Melanger(graine + 977u + (uint)j * 2654435761u);
+                    var u = (h % 1000u) / 1000.0;
+                    var angle = Math.PI * (0.15 + 0.7 * (j + u * 0.5) / heros.Eveil);
+                    var rayon = 6 + 3 * heros.Stade + (14 + 3 * heros.Stade) * a;
+                    points.Add(new PointDeGerbe(gerbe.Origine.X + (int)Math.Round(Math.Cos(angle) * rayon),
+                        gerbe.Origine.Y + (int)Math.Round(Math.Sin(angle) * rayon * 0.35 + 3 + 12 * a), couleurs - 1));
+                }
             return points;
         }
 

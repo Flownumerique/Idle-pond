@@ -21,7 +21,7 @@ ne vibre moins qu'un plus faible.
 
 | Événement | Intensité | Son de jeu | Son d'interface (#136) | Vibration | Visuel dans la mare |
 |-----------|-----------|-----------|------------------------|-----------|---------------------|
-| Toucher qui rapporte | Courant | `toucher` (± 2 demi-tons) | — | — | onde du toucher |
+| Toucher qui rapporte | Courant | `toucher` (± 2 demi-tons) | — | — | onde du toucher, à sa mesure (2026-12-14) : plus large selon son stade, teintée de sa dernière marque, un point de lumière par degré d'éveil qui monte (pas en mouvement réduit) ; rien de plus rapporté |
 | Creux ordinaire | Courant | `roche` | — | — | roche qui cède |
 | Première brasse (creux 1) | Seuil | `roche` | — | — | roche qui cède, plongée et caméra |
 | Percée vers un lieu | Exceptionnel | `percee` | — | 60 ms | gerbe par la brèche |

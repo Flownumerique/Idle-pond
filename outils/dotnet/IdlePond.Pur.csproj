@@ -124,6 +124,7 @@
     <Compile Remove="$(IdlePond)/Tests/SuiviDeSauvegardeTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/TribuEnVoyageTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PoliceDeRepliTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/OndeDuHerosTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/OrganismeDesConnaissancesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/TribusTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/VoletTests.cs" />

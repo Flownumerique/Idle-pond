@@ -107,7 +107,9 @@ namespace IdlePond.Jeu.Scene
             JoueurDeSons?.Toucher(Time.timeAsDouble);
             Heros?.Sursauter(Time.timeAsDouble);
             // L'eau réagit au toucher (ticket #21) : une onde autour de l'alevin.
-            if (Heros != null && Vue != null) RetoursVisuels?.Ajouter(new Gerbe(GenreDeGerbe.Onde, Heros.Centre, Time.timeAsDouble));
+            // #59 : elle dit ce qu'il a acquis — sa taille, sa dernière marque, son éveil.
+            if (Heros != null && Vue != null)
+                RetoursVisuels?.Ajouter(new Gerbe(GenreDeGerbe.Onde, Heros.Centre, Time.timeAsDouble, OndeDuHeros.De(Vue.Heros, MouvementReduitPermis())));
             if (VibrationsPermises()) Vibreur.Vibrer(Vibrations.TOUCHER_MS);
         }
 
