@@ -143,7 +143,7 @@ namespace IdlePond.Tests
             foreach (GenreDeGerbe genre in System.Enum.GetValues(typeof(GenreDeGerbe)))
             {
                 // L'écho en mouvement réduit ne s'écarte pas, par définition : son test est à part.
-                if (genre == GenreDeGerbe.EchoFixe) continue;
+                if (genre == GenreDeGerbe.EchoFixe || genre == GenreDeGerbe.RetourFixe || genre == GenreDeGerbe.ReliqueFixe) continue;
                 var gerbe = new Gerbe(genre, new Pixel(180, -100), 10.0);
                 Assert.That(Gerbes.Points(gerbe, 9.9), Is.Empty, "pas avant");
                 Assert.That(Gerbes.Points(gerbe, 10.0 + Gerbes.DureeDe(genre)), Is.Empty, "pas après");

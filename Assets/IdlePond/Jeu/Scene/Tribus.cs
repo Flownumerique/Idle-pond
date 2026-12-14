@@ -37,6 +37,12 @@ namespace IdlePond.Jeu.Scene
         /// Les tribus des lieux IV à VI (2026-12-01, provisoire) : un éclat à leur couleur, qui
         /// s'élargit autour d'elles sur leur moment (`Tribus.ECLATS`). `Source` : la tribu.
         Eclat,
+        /// #141 : la tribu part en expédition — sa troupe quitte la bande par la gauche, puis le
+        /// creux reste vide le temps du voyage. `Source` : la tribu.
+        Depart,
+        /// #141 : elle revient — toute la troupe rentre par la gauche, en ralentissant, et
+        /// reprend sa place. `Source` : la tribu.
+        Retour,
     }
 
     /// `Debut` : l'instant de la scène (en secondes) où la réaction commence.
@@ -126,6 +132,10 @@ namespace IdlePond.Jeu.Scene
         public const double DUREE_DU_BOND = 0.5;
         public const double DUREE_DE_L_ARC = 0.4;
         public const double DUREE_DE_L_ECLAT = 0.9;
+        public const double DUREE_DU_DEPART = 1.2;
+        public const double DUREE_DU_RETOUR = 1.6;
+        /// Au retour, chaque poisson de la troupe part un peu après le précédent : un banc, pas un bloc.
+        public const double ECART_DANS_LA_TROUPE = 0.05;
 
         /// Un fil au plus par tribu source et par seconde : « monter jusqu'au seuil » fait des
         /// dizaines de crans d'un coup, l'écran n'en montre qu'un.
@@ -142,6 +152,8 @@ namespace IdlePond.Jeu.Scene
             GenreDeReaction.Bond => DUREE_DU_BOND,
             GenreDeReaction.Arc => DUREE_DE_L_ARC,
             GenreDeReaction.Eclat => DUREE_DE_L_ECLAT,
+            GenreDeReaction.Depart => DUREE_DU_DEPART,
+            GenreDeReaction.Retour => DUREE_DU_RETOUR,
             _ => DUREE_DU_MIRAGE,
         };
 
@@ -312,6 +324,24 @@ namespace IdlePond.Jeu.Scene
             return -(int)Math.Round(distance * reste * reste);
         }
 
+        /// #141 : de combien un poisson qui part est déjà à gauche de sa place : rien au début,
+        /// toute la `distance` à la fin, en accélérant. Au pixel entier.
+        public static int DecalageDeDepart(double avancement, int distance)
+        {
+            if (avancement <= 0 || distance <= 0) return 0;
+            var a = Math.Min(1, avancement);
+            return -(int)Math.Round(distance * a * a);
+        }
+
+        /// #141 : l'avancement du retour pour le poisson de ce rang dans la troupe : chacun part
+        /// `ECART_DANS_LA_TROUPE` après le précédent et arrive à la fin.
+        public static double AvancementDansLaTroupe(double avancement, int rang)
+        {
+            var retard = Math.Max(0, rang) * ECART_DANS_LA_TROUPE;
+            if (retard >= 0.5) retard = 0.5;
+            return Math.Max(0, Math.Min(1, (avancement - retard) / (1 - retard)));
+        }
+
         /* ─── Les nids de l'épinoche ────────────────────────────────────────────────── */
 
         /// Un nid-forteresse d'herbes tressées : un monticule de 2 px de grain, posé sur le
@@ -374,6 +404,9 @@ namespace IdlePond.Jeu.Scene
 
         public IReadOnlyList<Reaction> EnCours => enCours;
 
+        /// #141 : en mouvement réduit, la tribu disparaît et reparaît sans traverser la bande.
+        public Func<bool> MouvementReduit { get; set; }
+
         /// `presentes` : les tribus convaincues dans cette vie (celles qu'on voit nager).
         public void Recevoir(IEnumerable<EvenementDeJeu> evenements, double instant, ICollection<string> presentes)
         {
@@ -397,6 +430,14 @@ namespace IdlePond.Jeu.Scene
                         break;
                     case GenreDEvenement.DescenteRouverte when presentes.Contains(Tribus.HACHETTE):
                         Remplacer(GenreDeReaction.Bond, Tribus.HACHETTE, instant);
+                        break;
+                    case GenreDEvenement.ExpeditionPartie when e.Sujet != null && !(MouvementReduit?.Invoke() ?? false):
+                        enCours.RemoveAll(r => (r.Genre == GenreDeReaction.Depart || r.Genre == GenreDeReaction.Retour) && r.Source == e.Sujet);
+                        enCours.Add(new Reaction(GenreDeReaction.Depart, e.Sujet, instant));
+                        break;
+                    case GenreDEvenement.ExpeditionRevenue when e.Sujet != null && !(MouvementReduit?.Invoke() ?? false):
+                        enCours.RemoveAll(r => (r.Genre == GenreDeReaction.Depart || r.Genre == GenreDeReaction.Retour) && r.Source == e.Sujet);
+                        enCours.Add(new Reaction(GenreDeReaction.Retour, e.Sujet, instant));
                         break;
                     case GenreDEvenement.EspeceConvaincue:
                         enCours.Add(new Reaction(GenreDeReaction.Entree, e.Sujet, instant));
@@ -442,6 +483,13 @@ namespace IdlePond.Jeu.Scene
         /// L'entrée en cours du représentant de cette tribu, ou null.
         public Reaction EntreeDe(string espece, double instant) =>
             enCours.FirstOrDefault(r => r.Genre == GenreDeReaction.Entree && r.Source == espece && !r.EstFinie(instant));
+
+        /// #141 : le départ ou le retour en cours de cette tribu, ou null.
+        public Reaction DepartDe(string espece, double instant) =>
+            enCours.FirstOrDefault(r => r.Genre == GenreDeReaction.Depart && r.Source == espece && !r.EstFinie(instant));
+
+        public Reaction RetourDe(string espece, double instant) =>
+            enCours.FirstOrDefault(r => r.Genre == GenreDeReaction.Retour && r.Source == espece && !r.EstFinie(instant));
 
         public Reaction VagueEnCours(double instant) =>
             enCours.FirstOrDefault(r => r.Genre == GenreDeReaction.VagueRouge && !r.EstFinie(instant));
