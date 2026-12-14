@@ -1,12 +1,12 @@
 # Monde continu, cavités et progression territoriale — arbitrage auteur du 14 décembre 2026
 
-**Statut :** direction de conception validée par l'auteur à partir de ses deux croquis et de ses réponses aux huit questions. Dévoilement B + C validé. Ce document consigne les décisions et propose une première tranche de réalisation ; il ne signifie pas que les mécaniques sont déjà intégrées.
+**Statut :** direction de conception validée par l'auteur à partir de ses deux croquis et de ses réponses aux huit questions. Dévoilement B + C validé ; interaction B (panneau contextuel) et absence de cadenas dans le décor validées lors du complément du 14 décembre. Ce document consigne les décisions et propose une première tranche de réalisation ; il ne signifie pas que les mécaniques sont déjà intégrées.
 
 À lire avec [PRESEANCE](PRESEANCE.md), [CODEX](CODEX.md), [BIBLE-DU-MONDE](BIBLE-DU-MONDE.md), [UI-UX-V2-EXPLORATION](UI-UX-V2-EXPLORATION.md) et le noyau. Les changements de règles, migrations et parties de référence doivent être explicitement consignés avant réalisation. Ne pas changer le canon, les valeurs économiques ou les identifiants au seul titre de la DA.
 
 ## 1. Vision validée
 
-Le monde est représenté en coupe 2D continue. Au départ, petite mare à la surface, alevin visible, rives et sol entourant l'eau. La progression fait apparaître des cavités de différentes tailles à gauche, à droite et sous la mare, avec des silhouettes et cadenas lorsqu'elles sont découvertes mais verrouillées. Les territoires profonds apparaissent à mesure de la progression ; les régions futures ne sont pas toutes révélées dès le départ. On doit pouvoir revenir vers les territoires accessibles et constater leur développement, sans succession de décors indépendants.
+Le monde est représenté en coupe 2D continue. Au départ, petite mare à la surface, alevin visible, rives et sol entourant l'eau. La progression fait apparaître des cavités de différentes tailles à gauche, à droite et sous la mare, avec des silhouettes et obstacles naturels lisibles lorsqu'elles sont découvertes mais inaccessibles. Les cadenas des croquis étaient uniquement explicatifs : aucune icône de cadenas dans la scène. Les territoires profonds apparaissent à mesure de la progression ; les régions futures ne sont pas toutes révélées dès le départ. On doit pouvoir revenir vers les territoires accessibles et constater leur développement, sans succession de décors indépendants.
 
 Le terrain combine de la matière réelle (terre, roche, obstacles transformables) et des zones inconnues (cavités préexistantes masquées). La géographie et les fonctions des cavités sont écrites à la conception : aucune génération procédurale, construction libre ou initiative autonome des peuples. Les peuples proposent des aménagements à partir de découvertes ; le joueur décide de leur réalisation et le lieu est fixé.
 
@@ -14,7 +14,7 @@ Le terrain combine de la matière réelle (terre, roche, obstacles transformable
 
 Trois déclencheurs coexistent selon la cavité : exploration, progression du héros/du jeu, expédition. Découvrir ne signifie pas automatiquement ouvrir. L'ouverture est une étape de jeu incrémental : coût en mana, expédition ou relique nécessaire selon la fiche. Ne pas transformer toutes les découvertes en récompenses gratuites. Le détail des combinaisons coût + prérequis, de la consommation éventuelle des reliques et des prix est à arbitrer par contenu ; aucune monnaie additionnelle.
 
-Le cadenas est contextuel au lieu. Un toucher ouvre une fiche légère montrant le nom si connu, le prix réel ou la condition réelle, la raison d'un blocage et le résultat attendu ; aucun achat involontaire au toucher de récolte ou lors du déplacement. Réutiliser la disponibilité et les aperçus du noyau (#56). L'ouverture n'a lieu qu'une fois et le débit, l'état et le changement de décor doivent correspondre.
+Interaction B validée : toucher la cavité ou son obstacle ouvre un panneau contextuel léger montrant le nom si connu, le prix réel ou la condition réelle, la raison du blocage et le résultat attendu. Une commande explicite dans ce panneau déclenche l'achat ou l'action autorisée ; aucun achat involontaire au toucher de récolte ou lors du déplacement. Pas de cadenas graphique ni de catalogue général obligatoire. Le caractère interactif et l'inaccessibilité doivent être lisibles dans le décor par des signes naturels (exemples à prototyper : racines, roche, sédiments, contrastes ou mouvement discret), sans dépendre uniquement de la couleur. Réutiliser la disponibilité et les aperçus du noyau (#56). L'ouverture n'a lieu qu'une fois et le débit, l'état et le changement de décor doivent correspondre.
 
 ## 3. États visuels — modèle proposé pour le prototype
 
@@ -22,11 +22,11 @@ Le cadenas est contextuel au lieu. Un toucher ouvre une fiche légère montrant 
 |---|---|---|
 | Inconnue | terrain opaque, pas de silhouette révélatrice | non |
 | Soupçonnée | signe discret, fissure ou indice naturel autorisé | non |
-| Découverte | silhouette de cavité lisible, cadenas et condition | non |
+| Découverte | silhouette de cavité lisible, passage naturellement obstrué ; condition dans le panneau | non |
 | Débloquée | connexion réellement ouverte, eau et relief continus | oui |
 | Développée | végétation, coraux, racines, faune, habitat ou aménagement selon état réel | oui |
 
-L'étape « soupçonnée » peut être omise si le déclencheur ne le justifie pas. Les états sont une proposition de représentation, pas cinq nouvelles monnaies ou cinq actions obligatoires. Pas de cadenas sur une zone qui n'est pas encore connue ; ne pas révéler une récompense narrative future. Le décor ne doit jamais annoncer un effet non acquis.
+L'étape « soupçonnée » peut être omise si le déclencheur ne le justifie pas. Les états sont une proposition de représentation, pas cinq nouvelles monnaies ou cinq actions obligatoires. Aucun cadenas dans le décor, quel que soit l'état ; ne pas révéler une récompense narrative future. Le décor ne doit jamais annoncer un effet non acquis.
 
 Trois catégories graphiques proposées : terrain permanent non modifiable, terrain inconnu à révéler, terrain transformable à l'achat ou à l'événement. Préférer des contours naturels irréguliers, continuité de la terre, de la roche et de l'eau, profondeur rendue par la lumière et le décor ; pas de grille de cases, de carte de niveaux ni de bordure visible entre scènes.
 
@@ -55,8 +55,8 @@ Les cavités existantes évoluent aussi sur place : croissance des coraux et rac
 1. Inventorier géométrie, décor, caméra, creusement, améliorations et états existants. Réutiliser les acquis de #30/#162 ; ne pas casser les parties actuelles.
 2. Produire une planche à partir des états réels et une maquette de coupe : mare initiale, cavité latérale verrouillée, ouverte, développée, premier accès inférieur connu, vue d'ensemble. Indiquer clairement les éléments illustratifs non canoniques.
 3. Définir la fiche de la première cavité canonique et du premier passage : ID, ancrage, géométrie, fonction, déclencheur de découverte, coût/condition, effet, état de sauvegarde, reset, conservation éventuelle, dépendances. S'appuyer sur #114/#116. Ne pas ajouter de localisation canonique sans arbitrage.
-4. Après validation de la planche et de la fiche, intégrer une tranche jouable avec les commandes de caméra, verrouillage réel et feedback d'ouverture. Séparer rendu et état autoritatif, pas de deuxième registre parallèle.
-5. Tester avant/après, mana insuffisant, prérequis, double toucher, réouverture, sauvegarde ancienne/reprise, absence, aller-retour, renaissance avec/sans conservation, performances sur téléphone et PC. Si aucun mécanisme de conservation de cette cavité n'est déjà validé, le scénario correspondant reste au stade de conception.
+4. Après validation de la planche et de la fiche, intégrer une tranche jouable avec les commandes de caméra, inaccessibilité réelle, panneau contextuel et feedback d'ouverture naturel. Séparer rendu et état autoritatif, pas de deuxième registre parallèle.
+5. Tester avant/après, lisibilité sans cadenas, panneau contextuel, mana insuffisant, prérequis, double toucher, réouverture, sauvegarde ancienne/reprise, absence, aller-retour, renaissance avec/sans conservation, performances sur téléphone et PC. Si aucun mécanisme de conservation de cette cavité n'est déjà validé, le scénario correspondant reste au stade de conception.
 6. Étendre ensuite aux autres lieux canoniques, pas de refonte globale en une seule livraison.
 
 ## 8. Coordination
