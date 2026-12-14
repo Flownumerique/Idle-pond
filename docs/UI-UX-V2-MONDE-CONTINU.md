@@ -69,7 +69,11 @@ Les cavités existantes évoluent aussi sur place : croissance des coraux et rac
 5. Tester avant/après, lisibilité sans cadenas, signaux naturels, panneau contextuel informatif, achat depuis l'UI de base sans sélection obligatoire dans la scène, achat unique et ouverture par étapes, choix entre plusieurs cibles indépendantes, dépendances respectées et absence d'impasse, sauvegarde/reprise à un palier intermédiaire, mana insuffisant, prérequis, double toucher, réouverture, sauvegarde ancienne/reprise, absence, aller-retour, renaissance avec/sans conservation, performances sur téléphone et PC. Si aucun mécanisme de conservation de cette cavité n'est déjà validé, le scénario correspondant reste au stade de conception.
 6. Étendre ensuite aux autres lieux canoniques, pas de refonte globale en une seule livraison.
 
-## 8. Coordination
+## 8. Revue de l'interface et des concepts visuels
+
+Voir [les trois concepts de progression et leur argumentaire](da/travail/2026-12-14-interface-monde-continu/README.md) : naissance, première extension, royaume développé. L'auteur apprécie la direction et demande sa consignation ; les placements, coûts, proportions et style de rendu sont des hypothèses de maquette. L'organisation des achats doit encore être étudiée, en préservant #32/#55/#71. Pas de changement d'économie, de canon ou de code.
+
+## 9. Coordination
 
 - #29 caméra et vue d'ensemble, #30 extension naturelle et peuplement, #162 La Noue : réutiliser et compléter.
 - #73 refuge, #76 relais, #165 améliorations de renaissance : préciser persistance et exceptions.
