@@ -70,7 +70,7 @@ Missions scénarisées candidates (retour achevé = découverte garantie si mod�
 | Les pierres qui gardent | Chabots | voyages ouverts, peuple rallié, Gour ouvert | observation d'une pierre/trace, Carnet |
 | Le chemin de l'eau | Lamproies | peuple rallié, Gour ouvert | indice sur la remontée des courants, Carnet |
 | Reflets dans la vasque | Ombres | peuple rallié, Gour ouvert | observation des mirages, Carnet |
-| L'abri des départs | Épinoches (candidat) | voyages ouverts, refuge réalisé, Gour et site accessibles, tribu ralliée | proposition #75, état découvert, aucune construction automatique |
+| L'abri des départs | Lamproies (décidé Q15) | premier retour réussi d'une expédition éligible Lamproies → Gour après prérequis narratifs et refuge réalisé | proposition #75 déterministe, aucune construction automatique |
 
 Durées des missions pilotes à arbitrer (2h de référence comme point de départ), expliciter coût d'opportunité et récompense avant départ. Aucune destination secrète, nouvelle magie ou passage gratuit. Ne pas imposer des missions de collection au récit. Retour unique, widget #43, carnet #102. L'abri ne doit pas être requis pour lancer le voyage qui le découvre.
 
@@ -100,3 +100,6 @@ Ne pas modifier refuge #74. Revisites utiles pour nouvelles améliorations, coll
 - [ ] Expéditions : compatibilité réelle, départ unique, retour crédité une fois, sauvegarde/absence/annulation, distinction relique connue/détenue ; test d'abri découvert avant achat et réouverture après renaissance sans ouverture gratuite ni déplacement de réveil.
 - [ ] Tests EditMode/PlayMode et vraie partie WebGL #53 ; consigner mesures dans documents directifs après décision. Aucun test de jeu effectué dans cette étude.
 Suivi : #116, #162, #30, #89, #75, #84, #102, #91, #63, #104/#110. 
+
+## Précision de consolidation du 2026-12-14
+La [décision Q15 du 9 décembre](../QUESTIONS-AUTEUR-2026-12-09.md) prime : les Lamproies, pas les Épinoches, proposent l'abri au premier retour réussi éligible Lamproies → Gour. Les Épinoches peuvent participer à une scène facultative ultérieure si réellement présentes, sans condition ni nouveau déclencheur. L'abri ne conserve aucun creux et n'est pas requis pour lancer sa propre expédition.
