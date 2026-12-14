@@ -667,6 +667,17 @@ rangs 3 et 5 de Creusement (« Galeries connues » ↔ « La file »).
 
 Sauvegarde v2 → v3 : une partie qui savait la file sans les galeries garde son rang 3, qui devient les galeries ; la
 file revient au rang 5 par l'usage.
+## Finding 24 — « Améliorer l'eau » en part du débit : même rythme, échelle plus haute (2026-12-14)
+
+Changement #165 Q2 (brouillon) : la globale multiplie le débit de base de chaque tribu par `1 + 0,05 × rang` au lieu
+d'y ajouter `0,05 × rang` mana/s. Partie de référence (`parties.json`, quinze vies, graine 7, politique par défaut) :
+
+- **Durées et profondeurs identiques** à la seconde près, vie par vie (331 440 s actives ; fond à la vie 13).
+- **L'échelle monte** : Souffle gagné ×1,3 en vie 4, ×1 400 en vie 12, ×16 000 en vie 15 ; `densites[0]` ×2,9·10⁵.
+  La politique par défaut achète la globale sans borne (234 rangs à la fin) : ×12,7 au lieu de +11,7 mana/s, qui ne
+  valaient plus rien en profondeur.
+- C'est l'emballement du pic que la mesure des territoires signale (Finding 21, Q1) : sans effet sur le rythme. Une
+  borne de rangs serait un arbitrage distinct.
 
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#
@@ -694,6 +705,7 @@ régénération n'a lieu que pour un changement voulu, noté ici.
 | 2026-12-01 | Les lieux IV à VI — la Fosse, la Faille, la Saumure — livrés jouables (spec `2026-12-01-lieux-iv-a-vi-design.md`) : tout le monde est livré | Identifiants `assise-4/5/6` → `fosse`, `faille`, `saumure` et les onze `espece-*` nommés ; `paliersLivres` 30 → 62 ; registre des succès 71 → 118 (44 seuils en queue des seuils, trois fonds en queue du registre). `parties.json` : le joueur scripté a `limiteDeContenu` 62 ; sur quinze cycles, les remises des nouveaux seuils montent pics et Souffle (`densites[0]` 3,52e178 → 9,11e178, Souffle final 5,5e135 → 1,1e136), et les cycles 10 et 11 durent une minute de plus (331 320 → 331 440 s actives). `hors-ligne.json` identique. Régénéré hors de l'éditeur, écriture des flottants de Mono reproduite, comme pour l'Aven |
 | 2026-11-28 | Les expéditions s'ouvrent à douze paliers de profondeur (`PROFONDEUR_DES_EXPEDITIONS`, spec `2026-11-28-vitrine-des-reliques-design.md`) au lieu de la percée vers le Gour | **Aucune référence de parité ne bouge** : la politique par défaut du simulateur ne part pas en expédition, `parties.json`, `hors-ligne.json` et les autres ressortent identiques (suite EditMode verte sans régénération). Seule la mesure explicite du Finding 13 bouge : reliques d'expédition +1 à deux rythmes, pic et Souffle de quelques centièmes de log10 |
 | 2026-12-14 | « Galeries connues » au rang 3 de Creusement, « La file » au rang 5 (#164, Finding 23) ; sauvegarde v3 | `parties.json` seul : `simulation.permanent.noeudsTechnique` suit le nouvel ordre du registre (galeries, percement, file). Aucun nombre ne bouge. Mis à jour à la main (deux lignes échangées), suite EditMode verte |
+| 2026-12-14 | « Améliorer l'eau » multiplie le débit de base par `1 + 0,05 × rang` au lieu d'ajouter `0,05 × rang` (#165 Q2, Finding 24) | `parties.json` seul, régénéré sous Unity : durées et paliers identiques, Souffle, pics et densités plus hauts (Souffle final 1,1e136 → 5,3e140) ; `hors-ligne.json` et `donnees.json` identiques |
 
 ---
 

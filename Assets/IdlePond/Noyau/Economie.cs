@@ -76,10 +76,11 @@ namespace IdlePond.Noyau
             etat.Permanent.AmeliorationsDeRenaissance.TryGetValue(id, out var rang) ? rang : 0;
 
         /// <summary>
-        /// Le débit de base d'une espèce, augmenté de l'amélioration GLOBALE : additif,
-        /// « sur le débit de base de toutes les espèces, présentes et futures ». Il
-        /// domine quand les débits sont minuscules et s'efface une fois les
-        /// multiplicateurs décollés — aucun ratio à régler.
+        /// Le débit de base d'une espèce, augmenté de l'amélioration GLOBALE : une PART de ce
+        /// débit, `1 + k × rang`, pour toutes les espèces, présentes et futures (#165 Q2,
+        /// 2026-12-14). Jusque-là elle AJOUTAIT `k × rang` mana/s : +25 % au vairon, presque
+        /// rien au-delà du Gour (Finding 19). Une part vaut autant partout ; elle ne touche ni
+        /// le toucher ni le débit ambiant.
         ///
         /// Le coût d'un niveau ne le lit PAS : il lit `DebitBaseDeLEspece`. Améliorer ne
         /// renchérit rien.
@@ -88,7 +89,7 @@ namespace IdlePond.Noyau
         {
             var rang = RangDAmelioration(etat, AmeliorationsDeRenaissance.GLOBALE_ID);
             if (rang == 0) return DebitBaseDeLEspece(espece);
-            return DebitBaseDeLEspece(espece).Add(Constantes.AMELIORATION_GLOBALE_PAR_RANG * rang);
+            return DebitBaseDeLEspece(espece).Mul(1 + Constantes.AMELIORATION_GLOBALE_PAR_RANG * rang);
         }
 
         /// L'amélioration CIBLÉE de l'espèce : `(1 + c) ^ rang`, empilable, 1 à rang 0.
