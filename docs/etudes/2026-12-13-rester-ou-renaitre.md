@@ -4,6 +4,13 @@ Date : 2026-12-13. Statut : **mesure au simulateur, à arbitrer**. Suite des mes
 (#165, Finding 19) et des territoires (#116, Finding 21). Aucune constante, aucun registre, aucune
 sauvegarde ni aucune référence n'a bougé.
 
+Répond en partie au protocole A de l'étude de l'auteur
+[`2026-12-13-equilibrage-02-renaissances.md`](2026-12-13-equilibrage-02-renaissances.md) §7
+(fractions 0 / 0,50 / 0,75 / 0,90 / 0,95 / 0,99, objectif fixe « fond », profils continu et
+relâché) ; la mesure analytique de son §3 (×36,7 à 75 %) est confirmée en simulation (×36,8). Restent
+de ce protocole : profil mixte 2–4 visites par jour, sessions courtes avec touchers, critère d'arrêt
+d'une boucle sans progrès, distribution de profondeur par vie et temps de reconquête.
+
 Outil : `Assets/IdlePond/Tests/MesureResterOuRenaitreTests.cs` (`Explicit`, ~15 min) ; tableaux
 dans `Logs/mesures/rester-ou-renaitre.md` (non versionné).
 
