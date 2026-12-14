@@ -1,6 +1,6 @@
 # IdlePond — annexe : l'état des tickets
 
-**Tenue au** : 2026-12-09 ; étiquettes réalignées sur GitHub le 2026-12-14 (#31, #59, #63, #115, #162 à #165 ; les arbitrages attendus restent « à concevoir », seul état prévu par la méthode). Ordre de travail : [`etudes/2026-12-14-roadmap-proposee.md`](etudes/2026-12-14-roadmap-proposee.md). Annexe opérationnelle de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre
+**Tenue au** : 2026-12-14 ; 78 tickets ouverts, états et priorités relus sur GitHub. Les anciennes notes de travail restent historiques ; un état GitHub n'est pas une preuve de recette. Voir [consolidation des études](etudes/2026-12-14-consolidation-des-decisions.md). Ordre de travail : [`etudes/2026-12-14-roadmap-proposee.md`](etudes/2026-12-14-roadmap-proposee.md). Annexe opérationnelle de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre
 et les principes. Ce tableau reprend les étiquettes GitHub `état : …` et `priorité : …` posées le
 2026-12-09 et le commentaire « État au 2026-12-09 » de chaque ticket (travail restant, PR, tests).
 Quand une étiquette change sur GitHub, ce tableau suit ; en cas d'écart, **GitHub fait foi**.
@@ -9,11 +9,11 @@ Les états sont définis dans `ROADMAP.md`, « La méthode ». Décisions : [`QU
 
 | État | Tickets |
 |---|---|
-| à concevoir | 32 |
-| prêt à développer | 1 |
-| en développement | 17 |
-| en attente d'art | 4 |
-| en attente de recette | 20 |
+| à concevoir | 37 |
+| prêt à développer | 2 |
+| en développement | 11 |
+| en attente d'art | 5 |
+| en attente de recette | 23 |
 
 Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52, #59, #131, #134,
 #135, #136, #137), puis #56, #66, #132, #133, #138 ; le soir, décisions de l'auteur appliquées (#130, #131 à #134, #138). Le code d'interface de ce lot n'a pas été compilé dans Unity.
@@ -36,7 +36,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | # | Ticket | Priorité | État | Reste |
 |---|---|---|---|---|
 | #21 | Guider les premiers gestes par la mare et la pente | P1 | en attente de recette | Code livré (préambule, onde du premier toucher, guidage). Reste : mesurer sur partie neuve le temps jusqu'à la première descente, actif et peu sollicité (hypothèse : 3 min), puis essai avec des joueurs neufs (Q7). |
-| #104 | Cartographier et équilibrer le rythme des découvertes par assise | P1 | à concevoir | Carte de rythme pilotée sur une assise, avec simulateur et relevés. |
+| #104 | Cartographier et équilibrer le rythme des découvertes par assise | P1 | à concevoir | Carte des 62 creux écrite et direction acceptée ; reste recette Noue→Gour, arbitrage et relevés réels. |
 | #110 | Mesurer la qualité des sessions et la fatigue des renaissances sur de vraies parties | P1 | à concevoir | Protocole de la vraie partie (Q7) : partie principale naturelle sur téléphone, sans accélération ; sauvegardes de test avancées en parallèle ; deux ou trois joueurs extérieurs à terme. |
 | #115 | Évaluer la pertinence des investissements et l'arbitrage rester ou renaître | P1 | à concevoir | Mesuré, arbitrage attendu. Seuil de renaissance mesuré (Finding 22, `etudes/2026-12-13-rester-ou-renaitre.md`) : au-delà de 75 % de l'acquis, rester n'avance plus le fond ; partir dès bloqué n'y arrive jamais. Reste : comparaison des investissements par phase, choix de l'auteur (§5) ; aucune constante ne bouge sans arbitrage. |
 
@@ -45,10 +45,10 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | # | Ticket | Priorité | État | Reste |
 |---|---|---|---|---|
 | #55 | UI/UX V2 — formaliser le design system, le HUD et les repères de navigation | P0 | en développement | Composants communs (catalogue dans un atelier), HUD, révélation Mare / Explorer / Carnet à tester sur partie neuve, au seuil et sur sauvegarde avancée. |
-| #56 | UI/UX V2 — standardiser les achats, l'attente et les causes de blocage | P0 | en développement | 2026-12-10 (soir) : l'attente de Dédier suit `Pierre.PeutDedier` (contenance du moment), sans estimation trompeuse. 2026-12-10 : la pierre dit aussi l'attente avant de pouvoir dédier. Temps estimé et causes de blocage sur toutes les cartes d'achat ; vérifier abordable / inabordable dans la mare et les panneaux. |
+| #56 | UI/UX V2 — standardiser les achats, l'attente et les causes de blocage | P0 | en attente de recette | 2026-12-10 (soir) : l'attente de Dédier suit `Pierre.PeutDedier` (contenance du moment), sans estimation trompeuse. 2026-12-10 : la pierre dit aussi l'attente avant de pouvoir dédier. Temps estimé et causes de blocage sur toutes les cartes d'achat ; vérifier abordable / inabordable dans la mare et les panneaux. |
 | #20 | Faire reconnaître l’alevin du joueur dans la mare et sa fiche | P1 | en attente de recette | Portrait et marques livrés. Reste : taille du portrait sur petit mobile, et l'essai « montrer son alevin sans explication » avec un joueur neuf. |
 | #22 | Faire ressentir l’ouverture de la première brasse | P1 | en attente de recette | Séquence livrée, mouvement réduit compris. Reste : validation sur build. |
-| #28 | Permettre de remonter et de revisiter chaque étage découvert | P1 | en développement | Pan horizontal dans les habitats élargis (#30 livré), accès depuis la fiche d'espèce et la carte ; à jouer sur build. |
+| #28 | Permettre de remonter et de revisiter chaque étage découvert | P1 | en attente de recette | Pan horizontal dans les habitats élargis (#30 livré), accès depuis la fiche d'espèce et la carte ; à jouer sur build. |
 | #29 | Dézoomer pour voir la mare entière et retrouver ses espèces | P1 | en développement | Trois cadrages dans la Noue élargie, largeurs acquises visibles ; à jouer sur build. |
 | #31 | Afficher le niveau et le mana par seconde de chaque espèce, avec une action Améliorer | P1 | en attente de recette | Ligne d'espèce (niveau, production, « Améliorer ») et fiche complète de la tribu ; le contenu canonique de la fiche vient des fiches de tribus (Q30). |
 | #34 | Recadrer la mare sur le poisson et l’étage actif en format portrait | P1 | en développement | Vue du lieu majoritaire (~50 % de l'écran) avec la Noue élargie ; 390 × 844, petit téléphone, tablette, rotations. |
@@ -57,7 +57,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #44 | Mettre en scène la renaissance et l’éclosion de l’alevin | P1 | en attente d'art | Code livré (préparer / dépenser séparés, bilan immédiat). Reste l'animation de l'éclosion (œuf, larve, alevin) : voir le ticket d'art lié. |
 | #59 | UI/UX V2 — harmoniser le game feel visuel et sonore | P1 | prêt à développer | Sons d'interface (#136) répartis ; matrice `docs/UI-UX-V2-GAME-FEEL.md`. Reste : retours propres à chaque peuple (art #61), vibration du héros qui grandit (à valider), recette. |
 | #66 | UI/UX V2 — repenser l’accueil, le menu et l’organisation des réglages | P1 | en développement | 2026-12-10 (soir) : pictogrammes validés dans leur principe ; coffre et accessibilité redessinés pour la lisibilité. 2026-12-10 : pictogrammes des six catégories posés (à recetter). Accueil avec la vraie mare ; pictogrammes des six catégories (Q25) ; focus clavier visible ; import / export par fichier en P2 (Q24, ticket lié). |
-| #124 | Restaurer le contexte de jeu à la reprise sans interrompre la mare | P1 | à concevoir | Restaurer le contexte de jeu à la reprise ; toute nouvelle persistance exige un arbitrage. |
+| #124 | Restaurer le contexte de jeu à la reprise sans interrompre la mare | P1 | en attente de recette | Restaurer le contexte de jeu à la reprise ; toute nouvelle persistance exige un arbitrage. |
 | #135 | Disposition PC dédiée en trois colonnes, navigation clavier et focus visible | P1 | en attente de recette | Clavier complet (Tab, Entrée, Espace), focus visible, volet épinglé par défaut au PC. À vérifier dans Unity. |
 | #39 | Réorganiser la Bibliothèque en encyclopédie et journal du récit | P2 | en développement | Illustrations des chapitres et thème papier (art) ; accès aux vies depuis le Carnet. |
 | #45 | Conserver un historique consultable des vies précédentes | P2 | en attente de recette | « Tes vies » livré, sans nouvelle donnée de sauvegarde (Q13 : on garde « non relevé »). Reste : recette. |
@@ -65,7 +65,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #57 | UI/UX V2 — approfondir les achats groupés et l'observatoire économique optionnel | P2 | en attente de recette | ×10 et Max livrés ; recette. |
 | #136 | Sons d'interface très discrets | P2 | en attente de recette | Six sons provisoires, limiteur de rafale, catalogue à jour. À écouter dans Unity. |
 | #137 | Import et export de la partie par fichier | P2 | en attente de recette | Export et import par fichier (navigateur et PC), même examen et copie de secours que le code. À vérifier dans Unity et WebGL. |
-| #138 | Notifications locales facultatives | P2 | en développement | 2026-12-10 (soir) : direction validée ; réconciliation pure (annuler / reprogrammer après renaissance, import, expédition) ; aucun crédit par un rappel. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : planificateur pur (expédition rentrée, mare pleine estimée) ; programmation native et réglage attendent #139. |
+| #138 | Notifications locales facultatives | P2 | à concevoir | 2026-12-10 (soir) : direction validée ; réconciliation pure (annuler / reprogrammer après renaissance, import, expédition) ; aucun crédit par un rappel. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : planificateur pur (expédition rentrée, mare pleine estimée) ; programmation native et réglage attendent #139. |
 
 ## Phase 3 — Le premier refuge
 
@@ -75,10 +75,10 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #73 | Faire du premier refuge permanent le passage de la mare au royaume | P1 | en développement | Première tranche du code livrée. Reste : #74 et #77 joués et vécus dans une partie (règle d'engagement étendue au royaume, Q3). |
 | #74 | Aménager le refuge sous les racines et y vivre la première renaissance permanente | P1 | en développement | 2026-12-10 (nuit) : l'arche est dessinée en deux états, puis **reprise à la demande de l'auteur** pour se lire d'un coup d'œil sur téléphone (affaissée : ouverture basse, éboulis, racines cassées, tressage inachevé ; tenue : arche haute, racines tressées épaisses, ouverture dégagée, lueurs, natte, mousse — `NoueElargie.Arche`, `docs/da/travail/2026-12-10-arche/`), à valider à l'œil ; égarés intégrés (#133). L'éclair de Sève de la réalisation court le long de l'arche (`Gerbes`, genre `Refuge`). 2026-12-11 : toucher l'arche (affaissée ou tenue) dans la scène ouvre Explorer sur la fiche du refuge, au lieu de récolter (`NoueElargie.SurLArche`, `Cadrage.PixelAuPoint`, `SceneDeLaMare.SurLArche`) ; la cavité cachée ne se touche pas. Reste : la première éclosion au refuge (avec #44), la recette. |
 | #75 | Aménager l’abri des départs et rendre les expéditions visibles dans la mare | P1 | à concevoir | Décidé (Q15, Q16) : premier retour réussi d'une expédition des Lamproies vers le Gour ; abri permanent, pas un point de réveil. Construction après le refuge vécu (Q3). |
-| #77 | Mettre en scène le premier retour à La Noue après la fondation du refuge | P1 | en développement | Reste : la mise en scène du premier retour, vue sur build, portrait et mouvement réduit. |
+| #77 | Mettre en scène le premier retour à La Noue après la fondation du refuge | P1 | en attente de recette | Reste : la mise en scène du premier retour, vue sur build, portrait et mouvement réduit. |
 | #114 | Formaliser le catalogue commun des événements, découvertes et prérequis du royaume | P1 | à concevoir | Peut avancer dès maintenant, en document, sans moteur générique d'événements (Q4). |
-| #116 | Structurer la production de contenu en fiches complètes par territoire | P1 | à concevoir | Six fiches de territoire écrites (direction acceptée pour cinq). 2026-12-12 : lot A (quatre conversions production seule) **mesuré** sur les six lieux (`docs/etudes/2026-12-12-mesure-territoires.md`, Finding 21) : rythme inchangé, effet composé sur le pic et le Souffle, achats hors de portée à la première visite. Reste : arbitrage de l'auteur (§4). |
-| #133 | Les égarés du refuge : habitants d'ambiance, fiches et comportements | P1 | en développement | 2026-12-10 : concepts **validés** ; prototypes graphiques et animation dans `docs/da/travail/2026-12-10-egares/` ; 2026-12-10 (nuit) : intégrés au refuge (`HabitantsDuRefuge`, Lobé → Feuille → réalisation → Bossu), mouvement réduit respecté ; reste la validation des dessins et la recette dans Unity. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : trois fiches proposées (docs/etudes/2026-12-10-egares-d-ambiance.md), à arbitrer. |
+| #116 | Structurer la production de contenu en fiches complètes par territoire | P1 | à concevoir | Six fiches de territoire écrites (direction acceptée pour les six). 2026-12-12 : lot A (quatre conversions production seule) **mesuré** sur les six lieux (`docs/etudes/2026-12-12-mesure-territoires.md`, Finding 21) : rythme inchangé, effet composé sur le pic et le Souffle, achats hors de portée à la première visite. Reste : arbitrage de l'auteur (§4). |
+| #133 | Les égarés du refuge : habitants d'ambiance, fiches et comportements | P1 | à concevoir | 2026-12-10 : concepts **validés** ; prototypes graphiques et animation dans `docs/da/travail/2026-12-10-egares/` ; 2026-12-10 (nuit) : intégrés au refuge (`HabitantsDuRefuge`, Lobé → Feuille → réalisation → Bossu), mouvement réduit respecté ; reste la validation des dessins et la recette dans Unity. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : trois fiches proposées (docs/etudes/2026-12-10-egares-d-ambiance.md), à arbitrer. |
 | #76 | Stabiliser avec du Souffle un relais à la frontière des eaux salées | P2 | à concevoir | Décidé (Q17-Q19) : la Saumure ; prix en Souffle par scénarios, stable ; déclencheur déterministe sans attente de 12 à 24 h. Construction après le refuge vécu. |
 | #78 | Aménager l’alcôve de mémoire des Carapaces et y déposer l’écaille du refuge | P2 | à concevoir | Décidé (Q20, Q21) : refuge fondé + Carapaces rencontrées à l'acte VIII ; l'écaille ouvre un chapitre illustré. Construction après le refuge vécu. |
 
@@ -101,8 +101,8 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #61 | DA — préparer et valider les dix sources Aseprite pour le bestiaire fantasy | P1 | en développement | Grenouille dorée : vérifier dans le rendu réel (animations, contraste) avant import ; droits documentés avant toute publication commerciale (Q33). |
 | #102 | Donner aux reliques une identité narrative et visuelle | P1 | à concevoir | — |
 | #131 | Fiches de validation des tribus III à VI, lieu par lieu (l'Aven d'abord) | P1 | en attente de recette | 2026-12-10 (nuit) : les quinze tribus **redessinées** d'après les fiches (`docs/da/travail/2026-12-10-tribus/`, avant/après), cadre et six premières tribus inchangés ; textes longs de l'Aven visibles au Carnet au seuil de 25 ; reste la validation à l'œil. 2026-12-10 : **validé** par l'auteur (noms, représentants, silhouettes, comportements, empreintes) ; textes longs de l'Aven écrits par l'auteur ; textes longs des lots 2 à 4 proposés, à valider ; dessins à reprendre. Fiches rédigées : Aven (lot 1) et Fosse, Faille, Saumure (lots 2 à 4), dans `docs/etudes/2026-12-10-fiches-tribus-*.md`. Validation de l'auteur attendue. |
-| #132 | Reprendre les textes du récit, actes I à III d'abord | P1 | en attente de recette | 2026-12-10 : **tranché** et appliqué (A partout, La pente C, Rentrer corrigé) ; actes IV à IX passés au « tu » ; à relire en jeu. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : actes I–III passés au « tu » dans le jeu ; variantes dans docs/etudes/2026-12-10-textes-actes-I-III.md, à arbitrer. |
-| #134 | Les quatre éveils du héros : runes, voile, étincelles et anneau, aura | P1 | en attente de recette | 2026-12-10 : runes en glyphes, rubans recadrés, aura autour du corps (`heros.py`) ; planche des combinaisons ; à vérifier dans Unity (mare, portrait). Planche de comparaison `docs/da/travail/2026-12-10-eveils/` : runes (I) trop discrètes, voile du stade 2 à vérifier. |
+| #132 | Reprendre les textes du récit, actes I à III d'abord | P1 | à concevoir | 2026-12-10 : **tranché** et appliqué (A partout, La pente C, Rentrer corrigé) ; actes IV à IX passés au « tu » ; à relire en jeu. Créé le 2026-12-09 à partir des décisions de l'auteur. 2026-12-10 : actes I–III passés au « tu » dans le jeu ; variantes dans docs/etudes/2026-12-10-textes-actes-I-III.md, à arbitrer. |
+| #134 | Les quatre éveils du héros : runes, voile, étincelles et anneau, aura | P1 | en attente d'art | 2026-12-10 : runes en glyphes, rubans recadrés, aura autour du corps (`heros.py`) ; planche des combinaisons ; à vérifier dans Unity (mare, portrait). Planche de comparaison `docs/da/travail/2026-12-10-eveils/` : runes (I) trop discrètes, voile du stade 2 à vérifier. |
 | #140 | Art : l'animation de l'éclosion (œuf, larve, alevin) | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #141 | Art : l'animation discrète du retour d'expédition | P1 | en attente d'art | Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #89 | Différencier l'identité visuelle, sonore et exploratoire des territoires | P2 | à concevoir | Le Gour après la Noue (Q34). |
@@ -117,7 +117,7 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #86 | Concevoir des mystères environnementaux à révélation progressive | P1 | à concevoir | 2026-12-12 : proposition (`docs/etudes/2026-12-12-mysteres-environnementaux.md`) : six mystères calés sur les actes, prototype « les runes de l'eau » (Noue), indices de la profondeur suivante (prototype Noue → Gour), état d'observation partagé avec #88. À arbitrer. |
 | #87 | Étudier la transmission des connaissances entre les vies du héros | P1 | à concevoir | — |
 | #98 | Proposer des intentions facultatives pour chaque vie de l'alevin | P1 | à concevoir | — |
-| #99 | Rendre visibles dans le royaume les automatismes déjà acquis | P1 | à concevoir | — |
+| #99 | Rendre visibles dans le royaume les automatismes déjà acquis | P1 | en attente de recette | — |
 | #100 | Concevoir les stades successifs des aménagements du royaume | P1 | à concevoir | — |
 | #108 | Mettre en scène la vie collective et la reconnaissance du héros par les peuples | P1 | à concevoir | — |
 | #122 | Concevoir l'observation contextuelle et les manifestations magiques interactives | P1 | à concevoir | — |
@@ -128,5 +128,5 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #92 | Étendre la mémoire visible du royaume par des monuments liés au parcours | P2 | à concevoir | — |
 | #101 | Enrichir les succès par des exploits facultatifs liés au parcours | P2 | à concevoir | — |
 | #103 | Valoriser les changements réellement survenus pendant l'absence | P2 | à concevoir | — |
-| #105 | Définir l'accomplissement facultatif du royaume après le générique | P2 | à concevoir | Décidé (Q26) : continuation libre, objectifs facultatifs ; la fin reste une vraie fin. |
+| #105 | Définir l'accomplissement facultatif du royaume après le générique | P2 | à concevoir | Décidé (Q26) : continuation libre, objectifs facultatifs ; la fin reste une vraie fin. Étude 06 écrite et direction acceptée ; durée des offrandes, critères de complétion accessibles et recette à valider. |
 | #123 | Concevoir des variantes cosmétiques limitées aux aménagements facultatifs | P2 | à concevoir | — |
