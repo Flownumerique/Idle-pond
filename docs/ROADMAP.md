@@ -16,6 +16,8 @@ archivée : [`archive/ROADMAP-2026-12-02.md`](archive/ROADMAP-2026-12-02.md).
 > [`etudes/2026-12-14-roadmap-proposee.md`](etudes/2026-12-14-roadmap-proposee.md)**, validé par
 > l'auteur : A preuve (recette, runner) · B vraie partie · C un lot d'arbitrages économiques puis de
 > code · D refuge vécu, puis le Gour. Les phases ci-dessous restent la carte des tickets.
+> La [consolidation des 25 sujets](etudes/2026-12-14-consolidation-des-decisions.md) indexe les études,
+> distingue décisions et arbitrages, et précise les critères de passage sans modifier cet ordre.
 
 ## Le cap
 
@@ -34,7 +36,7 @@ Les études et les prototypes avancent en parallèle. On **n'empile pas** de nou
 
 | | État |
 |---|---|
-| Contenu | Six lieux jouables (la Noue, le Gour, l'Aven, la Fosse, la Faille, la Saumure), 62 paliers, 21 tribus, 118 succès, 21 chapitres, la fin (offrandes, générique, la mare continue). Tribus III à VI, textes, seuils du récit : **provisoires**. |
+| Contenu | Six lieux jouables (la Noue, le Gour, l'Aven, la Fosse, la Faille, la Saumure), 62 paliers, 21 tribus, 118 succès, 23 chapitres, la fin (offrandes, générique, la mare continue). Tribus III à VI, textes, seuils du récit : **provisoires**. |
 | Interface | Écran téléphone en portrait (mare au centre, dock, volet à trois hauteurs), paysage, trois cadrages, carte des profondeurs, Carnet, œuf, réglages en six catégories. Vague UI/UX V2 des 8 et 9 décembre (PR #54 à #129). |
 | Royaume | Première tranche du refuge sous les racines (PR #128) et Noue élargie (PR #129) : dans le code, pas encore vécues en partie. |
 | Vérifié | Cinq niveaux distincts (décision du 2026-12-10, `docs/CI.md`) : **1. tests purs** .NET 8 : **479 réussis** (2026-12-10) ; **2. compilation Unity** : réussie (build WebGL du 2026-12-11) ; **3. tests dans Unity** : en local le 2026-12-11, EditMode 1075/1084 et PlayMode 102/104 réussis, 0 échec (PR #142) ; **4. recette WebGL** : gabarit réussi (15 scénarios), build à jouer ; **5. appareils réels** : à faire. Des tests purs réussis ne valident pas une fonctionnalité Unity. |
