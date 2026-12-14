@@ -65,13 +65,13 @@ namespace IdlePond.Tests
             Assert.That(Economie.MultiplicateurDAmelioration(etat, Vairon), Is.EqualTo(1));
         }
 
-        [Test, Description("la globale ajoute k × rang au débit de base de toute espèce")]
-        public void La_globale_ajoute_k_rang_au_debit_de_base_de_toute_espece()
+        [Test, Description("la globale multiplie le débit de base de toute espèce par 1 + k × rang (#165 Q2)")]
+        public void La_globale_multiplie_le_debit_de_base_de_toute_espece()
         {
             var etat = Amelioree(EtatDeTravail.Creer(), new Dictionary<string, int> { [AmeliorationsDeRenaissance.GLOBALE_ID] = 3 });
             foreach (var espece in Especes.Toutes.Take(3))
             {
-                var attendu = Economie.DebitBaseDeLEspece(espece).Add(Constantes.AMELIORATION_GLOBALE_PAR_RANG * 3);
+                var attendu = Economie.DebitBaseDeLEspece(espece).Mul(1 + Constantes.AMELIORATION_GLOBALE_PAR_RANG * 3);
                 Assert.That(Economie.DebitAmeliore(etat, espece).Eq(attendu), Is.True);
             }
         }
@@ -95,10 +95,7 @@ namespace IdlePond.Tests
                 [AmeliorationsDeRenaissance.CibleeDe(Vairon.Id).Id] = 1,
             });
             var rapport = Economie.ProductionDeLEspece(etat, Vairon).Div(Economie.ProductionDeLEspece(nue, Vairon)).ToNumber();
-            var attendu =
-                (Economie.DebitBaseDeLEspece(Vairon).ToNumber() + Constantes.AMELIORATION_GLOBALE_PAR_RANG) /
-                Economie.DebitBaseDeLEspece(Vairon).ToNumber() *
-                (1 + Constantes.AMELIORATION_CIBLEE_PAR_RANG);
+            var attendu = (1 + Constantes.AMELIORATION_GLOBALE_PAR_RANG) * (1 + Constantes.AMELIORATION_CIBLEE_PAR_RANG);
             Assert.That(rapport, Is.EqualTo(attendu).Within(0.5e-9));
         }
 

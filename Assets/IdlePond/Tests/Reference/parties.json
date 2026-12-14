@@ -3304,7 +3304,7 @@
       "graine": 777
      },
      "cycle": {
-      "manaCourant": "5.29062227580269e5",
+      "manaCourant": "4.54371851921879e5",
       "paliersOuverts": 1,
       "especes": {
        "vairon": {
@@ -3312,7 +3312,7 @@
         "niveau": 1
        }
       },
-      "productionPicParSeconde": "8.81761379300449e2",
+      "productionPicParSeconde": "7.57277419869798e2",
       "dureeSecondes": 600.0,
       "acquisDeSejour": 7.0500390487315343,
       "niveauDuHeros": 1
@@ -3549,12 +3549,12 @@
       "intervallesEntreSucces": []
      },
      "derives": {
-      "production": "8.81761379300449e2",
+      "production": "7.57277419869798e2",
       "contenance": "2.4477633721494421e16",
-      "partDeContenance": 2.1614108357038052E-11,
+      "partDeContenance": 1.8562735969158805E-11,
       "eauTroublee": false,
       "estBloque": false,
-      "gainDeSoufflePrevu": "2.9e1"
+      "gainDeSoufflePrevu": "2.7e1"
      }
     },
     {
@@ -3637,7 +3637,7 @@
        7.8000000000000007,
        7.9300000000000006
       ],
-      "souffle": "1.39e2",
+      "souffle": "1.37e2",
       "contenanceMana": "1.0065105326428305e17",
       "couches": [
        "noue",
@@ -3784,7 +3784,7 @@
       "especesAyantAtteintCent": [
        "vairon"
       ],
-      "manaAmbiant": "9.99335029758317e11",
+      "manaAmbiant": "9.99334506925688e11",
       "heuresHorsLigneCreditees": 0.0,
       "ameliorations": {
        "amelioration-globale": 1,
@@ -3804,8 +3804,8 @@
         "index": 1,
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
-        "productionPicParSeconde": "8.81761379300449e2",
-        "souffleGagne": "2.9e1"
+        "productionPicParSeconde": "7.57277419869798e2",
+        "souffleGagne": "2.7e1"
        }
       ],
       "secondesDepuisDernierSucces": 7800.0,
@@ -3827,7 +3827,7 @@
       "graine": 777
      },
      "cycle": {
-      "manaCourant": "9.02514105872226e5",
+      "manaCourant": "6.7844297889705e5",
       "paliersOuverts": 1,
       "especes": {
        "vairon": {
@@ -3835,7 +3835,7 @@
         "niveau": 1
        }
       },
-      "productionPicParSeconde": "1.50418117645371e3",
+      "productionPicParSeconde": "1.13072929816175e3",
       "dureeSecondes": 600.0,
       "acquisDeSejour": 7.0500390487315343,
       "niveauDuHeros": 1
@@ -3905,7 +3905,7 @@
        7.8000000000000007,
        7.9300000000000006
       ],
-      "souffle": "1.19e2",
+      "souffle": "1.17e2",
       "contenanceMana": "1.0065105326428305e17",
       "couches": [
        "noue",
@@ -4056,7 +4056,7 @@
       "especesAyantAtteintCent": [
        "vairon"
       ],
-      "manaAmbiant": "9.99335029758317e11",
+      "manaAmbiant": "9.99334506925688e11",
       "heuresHorsLigneCreditees": 0.0,
       "ameliorations": {
        "amelioration-globale": 2,
@@ -4076,20 +4076,20 @@
         "index": 1,
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
-        "productionPicParSeconde": "8.81761379300449e2",
-        "souffleGagne": "2.9e1"
+        "productionPicParSeconde": "7.57277419869798e2",
+        "souffleGagne": "2.7e1"
        }
       ],
       "secondesDepuisDernierSucces": 8400.0,
       "intervallesEntreSucces": []
      },
      "derives": {
-      "production": "1.50418117645371e3",
+      "production": "1.13072929816175e3",
       "contenance": "8.10244909073436e17",
-      "partDeContenance": 1.1138781567962028E-12,
+      "partDeContenance": 8.3733075184994436E-13,
       "eauTroublee": false,
       "estBloque": false,
-      "gainDeSoufflePrevu": "3.8e1"
+      "gainDeSoufflePrevu": "3.3e1"
      }
     },
     {
@@ -4172,7 +4172,7 @@
        7.8000000000000007,
        7.9300000000000006
       ],
-      "souffle": "1.57e2",
+      "souffle": "1.5e2",
       "contenanceMana": "3.3316947392938459e18",
       "couches": [
        "noue",
@@ -4323,7 +4323,7 @@
       "especesAyantAtteintCent": [
        "vairon"
       ],
-      "manaAmbiant": "9.99341346362858e11",
+      "manaAmbiant": "9.9933925503234e11",
       "heuresHorsLigneCreditees": 0.0,
       "ameliorations": {
        "amelioration-globale": 2,
@@ -4343,15 +4343,15 @@
         "index": 1,
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
-        "productionPicParSeconde": "8.81761379300449e2",
-        "souffleGagne": "2.9e1"
+        "productionPicParSeconde": "7.57277419869798e2",
+        "souffleGagne": "2.7e1"
        },
        {
         "index": 2,
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
-        "productionPicParSeconde": "1.50418117645371e3",
-        "souffleGagne": "3.8e1"
+        "productionPicParSeconde": "1.13072929816175e3",
+        "souffleGagne": "3.3e1"
        }
       ],
       "secondesDepuisDernierSucces": 12000.0,
@@ -4373,7 +4373,7 @@
       "graine": 777
      },
      "cycle": {
-      "manaCourant": "1.5327141504899e6",
+      "manaCourant": "1.02855411479576e6",
       "paliersOuverts": 1,
       "especes": {
        "vairon": {
@@ -4381,7 +4381,7 @@
         "niveau": 1
        }
       },
-      "productionPicParSeconde": "2.55451458414983e3",
+      "productionPicParSeconde": "1.71424785799293e3",
       "dureeSecondes": 600.0,
       "acquisDeSejour": 7.0500390487315343,
       "niveauDuHeros": 1
@@ -4451,7 +4451,7 @@
        7.8000000000000007,
        7.9300000000000006
       ],
-      "souffle": "7.7e1",
+      "souffle": "7e1",
       "contenanceMana": "3.3316947392938459e18",
       "couches": [
        "noue",
@@ -4607,7 +4607,7 @@
       "especesAyantAtteintCent": [
        "vairon"
       ],
-      "manaAmbiant": "9.99341346362858e11",
+      "manaAmbiant": "9.9933925503234e11",
       "heuresHorsLigneCreditees": 0.0,
       "ameliorations": {
        "amelioration-globale": 3,
@@ -4627,27 +4627,27 @@
         "index": 1,
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
-        "productionPicParSeconde": "8.81761379300449e2",
-        "souffleGagne": "2.9e1"
+        "productionPicParSeconde": "7.57277419869798e2",
+        "souffleGagne": "2.7e1"
        },
        {
         "index": 2,
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
-        "productionPicParSeconde": "1.50418117645371e3",
-        "souffleGagne": "3.8e1"
+        "productionPicParSeconde": "1.13072929816175e3",
+        "souffleGagne": "3.3e1"
        }
       ],
       "secondesDepuisDernierSucces": 12600.0,
       "intervallesEntreSucces": []
      },
      "derives": {
-      "production": "2.55451458414983e3",
+      "production": "1.71424785799293e3",
       "contenance": "2.682027274976889e19",
-      "partDeContenance": 5.714759744578315E-14,
+      "partDeContenance": 3.8349875275023928E-14,
       "eauTroublee": false,
       "estBloque": false,
-      "gainDeSoufflePrevu": "5e1"
+      "gainDeSoufflePrevu": "4.1e1"
      }
     }
    ]
@@ -4671,71 +4671,71 @@
    },
    "permanent": {
     "densites": [
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178,
-     9.1114861449968861E+178
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184,
+     2.6287464953220552E+184
     ],
-    "souffle": "1.11902470403258e136",
-    "contenanceMana": "2.657592997144226e28",
+    "souffle": "5.2893315362475e140",
+    "contenanceMana": "2.6576248054495579e28",
     "couches": [
      "noue",
      "gour",
@@ -4747,7 +4747,7 @@
     "profondeurMaxAtteinte": 62,
     "compteursTechnique": {
      "creusement": 1.1290880909465286E+25,
-     "amelioration": 8.2943460184089218E+30,
+     "amelioration": 8.2943460623592623E+30,
      "recrutement": 207.0,
      "entretien": 0.0,
      "construction": 0.0,
@@ -5273,31 +5273,31 @@
      "chimere",
      "coelacanthe"
     ],
-    "manaAmbiant": "5.27791452918121e279",
+    "manaAmbiant": "1.32651880384258e288",
     "heuresHorsLigneCreditees": 0.0,
     "ameliorations": {
-     "amelioration-globale": 227,
-     "amelioration-vairon": 227,
-     "amelioration-loche": 227,
-     "amelioration-epinoche": 227,
-     "amelioration-chabot": 227,
-     "amelioration-lamproie": 226,
-     "amelioration-ombre": 226,
-     "amelioration-neonelle": 226,
-     "amelioration-archer": 226,
-     "amelioration-hachette": 226,
-     "amelioration-torpillon": 226,
-     "amelioration-givrin": 226,
-     "amelioration-aveugle": 226,
-     "amelioration-silure": 226,
-     "amelioration-esturgeon": 226,
-     "amelioration-cyprin": 226,
-     "amelioration-salamandre": 226,
-     "amelioration-dormeur": 226,
-     "amelioration-bichir": 226,
-     "amelioration-myxine": 226,
-     "amelioration-chimere": 226,
-     "amelioration-coelacanthe": 226
+     "amelioration-globale": 234,
+     "amelioration-vairon": 234,
+     "amelioration-loche": 234,
+     "amelioration-epinoche": 234,
+     "amelioration-chabot": 233,
+     "amelioration-lamproie": 233,
+     "amelioration-ombre": 233,
+     "amelioration-neonelle": 233,
+     "amelioration-archer": 233,
+     "amelioration-hachette": 233,
+     "amelioration-torpillon": 233,
+     "amelioration-givrin": 233,
+     "amelioration-aveugle": 233,
+     "amelioration-silure": 233,
+     "amelioration-esturgeon": 233,
+     "amelioration-cyprin": 233,
+     "amelioration-salamandre": 233,
+     "amelioration-dormeur": 233,
+     "amelioration-bichir": 233,
+     "amelioration-myxine": 233,
+     "amelioration-chimere": 233,
+     "amelioration-coelacanthe": 233
     }
    },
    "telemetrie": {
@@ -5313,108 +5313,108 @@
       "index": 1,
       "dureeEcouleeSecondes": 12540.0,
       "paliersOuverts": 15,
-      "productionPicParSeconde": "8.29344036254704e11",
-      "souffleGagne": "9.10683e5"
+      "productionPicParSeconde": "8.28391000536377e11",
+      "souffleGagne": "9.10159e5"
      },
      {
       "index": 2,
       "dureeEcouleeSecondes": 13620.0,
       "paliersOuverts": 19,
-      "productionPicParSeconde": "7.36557750754283e20",
-      "souffleGagne": "2.7139597468e10"
+      "productionPicParSeconde": "8.66558619000888e20",
+      "souffleGagne": "2.9437367732e10"
      },
      {
       "index": 3,
       "dureeEcouleeSecondes": 14940.0,
       "paliersOuverts": 24,
-      "productionPicParSeconde": "7.77920342426973e31",
-      "souffleGagne": "8.81997926543466e15"
+      "productionPicParSeconde": "1.40842287384334e32",
+      "souffleGagne": "1.1867699329875778e16"
      },
      {
       "index": 4,
       "dureeEcouleeSecondes": 16260.0,
       "paliersOuverts": 28,
-      "productionPicParSeconde": "6.80082239979588e44",
-      "souffleGagne": "2.6078386452761757e22"
+      "productionPicParSeconde": "2.4519703464313e45",
+      "souffleGagne": "4.95173741875647e22"
      },
      {
       "index": 5,
       "dureeEcouleeSecondes": 17880.0,
       "paliersOuverts": 33,
-      "productionPicParSeconde": "4.89232333162139e59",
-      "souffleGagne": "6.9945145161200362e29"
+      "productionPicParSeconde": "4.01369852876595e60",
+      "souffleGagne": "2.0034217051749112e30"
      },
      {
       "index": 6,
       "dureeEcouleeSecondes": 19740.0,
       "paliersOuverts": 38,
-      "productionPicParSeconde": "4.29825530920146e76",
-      "souffleGagne": "2.0732234103447365e38"
+      "productionPicParSeconde": "1.34176819639641e78",
+      "souffleGagne": "1.1583471830139744e39"
      },
      {
       "index": 7,
       "dureeEcouleeSecondes": 21480.0,
       "paliersOuverts": 42,
-      "productionPicParSeconde": "1.901371453155039e95",
-      "souffleGagne": "4.360471824418819e47"
+      "productionPicParSeconde": "2.37247956281189e97",
+      "souffleGagne": "4.8708105719806944e48"
      },
      {
       "index": 8,
       "dureeEcouleeSecondes": 23520.0,
       "paliersOuverts": 47,
-      "productionPicParSeconde": "1.2529491049668739e116",
-      "souffleGagne": "1.1193520915989186e58"
+      "productionPicParSeconde": "6.095146917514e118",
+      "souffleGagne": "2.46883513372481e59"
      },
      {
       "index": 9,
       "dureeEcouleeSecondes": 25620.0,
       "paliersOuverts": 51,
-      "productionPicParSeconde": "3.87333706383664e138",
-      "souffleGagne": "1.9680795369691337e69"
+      "productionPicParSeconde": "1.0826974986452751e142",
+      "souffleGagne": "1.0405275097974465e71"
      },
      {
       "index": 10,
       "dureeEcouleeSecondes": 27900.0,
       "paliersOuverts": 56,
-      "productionPicParSeconde": "1.6737384011590111e163",
-      "souffleGagne": "4.0911348073108158e81"
+      "productionPicParSeconde": "3.48394865952733e167",
+      "souffleGagne": "5.9024983350504465e83"
      },
      {
       "index": 11,
       "dureeEcouleeSecondes": 30540.0,
       "paliersOuverts": 60,
-      "productionPicParSeconde": "4.75554520075219e189",
-      "souffleGagne": "6.8960461140802929e94"
+      "productionPicParSeconde": "8.01631428230849e194",
+      "souffleGagne": "2.8313096408391103e97"
      },
      {
       "index": 12,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "3.45426713208532e217",
-      "souffleGagne": "5.8773013637938627e108"
+      "productionPicParSeconde": "5.32959966704344e223",
+      "souffleGagne": "7.3004107192975383e111"
      },
      {
       "index": 13,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "1.03611364423391e246",
-      "souffleGagne": "1.0178966766002875e123"
+      "productionPicParSeconde": "1.8513162389921121e253",
+      "souffleGagne": "4.3026924582081305e126"
      },
      {
       "index": 14,
       "dureeEcouleeSecondes": 32040.0,
       "paliersOuverts": 62,
-      "productionPicParSeconde": "1.81452893676188e275",
-      "souffleGagne": "4.2597287903831145e137"
+      "productionPicParSeconde": "4.56046643732495e283",
+      "souffleGagne": "6.7531225646547766e141"
      }
     ],
     "secondesDepuisDernierSucces": 331440.0,
     "intervallesEntreSucces": []
    },
    "derives": {
-    "production": "3.3415136090972148e237",
-    "contenance": "5.3151859942884521e28",
-    "partDeContenance": 6.7730461433869993E-28,
+    "production": "6.3702413135698865e244",
+    "contenance": "5.3152496108991159e28",
+    "partDeContenance": 6.7729650788517371E-28,
     "eauTroublee": false,
     "estBloque": false,
     "gainDeSoufflePrevu": "0e0"

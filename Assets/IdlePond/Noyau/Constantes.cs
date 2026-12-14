@@ -276,9 +276,9 @@ namespace IdlePond.Noyau
         public const double AMELIORATION_CIBLEE_PAR_RANG = 0.5;
 
         /// <summary>
-        /// [P] graine — la globale ajoute `k × rang` au débit de base de CHAQUE espèce,
-        /// en mana/s par niveau. Le vairon capte 0,2 : à 0,05 le premier rang lui
-        /// donne +25 %, et il ne donne plus rien de visible à la dixième espèce.
+        /// [P] graine — la globale multiplie le débit de base de CHAQUE espèce par
+        /// `1 + k × rang` : +5 % par rang, partout (#165 Q2, 2026-12-14). Avant, elle ajoutait
+        /// `k × rang` mana/s : +25 % au vairon, plus rien de visible à la dixième espèce.
         /// </summary>
         public const double AMELIORATION_GLOBALE_PAR_RANG = 0.05;
 
