@@ -483,10 +483,10 @@ namespace IdlePond.Noyau.Donnees
         /// Les bonus de l'onglet « Débloquer » (spec du 2026-10-10), par identifiant de registre.
         static readonly IReadOnlyDictionary<string, TexteDeBonus> TEXTES_DE_BONUS = new Dictionary<string, TexteDeBonus>
         {
-            ["noue-vase"] = new("Vase meuble", "creuser la Noue coûte {0} % de moins, par rang"),
+            ["noue-vase"] = new("Vase meuble", "la vase s'ameublit : ce qui vit dans la Noue te donne {0} % de plus, par rang"),
             ["noue-herbier"] = new("Herbier", "ce qui vit dans la Noue te donne {0} % de plus, par rang"),
-            ["noue-racines"] = new("Racines", "convaincre dans la Noue coûte {0} % de moins, par rang"),
-            ["noue-eau-calme"] = new("Eau calme", "améliorer dans la Noue coûte {0} % de moins, par rang"),
+            ["noue-racines"] = new("Racines", "les racines abritent : ce qui vit dans la Noue te donne {0} % de plus, par rang"),
+            ["noue-eau-calme"] = new("Eau calme", "l'eau se pose : ce qui vit dans la Noue te donne {0} % de plus, par rang"),
             ["gour-roche-tendre"] = new("Roche tendre", "creuser le Gour coûte {0} % de moins, par rang"),
             ["gour-courant"] = new("Courant porteur", "ce qui vit dans le Gour te donne {0} % de plus, par rang"),
             ["gour-abris"] = new("Abris", "convaincre dans le Gour coûte {0} % de moins, par rang"),
