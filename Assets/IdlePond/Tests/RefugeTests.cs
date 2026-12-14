@@ -343,8 +343,8 @@ namespace IdlePond.Tests
 
             var joue = Reducteur.ConsignerUneScene(Renaissance.Renaitre(Realise()), MisesEnScene.PREMIER_RETOUR_A_LA_NOUE);
             var save = Persistance.Serialiser(joue);
-            Assert.That(save.VersionSave, Is.EqualTo(2));
-            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(2));
+            Assert.That(save.VersionSave, Is.EqualTo(3));
+            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(3));
             var relue = Persistance.Deserialiser(save, Depart());
             Assert.That(relue.Permanent.Amenagements, Is.EqualTo(joue.Permanent.Amenagements));
             Assert.That(relue.Permanent.ScenesJouees, Is.EqualTo(joue.Permanent.ScenesJouees));

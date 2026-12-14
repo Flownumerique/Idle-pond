@@ -45,10 +45,10 @@ namespace IdlePond.Tests
             Assert.That(Constantes.COUTS_DE_NOEUD, Is.EqualTo(reference["COUTS_DE_NOEUD"].ToObject<int[]>()));
         }
 
-        [Test, Description("la sauvegarde Unity est en version 2 depuis les améliorations de renaissance")]
-        public void La_sauvegarde_Unity_est_en_version_2()
+        [Test, Description("la sauvegarde Unity est en version 3 depuis l'échange de la file et des galeries (#164)")]
+        public void La_sauvegarde_Unity_est_en_version_3()
         {
-            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(2));
+            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(3));
         }
 
         [Test, Description("chaque lieu livré a sa durée d'expédition et sa chance de relique")]
