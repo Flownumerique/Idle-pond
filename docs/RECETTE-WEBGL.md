@@ -184,6 +184,20 @@ indiquée est un code de `Logs/recette/`.
 | 70 | #164 | pause des automatismes | rien ne se fait seul, demandes en attente, reprise sans rattrapage, gardée au rechargement | reveil-au-refuge | R |
 | 71 | #164 | ancienne sauvegarde | import d'un code de `75b8d3c` sans erreur ; la file gardée avec les galeries | — | E |
 
+### 3.10 Lot visuel du 14 décembre (arbitrages de l'auteur sur les prototypes, build à publier)
+
+| # | Ticket | Scénario | Résultat attendu | Partie | App. |
+|---|---|---|---|---|---|
+| 72 | #141 | tribu en voyage | absente de la mare, son creux vide ; fiche d'espèce « en expédition » ; elle ne réagit à rien | expedition-en-route | E |
+| 73 | #141 | départ | la troupe quitte sa bande par la gauche (~1 s) ; mouvement réduit : elle disparaît | — | R |
+| 74 | #141 | retour | la troupe rentre en ralentissant, étincelles d'or pâle ; breloque et éclat en croix seulement avec une relique ; une seule fois ; mouvement réduit immobile | expedition-en-route | R |
+| 75 | #164 | organisme des Connaissances | en tête de Héros ▸ Ce que tu sais, liste dessous ; cadrage rapproché au début ; Construction en bourgeon gris | aven-echos | E |
+| 76 | #164 | toucher une ramification | sa prochaine pousse en pointillé ; retoucher la cache ; rien sur une branche finie ni sur Construction | aven-echos | R |
+| 77 | #164 | apprendre une connaissance | elle pousse une fois (à l'ouverture de la fiche si apprise ailleurs) ; rien au rechargement ; mouvement réduit sans sortie | aven-echos | E |
+| 78 | #140 | sortie de l'œuf | 4,4 s : tremblement, fêlure en trois temps, calotte, larve, silhouette de lumière brève, alevin ; un toucher la passe ; mouvement réduit : quatre images | vie1-prete-a-renaitre | R |
+| 79 | #140 | au refuge | l'œuf sous l'arche, la caméra l'y suit, puis l'alevin nage à sa place (automatismes en pause, sinon les galeries l'emmènent plus bas) | refuge-realise | R |
+| 80 | — | flèche « → » | les aperçus « avant → après » (Grandir, L'œuf, Monter ×10) sans carré | vie1-gour | E |
+
 Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.
 
