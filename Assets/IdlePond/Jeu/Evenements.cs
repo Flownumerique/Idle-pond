@@ -40,6 +40,11 @@ namespace IdlePond.Jeu
         OffrandeFaite,
         /// Un aménagement vient d'être réalisé (2026-12-09). `Sujet` : son identifiant.
         AmenagementRealise,
+        /// Une tribu part en expédition (#141). `Sujet` : son identifiant.
+        ExpeditionPartie,
+        /// Une tribu revient d'expédition (#141). `Sujet` : son identifiant ; `Valeur` : 1 si elle
+        /// rapporte une relique, 0 sinon.
+        ExpeditionRevenue,
     }
 
     /// <summary>
@@ -91,6 +96,17 @@ namespace IdlePond.Jeu
                 foreach (var amenagement in Amenagements.Tous)
                     if (Refuges.EstRealise(apres, amenagement.Id) && !Refuges.EstRealise(avant, amenagement.Id))
                         Noter(GenreDEvenement.AmenagementRealise, amenagement.Id);
+
+            // #141 : le départ et le retour d'une tribu, pour que la mare montre son absence.
+            var voyageAvant = avant.Cycle.Expedition;
+            var voyageApres = apres.Cycle.Expedition;
+            if (voyageAvant?.Espece != voyageApres?.Espece)
+            {
+                if (voyageAvant != null)
+                    Noter(GenreDEvenement.ExpeditionRevenue, voyageAvant.Espece,
+                        apres.Cycle.Reliques.Count > avant.Cycle.Reliques.Count ? 1 : 0);
+                if (voyageApres != null) Noter(GenreDEvenement.ExpeditionPartie, voyageApres.Espece);
+            }
 
             for (var palier = avant.Cycle.PaliersOuverts; palier < apres.Cycle.PaliersOuverts; palier += 1)
                 Noter(GenreDEvenement.CreuxOuvert, null, palier);

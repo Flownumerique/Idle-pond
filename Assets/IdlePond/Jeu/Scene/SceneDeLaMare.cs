@@ -70,6 +70,7 @@ namespace IdlePond.Jeu.Scene
             Tribus = new ComportementsDesTribus(transform, catalogue);
             FauneDAmbiance = new FauneDAmbiance(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
             RetoursVisuels = new RetoursVisuels(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
+            Reactions.MouvementReduit = MouvementReduitPermis;
             FileDuCortege = new FileDuCortege(transform, catalogue);
             Passages = new PassagesEntreLieux(transform, catalogue);
             EauVivante = new EauVivante(transform, catalogue)
@@ -232,7 +233,8 @@ namespace IdlePond.Jeu.Scene
             Nageurs.Dessiner(v);
             Heros.Dessiner(v);
             presentes.Clear();
-            foreach (var p in v.Paliers) if (p.Espece != null) presentes.Add(p.Espece.Id);
+            // #141 : une tribu en expédition n'est pas là : elle ne réagit à rien.
+            foreach (var p in v.Paliers) if (p.Espece != null && !p.EnVoyage) presentes.Add(p.Espece.Id);
             Tribus.DessinerLesNids(v, EtatDesTribus);
             FauneDAmbiance.Dessiner(v);
             Passages.Dessiner(v);
