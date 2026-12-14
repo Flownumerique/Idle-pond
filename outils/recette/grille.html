@@ -58,7 +58,7 @@ summary{cursor:pointer;min-height:44px;padding-top:8px}
 <body>
 <header><div class="wrap">
   <h1>Recette WebGL</h1>
-  <p>Build <b id="sha">75b8d3c</b> en ligne sur <a href="https://webgl-coral.vercel.app">webgl-coral.vercel.app</a>. Réglages ▸ À propos doit afficher le même SHA.</p>
+  <p>Build <b id="sha">b29ca6f</b> en ligne sur <a href="https://webgl-coral.vercel.app">webgl-coral.vercel.app</a>. Réglages ▸ À propos doit afficher le même SHA.</p>
   <p class="sub" id="store">Connexion à la base…</p>
   <div class="seg" id="devs" role="group" aria-label="Appareil"></div>
   <div class="bar" id="bar"></div>
@@ -153,7 +153,17 @@ const S=[
 [59,"Refuge proposé","arche affaissée ; toucher l'arche ouvre la fiche du refuge ; Lobé présent","R","#73 #74 #133","refuge-propose"],
 [60,"Bâtir le refuge depuis la partie « proposé » si le mana suffit","éclair de Sève le long de l'arche ; arche tenue lisible d'un coup d'œil ; Feuille puis Bossu","R","#74 #133","refuge-propose"],
 [61,"Réveil au refuge","premier retour à la Noue mis en scène ; échos des achats automatiques, poussière douce, « Ton chemin se refait seul »","E","#77 #99","reveil-au-refuge"],
-[62,"Récit des actes I à III au « tu »","relire au Carnet ; accords et formules justes","E","#132","vie1-gour"]]]];
+[62,"Récit des actes I à III au « tu »","relire au Carnet ; accords et formules justes","E","#132","vie1-gour"]]],
+["3.9 Lot économique du 14 décembre",[
+[63,"La Noue : Vase meuble, Herbier, Racines, Eau calme","quatre achats de production (plus aucune remise) ; premier rang à 5, 15, 30 et 50 mana, ×3 ensuite ; l'effet se dit « Tes tribus captent : avant » après » ; la Noue s'élargit aux seuils 3 / 8 / 13","R","#162","vie1-deux-tribus"],
+[64,"Premier achat du Gour à l'arrivée","le premier rang de chaque achat du Gour est payable dès qu'il s'ouvre","E","#116","vie1-gour"],
+[65,"Techniques allégées (Héros)","Pelle et Geste sur 5 rangs, Approche sur 3 et seulement à partir de dix creux, plus de Patience","E","#163","vie1-gour"],
+[66,"Souffle : Apprendre à porter et Améliorer l'eau","le rang suivant d'Apprendre à porter coûte ×100 ; l'aperçu d'Améliorer l'eau monte le débit de toutes les tribus","E","#165","expedition-en-route"],
+[67,"L'œuf, acquis au-delà de 90 %","« Rester n'élargit presque plus ta mare. » ; aucun chiffre, aucun délai ; Rester et Rentrer inchangés","E","#115","vie1-prete-a-renaitre"],
+[68,"Galeries connues dès la vie 2","après une renaissance, les creux déjà ouverts se rouvrent seuls ; les creux neufs restent à la main","E","#164","reveil-au-refuge"],
+[69,"Tribus et bonus qui reviennent seuls","seules les tribus déjà accueillies reviennent seules ; Le chemin connu ne rachète que des bonus déjà achetés","E","#164","reveil-au-refuge"],
+[70,"Pause : Héros ▸ Ce que tu sais ▸ Tout faire à la main","rien ne se fait seul, les creux demandés attendent, tout reste faisable à la main ; « Laisser faire ce que tu sais » reprend sans rattrapage ; gardé après rechargement","R","#164","reveil-au-refuge"],
+[71,"Ancienne sauvegarde, importée","un code de l'ancien build s'importe sans erreur ; une partie qui savait La file la garde, avec Galeries connues en plus","E","#164"]]]];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -195,7 +205,7 @@ document.addEventListener("change",e=>{if(e.target.matches("[data-note]")){save(
 
 function report(){const d=DEVS.find(x=>x[0]===dev)[1],c=stats();const L=[];
 L.push(`Recette WebGL — ${new Date().toLocaleDateString("fr-FR")}`,`Commit / build : ${$("#sha").textContent}   URL : https://webgl-coral.vercel.app`,`Appareil / navigateur : ${d}`,`Parties utilisées : codes de recette (graine 7) et partie neuve, profil dédié`,"",
-"Suites automatisées (2026-12-14, 75b8d3c)","- EditMode : 1115 réussis, 16 ignorés, 1 inconcluant (Assume), 0 échec   PlayMode : 114 réussis, 3 ignorés, 0 échec","- Gabarit node : non exécuté (Playwright absent)","",
+"Suites automatisées (2026-12-14, b29ca6f)","- EditMode : 1127 réussis, 17 ignorés, 1 inconcluant (Assume), 0 échec   PlayMode : 114 réussis, 3 ignorés, 0 échec","- Gabarit node : réussi en CI (GitHub), non exécuté en local (Playwright absent)","",
 `Matrice : ${c.ok} OK, ${c.ko} KO, ${c.nt} non testé, ${c.todo} non joué`);
 for(const [h,rows] of S){L.push("",h);for(const r of rows){const v=res[key(r[0])]||{};const s={ok:"OK",ko:"KO",nt:"non testé"}[v.s]||"non joué";L.push(` ${r[0]}: ${s}${v.note?" — "+v.note:""}  (${r[4]})`)}}
 const kos=ALL.filter(r=>(res[key(r[0])]||{}).s==="ko");L.push("","Anomalies : "+(kos.length?kos.map(r=>`n° ${r[0]} ${r[1]}`).join(" ; "):"aucune"),"Décision : "+(kos.length?"pas prêt":"à décider"));return L.join("\n")}
