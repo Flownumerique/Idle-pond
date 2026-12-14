@@ -615,6 +615,15 @@ namespace IdlePond.Noyau
         public const double ACQUIS_MAX = 47.6;
 
         /// <summary>
+        /// [P] graine — la part de `A∞` au-delà de laquelle l'œuf dit que rester n'élargit
+        /// presque plus la mare (#115, 2026-12-14). Rendement décroissant : de 90 à 95 %, ~44 min
+        /// de séjour pour +5 % de contenance fixée (étude équilibrage 02, §3) ; au-delà de 75 %,
+        /// rester n'avance plus le fond (Finding 22). Un constat, jamais un compte à rebours ni
+        /// une renaissance conseillée.
+        /// </summary>
+        public const double PART_DE_SEJOUR_PRESQUE_PLEIN = 0.9;
+
+        /// <summary>
         /// `τ₀` — temps caractéristique du séjour AU DÉPART, en heures.
         ///
         /// [P] graine — réglé pour un `t₉₀` ≈ 2 h sur un cycle de 3 h.

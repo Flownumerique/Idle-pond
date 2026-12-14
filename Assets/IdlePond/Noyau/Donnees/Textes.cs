@@ -1525,6 +1525,8 @@ namespace IdlePond.Noyau.Donnees
             public const string POURCENT = "+{0} %";
             /// Revue Renaissance : la capacité d'avant et celle que la renaissance fixe.
             public const string CAPACITE_AVANT_APRES = "Capacité de mana : {0} → {1}";
+            /// #115 : un constat, sans délai ni conseil de partir.
+            public const string SEJOUR_PRESQUE_PLEIN = "Rester n'élargit presque plus ta mare.";
             public const string TU_EMPORTES = "Tu emportes";
             public const string TU_LAISSES = "Tu laisses";
             public const string EMPORTE_SOUFFLE = "le Souffle, et tes améliorations";
