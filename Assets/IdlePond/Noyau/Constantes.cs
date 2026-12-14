@@ -832,7 +832,8 @@ namespace IdlePond.Noyau
 
         /// La sauvegarde Unity est repartie à 1 (spec 2026-09-27) : les saves du navigateur ne
         /// sont pas reprises. 2 depuis le 2026-10-08 : les insufflations deviennent les
-        /// améliorations de renaissance (`Persistance.MIGRATIONS[1]`).
-        public const int VERSION_SAVE = 2;
+        /// améliorations de renaissance (`Persistance.MIGRATIONS[1]`). 3 depuis le 2026-12-14 :
+        /// « Galeries connues » et « La file » échangent leurs rangs (`Persistance.MIGRATIONS[2]`).
+        public const int VERSION_SAVE = 3;
     }
 }

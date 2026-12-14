@@ -223,8 +223,8 @@ namespace IdlePond.Tests
         {
             var save = Persistance.Serialiser(Reducteur.EtatInitial(1));
             Assert.That(save.VersionSave, Is.EqualTo(Constantes.VERSION_SAVE));
-            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(2));
-            Assert.That(Persistance.MIGRATIONS.Keys, Is.EquivalentTo(new[] { 1 }));
+            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(3));
+            Assert.That(Persistance.MIGRATIONS.Keys, Is.EquivalentTo(new[] { 1, 2 }));
             Assert.That(() => { Persistance.Migrer(save); }, Throws.Nothing);
         }
 
@@ -255,6 +255,23 @@ namespace IdlePond.Tests
 
             Assert.That(retour.Permanent.AmeliorationsDeRenaissance, Is.EquivalentTo(riche.Permanent.AmeliorationsDeRenaissance));
             Assert.That(retour.VersionSave, Is.EqualTo(Constantes.VERSION_SAVE));
+        }
+
+        [Test, Description("#164 : une save v2 qui savait la file sans les galeries garde son rang 3, qui est désormais les galeries")]
+        public void Une_save_v2_qui_savait_la_file_recoit_les_galeries_a_son_rang()
+        {
+            EtatJeu Sachant(params string[] noeuds) => Reducteur.EtatInitial(0) with
+            {
+                Permanent = Reducteur.EtatInitial(0).Permanent with { NoeudsTechnique = noeuds },
+            };
+            IReadOnlyList<string> Relu(EtatJeu etat) =>
+                Persistance.Deserialiser(new SaveSerialisee(2, Persistance.Serialiser(etat).Contenu), Reducteur.EtatInitial(0)).Permanent.NoeudsTechnique;
+
+            Assert.That(Relu(Sachant("creusement-etaiement", "creusement-drainage", "creusement-file")),
+                Is.EqualTo(new[] { "creusement-etaiement", "creusement-drainage", "creusement-galeries" }));
+            // Les deux déjà sus : rien ne change ; ni l'un ni l'autre : rien non plus.
+            Assert.That(Relu(Sachant("creusement-file", "creusement-galeries")), Is.EquivalentTo(new[] { "creusement-file", "creusement-galeries" }));
+            Assert.That(Relu(Sachant("creusement-etaiement")), Is.EqualTo(new[] { "creusement-etaiement" }));
         }
 
         [Test, Description("une save d’une version inconnue refuse de se charger en silence")]

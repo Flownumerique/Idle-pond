@@ -42,9 +42,12 @@ namespace IdlePond.Noyau.Donnees
             /* — Creusement : mana dépensé à creuser ——————————————————————————————— */
             Noeud("creusement-etaiement", BrancheTechnique.Creusement, 1, Chiffre(TermeDeFormule.CoutCreuser, 0.90)),
             Noeud("creusement-drainage", BrancheTechnique.Creusement, 2, Chiffre(TermeDeFormule.CoutCreuser, 0.80 / 0.90)),
-            Noeud("creusement-file", BrancheTechnique.Creusement, 3, Verbe(CapaciteId.FileDeDescente)),
+            // Galeries connues au rang 3, la file au rang 5 (#164, 2026-12-14 ; Finding 20) : la
+            // redescente à la main prenait 10 à 45 creux par vie jusqu'à la vie 11. Le dernier
+            // nœud reste en assise V (§6.1) ; c'est la file, utile pour les creux NEUFS.
+            Noeud("creusement-galeries", BrancheTechnique.Creusement, 3, Verbe(CapaciteId.CreusementAuto)),
             Noeud("creusement-percement", BrancheTechnique.Creusement, 4, Chiffre(TermeDeFormule.CoutCreuser, 0.70 / 0.80)),
-            Noeud("creusement-galeries", BrancheTechnique.Creusement, 5, Verbe(CapaciteId.CreusementAuto)),
+            Noeud("creusement-file", BrancheTechnique.Creusement, 5, Verbe(CapaciteId.FileDeDescente)),
 
             /* — Amélioration : mana dépensé en crans et en croissance ————————————— */
             Noeud("amelioration-repetition", BrancheTechnique.Amelioration, 1, Chiffre(TermeDeFormule.CoutNiveau, 0.92)),

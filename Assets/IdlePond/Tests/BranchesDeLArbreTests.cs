@@ -266,11 +266,11 @@ namespace IdlePond.Tests
             var profondeurs = new Dictionary<string, int>();
             IdlePond.Simulateur.Simulateur.Simuler(15, null, 7, etat =>
             {
-                foreach (var id in new[] { "creusement-galeries", "amelioration-suite" })
+                foreach (var id in new[] { "creusement-file", "amelioration-suite" })
                     if (!profondeurs.ContainsKey(id) && etat.Permanent.NoeudsTechnique.Contains(id))
                         profondeurs[id] = Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts);
             });
-            foreach (var id in new[] { "creusement-galeries", "amelioration-suite" })
+            foreach (var id in new[] { "creusement-file", "amelioration-suite" })
             {
                 Assert.That(profondeurs.ContainsKey(id), Is.True, $"{id} n'est jamais appris en quinze vies");
                 Assert.That(profondeurs[id], Is.GreaterThan(assiseV), $"{id} tombe avant l'assise V");

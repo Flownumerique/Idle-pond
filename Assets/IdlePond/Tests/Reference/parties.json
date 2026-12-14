@@ -4756,9 +4756,9 @@
     "noeudsTechnique": [
      "creusement-etaiement",
      "creusement-drainage",
-     "creusement-file",
-     "creusement-percement",
      "creusement-galeries",
+     "creusement-percement",
+     "creusement-file",
      "amelioration-repetition",
      "amelioration-main-sure",
      "amelioration-geste",

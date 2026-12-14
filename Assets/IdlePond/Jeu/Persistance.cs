@@ -81,6 +81,7 @@ namespace IdlePond.Jeu
             new Dictionary<int, Func<JObject, JObject>>
             {
                 [1] = RenommerLesAmeliorations,
+                [2] = EchangerLaFileEtLesGaleries,
             };
 
         /// Le vocabulaire de la version 1, avant le 2026-10-08. Ces chaînes décrivent un
@@ -106,6 +107,28 @@ namespace IdlePond.Jeu
                 }
                 permanent.Remove(CLEF_V1_DES_AMELIORATIONS);
                 permanent["ameliorations"] = ameliorations;
+            }
+            return sortie;
+        }
+
+        public const string NOEUD_DE_LA_FILE = "creusement-file";
+        public const string NOEUD_DES_GALERIES = "creusement-galeries";
+
+        /// <summary>
+        /// v2 → v3 (#164, 2026-12-14) : « Galeries connues » passe au rang 3 de Creusement, « La
+        /// file » au rang 5. Une partie qui savait la file sans les galeries tenait le rang 3 :
+        /// elle garde son rang, donc reçoit les galeries à la place de la file, et les points
+        /// dépensés restent les mêmes. La file revient au rang 5, par l'usage, comme avant les
+        /// galeries. Une partie qui savait les deux ne change pas.
+        /// </summary>
+        static JObject EchangerLaFileEtLesGaleries(JObject contenu)
+        {
+            var sortie = (JObject)contenu.DeepClone();
+            if (sortie["permanent"] is JObject permanent && permanent["noeudsTechnique"] is JArray noeuds)
+            {
+                var ids = noeuds.Select(n => (string)n).ToList();
+                if (ids.Contains(NOEUD_DE_LA_FILE) && !ids.Contains(NOEUD_DES_GALERIES))
+                    permanent["noeudsTechnique"] = new JArray(ids.Select(id => id == NOEUD_DE_LA_FILE ? NOEUD_DES_GALERIES : id));
             }
             return sortie;
         }

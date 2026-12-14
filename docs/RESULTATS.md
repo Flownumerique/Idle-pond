@@ -652,6 +652,22 @@ Mesure `MesureResterOuRenaitreTests` (#115 ; graine 7, jusqu'au fond, trois prof
 
 Aucune constante, aucun registre ni aucune référence n'a bougé. Choix soumis à l'auteur dans l'étude, §5.
 
+## Finding 23 — galeries connues au rang 3 : la redescente devient automatique dès la vie 2 (2026-12-14)
+
+Mesure `MesureDesConnaissancesTests` (#164 Q1, option A ; graine 7, quinze vies, passif et actif), après l'échange des
+rangs 3 et 5 de Creusement (« Galeries connues » ↔ « La file »).
+
+- « Galeries connues » est apprise à la **vie 2** (au lieu de la vie 11) ; « La file » à la vie 11 (au lieu de la vie 2).
+  Les autres nœuds ne bougent pas, passif et actif identiques.
+- La redescente qui reste à la main tombe des vies 3 à 10 : **223 creux** rouverts à la main dans ces vies (14 à 41
+  par vie) que le verbe rouvre désormais seul. Les creux neufs (4 ou 5 par vie) restent à la main, sans la file avant
+  la vie 11.
+- Le rythme simulé ne bouge pas : le simulateur ne joue pas les automatismes. Seule la liste des nœuds sus change dans
+  `parties.json` (l'ordre du registre). Le gain est un gain de gestes et de confort, à confirmer en vraie partie (#110).
+
+Sauvegarde v2 → v3 : une partie qui savait la file sans les galeries garde son rang 3, qui devient les galeries ; la
+file revient au rang 5 par l'usage.
+
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#
 (`GenerateurDeReferences`, menu « IdlePond ▸ Parité »), sur décision de l'utilisateur. Une
@@ -677,6 +693,7 @@ régénération n'a lieu que pour un changement voulu, noté ici.
 | 2026-12-01 | L'assise III, l'Aven, livrée jouable (spec `2026-12-01-assise-iii-l-aven-design.md`, dérogation à la règle d'engagement comme pour le Gour) | Identifiants `assise-3` → `aven`, `espece-3-1/2/3/4` → `neonelle`, `archer`, `hachette`, `torpillon` (et les améliorations ciblées `amelioration-espece-3-*` avec eux) ; `paliersLivres` 18 → 30 ; registre des succès 54 → 71 (seize seuils, en queue des seuils, et le fond de l'Aven en queue du registre). `parties.json` : le joueur scripté a `limiteDeContenu` 30 ; sur quinze cycles, les remises des seuils de l'Aven font monter pics et Souffle gagnés dès le cycle 2 (`densites[0]` 1,29e178 → 3,52e178), le chabot touche ses cent un cycle plus tôt, et les durées sont celles d'avant à la minute près (331 260 → 331 320 s actives : le cycle 10 dure 60 s de plus et ouvre un palier de plus). `hors-ligne.json` identique. **Régénéré hors de l'éditeur** (.NET 8), avec l'écriture des flottants de Mono reproduite : le même générateur, lancé sur le code d'avant, redonne les trois fichiers d'avant à l'octet près |
 | 2026-12-01 | Les lieux IV à VI — la Fosse, la Faille, la Saumure — livrés jouables (spec `2026-12-01-lieux-iv-a-vi-design.md`) : tout le monde est livré | Identifiants `assise-4/5/6` → `fosse`, `faille`, `saumure` et les onze `espece-*` nommés ; `paliersLivres` 30 → 62 ; registre des succès 71 → 118 (44 seuils en queue des seuils, trois fonds en queue du registre). `parties.json` : le joueur scripté a `limiteDeContenu` 62 ; sur quinze cycles, les remises des nouveaux seuils montent pics et Souffle (`densites[0]` 3,52e178 → 9,11e178, Souffle final 5,5e135 → 1,1e136), et les cycles 10 et 11 durent une minute de plus (331 320 → 331 440 s actives). `hors-ligne.json` identique. Régénéré hors de l'éditeur, écriture des flottants de Mono reproduite, comme pour l'Aven |
 | 2026-11-28 | Les expéditions s'ouvrent à douze paliers de profondeur (`PROFONDEUR_DES_EXPEDITIONS`, spec `2026-11-28-vitrine-des-reliques-design.md`) au lieu de la percée vers le Gour | **Aucune référence de parité ne bouge** : la politique par défaut du simulateur ne part pas en expédition, `parties.json`, `hors-ligne.json` et les autres ressortent identiques (suite EditMode verte sans régénération). Seule la mesure explicite du Finding 13 bouge : reliques d'expédition +1 à deux rythmes, pic et Souffle de quelques centièmes de log10 |
+| 2026-12-14 | « Galeries connues » au rang 3 de Creusement, « La file » au rang 5 (#164, Finding 23) ; sauvegarde v3 | `parties.json` seul : `simulation.permanent.noeudsTechnique` suit le nouvel ordre du registre (galeries, percement, file). Aucun nombre ne bouge. Mis à jour à la main (deux lignes échangées), suite EditMode verte |
 
 ---
 
