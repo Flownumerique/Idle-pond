@@ -1087,6 +1087,10 @@ namespace IdlePond.Noyau.Donnees
             public const string MARQUES_NOTE_EVEIL = "L’éveil aussi : il vient de tes renaissances (runes, voile, anneau, étoiles), pas des lieux.";
             /// Le tiroir « Toi » : ce que le héros a appris, et ce qui vient ensuite.
             public const string SAVOIR_TITRE = "Ce que tu sais";
+            /// D (#164) : la pause générale des automatismes.
+            public const string AUTOMATISMES_PAUSE = "Tout faire à la main";
+            public const string AUTOMATISMES_REPRISE = "Laisser faire ce que tu sais";
+            public const string AUTOMATISMES_EN_PAUSE = "Rien ne se fait seul : tes demandes attendent.";
             public const string SAVOIR_RIEN_ENCORE = "Rien encore. Ça vient en faisant.";
             public const string SAVOIR_PROCHAIN = "Encore {0} espèces à accueillir, et tu en sauras plus.";
             public const string SAVOIR_PROCHAIN_UN = "Encore une espèce à accueillir, et tu en sauras plus.";

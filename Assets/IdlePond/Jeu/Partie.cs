@@ -389,6 +389,9 @@ namespace IdlePond.Jeu
 
         public void Convaincre(string espece) => Appliquer(etat => Reducteur.Debloquer(etat, espece));
 
+        /// D (#164) : la pause générale des automatismes, et sa reprise.
+        public void MettreLesAutomatismesEnPause(bool enPause) => Appliquer(etat => Reducteur.MettreLesAutomatismesEnPause(etat, enPause));
+
         public void Monter(string espece) => Appliquer(etat => Reducteur.Ameliorer(etat, espece));
 
         /// Autant de crans que le mana en paie, jusqu'au prochain seuil de l'espèce.

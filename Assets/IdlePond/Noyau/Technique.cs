@@ -179,14 +179,18 @@ namespace IdlePond.Noyau
         public static IReadOnlyCollection<CapaciteId> CapacitesDeLArbre(EtatJeu etat)
         {
             var acquis = etat.Permanent.NoeudsTechnique;
-            if (acquis.Count == 0) return AUCUNE_CAPACITE;
+            var herites = etat.Permanent.NoeudsHerites;
+            if (acquis.Count == 0 && herites.Count == 0) return AUCUNE_CAPACITE;
             HashSet<CapaciteId> ouvertes = null;
-            for (var i = 0; i < acquis.Count; i += 1)
+            void Ouvrir(string id)
             {
-                var noeud = NoeudsTechnique.ParId(acquis[i]);
-                if (noeud == null || noeud.Effet.Nature != NatureDEffet.Verbe) continue;
+                var noeud = NoeudsTechnique.ParId(id);
+                if (noeud == null || noeud.Effet.Nature != NatureDEffet.Verbe) return;
                 (ouvertes ??= new HashSet<CapaciteId>()).Add(noeud.Effet.Capacite.Value);
             }
+            for (var i = 0; i < acquis.Count; i += 1) Ouvrir(acquis[i]);
+            // A (#164) : un verbe hérité d'une ancienne save s'ouvre sans compter dans les points.
+            for (var i = 0; i < herites.Count; i += 1) Ouvrir(herites[i]);
             return ouvertes ?? AUCUNE_CAPACITE;
         }
 
@@ -263,7 +267,14 @@ namespace IdlePond.Noyau
                 var inconnus = acquis.Where(id => NoeudsTechnique.Tous.All(n => n.Id != id));
                 courant = courant with
                 {
-                    Permanent = courant.Permanent with { NoeudsTechnique = inconnus.Concat(connus).ToArray() },
+                    Permanent = courant.Permanent with
+                    {
+                        NoeudsTechnique = inconnus.Concat(connus).ToArray(),
+                        // A (#164) : appris pour de vrai, le droit hérité n'a plus d'objet.
+                        NoeudsHerites = courant.Permanent.NoeudsHerites.Contains(prochain.Id)
+                            ? courant.Permanent.NoeudsHerites.Where(id => id != prochain.Id).ToArray()
+                            : courant.Permanent.NoeudsHerites,
+                    },
                 };
             }
         }

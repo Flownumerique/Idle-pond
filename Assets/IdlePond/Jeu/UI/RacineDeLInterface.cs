@@ -267,7 +267,7 @@ namespace IdlePond.Jeu.UI
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
                 () => OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire));
             fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene,
-                () => reglages != null && reglages.Courants.MouvementReduit);
+                () => reglages != null && reglages.Courants.MouvementReduit, p.MettreLesAutomatismesEnPause);
             heros = new Heros(racine.Q<VisualElement>("heros"), () => p.Grandir());
             captation = new Captation(racine.Q<VisualElement>("captation"), () =>
             {

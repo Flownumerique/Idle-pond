@@ -665,8 +665,15 @@ rangs 3 et 5 de Creusement (« Galeries connues » ↔ « La file »).
 - Le rythme simulé ne bouge pas : le simulateur ne joue pas les automatismes. Seule la liste des nœuds sus change dans
   `parties.json` (l'ordre du registre). Le gain est un gain de gestes et de confort, à confirmer en vraie partie (#110).
 
-Sauvegarde v2 → v3 : une partie qui savait la file sans les galeries garde son rang 3, qui devient les galeries ; la
-file revient au rang 5 par l'usage.
+Sauvegarde v2 → v3 : une partie qui savait la file sans les galeries garde son rang 3, qui devient les galeries.
+
+**Mis en conformité le 2026-12-14 avec les décisions A à D de l'auteur** (`etudes/2026-12-14-consolidation-des-decisions.md` §7) :
+A — la file reste sue en **droit hérité** (`noeudsHerites`), sans points, jusqu'à ce que l'usage apprenne le rang 5 ;
+B — une tribu est connue après un **accueil réussi**, enregistré (`tribusAccueillies`) ; une save v2 le déduit de ce
+qu'elle prouve (ralliée, seuil 10, cent), jamais de la densité ; C — « Le chemin connu » ne rachète que les bonus déjà
+achetés (`bonusAchetes`, déduit des rangs tenus pour une save v2) ; D — une **pause générale** des automatismes dans
+Héros ▸ Ce que tu sais, sauvegardée, sans rattrapage. Aucune référence de parité ne bouge (champs écrits seulement
+quand ils portent quelque chose).
 ## Finding 24 — « Améliorer l'eau » en part du débit : même rythme, échelle plus haute (2026-12-14)
 
 Changement #165 Q2 (brouillon) : la globale multiplie le débit de base de chaque tribu par `1 + 0,05 × rang` au lieu

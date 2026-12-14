@@ -253,10 +253,23 @@ namespace IdlePond.Noyau
         // mises en scène uniques déjà jouées (D7). Optionnels, en dernier : null se lit vide, et
         // une save d'avant ne les porte pas.
         IReadOnlyDictionary<string, EntreeDAmenagement> Amenagements = null,
-        IReadOnlyList<string> ScenesJouees = null)
+        IReadOnlyList<string> ScenesJouees = null,
+        // Décisions A à D de l'auteur (#164, 2026-12-14). Optionnels, en dernier, comme le refuge :
+        // - les tribus accueillies au moins une fois, toutes vies confondues (B : « connue ») ;
+        // - les bonus achetés au moins une fois (C : ce que « Le chemin connu » peut racheter) ;
+        // - les nœuds HÉRITÉS d'une ancienne save (A : la file, sue avant l'échange des rangs 3 et
+        //   5) : leur verbe sans leurs points, jusqu'à ce que l'usage les apprenne vraiment ;
+        // - la pause générale des automatismes (D), décidée par le joueur.
+        IReadOnlyList<string> TribusAccueillies = null,
+        IReadOnlyList<string> BonusAchetes = null,
+        IReadOnlyList<string> NoeudsHerites = null,
+        bool AutomatismesEnPause = false)
     {
         public IReadOnlyDictionary<string, EntreeDAmenagement> Amenagements { get; init; } = Amenagements ?? AUCUN_AMENAGEMENT;
         public IReadOnlyList<string> ScenesJouees { get; init; } = ScenesJouees ?? AUCUNE_SCENE;
+        public IReadOnlyList<string> TribusAccueillies { get; init; } = TribusAccueillies ?? AUCUNE_SCENE;
+        public IReadOnlyList<string> BonusAchetes { get; init; } = BonusAchetes ?? AUCUNE_SCENE;
+        public IReadOnlyList<string> NoeudsHerites { get; init; } = NoeudsHerites ?? AUCUNE_SCENE;
 
         static readonly IReadOnlyDictionary<string, EntreeDAmenagement> AUCUN_AMENAGEMENT = new Dictionary<string, EntreeDAmenagement>();
         static readonly IReadOnlyList<string> AUCUNE_SCENE = new string[0];
