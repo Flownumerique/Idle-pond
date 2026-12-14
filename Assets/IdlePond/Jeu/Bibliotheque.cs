@@ -44,7 +44,7 @@ namespace IdlePond.Jeu
     {
         /// Le seuil qui fait une tribu connue pour toujours : son premier succès de seuil. Une
         /// tribu convaincue une fois et montée à dix ne s'oublie plus, même après la renaissance.
-        public const int NIVEAU_QUI_FAIT_CONNAITRE = 10;
+        public const int NIVEAU_QUI_FAIT_CONNAITRE = Automatismes.NIVEAU_QUI_FAIT_CONNAITRE;
 
         /// Le texte long d'une tribu (#131) s'ouvre à son succès de seuil 25 : une récompense qui
         /// reste, comme le succès lui-même. Aucune donnée nouvelle.

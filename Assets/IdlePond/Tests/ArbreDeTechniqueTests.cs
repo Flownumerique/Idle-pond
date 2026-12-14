@@ -124,10 +124,23 @@ namespace IdlePond.Tests
             Assert.That(Automatismes.EstConnue(avecLeVerbe, vairon), Is.False);
             Assert.That(Automatismes.Appliquer(avecLeVerbe), Is.SameAs(avecLeVerbe));
 
-            // Une vie passée a chargé le palier du vairon, pas celui de la loche.
+            // Une vie passée a accueilli le vairon et l'a monté à dix, pas la loche — même si
+            // son creux porte de la densité (#164 Q2 : la densité ne fait plus connaître une tribu).
             var densites = avecLeVerbe.Permanent.Densites.ToArray();
             densites[vairon.Palier] = 2.5;
-            var seSouvient = avecLeVerbe with { Permanent = avecLeVerbe.Permanent with { Densites = densites } };
+            densites[loche.Palier] = 2.5;
+            var seSouvient = avecLeVerbe with
+            {
+                Permanent = avecLeVerbe.Permanent with
+                {
+                    Densites = densites,
+                    Succes = new Dictionary<string, EntreeDeSucces>(avecLeVerbe.Permanent.Succes)
+                    {
+                        [$"seuil-{vairon.Id}-{Automatismes.NIVEAU_QUI_FAIT_CONNAITRE}"] = new EntreeDeSucces(0, PalierDeVoix.Pente),
+                    },
+                },
+            };
+            Assert.That(Automatismes.EstConnue(seSouvient, loche), Is.False, "un creux chargé ne fait pas connaître sa tribu");
 
             var apres = Automatismes.Appliquer(seSouvient);
             Assert.That(apres.Cycle.Especes[vairon.Id].Debloquee, Is.True);

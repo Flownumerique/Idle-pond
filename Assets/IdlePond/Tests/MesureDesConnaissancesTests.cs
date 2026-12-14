@@ -21,7 +21,7 @@ namespace IdlePond.Tests
     /// - combien de gestes chaque vie demande, et combien sont des gestes de REDESCENTE (un creux
     ///   déjà ouvert dans une vie passée, une tribu déjà accueillie) : c'est ce que les verbes de
     ///   l'arbre peuvent retirer, et ce que la découverte doit garder ;
-    /// - « connu » : `Automatismes.EstConnue` lit la densité du creux, et une renaissance en laisse
+    /// - « connu » : `Automatismes.EstConnue` lisait la densité du creux (avant le 2026-12-14, #164 Q2), et une renaissance en laisse
     ///   sur TOUS les creux ouverts. Combien de tribus sont « connues » sans avoir jamais été
     ///   accueillies — que « Les habitudes tiennent » accueillerait donc sans premier geste ?
     ///
@@ -69,6 +69,11 @@ namespace IdlePond.Tests
                             Automatismes.EstConnue(e, s) && !dejaAccueillies.Contains(s.Id));
                     vie = new Gestes();
                     course.ParVie.Add(vie);
+                    // La première observation arrive après le premier relevé : ce qu'il a déjà
+                    // accueilli (le vairon) l'a été pour de vrai.
+                    if (avant == null)
+                        foreach (var kv in e.Cycle.Especes)
+                            if (kv.Value.Debloquee) dejaAccueillies.Add(kv.Key);
                     avant = e;
                     return;
                 }
