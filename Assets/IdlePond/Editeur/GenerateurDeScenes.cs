@@ -103,6 +103,8 @@ namespace IdlePond.Editeur
             reglages.match = 0.5f;
             if (reglages.themeStyleSheet == null)
                 reglages.themeStyleSheet = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(THEME_PAR_DEFAUT);
+            // La flèche « → » que Nunito n'a pas (2026-12-14) : un repli global.
+            reglages.textSettings = Polices.TexteDuPanneau();
             EditorUtility.SetDirty(reglages);
         }
 
