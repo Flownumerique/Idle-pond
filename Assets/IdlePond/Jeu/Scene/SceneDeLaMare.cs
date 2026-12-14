@@ -382,6 +382,25 @@ namespace IdlePond.Jeu.Scene
             return point != null && NoueElargie.SurLArche(point, HabitantsDuRefuge.Arche(Vue.Egares), BandesOuvertes);
         }
 
+        /// <summary>
+        /// #88 : le gerris sous le doigt, s'il y en a un à la surface de la Noue dessinée — le
+        /// milieu du gerris, ou null. Rien en vue d'ensemble (trop petit pour être visé).
+        /// </summary>
+        public Pixel GerrisAuPoint(Vector2 pointDuPanneau)
+        {
+            if (Vue == null || VueDEnsemble || Vue.Paliers.Count == 0 || !NoueElargie.EstDeLaNoue(Vue.Paliers[0].Assise)) return null;
+            var point = PixelAuPoint(pointDuPanneau);
+            var instant = Time.timeAsDouble;
+            var numero = Faune.GerrisSous(point, instant);
+            return numero.HasValue ? Faune.CentreDuGerris(numero.Value, instant) : null;
+        }
+
+        /// #88 : l'anneau d'eau claire du regard, autour de la bête observée — une fois.
+        public void RegarderLaFaune(Pixel centre)
+        {
+            if (centre != null) RetoursVisuels?.Ajouter(new Gerbe(GenreDeGerbe.Regard, centre, Time.timeAsDouble));
+        }
+
         /* ─── Explorer la Noue élargie (#30) ─── */
 
         /// Le décalage latéral du cadrage « le lieu », en pixels du monde (négatif : à gauche).

@@ -155,6 +155,35 @@ namespace IdlePond.Jeu.Scene
             return new PoseDeFaune(GERRIS, image, x, YDeLaSurface(DESSINS[GERRIS].Cadre), arrivee >= depart);
         }
 
+        /// <summary>
+        /// #88 : le gerris sous un point de la scène, à cet instant — son numéro, ou null. Une
+        /// boîte généreuse autour du dessin (`marge` pixels de chaque côté) : un doigt sur un
+        /// téléphone, pas un pointeur au pixel.
+        /// </summary>
+        public static int? GerrisSous(Pixel point, double secondes, int marge = MARGE_DU_TOUCHER_DE_FAUNE)
+        {
+            if (point == null) return null;
+            var cadre = DESSINS[GERRIS].Cadre;
+            for (var n = 0; n < GERRIS_A_LA_SURFACE; n++)
+            {
+                var pose = Gerris(n, secondes);
+                if (point.X >= pose.X - marge && point.X < pose.X + cadre.Largeur + marge
+                    && point.Y >= pose.Y - marge && point.Y < pose.Y + cadre.Hauteur + marge)
+                    return n;
+            }
+            return null;
+        }
+
+        public const int MARGE_DU_TOUCHER_DE_FAUNE = 6;
+
+        /// Le milieu d'un gerris à cet instant, en pixels de la scène.
+        public static Pixel CentreDuGerris(int numero, double secondes)
+        {
+            var pose = Gerris(numero, secondes);
+            var cadre = DESSINS[GERRIS].Cadre;
+            return new Pixel(pose.X + cadre.Largeur / 2, pose.Y + cadre.Hauteur / 2);
+        }
+
         /// La rune que le gerris a laissée là où il s'est posé, tant qu'elle se voit : un point
         /// de deux pixels, juste sous la surface. Null quand elle s'est effacée.
         public static Pixel RuneDuGerris(int numero, double secondes)

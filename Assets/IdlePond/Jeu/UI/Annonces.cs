@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IdlePond.Noyau.Donnees;
 using Decimal = IdlePond.Noyau.Decimal;
 using UnityEngine.UIElements;
@@ -173,6 +174,11 @@ namespace IdlePond.Jeu.UI
                     System.Globalization.CultureInfo.InvariantCulture, out var r) ? r : (int?)null;
                 return Format.RetourDExpedition(morceaux[0], morceaux[1], relique,
                     Decimal.Parse(morceaux[3]), Decimal.Parse(morceaux[4]), morceaux[5] == "1", rendement);
+            }
+            if (id.StartsWith(Partie.ANNONCE_D_OBSERVATION))
+            {
+                var bete = Textes.TEXTES_DE_LA_FAUNE.FirstOrDefault(f => f.Id == id.Substring(Partie.ANNONCE_D_OBSERVATION.Length));
+                if (bete.Texte != null) return Format.Remplir(Textes.Ecran.FAUNE_OBSERVEE, bete.Texte.Nom);
             }
             if (id.StartsWith(Partie.ANNONCE_D_EXPLOIT)) return Format.ReliqueDExploit(id.Substring(Partie.ANNONCE_D_EXPLOIT.Length));
             // Un seul aménagement et une seule mise en scène dans cette tranche : leur texte.

@@ -263,13 +263,16 @@ namespace IdlePond.Noyau
         IReadOnlyList<string> TribusAccueillies = null,
         IReadOnlyList<string> BonusAchetes = null,
         IReadOnlyList<string> NoeudsHerites = null,
-        bool AutomatismesEnPause = false)
+        bool AutomatismesEnPause = false,
+        // #88 (pilote du 2026-12-14) : la faune observée au moins une fois, toutes vies confondues.
+        IReadOnlyList<string> FauneObservee = null)
     {
         public IReadOnlyDictionary<string, EntreeDAmenagement> Amenagements { get; init; } = Amenagements ?? AUCUN_AMENAGEMENT;
         public IReadOnlyList<string> ScenesJouees { get; init; } = ScenesJouees ?? AUCUNE_SCENE;
         public IReadOnlyList<string> TribusAccueillies { get; init; } = TribusAccueillies ?? AUCUNE_SCENE;
         public IReadOnlyList<string> BonusAchetes { get; init; } = BonusAchetes ?? AUCUNE_SCENE;
         public IReadOnlyList<string> NoeudsHerites { get; init; } = NoeudsHerites ?? AUCUNE_SCENE;
+        public IReadOnlyList<string> FauneObservee { get; init; } = FauneObservee ?? AUCUNE_SCENE;
 
         static readonly IReadOnlyDictionary<string, EntreeDAmenagement> AUCUN_AMENAGEMENT = new Dictionary<string, EntreeDAmenagement>();
         static readonly IReadOnlyList<string> AUCUNE_SCENE = new string[0];

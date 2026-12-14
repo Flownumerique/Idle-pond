@@ -253,7 +253,7 @@ namespace IdlePond.Jeu.UI
                 });
             // #74 : toucher l'arche du refuge ouvre sa fiche, dans la carte de la Noue (Explorer).
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(),
-                point => visite.Intercepter(point) || OuvrirLeRefugeSiTouche(point));
+                point => visite.Intercepter(point) || OuvrirLeRefugeSiTouche(point) || ObserverSiTouche(point));
             // #30 : glisser le doigt sur l'eau explore la Noue élargie (le toucher, lui, récolte à l'appui).
             var departDuGlisser = (Vector2?)null;
             racine.Q<VisualElement>("toucher").RegisterCallback<PointerDownEvent>(e => departDuGlisser = e.position);
@@ -719,6 +719,21 @@ namespace IdlePond.Jeu.UI
             var s = SceneDessinee();
             if (partie == null || s == null || !s.SurLArche(pointDuPanneau)) return false;
             OuvrirLaFicheDuRefuge();
+            return true;
+        }
+
+        /// <summary>
+        /// #88 : toucher un gerris pas encore observé l'observe — un regard, sa fiche au Carnet —,
+        /// au lieu de récolter. Observé, il ne retient plus le doigt : la mare se récolte comme avant.
+        /// </summary>
+        bool ObserverSiTouche(Vector2 pointDuPanneau)
+        {
+            var s = SceneDessinee();
+            if (partie == null || s == null || Observations.EstObservee(partie.Etat, Observations.GERRIS)) return false;
+            var centre = s.GerrisAuPoint(pointDuPanneau);
+            if (centre == null) return false;
+            partie.ObserverLaFaune(Observations.GERRIS);
+            s.RegarderLaFaune(centre);
             return true;
         }
 

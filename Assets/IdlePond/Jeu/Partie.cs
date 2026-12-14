@@ -243,6 +243,7 @@ namespace IdlePond.Jeu
 
         /// Un aménagement vient d'être réalisé (2026-12-09, D3) : son identifiant.
         public const string ANNONCE_D_AMENAGEMENT = "amenagement-realise:";
+        public const string ANNONCE_D_OBSERVATION = "faune-observee:";
 
         /// Une mise en scène unique vient de commencer (2026-12-09, D7, #77) : son identifiant.
         public const string ANNONCE_DE_SCENE = "scene:";
@@ -285,6 +286,10 @@ namespace IdlePond.Jeu
                     if (Refuges.EstRealise(apres, amenagement.Id) && !Refuges.EstRealise(avant, amenagement.Id))
                         aAnnoncer.Add(ANNONCE_D_AMENAGEMENT + amenagement.Id);
                 }
+            // #88 : la première observation d'une bête se dit une fois ; sa fiche est au Carnet.
+            if (!ReferenceEquals(avant.Permanent.FauneObservee, apres.Permanent.FauneObservee))
+                foreach (var id in apres.Permanent.FauneObservee)
+                    if (!avant.Permanent.FauneObservee.Contains(id)) aAnnoncer.Add(ANNONCE_D_OBSERVATION + id);
             // Une mise en scène unique (D7) se dit quand elle commence.
             if (!ReferenceEquals(avant.Permanent.ScenesJouees, apres.Permanent.ScenesJouees))
                 foreach (var scene in apres.Permanent.ScenesJouees)
@@ -391,6 +396,9 @@ namespace IdlePond.Jeu
 
         /// D (#164) : la pause générale des automatismes, et sa reprise.
         public void MettreLesAutomatismesEnPause(bool enPause) => Appliquer(etat => Reducteur.MettreLesAutomatismesEnPause(etat, enPause));
+
+        /// #88 : observer une bête de la faune (toucher la bête dans la mare). Rien n'est récolté.
+        public void ObserverLaFaune(string id) => Appliquer(etat => Reducteur.ObserverLaFaune(etat, id));
 
         public void Monter(string espece) => Appliquer(etat => Reducteur.Ameliorer(etat, espece));
 

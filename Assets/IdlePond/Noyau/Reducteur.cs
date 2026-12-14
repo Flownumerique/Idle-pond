@@ -711,6 +711,20 @@ namespace IdlePond.Noyau
         /// des gestes : deux parties qui ont fait les mêmes choses se sérialisent pareil. La MÊME
         /// liste si `id` y est déjà.
         /// </summary>
+        /// <summary>
+        /// #88 : observer une bête de la faune — sa fiche s'écrit au Carnet, une fois, pour
+        /// toujours. Rien d'autre ne change : ni mana, ni compteur, ni PRNG. Une bête qu'on
+        /// n'observe pas encore (hors du pilote), ou déjà observée, laisse l'état tel quel.
+        /// </summary>
+        public static EtatJeu ObserverLaFaune(EtatJeu etat, string id)
+        {
+            if (!Observations.EstObservable(id) || etat.Permanent.FauneObservee.Contains(id)) return etat;
+            return etat with
+            {
+                Permanent = etat.Permanent with { FauneObservee = AvecDansLOrdre(etat.Permanent.FauneObservee, id, Observations.Faune) },
+            };
+        }
+
         static IReadOnlyList<string> AvecDansLOrdre(IReadOnlyList<string> liste, string id, IEnumerable<string> registre)
         {
             if (liste.Contains(id)) return liste;

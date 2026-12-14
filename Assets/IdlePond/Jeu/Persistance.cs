@@ -406,6 +406,8 @@ namespace IdlePond.Jeu
             if (p.BonusAchetes.Count > 0) tablePermanente["bonusAchetes"] = Textes(p.BonusAchetes);
             if (p.NoeudsHerites.Count > 0) tablePermanente["noeudsHerites"] = Textes(p.NoeudsHerites);
             if (p.AutomatismesEnPause) tablePermanente["automatismesEnPause"] = true;
+            // #88 : la faune observée, seulement quand il y en a.
+            if (p.FauneObservee.Count > 0) tablePermanente["fauneObservee"] = Textes(p.FauneObservee);
             return new SaveSerialisee(etat.VersionSave, contenu);
         }
 
@@ -670,7 +672,8 @@ namespace IdlePond.Jeu
                     TribusAccueillies: DansLeRegistre(permanent["tribusAccueillies"], Especes.Toutes.Select(e => e.Id)),
                     BonusAchetes: DansLeRegistre(permanent["bonusAchetes"], RegistreDesBonus.Tous.Select(b => b.Id)),
                     NoeudsHerites: DansLeRegistre(permanent["noeudsHerites"], NoeudsTechnique.Tous.Select(n => n.Id)),
-                    AutomatismesEnPause: permanent["automatismesEnPause"]?.Type == JTokenType.Boolean && (bool)permanent["automatismesEnPause"]),
+                    AutomatismesEnPause: permanent["automatismesEnPause"]?.Type == JTokenType.Boolean && (bool)permanent["automatismesEnPause"],
+                    FauneObservee: DansLeRegistre(permanent["fauneObservee"], Observations.Faune)),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: cycles,
                     SecondesDepuisDernierSucces: Nombre(telemetrie["secondesDepuisDernierSucces"], telemetrieRepli.SecondesDepuisDernierSucces),
