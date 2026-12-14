@@ -1,5 +1,8 @@
+using System.Collections.Generic;
 using System.Linq;
 using IdlePond.Jeu.Scene;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using NUnit.Framework;
 
 namespace IdlePond.Tests
@@ -61,6 +64,31 @@ namespace IdlePond.Tests
             var plusTard = Gerbes.Points(gerbe, 10.3).Where(p => couleurs[p.Couleur] == Gerbes.LUMIERE_D_EVEIL).ToList();
             Assert.That(plusTard.Average(p => p.Y), Is.GreaterThan(lumieres.Average(p => p.Y)), "ils montent");
             Assert.That(Gerbes.Points(gerbe, 10 + Gerbes.DureeDe(GenreDeGerbe.Onde)), Is.Empty, "puis tout s'éteint");
+        }
+
+        [Test, Description("#63 : Prendre plus fort élargit l'onde aux rangs 1, 4, 7, 10, un second cercle dès 4, deux étincelles par palier")]
+        public void Prendre_plus_fort_elargit_l_onde()
+        {
+            var e = Reducteur.EtatInitial(1);
+            VueDuCorps CorpsAuRang(int rang) => CorpsDeLAlevin.De(e with
+            {
+                Permanent = e.Permanent with
+                {
+                    AmeliorationsDeRenaissance = new Dictionary<string, int> { [AmeliorationsDeRenaissance.TOUCHER_ID] = rang },
+                },
+            });
+            Assert.That(new[] { 0, 1, 3, 4, 7, 10 }.Select(r => CorpsAuRang(r).Force), Is.EqualTo(new[] { 0, 1, 1, 2, 3, 4 }));
+            Assert.That(CorpsAuRang(4).Clef, Is.Not.EqualTo(CorpsAuRang(1).Clef), "la scène relit l'onde après l'achat");
+
+            var faible = new Gerbe(GenreDeGerbe.Onde, ICI, 10, new OndeDuHeros(0, null, 0, 1));
+            var fort = new Gerbe(GenreDeGerbe.Onde, ICI, 10, new OndeDuHeros(0, null, 0, 2));
+            Assert.That(Etendue(fort, 0.05), Is.GreaterThan(Etendue(faible, 0.05)));
+            var n = Gerbes.NombreDe(GenreDeGerbe.Onde);
+            Assert.That(Gerbes.Points(faible, 10.05), Has.Count.EqualTo(n + 2), "palier 1 : l'anneau et deux étincelles");
+            Assert.That(Gerbes.Points(fort, 10.05), Has.Count.EqualTo(n + n + 4), "palier 2 : un second cercle et quatre étincelles");
+            var couleurs = Gerbes.CouleursDe(fort);
+            Assert.That(Gerbes.Points(fort, 10.05).Count(p => couleurs[p.Couleur] == Gerbes.ETINCELLE_DE_FORCE), Is.EqualTo(4));
+            Assert.That(Gerbes.Points(fort, 10 + Gerbes.DureeDe(GenreDeGerbe.Onde)), Is.Empty);
         }
 
         [Test]
