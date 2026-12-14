@@ -651,18 +651,21 @@ namespace IdlePond.Noyau
         /// suit la profondeur où le bonus s'ouvre, comme le déblocage suit celle de son espèce.
         /// </summary>
         public static Decimal CoutDeBonus(EtatJeu etat, Bonus bonus) =>
-            CoutBaseDuPalier(bonus.PalierDePrix)
-                .Mul(Constantes.COUT_DE_BONUS_RELATIF)
-                .Mul(Decimal.Pow(Constantes.RATIO_COUT_DE_BONUS, RangDeBonus(etat, bonus.Id)));
+            (bonus.PrixDuPremierRang.HasValue
+                    ? new Decimal(bonus.PrixDuPremierRang.Value)
+                    : CoutBaseDuPalier(bonus.PalierDePrix).Mul(Constantes.COUT_DE_BONUS_RELATIF))
+                .Mul(Decimal.Pow(bonus.RatioDePrix ?? Constantes.RATIO_COUT_DE_BONUS, RangDeBonus(etat, bonus.Id)));
 
         /// <summary>
         /// Le facteur des bonus achetés sur un terme, pour ce qui se paie ou produit dans
         /// `assise`. Neutre = 1. Une réduction compose `(1 − part) ^ rang` — jamais négative ;
-        /// une production `(1 + part) ^ rang` ; un plafond `1 + part × rang`.
+        /// une production `(1 + part) ^ rang`, ou, additive, `1 + Σ part × rang` sur les parts
+        /// additives du lieu (#162) ; un plafond `1 + part × rang`.
         /// </summary>
         public static double FacteurDeBonus(EtatJeu etat, TermeDeFormule terme, string assise)
         {
             var facteur = 1.0;
+            var additif = 0.0;
             foreach (var bonus in RegistreDesBonus.Tous)
             {
                 if (bonus.Terme != terme) continue;
@@ -672,11 +675,12 @@ namespace IdlePond.Noyau
                 switch (bonus.Genre)
                 {
                     case GenreDeBonus.ReductionDeCout: facteur *= Math.Pow(1 - bonus.Part, rang); break;
+                    case GenreDeBonus.Production when bonus.Additif: additif += bonus.Part * rang; break;
                     case GenreDeBonus.Production: facteur *= Math.Pow(1 + bonus.Part, rang); break;
                     case GenreDeBonus.Confort: facteur *= 1 + bonus.Part * rang; break;
                 }
             }
-            return facteur;
+            return additif > 0 ? facteur * (1 + additif) : facteur;
         }
 
         /// Les reliques tenues cette vie qui visent l'espèce : sa tribu, son lieu, ou tout.

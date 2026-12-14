@@ -688,6 +688,21 @@ tribu du Gour), mue inchangée ; Patience retirée (plafond d'absence à l'arbre
   gagné reste en vie 2 et 3. Les 18 rangs sont tenus dès la vie 2 (opportuniste et « toutes »).
 - Recouvrements (facteur minimal par coût) inchangés : ×0,659 creuser, ×0,659 niveaux, ×0,614 accueil, ×0,774 croissance.
 - Aucune référence de parité ne bouge : la politique de référence n'achète pas de technique.
+## Finding 26 — la Noue en production seule, achats de première vie (2026-12-14)
+
+Changement #162 Q1–Q3 et #116 Q2 (décision de l'auteur du 2026-12-14 : les recommandations des études) :
+
+- **La Noue** : ses quatre achats (mêmes identifiants, rangs et maîtrises) deviennent une production locale **additive**
+  (`1 + Σ part × rang` : +10 / +15 / +20 / +10 % par rang, ×3,35 au plus) ; plus aucune remise. Prix du premier rang
+  5 / 15 / 30 / 50 mana, ×3 par rang : chacun se rembourse en ~1 à 5 min à la production de la Noue au moment où il
+  s'ouvre (tableau d'amortissement de `MesureDeLaNoueTests`, vie 1 : 0,2 /s à l'ouverture du vase, 7,5 /s à celle de
+  l'eau calme). Les seuils de croissance 3 / 8 / 13 tiennent sur les mêmes 18 rangs.
+- **Les autres lieux** gardent leurs effets ; le premier rang de chaque bonus est ancré sur le creux qui l'ouvre
+  (premier palier + maîtrise − 1), déjà payé, donc sous la contenance de la première visite : deux creux plus haut
+  qu'avant, prix ÷5,76.
+- Nouveaux achats de la Noue (lot B) : non codés, ils attendent la vraie partie (Q3).
+- Aucune référence de parité ne bouge : la politique de référence n'achète pas de bonus. Effet attendu d'après les
+  Findings 17 et 21 : rythme inchangé, pic et Souffle plus hauts (emballement accepté, Q10) ; à vérifier en vraie partie.
 
 Les références de parité (`Assets/IdlePond/Tests/Reference/`) venaient du TypeScript
 archivé. Depuis le **2026-10-07**, elles sont régénérées depuis le C#

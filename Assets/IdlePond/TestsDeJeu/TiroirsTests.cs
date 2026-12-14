@@ -242,16 +242,18 @@ namespace IdlePond.TestsDeJeu
             var vase = RegistreDesBonus.ParId("noue-vase");
             var reduction = Reductions.De(partie.Etat, vase);
             Assert.That(arbre.Q<Label>("bonus-niveau-noue-vase").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 0, vase.RangMax)));
-            Assert.That(arbre.Q<Label>("bonus-effet-noue-vase").text, Is.EqualTo(
-                Format.Remplir(Textes.Ecran.REDUCTION_CREUSER, Format.Cout(reduction.Avant), Format.Cout(reduction.Apres))));
+            // Depuis le pilote de la Noue (#162), le Vase meuble produit : son effet se dit en captation.
+            Assert.That(arbre.Q<Label>("bonus-effet-noue-vase").text, Does.StartWith("Tes tribus captent"));
             Assert.That(rangee.Q(className: "bouton-compact").Q<Label>(className: "bouton-cout").text,
                 Is.EqualTo(Format.Cout(Economie.CoutDeBonus(partie.Etat, vase))));
             Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(4), "ouvrir ne creuse pas");
             Assert.That(partie.Etat.Cycle.Bonus.Count, Is.EqualTo(0), "ouvrir n'achète pas");
             Assert.That(partie.Etat.Cycle.ManaCourant.Gte(avant.Cycle.ManaCourant), Is.True);
 
-            // Acheter Vase meuble : le prix de la prochaine descente baisse aussitôt, sur Creuser aussi.
+            // Acheter Vase meuble : le rang monte, le prix se paie, la descente ne change pas.
             var prix = Economie.CoutDeDescente(partie.Etat, 4);
+            var coutDuVase = Economie.CoutDeBonus(partie.Etat, vase);
+            var manaAvantAchat = partie.Etat.Cycle.ManaCourant;
             arbre.Q<ScrollView>("defilement").ScrollTo(rangee);
             yield return null;
             yield return Doigt.Toucher(rangee.Q(className: "bouton-compact"));
@@ -259,8 +261,8 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             Assert.That(Economie.RangDeBonus(partie.Etat, "noue-vase"), Is.EqualTo(1));
             var nouveauPrix = Economie.CoutDeDescente(partie.Etat, 4);
-            Assert.That(nouveauPrix.Lt(prix), Is.True);
-            Assert.That(nouveauPrix.Eq(reduction.Apres), Is.True, "l'effet annoncé est celui de l'achat");
+            Assert.That(nouveauPrix.Eq(prix), Is.True, "la Noue ne remet plus rien");
+            Assert.That(partie.Etat.Cycle.ManaCourant.Lte(manaAvantAchat.Sub(coutDuVase).Add(new Decimal(1))), Is.True, "le prix est payé");
             Assert.That(arbre.Q<Label>("bonus-niveau-noue-vase").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 1, vase.RangMax)));
             Assert.That(arbre.Q(className: "bouton-creuser").Q<Label>(className: "bouton-cout").text, Is.EqualTo(Format.Cout(nouveauPrix)));
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "acheter ne ferme rien");

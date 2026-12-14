@@ -32,7 +32,9 @@ namespace IdlePond.Tests
             var etat = QuatreBrasses(1e9);
             var reductions = Reductions.PourCreuser(etat);
             var ids = reductions.Select(r => r.Bonus.Id).ToList();
-            Assert.That(ids, Does.Contain("noue-vase"));
+            // Depuis le pilote de la Noue (#162), le Vase meuble produit : à 4 brasses, la Pelle
+            // de nacre est la seule à baisser la descente.
+            Assert.That(ids, Does.Not.Contain("noue-vase"));
             Assert.That(ids, Does.Contain("technique-pelle"));
             Assert.That(reductions.All(r => r.Bonus.Terme == TermeDeFormule.CoutCreuser), Is.True);
             foreach (var r in reductions.Where(r => r.Ouvert && !r.AuMaximum))
@@ -50,13 +52,12 @@ namespace IdlePond.Tests
         [Test]
         public void L_avant_compte_les_autres_reductions_actives()
         {
-            var etat = Reducteur.AcheterUnBonus(QuatreBrasses(1e9), "noue-vase");
-            Assert.That(Economie.RangDeBonus(etat, "noue-vase"), Is.EqualTo(1));
+            var etat = Reducteur.AcheterUnBonus(QuatreBrasses(1e9), "technique-pelle");
+            Assert.That(Economie.RangDeBonus(etat, "technique-pelle"), Is.EqualTo(1));
             var pelle = Reductions.PourCreuser(etat).Single(r => r.Bonus.Id == "technique-pelle");
             Assert.That(pelle.Avant.Eq(Economie.CoutDeDescente(etat, 4)), Is.True);
-            Assert.That(pelle.Avant.Lt(Economie.CoutDeDescente(QuatreBrasses(1e9), 4)), Is.True, "le Vase meuble acheté compte");
-            var vase = Reductions.PourCreuser(etat).Single(r => r.Bonus.Id == "noue-vase");
-            Assert.That(vase.Rang, Is.EqualTo(1));
+            Assert.That(pelle.Avant.Lt(Economie.CoutDeDescente(QuatreBrasses(1e9), 4)), Is.True, "le rang déjà acheté compte");
+            Assert.That(pelle.Rang, Is.EqualTo(1));
         }
 
         [Test]
@@ -85,19 +86,16 @@ namespace IdlePond.Tests
 
         /* ─── Arbitrage du 2026-12-09 : l'effet réel d'un rang, dans Mare → Améliorations ─── */
 
-        [Test, Description("ticket #32 : avant le Gour, Vase meuble dit le prix de la prochaine descente avant et après, celui que l'achat donne")]
-        public void Vase_meuble_dit_l_effet_reel_sur_la_prochaine_descente()
+        [Test, Description("#162 : le Vase meuble dit son effet réel sur ce que la Noue capte, comme l'Herbier")]
+        public void Vase_meuble_dit_l_effet_reel_sur_la_captation()
         {
             var etat = QuatreBrasses(1e9);
             var vase = Reductions.De(etat, RegistreDesBonus.ParId("noue-vase"));
-            Assert.That(vase, Is.Not.Null);
+            Assert.That(vase, Is.Not.Null, "le vairon capte : la captation se chiffre");
             Assert.That(vase.Ouvert, Is.True);
             Assert.That(vase.Rang, Is.EqualTo(0));
             Assert.That(vase.Cout.Eq(Economie.CoutDeBonus(etat, vase.Bonus)), Is.True);
-            Assert.That(vase.Avant.Eq(Economie.CoutDeDescente(etat, 4)), Is.True);
-            var achete = Reducteur.AcheterUnBonus(etat, "noue-vase");
-            Assert.That(vase.Apres.Eq(Economie.CoutDeDescente(achete, 4)), Is.True);
-            Assert.That(vase.Apres.Lt(vase.Avant), Is.True);
+            Assert.That(vase.Apres.Gt(vase.Avant), Is.True, "le Vase meuble fait capter plus");
         }
 
         [Test, Description("ticket #32 : un bonus de creusement d'un autre lieu ne prétend rien sur la prochaine descente")]

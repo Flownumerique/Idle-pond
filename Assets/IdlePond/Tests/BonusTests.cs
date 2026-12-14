@@ -88,16 +88,45 @@ namespace IdlePond.Tests
             var apres = Reducteur.AcheterUnBonus(avant, bonus.Id);
             Assert.That(Economie.RangDeBonus(apres, bonus.Id), Is.EqualTo(1));
             Comparateur.ComparerATolerance(apres.Cycle.ManaCourant, avant.Cycle.ManaCourant.Sub(cout));
-            Comparateur.ComparerATolerance(Economie.CoutDeBonus(apres, bonus), cout.Mul(Constantes.RATIO_COUT_DE_BONUS));
+            Comparateur.ComparerATolerance(Economie.CoutDeBonus(apres, bonus), cout.Mul(bonus.RatioDePrix ?? Constantes.RATIO_COUT_DE_BONUS));
+            // Un bonus sans ratio propre suit le ratio commun.
+            var roche = B("gour-roche-tendre");
+            Assert.That(roche.RatioDePrix, Is.Null);
         }
 
-        [Test, Description("le premier rang coûte ce que coûte creuser son palier de prix")]
+        [Test, Description("le premier rang coûte son prix propre, sinon ce que coûte creuser son palier de prix")]
         public void Le_premier_rang_coute_ce_que_coute_creuser_son_palier_de_prix()
         {
             foreach (var bonus in RegistreDesBonus.Tous)
                 Comparateur.ComparerATolerance(
                     Economie.CoutDeBonus(Reducteur.EtatInitial(1), bonus),
-                    Economie.CoutBaseDuPalier(bonus.PalierDePrix).Mul(Constantes.COUT_DE_BONUS_RELATIF));
+                    bonus.PrixDuPremierRang.HasValue
+                        ? new Decimal(bonus.PrixDuPremierRang.Value)
+                        : Economie.CoutBaseDuPalier(bonus.PalierDePrix).Mul(Constantes.COUT_DE_BONUS_RELATIF));
+        }
+
+        [Test, Description("#116 Q2 : hors de la Noue, le premier rang est ancré sur le creux qui ouvre le bonus, sous la contenance de la première visite")]
+        public void Le_premier_rang_d_un_lieu_est_ancre_sur_le_creux_qui_l_ouvre()
+        {
+            foreach (var bonus in RegistreDesBonus.Tous.Where(b => b.Assise != null && !b.PrixDuPremierRang.HasValue))
+                Assert.That(bonus.PalierDePrix, Is.EqualTo(Assises.ParId(bonus.Assise).IndexPremierPalier + bonus.MaitriseRequise - 1), bonus.Id);
+        }
+
+        [Test, Description("#162 : la Noue, production seule et additive, ×3,35 au plus ; ses prix sont ceux d'une première vie")]
+        public void La_noue_produit_seulement_et_additivement()
+        {
+            var noue = RegistreDesBonus.Tous.Where(b => b.Assise == "noue").ToList();
+            Assert.That(noue.Select(b => b.Id), Is.EquivalentTo(new[] { "noue-vase", "noue-herbier", "noue-racines", "noue-eau-calme" }));
+            Assert.That(noue.All(b => b.Genre == GenreDeBonus.Production && b.Additif && b.Terme == TermeDeFormule.MultiplicateurDeLieu), Is.True);
+            Assert.That(noue.Sum(b => b.RangMax), Is.EqualTo(18), "les seuils de croissance 3 / 8 / 13 restent sur 18 rangs");
+            var etat = EtatDeTravail.Creer();
+            var vairon = Especes.ParId("vairon");
+            var tout = AvecRangs(etat, ("noue-vase", 5), ("noue-herbier", 5), ("noue-racines", 3), ("noue-eau-calme", 5));
+            Assert.That(Economie.MultiplicateurDeLieu(tout, vairon), Is.EqualTo(1 + 0.5 + 0.75 + 0.6 + 0.5).Within(1e-12));
+            // Aucun coût ne bouge : la Noue ne remet plus rien.
+            Assert.That(Economie.CoutDeDescente(tout, 4).Eq(Economie.CoutDeDescente(etat, 4)), Is.True);
+            Assert.That(Economie.CoutDeNiveau(tout, vairon, 3).Eq(Economie.CoutDeNiveau(etat, vairon, 3)), Is.True);
+            foreach (var b in noue) Assert.That(b.PrixDuPremierRang, Is.LessThanOrEqualTo(50));
         }
 
         [Test, Description("un bonus d'un lieu pas encore atteint est refusé, l'état revient inchangé")]
@@ -167,10 +196,10 @@ namespace IdlePond.Tests
             var etat = EtatDeTravail.Creer();
             var vairon = Especes.ParId("vairon");
             var epinoche = Especes.ParId("epinoche");
-            var avec = AvecRangs(etat, ("noue-herbier", 2));
+            var avec = AvecRangs(etat, ("noue-herbier", 2), ("noue-vase", 1));
             Comparateur.ComparerATolerance(
                 Economie.ProductionDeLEspece(avec, vairon),
-                Economie.ProductionDeLEspece(etat, vairon).Mul(1.25 * 1.25));
+                Economie.ProductionDeLEspece(etat, vairon).Mul(1 + 2 * 0.15 + 0.10));
             Assert.That(Economie.ProductionDeLEspece(avec, epinoche).Eq(Economie.ProductionDeLEspece(etat, epinoche)), Is.True);
             Assert.That(Economie.MultiplicateurDeLieu(avec, epinoche), Is.EqualTo(1));
         }
@@ -189,16 +218,17 @@ namespace IdlePond.Tests
         [Test, Description("un bonus de coût de lieu ne baisse que ce qui se paie dans son lieu")]
         public void Un_bonus_de_cout_de_lieu_ne_baisse_que_ce_qui_se_paie_dans_son_lieu()
         {
-            var etat = Creusee(4);
-            var avec = AvecRangs(etat, ("noue-vase", 2), ("noue-eau-calme", 1), ("noue-racines", 1));
-            Comparateur.ComparerATolerance(Economie.CoutDeDescente(avec, 4), Economie.CoutDeDescente(etat, 4).Mul(0.92 * 0.92));
-            Assert.That(Economie.CoutDeDescente(avec, 7).Eq(Economie.CoutDeDescente(etat, 7)), Is.True);
+            // Le Gour garde ses remises (le pilote de la Noue passe seul en production, #162).
+            var etat = Creusee(13);
+            var avec = AvecRangs(etat, ("gour-roche-tendre", 2), ("gour-vasques", 1), ("gour-abris", 1));
+            Comparateur.ComparerATolerance(Economie.CoutDeDescente(avec, 8), Economie.CoutDeDescente(etat, 8).Mul(0.92 * 0.92));
+            Assert.That(Economie.CoutDeDescente(avec, 19).Eq(Economie.CoutDeDescente(etat, 19)), Is.True);
             var loche = Especes.ParId("loche");
             var chabot = Especes.ParId("chabot");
-            Comparateur.ComparerATolerance(Economie.CoutDeNiveau(avec, loche, 3), Economie.CoutDeNiveau(etat, loche, 3).Mul(0.9));
-            Assert.That(Economie.CoutDeNiveau(avec, chabot, 3).Eq(Economie.CoutDeNiveau(etat, chabot, 3)), Is.True);
-            Comparateur.ComparerATolerance(Economie.CoutDeDeblocage(avec, loche), Economie.CoutDeDeblocage(etat, loche).Mul(0.8));
-            Assert.That(Economie.CoutDeDeblocage(avec, chabot).Eq(Economie.CoutDeDeblocage(etat, chabot)), Is.True);
+            Comparateur.ComparerATolerance(Economie.CoutDeNiveau(avec, chabot, 3), Economie.CoutDeNiveau(etat, chabot, 3).Mul(0.9));
+            Assert.That(Economie.CoutDeNiveau(avec, loche, 3).Eq(Economie.CoutDeNiveau(etat, loche, 3)), Is.True);
+            Comparateur.ComparerATolerance(Economie.CoutDeDeblocage(avec, chabot), Economie.CoutDeDeblocage(etat, chabot).Mul(0.8));
+            Assert.That(Economie.CoutDeDeblocage(avec, loche).Eq(Economie.CoutDeDeblocage(etat, loche)), Is.True);
         }
 
         [Test, Description("une technique de coût vaut partout")]

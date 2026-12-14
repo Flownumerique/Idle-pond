@@ -184,10 +184,16 @@ namespace IdlePond.Noyau
     /// `MaitriseRequise` : pour un bonus de lieu, les paliers ouverts DANS le lieu ; pour une
     /// technique, les paliers ouverts en tout. `PalierDePrix` ancre le prix sur le coût de ce
     /// palier, pour qu'un bonus profond coûte ce que coûte sa profondeur.
+    ///
+    /// Depuis le 2026-12-14 (#162, pilote de la Noue) : `PrixDuPremierRang` remplace l'ancrage
+    /// quand il est donné, `RatioDePrix` le ratio commun, et `Additif` fait d'une production
+    /// une part qui S'AJOUTE aux autres parts additives du lieu (`1 + Σ part × rang`) au lieu
+    /// de se composer. Absents, rien ne change.
     /// </summary>
     public sealed record Bonus(
         string Id, string Assise, GenreDeBonus Genre, TermeDeFormule? Terme, double Part,
-        int RangMax, int MaitriseRequise, int PalierDePrix, CapaciteId? Capacite = null);
+        int RangMax, int MaitriseRequise, int PalierDePrix, CapaciteId? Capacite = null,
+        double? PrixDuPremierRang = null, double? RatioDePrix = null, bool Additif = false);
 
     /* ─── État ────────────────────────────────────────────────────────────── */
 

@@ -28,38 +28,47 @@ namespace IdlePond.Noyau.Donnees
         public static readonly IReadOnlyList<Bonus> Tous = new[]
         {
             /* — La Noue : six paliers, le vairon et la loche ————————————————————— */
-            new Bonus("noue-vase", "noue", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 2),
-            new Bonus("noue-herbier", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 2, 3),
-            new Bonus("noue-racines", "noue", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 3, 3),
-            new Bonus("noue-eau-calme", "noue", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 4, 4),
+            // Pilote du 2026-12-14 (#162 Q1, Q2 ; Findings 17 et 21) : production SEULE, additive
+            // dans le lieu (1 + Σ part × rang, ×3,35 au plus), un achat de première vie aux prix
+            // bas (5 à 50 mana au premier rang, ×3 par rang ; chacun se rembourse en 1 à 5 min à
+            // la production de la Noue quand il s'ouvre, tableau d'amortissement du Finding 17) pour que l'élargissement (#30) se voie
+            // dès la première demi-heure ; dès la vie 2, tout se rachète en une minute. Mêmes
+            // identifiants, rangs et maîtrises : les seuils de croissance 3 / 8 / 13 ne bougent pas.
+            new Bonus("noue-vase", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.10, 5, 1, 1, PrixDuPremierRang: 5, RatioDePrix: 3, Additif: true),
+            new Bonus("noue-herbier", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.15, 5, 2, 1, PrixDuPremierRang: 15, RatioDePrix: 3, Additif: true),
+            new Bonus("noue-racines", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.20, 3, 3, 1, PrixDuPremierRang: 30, RatioDePrix: 3, Additif: true),
+            new Bonus("noue-eau-calme", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.10, 5, 4, 1, PrixDuPremierRang: 50, RatioDePrix: 3, Additif: true),
 
+            // Les autres lieux (2026-12-14, #116 Q2) : le premier rang est ancré sur le creux qui
+            // ouvre le bonus (premier palier du lieu + maîtrise − 1), déjà payé, donc sous la
+            // contenance à la première visite ; avant, deux creux plus profond.
             /* — Le Gour : douze paliers, l'épinoche, le chabot, la lamproie, l'ombre —— */
-            new Bonus("gour-roche-tendre", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 8),
-            new Bonus("gour-courant", "gour", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 10),
-            new Bonus("gour-abris", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 11),
-            new Bonus("gour-vasques", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 13),
+            new Bonus("gour-roche-tendre", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 6),
+            new Bonus("gour-courant", "gour", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 8),
+            new Bonus("gour-abris", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 9),
+            new Bonus("gour-vasques", "gour", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 11),
 
             /* — L'Aven : douze paliers, la néonelle, l'archer, la hachette, le torpillon (2026-12-01).
                Le même gabarit que le Gour, décalé de son premier palier (18). ———————— */
-            new Bonus("aven-veines", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 20),
-            new Bonus("aven-eclat", "aven", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 22),
-            new Bonus("aven-recif", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 23),
-            new Bonus("aven-fossiles", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 25),
+            new Bonus("aven-veines", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 18),
+            new Bonus("aven-eclat", "aven", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 20),
+            new Bonus("aven-recif", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 21),
+            new Bonus("aven-fossiles", "aven", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 23),
 
             /* — La Fosse, la Faille, la Saumure (2026-12-01) : le même gabarit, décalé du premier
                palier de chaque lieu (30, 42, 54). ——————————————————————————————————————— */
-            new Bonus("fosse-glace-friable", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 32),
-            new Bonus("fosse-gel", "fosse", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 34),
-            new Bonus("fosse-cites", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 35),
-            new Bonus("fosse-silence", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 37),
-            new Bonus("faille-basalte", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 44),
-            new Bonus("faille-braise", "faille", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 46),
-            new Bonus("faille-forges", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 47),
-            new Bonus("faille-coulees", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 49),
-            new Bonus("saumure-sel-tendre", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 56),
-            new Bonus("saumure-sel", "saumure", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 58),
-            new Bonus("saumure-ruines", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 59),
-            new Bonus("saumure-memoire", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 61),
+            new Bonus("fosse-glace-friable", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 30),
+            new Bonus("fosse-gel", "fosse", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 32),
+            new Bonus("fosse-cites", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 33),
+            new Bonus("fosse-silence", "fosse", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 35),
+            new Bonus("faille-basalte", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 42),
+            new Bonus("faille-braise", "faille", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 44),
+            new Bonus("faille-forges", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 45),
+            new Bonus("faille-coulees", "faille", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 47),
+            new Bonus("saumure-sel-tendre", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutCreuser, 0.08, 5, 1, 54),
+            new Bonus("saumure-sel", "saumure", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 5, 3, 56),
+            new Bonus("saumure-ruines", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutDeblocage, 0.2, 3, 4, 57),
+            new Bonus("saumure-memoire", "saumure", GenreDeBonus.ReductionDeCout, TermeDeFormule.CoutNiveau, 0.1, 5, 6, 59),
 
             /* — Les techniques : partout ——————————————————————————————————————————— */
             // Allégées le 2026-12-14 (#163, Finding 18) : moins de rangs, maxima presque égaux
