@@ -71,7 +71,7 @@ namespace IdlePond.Jeu.Scene
             if (catalogue != null && catalogue.Eclat != null)
                 foreach (var gerbe in enCours)
                 {
-                    var couleurs = Gerbes.CouleursDe(gerbe.Genre);
+                    var couleurs = Gerbes.CouleursDe(gerbe);
                     foreach (var p in Gerbes.Points(gerbe, instant))
                     {
                         if (utilisees == pieces.Count)
