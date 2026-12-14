@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette WebGL Idle Pond</title>
+<meta name="claude:search" content="Grille de recette d'un jeu web : une liste de scénarios à cocher OK, KO ou non testé par appareil, avec une note par ligne. Elle donne des codes de partie à copier pour sauter à des moments avancés et produit un rapport de recette à copier. Ressemble à une checklist de tests manuels ou une feuille de QA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123544);--ink:light-dark(#13242e,#e6f1f4);--mute:light-dark(#4d6470,#9db6c0);--line:light-dark(#d9dccb,#21404e);--brown:light-dark(#a8551b,#e39a5f);--mag:#d6127e;--ok:light-dark(#1f7a4a,#5fd39a);--ko:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sea);padding:20px 16px 16px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 8px;font-weight:800}
+p{margin:4px 0}
+a{color:var(--brown)}
+.sub{color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+button{font:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin-top:8px}
+.bar i{display:block;height:100%}
+.counts{display:flex;flex-wrap:wrap;gap:14px;font-weight:600;margin-top:6px}
+main{padding:0 16px 60px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.tools label{display:flex;gap:6px;align-items:center;min-height:44px}
+.parties{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.partie{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.partie b{font-size:17px}
+.partie small{color:var(--mute)}
+.row{border-top:1.5px solid var(--line);padding:12px 0;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px}
+.row .n{font-weight:800;font-size:20px;color:var(--brown)}
+.row .t{font-weight:600}
+.row .a{color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.tag{border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.tag.R{border-color:var(--mag);color:var(--mag);font-weight:600}
+.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.acts button{min-width:64px}
+.acts button.on.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.acts button.on.ko{background:var(--ko);border-color:var(--ko);color:#fff}
+.acts button.on.nt{background:var(--mute);border-color:var(--mute);color:#fff}
+.acts input{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.copy{border-color:var(--brown);color:var(--brown)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+textarea{width:100%;min-height:220px;font:13px/1.4 ui-monospace,monospace;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none}
+summary{cursor:pointer;min-height:44px;padding-top:8px}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Recette WebGL</h1>
+  <p>Build <b id="sha">75b8d3c</b> en ligne sur <a href="https://webgl-coral.vercel.app">webgl-coral.vercel.app</a>. Réglages ▸ À propos doit afficher le même SHA.</p>
+  <p class="sub" id="store">Connexion à la base…</p>
+  <div class="seg" id="devs" role="group" aria-label="Appareil"></div>
+  <div class="bar" id="bar"></div>
+  <div class="counts" id="counts"></div>
+</div></header>
+<main><div class="wrap">
+  <div class="tools">
+    <label><input type="checkbox" id="fTodo"> À faire seulement</label>
+    <label><input type="checkbox" id="fR"> Matériel réel (R) seulement</label>
+    <button id="rep" class="copy">Copier le rapport</button>
+  </div>
+  <textarea id="repOut" class="hide" readonly aria-label="Rapport"></textarea>
+
+  <details id="pdet"><summary><h2 style="display:inline">Parties de recette (10 codes)</h2></summary>
+  <p class="sub">Des codes de partie pour sauter à un moment avancé. Dans un profil de navigateur dédié, jamais ta partie personnelle : Réglages ▸ Jeu ▸ Code de partie ▸ Importer. Joueur simulé, graine 7 : pour voir un moment, pas pour mesurer le rythme.</p>
+  <div class="parties" id="parties"><p class="sub">Chargement des codes…</p></div>
+  </details>
+
+  <div id="list"></div>
+</div></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const DEVS=[["iphone","iPhone Safari"],["pc","PC Chromium"],["android","Android Chrome"],["ipad","iPad Safari"]];
+const S=[
+["3.1 Identité et chargement",[
+[1,"version.json, puis l'accueil et Réglages ▸ À propos","SHA et date identiques au commit publié, arbre_modifie faux","E","#48"],
+[2,"Même URL après un nouveau déploiement, sans vider le cache","version.json à jour ; l'écran affiche le build réellement chargé","E","#48"],
+[3,"Chargement à froid (cache vidé), réseau normal","jauge réelle, jeu jouable ; noter le temps de démarrage","R","#49"],
+[4,"Chargement à chaud (rechargement)","plus rapide qu'à froid ; partie reprise","R","#49"],
+[5,"Réseau « Slow 3G »","« Le chargement est lent… » après ~12 s sans progrès","E","#49"],
+[6,"Hors ligne avant chargement ; loader bloqué ; data.unityweb bloqué","message français adapté + Réessayer ; détail en console seulement","E","#49"],
+[7,"Hors ligne puis en ligne, Réessayer","la page se recharge, une instance, sauvegarde toujours là","E","#49"],
+[8,"WebGL désactivé ; navigation privée","WebGL absent : message sans Réessayer ; en privé : jeu chargé, sauvegarde non durable annoncée","E","#49"]]],
+["3.2 Partie neuve",[
+[9,"Première visite : préambule, premiers gestes, descente","aucun spoiler, guide passable et reprenable","R","#21"],
+[10,"Gain au toucher : rafales, eau claire puis sombre","gain à chaque geste, pas de double comptage, retour lisible","R","#21"],
+[11,"Recrutement, premières brasses, premiers objectifs","aperçus cohérents, menus révélés seulement quand mérités","R","#22"]]],
+["3.3 Sauvegarde, reprise, absence",[
+[12,"Jouer 1 min, recharger","partie reprise, au plus ~10 s perdues","R","#50"],
+[13,"Changer d'onglet puis revenir","« Enregistrée à hh:mm:ss » dans Réglages ▸ Sauvegarde","R","#50"],
+[14,"Verrouiller le téléphone, déverrouiller, recharger","reprise correcte","R","#50"],
+[15,"Fermeture forcée de l'onglet ou de l'application","perte ~10 s au plus ; jamais de fichier illisible","R","#50"],
+[16,"Stockage bloqué ou plein (devtools)","échec dit honnêtement, avec la dernière heure confirmée","E","#50"],
+[17,"Export du code, effacer, import valide ; import invalide ; import annulé","valide : partie identique ; sinon partie inchangée, message clair","E","#50"],
+[18,"Import d'un code d'ancien schéma","migré sans perte","E","#50"],
+[19,"Revenir après une longue absence, puis recharger tout de suite","bilan d'absence réel, crédité une seule fois","R","#50"],
+[20,"Code de partie altéré","« illisible », propose de recommencer ou la copie de secours","E","#50"]]],
+["3.4 Progression et partie avancée",[
+[21,"Achats et aperçus ; défiler jusqu'à la dernière ligne de chaque panneau","aperçu = résultat ; panneaux non bloquants ; dernière ligne atteignable","R","#56","vie1-deux-tribus"],
+[22,"Expédition : départ, retour, reload, annulation par renaissance","une à la fois, retour crédité une fois, widget et Carnet cohérents","E","#43","expedition-en-route"],
+[23,"Renaissance : confirmer, annuler, recharger au milieu","pas de double gain ; acquis et pertes conformes à l'aperçu","E","#44","vie1-prete-a-renaitre"],
+[24,"Reliques, offrandes, générique, retour","état conservé, retour à la mare","E","#53","fond"]]],
+["3.5 Carte, vues, réglages",[
+[25,"Carte des profondeurs : anciens étages, pan, rotation, retour","aucun lieu non atteint révélé, aucun achat involontaire","R","#41","vie1-gour"],
+[26,"Trois vues de contemplation, retour aux anciens lieux","cohérentes ; retour sans changement","E","#46"],
+[27,"Réglages : six catégories, appliqués, gardés après reload, Rétablir","partie intacte ; taille et contraste appliqués","E","#66"],
+[28,"Mouvement réduit (système puis réglage)","animations atténuées partout","E","#59"],
+[29,"Carnet : chapitres non lus, retour avec contexte","aucun spoiler","E","#39"]]],
+["3.6 Zones sûres et cibles tactiles",[
+[30,"Encoche et barre d'accueil, portrait et paysage","rien de masqué","R","#51"],
+[31,"Rotation pendant un achat, un tiroir ouvert, la carte","pas de perte d'état, pas de geste fantôme","R","#51"],
+[32,"Cibles tactiles : boutons, dock, onglets, puces, curseurs","toucher fiable du pouce ; noter les cibles ratées","R","#51"],
+[33,"Tiroirs : toucher le voile","rien ne se déclenche dessous","R","#51"]]],
+["3.7 Performances",[
+[34,"Démarrage froid et chaud (clic jusqu'à jouable)","noter les deux temps","R","#52"],
+[35,"Fluidité de la mare, partie neuve puis avancée","~30 i/s mobile, 60 PC ; noter","R","#52","aven-echos"],
+[36,"Modes 30 / 60 / sans limite et économie","la cadence change, le débit du jeu non","R","#52"],
+[37,"Mémoire après 10 min, arrière-plan, rotation","pas de plantage (surtout Safari iOS)","R","#52"],
+[38,"Température et batterie sur 15 min","noter, ou « indisponible »","R","#52"]]],
+["3.8 Lot de décembre",[
+[39,"Ligne et fiche d'espèce, deux tribus","niveau, mana/s, Améliorer ; Observer et Découvrir son histoire ; anneau Regard ; fiche gardée quand le volet change de taille","R","#31","vie1-deux-tribus"],
+[40,"Cartes d'achat : temps estimé et cause de blocage","abordable / inabordable cohérent dans la mare et les panneaux ; Dédier attend sa vraie condition","E","#56","vie1-prete-a-renaitre"],
+[41,"Achats ×10 et Max","prix total annoncé ; un seul retour sonore et tactile","E","#57","vie1-gour"],
+[42,"Revisiter chaque étage : carte, fiche de tribu, flèches, molette, glisser","fiche du lieu avec magie et marque ; voyage en cours affiché sur sa destination","R","#28 #41","expedition-en-route"],
+[43,"Trois cadrages dans la Noue élargie, portrait","le lieu prend ~50 % de l'écran ; largeurs acquises visibles ; rotation","R","#29 #34","vie1-gour"],
+[44,"Noue élargie : nager à travers l'ancien bord","coutures invisibles, passage fluide, seuils 3 / 8 / 13","R","#30","reveil-au-refuge"],
+[45,"Portrait de l'alevin sur petit téléphone","lisible ; on reconnaît son alevin dans la mare","R","#20","aven-echos"],
+[46,"Premiers gestes chronométrés, partie neuve","noter le temps jusqu'à la première descente (hypothèse 3 min)","R","#21 #22"],
+[47,"L'œuf : préparer et dépenser séparés","acquis %, contenance avant / après, Rester toujours possible, bilan immédiat","E","#44 #115","vie1-prete-a-renaitre"],
+[48,"Tes vies, après une renaissance","historique lisible, sans donnée inventée","E","#45","vie1-prete-a-renaitre"],
+[49,"Retour d'expédition","retour chiffré avec son rendement ; l'œuf avertit de l'annulation","E","#43 #65","expedition-en-route"],
+[50,"Reprise du contexte : fermer sur un étage, rouvrir ; renaître ; importer","même regard à la reprise ; le fond après une renaissance ; regard revalidé après import","R","#124","vie1-gour"],
+[51,"Fichier de partie : export puis import par fichier","partie identique ; sur iPhone via Fichiers","R","#137"],
+[52,"Sons d'interface","coupés par défaut ; six sons discrets ; rafale limitée","R","#136"],
+[53,"PC : trois colonnes, clavier","Tab, Entrée, Espace partout ; focus visible ; volet épinglé","E","#135"],
+[54,"Accueil et pictogrammes des réglages","vraie mare à l'accueil ; coffre et accessibilité lisibles","E","#66"],
+[55,"Corps de l'alevin","ventre, pendeloques des reliques tenues, paliers de croissance, dans la mare et le portrait","E","#63","aven-echos"],
+[56,"Éveils du héros","runes I visibles, rubans II, anneau III, aura IV ; silhouette dorée reconnaissable","E","#134","saumure"],
+[57,"Tribus III à VI redessinées","silhouettes et noms ; textes longs de l'Aven au Carnet au seuil 25","E","#131","aven-echos"],
+[58,"Phénomènes de la mare","pluie (toutes les 4 min), floraison au premier retour dans la Noue, échos du récif dans l'Aven, danse du Courant, lucioles ; mouvement réduit","E","#85","aven-echos"],
+[59,"Refuge proposé","arche affaissée ; toucher l'arche ouvre la fiche du refuge ; Lobé présent","R","#73 #74 #133","refuge-propose"],
+[60,"Bâtir le refuge depuis la partie « proposé » si le mana suffit","éclair de Sève le long de l'arche ; arche tenue lisible d'un coup d'œil ; Feuille puis Bossu","R","#74 #133","refuge-propose"],
+[61,"Réveil au refuge","premier retour à la Noue mis en scène ; échos des achats automatiques, poussière douce, « Ton chemin se refait seul »","E","#77 #99","reveil-au-refuge"],
+[62,"Récit des actes I à III au « tu »","relire au Carnet ; accords et formules justes","E","#132","vie1-gour"]]]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ALL=S.flatMap(([,r])=>r);
+let dev="iphone",res={},db=null,parties=[];
+try{dev=localStorage.getItem("rec-dev")||dev}catch(e){}
+try{res=JSON.parse(localStorage.getItem("rec-res")||"{}")}catch(e){}
+const key=n=>dev+"-"+n;
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1800)};
+async function copy(text,label){try{await navigator.clipboard.writeText(text);toast(label+" copié")}catch(e){const o=$("#repOut");o.value=text;o.classList.remove("hide");o.focus();o.select();toast("Copie refusée : texte sélectionné ci-dessus")}}
+
+function renderDevs(){$("#devs").innerHTML=DEVS.map(([id,l])=>`<button data-dev="${id}" aria-pressed="${id===dev}">${l}</button>`).join("")}
+function stats(){let c={ok:0,ko:0,nt:0};for(const r of ALL){const v=res[key(r[0])];if(v&&c[v.s]!=null)c[v.s]++}c.todo=ALL.length-c.ok-c.ko-c.nt;return c}
+function renderStats(){const c=stats(),t=ALL.length,w=x=>(100*x/t)+"%";
+$("#bar").innerHTML=`<i style="width:${w(c.ok)};background:var(--ok)"></i><i style="width:${w(c.ko)};background:var(--ko)"></i><i style="width:${w(c.nt)};background:var(--mute)"></i>`;
+$("#counts").innerHTML=`<span>${c.ok} OK</span><span>${c.ko} KO</span><span>${c.nt} non testé</span><span>${c.todo} à faire</span>`}
+function partieName(id){const p=parties.find(x=>x.id===id);return p?p.titre:id}
+function renderList(){const todo=$("#fTodo").checked,onlyR=$("#fR").checked;
+$("#list").innerHTML=S.map(([h,rows])=>{const html=rows.filter(r=>(!todo||!res[key(r[0])])&&(!onlyR||r[3]==="R")).map(r=>{const v=res[key(r[0])]||{};const p=r[5];
+return `<div class="row" data-n="${r[0]}"><div class="n">${r[0]}</div><div><div class="t">${esc(r[1])}</div><div class="a">${esc(r[2])}</div>
+<div class="meta"><span class="tag ${r[3]}">${r[3]==="R"?"matériel réel":"émulation possible"}</span><span class="tag">${esc(r[4])}</span>${p?`<button class="copy" data-code="${p}">Partie : ${esc(partieName(p))}</button>`:""}</div></div>
+<div class="acts">${[["ok","OK"],["ko","KO"],["nt","Non testé"]].map(([s,l])=>`<button class="${s}${v.s===s?" on":""}" data-s="${s}" aria-pressed="${v.s===s}">${l}</button>`).join("")}
+<input data-note value="${esc(v.note||"")}" placeholder="Note, anomalie, mesure" aria-label="Note ${r[0]}"></div></div>`}).join("");
+return html?`<h2>${h}</h2>${html}`:""}).join("")||"<p class='sub'>Tout est fait pour cet appareil.</p>"}
+function renderParties(){$("#parties").innerHTML=parties.length?parties.map(p=>`<div class="partie"><b>${esc(p.titre)}</b><small>Vie ${esc(p.vie)} · ${esc(p.creux)} creux · pour ${esc(p.pourquoi)}</small><button class="copy" data-code="${esc(p.id)}">Copier le code</button></div>`).join(""):"<p class='sub'>Codes indisponibles.</p>"}
+
+async function save(n,patch){const k=key(n);const v={...(res[k]||{}),...patch,n,dev,date:new Date().toLocaleString("fr-FR")};if(!v.s&&!v.note){delete res[k]}else res[k]=v;
+try{localStorage.setItem("rec-res",JSON.stringify(res))}catch(e){}
+if(db){try{if(res[k])await db.doc("resultats/"+k).set(v);else await db.doc("resultats/"+k).delete()}catch(e){$("#store").textContent="Échec d'écriture dans la base : gardé dans ce navigateur seulement."}}
+renderStats()}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.dev){dev=b.dataset.dev;try{localStorage.setItem("rec-dev",dev)}catch(x){}renderDevs();renderStats();renderList();return}
+if(b.dataset.code){const p=parties.find(x=>x.id===b.dataset.code);if(p)copy(p.code,"Code « "+p.titre+" »");else toast("Code pas encore chargé");return}
+if(b.dataset.s){const row=b.closest(".row"),n=+row.dataset.n,cur=(res[key(n)]||{}).s,s=cur===b.dataset.s?"":b.dataset.s;
+row.querySelectorAll("[data-s]").forEach(x=>{const on=x.dataset.s===s;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});save(n,{s});return}
+if(b.id==="rep")copy(report(),"Rapport")});
+document.addEventListener("change",e=>{if(e.target.matches("[data-note]")){save(+e.target.closest(".row").dataset.n,{note:e.target.value})}else if(e.target.matches("#fTodo,#fR"))renderList()});
+
+function report(){const d=DEVS.find(x=>x[0]===dev)[1],c=stats();const L=[];
+L.push(`Recette WebGL — ${new Date().toLocaleDateString("fr-FR")}`,`Commit / build : ${$("#sha").textContent}   URL : https://webgl-coral.vercel.app`,`Appareil / navigateur : ${d}`,`Parties utilisées : codes de recette (graine 7) et partie neuve, profil dédié`,"",
+"Suites automatisées (2026-12-14, 75b8d3c)","- EditMode : 1115 réussis, 16 ignorés, 1 inconcluant (Assume), 0 échec   PlayMode : 114 réussis, 3 ignorés, 0 échec","- Gabarit node : non exécuté (Playwright absent)","",
+`Matrice : ${c.ok} OK, ${c.ko} KO, ${c.nt} non testé, ${c.todo} non joué`);
+for(const [h,rows] of S){L.push("",h);for(const r of rows){const v=res[key(r[0])]||{};const s={ok:"OK",ko:"KO",nt:"non testé"}[v.s]||"non joué";L.push(` ${r[0]}: ${s}${v.note?" — "+v.note:""}  (${r[4]})`)}}
+const kos=ALL.filter(r=>(res[key(r[0])]||{}).s==="ko");L.push("","Anomalies : "+(kos.length?kos.map(r=>`n° ${r[0]} ${r[1]}`).join(" ; "):"aucune"),"Décision : "+(kos.length?"pas prêt":"à décider"));return L.join("\n")}
+
+renderDevs();renderStats();renderList();
+fetch("parties-de-recette.json").then(r=>r.json()).then(j=>{parties=j;renderParties();renderList()}).catch(()=>{$("#parties").innerHTML="<p class='sub'>Les codes n'ont pas pu être chargés.</p>"});
+
+const t=setTimeout(()=>{if(!db)$("#store").textContent="Base indisponible : les résultats restent dans ce navigateur."},10000);
+(async()=>{try{db=await window.claude?.use?.("db")}catch(e){db=null}
+if(!db){clearTimeout(t);$("#store").textContent="Base indisponible : les résultats restent dans ce navigateur.";return}
+try{const snap=await db.collection("resultats").get();clearTimeout(t);
+for(const d of snap.docs){const v=d.data();res[d.id]={...v}}
+try{localStorage.setItem("rec-res",JSON.stringify(res))}catch(e){}
+$("#store").textContent="Résultats enregistrés dans la base de la page : ils te suivent d'un appareil à l'autre.";renderStats();renderList()}
+catch(e){clearTimeout(t);$("#store").textContent="Lecture de la base impossible : résultats gardés dans ce navigateur."}})();
+}
+</script>
+</body>
+</html>

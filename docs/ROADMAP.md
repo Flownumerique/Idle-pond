@@ -12,6 +12,11 @@ archivée : [`archive/ROADMAP-2026-12-02.md`](archive/ROADMAP-2026-12-02.md).
 
 ---
 
+> **2026-12-14 : l'ordre de travail suit désormais
+> [`etudes/2026-12-14-roadmap-proposee.md`](etudes/2026-12-14-roadmap-proposee.md)**, validé par
+> l'auteur : A preuve (recette, runner) · B vraie partie · C un lot d'arbitrages économiques puis de
+> code · D refuge vécu, puis le Gour. Les phases ci-dessous restent la carte des tickets.
+
 ## Le cap
 
 **Un jeu réellement jouable, cohérent et agréable, avant de multiplier les mécaniques**
