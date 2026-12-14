@@ -37,7 +37,11 @@ focus, verrouillage), le réseau, la mémoire et la fluidité sur appareil. C'es
    `outils/servir.py`). Noter le SHA : `git log -1 --format=%H`.
 2. Profil navigateur **dédié** ou fenêtre neuve ; jamais la partie personnelle. Préparer un
    code de partie d'avance (neuve, avancée proche d'une renaissance, ancien schéma) pour
-   l'import. Vider IndexedDB entre deux parcours qui exigent une partie neuve
+   l'import. **Parties de recette** (2026-12-14) : `bash outils/unity.sh tests EditMode
+   IdlePond.Tests.PartiesDeRecetteTests` écrit dans `Logs/recette/` dix codes relus par le vrai
+   import (vie 1 à deux tribus, percée du Gour, prête à renaître, expédition en route, Aven à
+   quatre creux, refuge proposé, bâti, réveil au refuge, Saumure, fond). Joueur simulé, graine 7 :
+   pour voir un moment, jamais pour mesurer le rythme. Vider IndexedDB entre deux parcours qui exigent une partie neuve
    (devtools ▸ Application ▸ IndexedDB ▸ `/idbfs`).
 3. Matériel : Chromium ordinateur ; Safari iOS (réel) ; Android Chrome ; tablette si possible.
 4. Ouvrir le rapport (§5) et le remplir au fil de l'eau.
@@ -133,6 +137,41 @@ Protocole de [Accueil et Réglages](UI-UX-V2-ACCUEIL-REGLAGES.md) §8 : appareil
 
 Aussi à mesurer par le ticket (recette V2) : lecture solde/revenu/action en 5 s, achat courant
 en 1 geste, reprise en 30 s.
+
+### 3.8 Lot de décembre (ajouté le 2026-12-14)
+
+Ce que les tickets « en attente de recette » demandent en plus des lignes ci-dessus. La partie
+indiquée est un code de `Logs/recette/`.
+
+| # | Ticket | Scénario | Résultat attendu | Partie | App. |
+|---|---|---|---|---|---|
+| 39 | #31 | ligne et fiche d'espèce, deux tribus | niveau, mana/s, Améliorer ; Observer, Découvrir son histoire ; anneau Regard ; fiche gardée quand le volet change de taille | vie1-deux-tribus | R |
+| 40 | #56 | cartes d'achat | temps estimé et cause de blocage ; abordable cohérent mare et panneaux ; Dédier sur sa vraie condition | vie1-prete-a-renaitre | E |
+| 41 | #57 | ×10 et Max | prix total annoncé ; un seul retour | vie1-gour | E |
+| 42 | #28, #41 | revisiter chaque étage (carte, fiche, flèches, molette, glisser) | fiche du lieu (magie, marque) ; voyage affiché sur sa destination | expedition-en-route | R |
+| 43 | #29, #34 | trois cadrages, portrait | lieu ~50 % de l'écran ; largeurs acquises visibles ; rotation | vie1-gour | R |
+| 44 | #30 | nager à travers l'ancien bord de la Noue | coutures invisibles ; seuils 3 / 8 / 13 | reveil-au-refuge | R |
+| 45 | #20 | portrait sur petit téléphone | lisible ; son alevin reconnu dans la mare | aven-echos | R |
+| 46 | #21, #22 | premiers gestes chronométrés | temps jusqu'à la première descente noté (hypothèse 3 min) | neuve | R |
+| 47 | #44, #115 | l'œuf | acquis %, contenance avant / après, Rester toujours possible, bilan immédiat | vie1-prete-a-renaitre | E |
+| 48 | #45 | Tes vies | historique après une renaissance | vie1-prete-a-renaitre | E |
+| 49 | #43, #65 | retour d'expédition | retour chiffré avec rendement ; l'œuf avertit de l'annulation | expedition-en-route | E |
+| 50 | #124 | reprise du contexte | même regard à la reprise ; le fond après renaissance ; regard revalidé après import | vie1-gour | R |
+| 51 | #137 | fichier de partie | export puis import par fichier ; iPhone via Fichiers | — | R |
+| 52 | #136 | sons d'interface | coupés par défaut ; discrets ; rafale limitée | — | R |
+| 53 | #135 | PC, clavier | trois colonnes ; Tab, Entrée, Espace ; focus visible ; volet épinglé | — | E |
+| 54 | #66 | accueil, pictogrammes | vraie mare ; coffre et accessibilité lisibles | — | E |
+| 55 | #63 | corps de l'alevin | ventre, pendeloques, paliers, mare et portrait | aven-echos | E |
+| 56 | #134 | éveils | runes, rubans, anneau, aura ; silhouette dorée reconnaissable | saumure | E |
+| 57 | #131 | tribus III à VI | silhouettes, noms ; textes longs de l'Aven au seuil 25 | aven-echos | E |
+| 58 | #85 | phénomènes | pluie, floraison, échos du récif, danse du Courant, lucioles ; mouvement réduit | aven-echos | E |
+| 59 | #73, #74, #133 | refuge proposé | arche affaissée ; toucher l'arche ouvre sa fiche ; Lobé | refuge-propose | R |
+| 60 | #74, #133 | bâtir le refuge | éclair de Sève ; arche tenue lisible ; Feuille puis Bossu | refuge-propose | R |
+| 61 | #77, #99 | réveil au refuge | premier retour à la Noue ; échos des achats automatiques, poussière douce, « Ton chemin se refait seul » | reveil-au-refuge | E |
+| 62 | #132 | récit des actes I à III | relu au Carnet, au « tu » | vie1-gour | E |
+
+Une grille interactive de ces 62 lignes (OK / KO / non testé, notes, codes à copier, rapport au
+format §5) est générée depuis `outils/recette/grille.html`.
 
 ## 4. Après chaque correction
 

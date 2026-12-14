@@ -1,6 +1,6 @@
 # Roadmap proposée après les études de Codex
 
-Date : 2026-12-14. Statut : **proposition à valider par l'auteur**. Une fois validée, elle remplace
+Date : 2026-12-14. Statut : **ordre validé par l'auteur le 2026-12-14** ; les arbitrages du §3 restent à rendre. Une fois validée, elle remplace
 l'ordre de [`ROADMAP.md`](../ROADMAP.md) (tenue au 2026-12-09) et [`ROADMAP-TICKETS.md`](../ROADMAP-TICKETS.md)
 se remet à jour. Rien n'est décidé ici : les arbitrages listés au §3 restent à trancher.
 
