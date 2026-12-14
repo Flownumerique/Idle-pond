@@ -33,6 +33,8 @@ namespace IdlePond.Jeu.Scene
             /// Dessiné en grand (quatre images) : seulement quand l'alevin l'a rattrapé.
             public bool EnGrand;
             public Sprite[] Images;
+            /// #141 : sa tribu est en expédition. Dessiné mais caché, sauf le temps de son départ.
+            public bool Absent;
         }
 
         /// Un chabot pétrifié : la teinte de la pierre, multipliée à son dessin.
@@ -74,6 +76,7 @@ namespace IdlePond.Jeu.Scene
                 var images = catalogue.ImagesDeLEspece(p.Espece.Id);
                 var effectif = VueDeScene.EffectifDesPoissons(p.Espece.Niveau);
                 var accroche = p.Espece.Id == Tribus.LAMPROIE;
+                var absent = p.EnVoyage;
 
                 // Le représentant d'abord : c'est lui qu'on suit des yeux (le fil des lamproies
                 // part de lui, le mirage se pose près de lui). Un seul par tribu.
@@ -93,8 +96,9 @@ namespace IdlePond.Jeu.Scene
                         Rendu = Briques.Poser(racine, p.Espece.Id + " (représentant)", portraits[0], trajetR.X0, trajetR.Y, OrdreDeRendu.REPRESENTANTS),
                         Trajet = trajetR, Espece = p.Espece.Id, Largeur = cadreR.Largeur, Hauteur = cadreR.Hauteur, Bande = p.Index,
                         Numero = accroche ? 1 : -1, Effectif = effectif, Accroche = accroche, Representant = true, Images = portraits,
-                        EnGrand = enGrand,
+                        EnGrand = enGrand, Absent = absent,
                     });
+                    tous[tous.Count - 1].Rendu.enabled = !absent;
                 }
 
                 for (var numero = 0; numero < effectif; numero++)
@@ -107,8 +111,9 @@ namespace IdlePond.Jeu.Scene
                     tous.Add(new Nageur
                     {
                         Rendu = rendu, Trajet = trajet, Espece = p.Espece.Id, Largeur = largeur, Hauteur = cadre.Hauteur, Bande = p.Index,
-                        Numero = numero, Effectif = effectif, Accroche = accroche, Images = images,
+                        Numero = numero, Effectif = effectif, Accroche = accroche, Images = images, Absent = absent,
                     });
+                    rendu.enabled = !absent;
                 }
             }
         }
@@ -122,7 +127,7 @@ namespace IdlePond.Jeu.Scene
         {
             foreach (var n in tous)
             {
-                if (n.Espece != espece || n.Rendu == null) continue;
+                if (n.Espece != espece || n.Rendu == null || n.Absent) continue;
                 var p = n.Rendu.transform.localPosition;
                 var gauche = n.Rendu.flipX ? (int)p.x - n.Largeur : (int)p.x;
                 return new Pixel(gauche + n.Largeur / 2, (int)p.y + n.Hauteur / 2);
@@ -134,7 +139,7 @@ namespace IdlePond.Jeu.Scene
         public bool PremierVersLaDroite(string espece)
         {
             foreach (var n in tous)
-                if (n.Espece == espece && n.Rendu != null) return !n.Rendu.flipX;
+                if (n.Espece == espece && n.Rendu != null && !n.Absent) return !n.Rendu.flipX;
             return true;
         }
 
@@ -149,7 +154,16 @@ namespace IdlePond.Jeu.Scene
             var avancementDeLaVague = vague != null ? vague.Avancement(secondes) : 0;
             foreach (var n in tous)
             {
-                if (n.Rendu == null || n.Bande < premiere || n.Bande > derniere) continue;
+                if (n.Rendu == null) continue;
+                // #141 : partie en expédition, la tribu ne se voit plus, sauf le temps de son départ.
+                var depart = n.Absent ? reactions?.DepartDe(n.Espece, secondes) : null;
+                if (n.Absent && depart == null)
+                {
+                    if (n.Rendu.enabled) n.Rendu.enabled = false;
+                    continue;
+                }
+                if (n.Bande < premiere || n.Bande > derniere) continue;
+                if (n.Absent && !n.Rendu.enabled) n.Rendu.enabled = true;
 
                 // La pierre ne nage pas : le chabot reste où l'eau trouble l'a pris.
                 if (n.Espece == Tribus.CHABOT && tribus.ChabotsPetrifies)
@@ -180,6 +194,20 @@ namespace IdlePond.Jeu.Scene
                 if (entree != null)
                 {
                     x += Tribus.DecalageDEntree(entree.Avancement(secondes), x + n.Largeur + 4);
+                    versLaDroite = true;
+                }
+
+                // #141 : la troupe qui part quitte la bande par la gauche ; celle qui revient y rentre.
+                if (depart != null)
+                {
+                    x += Tribus.DecalageDeDepart(depart.Avancement(secondes), x + n.Largeur + 4);
+                    versLaDroite = false;
+                }
+                var retour = n.Absent ? null : reactions?.RetourDe(n.Espece, secondes);
+                if (retour != null)
+                {
+                    var rangDansLaTroupe = n.Representant ? 0 : n.Numero + 1;
+                    x += Tribus.DecalageDEntree(Tribus.AvancementDansLaTroupe(retour.Avancement(secondes), rangDansLaTroupe), x + n.Largeur + 4);
                     versLaDroite = true;
                 }
 

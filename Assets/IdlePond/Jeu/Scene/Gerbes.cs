@@ -39,6 +39,17 @@ namespace IdlePond.Jeu.Scene
         /// Un creux rouvert seul par « Galeries connues » (#99) : la roche cède en poussière
         /// douce — moins d'éclats, plus courts, couleur de roche seulement.
         Poussiere,
+        /// Une tribu revient d'expédition (#141, validé le 2026-12-14) : quand le banc a repris sa
+        /// place, quelques étincelles d'or pâle montent de lui. Discret : pas d'éclair, pas de
+        /// chiffre — le montant reste dans l'annonce.
+        RetourDExpedition,
+        /// Le même retour en mouvement réduit : une étincelle, immobile.
+        RetourFixe,
+        /// Elle rapporte une relique (#141) : une petite breloque, avec un éclat en croix, qui
+        /// monte vers le haut de l'écran. Seulement si une relique a vraiment été trouvée.
+        Relique,
+        /// La relique en mouvement réduit : la breloque, immobile, sans éclat.
+        ReliqueFixe,
     }
 
     /// `Origine` : d'où elle jaillit, en pixels de la scène ; `Debut` : l'instant de la scène.
@@ -69,6 +80,10 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Echo => 0.5,
             GenreDeGerbe.EchoFixe => 0.5,
             GenreDeGerbe.Poussiere => 0.9,
+            GenreDeGerbe.RetourDExpedition => 1.0,
+            GenreDeGerbe.RetourFixe => 0.8,
+            GenreDeGerbe.Relique => 1.8,
+            GenreDeGerbe.ReliqueFixe => 1.8,
             _ => 1.6,
         };
 
@@ -86,6 +101,10 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Echo => 6,
             GenreDeGerbe.EchoFixe => 1,
             GenreDeGerbe.Poussiere => 7,
+            GenreDeGerbe.RetourDExpedition => 6,
+            GenreDeGerbe.RetourFixe => 1,
+            GenreDeGerbe.Relique => 12,
+            GenreDeGerbe.ReliqueFixe => 8,
             _ => 18,
         };
 
@@ -104,6 +123,9 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Regard => new[] { 0xD8FFF0, 0xBFEAFF },
             GenreDeGerbe.Echo or GenreDeGerbe.EchoFixe => new[] { 0xBFEAFF, 0xD8FFF0 },
             GenreDeGerbe.Poussiere => RegistreDArt.DecorDe("noue").Roche,
+            GenreDeGerbe.RetourDExpedition or GenreDeGerbe.RetourFixe => new[] { 0xFFECAA, 0xFFFBEA },
+            // La breloque : le crème de l'éveil, l'or, l'or sombre de son anneau.
+            GenreDeGerbe.Relique or GenreDeGerbe.ReliqueFixe => new[] { 0xFFFBEA, 0xFFE070, 0xC8963C },
             _ => new[] { 0x4A3424, 0x6A4C30 },
         };
 
@@ -118,7 +140,8 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.Percee => couleur < 3,
             // Le regard aussi : un banc observé au fond, dans l'ombre, doit rester trouvable.
             GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente or GenreDeGerbe.Refuge or GenreDeGerbe.Regard
-                or GenreDeGerbe.Echo or GenreDeGerbe.EchoFixe => true,
+                or GenreDeGerbe.Echo or GenreDeGerbe.EchoFixe
+                or GenreDeGerbe.RetourDExpedition or GenreDeGerbe.RetourFixe or GenreDeGerbe.Relique or GenreDeGerbe.ReliqueFixe => true,
             _ => false,
         };
 
@@ -153,6 +176,7 @@ namespace IdlePond.Jeu.Scene
                 var u = (h % 1000u) / 1000.0;
                 var v = ((h >> 10) % 1000u) / 1000.0;
                 double dx, dy;
+                int? couleur = null;
                 switch (gerbe.Genre)
                 {
                     case GenreDeGerbe.RocheQuiCede:
@@ -199,6 +223,37 @@ namespace IdlePond.Jeu.Scene
                         dx = (u - 0.5) * 30 * a;
                         dy = -(v * 4 * a + 18 * a * a);
                         break;
+                    case GenreDeGerbe.RetourDExpedition:
+                        // Quelques étincelles qui montent du banc, chacune de son côté.
+                        dx = (u - 0.5) * 24 + Math.Sin(age * 4 + i) * 1.5;
+                        dy = 2 + v * 4 + 16 * a;
+                        break;
+                    case GenreDeGerbe.RetourFixe:
+                        dx = 0;
+                        dy = 4;
+                        break;
+                    case GenreDeGerbe.Relique:
+                    case GenreDeGerbe.ReliqueFixe:
+                        // Huit pixels de breloque (anneau, goutte, reflet), puis l'éclat en croix.
+                        var montee = gerbe.Genre == GenreDeGerbe.Relique ? (int)Math.Round(4 + 22 * a * a) : 4;
+                        if (i < FORME_DE_LA_BRELOQUE.Length)
+                        {
+                            var (bx, by, bc) = FORME_DE_LA_BRELOQUE[i];
+                            dx = bx;
+                            dy = by + montee;
+                            couleur = bc;
+                        }
+                        else
+                        {
+                            // L'éclat ne dure que le premier tiers : quatre pixels autour de la breloque.
+                            if (a > 0.35) continue;
+                            var branche = i - FORME_DE_LA_BRELOQUE.Length;
+                            var portee = a < 0.15 ? 3 : 4;
+                            dx = branche switch { 0 => -portee, 1 => portee, _ => 0 };
+                            dy = montee + 1 + branche switch { 2 => portee, 3 => -portee, _ => 0 };
+                            couleur = 0;
+                        }
+                        break;
                     case GenreDeGerbe.Apport:
                         // Des grains qui montent en ondulant, de la tribu vers la surface.
                         dx = (u - 0.5) * 10 + Math.Sin(age * 5 + i) * 2;
@@ -231,7 +286,7 @@ namespace IdlePond.Jeu.Scene
                         dy = v * 6 + 30 * a;
                         break;
                 }
-                points.Add(new PointDeGerbe(gerbe.Origine.X + (int)Math.Round(dx), gerbe.Origine.Y + (int)Math.Round(dy), (int)(h >> 20) % couleurs));
+                points.Add(new PointDeGerbe(gerbe.Origine.X + (int)Math.Round(dx), gerbe.Origine.Y + (int)Math.Round(dy), couleur ?? (int)(h >> 20) % couleurs));
             }
             return points;
         }
@@ -255,6 +310,37 @@ namespace IdlePond.Jeu.Scene
         }
 
         public const double ECART_ENTRE_ECHOS_S = 1.0;
+
+        /// La breloque d'une relique (#141) : (x, y, couleur), y vers le haut. Un anneau d'or sombre,
+        /// une goutte d'or, un reflet crème — la même forme que les pendeloques du héros, en petit.
+        public static readonly (int X, int Y, int Couleur)[] FORME_DE_LA_BRELOQUE =
+        {
+            (0, 3, 2),
+            (-1, 2, 2), (1, 2, 2),
+            (-1, 1, 1), (0, 1, 0), (1, 1, 1),
+            (0, 0, 1), (0, -1, 1),
+        };
+
+        /// #141 : le retour se montre quand le banc a presque repris sa place, pas pendant qu'il nage.
+        public const double PART_DU_RETOUR_AVANT_LES_ETINCELLES = 0.75;
+
+        /// Le milieu de la bande d'une tribu, en pixels de la scène ; null si elle n'a pas de creux.
+        static Pixel MilieuDeLaBande(string espece)
+        {
+            var e = IdlePond.Noyau.Donnees.Especes.ParId(espece);
+            return e == null ? null : new Pixel(Gabarits.LARGEUR_VISEE / 2, -e.Palier * Gabarits.HAUTEUR_DE_BANDE - Gabarits.HAUTEUR_DE_BANDE / 2);
+        }
+
+        /// #141 : la breloque d'un retour qui rapporte une relique, ou null.
+        public static Gerbe DeLaRelique(EvenementDeJeu evenement, double instant, bool mouvementReduit = false)
+        {
+            if (evenement.Genre != GenreDEvenement.ExpeditionRevenue || evenement.Valeur <= 0) return null;
+            var milieu = MilieuDeLaBande(evenement.Sujet);
+            if (milieu == null) return null;
+            return mouvementReduit
+                ? new Gerbe(GenreDeGerbe.ReliqueFixe, milieu, instant)
+                : new Gerbe(GenreDeGerbe.Relique, milieu, instant + Tribus.DUREE_DU_RETOUR * PART_DU_RETOUR_AVANT_LES_ETINCELLES);
+        }
 
         public static Gerbe De(EvenementDeJeu evenement, double instant, int bandesOuvertes, Func<string, Pixel> centreDe,
             bool mouvementReduit = false)
@@ -284,6 +370,12 @@ namespace IdlePond.Jeu.Scene
                     return evenement.Sujet == IdlePond.Noyau.Donnees.Amenagements.REFUGE && bandesOuvertes > RegistreDArt.CAVITE_DU_REFUGE.Bande
                         ? new Gerbe(GenreDeGerbe.Refuge, NoueElargie.MesureDeLArcheTenue.Seuil, instant)
                         : null;
+                case GenreDEvenement.ExpeditionRevenue:
+                    var bande = MilieuDeLaBande(evenement.Sujet);
+                    if (bande == null) return null;
+                    return mouvementReduit
+                        ? new Gerbe(GenreDeGerbe.RetourFixe, bande, instant)
+                        : new Gerbe(GenreDeGerbe.RetourDExpedition, bande, instant + Tribus.DUREE_DU_RETOUR * PART_DU_RETOUR_AVANT_LES_ETINCELLES);
                 case GenreDEvenement.EauTroublee:
                     return new Gerbe(GenreDeGerbe.Trouble, new Pixel(milieu, -Math.Max(1, bandesOuvertes) * h + 4), instant);
                 default:

@@ -43,6 +43,8 @@ namespace IdlePond.Jeu.Scene
             foreach (var e in evenements)
             {
                 if (e.Genre == GenreDEvenement.Renaissance) { enCours.Clear(); continue; }
+                // #141 : la relique rapportée a sa propre gerbe, en plus des étincelles du retour.
+                Ajouter(Gerbes.DeLaRelique(e, instant, reduit));
                 var gerbe = Gerbes.De(e, instant, bandesOuvertes, centreDe, reduit);
                 if (gerbe == null || Gerbes.EchoDeTrop(enCours, gerbe)) continue;
                 if (enCours.Count >= GERBES_AU_PLUS) enCours.RemoveAt(0);

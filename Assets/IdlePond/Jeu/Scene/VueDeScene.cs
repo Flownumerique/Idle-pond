@@ -15,7 +15,9 @@ namespace IdlePond.Jeu.Scene
         // 1 à 6.
         int RangDAssise,
         // L'espèce débloquée que ce palier porte, ou rien.
-        VueDEspece Espece);
+        VueDEspece Espece,
+        // #141 : elle est en expédition. Son creux reste le sien, vide le temps du voyage.
+        bool EnVoyage = false);
 
     /// Un palier pas encore creusé : de la roche, dans l'obscurité, jusqu'au bas de l'assise.
     public sealed record VueDeRoche(int Index, string Assise);
@@ -107,6 +109,7 @@ namespace IdlePond.Jeu.Scene
         public static VueDeScene Depuis(EtatJeu etat)
         {
             var paliers = new List<VueDePalier>();
+            var voyageuse = etat.Cycle.Expedition?.Espece;
             for (var index = 0; index < etat.Cycle.PaliersOuverts; index += 1)
             {
                 var palier = DuPalier(index);
@@ -118,7 +121,7 @@ namespace IdlePond.Jeu.Scene
                     if (etat.Cycle.Especes.TryGetValue(palier.Espece, out var vivante) && vivante.Debloquee && definition != null)
                         espece = new VueDEspece(definition.Id, definition.Rang, vivante.Niveau);
                 }
-                paliers.Add(new VueDePalier(index, assise.Id, assise.Rang, espece));
+                paliers.Add(new VueDePalier(index, assise.Id, assise.Rang, espece, espece != null && espece.Id == voyageuse));
             }
             return new VueDeScene(
                 paliers,
@@ -158,6 +161,7 @@ namespace IdlePond.Jeu.Scene
                 {
                     sb.Append(p.Index).Append(':').Append(p.Assise).Append(':').Append(p.RangDAssise);
                     if (p.Espece != null) sb.Append(':').Append(p.Espece.Id).Append(':').Append(p.Espece.Rang).Append(':').Append(p.Espece.Niveau);
+                    if (p.EnVoyage) sb.Append(":v");
                     sb.Append(';');
                 }
                 sb.Append('#').Append(Roches.Count);
