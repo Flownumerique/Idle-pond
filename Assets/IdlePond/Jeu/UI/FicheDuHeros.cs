@@ -43,13 +43,19 @@ namespace IdlePond.Jeu.UI
         // montrée quand le nœud est appris ; puis ce qu'il reste à faire pour le suivant.
         readonly List<(NoeudTechnique Noeud, VisualElement Ligne)> savoirs = new List<(NoeudTechnique, VisualElement)>();
         readonly Label savoirProchain;
+        // D (#164) : la pause générale, montrée dès qu'un verbe agit seul.
+        readonly VisualElement pause;
+        readonly Label libelleDeLaPause;
+        readonly Label enPause;
+        bool estEnPause;
         readonly ExplicationsDuHeros explications;
         readonly HistoriqueDesVies historique;
 
         /// `catalogue` : le catalogue d'art de la scène, d'où vient son portrait (ticket #20) :
         /// le corps du stade qu'il a dans la mare, ses marques et leur teinte. Sans dessin (un
         /// test d'interface seul), la vignette garde l'icône.
-        public FicheDuHeros(VisualElement racine, Func<Scene.CatalogueDArt> catalogue = null, Func<bool> mouvementReduit = null)
+        public FicheDuHeros(VisualElement racine, Func<Scene.CatalogueDArt> catalogue = null, Func<bool> mouvementReduit = null,
+            Action<bool> mettreEnPause = null)
         {
             this.racine = racine;
             this.catalogue = catalogue;
@@ -113,6 +119,13 @@ namespace IdlePond.Jeu.UI
             }
             savoirProchain = Elements.Texte("doux xs savoir-prochain", "", "savoir-prochain");
             savoir.Add(savoirProchain);
+            enPause = Elements.Texte("doux xs", E.AUTOMATISMES_EN_PAUSE, "automatismes-en-pause");
+            savoir.Add(enPause);
+            pause = Elements.Conteneur("bouton", "automatismes-pause");
+            libelleDeLaPause = Elements.Texte("base", E.AUTOMATISMES_PAUSE);
+            pause.Add(libelleDeLaPause);
+            pause.AddManipulator(new Clic(() => mettreEnPause?.Invoke(!estEnPause)));
+            savoir.Add(pause);
             racine.Add(savoir);
         }
 
@@ -173,6 +186,11 @@ namespace IdlePond.Jeu.UI
             }
             else if (appris == 0) Elements.Poser(savoirProchain, E.SAVOIR_RIEN_ENCORE);
             else Elements.Montrer(savoirProchain, false);
+
+            estEnPause = etat.Permanent.AutomatismesEnPause;
+            Elements.Montrer(pause, Automatismes.Capacites(etat).Count > 0 || estEnPause);
+            Elements.Poser(libelleDeLaPause, estEnPause ? E.AUTOMATISMES_REPRISE : E.AUTOMATISMES_PAUSE);
+            Elements.Montrer(enPause, estEnPause);
         }
     }
 }

@@ -506,6 +506,8 @@ namespace IdlePond.Noyau
                 Permanent = etat.Permanent with
                 {
                     CompteursTechnique = Technique.CreditCompteur(etat.Permanent.CompteursTechnique, BrancheTechnique.Recrutement, 1),
+                    // B (#164) : un accueil réussi fait la tribu connue, pour toujours.
+                    TribusAccueillies = AvecDansLOrdre(etat.Permanent.TribusAccueillies, especeId, Especes.Toutes.Select(e => e.Id)),
                 },
             };
             // Convaincre apprend à convaincre : le compteur vient de monter, un nœud peut tomber.
@@ -697,8 +699,33 @@ namespace IdlePond.Noyau
                     ManaCourant = etat.Cycle.ManaCourant.Sub(cout),
                     Bonus = rangs,
                 },
+                // C (#164) : ce qui a été acheté une fois, « Le chemin connu » saura le racheter.
+                Permanent = etat.Permanent.BonusAchetes.Contains(id)
+                    ? etat.Permanent
+                    : etat.Permanent with { BonusAchetes = AvecDansLOrdre(etat.Permanent.BonusAchetes, id, RegistreDesBonus.Tous.Select(b => b.Id)) },
             };
         }
+
+        /// <summary>
+        /// Une liste permanente avec `id` en plus, dans l'ordre du registre — jamais dans l'ordre
+        /// des gestes : deux parties qui ont fait les mêmes choses se sérialisent pareil. La MÊME
+        /// liste si `id` y est déjà.
+        /// </summary>
+        static IReadOnlyList<string> AvecDansLOrdre(IReadOnlyList<string> liste, string id, IEnumerable<string> registre)
+        {
+            if (liste.Contains(id)) return liste;
+            return registre.Where(x => x == id || liste.Contains(x)).ToArray();
+        }
+
+        /// <summary>
+        /// D (#164) : la pause générale des automatismes, décidée par le joueur. En pause, aucun
+        /// verbe n'agit seul (ni la file, ni au retour d'absence) ; les creux demandés restent
+        /// demandés, et tous les gestes à la main restent possibles. La reprise ne rattrape rien.
+        /// </summary>
+        public static EtatJeu MettreLesAutomatismesEnPause(EtatJeu etat, bool enPause) =>
+            etat.Permanent.AutomatismesEnPause == enPause
+                ? etat
+                : etat with { Permanent = etat.Permanent with { AutomatismesEnPause = enPause } };
 
         /// <summary>
         /// Améliorer — noyau v1.0 §4. Payé en SOUFFLE, permanent, et le seul débouché du

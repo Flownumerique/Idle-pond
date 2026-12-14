@@ -115,20 +115,53 @@ namespace IdlePond.Jeu
         public const string NOEUD_DES_GALERIES = "creusement-galeries";
 
         /// <summary>
-        /// v2 → v3 (#164, 2026-12-14) : « Galeries connues » passe au rang 3 de Creusement, « La
-        /// file » au rang 5. Une partie qui savait la file sans les galeries tenait le rang 3 :
-        /// elle garde son rang, donc reçoit les galeries à la place de la file, et les points
-        /// dépensés restent les mêmes. La file revient au rang 5, par l'usage, comme avant les
-        /// galeries. Une partie qui savait les deux ne change pas.
+        /// v2 → v3 (#164, décisions A à C de l'auteur, 2026-12-14).
+        ///
+        /// A — « Galeries connues » passe au rang 3 de Creusement, « La file » au rang 5. Une
+        /// partie qui savait la file sans les galeries tenait le rang 3 : elle le garde, qui est
+        /// désormais les galeries, au même coût ; et elle GARDE la file, en droit hérité
+        /// (`noeudsHerites`), sans points de plus, jusqu'à ce que l'usage lui apprenne le rang 5.
+        /// Les deux déjà sus, ou ni l'un ni l'autre : rien ne change.
+        ///
+        /// B — les tribus accueillies : celles qui sont ralliées dans la vie en cours, celles qui
+        /// ont atteint cent, et celles qui portent leur premier succès de seuil (on ne l'obtient
+        /// qu'en accueillant). Jamais d'après la densité d'un creux.
+        ///
+        /// C — les bonus achetés : ceux dont un rang est tenu dans la vie en cours. On n'invente
+        /// aucun achat passé.
         /// </summary>
         static JObject EchangerLaFileEtLesGaleries(JObject contenu)
         {
             var sortie = (JObject)contenu.DeepClone();
-            if (sortie["permanent"] is JObject permanent && permanent["noeudsTechnique"] is JArray noeuds)
+            if (!(sortie["permanent"] is JObject permanent)) return sortie;
+            if (permanent["noeudsTechnique"] is JArray noeuds)
             {
                 var ids = noeuds.Select(n => (string)n).ToList();
                 if (ids.Contains(NOEUD_DE_LA_FILE) && !ids.Contains(NOEUD_DES_GALERIES))
+                {
                     permanent["noeudsTechnique"] = new JArray(ids.Select(id => id == NOEUD_DE_LA_FILE ? NOEUD_DES_GALERIES : id));
+                    permanent["noeudsHerites"] = new JArray(NOEUD_DE_LA_FILE);
+                }
+            }
+
+            var accueillies = new HashSet<string>();
+            if (sortie["cycle"] is JObject cycle && cycle["especes"] is JObject especes)
+                foreach (var paire in especes.Properties())
+                    if (paire.Value is JObject e && e["debloquee"]?.Type == JTokenType.Boolean && (bool)e["debloquee"])
+                        accueillies.Add(paire.Name);
+            if (permanent["especesAyantAtteintCent"] is JArray cent)
+                foreach (var id in cent) accueillies.Add((string)id);
+            if (permanent["succes"] is JObject succes)
+                foreach (var espece in Especes.Toutes)
+                    if (succes[$"seuil-{espece.Id}-{Automatismes.NIVEAU_QUI_FAIT_CONNAITRE}"] != null) accueillies.Add(espece.Id);
+            var tribus = Especes.Toutes.Select(e => e.Id).Where(accueillies.Contains).ToArray();
+            if (tribus.Length > 0) permanent["tribusAccueillies"] = new JArray(tribus);
+
+            if (sortie["cycle"] is JObject leCycle && leCycle["bonus"] is JObject bonus)
+            {
+                var achetes = RegistreDesBonus.Tous.Select(b => b.Id)
+                    .Where(id => bonus[id] != null && TenterEntier(bonus[id], out var rang) && rang > 0).ToArray();
+                if (achetes.Length > 0) permanent["bonusAchetes"] = new JArray(achetes);
             }
             return sortie;
         }
@@ -368,6 +401,11 @@ namespace IdlePond.Jeu
             var tablePermanente = (JObject)contenu["permanent"];
             if (p.Amenagements.Count > 0) tablePermanente["amenagements"] = EcrireAmenagements(p.Amenagements);
             if (p.ScenesJouees.Count > 0) tablePermanente["scenesJouees"] = Textes(MisesEnScene.Toutes.Where(id => p.ScenesJouees.Contains(id)));
+            // Décisions A à D (#164) : écrits seulement quand ils portent quelque chose.
+            if (p.TribusAccueillies.Count > 0) tablePermanente["tribusAccueillies"] = Textes(p.TribusAccueillies);
+            if (p.BonusAchetes.Count > 0) tablePermanente["bonusAchetes"] = Textes(p.BonusAchetes);
+            if (p.NoeudsHerites.Count > 0) tablePermanente["noeudsHerites"] = Textes(p.NoeudsHerites);
+            if (p.AutomatismesEnPause) tablePermanente["automatismesEnPause"] = true;
             return new SaveSerialisee(etat.VersionSave, contenu);
         }
 
@@ -412,6 +450,13 @@ namespace IdlePond.Jeu
         }
 
         /// Les mises en scène jouées : celles du registre seulement, sans doublon, dans son ordre.
+        static IReadOnlyList<string> DansLeRegistre(JToken jeton, IEnumerable<string> registre)
+        {
+            if (!(jeton is JArray)) return new string[0];
+            var lues = ListeDeTextes(jeton, new string[0]);
+            return registre.Where(id => lues.Contains(id)).ToArray();
+        }
+
         static IReadOnlyList<string> LireScenesJouees(JToken jeton, IReadOnlyList<string> repli)
         {
             if (!(jeton is JArray)) return repli;
@@ -620,7 +665,12 @@ namespace IdlePond.Jeu
                     // Absents d'une save d'avant le refuge (2026-12-09) : tables vides. Le premier pas
                     // découvre ce que la partie a déjà mérité ; rien n'est réalisé par la lecture.
                     Amenagements: LireAmenagements(permanent["amenagements"], renaissances, permanentRepli.Amenagements),
-                    ScenesJouees: LireScenesJouees(permanent["scenesJouees"], permanentRepli.ScenesJouees)),
+                    ScenesJouees: LireScenesJouees(permanent["scenesJouees"], permanentRepli.ScenesJouees),
+                    // Les identifiants que le registre ne connaît plus tombent ; l'ordre est le sien.
+                    TribusAccueillies: DansLeRegistre(permanent["tribusAccueillies"], Especes.Toutes.Select(e => e.Id)),
+                    BonusAchetes: DansLeRegistre(permanent["bonusAchetes"], RegistreDesBonus.Tous.Select(b => b.Id)),
+                    NoeudsHerites: DansLeRegistre(permanent["noeudsHerites"], NoeudsTechnique.Tous.Select(n => n.Id)),
+                    AutomatismesEnPause: permanent["automatismesEnPause"]?.Type == JTokenType.Boolean && (bool)permanent["automatismesEnPause"]),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: cycles,
                     SecondesDepuisDernierSucces: Nombre(telemetrie["secondesDepuisDernierSucces"], telemetrieRepli.SecondesDepuisDernierSucces),

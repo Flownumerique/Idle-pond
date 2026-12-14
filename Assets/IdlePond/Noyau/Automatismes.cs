@@ -27,6 +27,8 @@ namespace IdlePond.Noyau
     {
         public static EtatJeu Appliquer(EtatJeu etat)
         {
+            // D (#164) : en pause, rien ne se fait seul ; les demandes du joueur attendent.
+            if (etat.Permanent.AutomatismesEnPause) return etat;
             var capacites = Capacites(etat);
             if (capacites.Count == 0) return etat;
             // « Le chemin connu » refait tout ce qu'on savait déjà faire : il vaut les
@@ -92,14 +94,14 @@ namespace IdlePond.Noyau
         public const int NIVEAU_QUI_FAIT_CONNAITRE = 10;
 
         /// <summary>
-        /// Connue : accueillie dans une vie passée, et montée jusqu'à son premier seuil (#164 Q2,
+        /// Connue : accueillie au moins une fois, dans n'importe quelle vie (décision B, #164,
         /// 2026-12-14). Jusque-là, une tribu était connue si son PALIER portait de la densité ;
         /// mais une renaissance en laisse sur tous les creux ouverts, et une tribu dont le creux
         /// avait été ouvert sans qu'on l'accueille revenait seule à la vie suivante (Finding 20).
         /// La première rencontre reste un geste. Les creux, eux, restent connus par la densité.
         /// </summary>
         public static bool EstConnue(EtatJeu etat, Espece espece) =>
-            RegleDesSucces.EstAcquis(etat, $"seuil-{espece.Id}-{NIVEAU_QUI_FAIT_CONNAITRE}");
+            etat.Permanent.TribusAccueillies.Contains(espece.Id);
 
         /// « Les habitudes tiennent » (Recrutement) : une espèce déjà connue revient seule
         /// dès qu'elle est à portée et payable. Une par appel.
@@ -193,6 +195,8 @@ namespace IdlePond.Noyau
             var meilleur = Decimal.Zero;
             foreach (var bonus in RegistreDesBonus.Tous)
             {
+                // C (#164) : seulement ce que le joueur a déjà acheté une fois, dans une vie ou une autre.
+                if (!etat.Permanent.BonusAchetes.Contains(bonus.Id)) continue;
                 if (!Economie.BonusOuvert(etat, bonus) || Economie.BonusAuMaximum(etat, bonus)) continue;
                 var cout = Economie.CoutDeBonus(etat, bonus);
                 if (cout.Gt(plafond)) continue;

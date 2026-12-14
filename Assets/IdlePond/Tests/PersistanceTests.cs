@@ -269,9 +269,53 @@ namespace IdlePond.Tests
 
             Assert.That(Relu(Sachant("creusement-etaiement", "creusement-drainage", "creusement-file")),
                 Is.EqualTo(new[] { "creusement-etaiement", "creusement-drainage", "creusement-galeries" }));
+            // Décision A : la file reste sue, en droit hérité, sans points de plus.
+            var heritee = Persistance.Deserialiser(new SaveSerialisee(2, Persistance.Serialiser(
+                Sachant("creusement-etaiement", "creusement-drainage", "creusement-file")).Contenu), Reducteur.EtatInitial(0));
+            Assert.That(heritee.Permanent.NoeudsHerites, Is.EqualTo(new[] { "creusement-file" }));
+            Assert.That(Technique.CapacitesDeLArbre(heritee), Does.Contain(CapaciteId.FileDeDescente));
+            Assert.That(Technique.CapacitesDeLArbre(heritee), Does.Contain(CapaciteId.CreusementAuto));
+            Assert.That(Technique.PointsDisponibles(heritee, BrancheTechnique.Creusement), Is.GreaterThanOrEqualTo(
+                Technique.PointsDisponibles(Sachant("creusement-etaiement", "creusement-drainage", "creusement-galeries"), BrancheTechnique.Creusement)),
+                "le droit hérité ne coûte aucun point");
             // Les deux déjà sus : rien ne change ; ni l'un ni l'autre : rien non plus.
             Assert.That(Relu(Sachant("creusement-file", "creusement-galeries")), Is.EquivalentTo(new[] { "creusement-file", "creusement-galeries" }));
             Assert.That(Relu(Sachant("creusement-etaiement")), Is.EqualTo(new[] { "creusement-etaiement" }));
+        }
+
+        [Test, Description("#164 B et C : une save v2 apprend ses tribus accueillies et ses bonus achetés de ce qu'elle prouve, jamais de la densité")]
+        public void Une_save_v2_retrouve_ses_accueils_et_ses_achats_prouves()
+        {
+            var e = Reducteur.EtatInitial(0);
+            var densites = e.Permanent.Densites.ToArray();
+            densites[Especes.ParId("loche").Palier] = 3;
+            var etat = e with
+            {
+                Cycle = e.Cycle with
+                {
+                    Especes = new Dictionary<string, EtatEspece> { ["vairon"] = new EtatEspece(true, 4) },
+                    Bonus = new Dictionary<string, int> { ["noue-herbier"] = 2 },
+                },
+                Permanent = e.Permanent with
+                {
+                    Densites = densites,
+                    EspecesAyantAtteintCent = new[] { "chabot" },
+                    Succes = new Dictionary<string, EntreeDeSucces> { ["seuil-epinoche-10"] = new EntreeDeSucces(1, PalierDeVoix.Pente) },
+                },
+            };
+            var contenu = Persistance.Serialiser(etat).Contenu;
+            var permanent = (JObject)contenu["permanent"];
+            permanent.Remove("tribusAccueillies");
+            permanent.Remove("bonusAchetes");
+            var relu = Persistance.Deserialiser(new SaveSerialisee(2, contenu), Reducteur.EtatInitial(0));
+            Assert.That(relu.Permanent.TribusAccueillies, Is.EqualTo(new[] { "vairon", "epinoche", "chabot" }), "ralliée, seuil 10, cent ; pas la loche au creux chargé");
+            Assert.That(relu.Permanent.BonusAchetes, Is.EqualTo(new[] { "noue-herbier" }));
+            // Et l'aller-retour en v3 garde tout, pause comprise.
+            var enPause = Reducteur.MettreLesAutomatismesEnPause(relu, true);
+            var retour = Persistance.Deserialiser(Persistance.Serialiser(enPause), Reducteur.EtatInitial(0));
+            Assert.That(retour.Permanent.TribusAccueillies, Is.EqualTo(relu.Permanent.TribusAccueillies));
+            Assert.That(retour.Permanent.BonusAchetes, Is.EqualTo(relu.Permanent.BonusAchetes));
+            Assert.That(retour.Permanent.AutomatismesEnPause, Is.True);
         }
 
         [Test, Description("une save d’une version inconnue refuse de se charger en silence")]
