@@ -1,6 +1,6 @@
 # Héros — adaptations corporelles ciblées (phase B, arbitrages du 15 décembre 2026)
 
-**Statut :** direction de conception C nuancée validée ; quatre adaptations étudiées et approuvées dans leur intention. La Braise reste à arbitrer. Aucun changement du noyau, aucune formule, aucun rang/prix ni seuil de révélation chiffré autorisé par cette note. Voir [phase A](UI-UX-V2-CORPS-PHASE-A.md), [Héros](UI-UX-V2-ALEVIN.md), [monde continu](UI-UX-V2-MONDE-CONTINU.md), [PRESEANCE](PRESEANCE.md), [CODEX](CODEX.md), #63, #134, #162–165 et #190.
+**Statut :** direction de conception C nuancée validée ; cinq adaptations étudiées et approuvées dans leur intention. Le traitement spécifique du Sel reste à arbitrer. Aucun changement du noyau, aucune formule, aucun rang/prix ni seuil de révélation chiffré autorisé par cette note. Voir [phase A](UI-UX-V2-CORPS-PHASE-A.md), [Héros](UI-UX-V2-ALEVIN.md), [monde continu](UI-UX-V2-MONDE-CONTINU.md), [PRESEANCE](PRESEANCE.md), [CODEX](CODEX.md), #63, #134, #162–165 et #190.
 
 ## 1. Doctrine
 
@@ -30,6 +30,7 @@ La connaissance d'une découverte et son acquisition matérielle doivent être d
 | Membranes des nageoires — Courant / Gour | Faciliter l'ouverture et améliorer l'efficacité des expéditions, pas un multiplicateur général de production | Maîtriser certains courants et passages | Développement tardif, articulé avec les expéditions ; seuil exact à vérifier/arbitrer |
 | Photophores — Éclat / Aven | Production ciblée des peuples de l'Éclat, sans doublon | Révéler passages cachés et vestiges/reliques/mystères ; revisiter les lieux anciens | Marque puis développement et maîtrise ; pas de spoiler |
 | Minéralisation — Gel / Fosse | Contenance du mana dominante ; production ciblée des peuples du Gel en complément possible | Résister aux pressions/environnements profonds, froids ou minéraux prédéfinis | Marque puis développement et maîtrise ; seuil ouvert |
+| Épaississement — Braise / Faille | Faciliter certains aménagements et constructions ; production ciblée des peuples de la Braise | Transformer certaines formations minérales et contribuer à la restauration de vestiges ou aménagements prédéfinis | Développement en cohérence avec la progression de la civilisation ; seuil ouvert |
 
 ### Sève — B+C
 
@@ -47,9 +48,13 @@ Points lumineux violet/blanc, développement discret et lumière locale ; pas d'
 
 Petits cristaux dorsaux puis développement minéral organique, sans masquer le corps doré ni confondre avec Coquille épaisse/ventre/éveil. Contenance temporaire en priorité, éventuel effet de production ciblé Gel ; distinguer contenance de départ, acquis de séjour, densité et saturation, sans modifier les acquis permanents. Ne pas créer de conservation implicite du mana. Exemple non canonique : accès à une cavité de forte pression après acquisition de la résistance et ouverture réelle ; aucun système de dégâts, température ou points de vie. Résistance contextuelle, pas une permission universelle de contourner le récit.
 
-### Braise / Faille et Sel / Saumure
+### Braise — B+C, transformation et civilisation
 
-Braise (épaississement et plaques fendues) : étude suivante, aucun effet nouveau validé. La Saumure n'ajoute pas de marque dans le canon actuel ; ne pas inventer de sixième organe.
+Épaississement organique, plaques fendues de braise, lueur chaude sans armure rapportée ni disparition de l'identité dorée. L'auteur valide la spécialisation transformation de la matière et développement de la civilisation : étudier une réduction ciblée des coûts d'aménagement/construction et un effet de production des peuples de Braise sans doublon avec les techniques existantes. Distinguer Gel (résister au milieu) et Braise (agir sur le milieu). Exemples non canoniques : dégager une roche résistante, restaurer un vestige ou réaliser un aménagement complexe. Emplacements prédéfinis, acquisition de capacité permanente distincte, investissement réel dans l'UI de base, rangs économiques temporaires ; aucune construction libre ou initiative autonome des peuples. La révélation doit être pertinente pour l'avancement des projets territoriaux ; seuil, formule, coûts et prérequis restent à arbitrer.
+
+### Sel / Saumure
+
+La Saumure n'ajoute pas de marque dans le canon actuel ; sa marque est la pierre. Ne pas inventer de sixième organe. Traitement spécifique à étudier en respectant le récit et les mécaniques existantes de la pierre et de la renaissance.
 
 ## 4. Travail requis avant implémentation
 
