@@ -1,6 +1,6 @@
 # Héros — adaptations corporelles ciblées (phase B, arbitrages du 15 décembre 2026)
 
-**Statut :** direction de conception C nuancée validée ; cinq adaptations étudiées et approuvées dans leur intention. Le traitement spécifique du Sel reste à arbitrer. Aucun changement du noyau, aucune formule, aucun rang/prix ni seuil de révélation chiffré autorisé par cette note. Voir [phase A](UI-UX-V2-CORPS-PHASE-A.md), [Héros](UI-UX-V2-ALEVIN.md), [monde continu](UI-UX-V2-MONDE-CONTINU.md), [PRESEANCE](PRESEANCE.md), [CODEX](CODEX.md), #63, #134, #162–165 et #190.
+**Statut :** direction de conception C nuancée validée ; cinq adaptations étudiées et approuvées dans leur intention. Le Sel est approuvé dans son intention de permanence et de transmission, sans nouvelle marque corporelle. Aucun changement du noyau, aucune formule, aucun rang/prix ni seuil de révélation chiffré autorisé par cette note. Voir [phase A](UI-UX-V2-CORPS-PHASE-A.md), [Héros](UI-UX-V2-ALEVIN.md), [monde continu](UI-UX-V2-MONDE-CONTINU.md), [PRESEANCE](PRESEANCE.md), [CODEX](CODEX.md), #63, #134, #162–165 et #190.
 
 ## 1. Doctrine
 
@@ -54,7 +54,7 @@ Petits cristaux dorsaux puis développement minéral organique, sans masquer le 
 
 ### Sel / Saumure
 
-La Saumure n'ajoute pas de marque dans le canon actuel ; sa marque est la pierre. Ne pas inventer de sixième organe. Traitement spécifique à étudier en respectant le récit et les mécaniques existantes de la pierre et de la renaissance.
+La Saumure n'ajoute pas de marque corporelle ; sa marque est la pierre. Direction D validée : le Sel représente la permanence, la conservation de territoires et passages, la transmission entre les vies et la préservation des acquis selon leurs règles propres. Étudier l'articulation avec les améliorations de renaissance au Souffle (#165), les connaissances permanentes (#164), la garde des reliques et les exceptions canoniques des aménagements (notamment le refuge, qui est déjà permanent et ne doit pas être racheté). Ne pas créer de sixième organe, de monnaie ou d'arbre permanent parallèle ; ne pas déplacer les acquis déjà disponibles vers un verrou tardif du Sel. La découverte du Sel ne conserve automatiquement aucun territoire supplémentaire. Définir les nouvelles exceptions et leurs dépendances au cas par cas, et conserver un chemin atteignable après renaissance. Préserver la pierre à l'acte VII (dédier le mana pour obtenir l'eau pure), la rencontre de l'esprit à l'acte VIII et le franchissement à l'acte IX ; aucun dialogue ni pouvoir révélé prématurément. Les coûts, effets, seuils et nouveaux mécanismes de conservation restent à arbitrer séparément. Le lien du Sel avec les systèmes permanents existants est une direction narrative, pas une modification déjà implémentée.
 
 ## 4. Travail requis avant implémentation
 
