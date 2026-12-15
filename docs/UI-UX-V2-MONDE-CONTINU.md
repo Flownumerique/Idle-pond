@@ -73,7 +73,11 @@ Les cavités existantes évoluent aussi sur place : croissance des coraux et rac
 
 Voir [les trois concepts de progression et leur argumentaire](da/travail/2026-12-14-interface-monde-continu/README.md) : naissance, première extension, royaume développé. L'auteur apprécie la direction et demande sa consignation ; les placements, coûts, proportions et style de rendu sont des hypothèses de maquette. L'organisation des achats doit encore être étudiée, en préservant #32/#55/#71. Pas de changement d'économie, de canon ou de code.
 
-## 9. Coordination
+## 9. Gestion territoriale et état de la revue
+
+Choix C validé le 15 décembre : Mare ouvre le territoire observé par défaut et permet de gérer les autres territoires déjà ouverts sans déplacement obligatoire. Voir [spécification Mare et récapitulatif des arbitrages](UI-UX-V2-MARE-MONDE-CONTINU.md) et [adaptations corporelles et Héros](UI-UX-V2-CORPS-PHASE-B.md). Les achats restent dans l'UI de base ; la répartition des ouvertures de cavités et des aménagements entre Mare et Explorer reste à étudier, sans nouvelle mécanique autorisée.
+
+## 10. Coordination
 
 - #29 caméra et vue d'ensemble, #30 extension naturelle et peuplement, #162 La Noue : réutiliser et compléter.
 - #73 refuge, #76 relais, #165 améliorations de renaissance : préciser persistance et exceptions.
