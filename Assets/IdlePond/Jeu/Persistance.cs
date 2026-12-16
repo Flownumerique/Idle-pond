@@ -408,6 +408,10 @@ namespace IdlePond.Jeu
             if (p.AutomatismesEnPause) tablePermanente["automatismesEnPause"] = true;
             // #88 : la faune observée, seulement quand il y en a.
             if (p.FauneObservee.Count > 0) tablePermanente["fauneObservee"] = Textes(p.FauneObservee);
+            // Le monde continu (2026-12-16, #190, fiche N-4) : les cavités ouvertes dans la vie,
+            // seulement quand il y en a. Une partie qui n'en ouvre aucune s'écrit comme avant.
+            if (c.CavitesOuvertes.Count > 0)
+                ((JObject)contenu["cycle"])["cavitesOuvertes"] = Textes(RegistreDesCavites.Toutes.Select(x => x.Id).Where(id => c.CavitesOuvertes.Contains(id)));
             return new SaveSerialisee(etat.VersionSave, contenu);
         }
 
@@ -645,7 +649,10 @@ namespace IdlePond.Jeu
                     Bonus: bonus,
                     CreuxDemandes: Entier(cycle["creuxDemandes"], cycleRepli.CreuxDemandes),
                     Expedition: LireExpedition(cycle["expedition"]),
-                    Reliques: ListeDeTextes(cycle["reliques"], cycleRepli.Reliques)),
+                    Reliques: ListeDeTextes(cycle["reliques"], cycleRepli.Reliques),
+                    // Absentes d'une save d'avant le monde continu (2026-12-16) : aucune cavité
+                    // ouverte. Les identifiants que le registre ne connaît plus tombent.
+                    CavitesOuvertes: DansLeRegistre(cycle["cavitesOuvertes"], RegistreDesCavites.Toutes.Select(x => x.Id))),
                 Permanent: new EtatPermanent(
                     Densites: densites,
                     Souffle: DeserialiserDecimal(permanent["souffle"], permanentRepli.Souffle),

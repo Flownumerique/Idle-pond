@@ -308,7 +308,8 @@ namespace IdlePond.Jeu.UI
             pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
                 racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
             // Le refuge (2026-12-09, #74) : sa fiche, dans la carte de la Noue.
-            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.Amenager(id))
+            // Le passage des loches (2026-12-16, #190) : sa fiche aussi, l'ouverture s'achète là.
+            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.Amenager(id), id => p.OuvrirUneCavite(id))
             {
                 SurVisiter = VisiterLeLieu,
                 SurAmeliorations = lieu => OuvrirLesAmeliorations(lieu),

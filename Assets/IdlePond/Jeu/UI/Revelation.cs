@@ -16,11 +16,12 @@ namespace IdlePond.Jeu.UI
     ///     tribu est ralliée, ou qu'une amélioration du lieu est payable ou déjà achetée ;
     ///   - le Carnet (tiroir `Journal`), à la première entrée à lire : un chapitre ouvert ou un
     ///     succès obtenu ;
-    ///   - Explorer (tiroir `Debloquer`, ticket #55, arbitrage du 2026-12-09), quand le joueur
-    ///     peut effectivement ouvrir le passage au Gour, le deuxième lieu : la percée est
-    ///     ouverte (tout le peuple de la Noue suit) et le creux est payable ; ou quand ce
-    ///     passage est déjà franchi. Aucune destination verrouillée ne justifie l'entrée à
-    ///     elle seule ;
+    ///   - Explorer (tiroir `Debloquer`, tickets #55 et #190, Q1 décidée le 2026-12-16), à la
+    ///     première expansion réellement possible : la découverte du passage des loches, ou la
+    ///     Noue entière atteinte une fois (`Cavites.ExplorerEstRevele`). L'ancien seuil du
+    ///     9 décembre (le passage au Gour ouvrable ou franchi) reste lu en secours : dans une
+    ///     partie réelle il est déjà couvert. Aucune destination verrouillée ne justifie
+    ///     l'entrée à elle seule ;
     ///   - l'œuf et le Souffle, à l'approche d'une renaissance : la roche hors de portée, du
     ///     Souffle à gagner en rentrant, ou du Souffle déjà en poche.
     /// Après une première renaissance, tout reste montré.
@@ -53,14 +54,24 @@ namespace IdlePond.Jeu.UI
             || NoyauRenaissance.GainDeSoufflePrevu(etat).Gt(0);
 
         /// <summary>
-        /// Explorer : le passage au Gour (le deuxième lieu) est franchi, ou peut l'être à
+        /// Explorer (Q1, décidée le 2026-12-16) : le prédicat du noyau, lu sur l'état et qui ne
+        /// redescend jamais (`Cavites.ExplorerEstRevele` : passage des loches découvert, ou
+        /// profondeur maximale d'au moins six creux) ; ou l'ancien seuil du Gour, ci-dessous.
+        /// Dans une partie jouée, l'ancien seuil implique le nouveau (les loches ralliées pour la
+        /// percée sont accueillies, le creux 3 est ouvert) : il ne reste que pour un état bâti à
+        /// la main, et pour qu'aucune partie ne perde l'entrée.
+        /// </summary>
+        public static bool ExplorerUtile(EtatJeu etat) => Cavites.ExplorerEstRevele(etat) || PassageAuGour(etat);
+
+        /// <summary>
+        /// L'ancien seuil (#55, 2026-12-09) : le passage au Gour (le deuxième lieu) est franchi, ou peut l'être à
         /// l'instant. « Peut l'être » se lit dans le noyau, sans règle de plus : c'est le prochain
         /// creux, il est la percée vers le Gour (`EstUnePercee`), le peuple de la Noue suit
         /// (`PerceeOuverte`, donc plus aucune `TribusARallierPourPercer`) et le réducteur
         /// accepterait de creuser (mana et contenance). Avant cela, la carte n'a rien à offrir ;
         /// après, une sauvegarde rechargée retrouve l'entrée, puisque le creux du Gour est ouvert.
         /// </summary>
-        public static bool ExplorerUtile(EtatJeu etat)
+        static bool PassageAuGour(EtatJeu etat)
         {
             var gour = Assises.Toutes[1];
             var cible = etat.Cycle.PaliersOuverts;

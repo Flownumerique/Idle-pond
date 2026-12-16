@@ -838,6 +838,18 @@ namespace IdlePond.Noyau
         public const int CREUX_D_ANCRAGE_DU_REFUGE = 37;
         public const double FACTEUR_DE_PRIX_DU_REFUGE = 0.3;
 
+        /* ─── Le passage des loches (2026-12-16, #190, fiche N-4) ──────────────────*/
+
+        /// <summary>
+        /// [P] Provisoire (Q4 non tranchée) — le prix de l'ouverture du passage des loches, payé
+        /// une fois par vie en mana : `FACTEUR_DE_PRIX_DU_PASSAGE_DES_LOCHES ×
+        /// CoutBaseDuPalier(CREUX_D_ANCRAGE_DU_PASSAGE_DES_LOCHES)` ≈ 1 990,7 mana, « le prix
+        /// d'une descente d'avance », sans aucun levier. Mesuré en 4d (fiche N-4, §7 ;
+        /// `MesureDuPassageDesLochesTests`) : 4 min de retard au Gour en vie 1, rien ensuite.
+        /// </summary>
+        public const int CREUX_D_ANCRAGE_DU_PASSAGE_DES_LOCHES = 5;
+        public const double FACTEUR_DE_PRIX_DU_PASSAGE_DES_LOCHES = 1.0;
+
         /* ─── Boucle ────────────────────────────────────────────────────────────────*/
 
         /// Le jeu appelle tick à 100 ms. Le simulateur l'appelle avec 60 s ou 8 h.

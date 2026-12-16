@@ -185,6 +185,8 @@ namespace IdlePond.Jeu.UI
             if (id.StartsWith(Partie.ANNONCE_DE_PROPOSITION)) return Textes.Ecran.REFUGE_PROPOSE;
             if (id.StartsWith(Partie.ANNONCE_D_AMENAGEMENT)) return Textes.Ecran.REFUGE_AMENAGE;
             if (id.StartsWith(Partie.ANNONCE_DE_SCENE)) return Textes.Ecran.PREMIER_RETOUR_A_LA_NOUE;
+            // Une seule cavité dans cette tranche (#190, fiche N-4) : son texte.
+            if (id.StartsWith(Partie.ANNONCE_DE_CAVITE)) return Textes.Ecran.PASSAGE_DES_LOCHES_OUVERT;
             return Textes.DuSucces(id).Rapport;
         }
 

@@ -67,11 +67,16 @@ namespace IdlePond.Jeu.UI
         readonly FicheDuRefuge refuge;
         /// La fiche du refuge, pour y mener le défilement quand on touche l'arche (#74).
         public VisualElement RacineDuRefuge => refuge?.Racine;
+        /// Le monde continu (2026-12-16, #190) : les fiches des cavités, chacune dans la carte de
+        /// son lieu, avant le refuge. L'ouverture s'achète ici, jamais au toucher du décor.
+        readonly List<FicheDeCavite> cavites = new List<FicheDeCavite>();
+        public IReadOnlyList<FicheDeCavite> FichesDeCavites => cavites;
 
         static IEnumerable<Assise> LieuxLivres() => Assises.Toutes.Where(a => a.IndexPremierPalier < Assises.PALIERS_LIVRES);
 
-        /// `surAmenager` : l'identifiant de l'aménagement que le joueur réalise (2026-12-09).
-        public Debloquer(VisualElement racine, Action<string> surAmenager = null)
+        /// `surAmenager` : l'identifiant de l'aménagement que le joueur réalise (2026-12-09) ;
+        /// `surOuvrir` : celui de la cavité qu'il ouvre (2026-12-16, #190).
+        public Debloquer(VisualElement racine, Action<string> surAmenager = null, Action<string> surOuvrir = null)
         {
             racine.AddToClassList("panneau");
 
@@ -84,6 +89,12 @@ namespace IdlePond.Jeu.UI
                 PoserLesLiens(carte);
                 lieux.Add(carte.Racine);
                 cartes.Add(carte);
+                foreach (var cavite in RegistreDesCavites.DuLieu(lieu.Id))
+                {
+                    var fiche = new FicheDeCavite(cavite.Id, surOuvrir);
+                    carte.Racine.Add(fiche.Racine);
+                    cavites.Add(fiche);
+                }
                 if (refuge == null && lieu.Id == Amenagements.ParId(Amenagements.REFUGE)?.Lieu)
                 {
                     refuge = new FicheDuRefuge(surAmenager);
@@ -226,6 +237,7 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(carte.SousTitre, Format.Remplir(E.LIEU_FERME_CONDITION, Format.NomDeLAssise(precedent.Id)));
                 precedent = lieu;
             }
+            foreach (var fiche in cavites) fiche.Rafraichir(etat);
             refuge?.Rafraichir(etat);
             Elements.Poser(lieuxAtteints, Format.Remplir(E.LIEUX_ATTEINTS, atteints, Assises.Toutes.Count));
             Elements.Montrer(aVenir, premierFerme && Assises.Toutes.Any(a => a.IndexPremierPalier >= Assises.PALIERS_LIVRES));
