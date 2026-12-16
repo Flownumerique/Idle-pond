@@ -209,6 +209,15 @@ namespace IdlePond.Jeu.Scene
 
         /// Pour les tests et les captures : une taille de cadre en pixels d'écran, à la place
         /// de celle de #scene.
+        /// Pour les captures : force l'état de N-4 (le noyau ne le projette pas encore) ; null rend la main.
+        public void ImposerLePassageDesLoches(EtatDeCavite? etat)
+        {
+            passageImpose = etat;
+            vueAJour = false;
+        }
+
+        EtatDeCavite? passageImpose;
+
         public void ImposerLaTaille(int largeurPx, int hauteurPx) => tailleImposee = new Vector2Int(largeurPx, hauteurPx);
 
         // Après tous les `Update` : la partie a fini d'avancer pour cette image, et
@@ -219,6 +228,7 @@ namespace IdlePond.Jeu.Scene
             {
                 vueAJour = true;
                 var nouvelle = VueDeScene.Depuis(partie.Etat);
+                if (passageImpose.HasValue) nouvelle = nouvelle.AvecLePassageDesLoches(passageImpose.Value);
                 if (Vue == null || nouvelle.Clef != Vue.Clef)
                 {
                     Vue = nouvelle;

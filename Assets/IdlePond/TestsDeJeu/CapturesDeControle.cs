@@ -183,6 +183,22 @@ namespace IdlePond.TestsDeJeu
                     scene.Recentrer();
                 }
             }
+            // N-4, le passage des loches (#190) : état forcé dans la vue, le noyau ne le projette pas encore.
+            foreach (var cadre in CADRES)
+            {
+                scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
+                partie.Remplacer(ScenePixelTests.EtatDeLaNoue(16, false));
+                foreach (var (etatN4, nom) in new[] { (EtatDeCavite.Decouverte, "decouverte"), (EtatDeCavite.Ouverte, "ouverte") })
+                {
+                    scene.ImposerLePassageDesLoches(etatN4);
+                    scene.Choisir(ModeDeCadrage.Ensemble);
+                    yield return new WaitForSeconds(1.2f);
+                    Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-n4-{nom}-{cadre.Nom}-ensemble.png"));
+                }
+                scene.ImposerLePassageDesLoches(null);
+                scene.Choisir(ModeDeCadrage.Lieu);
+                scene.Recentrer();
+            }
             // La troisième couche : la même Noue naturelle (la vie vient de recommencer), le refuge réalisé.
             foreach (var cadre in CADRES)
             {

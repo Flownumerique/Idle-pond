@@ -42,6 +42,9 @@ namespace IdlePond.Jeu.Scene
         int extension;
         string clefDuRelief;
         (Texture2D Texture, Sprite Sprite, int X, int Y) relief;
+        // N-4, le passage des loches (#190) : peint de même, gardé tant que son état ne change pas.
+        string clefDuPassage;
+        (Texture2D Texture, Sprite Sprite, int X, int Y) passage;
 
         const int G = Gabarits.GAUCHE_DU_DECOR;
         const int D = NoueElargie.DROITE_DU_DECOR;
@@ -133,6 +136,7 @@ namespace IdlePond.Jeu.Scene
                         NoueElargie.FondDuBras(bandesDeLaNoue), (int)vase.rect.height, OrdreDeRendu.LIT);
             }
             PoserLeRelief(noue, bandesDeLaNoue, vue.RefugeRealise, HabitantsDuRefuge.Arche(vue.Egares));
+            PoserLePassageDesLoches(vue.PassageDesLoches, bandesDeLaNoue);
             // La lèvre de la vasque de chaque lieu qui s'ouvre par une cassure (2026-11-25),
             // qu'il soit déjà ouvert ou encore dans la roche qu'on voit venir.
             foreach (var index in vue.Paliers.Select(p => (p.Index, p.Assise)).Concat(vue.Roches.Select(r => (r.Index, r.Assise))))
@@ -211,6 +215,20 @@ namespace IdlePond.Jeu.Scene
                 clefDuRelief = clef;
             }
             if (relief.Sprite != null) Briques.Poser(racine, "Relief de la Noue", relief.Sprite, relief.X, relief.Y, OrdreDeRendu.RELIEF);
+        }
+
+        /// N-4 (#190) : la poche de la paroi droite du creux 3, peinte devant la paroi. Repeinte
+        /// seulement quand son état ou le nombre de creux ouverts change.
+        void PoserLePassageDesLoches(EtatDeCavite etat, int bandesDeLaNoue)
+        {
+            var clef = (int)etat + ":" + (bandesDeLaNoue > PassageDesLoches.CREUX ? 1 : 0);
+            if (clef != clefDuPassage)
+            {
+                Decoupes.Liberer(passage.Texture, passage.Sprite);
+                passage = Decoupes.Peindre("Passage des loches", PassageDesLoches.Pixels(etat, bandesDeLaNoue));
+                clefDuPassage = clef;
+            }
+            if (passage.Sprite != null) Briques.Poser(racine, "Passage des loches", passage.Sprite, passage.X, passage.Y, OrdreDeRendu.RELIEF);
         }
 
         /// Le sol du palier `palier` s'ouvre, à `instant` : sa roche va reculer vers le bas.
