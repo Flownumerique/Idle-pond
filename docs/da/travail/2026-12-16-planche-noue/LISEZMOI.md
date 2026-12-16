@@ -23,7 +23,23 @@ python -I outils/da/planche_noue.py Logs/captures docs/da/travail/2026-12-16-pla
 | `06.png` | vue d'ensemble | capture réelle, refuge réalisé (arche tenue, à droite du creux 5), N-4 ouverte |
 | `planche-noue-4b.png` | — | les six, avec leurs légendes |
 
-## À juger
+## Revue de l'auteur — 16 décembre 2026
+
+**GO pour poursuivre la tranche 4b.** Les quatre questions ci-dessous ont reçu leur réponse ;
+l'arbitrage complet est dans la [conception du monde continu, §10](../../../UI-UX-V2-MONDE-CONTINU.md).
+
+1. Lisibilité : **validée avec retouches**. Retouches faites le même jour (02 et 03 régénérées) :
+   la poche ouverte reprend la texture réelle de l'eau du puits et s'assombrit vers le fond et
+   contre la paroi ; sol de vase et graviers, herbes de la Noue ; frange tramée vers la paroi ;
+   une loche du banc y nage, tournée vers la sortie ; fermée, des particules de vase s'échappent
+   de la fente dans le puits.
+2. Obstacle : **la vase est conservée**, et chaque territoire aura le sien (table au §10).
+3. Proximité : **validée** ; les prochaines cavités varient côtés, formes et tailles.
+4. Goulet : **à conserver absolument**, assez large pour la circulation (élargi : 24 à 32 px du
+   monde de haut, une loche en fait une douzaine). L'animation de dispersion de la vase relève de
+   l'intégration (4f).
+
+## Les questions posées
 
 1. **N-4 se lit-elle** comme une cavité fermée (02) puis ouverte (03), sans cadenas ni flèche ?
 2. **La vase** est-elle le bon obstacle pour une cavité des loches, ou faut-il un autre signe

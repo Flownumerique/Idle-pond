@@ -77,7 +77,29 @@ Voir [les trois concepts de progression et leur argumentaire](da/travail/2026-12
 
 Choix C validé le 15 décembre : Mare ouvre le territoire observé par défaut et permet de gérer les autres territoires déjà ouverts sans déplacement obligatoire. Voir [spécification Mare et récapitulatif des arbitrages](UI-UX-V2-MARE-MONDE-CONTINU.md) et [adaptations corporelles et Héros](UI-UX-V2-CORPS-PHASE-B.md). Les achats restent dans l'UI de base. Arbitrage auteur du 16 décembre : Explorer adopte une carte interactive de la coupe continue avec liste compacte et porte les découvertes, ouvertures de passages et visites ; Mare porte les tribus, améliorations et aménagements. Explorer se révèle à la première expansion territoriale réellement possible, éventuellement dans la Noue avant le Gour si une cavité y est validée et disponible. Voir [spécification Explorer](UI-UX-V2-EXPLORATION.md), dont le complément du 16 décembre prime sur le seuil historique du Gour. Ne pas modifier le prédicat de révélation ou la persistance avant leur définition et recette dans #55/#190.
 
-## 10. Coordination
+## 10. Revue de la planche de la Noue — arbitrage auteur du 16 décembre 2026
+
+Sur la [planche 4b](da/travail/2026-12-16-planche-noue/LISEZMOI.md) (captures 02, 03 et 06). **GO pour poursuivre la tranche 4b** : la géométrie générale et le principe de fonctionnement conviennent.
+
+- **Lisibilité validée avec retouches.** La distinction fermée / ouverte fonctionne sans cadenas. La cavité ouverte ne doit pas être plus claire ni plus uniforme que l'eau du puits : variation de profondeur, végétation et graviers, transition naturelle avec la paroi ; particules de vase tant qu'elle est fermée.
+- **Obstacle naturel par territoire.** La Noue garde la vase (les loches fouisseuses). La logique se généralise, pour renouveler la mécanique au fil de la descente :
+
+| Territoire | Obstacle naturel |
+|---|---|
+| La Noue | vase et racines |
+| Le Gour | galets et éboulis |
+| L'Aven | cristaux et formations calcaires |
+| La Fosse | glace et roche gelée |
+| La Faille | basalte et lave solidifiée |
+| La Saumure | cristallisations de sel |
+
+- **Emplacements.** Deux creux d'écart entre deux cavités d'une même paroi suffisent (le refuge a sa propre architecture). Les prochaines cavités **varient les côtés, les formes et les dimensions** : un monde naturel et asymétrique.
+- **Les cavités sont des extensions de l'espace de nage** (élément important du monde continu). Le passage vers le puits est conservé : assez large pour que la circulation soit crédible ; les tribus du lieu y entrent et en sortent, le héros peut les rejoindre. L'ouverture peut s'accompagner d'une courte animation de dispersion de la vase (à concevoir avec l'intégration, 4f, et le mouvement réduit).
+- **Piste, non arbitrée** : certaines cavités pourraient accueillir les aménagements des spécialisations tribales.
+
+Ce qui n'est pas tranché par cette revue : le prix de N-4, l'absence d'effet de production, le prédicat d'Explorer (fiches 4c, Q1, Q3, Q4) et les palettes de chaque obstacle.
+
+## 11. Coordination
 
 - #29 caméra et vue d'ensemble, #30 extension naturelle et peuplement, #162 La Noue : réutiliser et compléter.
 - #73 refuge, #76 relais, #165 améliorations de renaissance : préciser persistance et exceptions.

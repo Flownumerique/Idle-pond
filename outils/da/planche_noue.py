@@ -19,77 +19,166 @@ SORTIE.mkdir(parents=True, exist_ok=True)
 # Le creux 3 occupe [133 ; 217] ; la paroi droite commence vers x = 968.
 CREUX3_HAUT, CREUX3_BAS = 133, 217
 CENTRE = (1012, 176)
-RAYONS = (38, 24)
+RAYONS = (42, 26)
+# D'où vient la texture d'eau de la poche ouverte : (x − 125, y + 82), de l'eau libre du creux 4.
+SOURCE_DE_L_EAU = (125, 82)
 
-TERRE_SOMBRE = (38, 26, 18)
-TERRE = (74, 52, 32)
-VASE = (96, 74, 44)
-VASE_CLAIRE = (128, 102, 62)
-EAU = (34, 118, 104)
-EAU_CLAIRE = (52, 150, 128)
+# Les couleurs viennent de la capture : l'eau du puits à la hauteur du creux 3 et la paroi.
+# Revue de l'auteur du 16 décembre : la poche ouverte était trop claire et trop uniforme.
+EAU_DU_PUITS = [(28, 106, 84), (25, 94, 77), (21, 82, 69), (17, 68, 58), (13, 54, 47)]
+PAROI_SOMBRE = (26, 20, 14)
+PAROI = (37, 30, 21)
+VASE_SOMBRE = (44, 37, 26)
+VASE = (61, 58, 30)
+VASE_CLAIRE = (96, 82, 46)
+VASE_PALE = (128, 108, 64)
+HERBE = (92, 178, 84)
+HERBE_SOMBRE = (58, 132, 62)
 LUEUR = (150, 214, 120)
 
+# Tramage ordonné 4 × 4 : les dégradés du décor sont tramés, jamais lisses.
+BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
-def dans_la_poche(x, y, marge=0.0):
-    """Une poche irrégulière : ellipse au bord bosselé, fixe (pas de hasard au dessin)."""
+
+def trame(x, y):
+    return (BAYER[y % 4][x % 4] + 0.5) / 16
+
+
+def bord_de_la_poche(a):
+    """Le rayon relatif du bord dans la direction `a` : bosselé, fixe (aucun hasard au dessin)."""
+    return 1 + 0.11 * math.sin(3 * a) + 0.07 * math.sin(7 * a + 1.3) + 0.04 * math.sin(13 * a + 0.4)
+
+
+def distance_relative(x, y):
     cx, cy = CENTRE
     rx, ry = RAYONS
     a = math.atan2((y - cy) / ry, (x - cx) / rx)
-    bord = 1 + 0.12 * math.sin(3 * a) + 0.07 * math.sin(7 * a + 1.3) - marge
-    return ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= bord ** 2
+    return math.hypot((x - cx) / rx, (y - cy) / ry) / bord_de_la_poche(a)
+
+
+def dans_la_poche(x, y, marge=0.0):
+    return distance_relative(x, y) <= 1 - marge
+
+
+def est_de_l_eau(pixel):
+    r, g, b = pixel
+    return g - r >= 25
+
+
+def goulet(x):
+    """Le passage vers le puits : (haut, bas) à la colonne x, ou None. Assez haut pour qu'une
+    loche et le héros y passent (revue du 16 décembre : « suffisamment large ») ; il s'évase
+    vers le puits et se raccorde à la poche sans marche."""
+    cx, cy = CENTRE
+    rx, _ = RAYONS
+    debut, fin = cx - rx - 24, cx - rx + 14
+    if not debut <= x <= fin:
+        return None
+    t = (x - debut) / (fin - debut)
+    demi = 15 - 3 * math.sin(math.pi * t) + 1.2 * math.sin(x / 2.7)
+    milieu = cy + 3 - 2 * t
+    return int(milieu - demi), int(milieu + demi)
+
+
+def loche_de_la_capture(image):
+    """Une petite loche de la capture elle-même (le banc du creux 3), sans son fond d'eau."""
+    morceau = image.crop((842, 155, 877, 170))
+    pixels = [(x, y, morceau.getpixel((x, y))) for x in range(morceau.width) for y in range(morceau.height)]
+    return [(x, y, p) for x, y, p in pixels if not est_de_l_eau(p)], morceau.width
 
 
 def poche(image, etat):
-    """`decouverte` : poche bouchée de vase, une fente et la vase qui suinte vers le puits.
-    `ouverte` : la vase dégagée, l'eau de la Noue entre, quelques graviers au fond."""
+    """`decouverte` : poche bouchée de vase en strates, une fente, des particules de vase qui
+    s'échappent dans le puits. `ouverte` : l'eau du puits entre et s'assombrit au fond ; vase,
+    graviers et herbes au sol ; un goulet large ; une loche y nage."""
     px = image.load()
     rnd = random.Random(4)
     cx, cy = CENTRE
     rx, ry = RAYONS
-    for y in range(cy - ry - 6, cy + ry + 6):
-        for x in range(cx - rx - 8, cx + rx + 8):
-            if not dans_la_poche(x, y):
+    boite = range(cx - rx - 30, cx + rx + 10), range(cy - ry - 10, cy + ry + 10)
+    loche = loche_de_la_capture(image) if etat == "ouverte" else None
+    original = image.copy().load()
+
+    for y in boite[1]:
+        for x in boite[0]:
+            d = distance_relative(x, y)
+            g = goulet(x) if etat == "ouverte" else None
+            dans_goulet = g is not None and g[0] <= y <= g[1] and not est_de_l_eau(px[x, y])
+            if d > 1.12 and not dans_goulet:
                 continue
-            bordure = not dans_la_poche(x, y, marge=0.12)
-            if bordure:
-                px[x, y] = TERRE_SOMBRE
-            elif etat == "decouverte":
-                # Strates de vase, tramées comme le décor (une ligne sur deux plus claire).
-                strate = (y // 3) % 2
-                px[x, y] = VASE_CLAIRE if strate and (x + y) % 2 == 0 else VASE
-            else:
-                # Plus claire en haut, plus sombre en bas, en tramage : pas de ligne nette.
-                profondeur = (y - (cy - ry)) / (2 * ry)
-                seuil = ((x * 7 + y * 13) % 8) / 8
-                px[x, y] = EAU_CLAIRE if profondeur < 0.3 + 0.3 * seuil else EAU
+            if d > 1 and not dans_goulet:
+                # La transition avec la paroi : une frange sombre, irrégulière, tramée.
+                if (d - 1) / 0.12 < trame(x, y) and not est_de_l_eau(px[x, y]):
+                    px[x, y] = PAROI_SOMBRE
+                continue
+            if etat == "decouverte":
+                if d > 0.9:
+                    px[x, y] = PAROI_SOMBRE
+                    continue
+                # Strates de vase, ondulées, tramées ; plus sombres au fond de la poche.
+                onde = y + 1.6 * math.sin(x / 5.0)
+                strate = int(onde) // 4 % 3
+                couleur = (VASE_SOMBRE, VASE, VASE_CLAIRE)[strate]
+                if trame(x, y) < 0.18:
+                    couleur = VASE_PALE if strate == 2 else VASE_CLAIRE
+                px[x, y] = couleur
+                continue
+            # Ouverte : la texture réelle de l'eau du puits (ses reflets en réseau), prise plus bas
+            # à gauche, là où rien ne nage ; puis assombrie vers le fond et contre la paroi.
+            source = original[x - SOURCE_DE_L_EAU[0], y + SOURCE_DE_L_EAU[1]]
+            profondeur = 0.55 * (x - (cx - rx)) / (2 * rx) + 0.45 * (y - (cy - ry)) / (2 * ry)
+            ombre = max(0.0, (d - 0.75) / 0.25) if not dans_goulet else 0.0
+            attenuation = 1 - 0.42 * min(1.0, profondeur) - 0.25 * ombre
+            if trame(x, y) < 0.12 * ombre:
+                attenuation -= 0.08
+            px[x, y] = tuple(int(c * attenuation) for c in source)
+            if dans_goulet and g is not None and (y in (g[0], g[1])):
+                px[x, y] = PAROI_SOMBRE
+
     if etat == "decouverte":
-        # La fente, horizontale, vers le puits, et la vase qui s'en écoule en gouttes.
-        for x in range(cx - rx - 6, cx - 6):
-            yf = cy + 2 + int(1.5 * math.sin(x / 4))
-            px[x, yf] = TERRE_SOMBRE
-            px[x, yf + 1] = (20, 14, 10)
-        for i, x in enumerate(range(cx - rx - 10, cx - rx + 4, 5)):
-            for dy in range(3 + i % 3):
-                px[x, cy + 6 + dy * 2] = VASE_CLAIRE
-    else:
-        # Graviers au fond de la poche, et trois éclats de Sève : elle respire avec la Noue.
-        for _ in range(26):
-            x = rnd.randint(cx - rx + 10, cx + rx - 12)
-            y = cy + ry - rnd.randint(5, 9)
-            if dans_la_poche(x, y, marge=0.15):
-                px[x, y] = VASE_CLAIRE
-                px[x + 1, y] = VASE
-        for (dx, dy) in ((-14, -6), (4, -12), (18, 2)):
-            px[cx + dx, cy + dy] = LUEUR
-        # L'entrée, ouverte vers le puits : l'eau de la poche rejoint celle de la Noue.
-        # Un goulet bosselé, plus haut contre la poche, qui s'évase dans le puits.
-        for x in range(cx - rx - 12, cx - rx + 10):
-            t = (x - (cx - rx - 12)) / 22
-            demi = int(5 + 3 * t + 1.5 * math.sin(x / 3))
-            for y in range(cy + 2 - demi, cy + 2 + demi):
-                px[x, y] = EAU_CLAIRE if (x * 7 + y * 13) % 8 < 4 else EAU
-            px[x, cy + 2 - demi - 1] = TERRE_SOMBRE
-            px[x, cy + 2 + demi] = TERRE_SOMBRE
+        # La fente, vers le puits, et les particules de vase qui s'en échappent : de plus en
+        # plus rares en s'éloignant, et qui descendent un peu.
+        for x in range(cx - rx - 2, cx - 4):
+            yf = cy + 3 + int(1.5 * math.sin(x / 4))
+            px[x, yf] = (18, 13, 9)
+            px[x, yf + 1] = PAROI_SOMBRE
+        for _ in range(60):
+            distance = rnd.random() ** 1.8 * 46
+            x = int(cx - rx - 2 - distance)
+            y = int(cy + 4 + rnd.uniform(-4, 4) + distance * 0.35)
+            if est_de_l_eau(px[x, y]):
+                px[x, y] = VASE_PALE if rnd.random() < 0.35 else VASE_CLAIRE
+        return
+
+    # Le sol de la poche : vase et graviers, puis quelques herbes de la Noue.
+    sol = {}
+    for x in range(cx - rx, cx + rx + 1):
+        fond = max((y for y in boite[1] if dans_la_poche(x, y, 0.04)), default=None)
+        if fond is None:
+            continue
+        sol[x] = fond
+        epaisseur = 3 + int(1.5 + 1.5 * math.sin(x / 6))
+        for k in range(epaisseur):
+            px[x, fond - k] = VASE_SOMBRE if k == 0 else (VASE if trame(x, fond - k) < 0.6 else VASE_CLAIRE)
+    for _ in range(18):
+        x = rnd.randint(cx - rx + 6, cx + rx - 8)
+        if x in sol:
+            y = sol[x] - rnd.randint(2, 4)
+            px[x, y] = VASE_PALE
+            px[x + 1, y] = VASE_CLAIRE
+    for x0 in (cx - 22, cx - 17, cx + 6, cx + 10, cx + 24):
+        if x0 not in sol:
+            continue
+        hauteur = rnd.randint(7, 12)
+        for k in range(hauteur):
+            x = x0 + int(1.3 * math.sin(k / 2.2 + x0))
+            px[x, sol[x0] - 3 - k] = HERBE if k < hauteur - 2 else HERBE_SOMBRE
+    for (dx, dy) in ((-14, -9), (6, -14), (20, -2)):
+        px[cx + dx, cy + dy] = LUEUR
+    # Une loche du banc, dans la poche, tournée vers la sortie.
+    pixels, largeur = loche
+    for x, y, p in pixels:
+        px[cx - 8 + (largeur - 1 - x), cy - 9 + y] = p
 
 
 def ensemble(nom, etat=None):
