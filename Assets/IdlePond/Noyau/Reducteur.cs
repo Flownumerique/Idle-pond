@@ -349,6 +349,10 @@ namespace IdlePond.Noyau
         /// Consigner une mise en scène unique (D7). Idempotent ; voir `Refuges.ConsignerUneScene`.
         public static EtatJeu ConsignerUneScene(EtatJeu etat, string id) => Refuges.ConsignerUneScene(etat, id);
 
+        /// Ouvrir une cavité du monde continu (2026-12-16, #190, fiche N-4) : payée une fois par
+        /// vie, sans effet ; un second appel rend la même référence.
+        public static EtatJeu OuvrirUneCavite(EtatJeu etat, string id) => Cavites.Ouvrir(etat, RegistreDesCavites.ParId(id));
+
         public static EtatJeu Grandir(EtatJeu etat)
         {
             var apres = GrandirSansApprendre(etat);

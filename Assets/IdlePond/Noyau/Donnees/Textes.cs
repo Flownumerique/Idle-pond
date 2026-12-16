@@ -905,6 +905,25 @@ namespace IdlePond.Noyau.Donnees
             public const string REFUGE_TIENT = "Le refuge tient : tu te réveilleras sous les racines.";
             /// #77 : le premier retour à la berge après un réveil au refuge, annoncé une fois.
             public const string PREMIER_RETOUR_A_LA_NOUE = "Les vairons s’engagent sous les racines et descendent vers le refuge.";
+            // Le passage des loches (2026-12-16, #190, fiche N-4) : PROVISOIRES, comme son prix [P].
+            // Il s'ouvre dans Explorer, jamais au toucher du décor.
+            public const string PASSAGE_DES_LOCHES_NOM = "Passage des loches";
+            /// L'état de la cavité, sur sa fiche.
+            public const string CAVITE_DECOUVERTE = "Découvert";
+            public const string CAVITE_OUVERTE = "Ouvert";
+            /// Ce que les loches montrent, écrit par le narrateur : leur manège est l'indice.
+            public const string PASSAGE_DES_LOCHES_INDICE =
+                "Sous leurs terriers, les loches fouillent une fente que la vase a refermée. Derrière, l’eau continue.";
+            public const string PASSAGE_DES_LOCHES_EFFET =
+                "Dégage la vase : la poche s’ouvre sur le puits, les loches y entrent et en sortent, et tu peux les y rejoindre. " +
+                "Ton mana n’y gagne rien.";
+            public const string PASSAGE_DES_LOCHES_UNE_FOIS = "Se paie une fois, en mana. À la renaissance, la vase revient.";
+            public const string OUVRIR = "Ouvrir";
+            /// Le creux des loches n'est pas rouvert dans cette vie : le bouton attend.
+            public const string PASSAGE_DES_LOCHES_CONDITION = "Rouvre la Noue jusqu’aux terriers des loches";
+            /// L'annonce de l'ouverture, et ce que la fiche rappelle ensuite (aucun bouton).
+            public const string PASSAGE_DES_LOCHES_OUVERT = "La vase s’écarte : le passage des loches est ouvert.";
+            public const string PASSAGE_DES_LOCHES_TIENT = "La vase est dégagée : les loches vont et viennent dans leur passage.";
             public const string DEDIER = "Dédier à la pierre";
             public const string DEDIER_QUAND_PLEINE = "Quand la mare est pleine";
             public const string OFFRANDES_UNE = "1 offrande";

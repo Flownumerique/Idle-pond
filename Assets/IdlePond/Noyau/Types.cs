@@ -133,6 +133,29 @@ namespace IdlePond.Noyau
     /// </summary>
     public sealed record EntreeDAmenagement(int DecouvertAuCycle, int? RealiseAuCycle);
 
+    /* ─── Les cavités du monde continu (2026-12-16, #190, fiche N-4) ───────── */
+
+    /// Le côté du puits où s'ouvre une cavité latérale. La scène seule en fait une géométrie.
+    public enum CoteDeCavite { Gauche, Droite }
+
+    /// <summary>
+    /// Où en est une cavité, du point de vue de l'état : inconnue (rien ne se dit), découverte
+    /// (l'obstacle se lit, l'ouverture s'achète), ouverte (la poche est nageable, dans cette vie).
+    /// L'état « développée » de la conception est hors tranche.
+    /// </summary>
+    public enum EtatDeCavite { Inconnue, Decouverte, Ouverte }
+
+    /// <summary>
+    /// Une cavité latérale (conception du monde continu, §2 et §3 ; fiche N-4 du 16 décembre) :
+    /// une extension de l'espace de nage, ouverte une fois par vie. `Creux` : l'index du creux où
+    /// elle s'ancre ; `Cote` : la paroi ; `Tribu` : la tribu qui la fait connaître — la cavité est
+    /// découverte quand cette tribu a été accueillie au moins une fois ET que le creux est ouvert
+    /// dans la vie, sans aucun champ de plus. `Prix` : le même ancrage que les aménagements
+    /// (`Facteur × CoutBaseDuPalier(CreuxDAncrage)`), sans aucun levier. Aucun effet de
+    /// production, aucune baisse de coût.
+    /// </summary>
+    public sealed record Cavite(string Id, string Lieu, int Creux, CoteDeCavite Cote, string Tribu, PrixDAmenagement Prix);
+
     /* ─── Contenu structurel ──────────────────────────────────────────────── */
 
     public sealed record Assise(string Id, int Rang, string TypeMana, int IndexPremierPalier, int NombreDePaliers);
@@ -216,7 +239,16 @@ namespace IdlePond.Noyau
         // « Les expéditions » (2026-11-27) : au plus une en cours (null = aucune), et les
         // reliques tenues dans cette vie. Du cycle : la renaissance les oublie.
         EtatExpedition Expedition,
-        IReadOnlyList<string> Reliques);
+        IReadOnlyList<string> Reliques,
+        // Le monde continu (2026-12-16, #190, fiche N-4) : les cavités ouvertes dans cette vie,
+        // dans l'ordre du registre. Optionnel, en dernier : null se lit vide, une save d'avant ne
+        // le porte pas. Du cycle : la renaissance le vide (la vase revient).
+        IReadOnlyList<string> CavitesOuvertes = null)
+    {
+        public IReadOnlyList<string> CavitesOuvertes { get; init; } = CavitesOuvertes ?? AUCUNE_CAVITE;
+
+        static readonly IReadOnlyList<string> AUCUNE_CAVITE = new string[0];
+    }
 
     /// Une expédition en route : l'espèce partie, l'assise visée, le temps qu'il lui
     /// reste, et le mana promis au retour (fixé au départ).

@@ -245,6 +245,9 @@ namespace IdlePond.Jeu
         public const string ANNONCE_D_AMENAGEMENT = "amenagement-realise:";
         public const string ANNONCE_D_OBSERVATION = "faune-observee:";
 
+        /// Une cavité vient d'être ouverte (2026-12-16, #190) : son identifiant.
+        public const string ANNONCE_DE_CAVITE = "cavite-ouverte:";
+
         /// Une mise en scène unique vient de commencer (2026-12-09, D7, #77) : son identifiant.
         public const string ANNONCE_DE_SCENE = "scene:";
 
@@ -286,6 +289,11 @@ namespace IdlePond.Jeu
                     if (Refuges.EstRealise(apres, amenagement.Id) && !Refuges.EstRealise(avant, amenagement.Id))
                         aAnnoncer.Add(ANNONCE_D_AMENAGEMENT + amenagement.Id);
                 }
+            // Une cavité ouverte (2026-12-16, #190) se dit une fois. Pas sa découverte : elle se
+            // relit à chaque vie, et la fiche d'Explorer suffit à la montrer.
+            if (!ReferenceEquals(avant.Cycle.CavitesOuvertes, apres.Cycle.CavitesOuvertes))
+                foreach (var id in apres.Cycle.CavitesOuvertes)
+                    if (!avant.Cycle.CavitesOuvertes.Contains(id)) aAnnoncer.Add(ANNONCE_DE_CAVITE + id);
             // #88 : la première observation d'une bête se dit une fois ; sa fiche est au Carnet.
             if (!ReferenceEquals(avant.Permanent.FauneObservee, apres.Permanent.FauneObservee))
                 foreach (var id in apres.Permanent.FauneObservee)
@@ -427,6 +435,10 @@ namespace IdlePond.Jeu
 
         /// Aménager (2026-12-09) : payé une fois ; un second appui ne paie rien (le noyau refuse).
         public void Amenager(string id) => Appliquer(e => Reducteur.Amenager(e, id));
+
+        /// Ouvrir une cavité (2026-12-16, #190, fiche N-4) : depuis Explorer seulement ; payée une
+        /// fois par vie, un second appui ne paie rien (le noyau refuse).
+        public void OuvrirUneCavite(string id) => Appliquer(e => Reducteur.OuvrirUneCavite(e, id));
 
         /// Consigner une mise en scène unique dès qu'elle commence (D7) : idempotent.
         public void ConsignerUneScene(string id) => Appliquer(e => Reducteur.ConsignerUneScene(e, id));

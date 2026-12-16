@@ -1,7 +1,10 @@
 # Monde continu — étape 4c : fiches des cavités et passages de la Noue (#190)
 
 **Date** : 2026-12-16 · **Base** : `main` après la PR #194 (inventaire 4a).
-**Statut** : **proposition à valider par l'auteur**. Les trois fiches « existantes » reformulent
+**Statut** : **proposition à valider par l'auteur** ; Q1 et Q2 **décidées oui le 16 décembre**,
+N-4 **codée** dans le noyau et dans Explorer (prix et absence d'effet **provisoires** `[P]`, Q3 et Q4
+ouvertes ; voir « Mise en œuvre » sous la fiche N-4).
+Première rédaction : les trois fiches « existantes » reformulent
 ce qui est déjà décidé et codé ; la fiche « candidate » est neuve et n'engage rien. Les prix sont
 des **pistes** pour l'arbitrage 5 de la roadmap, la conservation une **proposition** pour
 l'arbitrage 6. Aucun code, aucune constante, aucun canon modifié.
@@ -32,7 +35,7 @@ il ne les remplace pas.
 | N-1 | La percée vers le Gour | sous le creux 5, vers le creux 6 | existante, codée |
 | N-2 | Le bras de gauche (#30) | paroi gauche, creux 0 à 5 | existante, codée |
 | N-3 | La cavité sous les racines (refuge) | paroi droite, creux 5 | existante, codée |
-| N-4 | Le passage des loches | paroi droite, creux 3 | **candidate** |
+| N-4 | Le passage des loches | paroi droite, creux 3 | **retenue** (Q2), codée, prix `[P]` |
 
 ---
 
@@ -97,7 +100,7 @@ aucun lieu nouveau, et l'en faire une cavité doublerait l'effet de quatre achat
 existera. Les quatre états ci-dessus sont exactement les états visuels de la conception (§3) :
 c'est le modèle à suivre pour les autres cavités.
 
-### N-4 · Le passage des loches — candidate
+### N-4 · Le passage des loches — retenue le 16 décembre (Q2), codée
 
 Le complément Explorer du 16 décembre permet qu'Explorer paraisse « peut-être dans la Noue », **si
 une cavité y est validée et disponible**. Aucune ne l'est : le refuge arrive à la profondeur 37, la
@@ -120,6 +123,30 @@ tranche. Elle reprend la mission candidate « Traces dans la vase » de la fiche
 | Sauvegarde (piste) | l'ouverture dans la vie : un rang 0/1 dans `EtatCycle.Bonus`, déjà réinitialisé à la renaissance et déjà sauvegardé. Il faudrait un genre de bonus « ouverture » sans effet : un ajout en queue d'énumération, sans migration. Alternative : un champ dédié dans `EtatCycle`. |
 | Renaissance (proposé) | **ouverture réinitialisée**, **découverte conservée** (elle se relit sur `TribusAccueillies`) : à la vie suivante, la fente est visible dès le creux 3, la vase s'est refermée |
 | Dépendances | creux 3 ouvert ; loches accueillies une fois. **N'est requise par rien** : la percée N-1 ne dépend pas d'elle. |
+
+**Mise en œuvre (16 décembre, #190).** Noyau et Explorer ; le rendu de la scène est un chantier à part.
+
+- **Modèle** : un registre dédié, `Donnees/RegistreDesCavites` (identifiant figé
+  `noue-passage-des-loches`, paroi droite, creux 3, tribu `loche`), et `Noyau/Cavites` (lecture,
+  ouverture, prédicat d'Explorer). **Pas** de genre de bonus « ouverture » : `RegistreDesBonus`
+  est parcouru par une quinzaine de lecteurs (Mare › Améliorations, « Le chemin connu », la carte,
+  la révélation de Mare, l'achat automatique…) qui auraient tous dû l'exclure un par un.
+- **Découverte** : relue, jamais stockée (`Cavites.EstDecouverte` : `loche` dans
+  `TribusAccueillies` et `PaliersOuverts > 3`).
+- **Ouverture** : `Reducteur.OuvrirUneCavite`, refusée en rendant la même référence (non
+  découverte, déjà ouverte, mana insuffisant) ; sinon une transition qui débite le prix, sans
+  compteur de technique ni effet. Elle s'écrit dans `EtatCycle.CavitesOuvertes`, champ optionnel
+  en queue (null lu vide) : la save ne porte la clé `cycle.cavitesOuvertes` que si une cavité est
+  ouverte, `VERSION_SAVE` ne bouge pas, aucune migration. La renaissance la vide.
+- **État pour la scène** : `Cavites.Lire(etat, id)` → `Inconnue` / `Decouverte` / `Ouverte`.
+- **Explorer** : une fiche dans la carte de la Noue (nom, état « Découvert », une phrase, l'effet,
+  le prix, **Ouvrir** avec la disponibilité commune #56), sur le modèle de la fiche du refuge ; une
+  annonce à l'ouverture.
+- **Provisoire `[P]`** : le prix `1 × CoutBaseDuPalier(5)` ≈ 1 990,7 mana, sans levier
+  (`Constantes.CREUX_D_ANCRAGE_DU_PASSAGE_DES_LOCHES`, `FACTEUR_DE_PRIX_DU_PASSAGE_DES_LOCHES`) ;
+  l'absence d'effet ; les textes à l'écran. Q3 et Q4 restent ouvertes.
+- **Parité** : le simulateur n'ouvre jamais la cavité ; aucune constante existante ni référence ne
+  bouge.
 
 ---
 
@@ -147,7 +174,14 @@ creux 5 ouvert + profondeur max 37 (« Un endroit ») ─► N-3 découverte ─
 
 ## 4. Prédicat d'Explorer (pour l'arbitrage 4)
 
-**Proposé**, et lisible sur l'état existant sans champ nouveau : Explorer est visible quand **N-4
+**Décidé le 16 décembre (Q1 oui)** et codé : `Cavites.ExplorerEstRevele`, lu par
+`Revelation.ExplorerUtile`. Le premier terme est lu comme « découverte dans une vie quelconque »
+(`loche` accueillie et `ProfondeurMaxAtteinte > 3`) pour qu'il ne redescende pas après une
+renaissance ; l'ancien seuil du Gour reste lu en secours (il est couvert par le nouveau dans toute
+partie jouée). Note : `ProfondeurMaxAtteinte` compte les creux ouverts, `≥ 6` veut donc dire
+« toute la Noue ouverte », un creux avant le Gour.
+
+Proposé, et lisible sur l'état existant sans champ nouveau : Explorer est visible quand **N-4
 est découverte** (loches accueillies une fois, creux 3 ouvert) **ou** quand la profondeur maximale
 atteinte dépasse la Noue (`ProfondeurMaxAtteinte ≥ 6`).
 
@@ -167,9 +201,9 @@ atteinte dépasse la Noue (`ProfondeurMaxAtteinte ≥ 6`).
 | N-2 bras, ses rangs | étendu | réinitialisé | décidé (Codex, 9 décembre) |
 | N-3 découverte | connue | **conservée** | décidé (spec du refuge) |
 | N-3 réalisation, creux tenus | tenue | **conservée** | décidé (spec du refuge) |
-| N-4 découverte | connue | **conservée** (relue sur l'état) | **proposé** |
-| N-4 ouverture | ouverte | réinitialisée | **proposé** |
-| Explorer visible | oui | **conservé** | **proposé** |
+| N-4 découverte | connue | **conservée** (relue sur l'état) | décidé (Q2), codé |
+| N-4 ouverture | ouverte | réinitialisée | décidé (Q2), codé |
+| Explorer visible | oui | **conservé** | décidé (Q1), codé |
 
 Aucune conservation nouvelle ne passe par le Sel ni par une amélioration de renaissance dans cette
 tranche. La conservation acquise (conception §5) attend une cavité qui la justifie.
@@ -178,10 +212,10 @@ tranche. La conservation acquise (conception §5) attend une cavité qui la just
 
 | # | Question | Proposition |
 |---|---|---|
-| Q1 | Avant qu'Explorer existe, où s'achète la **première** ouverture (N-4) ? Explorer ne peut pas porter l'achat qui le révèle. | Explorer paraît à la **découverte** (§4) : il existe donc déjà quand N-4 devient achetable. La question disparaît si ce prédicat est retenu. |
+| Q1 | Avant qu'Explorer existe, où s'achète la **première** ouverture (N-4) ? Explorer ne peut pas porter l'achat qui le révèle. | **Décidée oui le 16 décembre** : Explorer paraît à la **découverte** de N-4 ou à `ProfondeurMaxAtteinte ≥ 6` (§4) ; il existe donc déjà quand N-4 devient achetable. Codé. |
 | Q2 | Valider N-4 : un vestige des loches, paroi droite, creux 3 ? | **Retenue le 16 décembre** pour la suite de la tranche (revue de la planche 4b : emplacement, vase, goulet). Voir la conception, §10. |
-| Q3 | L'ouverture de N-4 n'a **aucun effet de production** ? | Oui. Un effet ferait un cinquième achat de production pour la Noue, ce que la fiche du 12 décembre et le gel de C8 écartent. |
-| Q4 | Le prix de N-4 : 1× `CoutBaseDuPalier(5)` ? | Oui : mesuré en 4d (§7), 4 min de retard au Gour en vie 1, rien ensuite. |
+| Q3 | L'ouverture de N-4 n'a **aucun effet de production** ? | **Ouverte** ; codé ainsi à titre provisoire `[P]`. Oui. Un effet ferait un cinquième achat de production pour la Noue, ce que la fiche du 12 décembre et le gel de C8 écartent. |
+| Q4 | Le prix de N-4 : 1× `CoutBaseDuPalier(5)` ? | **Ouverte** ; codé ainsi à titre provisoire `[P]`. Oui : mesuré en 4d (§7), 4 min de retard au Gour en vie 1, rien ensuite. |
 | Q5 | Le bras de gauche (N-2) reste un développement de Mare, hors Explorer ? | Oui (§2, N-2). |
 | Q6 | L'achat du refuge passe à Mare › Aménagements quand l'onglet existera ? | Oui, conformément au 15 décembre ; sans changer son prix ni ses règles. |
 
