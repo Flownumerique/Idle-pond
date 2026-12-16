@@ -47,7 +47,8 @@ namespace IdlePond.Tests
             Assert.That(HabitantsDuRefuge.Poses(PresenceDesEgares.LobeEtFeuille, ouvert, 3, false).Select(p => p.Nom),
                 Is.EquivalentTo(new[] { Faune.EGARE_LOBE, Faune.EGARE_FEUILLE }));
             Assert.That(HabitantsDuRefuge.Poses(PresenceDesEgares.Tous, ouvert, 3, false).Select(p => p.Nom),
-                Is.EquivalentTo(new[] { Faune.EGARE_LOBE, Faune.EGARE_FEUILLE, Faune.EGARE_BOSSU }));
+                Is.EquivalentTo(new[] { Faune.Restaure(Faune.EGARE_LOBE), Faune.Restaure(Faune.EGARE_FEUILLE), Faune.Restaure(Faune.EGARE_BOSSU) }),
+                "réalisé : les images « restauré »");
             Assert.That(HabitantsDuRefuge.Poses(PresenceDesEgares.Tous, HabitantsDuRefuge.Bande, 3, false), Is.Empty);
         }
 
@@ -75,6 +76,31 @@ namespace IdlePond.Tests
             var a = HabitantsDuRefuge.Poses(PresenceDesEgares.Tous, 9, 1.0, true);
             var b = HabitantsDuRefuge.Poses(PresenceDesEgares.Tous, 9, 7.7, true);
             Assert.That(a, Is.EqualTo(b));
+        }
+
+        [Test, Description("2026-12-16 : plus visibles (15 à 20 % plus grands) et, aménagé, des couleurs retrouvées")]
+        public void Plus_visibles_et_restaures()
+        {
+            var avant = new Dictionary<string, (int L, int H)> { [Faune.EGARE_LOBE] = (18, 9), [Faune.EGARE_FEUILLE] = (18, 7), [Faune.EGARE_BOSSU] = (17, 10) };
+            foreach (var (nom, ancien) in avant.Select(a => (a.Key, a.Value)))
+            {
+                var cadre = Faune.DESSINS[nom].Cadre;
+                Assert.That((double)cadre.Largeur / ancien.L, Is.InRange(1.15, 1.2), nom + " : largeur");
+                Assert.That((double)cadre.Hauteur / ancien.H, Is.InRange(1.14, 1.23), nom + " : hauteur");
+                Assert.That(Faune.DESSINS[Faune.Restaure(nom)], Is.EqualTo(Faune.DESSINS[nom]), nom + " : la série restaurée a le même cadre");
+            }
+            Assert.That(HabitantsDuRefuge.Poses(PresenceDesEgares.LobeEtFeuille, 9, 3, false).Select(p => p.Nom),
+                Has.None.Matches<string>(n => n.EndsWith(Faune.SUFFIXE_RESTAURE)), "pas encore aménagé : couleurs éteintes");
+        }
+
+        [Test, Description("serein : aménagé, le Lobé ne pique du nez que rarement et la Feuille dérive plus lentement")]
+        public void Amenage_ils_sont_plus_sereins()
+        {
+            // Combien de fois il se met à piquer du nez en 200 s (le début d'un piqué, pas sa durée).
+            int Piques(bool realise) { var n = 0; var avant = false; for (var i = 0; i < 4000; i++) { var p = HabitantsDuRefuge.Lobe(i * 0.05, realise, false).Image == 2; if (p && !avant) n++; avant = p; } return n; }
+            Assert.That(Piques(true), Is.LessThan(Piques(false)).And.GreaterThan(0));
+            int Deplacements(bool realise) { var n = 0; var x = HabitantsDuRefuge.Feuille(0, realise, false).X; for (var i = 1; i < 2000; i++) { var p = HabitantsDuRefuge.Feuille(i * 0.1, realise, false).X; if (p != x) n++; x = p; } return n; }
+            Assert.That(Deplacements(true), Is.LessThan(Deplacements(false)));
         }
 
         [Test, Description("réalisé : le Lobé est dans la cavité, à droite de la bouche")]

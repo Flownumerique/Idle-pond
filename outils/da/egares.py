@@ -20,6 +20,14 @@ Contraintes de l'auteur :
 - le Bossu est attachant et maladroit, jamais caricatural : rond, gris-brun, un grand œil doux,
   de petites nageoires qui s'agitent pour rester au fond.
 Aucune lumière, aucun éclat : ils ne sont d'aucune magie.
+
+Arbitrage de l'auteur du 2026-12-16 (planche du refuge, point 2) :
+- plus visibles sur téléphone : agrandis de 15 à 20 % (on dédouble quelques colonnes et lignes
+  INTÉRIEURES du dessin, jamais le trait ni les pieds : `ETIREMENTS`), contour un peu éclairci
+  (`k` et `s` de la table des couleurs), l'aspect désaturé gardé ;
+- une fois le refuge aménagé, ils retrouvent LÉGÈREMENT leurs couleurs : une seconde série
+  d'images « restauré » (`egare-*-restaure-i*.png`), la même palette tirée d'un cinquième environ vers UNE
+  teinte douce de la bible par égaré (`TEINTES_RESTAUREES`) ; le jeu choisit la série selon l'état.
 """
 import os
 from PIL import Image, ImageDraw
@@ -30,11 +38,13 @@ SORTIE = os.path.join(RACINE, "docs", "da", "travail", "2026-12-10-egares")
 HEROS = os.path.join(RACINE, "Assets", "IdlePond", "Art", "Heros", "corps-s0-i0.png")
 
 COULEURS = {
-    "k": "#121C1A",  # contour, celui de la faune (RegistreDArt.CONTOUR)
+    # contour : celui de la faune (RegistreDArt.CONTOUR, #121C1A) éclairci d'un cran (2026-12-16),
+    # pour se détacher du fond sombre de la cavité sur un petit écran
+    "k": "#3A5250",
     # le Lobé : ardoise, ventre vert-d'eau, taches crème ; l'œil grand, juvénile
     "a": "#4E6470", "A": "#6F8C96", "v": "#9CC4B8", "c": "#E8E0C8", "e": "#0E1214", "E": "#F4F4EC",
     # la Feuille : verre pâle, trait froid, points d'argent
-    "g": "#D6EEF0", "G": "#AFD6DC", "s": "#7FA6B4", "S": "#E8F6FF",
+    "g": "#D6EEF0", "G": "#AFD6DC", "s": "#9CC2CE", "S": "#E8F6FF",
     # le Bossu : gris-brun, ventre clair, joue
     "b": "#7A6A5C", "B": "#9C8A78", "l": "#C8B8A0", "r": "#C89488",
 }
@@ -143,25 +153,67 @@ DESSINS = {
 }
 
 
+# Agrandissement (2026-12-16) : colonnes et lignes intérieures dédoublées, les mêmes à chaque image.
+# Lobé 18x9 -> 21x11, Feuille 18x7 -> 21x8, Bossu 17x10 -> 20x12 (de +14 à +22 %).
+ETIREMENTS = {
+    "lobe": ([3, 7, 10], [3, 5]),
+    "feuille": ([5, 9, 12], [3]),
+    "bossu": ([4, 7, 9], [3, 5]),
+}
+
+# Après l'aménagement : une teinte douce de la bible par égaré et la part dont la palette s'en
+# approche. Les yeux (« e », « E ») ne changent pas.
+TEINTES_RESTAUREES = {
+    "lobe": ("#2FB8B0", 0.18),     # le vert-d'eau de la mare
+    "feuille": ("#FFE070", 0.20),  # un reflet de Sève dans le verre
+    "bossu": ("#E07040", 0.15),    # une chaleur de terre cuite
+}
+SANS_TEINTE = "eE"
+
+
+def etire(grille, colonnes, lignes):
+    sortie = []
+    for y, ligne in enumerate(grille):
+        ligne = "".join(c * (2 if x in colonnes else 1) for x, c in enumerate(ligne))
+        sortie += [ligne] * (2 if y in lignes else 1)
+    return sortie
+
+
+for _nom, _grilles in list(DESSINS.items()):
+    DESSINS[_nom] = [etire(g, *ETIREMENTS[_nom]) for g in _grilles]
+
+
+def teinte(h, vers, part):
+    a = [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(vers[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02X%02X%02X" % tuple(round(x + (y - x) * part) for x, y in zip(a, b))
+
+
+def couleurs_restaurees(nom):
+    vers, part = TEINTES_RESTAUREES[nom]
+    return {c: (h if c in SANS_TEINTE else teinte(h, vers, part)) for c, h in COULEURS.items()}
+
+
 def rgba(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
 
 
-def image(grille):
+def image(grille, couleurs=None):
+    couleurs = couleurs or COULEURS
     largeur = max(len(l) for l in grille)
     im = Image.new("RGBA", (largeur, len(grille)), (0, 0, 0, 0))
     px = im.load()
     for y, ligne in enumerate(grille):
         for x, c in enumerate(ligne):
             if c != ".":
-                px[x, y] = rgba(COULEURS[c])
+                px[x, y] = rgba(couleurs[c])
     return im
 
 
-def dans_son_cadre(grille, largeur, hauteur):
+def dans_son_cadre(grille, largeur, hauteur, couleurs=None):
     """Comme `faune.py` : posée en bas à gauche d'un cadre commun à toutes les images."""
     im = Image.new("RGBA", (largeur, hauteur), (0, 0, 0, 0))
-    im.alpha_composite(image(grille), (0, hauteur - len(grille)))
+    im.alpha_composite(image(grille, couleurs), (0, hauteur - len(grille)))
     return im
 
 
@@ -199,10 +251,13 @@ def main():
     for nom, grilles in DESSINS.items():
         largeur = max(len(l) for g in grilles for l in g)
         hauteur = max(len(g) for g in grilles)
-        cadres["egare-" + nom] = [largeur, hauteur, len(grilles)]
+        cadres["egare-" + nom] = cadres["egare-" + nom + "-restaure"] = [largeur, hauteur, len(grilles)]
         for i, g in enumerate(grilles):
             palette |= {"0x" + COULEURS[c][1:].upper() for l in g for c in l if c != "."}
             dans_son_cadre(g, largeur, hauteur).save(os.path.join(ART, f"egare-{nom}-i{i}.png"))
+            teintees = couleurs_restaurees(nom)
+            palette |= {"0x" + teintees[c][1:].upper() for l in g for c in l if c != "."}
+            dans_son_cadre(g, largeur, hauteur, teintees).save(os.path.join(ART, f"egare-{nom}-restaure-i{i}.png"))
     print({"cadres": cadres, "palette": sorted(palette)})
 
     # La planche : chaque égaré sur le fond de travail, à côté de l'alevin (stade 0) pour

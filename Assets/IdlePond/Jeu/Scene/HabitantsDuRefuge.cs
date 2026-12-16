@@ -66,6 +66,10 @@ namespace IdlePond.Jeu.Scene
             poses.Add(Lobe(secondes, realise, mouvementReduit));
             if (presence != PresenceDesEgares.Lobe) poses.Add(Feuille(secondes, realise, mouvementReduit));
             if (realise) poses.Add(Bossu(secondes, mouvementReduit));
+            // Le refuge aménagé : ils retrouvent un peu de leurs couleurs (images « restauré »).
+            if (realise)
+                for (var i = 0; i < poses.Count; i++)
+                    poses[i] = poses[i] with { Nom = Faune.Restaure(poses[i].Nom) };
             return poses;
         }
 
@@ -73,6 +77,7 @@ namespace IdlePond.Jeu.Scene
          *     pose au fond de la cavité. Sa marche : deux images, et parfois il pique du nez. ─── */
 
         public const double PERIODE_DU_LOBE = 14.0;
+        public const double PERIODE_DU_REPOS_DU_LOBE = 16.0;
 
         public static PoseDeFaune Lobe(double secondes, bool realise, bool mouvementReduit)
         {
@@ -84,8 +89,9 @@ namespace IdlePond.Jeu.Scene
             if (mouvementReduit) return new PoseDeFaune(Faune.EGARE_LOBE, 0, realise ? droite : gauche + 6, y, true);
             if (realise)
             {
-                // Posé au fond, nageoires à plat ; il se redresse de temps en temps.
-                var piquer = Modulo(secondes, 9.0) < 0.6;
+                // Posé au fond, nageoires à plat ; serein : il ne pique du nez que rarement et
+                // lentement (toutes les 16 s, 1,4 s), au lieu de sursauter toutes les 9 s.
+                var piquer = Modulo(secondes, PERIODE_DU_REPOS_DU_LOBE) < 1.4;
                 return new PoseDeFaune(Faune.EGARE_LOBE, piquer ? 2 : 0, droite, y, true);
             }
             var t = Modulo(secondes, PERIODE_DU_LOBE) / PERIODE_DU_LOBE;
@@ -108,15 +114,19 @@ namespace IdlePond.Jeu.Scene
             var y0 = realise ? CentreY - 3 : CentreY + 2;
             var x0 = realise ? c.X + 10 : Puits.BordDroit(y0) - cadre.Largeur - 14;
             if (mouvementReduit) return new PoseDeFaune(Faune.EGARE_FEUILLE, 0, x0, y0);
-            var x = x0 + (int)Math.Round(2 * Math.Sin(secondes * 0.35));
-            var y = y0 + (int)Math.Round(1.5 * Math.Sin(secondes * 0.6 + 1.3));
-            return new PoseDeFaune(Faune.EGARE_FEUILLE, (int)Math.Floor(secondes * 1.5) % 2, x, y);
+            // Avant l'aménagement elle craint et frémit ; après, elle se laisse bercer : plus lente
+            // et plus ample, ses deux images changent deux fois moins vite.
+            var vitesse = realise ? 0.6 : 1.0;
+            var ampleur = realise ? 1.5 : 1.0;
+            var x = x0 + (int)Math.Round(2 * ampleur * Math.Sin(secondes * 0.35 * vitesse));
+            var y = y0 + (int)Math.Round(1.5 * ampleur * Math.Sin(secondes * 0.6 * vitesse + 1.3));
+            return new PoseDeFaune(Faune.EGARE_FEUILLE, (int)Math.Floor(secondes * 1.5 * vitesse) % 2, x, y);
         }
 
         /* ─── Le Bossu : accroché sous une racine du linteau ; sa vessie le tire vers le haut,
          *     il remonte un peu malgré lui, puis redescend en battant des nageoires ; il cligne. ─── */
 
-        public const double PERIODE_DU_BOSSU = 8.0;
+        public const double PERIODE_DU_BOSSU = 12.0;
 
         public static PoseDeFaune Bossu(double secondes, bool mouvementReduit)
         {
@@ -127,10 +137,11 @@ namespace IdlePond.Jeu.Scene
             var x = c.X - 4;
             if (mouvementReduit) return new PoseDeFaune(Faune.EGARE_BOSSU, 0, x, accroche);
             var t = Modulo(secondes, PERIODE_DU_BOSSU) / PERIODE_DU_BOSSU;
-            // Il dérive vers le haut (2 px) puis se tire vers sa racine.
-            var monte = (int)Math.Round(2 * Math.Sin(t * Math.PI));
-            var cligne = Modulo(secondes, 5.3) < 0.18;
-            var image = cligne ? 2 : (int)Math.Floor(secondes * (monte > 0 ? 6 : 2)) % 2;
+            // Serein (2026-12-16) : il remonte doucement (3 px, en douze secondes au lieu de huit)
+            // sans s'agiter, ses nageoires battent lentement, il cligne plus rarement.
+            var monte = (int)Math.Round(3 * Math.Sin(t * Math.PI));
+            var cligne = Modulo(secondes, 7.1) < 0.25;
+            var image = cligne ? 2 : (int)Math.Floor(secondes * (monte > 0 ? 3 : 1.2)) % 2;
             return new PoseDeFaune(Faune.EGARE_BOSSU, image, x, accroche + monte, true);
         }
 
