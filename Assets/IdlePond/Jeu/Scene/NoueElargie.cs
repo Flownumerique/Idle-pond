@@ -583,6 +583,9 @@ namespace IdlePond.Jeu.Scene
             pixels.Add(new PixelColore(xi + 1, yi + 1, couleur));
         }
 
+        /// Où la voûte rompue se casse (paramètre de l'arc : 1 est le pied du fond).
+        const double COUPE_DE_L_ARCHE_AFFAISSEE = 0.68;
+
         static void ArcheAffaissee(List<PixelColore> pixels, GeometrieDeLArche g)
         {
             var d = RegistreDArt.DecorDe(LIEU);
@@ -590,10 +593,16 @@ namespace IdlePond.Jeu.Scene
             var clair = d.Roche[2];
             var sombre = d.Roche[3];
             var c = RegistreDArt.CAVITE_DU_REFUGE;
+            // La voûte qui tient encore est celle de l'arche tenue : la même arche, rompue.
+            var h = new GeometrieDeLArche(c, ELARGISSEMENT_DE_L_ARCHE_TENUE);
+            var sommetDeLaVoute = h.Haut + HAUSSE_DE_L_ARCHE_TENUE;
             // Le plafond effondré : de la paroi jusqu'au milieu de la cavité, la terre a coulé et
             // ne laisse qu'une ouverture basse — plus basse côté courant.
+            // Sous la voûte qui tient encore, la terre n'est pas tombée : l'ouverture y reste haute.
+            var xCassure = (int)Math.Round(h.Point(COUPE_DE_L_ARCHE_AFFAISSEE, sommetDeLaVoute).X);
             int Plafond(int x)
             {
+                if (x >= xCassure) return g.Haut - 3;
                 var u = Math.Max(0, Math.Min(1, (x - g.Gauche) / (double)(c.X + 6 - g.Gauche)));
                 return g.Bas + (int)Math.Round((g.Haut - g.Bas) * (0.38 + 0.5 * u * u));
             }
@@ -605,49 +614,72 @@ namespace IdlePond.Jeu.Scene
                     var couleur = bord ? sombre : (Hacher(x * 131 + y, 17) % 5u == 0 ? clair : ((x + y) % 3 == 0 ? d.Roche[0] : d.Roche[1]));
                     pixels.Add(new PixelColore(x, y, couleur));
                 }
-            // L'arc rompu : seul le côté du fond tient encore, bas, sous l'éboulis.
-            var sommet = Plafond((int)g.Milieu) - 2;
-            for (var t = 0.55; t <= 1.0; t += 0.02)
+            // Ce qui tient encore debout (arbitrage de l'auteur, 2026-12-16) : le pied du fond et un
+            // départ de voûte, à la hauteur de l'arche d'origine, par-dessus la terre éboulée. Le
+            // joueur y reconnaît une arche, pas une poche.
+            var coupe = COUPE_DE_L_ARCHE_AFFAISSEE;
+            for (var t = 1.0; t >= coupe; t -= 0.012)
             {
-                var (x, y) = g.Point(t, sommet);
-                Disque(pixels, x, y, racine, true);
-                pixels.Add(new PixelColore((int)Math.Round(x) + 1, (int)Math.Round(y) + 1, sombre));
+                var (x, y) = h.Point(t, sommetDeLaVoute);
+                var (x2, y2) = h.Point(Math.Max(0, t - 0.01), sommetDeLaVoute);
+                var nx = -(y2 - y); var ny = x2 - x;
+                var n = Math.Sqrt(nx * nx + ny * ny); if (n > 0) { nx /= n; ny /= n; }
+                var dessus = Math.Cos(t * Math.PI * 14) > 0;
+                Disque(pixels, x + nx * 2.8, y + ny * 2.8, sombre, false);
+                Disque(pixels, x - nx * 2.8, y - ny * 2.8, sombre, false);
+                Disque(pixels, x, y, dessus ? clair : racine, true);
             }
-            var (cx, cy) = g.Point(0.55, sommet);
-            // La cassure fraîche, claire.
-            Disque(pixels, cx - 1, cy, clair, false);
-            // La racine tombée en travers du seuil : de la cassure au sol, côté courant.
+            // Le pied enraciné, au fond : trois radicelles étalées.
+            for (var k = -1; k <= 1; k++)
+                for (var i = 0; i < 5; i++)
+                    pixels.Add(new PixelColore(h.Droite + k * (i + 1), g.Bas - 1 - (k == 0 ? i / 2 : i / 3), racine));
+            // La cassure franche : le bout de la voûte, éclaté, clair, avec des échardes.
+            var (cx, cy) = h.Point(coupe, sommetDeLaVoute);
+            var ex = (int)Math.Round(cx); var ey = (int)Math.Round(cy);
+            for (var i = -2; i <= 3; i++)
+                pixels.Add(new PixelColore(ex - 1, ey + i, i % 2 == 0 ? clair : racine));
+            pixels.Add(new PixelColore(ex - 2, ey + 3, clair));
+            pixels.Add(new PixelColore(ex - 2, ey - 2, clair));
+            pixels.Add(new PixelColore(ex - 3, ey + 1, sombre));
+            pixels.Add(new PixelColore(ex, ey + 4, clair));
+            // La racine pendante : elle se détache de la cassure et balance au-dessus du seuil,
+            // le bout clair, sans toucher le sol.
+            var longueurPendante = Math.Min(15, ey - g.Bas - 6);
+            for (var i = 0; i < longueurPendante; i++)
+            {
+                var o = (int)Math.Round(1.5 * Math.Sin(i * 0.5));
+                var px = ex + 3 + o;
+                var py = ey - 4 - i;
+                pixels.Add(new PixelColore(px - 1, py, sombre));
+                pixels.Add(new PixelColore(px + 2, py, sombre));
+                pixels.Add(new PixelColore(px, py, i == longueurPendante - 1 ? clair : racine));
+                pixels.Add(new PixelColore(px + 1, py, i % 3 == 0 ? clair : racine));
+            }
+            // Les débris au fond, au pied de la cassure : éclats de racine et mottes tombées.
+            foreach (var (dx, dy, couleurDebris) in new[] { (-6, 0, clair), (-5, 0, racine), (-3, 1, racine), (-2, 0, sombre), (0, 0, clair), (1, 1, racine), (4, 0, sombre), (5, 0, clair), (8, 1, racine) })
+                pixels.Add(new PixelColore(ex + dx, g.Bas + dy, couleurDebris));
+            // La racine tombée en travers du seuil, plus bas : un morceau de l'arche rompue.
+            var (tx, ty) = g.Point(0.55, Plafond((int)g.Milieu) - 2);
             for (var i = 0; i <= 14; i++)
             {
-                var x = cx - 2 - i * 1.2; var y = cy - 1 - i * (cy - g.Bas) / 14.0;
+                var x = tx - 2 - i * 1.2; var y = ty - 1 - i * (ty - g.Bas) / 14.0;
                 Disque(pixels, x, y, i % 4 == 3 ? sombre : racine, true);
             }
-            Disque(pixels, cx - 2 - 14 * 1.2 - 1, g.Bas, clair, false);
+            Disque(pixels, tx - 2 - 14 * 1.2 - 1, g.Bas, clair, false);
             // Les racines cassées qui pendent de l'éboulis, le bout clair.
             foreach (var (dx, longueur) in new[] { (4, 6), (11, 4), (17, 7), (24, 3) })
             {
                 var x = g.Gauche + dx;
-                var haut = Plafond(x);
+                var plafond = Plafond(x);
                 for (var i = 0; i < longueur; i++)
-                    pixels.Add(new PixelColore(x + (i > 3 ? 1 : 0), haut - i, i == longueur - 1 ? clair : racine));
+                    pixels.Add(new PixelColore(x + (i > 3 ? 1 : 0), plafond - i, i == longueur - 1 ? clair : racine));
             }
             // L'éboulis au pied, dans le courant : un tas de terre qui déborde de la bouche.
             for (var rang = 0; rang < 4; rang++)
                 for (var x = g.Gauche - 9 + 2 * rang; x <= g.Gauche + 3 - rang; x++)
                     pixels.Add(new PixelColore(x, g.Bas - 1 + rang, rang == 3 ? clair : (x % 2 == 0 ? d.Roche[1] : d.Roche[0])));
-            // L'inachevé : au fond, un pied d'arche tressé à moitié, ses brins défaits, et les
-            // brindilles déposées à côté.
+            // Les brindilles déposées par les égarés, à côté.
             var pied = g.Droite - 3;
-            for (var i = 0; i < 9; i++)
-            {
-                var o = (int)Math.Round(1.2 * Math.Sin(i * 1.1));
-                pixels.Add(new PixelColore(pied + o, g.Bas + i, racine));
-                pixels.Add(new PixelColore(pied - o + 1, g.Bas + i, i % 2 == 0 ? clair : racine));
-            }
-            pixels.Add(new PixelColore(pied - 1, g.Bas + 9, racine));
-            pixels.Add(new PixelColore(pied - 2, g.Bas + 10, racine));
-            pixels.Add(new PixelColore(pied + 3, g.Bas + 9, clair));
-            pixels.Add(new PixelColore(pied + 4, g.Bas + 10, clair));
             for (var k = 0; k < 3; k++)
                 for (var i = 0; i < 4; i++)
                     pixels.Add(new PixelColore(pied - 9 + 3 * k + i / 2, g.Bas + i, k == 1 ? clair : racine));
@@ -672,7 +704,7 @@ namespace IdlePond.Jeu.Scene
                     var u = (x - g.Milieu) / (g.DemiLargeur - 2);
                     var v = (y - g.Bas) / (double)ry;
                     if (u * u + v * v > 1 || x <= Puits.BordDroit(y) || g.DansLaCavite(x, y)) continue;
-                    pixels.Add(new PixelColore(x, y, eau));
+                    pixels.Add(new PixelColore(x, y, LumiereDeLaPoche(d, eau, x, y, g, sommet)));
                 }
             // Deux racines épaisses, tressées : elles passent l'une sur l'autre, sept fois.
             for (var t = 0.0; t <= 1.0; t += 0.008)
@@ -720,7 +752,50 @@ namespace IdlePond.Jeu.Scene
                 var (x, y) = g.Point(t, sommet);
                 pixels.Add(new PixelColore((int)Math.Round(x), (int)Math.Round(y) + 3 + ((int)(t * 100) % 2), mousse));
             }
+            // Le tressage plus fin : un nœud sombre à chaque croisement, un fil clair le long du
+            // dessus de la voûte.
+            for (var k = 0; k < 7; k++)
+            {
+                var t = (k + 0.5) / 7.0;
+                var (x, y) = g.Point(t, sommet);
+                pixels.Add(new PixelColore((int)Math.Round(x), (int)Math.Round(y), sombre));
+                pixels.Add(new PixelColore((int)Math.Round(x) + 1, (int)Math.Round(y) + 1, clair));
+            }
+            // Quelques pousses : de petites tiges à deux feuilles, sur le dos de la voûte et à
+            // son pied du fond.
+            foreach (var (t, hauteur) in new[] { (0.2, 4), (0.44, 3), (0.8, 5) })
+            {
+                var (x, y) = g.Point(t, sommet);
+                var xi = (int)Math.Round(x); var yi = (int)Math.Round(y) + 4;
+                for (var i = 0; i < hauteur; i++) pixels.Add(new PixelColore(xi, yi + i, mousse));
+                pixels.Add(new PixelColore(xi - 1, yi + hauteur - 1, mousse));
+                pixels.Add(new PixelColore(xi + 1, yi + hauteur, mousse));
+                pixels.Add(new PixelColore(xi, yi + hauteur, seve));
+            }
+            // Les reflets de Sève : quelques pixels rares sur le dessus des racines, là où la
+            // lumière de la poche les touche.
+            foreach (var t in new[] { 0.14, 0.36, 0.58, 0.9 })
+            {
+                var (x, y) = g.Point(t, sommet);
+                pixels.Add(new PixelColore((int)Math.Round(x) + 1, (int)Math.Round(y) + 2, t < 0.5 ? seve : pollen));
+            }
         }
+
+        /// La poche de l'arche tenue : l'eau la plus sombre, éclaircie par une lumière douce qui
+        /// vient de l'intérieur — d'autant plus qu'on est près du centre et du sol —, quantifiée
+        /// par le tramage de Bayer 4×4 du décor : jamais un halo lisse.
+        static int LumiereDeLaPoche(DecorDArt d, int eau, int x, int y, GeometrieDeLArche g, int sommet)
+        {
+            if (d.Eau.Count < 3) return eau;
+            var u = (x - g.Milieu) / g.DemiLargeur;
+            var v = (y - g.Bas) / (double)Math.Max(1, sommet - g.Bas);
+            var r = Math.Sqrt(u * u + (v - 0.3) * (v - 0.3) * 1.4);
+            var force = Math.Max(0, 1 - r / 0.95) * 2.2;
+            var rang = (int)Math.Floor(force + TRAME_DE_LA_POCHE[((y % 4) + 4) % 4, ((x % 4) + 4) % 4] / 16.0 + 0.03);
+            return d.Eau[Math.Max(0, d.Eau.Count - 1 - Math.Min(2, rang))];
+        }
+
+        static readonly int[,] TRAME_DE_LA_POCHE = { { 0, 8, 2, 10 }, { 12, 4, 14, 6 }, { 3, 11, 1, 9 }, { 15, 7, 13, 5 } };
 
         static uint Hacher(int a, uint sel)
         {

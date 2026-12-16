@@ -310,16 +310,16 @@ namespace IdlePond.TestsDeJeu
             }
 
             // #140 : la première éclosion sous l'arche tenue — une renaissance de plus, l'œuf
-            // posé sous l'arche, puis l'alevin qui nage à sa place. La caméra du lieu la suit.
+            // posé sous l'arche, puis l'alevin qui nage à sa place pendant 2,5 s (la première au refuge). La caméra du lieu la suit.
             {
                 var cadre = CADRES[0];
                 scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
                 scene.Choisir(ModeDeCadrage.Lieu);
                 scene.Recentrer();
-                partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(256, false), 0, 0, 1));
+                partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(256, false), 0, 0, 0));
                 yield return new WaitForSeconds(1.2f);
-                partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(1, false), 0, 0, 2));
-                foreach (var (attente, nom) in new[] { (0.3f, "oeuf"), (1.1f, "fendu"), (0.6f, "larve"), (1.5f, "alevin"), (2.5f, "a-sa-place") })
+                partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(1, false), 0, 0, 1));
+                foreach (var (attente, nom) in new[] { (0.3f, "oeuf"), (1.1f, "fendu"), (0.6f, "larve"), (1.5f, "alevin"), (1.3f, "mi-chemin"), (1.5f, "a-sa-place") })
                 {
                     yield return new WaitForSeconds(attente);
                     Ecrire(scene.Rendu, Path.Combine(dossier, $"refuge-eclosion-{cadre.Nom}-{nom}.png"));

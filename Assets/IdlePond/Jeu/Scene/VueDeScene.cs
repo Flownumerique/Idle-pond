@@ -47,8 +47,10 @@ namespace IdlePond.Jeu.Scene
 
         public VueDeScene(IReadOnlyList<VueDePalier> paliers, VueDuHeros heros, bool eauTroublee, bool sature,
             IReadOnlyList<VueDeRoche> roches = null, VueDeLaNoue noue = null, bool refugeRealise = false,
-            PresenceDesEgares egares = PresenceDesEgares.Aucun, EtatDeCavite passageDesLoches = EtatDeCavite.Inconnue)
+            PresenceDesEgares egares = PresenceDesEgares.Aucun, EtatDeCavite passageDesLoches = EtatDeCavite.Inconnue,
+            bool premiereSortieAuRefuge = false)
         {
+            PremiereSortieAuRefuge = premiereSortieAuRefuge;
             PassageDesLoches = passageDesLoches;
             Paliers = paliers;
             Roches = roches ?? Array.Empty<VueDeRoche>();
@@ -74,10 +76,14 @@ namespace IdlePond.Jeu.Scene
         /// N-4, le passage des loches, dans la paroi droite du creux 3 de la Noue (#190, tranche
         /// 4b) : inconnue par défaut, rien n'est dessiné.
         public EtatDeCavite PassageDesLoches { get; }
+        /// Le héros vient-il de renaître pour la première fois depuis que le refuge est réalisé ?
+        /// Vrai pendant toute cette vie-là : la scène s'en sert à la renaissance, pour ralentir le
+        /// trajet de l'alevin de l'arche à sa place (#140).
+        public bool PremiereSortieAuRefuge { get; }
 
         /// La même vue, avec un autre état pour N-4 : pour les captures de contrôle.
         public VueDeScene AvecLePassageDesLoches(EtatDeCavite etat) =>
-            new VueDeScene(Paliers, Heros, EauTroublee, Sature, Roches, Noue, RefugeRealise, Egares, etat);
+            new VueDeScene(Paliers, Heros, EauTroublee, Sature, Roches, Noue, RefugeRealise, Egares, etat, PremiereSortieAuRefuge);
         public VueDuHeros Heros { get; }
         public bool EauTroublee { get; }
         public bool Sature { get; }
@@ -142,7 +148,8 @@ namespace IdlePond.Jeu.Scene
                 NoueElargie.Lire(etat.Cycle.Bonus),
                 RefugeRealiseDans(etat),
                 HabitantsDuRefuge.Presence(etat),
-                Cavites.Lire(etat, RegistreDesCavites.PASSAGE_DES_LOCHES));
+                Cavites.Lire(etat, RegistreDesCavites.PASSAGE_DES_LOCHES),
+                PremiereSortieAuRefugeDans(etat));
         }
 
         /// <summary>
@@ -151,6 +158,16 @@ namespace IdlePond.Jeu.Scene
         /// </summary>
         public static bool RefugeRealiseDans(EtatJeu etat) =>
             IdlePond.Noyau.Refuges.EstRealise(etat, IdlePond.Noyau.Donnees.Amenagements.REFUGE);
+
+        /// <summary>
+        /// La première renaissance depuis la réalisation du refuge ? Il est réalisé à la vie R
+        /// (`RealiseAuCycle` = `NombreDeRenaissances` d'alors) ; la renaissance qui suit porte le
+        /// compte à R + 1. Déduit de l'état : rien n'est sauvegardé pour cela.
+        /// </summary>
+        public static bool PremiereSortieAuRefugeDans(EtatJeu etat) =>
+            etat.Permanent.Amenagements.TryGetValue(IdlePond.Noyau.Donnees.Amenagements.REFUGE, out var entree)
+            && entree.RealiseAuCycle.HasValue
+            && etat.Permanent.NombreDeRenaissances == entree.RealiseAuCycle.Value + 1;
 
         static Palier DuPalier(int index) => IdlePond.Noyau.Donnees.Paliers.Tous[index];
 

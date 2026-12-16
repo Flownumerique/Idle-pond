@@ -47,7 +47,8 @@ namespace IdlePond.Tests
             Assert.That(HabitantsDuRefuge.Poses(PresenceDesEgares.LobeEtFeuille, ouvert, 3, false).Select(p => p.Nom),
                 Is.EquivalentTo(new[] { Faune.EGARE_LOBE, Faune.EGARE_FEUILLE }));
             Assert.That(HabitantsDuRefuge.Poses(PresenceDesEgares.Tous, ouvert, 3, false).Select(p => p.Nom),
-                Is.EquivalentTo(new[] { Faune.EGARE_LOBE, Faune.EGARE_FEUILLE, Faune.EGARE_BOSSU }));
+                Is.EquivalentTo(new[] { Faune.Restaure(Faune.EGARE_LOBE), Faune.Restaure(Faune.EGARE_FEUILLE), Faune.Restaure(Faune.EGARE_BOSSU) }),
+                "réalisé : les images « restauré »");
             Assert.That(HabitantsDuRefuge.Poses(PresenceDesEgares.Tous, HabitantsDuRefuge.Bande, 3, false), Is.Empty);
         }
 
@@ -75,6 +76,31 @@ namespace IdlePond.Tests
             var a = HabitantsDuRefuge.Poses(PresenceDesEgares.Tous, 9, 1.0, true);
             var b = HabitantsDuRefuge.Poses(PresenceDesEgares.Tous, 9, 7.7, true);
             Assert.That(a, Is.EqualTo(b));
+        }
+
+        [Test, Description("2026-12-16 : plus visibles (15 à 20 % plus grands) et, aménagé, des couleurs retrouvées")]
+        public void Plus_visibles_et_restaures()
+        {
+            var avant = new Dictionary<string, (int L, int H)> { [Faune.EGARE_LOBE] = (18, 9), [Faune.EGARE_FEUILLE] = (18, 7), [Faune.EGARE_BOSSU] = (17, 10) };
+            foreach (var (nom, ancien) in avant.Select(a => (a.Key, a.Value)))
+            {
+                var cadre = Faune.DESSINS[nom].Cadre;
+                Assert.That((double)cadre.Largeur / ancien.L, Is.InRange(1.15, 1.2), nom + " : largeur");
+                Assert.That((double)cadre.Hauteur / ancien.H, Is.InRange(1.14, 1.23), nom + " : hauteur");
+                Assert.That(Faune.DESSINS[Faune.Restaure(nom)], Is.EqualTo(Faune.DESSINS[nom]), nom + " : la série restaurée a le même cadre");
+            }
+            Assert.That(HabitantsDuRefuge.Poses(PresenceDesEgares.LobeEtFeuille, 9, 3, false).Select(p => p.Nom),
+                Has.None.Matches<string>(n => n.EndsWith(Faune.SUFFIXE_RESTAURE)), "pas encore aménagé : couleurs éteintes");
+        }
+
+        [Test, Description("serein : aménagé, le Lobé ne pique du nez que rarement et la Feuille dérive plus lentement")]
+        public void Amenage_ils_sont_plus_sereins()
+        {
+            // Combien de fois il se met à piquer du nez en 200 s (le début d'un piqué, pas sa durée).
+            int Piques(bool realise) { var n = 0; var avant = false; for (var i = 0; i < 4000; i++) { var p = HabitantsDuRefuge.Lobe(i * 0.05, realise, false).Image == 2; if (p && !avant) n++; avant = p; } return n; }
+            Assert.That(Piques(true), Is.LessThan(Piques(false)).And.GreaterThan(0));
+            int Deplacements(bool realise) { var n = 0; var x = HabitantsDuRefuge.Feuille(0, realise, false).X; for (var i = 1; i < 2000; i++) { var p = HabitantsDuRefuge.Feuille(i * 0.1, realise, false).X; if (p != x) n++; x = p; } return n; }
+            Assert.That(Deplacements(true), Is.LessThan(Deplacements(false)));
         }
 
         [Test, Description("réalisé : le Lobé est dans la cavité, à droite de la bouche")]
@@ -132,10 +158,12 @@ namespace IdlePond.Tests
             var c = RegistreDArt.CAVITE_DU_REFUGE;
             var plafondDeLaCavite = -(c.Bande + 1) * Gabarits.HAUTEUR_DE_BANDE + c.Hauteur + c.DemiHauteur;
             Assert.That(tenue.Max(p => p.Y), Is.GreaterThan(plafondDeLaCavite + 4), "l'arche tenue est plus haute que la cavité");
-            Assert.That(affaissee.Max(p => p.Y), Is.LessThanOrEqualTo(plafondDeLaCavite + 2), "l'arche affaissée reste sous le plafond");
+            // Auteur, 2026-12-16 : l'arche affaissée garde un pied et un départ de voûte debout,
+            // mais rompue — elle ne remonte pas jusqu'au sommet de l'arche tenue.
+            Assert.That(affaissee.Max(p => p.Y), Is.LessThan(tenue.Max(p => p.Y) - 2), "la voûte affaissée est rompue, plus basse que l'arche tenue");
             var terre = RegistreDArt.DecorDe(NoueElargie.LIEU).Roche;
             Assert.That(affaissee.Count(p => terre.Contains(p.Couleur)), Is.GreaterThan(200), "l'éboulis comble le haut de la bouche");
-            Assert.That(tenue.Count(p => p.Couleur == RegistreDArt.DecorDe(NoueElargie.LIEU).Eau.Last() && p.Y > plafondDeLaCavite), Is.GreaterThan(10),
+            Assert.That(tenue.Count(p => RegistreDArt.DecorDe(NoueElargie.LIEU).Eau.Contains(p.Couleur) && p.Y > plafondDeLaCavite), Is.GreaterThan(10),
                 "l'ouverture dégagée jusque sous l'arche");
         }
             [Test, Description("#74 : la construction du refuge s'éclaire — la Sève court le long de l'arche, en éclair")]
