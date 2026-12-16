@@ -87,7 +87,7 @@ Conserver la réserve et l’objectif au niveau du royaume. Un profil règle les
 
 **Cas de recette.** En pause, avec 1 200 Mana dont 800 réservés à une expédition, passer d’Exploration à Production. Le solde reste de 1 200, la réserve de 800, le disponible de 400. La pause et les branches désactivées restent inchangées. Après reprise, un achat automatique de 450 attend et un achat de 400 ne peut passer que si la stratégie active le permet. Annuler le changement doit restituer la configuration initiale.
 
-À préciser avant développement : part des gains affectée à l’épargne progressive, articulation avec la réserve sans compter deux fois le même Mana, plafond du mode pourcentage, ordre avec les autres automatismes, cadence, absence, renaissance et migration. Vérifier la pause sur les deux écrans et le cas d’un solde inférieur à la réserve.
+À préciser avant développement : part des gains affectée à l’épargne progressive, articulation avec la réserve sans compter deux fois le même Mana, plafond du mode pourcentage, ordre avec les autres automatismes, cadence, calcul détaillé de l’absence, renaissance et migration. Vérifier la pause sur les deux écrans et le cas d’un solde inférieur à la réserve.
 
 ### Connaissances et progression des automatismes — direction retenue
 
@@ -108,7 +108,35 @@ Le joueur commence par choisir une cible. Une connaissance ultérieure permet de
 
 Exemples de cibles : atteindre le prochain degré d’harmonie, amener les trois branches d’un peuple à un niveau choisi, atteindre une production de Mana donnée, épargner le coût d’une expédition, préparer une renaissance ou retrouver un niveau de développement antérieur. Toute cible en file doit avoir une condition de fin observable. « Maximiser la production » reste une orientation de profil tant qu’aucun seuil n’est fixé.
 
-Les premières découvertes, les nouvelles constructions et les renaissances restent manuelles. Préparer une action ne vaut pas autorisation de la déclencher. Les seuils de déblocage, la capacité de la file et le calcul hors ligne restent à régler.
+Les premières découvertes, les nouvelles constructions et les renaissances restent manuelles. Préparer une action ne vaut pas autorisation de la déclencher. Les conditions exactes d’apprentissage et les paramètres de simulation restent à chiffrer.
+
+### Cinq rangs de planification validés
+
+| Rang | Connaissance | Capacité totale, objectif actif compris |
+| --- | --- | --- |
+| I | Intention | 1 |
+| II | Organisation | 2 |
+| III | Planification | 3 |
+| IV | Anticipation | 5 |
+| V | Maîtrise | 10 |
+
+La file reste séquentielle. Au rang IV, un objectif actif laisse quatre places. Afficher l’occupation et expliquer pourquoi un ajout est indisponible lorsque la file est pleine.
+
+### Progression hors ligne — option C validée en conception
+
+Pendant l’absence, appliquer la production, les achats automatiques déjà autorisés par les connaissances et les réglages, puis l’enchaînement des objectifs atteints. Terminer les expéditions déjà lancées dont l’échéance est passée. Aucun nouveau départ, première découverte volontaire, chantier, dépense exceptionnelle ou renaissance déclenché par la file. Un objectif d’épargne atteint prépare le départ manuel.
+
+Respecter la pause générale, les exclusions et la réserve. La pause des automatismes laisse la production et les voyages en cours suivre leurs règles normales. Une intervention obligatoire arrête l’enchaînement. Distinguer cette décision du traitement du budget restant pendant le blocage, proposé ci-dessous. Le plafond de gains, la cadence de calcul, les arrivées simultanées et les effets de saturation restent à vérifier avec le moteur existant.
+
+### Proposition de bilan de retour — #24 et #103
+
+Enrichir le bilan existant. S’appuyer sur les changements enregistrés par le jeu, notamment MouvementsDeLAbsence, et respecter les informations réservées à la connaissance Entretien. Ne rien recalculer ni créditer à l’affichage.
+
+- Résumer le Mana crédité, les achats automatiques et la variation du stock. La réserve est une part du solde disponible dans le royaume, jamais un deuxième gain. Distinguer un stock saturé d’une production nulle.
+- Regrouper les niveaux gagnés, les objectifs terminés et les voyages revenus. Montrer une action prioritaire en cas de blocage. Masquer les sections vides.
+- Au retour dans la mare, signaler discrètement les lieux modifiés. Permettre de revoir une transformation majeure depuis le bilan ou le Carnet, sans récompense supplémentaire ni lecture imposée. En mouvement réduit, afficher l’état final.
+
+**Recette proposée.** Comparer une absence avec automatismes actifs puis en pause. Tester une file pleine, deux objectifs atteints suivis d’une construction manuelle, un voyage terminé, la saturation et une reprise répétée de la même sauvegarde. Attendre une seule résolution par événement. Vérifier également l’absence courte sans changement, le mouvement réduit et les deux états de la connaissance Entretien.
 
 ### Proposition à arbitrer — objectifs en attente
 
