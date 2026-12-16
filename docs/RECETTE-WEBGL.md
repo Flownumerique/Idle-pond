@@ -201,6 +201,18 @@ indiquée est un code de `Logs/recette/`.
 | 80 | — | flèche « → » | les aperçus « avant → après » (Grandir, L'œuf, Monter ×10) sans carré | vie1-gour | E |
 | 81 | #88 | observer les gerris-scribes | toucher un gerris à la surface : anneau de regard, aucune récolte, « Au Carnet : les gerris-scribes, observés de près. » une fois ; fiche complétée au Carnet ; gardé après renaissance et rechargement ; ensuite le toucher récolte normalement | partie neuve | R |
 
+### 3.11 Refuge J3, ajustements du 16 décembre (arbitrage DA, PR #208 à #213)
+
+| # | Ticket | Scénario | Résultat attendu | Partie | App. |
+|---|---|---|---|---|---|
+| 82 | #74, #133 | l'indice du refuge | Noue, creux du refuge, portrait, arche hors champ : au bord droit, une lueur dorée qui s'effiloche et quelques grains de Sève ; ni bouton ni flèche | refuge-propose | R |
+| 83 | #74 | la découverte montrée | la caméra glisse vers l'arche (~1,6 s), s'y tient, revient ; une seule fois ; mouvement réduit : rien | refuge-propose | R |
+| 84 | #74 | la première visite | glisser au doigt jusqu'à l'arche : l'indice s'éteint pour de bon, rechargement compris | refuge-propose | R |
+| 85 | #74, #133 | arche affaissée et égarés | un pilier debout, la cassure lisible, une racine pendante, des débris ; égarés désaturés mais lisibles, contours clairs, plus grands qu'avant ; petit téléphone | refuge-propose | R |
+| 86 | #74, #133 | arche tenue | racines tressées, pousses, reflets dorés de Sève, lumière intérieure douce ; égarés un peu recolorés, plus calmes ; le Bossu dans la voûte | refuge-realise | R |
+| 87 | #140 | première éclosion au refuge | renaître : le trajet de l'alevin de l'arche à sa place dure ~2,5 s ; mouvement réduit : immédiat | refuge-realise | R |
+| 88 | #140 | éclosions suivantes | renaître encore : le même trajet en ~1,5 s | reveil-au-refuge | R |
+
 Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.
 
