@@ -300,6 +300,18 @@ Les six affinités se combinent deux à deux en quinze formes mythiques hybrides
 
 **Troisième chemin validé — Équilibre céleste.** Jardin de cristal donne à la dorsale ses feuilles givrées. Vapeur prolonge les nageoires cuivrées en volutes claires. Constellation oubliée déploie des voiles indigo étoilés et un sillage de cristaux de sel. Pour le sprite en jeu, alléger la dorsale afin de préserver la silhouette dorée. Tester les étoiles fixes en mouvement réduit.
 
+**Quatrième chemin validé — Équilibre élémentaire.** Phénix végétal déploie des feuilles aux pointes incandescentes et aux nervures dorées. Tempête mêle les vagues et la foudre. Glacier éternel forme une dorsale de glace et laisse les cristaux de sel en suspension dans l’eau. La silhouette d’Équilibre réunit ces trois signes autour du corps doré.
+
+**Trois états visuels validés pour chaque hybride.** Ils décrivent l’intensité de la manifestation et restent distincts des éveils acquis par renaissance (#134).
+
+| État | Déclenchement | Exemple de Tempête |
+| --- | --- | --- |
+| Repos | Aspect habituel de la forme choisie | Nageoires bleu profond, bordure d’écume discrète |
+| Éveil | Manifestation lumineuse occasionnelle | Un éclair parcourt brièvement la nageoire |
+| Déchaînement | Activation effective d’un pouvoir | La grande vague se déploie, traversée par la foudre |
+
+De retour au repos, conserver l’apparence choisie. En mouvement réduit, distinguer les états par des motifs fixes sans flash. Vérifier la lisibilité à taille réelle, la différence entre un Éveil spontané et une activation, et l’absence de dépense lors d’une manifestation décorative.
+
 **Personnalisation avancée validée en principe.** Après la maîtrise de plusieurs chemins, le joueur compose son apparence d’Équilibre à partir des hybrides débloqués, y compris ceux de trios différents. Cinq éléments sont personnalisables. Exemple : dorsale d’Obsidienne, queue de Marée ancestrale, branchies de Floraison, motifs d’Orage de verre et aura de Perle de feu. Le Sel reste visible dans l’eau autour du héros. La composition est cosmétique et ne modifie ni les pouvoirs ni la condition des six magies. Le nombre exact de chemins requis reste à décider.
 
 **Apparences favorites validées.** Dans Héros › Apparence, permettre d’enregistrer plusieurs compositions et de les retrouver sans devoir recomposer les cinq éléments. Rappeler une favorite conserve la croissance actuelle et ne consomme aucune charge. Le nombre d’emplacements reste à déterminer.
