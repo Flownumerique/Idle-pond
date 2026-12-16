@@ -39,6 +39,30 @@ Pour la première comparaison, conserver les cadres existants de 39 × 27 px et 
 - **Chœur des vairons** — Vert jade et ventre rouge, puis pollen et écailles lumineuses. Les nageoires prennent la forme de feuilles nervurées. Tresses végétales et perles de Sève au dernier stade. La nage se synchronise progressivement jusqu'aux figures collectives.
 - **Loches devineresses** — Corps ocre allongé et tacheté, proche de la vase. La lumière gagne le bout des barbillons, puis les flancs portent des spirales. Les racines tressées et les pierres polies signalent les oracles. Piste de comportement à tester, un rassemblement avant certains événements.
 
+### Six spécialisations validées en conception
+
+Chaque ligne désigne une branche indépendante. Le repère indique où son aménagement apparaît dans la mare. L’achat de l’amélioration territoriale seule ne débloque pas la branche. Les fonctions sont retenues pour la conception. Les effets économiques ci-dessous restent à mesurer après J2 (#116, #162).
+
+| Peuple et branche | Aménagement | Repère | Signe distinctif | Effet à tester |
+| --- | --- | --- | --- | --- |
+| Vairons · Cultivateurs | Jardins flottants | Herbier | Écailles émeraude, nageoires en feuilles | Augmenter la production locale de Mana |
+| Vairons · Nourriciers | Nurserie des racines | Racines | Ventre doré, nageoires arrondies | Réduire le coût de recrutement des Vairons |
+| Vairons · Éclaireurs | Relais des roseaux | Herbier | Corps fuselé, longues nageoires turquoise | Raccourcir les expéditions associées |
+| Loches · Oracles | Cercle des pierres | Eau calme | Runes violettes et barbillons lumineux | Faciliter l’apprentissage des connaissances |
+| Loches · Fouisseuses | Galeries de vase | Vase meuble | Corps robuste et larges nageoires ocre | Réduire le coût d’ouverture des cavités de la Noue |
+| Loches · Chercheuses de vestiges | Sanctuaire englouti | Racines | Reflets nacrés et pierres turquoise | Augmenter les chances de trouver des reliques en expédition |
+
+Le Relais des roseaux devient accessible après le déblocage des expéditions. Ce prérequis ne retarde pas les deux autres branches des Vairons. Conserver les emplacements fixes et l’achat depuis l’interface du territoire. Distinguer visuellement les Jardins flottants des jardins de Sève liés aux renaissances.
+
+### Harmonie tribale
+
+Quand les trois branches d’un même peuple sont suffisamment développées, une scène collective ponctuelle récompense leur progression. Le seuil reste à déterminer. La première version est visuelle et narrative, sans bonus économique.
+
+- **Le Grand Chœur** — Les trois groupes de Vairons quittent leurs abris, forment ensemble une figure lumineuse puis retrouvent leur banc.
+- **La Mémoire des profondeurs** — Les trois groupes de Loches se rassemblent près du fond et éveillent les runes enfouies dans la vase.
+
+À vérifier en recette : reconnaître les trois branches au même stade sur téléphone, distinguer les aménagements qui partagent un repère, et déclencher l’harmonie d’un peuple indépendamment de l’autre. Avant tout cumul économique, mesurer les interactions avec les effets existants de l’Herbier et des Racines.
+
 ## II · Le Gour — Courant
 
 - **Garde des épinoches** — Garder la gorge carmin et les trois épines. Elles deviennent de verre rouge. Les tressages du nid se retrouvent sur le corps.
