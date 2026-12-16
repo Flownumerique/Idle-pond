@@ -81,13 +81,43 @@ Déblocage progressif par les connaissances. Le joueur peut enregistrer plusieur
 
 Les profils utilisent uniquement les automatismes acquis. Ils ne donnent aucune autorisation de première ouverture, de construction ou de renaissance. La pause générale reste prioritaire.
 
-### Proposition à arbitrer — changer de profil sans perdre son épargne
+### Changer de profil sans perdre son épargne
 
 Conserver la réserve et l’objectif au niveau du royaume. Un profil règle les priorités des branches déjà activées. Préserver les exclusions manuelles. Avant application, montrer les priorités modifiées, la somme protégée et le disponible. Changer de profil ne lance aucun achat immédiat. Si une épargne automatique en cours doit être réaffectée, proposer explicitement de la garder ou de la libérer.
 
 **Cas de recette.** En pause, avec 1 200 Mana dont 800 réservés à une expédition, passer d’Exploration à Production. Le solde reste de 1 200, la réserve de 800, le disponible de 400. La pause et les branches désactivées restent inchangées. Après reprise, un achat automatique de 450 attend et un achat de 400 ne peut passer que si la stratégie active le permet. Annuler le changement doit restituer la configuration initiale.
 
 À préciser avant développement : part des gains affectée à l’épargne progressive, articulation avec la réserve sans compter deux fois le même Mana, plafond du mode pourcentage, ordre avec les autres automatismes, cadence, absence, renaissance et migration. Vérifier la pause sur les deux écrans et le cas d’un solde inférieur à la réserve.
+
+### Connaissances et progression des automatismes — direction retenue
+
+Les connaissances acquises restent disponibles après renaissance. Cette progression décrit l’introduction des fonctions. Préserver les acquis des sauvegardes existantes. L’état des objectifs d’une vie à l’autre reste à arbitrer séparément.
+
+| Territoire | Fonction introduite |
+| --- | --- |
+| Noue | Premières améliorations automatiques |
+| Gour | Activation individuelle et priorités |
+| Aven | Réserve de Mana et épargne progressive |
+| Fosse | Profils prédéfinis |
+| Faille | Personnalisation avancée |
+| Saumure | Optimisation globale du royaume |
+
+### Objectifs — un objectif actif puis une file successive (A puis C)
+
+Le joueur commence par choisir une cible. Une connaissance ultérieure permet de préparer une suite ordonnée. Seul l’objectif actif ajuste temporairement les priorités du profil. Les suivants attendent leur tour. À la fin de la file, le profil reprend ses priorités habituelles. La réserve, les exclusions du joueur et la pause générale restent prioritaires. Réutiliser le moteur existant et distinguer cette file de la file de descente.
+
+Exemples de cibles : atteindre le prochain degré d’harmonie, amener les trois branches d’un peuple à un niveau choisi, atteindre une production de Mana donnée, épargner le coût d’une expédition, préparer une renaissance ou retrouver un niveau de développement antérieur. Toute cible en file doit avoir une condition de fin observable. « Maximiser la production » reste une orientation de profil tant qu’aucun seuil n’est fixé.
+
+Les premières découvertes, les nouvelles constructions et les renaissances restent manuelles. Préparer une action ne vaut pas autorisation de la déclencher. Les seuils de déblocage, la capacité de la file et le calcul hors ligne restent à régler.
+
+### Proposition à arbitrer — objectifs en attente
+
+- **Mana insuffisant** — continuer l’épargne selon le réglage choisi. Garder la cible active.
+- **Intervention du joueur requise** — mettre la file en attente et afficher la cause et un accès direct à la fiche concernée. Laisser le profil ordinaire fonctionner dans les limites du budget protégé. Proposer « Passer à la suite » sans déplacer la cible de sa propre initiative.
+- **Cible déjà atteinte** — valider sans dépense puis examiner la suivante. Ne jamais rejouer un achat après rechargement.
+- **Pause générale** — suspendre la file et les achats automatiques. À la reprise, vérifier les conditions avant toute dépense.
+
+**Essai sur les Vairons.** Viser Communion puis épargner pour une expédition. Si le Relais des roseaux manque, indiquer ce prérequis sans construire ni passer à l’épargne. Une fois le relais réalisé par le joueur, reprendre les niveaux autorisés. Quand les trois branches atteignent le seuil, passer à l’épargne. Une fois le coût couvert, conserver la somme pour le départ manuel et restituer les priorités du profil.
 
 ## Parcours de gestion proposé pour la recette
 
