@@ -1,0 +1,260 @@
+# Les 63 spécialisations et les 21 harmonies
+
+Conception du 16 décembre 2026 · [Direction artistique et stades](LISEZMOI.md) · [Roadmap](../../../ROADMAP.md) · #116, #131, #165, #190.
+
+**Décidé.** Trois branches indépendantes par peuple. Un aménagement fixe ouvre chaque branche. Les trois peuvent progresser ensemble. L’harmonie est une scène collective, sans avantage économique prévu pour la première version. Le rôle d’une branche reste distinct du stade du peuple et des variantes rares comme Onde lunaire.
+
+**À mesurer après J2.** Les fonctions des tableaux sont des pistes de conception. Aucun prix, seuil, cumul ou rendement n’est fixé. Aucun changement des quatre achats de base de la Noue. Pour les noms répétés, identifier une branche par son peuple et sa spécialisation. Les Passeuses des épinoches et celles des Chimères sont distinctes.
+
+## Parcours de gestion proposé pour la recette
+
+Suivre la [fiche 4c](../../../etudes/2026-12-16-monde-continu-4c-fiches-noue.md). Dans **Mare › Tribus**, ouvrir un peuple. Afficher ses trois branches sur sa fiche, sans liste globale des 63 ni onglet principal supplémentaire.
+
+1. **Sauvage** — Conserver la fiche courte. Aucun espace vide réservé aux branches.
+2. **Éveillé** — Montrer les trois silhouettes et leurs rôles. Expliquer le prochain prérequis. Vérifier que le premier aménagement nécessaire au stade III peut être réalisé avant ce stade.
+3. **Organisé** — Chaque ligne indique le rôle et la prochaine action. « Voir l’aménagement » ouvre la bonne fiche dans **Mare › Aménagements**. Afficher coût, effet avant/après et confirmation avant paiement. Revenir au même peuple. Un toucher dans le décor reste informatif.
+4. **Civilisé** — Montrer les améliorations avancées des branches ouvertes. Une branche non construite reste accessible par son aménagement. Indiquer séparément la progression vers l’harmonie.
+
+**Essai sur les Vairons.** Cultivateurs actifs, Nourriciers constructibles, Éclaireurs en attente des expéditions. Afficher « Débloque les expéditions pour construire le Relais des roseaux ». Ouvrir la Nurserie, annuler puis revenir sans dépense. Construire ensuite la Nurserie et vérifier que les Cultivateurs restent actifs. Après le déblocage des expéditions, ouvrir la troisième branche et vérifier la coexistence des trois. Tester sur iPhone, iPad et PC Windows, y compris le retour à la mare et le mouvement réduit.
+
+## Mécaniques territoriales
+
+- **Gour** — Les synergies ne doivent pas prélever le Mana d’une autre tribu. Le fil des Lamproies reste un signe visuel.
+- **Aven** — Accumuler, distribuer, décharger. Définir la source de l’énergie et vérifier que le même Mana ne peut être compté deux fois. Chaque branche doit rester utile si elle est ouverte en premier.
+- **Fosse** — Cristallisation proposée avec un emplacement initial pour suspendre un bonus, réserver du Mana ou différer une récompense. Définir la restitution et la renaissance avant toute intégration.
+- **Faille** — Renforcement, fusion de doublons et émaillage des reliques. Présenter un résultat déterministe et les objets consommés avant confirmation. Vérifier le traitement des reliques uniques et des conditions de passage.
+- **Saumure** — Les sceaux orientent la prochaine renaissance selon les conservations achetées au Souffle. Le Sel ne confère aucune conservation gratuite. La pierre reste la marque du lieu. Ne pas la révéler avant l’acte VII.
+
+### Cinq sceaux de conservation
+
+| Sceau | Orientation |
+| --- | --- |
+| Croissance | Relance des tribus |
+| Mémoire | Récupération des connaissances |
+| Profondeurs | Redescente |
+| Abondance | Production initiale |
+| Royaume | Reconstruction territoriale |
+
+Principe retenu. Le nombre d’emplacements, les combinaisons et le sort des découvertes, constructions et rangs restent à trancher dans la matrice 4d. L’aperçu des Visionnaires doit refléter les règles réellement acquises.
+
+## La Noue
+
+### Chœur des vairons
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Cultivateurs | Jardins flottants | Production locale de Mana |
+| Nourriciers | Nurserie des racines | Recrutement des Vairons |
+| Éclaireurs | Relais des roseaux | Durée des expéditions associées |
+
+**Le Grand Chœur** — Bancs réunis en figure lumineuse.
+
+### Loches devineresses
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Oracles | Cercle des pierres | Apprentissage des connaissances |
+| Fouisseuses | Galeries de vase | Coût des cavités de la Noue |
+| Chercheuses de vestiges | Sanctuaire englouti | Découverte de reliques en expédition |
+
+**La Mémoire des profondeurs** — Réveil des runes dans la vase.
+
+## Le Gour
+
+### Garde des épinoches
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Tresseuses | Atelier des roseaux | Coût des constructions |
+| Veilleuses | Nids-forteresses | Production locale |
+| Passeuses | Pont de lianes | Coût des passages |
+
+**La Grande Garde** — Enceinte autour des nids et illumination successive des épines.
+
+### Chabots-gardiens
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Couveurs | Couvoir de galets | Coût du recrutement |
+| Sourciers | Source souterraine | Production de Mana |
+| Archivistes | Pierres de mémoire | Connaissances territoriales |
+
+**La Mémoire des pierres** — Les gravures rejouent des scènes anciennes.
+
+### Lamproies pèlerines
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Grimpeuses | Échelle des courants | Durée des expéditions |
+| Tisseuses | Réseau de filaments | Synergie de production entre tribus |
+| Guides | Sanctuaire des chemins | Découvertes en expédition |
+
+**Le Grand Pèlerinage** — Procession lumineuse à contre-courant.
+
+### Ombres-hérauts
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Messagères | Relais des rapides | Coût du ralliement |
+| Chantres | Amphithéâtre naturel | Production collective |
+| Miroitières | Bassin des mirages | Découverte de reliques |
+
+**Le Ballet des mirages** — Les dorsales projettent les silhouettes des peuples rencontrés.
+
+## L’Aven
+
+### Constellation des néonelles
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Traceuses | Sentier lumineux | Durée des expéditions |
+| Tisseuses d’astres | Jardin des constellations | Acquisition des connaissances |
+| Balises | Phares du récif | Indices des cavités cachées |
+
+**La Carte céleste** — Une constellation dessine les territoires découverts.
+
+### Archers du récif
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Guetteurs | Promontoire corallien | Annonce des événements temporaires |
+| Sculpteurs | Atelier du récif | Coût des aménagements |
+| Aiguilleurs | Arche des passages | Ouverture des cavités |
+
+**La Salve lumineuse** — Les ramifications du récif s’éclairent tour à tour.
+
+### Hachettes-miroirs
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Nacrières | Bassin de nacre | Production locale de Mana |
+| Ondines | Galerie des reflets | Durée des bonus temporaires |
+| Prismières | Prisme des profondeurs | Effets des reliques |
+
+**La Réfraction** — Les ventres alignés dispersent la lumière en faisceaux colorés.
+
+### Torpillons
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Capteurs | Cristaux accumulateurs | Accumulation d’énergie |
+| Conducteurs | Réseau de fulgurite | Distribution entre territoires |
+| Foudroyants | Cœur de foudre | Surcharge temporaire de production |
+
+**L’Orage silencieux** — Des arcs parcourent les installations de l’Aven.
+
+## La Fosse
+
+### Tailleurs de givre
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Graveurs | Atelier runique | Connaissances |
+| Bâtisseurs | Citadelle de glace | Coût des constructions |
+| Dentelliers | Jardins de cristal | Intensité des bonus temporaires |
+
+**La Cité cristalline** — Une architecture de glace se révèle.
+
+### Chant des aveugles
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Écouteurs | Chambre des échos | Détection de cavités |
+| Solistes | Sanctuaire des voix | Production de Mana par résonance |
+| Accordeurs | Cercle harmonique | Synergies entre tribus |
+
+**La Symphonie silencieuse** — Des ondes lumineuses suivent le chant.
+
+### Dormeurs de la Fosse
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Veilleurs | Refuge silencieux | Durée maximale des gains hors ligne |
+| Songeurs | Bassin des songes | Rendement hors ligne |
+| Anciens | Autel des souvenirs | Conservations déjà acquises |
+
+**Le Grand Sommeil** — Des souvenirs des vies précédentes apparaissent dans l’eau calme.
+
+### Esturgeons de quartz
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Sondeurs | Aiguilles de quartz | Détection des ressources rares |
+| Gardiens | Bastion cristallin | Ressources couvertes par une conservation acquise |
+| Mémorialistes | Archives minérales | Reconstruction après renaissance |
+
+**La Mémoire des eaux** — Les cristaux rejouent les grandes étapes du royaume.
+
+## La Faille
+
+### Braises vives
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Étincelle | Relais de départ | Durée des expéditions |
+| Charbon | Foyer de production de Mana | Production de Mana |
+| Tison | Poste de prospection | Découverte de ressources |
+
+**L’Embrasement** — Les bancs réunis illuminent les cheminées volcaniques.
+
+### Salamandres
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Guérisseuses | Sources régénératrices | Récupération des capacités |
+| Couveuses | Bassin d’incubation | Développement des tribus |
+| Régénératrices | Sanctuaire de la mue | Redémarrage après renaissance |
+
+**La Seconde Peau** — Les enveloppes lumineuses se dissolvent ensemble.
+
+### Dormeurs de boue
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Argile | Atelier de façonnage | Coût de construction |
+| Basalte | Chambre des sceaux | Conservations déjà acquises |
+| Ocre | Tablettes des anciens | Connaissances |
+
+**Le Réveil des profondeurs** — Les cocons se fissurent le temps de la mue.
+
+### Dragonnets
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Souffleurs | Cheminées thermales | Pic temporaire de production |
+| Forgerons | Forge abyssale | Renforcement des reliques |
+| Émailleurs | Atelier des émaux | Propriété secondaire des reliques |
+
+**Le Souffle du dragon** — Les souffles synchronisés réveillent la forge.
+
+## La Saumure
+
+### Myxines scelleuses
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Fileuses | Métier de nacre | Liens entre territoires |
+| Saunières | Jardins de sel | Concentration de la production de Mana |
+| Scelleuses | Chambre des sceaux | Conservations acquises |
+
+**Le Sceau originel** — Un symbole lumineux se tisse autour du sanctuaire.
+
+### Chimères
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Sondeuses | Observatoire abyssal | Détection des découvertes rares |
+| Passeuses | Voile des profondeurs | Expéditions exceptionnelles |
+| Visionnaires | Miroir des possibles | Aperçu des bénéfices d’une renaissance |
+
+**Les Mondes superposés** — Des fragments des vies précédentes traversent la mare.
+
+### Gardiens de la mer close
+
+| Spécialisation | Aménagement | Effet à étudier |
+| --- | --- | --- |
+| Marcheurs | Sentier des origines | Redescente |
+| Bastions | Citadelle du silence | Territoires stabilisés |
+| Témoins | Sanctuaire des premières eaux | Fragments du récit originel |
+
+**La Marche des anciens** — Les cœlacanthes avancent vers la pierre uniquement après sa découverte.
