@@ -272,7 +272,23 @@ La forme d’équilibre réunit les affinités très tard dans le récit. Prése
 
 Trois axes envisagés dans les connaissances : puissance de l’effet, durée d’activation et rayonnement territorial. Leurs coûts, leur articulation avec les cinq rangs de maîtrise et les limites de cumul restent à tester.
 
-**Proposition de fiche Héros.** Prévisualiser une affinité connue puis confirmer le choix visuel gratuitement, sans déclencher le pouvoir, modifier le rendement ou consommer une charge. Pour le Sel, conserver le corps acquis et réserver la nacre à l’eau autour du poisson. Tester dans la mare et le portrait aux quatre tailles, en mouvement réduit et au retour d’une activation. Vérifier qu’aucune silhouette inconnue ne figure dans le sélecteur.
+**Héros › Apparence.** Quatre modes retenus en conception. Naturelle affiche la silhouette dorée d’origine à la taille actuelle. Évolutive reflète les transformations acquises. Affinité dominante met en valeur une magie maîtrisée tout en gardant les autres marques discrètes. Équilibre réunit les magies en fin de parcours. Changer de mode conserve la progression du héros. Prévisualiser une affinité connue puis confirmer le choix visuel gratuitement, sans déclencher le pouvoir, modifier le rendement ou consommer une charge. Pour le Sel, conserver le corps acquis et réserver la nacre à l’eau autour du poisson. Tester dans la mare et le portrait aux quatre tailles, en mouvement réduit et au retour d’une activation. Vérifier qu’aucune silhouette inconnue ne figure dans le sélecteur.
+
+### Formes mythiques — étude visuelle à valider
+
+Récompenses cosmétiques tardives envisagées. L’étude compare les silhouettes à taille identique. Les noms, les conditions d’obtention et la transposition en sprites restent à valider. Aucun couronnement anticipé. Les formes ne changent ni les coûts, ni la puissance des capacités.
+
+| Forme | Repère de silhouette |
+| --- | --- |
+| Sève | Queue de feuilles nervurées et fleurs de nénuphar |
+| Courant | Deux voiles recourbés en vagues. Les branchies végétales ne sont visibles que si la marque de Sève a été acquise. |
+| Éclat | Nageoires découpées en pointes et motif électrique sur le flanc |
+| Gel | Ramifications de givre et dorsale de cristal |
+| Braise | Cuirasse cuivrée et queue en panache incandescent |
+| Sel | Spirales nacrées dans l’eau autour du corps doré, sans nouvelle marque |
+| Équilibre | Trois grands voiles dorés et turquoise, nervures de givre et accents violets |
+
+Comparer la lisibilité en petit format, particules désactivées. Pour le Sel, conserver une trace externe fixe en mouvement réduit. Vérifier le cadrage des nageoires dans la mare et le portrait.
 
 ### Pilote des charges — proposition à arbitrer
 
