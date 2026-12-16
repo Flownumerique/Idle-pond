@@ -110,8 +110,8 @@ Les suites complètes passent sur `main` (`55e24fc`) : EditMode, 1204 réussis e
 
 ### Points à regarder
 
-- **Le Bossu agrandi chevauche le haut de l'arche tenue** (vues 2-3 et 3-3). Il faudra peut-être
-  l'abaisser de 2 ou 3 px, ou le placer plus près du fond de la cavité.
+- ~~Le Bossu agrandi chevauchait le haut de l'arche tenue.~~ Corrigé : il est abaissé de 3 px et
+  décalé de 9 px vers l'intérieur de la voûte.
 - **La lumière intérieure de l'arche tenue est très discrète** à l'échelle du téléphone. On peut
   l'accentuer si tu veux qu'elle se voie au premier regard.
 - **L'arche affaissée reste sombre**, parce que la racine et la terre ont des teintes proches. La
@@ -119,3 +119,11 @@ Les suites complètes passent sur `main` (`55e24fc`) : EditMode, 1204 réussis e
   plus marqués.
 - **L'indice ne dépend pas du réglage « Indications »** : il reste toujours visible tant que la
   visite n'a pas eu lieu.
+
+### Retouches du 16 décembre (soir)
+
+- **L'indice ressemblait à un repère d'interface** : c'était une colonne de tirets réguliers. La
+  lueur est maintenant faite de 26 pixels fixes, semés de façon irrégulière mais toujours aux mêmes
+  places, sur 14 px de large. Ils sont denses contre le bord et s'effilochent vers l'intérieur
+  (vue 6-2).
+- **Le Bossu** ne chevauche plus la voûte ni le pilier droit (vues 2-3 et 3-3).
