@@ -100,7 +100,15 @@ namespace IdlePond.Jeu.Scene
     public static class Gerbes
     {
         /// Les points de trame de la lueur de l'indice du refuge (douze : six rangées, deux colonnes).
-        public const int LUEUR_DE_L_INDICE = 12;
+        public const int LUEUR_DE_L_INDICE = 26;
+
+        /// Un tirage fixe dans [0 ; 1[ pour le pixel `i` (aucun hasard au dessin : la lueur est
+        /// toujours la même).
+        static double Hasard(int i, int graine)
+        {
+            var x = Math.Sin(i * 12.9898 + graine * 78.233) * 43758.5453;
+            return x - Math.Floor(x);
+        }
 
         public static double DureeDe(GenreDeGerbe genre) => genre switch
         {
@@ -332,13 +340,16 @@ namespace IdlePond.Jeu.Scene
                     case GenreDeGerbe.IndiceFixe:
                         if (i < LUEUR_DE_L_INDICE)
                         {
-                            // La lueur : une trame en damier, deux colonnes de deux pixels collées au
-                            // bord droit (l'origine), plus claires contre le bord ; elle ne bouge pas.
-                            var colonne = i % 2;
-                            var rangee = i / 2;
-                            dx = -colonne * 2 - (rangee % 2) * 2;
-                            dy = (int)Math.Round((rangee - (LUEUR_DE_L_INDICE / 2 - 1) / 2.0) * 4);
-                            couleur = colonne == 0 && rangee % 2 == 0 ? 1 : 0;
+                            // La lueur : des pixels épars, fixes, semés de façon irrégulière (mais
+                            // toujours les mêmes) contre le bord droit (l'origine). Denses contre le
+                            // bord, de plus en plus rares vers l'intérieur, plus hauts au milieu :
+                            // un halo tramé qui s'effiloche, pas une colonne régulière. Les plus
+                            // proches du bord sont les plus clairs.
+                            var r = Hasard(i, 1);
+                            var hauteur = (Hasard(i, 2) - 0.5) * 2;
+                            dx = -Math.Round(r * r * 14 * (1 - 0.5 * hauteur * hauteur));
+                            dy = Math.Round(hauteur * 16 * (1 - 0.4 * r));
+                            couleur = r < 0.25 && Hasard(i, 3) < 0.5 ? 1 : 0;
                         }
                         else
                         {

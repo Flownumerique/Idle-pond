@@ -167,8 +167,9 @@ namespace IdlePond.Tests
             Assert.That(Gerbes.Points(fixe, 10.1), Is.EqualTo(Gerbes.Points(fixe, 11.0)), "la lueur fixe ne bouge pas");
             var lueur = Gerbes.Points(mobile, 10.1).Take(Gerbes.LUEUR_DE_L_INDICE).ToList();
             Assert.That(lueur, Is.EqualTo(Gerbes.Points(fixe, 10.1)), "mêmes points de trame, mouvement ou non");
-            Assert.That(lueur.All(p => p.X <= bord.X && p.X >= bord.X - 4), Is.True, "collée au bord droit, sur le champ");
-            Assert.That(lueur.Select(p => (p.X, p.Y)).Distinct().Count(), Is.EqualTo(lueur.Count), "chaque point à sa place : une trame, pas un halo");
+            Assert.That(lueur.All(p => p.X <= bord.X && p.X >= bord.X - 14), Is.True, "contre le bord droit, sur le champ");
+            Assert.That(lueur.Count(p => p.X >= bord.X - 4), Is.GreaterThanOrEqualTo(lueur.Count / 2), "dense contre le bord, rare vers l'intérieur");
+            Assert.That(lueur.Select(p => p.X).Distinct().Count(), Is.GreaterThan(4), "un halo qui s'effiloche, pas une colonne régulière (revue de l'auteur du 16 décembre)");
             var graines = Gerbes.Points(mobile, 11.5).Skip(Gerbes.LUEUR_DE_L_INDICE).ToList();
             Assert.That(graines, Is.Not.Empty);
             Assert.That(graines.Any(p => p.X < bord.X - 8), Is.True, "les grains dérivent vers l'intérieur du champ");

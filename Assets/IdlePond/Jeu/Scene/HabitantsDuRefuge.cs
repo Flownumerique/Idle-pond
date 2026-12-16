@@ -132,9 +132,11 @@ namespace IdlePond.Jeu.Scene
         {
             var c = RegistreDArt.CAVITE_DU_REFUGE;
             var cadre = Faune.DESSINS[Faune.EGARE_BOSSU].Cadre;
-            // Sous le linteau, deux pixels de marge pour la remontée.
-            var accroche = CentreY + c.DemiHauteur - cadre.Hauteur - 3;
-            var x = c.X - 4;
+            // Sous le linteau, avec la marge de sa remontée (3 px) : agrandi, il ne doit pas
+            // chevaucher la voûte de l'arche tenue (revue de l'auteur du 16 décembre).
+            var accroche = CentreY + c.DemiHauteur - cadre.Hauteur - 6;
+            // Dans la voûte, à gauche du pilier droit : il ne le recouvre pas.
+            var x = c.X - 13;
             if (mouvementReduit) return new PoseDeFaune(Faune.EGARE_BOSSU, 0, x, accroche);
             var t = Modulo(secondes, PERIODE_DU_BOSSU) / PERIODE_DU_BOSSU;
             // Serein (2026-12-16) : il remonte doucement (3 px, en douze secondes au lieu de huit)
