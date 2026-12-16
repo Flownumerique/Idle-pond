@@ -33,6 +33,35 @@ Conserver des signes fixes en mouvement réduit. La floraison ne fait intervenir
 - Tester la sauvegarde et le rechargement au niveau 28. Les nervures et les fleurs restent visibles sans rejouer les récompenses. Les autres branches restent inchangées.
 - À arbitrer après les relevés de J2 : cadence, coûts, plafonds, effets et interaction avec les capacités du stade Civilisé. La matrice 4d déterminera ce qui subsiste à la renaissance.
 
+## Quatre degrés par harmonie — principe validé
+
+Les 21 peuples conservent chacun leur harmonie. Ses quatre degrés récompensent le développement des trois branches. Pour atteindre un degré, chacune doit avoir atteint son seuil. Le niveau le plus faible indique donc la progression commune. L’harmonie ne demande aucun achat séparé.
+
+| Degré | Niveau indicatif de chaque branche | Manifestation |
+| --- | --- | --- |
+| I · Entente | 10 | Animation collective du peuple |
+| II · Communion | 25 | Transformation visible du territoire |
+| III · Symbiose | 50 | Interaction contemplative |
+| IV · Apogée | 100 | Scène exceptionnelle et distinction dans le Carnet |
+
+Les seuils sont des exemples à mesurer après J2. Aucun multiplicateur économique prévu. La persistance des manifestations et distinctions relève de la matrice 4d. En mouvement réduit, préserver les signes fixes et l’accès à la distinction.
+
+**Exemple de lecture.** Avec les Vairons aux niveaux 32, 24 et 10, Entente est acquise. Afficher « Communion · Nourriciers +1, Éclaireurs +15 ». Un achat sur les Cultivateurs seuls ne change pas cette indication. À 32, 25 et 25, déclencher Communion une fois, y compris si le dernier seuil est franchi en achat groupé.
+
+## Achats et automatismes — option D validée
+
+- **Achats de niveaux.** Proposer ×1, ×10, ×100, Max et Prochain palier pour les spécialisations. Ce dernier vise exactement le prochain palier de la branche sélectionnée. Afficher le coût total et le niveau cible. Si le Mana manque, indiquer le manque sans achat partiel silencieux.
+- **Automatisation progressive.** Après acquisition des connaissances correspondantes, le joueur active les branches individuellement et choisit entre trois priorités. Une réserve minimale de Mana protège les dépenses manuelles. Les premières constructions, les projets et la renaissance restent à l’initiative du joueur.
+- **Contrôle commun.** Réutiliser la pause générale et le moteur existants (#164). La fiche locale et l’Observatoire tardif de Mare (#57) partagent les mêmes réglages. Suspendre ne doit pas effacer les choix individuels. Voir [interface du monde continu, §2 octies](../../../UI-UX-V2-MARE-MONDE-CONTINU.md).
+
+### Proposition à arbitrer — répartition du Mana
+
+Réserve commune aux achats automatiques en Mana. À chaque dépense, recalculer le disponible au-dessus de la réserve. Parmi les branches activées et éligibles, servir la priorité la plus haute qui peut payer un niveau. À priorité égale, alterner les branches après chaque achat. Signaler lorsqu’une branche attend faute de budget. Les achats manuels restent libres et ne relancent pas un automatisme en pause.
+
+Exemple fictif avec 1 000 Mana et 300 de réserve. Un niveau prioritaire à 800 attend. Un niveau normal à 200 peut passer. Il reste 800 Mana dont 500 disponibles pour l’automatisation. Ce choix favorise la progression continue, mais peut retarder un achat coûteux. Alternative à discuter : bloquer les priorités inférieures jusqu’à cet achat.
+
+À préciser avant développement : ordre avec les autres automatismes, cadence, gains hors ligne, reprise après renaissance et migration des réglages. Tester la pause depuis les deux écrans et le cas où le solde est inférieur à la réserve.
+
 ## Parcours de gestion proposé pour la recette
 
 Suivre la [fiche 4c](../../../etudes/2026-12-16-monde-continu-4c-fiches-noue.md). Dans **Mare › Tribus**, ouvrir un peuple. Afficher ses trois branches sur sa fiche, sans liste globale des 63 ni onglet principal supplémentaire.
