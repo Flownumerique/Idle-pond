@@ -55,6 +55,10 @@ namespace IdlePond.Jeu.Scene
         bool larveSortie;
         /// #140 : la sortie de l'œuf se joue sous l'arche du refuge bâti (décidé à la renaissance).
         bool sousLArche;
+        /// La durée du trajet de l'alevin de l'arche à sa place, décidée au début de la séquence
+        /// (0 hors de l'arche ou en mouvement réduit : la séquence finit avec ses images).
+        double trajetDeLaSortie;
+        bool premiereSortieAuRefuge;
         /// Le jeu de la séquence décidé à son début : le mouvement réduit ne change pas en route.
         bool sortieReduite;
         bool sortieDeLOeuf;
@@ -135,6 +139,7 @@ namespace IdlePond.Jeu.Scene
                 passerDemande = false;
                 // #140 : au refuge bâti, et sa cavité ouverte, l'œuf est posé sous l'arche.
                 sousLArche = vue.RefugeRealise && vue.Paliers.Count > RegistreDArt.CAVITE_DU_REFUGE.Bande;
+                premiereSortieAuRefuge = vue.PremiereSortieAuRefuge;
             }
             RenaissancesAffichees = heros.Renaissances;
             stade = heros.Stade;
@@ -244,7 +249,7 @@ namespace IdlePond.Jeu.Scene
             if (!EnRenouveau || !sortieDeLOeuf || !sousLArche || renouveauPendant) return Vector2Int.zero;
             // Pendant les images de l'œuf, c'est la toile qui est sous l'arche, pas lui.
             if (SortieDeLOeuf.ImageA(horloge - debutDuRenouveau, sortieReduite) >= 0) return Vector2Int.zero;
-            var reste = 1 - SortieDeLOeuf.PartDuChemin(horloge - debutDuRenouveau, sortieReduite);
+            var reste = 1 - SortieDeLOeuf.PartDuChemin(horloge - debutDuRenouveau, sortieReduite, trajetDeLaSortie);
             var d = DecalageSousLArche();
             return new Vector2Int(Mathf.RoundToInt((float)(d.x * reste)), Mathf.RoundToInt((float)(d.y * reste)));
         }
@@ -259,6 +264,7 @@ namespace IdlePond.Jeu.Scene
                 if (renouveau == null) renouveau = Briques.Poser(racine, "Renouveau", null, 0, 0, OrdreDeRendu.CORPS);
                 sortieReduite = MouvementReduit?.Invoke() ?? false;
                 sortieDeLOeuf = catalogue != null && catalogue.SortieComplete(sortieReduite);
+                trajetDeLaSortie = sousLArche ? SortieDeLOeuf.DureeDuTrajet(premiereSortieAuRefuge, sortieReduite) : 0;
             }
             if (!EnRenouveau) return;
             if (passerDemande)
@@ -321,7 +327,7 @@ namespace IdlePond.Jeu.Scene
         void AnimerLaSortieDeLOeuf(double horloge)
         {
             var age = horloge - debutDuRenouveau;
-            if (SortieDeLOeuf.EstFinie(age, sortieReduite))
+            if (SortieDeLOeuf.EstFinie(age, sortieReduite, trajetDeLaSortie))
             {
                 EnRenouveau = false;
                 renouveau.enabled = false;

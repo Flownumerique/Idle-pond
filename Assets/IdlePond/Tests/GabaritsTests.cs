@@ -283,13 +283,14 @@ namespace IdlePond.Tests
         public void Au_refuge_l_alevin_nage_de_l_arche_a_sa_place()
         {
             var corps = SortieDeLOeuf.DebutDe(SortieDeLOeuf.PREMIERE_IMAGE_DU_CORPS, false);
-            Assert.That(SortieDeLOeuf.PartDuChemin(0, false), Is.EqualTo(0));
-            Assert.That(SortieDeLOeuf.PartDuChemin(corps - 0.01, false), Is.EqualTo(0));
-            var fin = SortieDeLOeuf.Duree(false);
-            var mi = SortieDeLOeuf.PartDuChemin((corps + fin) / 2, false);
+            const double trajet = SortieDeLOeuf.TRAJET_DES_SORTIES_SUIVANTES;
+            Assert.That(SortieDeLOeuf.PartDuChemin(0, false, trajet), Is.EqualTo(0));
+            Assert.That(SortieDeLOeuf.PartDuChemin(corps - 0.01, false, trajet), Is.EqualTo(0));
+            var fin = SortieDeLOeuf.Duree(false, trajet);
+            var mi = SortieDeLOeuf.PartDuChemin(corps + trajet / 2, false, trajet);
             Assert.That(mi, Is.GreaterThan(0.5).And.LessThan(1), "il ralentit en arrivant");
-            Assert.That(SortieDeLOeuf.PartDuChemin(fin, false), Is.EqualTo(1));
-            Assert.That(SortieDeLOeuf.PartDuChemin(SortieDeLOeuf.DebutDe(SortieDeLOeuf.PREMIERE_IMAGE_REDUITE_DU_CORPS, true), true), Is.EqualTo(1),
+            Assert.That(SortieDeLOeuf.PartDuChemin(fin, false, trajet), Is.EqualTo(1));
+            Assert.That(SortieDeLOeuf.PartDuChemin(SortieDeLOeuf.DebutDe(SortieDeLOeuf.PREMIERE_IMAGE_REDUITE_DU_CORPS, true), true, 0), Is.EqualTo(1),
                 "en mouvement réduit, il est à sa place d'emblée");
         }
 
