@@ -128,15 +128,36 @@ Pendant l’absence, appliquer la production, les achats automatiques déjà aut
 
 Respecter la pause générale, les exclusions et la réserve. La pause des automatismes laisse la production et les voyages en cours suivre leurs règles normales. Une intervention obligatoire arrête l’enchaînement. Distinguer cette décision du traitement du budget restant pendant le blocage, proposé ci-dessous. Le plafond de gains, la cadence de calcul, les arrivées simultanées et les effets de saturation restent à vérifier avec le moteur existant.
 
-### Proposition de bilan de retour — #24 et #103
+### Bilan de retour et redécouverte de la mare — direction validée (#24, #103)
 
-Enrichir le bilan existant. S’appuyer sur les changements enregistrés par le jeu, notamment MouvementsDeLAbsence, et respecter les informations réservées à la connaissance Entretien. Ne rien recalculer ni créditer à l’affichage.
+Enrichir le bilan existant avec quatre rubriques conditionnelles.
+
+| Rubrique | Informations disponibles |
+| --- | --- |
+| Richesses | Mana crédité, dépensé et disponible |
+| Civilisation | Niveaux gagnés, spécialisations et harmonies |
+| Exploration | Retours, reliques et découvertes effectivement résolues |
+| Royaume | Objectifs terminés et décisions en attente |
+
+Après fermeture, le héros accueille le joueur. Les aménagements modifiés émettent quelques particules, les tribus montrent leur nouvelle apparence et une trace lumineuse indique les lieux concernés. Ces indices temporaires ouvrent au toucher le détail du changement, sans achat ni déplacement forcé. Éviter les signaux sur des lieux inchangés. En mouvement réduit, préférer des repères fixes.
+
+S’appuyer sur les changements enregistrés par le jeu, notamment MouvementsDeLAbsence, et respecter les informations réservées à la connaissance Entretien. Ne rien recalculer ni créditer à l’affichage.
 
 - Résumer le Mana crédité, les achats automatiques et la variation du stock. La réserve est une part du solde disponible dans le royaume, jamais un deuxième gain. Distinguer un stock saturé d’une production nulle.
 - Regrouper les niveaux gagnés, les objectifs terminés et les voyages revenus. Montrer une action prioritaire en cas de blocage. Masquer les sections vides.
 - Au retour dans la mare, signaler discrètement les lieux modifiés. Permettre de revoir une transformation majeure depuis le bilan ou le Carnet, sans récompense supplémentaire ni lecture imposée. En mouvement réduit, afficher l’état final.
 
 **Recette proposée.** Comparer une absence avec automatismes actifs puis en pause. Tester une file pleine, deux objectifs atteints suivis d’une construction manuelle, un voyage terminé, la saturation et une reprise répétée de la même sauvegarde. Attendre une seule résolution par événement. Vérifier également l’absence courte sans changement, le mouvement réduit et les deux états de la connaissance Entretien.
+
+### Carnet › Chroniques — option D validée
+
+Conserver les moments majeurs à travers les vies et les 100 événements détaillés les plus récents. À la 101e entrée récente, retirer la plus ancienne du fil récent sans perdre son éventuel souvenir permanent. Présenter une seule fois une première découverte encore récente. Regrouper les entrées par vie, territoire ou peuple. Prévoir la première fondation du refuge, le premier stade Civilisé d’un peuple, sa première harmonie, une cavité découverte, une renaissance et une rencontre rare réellement observée.
+
+Le Carnet distingue ce qui est connu, possédé dans cette vie ou conservé. Une trace d’une vie antérieure ne rouvre aucun passage et ne restaure aucun bonus. Ne dévoiler ni lieu inconnu, ni variante non observée, ni chapitre à venir. Une observation rare enregistrée ici ne tranche pas la sauvegarde de toutes les observations ordinaires (#86, #88).
+
+**Présentation proposée.** Ouvrir sur la vie actuelle, entrées récentes en tête. Dans chaque entrée, afficher un court souvenir au « tu », sa vie et son lieu. Proposer « Voir dans la mare » si le lieu est accessible, « Revoir » si une scène existe et un lien vers le chapitre déjà lu si pertinent. Conserver le récit complet dans la Bibliothèque. Regrouper les achats répétitifs d’une absence en une seule entrée par peuple. Ne pas inventer de date pour les anciennes sauvegardes.
+
+**Recette.** Vérifier les limites à 99, 100 et 101 entrées, la survie d’une première découverte à la rotation et à la renaissance, la reprise sans doublon et l’absence de second gain lors d’une relecture. Tester un souvenir d’un lieu redevenu inaccessible.
 
 ### Proposition à arbitrer — objectifs en attente
 
