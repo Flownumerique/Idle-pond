@@ -72,7 +72,7 @@ summary{cursor:pointer;min-height:44px;padding-top:8px}
   </div>
   <textarea id="repOut" class="hide" readonly aria-label="Rapport"></textarea>
 
-  <details id="pdet"><summary><h2 style="display:inline">Parties de recette (10 codes)</h2></summary>
+  <details id="pdet"><summary><h2 style="display:inline">Parties de recette</h2></summary>
   <p class="sub">Des codes de partie pour sauter à un moment avancé. Dans un profil de navigateur dédié, jamais ta partie personnelle : Réglages ▸ Jeu ▸ Code de partie ▸ Importer. Joueur simulé, graine 7 : pour voir un moment, pas pour mesurer le rythme.</p>
   <div class="parties" id="parties"><p class="sub">Chargement des codes…</p></div>
   </details>
@@ -94,18 +94,18 @@ const S=[
 [7,"Hors ligne puis en ligne, Réessayer","la page se recharge, une instance, sauvegarde toujours là","E","#49"],
 [8,"WebGL désactivé ; navigation privée","WebGL absent : message sans Réessayer ; en privé : jeu chargé, sauvegarde non durable annoncée","E","#49"]]],
 ["3.2 Partie neuve",[
-[9,"Première visite : préambule, premiers gestes, descente","aucun spoiler, guide passable et reprenable","R","#21"],
-[10,"Gain au toucher : rafales, eau claire puis sombre","gain à chaque geste, pas de double comptage, retour lisible","R","#21"],
-[11,"Recrutement, premières brasses, premiers objectifs","aperçus cohérents, menus révélés seulement quand mérités","R","#22"]]],
+[9,"Première visite : préambule, premiers gestes, descente","aucun spoiler, guide passable et reprenable","R","#21","neuve"],
+[10,"Gain au toucher : rafales, eau claire puis sombre","gain à chaque geste, pas de double comptage, retour lisible","R","#21","neuve"],
+[11,"Recrutement, premières brasses, premiers objectifs","aperçus cohérents, menus révélés seulement quand mérités","R","#22","neuve"]]],
 ["3.3 Sauvegarde, reprise, absence",[
-[12,"Jouer 1 min, recharger","partie reprise, au plus ~10 s perdues","R","#50"],
-[13,"Changer d'onglet puis revenir","« Enregistrée à hh:mm:ss » dans Réglages ▸ Sauvegarde","R","#50"],
-[14,"Verrouiller le téléphone, déverrouiller, recharger","reprise correcte","R","#50"],
-[15,"Fermeture forcée de l'onglet ou de l'application","perte ~10 s au plus ; jamais de fichier illisible","R","#50"],
+[12,"Jouer 1 min, recharger","partie reprise, au plus ~10 s perdues","R","#50","neuve"],
+[13,"Changer d'onglet puis revenir","« Enregistrée à hh:mm:ss » dans Réglages ▸ Sauvegarde","R","#50","neuve"],
+[14,"Verrouiller le téléphone, déverrouiller, recharger","reprise correcte","R","#50","neuve"],
+[15,"Fermeture forcée de l'onglet ou de l'application","perte ~10 s au plus ; jamais de fichier illisible","R","#50","neuve"],
 [16,"Stockage bloqué ou plein (devtools)","échec dit honnêtement, avec la dernière heure confirmée","E","#50"],
 [17,"Export du code, effacer, import valide ; import invalide ; import annulé","valide : partie identique ; sinon partie inchangée, message clair","E","#50"],
 [18,"Import d'un code d'ancien schéma","migré sans perte","E","#50"],
-[19,"Revenir après une longue absence, puis recharger tout de suite","bilan d'absence réel, crédité une seule fois","R","#50"],
+[19,"Revenir après une longue absence, puis recharger tout de suite","bilan d'absence réel, crédité une seule fois","R","#50","neuve"],
 [20,"Code de partie altéré","« illisible », propose de recommencer ou la copie de secours","E","#50"]]],
 ["3.4 Progression et partie avancée",[
 [21,"Achats et aperçus ; défiler jusqu'à la dernière ligne de chaque panneau","aperçu = résultat ; panneaux non bloquants ; dernière ligne atteignable","R","#56","vie1-deux-tribus"],
@@ -137,7 +137,7 @@ const S=[
 [43,"Trois cadrages dans la Noue élargie, portrait","le lieu prend ~50 % de l'écran ; largeurs acquises visibles ; rotation","R","#29 #34","vie1-gour"],
 [44,"Noue élargie : nager à travers l'ancien bord","coutures invisibles, passage fluide, seuils 3 / 8 / 13","R","#30","reveil-au-refuge"],
 [45,"Portrait de l'alevin sur petit téléphone","lisible ; on reconnaît son alevin dans la mare","R","#20","aven-echos"],
-[46,"Premiers gestes chronométrés, partie neuve","noter le temps jusqu'à la première descente (hypothèse 3 min)","R","#21 #22"],
+[46,"Premiers gestes chronométrés, partie neuve","noter le temps jusqu'à la première descente (hypothèse 3 min)","R","#21 #22","neuve"],
 [47,"L'œuf : préparer et dépenser séparés","acquis %, contenance avant / après, Rester toujours possible, bilan immédiat","E","#44 #115","vie1-prete-a-renaitre"],
 [48,"Tes vies, après une renaissance","historique lisible, sans donnée inventée","E","#45","vie1-prete-a-renaitre"],
 [49,"Retour d'expédition","retour chiffré avec son rendement ; l'œuf avertit de l'annulation","E","#43 #65","expedition-en-route"],
@@ -174,7 +174,7 @@ const S=[
 [78,"Sortie de l'œuf à la renaissance","4,4 s : tremblement, fêlure en trois temps, calotte, larve, silhouette de lumière brève, alevin ; un toucher la passe ; mouvement réduit : quatre images tenues","R","#140","vie1-prete-a-renaitre"],
 [79,"Sortie de l'œuf au refuge","l'œuf sous l'arche, la caméra l'y suit, puis l'alevin nage jusqu'à sa place (mettre les automatismes en pause, sinon les galeries l'emmènent plus bas)","R","#140","refuge-realise"],
 [80,"Flèche « → » des aperçus","« avant → après » (Grandir, L'œuf, Monter ×10) s'affiche sans carré","E","—","vie1-gour"],
-[81,"Observer les gerris-scribes (Noue, surface)","toucher un gerris : anneau de regard, aucune récolte, « Au Carnet : les gerris-scribes, observés de près. » une seule fois ; leur fiche du Carnet gagne une ligne ; gardé après renaissance et rechargement ; ensuite le toucher récolte normalement","R","#88"]]]];
+[81,"Observer les gerris-scribes (Noue, surface)","toucher un gerris : anneau de regard, aucune récolte, « Au Carnet : les gerris-scribes, observés de près. » une seule fois ; leur fiche du Carnet gagne une ligne ; gardé après renaissance et rechargement ; ensuite le toucher récolte normalement","R","#88","neuve"]]]];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -222,7 +222,7 @@ for(const [h,rows] of S){L.push("",h);for(const r of rows){const v=res[key(r[0])
 const kos=ALL.filter(r=>(res[key(r[0])]||{}).s==="ko");L.push("","Anomalies : "+(kos.length?kos.map(r=>`n° ${r[0]} ${r[1]}`).join(" ; "):"aucune"),"Décision : "+(kos.length?"pas prêt":"à décider"));return L.join("\n")}
 
 renderDevs();renderStats();renderList();
-fetch("parties-de-recette.json").then(r=>r.json()).then(j=>{parties=j;renderParties();renderList()}).catch(()=>{$("#parties").innerHTML="<p class='sub'>Les codes n'ont pas pu être chargés.</p>"});
+fetch("parties/parties-de-recette.json").then(r=>r.json()).then(j=>{parties=j;renderParties();renderList()}).catch(()=>{$("#parties").innerHTML="<p class='sub'>Les codes n'ont pas pu être chargés.</p>"});
 
 const t=setTimeout(()=>{if(!db)$("#store").textContent="Base indisponible : les résultats restent dans ce navigateur."},10000);
 (async()=>{try{db=await window.claude?.use?.("db")}catch(e){db=null}

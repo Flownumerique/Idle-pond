@@ -14,7 +14,9 @@ namespace IdlePond.Tests
     /// <summary>
     /// Les parties de recette (2026-12-14, #53) : des codes de partie à importer pour recetter un
     /// moment avancé (refuge, Aven, fond…) sans le jouer pendant des jours. Un OUTIL, pas une garde :
-    /// `Explicit`, il écrit `Logs/recette/parties-de-recette.md` et `.json` (non versionnés).
+    /// `Explicit`, il écrit dans `outils/recette/parties/` (VERSIONNÉ, 2026-12-16, pour la recette J1 sur
+    /// iPhone) : `parties-de-recette.md` et `.json` (lus par la grille), un code `<id>.txt` et un fichier de partie
+    /// `<id>.json` par partie. Rien n'y dépend de l'heure : relancer l'outil ne change rien tant que le jeu ne change pas.
     ///
     /// Une partie simulée (graine 7, présente en continu, sans toucher, le séjour d'abord, les bonus
     /// de lieu jusqu'à la moitié du mana, les expéditions, et le refuge bâti dès qu'il est proposé) est
@@ -29,9 +31,12 @@ namespace IdlePond.Tests
         const int CYCLES = 20;
         const long GRAINE = 7;
 
+        /// Un instant fixe : les codes ne changent pas d'une génération à l'autre.
+        const long INSTANT = 1_800_000_000_000L;
+
         sealed class Moment
         {
-            public string Id, Titre, Pourquoi;
+            public string Id, Titre, Pourquoi, Lignes;
             public Func<EtatJeu, bool> Atteint;
             public EtatJeu Etat;
         }
@@ -63,34 +68,34 @@ namespace IdlePond.Tests
             int? vieDuRefuge = null;
             var moments = new List<Moment>
             {
-                new Moment { Id = "vie1-deux-tribus", Titre = "Vie 1 : deux tribus dans la Noue",
+                new Moment { Id = "vie1-deux-tribus", Lignes = "21, 39, 63", Titre = "Vie 1 : deux tribus dans la Noue",
                     Pourquoi = "ligne et fiche d'espèce (#31), deux rythmes de production, achats et attente (#56)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && Debloquees(e) >= 2 },
-                new Moment { Id = "vie1-gour", Titre = "Vie 1 : la percée vers le Gour faite",
+                new Moment { Id = "vie1-gour", Lignes = "25, 41, 43, 50, 62, 64, 65, 80", Titre = "Vie 1 : la percée vers le Gour faite",
                     Pourquoi = "carte des profondeurs (#41), revisiter un étage (#28), cadrages (#29, #34)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && e.Cycle.PaliersOuverts > premierDuGour },
-                new Moment { Id = "vie1-prete-a-renaitre", Titre = "Vie 1 : bloquée, prête à renaître",
+                new Moment { Id = "vie1-prete-a-renaitre", Lignes = "23, 40, 47, 48, 67, 78", Titre = "Vie 1 : bloquée, prête à renaître",
                     Pourquoi = "l'œuf, rester ou renaître, bilan (#44, #115), historique des vies ensuite (#45)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && DoitRenaitre(e, politique) },
-                new Moment { Id = "expedition-en-route", Titre = "Une expédition en route",
+                new Moment { Id = "expedition-en-route", Lignes = "22, 42, 49, 66, 72, 74", Titre = "Une expédition en route",
                     Pourquoi = "widget du voyage, retour et rendement 95–125 % (#43, #65), avertissement de l'œuf",
                     Atteint = e => e.Cycle.Expedition != null },
-                new Moment { Id = "aven-echos", Titre = "L'Aven, quatre creux ouverts",
+                new Moment { Id = "aven-echos", Lignes = "35, 45, 55, 57, 58, 75, 76, 77", Titre = "L'Aven, quatre creux ouverts",
                     Pourquoi = "échos du récif (#85), tribus III (#131), éveils (#134), corps de l'alevin (#63)",
                     Atteint = e => e.Cycle.PaliersOuverts >= premierDeLAven + 4 },
-                new Moment { Id = "refuge-propose", Titre = "Le refuge proposé, pas encore bâti",
+                new Moment { Id = "refuge-propose", Lignes = "59, 60", Titre = "Le refuge proposé, pas encore bâti",
                     Pourquoi = "l'arche affaissée, la fiche du refuge, Lobé (#73, #74, #133)",
                     Atteint = e => Refuges.EstDecouvert(e, refuge.Id) && !Refuges.EstRealise(e, refuge.Id) },
-                new Moment { Id = "refuge-realise", Titre = "Le refuge bâti",
+                new Moment { Id = "refuge-realise", Lignes = "79", Titre = "Le refuge bâti",
                     Pourquoi = "l'arche tenue, l'éclair de Sève, Feuille puis Bossu (#74, #133)",
                     Atteint = e => Refuges.EstRealise(e, refuge.Id) },
-                new Moment { Id = "reveil-au-refuge", Titre = "Première vie réveillée au refuge",
+                new Moment { Id = "reveil-au-refuge", Lignes = "44, 61, 68, 69, 70", Titre = "Première vie réveillée au refuge",
                     Pourquoi = "premier retour à la Noue (#77), échos des automatismes (#99)",
                     Atteint = e => vieDuRefuge.HasValue && e.Permanent.NombreDeRenaissances > vieDuRefuge.Value },
-                new Moment { Id = "saumure", Titre = "La Saumure atteinte",
+                new Moment { Id = "saumure", Lignes = "56", Titre = "La Saumure atteinte",
                     Pourquoi = "tribus VI (#131), fin du récit proche",
                     Atteint = e => e.Cycle.PaliersOuverts > premierDeLaSaumure },
-                new Moment { Id = "fond", Titre = "Le fond : tout est creusé",
+                new Moment { Id = "fond", Lignes = "24", Titre = "Le fond : tout est creusé",
                     Pourquoi = "offrandes, générique, retour à la mare (recette §3.4 n° 24)",
                     Atteint = e => Economie.ToutEstCreuse(e) },
             };
@@ -105,23 +110,64 @@ namespace IdlePond.Tests
 
             Simuler(CYCLES, politique, GRAINE, Observer, Assises.PALIERS_LIVRES);
 
-            var maintenant = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            var maintenant = INSTANT;
             var horloge = new HorlogeFigee(maintenant);
+
+            // Les parties qui ne sortent pas du joueur simulé : une partie neuve, et le fond avec ses dons.
+            var parties = new List<Moment>
+            {
+                new Moment { Id = "neuve", Lignes = "9, 10, 11, 12, 13, 14, 15, 19, 46, 81", Titre = "Partie neuve",
+                    Pourquoi = "premiers gestes chronométrés (#21, #22), sauvegarde et reprise (#50) ; vider IndexedDB suffit aussi",
+                    Etat = Reducteur.EtatInitial(GRAINE, Assises.PALIERS_LIVRES) },
+            };
+            foreach (var moment in moments) parties.Add(moment);
+
+            var fond = moments.Find(m => m.Id == "fond")?.Etat;
+            if (fond != null)
+            {
+                var plein = fond with { Cycle = fond.Cycle with { ManaCourant = Economie.Contenance(fond) } };
+                EtatJeu AvecDons(int dons) => Recit.Verifier(plein with { Permanent = plein.Permanent with { Offrandes = dons } });
+
+                var six = AvecDons(6);
+                var sept = AvecDons(7);
+                Assert.That(Pierre.PeutDedier(six), Is.True, "dons-6 : la pierre doit pouvoir recevoir le septième don");
+                Assert.That(Pierre.PeutDedier(sept), Is.True, "dons-7 : la pierre doit pouvoir recevoir le huitième don");
+                var huit = Recit.Verifier(Reducteur.Dedier(sept));
+                Assert.That(huit.Permanent.Offrandes, Is.EqualTo(8));
+                Assert.That(Recit.EstOuvert(huit, Chapitres.FRANCHIR), Is.True, "8 dons : le dernier chapitre est ouvert");
+                Assert.That(Recit.EstOuvert(sept, Chapitres.FRANCHIR), Is.False, "7 dons : Franchir n'est pas encore ouvert");
+
+                parties.Add(new Moment { Id = "dons-6-faits", Lignes = "24", Titre = "Fond : 6 dons faits, le septième à donner",
+                    Pourquoi = "offrandes, chapitres de la pierre (#132) ; mana plein : « Dédier » est offert", Etat = six });
+                parties.Add(new Moment { Id = "dons-7-faits", Lignes = "24", Titre = "Fond : 7 dons faits, le huitième ouvre le générique",
+                    Pourquoi = "la veille de Franchir : donner une fois pour voir le générique et revenir à la mare", Etat = sept });
+                parties.Add(new Moment { Id = "dons-8-generique", Lignes = "24", Titre = "Fond : 8 dons faits, après le générique",
+                    Pourquoi = "retour à la mare après « Il a franchi », état conservé", Etat = huit });
+            }
+
             var md = new StringBuilder();
             var json = new StringBuilder("[\n");
+            var dossier = Path.GetFullPath(Path.Combine("outils", "recette", "parties"));
+            Directory.CreateDirectory(dossier);
+            var utf8 = new UTF8Encoding(false);
             md.AppendLine("# Parties de recette");
             md.AppendLine();
-            md.AppendLine($"Graine {GRAINE}, joueur simulé présent sans toucher, refuge bâti dès que proposé. Générées le " +
-                          $"{DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)} UTC. " +
-                          "À importer par Réglages ▸ Jeu ▸ Code de partie, dans un profil de navigateur dédié.");
+            md.AppendLine($"Graine {GRAINE}, joueur simulé présent sans toucher, refuge bâti dès que proposé (outil : " +
+                          "`bash outils/unity.sh tests EditMode IdlePond.Tests.PartiesDeRecetteTests`). Chaque partie existe en " +
+                          "code (`<id>.txt`, Réglages ▸ Jeu ▸ Reprendre une partie) et en fichier (`<id>.json`, " +
+                          "Réglages ▸ Jeu ▸ Ouvrir un fichier, via Fichiers sur iPhone). Profil de navigateur dédié, jamais la partie personnelle.");
             md.AppendLine();
+            md.AppendLine("| Partie | Lignes de la grille | Vie | Creux | Dons |");
+            md.AppendLine("|---|---|---|---|---|");
+            var corps = new StringBuilder();
 
             var premier = true;
-            foreach (var moment in moments)
+            foreach (var moment in parties)
             {
                 if (moment.Etat == null)
                 {
-                    md.AppendLine($"## {moment.Titre}\n\nNon atteint en {CYCLES} vies.\n");
+                    corps.AppendLine($"## {moment.Titre}\n\nNon atteint en {CYCLES} vies.\n");
+                    md.AppendLine($"| `{moment.Id}` (non atteint) | {moment.Lignes} | | | |");
                     continue;
                 }
                 var etat = moment.Etat;
@@ -130,31 +176,49 @@ namespace IdlePond.Tests
                 Assert.That(relu.Reussi, Is.True, $"{moment.Id} : le code ne se relit pas ({relu.Refus})");
                 Assert.That(relu.Etat.Cycle.PaliersOuverts, Is.EqualTo(etat.Cycle.PaliersOuverts), moment.Id);
                 Assert.That(relu.Etat.Permanent.NombreDeRenaissances, Is.EqualTo(etat.Permanent.NombreDeRenaissances), moment.Id);
+                Assert.That(relu.Etat.Permanent.Offrandes, Is.EqualTo(etat.Permanent.Offrandes), moment.Id);
+                var fichier = Persistance.ExporterEnFichier(etat, maintenant);
+                var relu2 = Persistance.ImporterUnFichier(fichier, horloge);
+                Assert.That(relu2.Reussi, Is.True, $"{moment.Id} : le fichier ne se relit pas ({relu2.Refus})");
+                Assert.That(relu2.Etat.Cycle.PaliersOuverts, Is.EqualTo(etat.Cycle.PaliersOuverts), moment.Id);
 
                 var vie = etat.Permanent.NombreDeRenaissances + 1;
                 var creux = etat.Cycle.PaliersOuverts;
                 var souffle = etat.Permanent.Souffle;
-                md.AppendLine($"## {moment.Titre}");
-                md.AppendLine();
-                md.AppendLine($"Vie {vie}, {creux} creux ouverts, Souffle {souffle}. Pour : {moment.Pourquoi}.");
-                md.AppendLine();
-                md.AppendLine("```");
-                md.AppendLine(code);
-                md.AppendLine("```");
-                md.AppendLine();
+                var dons = etat.Permanent.Offrandes;
+                File.WriteAllText(Path.Combine(dossier, moment.Id + ".txt"), code + "\n", utf8);
+                File.WriteAllText(Path.Combine(dossier, moment.Id + ".json"), fichier, utf8);
+
+                md.AppendLine($"| `{moment.Id}` | {moment.Lignes} | {vie} | {creux} | {dons} |");
+                corps.AppendLine($"## {moment.Titre}");
+                corps.AppendLine();
+                corps.AppendLine($"`{moment.Id}` : vie {vie}, {creux} creux ouverts, Souffle {souffle}, {dons} dons. Lignes {moment.Lignes}. Pour : {moment.Pourquoi}.");
+                corps.AppendLine();
+                corps.AppendLine("```");
+                corps.AppendLine(code);
+                corps.AppendLine("```");
+                corps.AppendLine();
 
                 if (!premier) json.Append(",\n");
                 premier = false;
                 json.Append("  {")
                     .Append($"\"id\": \"{moment.Id}\", \"titre\": \"{moment.Titre}\", \"pourquoi\": \"{moment.Pourquoi}\", ")
-                    .Append($"\"vie\": {vie}, \"creux\": {creux}, \"souffle\": \"{souffle}\", \"code\": \"{code}\"}}");
+                    .Append($"\"lignes\": \"{moment.Lignes}\", ")
+                    .Append($"\"vie\": {vie}, \"creux\": {creux}, \"souffle\": \"{souffle}\", \"dons\": {dons}, \"code\": \"{code}\"}}");
             }
             json.Append("\n]\n");
 
-            var dossier = Path.Combine("Logs", "recette");
-            Directory.CreateDirectory(dossier);
-            File.WriteAllText(Path.Combine(dossier, "parties-de-recette.md"), md.ToString(), new UTF8Encoding(false));
-            File.WriteAllText(Path.Combine(dossier, "parties-de-recette.json"), json.ToString(), new UTF8Encoding(false));
+            // Le code altéré (ligne 20) : un code de la partie neuve dont la fin est coupée.
+            var neuf = Persistance.Exporter(parties[0].Etat, maintenant);
+            var altere = neuf.Substring(0, neuf.Length / 2);
+            Assert.That(Persistance.Importer(altere, horloge).Reussi, Is.False, "le code altéré doit être refusé");
+            File.WriteAllText(Path.Combine(dossier, "code-altere.txt"), altere + "\n", utf8);
+            md.AppendLine("| `code-altere` (refus attendu) | 20 | | | |");
+
+            md.AppendLine();
+            md.Append(corps);
+            File.WriteAllText(Path.Combine(dossier, "parties-de-recette.md"), md.ToString(), utf8);
+            File.WriteAllText(Path.Combine(dossier, "parties-de-recette.json"), json.ToString(), utf8);
             TestContext.Out.WriteLine(md.ToString());
         }
     }
