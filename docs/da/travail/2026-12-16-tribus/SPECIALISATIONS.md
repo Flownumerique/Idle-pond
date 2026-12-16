@@ -206,6 +206,36 @@ Reprendre l’[étude des interactions](../../../etudes/2026-12-13-mare-vivante-
 3. Proposer une première note dans le Carnet après observation volontaire. Permettre de revoir la scène sans entrée supplémentaire. Tester ce choix avant de généraliser la mémorisation aux runes.
 4. Essayer sur téléphone et PC un glissement débutant sur le repère, un toucher bref, la commande Observer et un retour depuis le Carnet. Un glissement doit déplacer la vue sans récolte ni observation. La résolution du conflit entre appui et déplacement reste à vérifier dans le jeu.
 
+### Rythmes de la mare — option D validée
+
+Le jour et la lune suivent une horloge du jeu indépendante de l’heure locale. Les cycles modifient la lumière, les comportements et les événements observables. Aucune pénalité économique, connexion à heure fixe ou découverte indispensable réservée à une saison. La lumière de surface s’atténue avec la profondeur. Garder lisibles le héros, les repères et les chiffres, même de nuit.
+
+**Cadence de départ à tester.** Une journée dure 40 minutes. Les durées sont indicatives.
+
+| Moment | Durée | Signe dans la mare |
+| --- | --- | --- |
+| Aube | 5 min | Brume légère et reprise des mouvements |
+| Jour | 20 min | Rayons visibles et activité des bancs |
+| Crépuscule | 5 min | Reflets orangés et migrations |
+| Nuit | 10 min | Bioluminescence et faune nocturne |
+
+À deux journées par phase, chaque phase dure 80 minutes et la lunaison complète 5 h 20. La pleine lune couvre deux nuits. Ces durées décrivent l’horloge du jeu. Le traitement des absences reste à arbitrer.
+
+| Phase | Manifestation possible |
+| --- | --- |
+| Nouvelle lune | Silhouettes mystérieuses |
+| Premier quartier | Créatures lumineuses plus actives |
+| Pleine lune | Reflets exceptionnels et rencontres lunaires, dont Onde lunaire si les Hachettes sont accessibles |
+| Dernier quartier | Souvenirs déjà découverts du royaume |
+
+**Saisons et météo.** Conserver les saisons existantes du calendrier de l’appareil et leurs conditions de faune. Enrichir le printemps par les fleurs et le pollen, l’été par les insectes et la végétation, l’automne par les feuilles et migrations, l’hiver par la glace et une nage visuellement plus lente. Ne modifier aucun débit. Prévoir des épisodes de pluie légère ou forte, d’orage, de brume, de vent, de neige et d’éclaircie. Préserver une lecture stable en mouvement réduit.
+
+**Maîtrise tardive des éléments.** Le principe d’une connaissance permettant d’influencer temporairement certains phénomènes naturels est retenu. Les phénomènes disponibles, le coût éventuel, la durée et les conditions narratives restent à arbitrer. Ne pas anticiper l’ascension du héros.
+
+### Proposition de recette — reprendre après une absence
+
+Comparer une reprise à la phase quittée et une horloge qui avance hors ligne. Dans les deux cas, ne jamais inscrire comme observée une rencontre survenue hors écran. Vérifier deux nuits de pleine lune, une sauvegarde à la transition et une reprise répétée sans doublon. Contrôler que la pluie et les reflets ne masquent ni la lecture du Mana ni les indices des cavités.
+
 ### Six mystères environnementaux — direction validée (#86, #88, #90, #122)
 
 | Territoire | Mystère | Manifestation |
