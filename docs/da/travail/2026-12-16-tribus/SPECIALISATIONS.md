@@ -181,6 +181,31 @@ Les Chroniques gardent le souvenir des vies. Dans la mare, des vestiges, des ré
 
 **Recette.** Comparer une première vie, une vie après disparition du jardin et une vie avec conservation effective. Vérifier le ralliement, les coûts et le débit à état économique égal. Recharger la sauvegarde sans dupliquer la trace. En mouvement réduit, préférer une posture collective fixe. Ne déduire aucun accomplissement absent de la sauvegarde.
 
+### Événements de la mare — option D validée
+
+La majorité des événements reste contemplative. Trois formes peuvent coexister, chacune avec des règles explicites.
+
+| Forme | Expérience du joueur | Limite |
+| --- | --- | --- |
+| Ambiance | Observer la pluie, une floraison, une migration, un courant soudain, une nuit lumineuse ou le retrait du banc au passage d’un prédateur | Aucune action obligatoire, aucun malus |
+| Bonus temporaire | Profiter d’un effet annoncé et limité dans le temps | Effets, cumul et durée à équilibrer après J2. Aucun bonus implicite par simple observation |
+| Rencontre interactive | Examiner un indice, compléter une fiche ou obtenir une récompense annoncée | Rencontre récurrente, aucun clic rapide imposé, aucune dépense cachée |
+
+Aucune perte de ressources en cas d’absence, aucune connexion quotidienne exigée. Préserver les saisons d’ambiance existantes. Ne pas imposer de date réelle aux nouvelles découvertes. Les événements importants réellement vécus sont consultables dans les Chroniques. Aucune interruption de la gestion, aucun dévoilement anticipé et aucun second gain à la relecture.
+
+**Manifestations proposées.** Floraison de la Sève dans la Noue, inversion des courants dans le Gour, orage électrique dans l’Aven, cristallisation silencieuse dans la Fosse, éruption des cheminées dans la Faille et silhouettes du passé dans la Saumure. Ces manifestations restent distinctes des harmonies et des pouvoirs économiques.
+
+**Rencontres à étudier avec #88.** Tortue ancestrale, raie translucide, banc fantôme, Hachette-miroir lunaire et silhouette anonyme. Vérifier la faune existante et le récit avant introduction. La silhouette ne donne ni nom ni accès au territoire suivant.
+
+### Pilote proposé — le pollen de la Sève
+
+Reprendre l’[étude des interactions](../../../etudes/2026-12-13-mare-vivante-interactions.md) et les tickets #86, #88, #90 et #122. Les gerris-scribes disposent déjà d’un pilote d’observation (#191). Préserver leur fonctionnement.
+
+1. Vérifier que le Jardin de la Sève existe et que sa magie est connue. Le distinguer de l’Herbier temporaire et des Jardins flottants des Cultivateurs.
+2. Sur le repère du jardin, proposer « Observer » dans une fiche compacte. Au déclenchement, quelques grains de pollen soulignent les nervures puis se dispersent. Avec le mouvement réduit, afficher un reflet fixe. Aucun changement de Mana, de rang ou de renaissance.
+3. Proposer une première note dans le Carnet après observation volontaire. Permettre de revoir la scène sans entrée supplémentaire. Tester ce choix avant de généraliser la mémorisation aux runes.
+4. Essayer sur téléphone et PC un glissement débutant sur le repère, un toucher bref, la commande Observer et un retour depuis le Carnet. Un glissement doit déplacer la vue sans récolte ni observation. La résolution du conflit entre appui et déplacement reste à vérifier dans le jeu.
+
 ### Proposition à arbitrer — objectifs en attente
 
 - **Mana insuffisant** — continuer l’épargne selon le réglage choisi. Garder la cible active.
