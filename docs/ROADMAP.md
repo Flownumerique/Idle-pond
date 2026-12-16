@@ -4,7 +4,8 @@
 faire : la roadmap du 2026-12-09 (archivée : [`archive/ROADMAP-2026-12-09.md`](archive/ROADMAP-2026-12-09.md)),
 l'ordre A → D validé le 2026-12-14 ([`etudes/2026-12-14-roadmap-proposee.md`](etudes/2026-12-14-roadmap-proposee.md)),
 la [consolidation des 25 sujets](etudes/2026-12-14-consolidation-des-decisions.md), le travail
-fusionné du 14 décembre (PR #169 à #191) et le ticket du monde continu (#190, PR #189).
+fusionné du 14 décembre (PR #169 à #191) et la conception du monde continu (#190), fusionnée le
+16 décembre avec la PR #189.
 
 **Objet** : ce qui reste à faire, dans l'ordre, et pourquoi cet ordre. C'est **la** roadmap.
 [`ROADMAP-TICKETS.md`](ROADMAP-TICKETS.md) en est l'annexe opérationnelle (l'état de chaque ticket,
@@ -32,15 +33,14 @@ l'intégration de nouveaux systèmes attend.
 
 | | État |
 |---|---|
-| Tickets ouverts | **79** (78 + #190) : 35 à concevoir · 1 prêt à développer · 11 en développement · 1 en attente d'art · **30 en attente de recette** · 1 sans étiquette (#190). |
+| Tickets ouverts | **79** : 31 à concevoir · 1 prêt à développer · 11 en développement · 1 en attente d'art · **35 en attente de recette** (étiquettes réalignées le 16 décembre). |
 | Tickets fermés depuis le 2026-12-09 | **0**. |
 | Recette WebGL complète (#53) | **Jamais déroulée.** La grille compte 80 lignes ([`RECETTE-WEBGL.md`](RECETTE-WEBGL.md)), dont 63 à 80 pour les lots du 14 décembre ; aucune n'a de résultat. |
 | Vraie partie (#110) | **Aucune trace** dans le dépôt (pas de relevé lu, pas de ligne « observé » dans `RESULTATS.md`). |
 | Lot économique C (C1 à C7) | **Codé et fusionné le 14 décembre** : galeries connues au rang 3 et la file au rang 5, « connue » = accueillie, rachat limité au déjà acheté, pause générale des automatismes (#164) ; séjour ×100 et Améliorer l'eau globale (#165) ; quatre achats de la Noue en production seule, 5 / 15 / 30 / 50 mana, ×3 (#162, #116) ; techniques allégées, Patience retirée (#163) ; message de l'œuf au-delà de 90 % (#115). Findings 23 à 26. **À recetter** (lignes 63 à 71). |
 | Lot visuel du 14 décembre | Sortie de l'œuf et variante sous l'arche (#140, #44, #74), tribu en voyage et retour animé (#141, #43), organisme des Connaissances (#164 E), onde du toucher (#59, #63). **À recetter** (lignes 72 à 80). |
 | Mare vivante | Cinq phénomènes codés (#85) ; pilote faune « gerris-scribes » codé (#88, PR #191). À voir dans Unity. |
-| Nouveau | **Monde continu et cavités** (#190) : direction validée les 14 et 15 décembre, spec dans la PR #189 **encore ouverte**. |
-| Écarts d'étiquettes | #115, #162, #163, #165 sont « à concevoir » sur GitHub alors que leur code est fusionné ; #85 aussi. #190 n'a ni état ni priorité. |
+| Monde continu (#190) | **Conception fusionnée le 16 décembre** (PR #189), aucun code : [`UI-UX-V2-MONDE-CONTINU.md`](UI-UX-V2-MONDE-CONTINU.md) (coupe continue, cavités, reset par défaut), [`UI-UX-V2-MARE-MONDE-CONTINU.md`](UI-UX-V2-MARE-MONDE-CONTINU.md) (Mare multi-territoires, Aménagements, expéditions simultanées, observatoire global), [`UI-UX-V2-EXPLORATION.md`](UI-UX-V2-EXPLORATION.md) (Explorer en carte, révélé à la première expansion), [`UI-UX-V2-CORPS-PHASE-B.md`](UI-UX-V2-CORPS-PHASE-B.md) (adaptations du héros, écran Héros hybride). |
 
 **Lecture** : la conception et le code ont pris plusieurs semaines d'avance sur la preuve. Le
 goulot n'est ni l'idée ni le code, c'est **la recette, la vraie partie et la fermeture des tickets**.
@@ -65,12 +65,10 @@ But : savoir ce qui marche vraiment sur un téléphone, et fermer des tickets.
 | 3 | Lancer les suites Unity complètes (EditMode, PlayMode, captures) sur le build recetté. | auteur / runner | #130 |
 | 4 | Installer le runner auto-hébergé et le secret `RUNNER_UNITY` (~15 min), Playwright pour le gabarit. | auteur | #130 |
 | 5 | **Trier les 30 tickets en attente de recette** d'après le rapport : fermer ce qui passe, ouvrir un correctif court pour ce qui échoue. | agent | voir liste ci-dessous |
-| 6 | Réaligner les étiquettes : #115, #162, #163, #165, #85 → « en attente de recette » ; #190 → « à concevoir », P1. | agent, après accord | — |
-| 7 | Statuer sur la PR #189 (spec du monde continu) : fusionner telle quelle, ou la garder ouverte jusqu'à J4. | auteur | #190 |
 
-Tickets à trier par la recette (30) : P0 #48 #49 #50 #51 #52 #53 #56 · P1 #20 #21 #22 #28 #31 #43
-#44 #63 #65 #74 #77 #99 #124 #131 #135 #140 #141 #164 · P2 #45 #46 #57 #136 #137 ; plus, une fois
-réétiquetés, #115 #162 #163 #165 #85.
+Tickets à trier par la recette (35) : P0 #48 #49 #50 #51 #52 #53 #56 · P1 #20 #21 #22 #28 #31 #43
+#44 #63 #65 #74 #77 #99 #115 #124 #131 #135 #140 #141 #162 #163 #164 #165 · P2 #45 #46 #57 #85
+#136 #137.
 
 **Sortie de J1** : un rapport de recette daté avec ses « non testé » ; au moins **15 tickets fermés** ;
 les suites automatiques tournent à chaque push ; un build stable pour la vraie partie.
@@ -117,17 +115,34 @@ Carapaces** (#78), dont les décisions sont prises (spec du refuge §11, Q15 à 
 
 ### J4 — Le monde continu, pilote de la Noue · P1 · conception maintenant, intégration après J3
 
-Direction validée (#190, PR #189) : coupe continue, dévoilement progressif, cavités prédéfinies,
-panneau contextuel informatif, achat uniquement depuis l'UI de base, aucun cadenas dans la scène,
-territoire observé par défaut.
+Conception validée et fusionnée (#190, PR #189). Ce qui est **décidé** : coupe continue, cavités
+prédéfinies révélées progressivement, obstacles naturels sans cadenas, ouverture unique ou par
+étapes, choix libre sous dépendances, panneau contextuel informatif, **achat uniquement dans l'UI de
+base**, reset à la renaissance sauf conservation explicitement acquise (le Sel en porte l'idée).
+Répartition des écrans :
+
+- **Explorer** : carte interactive de la coupe + liste ; découvertes, ouvertures de passages,
+  visites ; apparaît à la **première expansion réellement possible** (peut-être dans la Noue), ce qui
+  remplace l'ancien seuil du Gour une fois implémenté (#55).
+- **Mare** : territoire observé par défaut, autres territoires ouverts sélectionnables ; Tribus,
+  Améliorations (catalogue #162), puis onglet **Aménagements** révélé à la première proposition
+  réelle des peuples.
+- **Héros** : portrait sélectionnable + liste ; adaptations de phase B (#63) après la phase A.
+- Plus tard : **expéditions simultanées** débloquées par connaissances et aménagements (#43, #84) ;
+  **observatoire global** facultatif quand plusieurs territoires sont ouverts (#57, réglages des
+  automatismes #164).
 
 | Étape | Quand | Contenu |
 |---|---|---|
-| 4a. Inventaire | maintenant | géométrie, caméra, creusement, état et décor réutilisables (#29, #30, #162). |
-| 4b. Planche | maintenant (prototype autorisé) | petite mare initiale, zone découverte verrouillée, ouverture, développement, accès inférieur, vue d'ensemble. **Validation de l'auteur.** |
-| 4c. Fiche de cavité | maintenant (document) | type d'ouverture, paliers, déclencheur, coût et prérequis, dépendances sans cycle ni impasse, reset ou conservation ; rejoint le catalogue commun (#114) et les fiches de territoire (#116). |
-| 4d. Arbitrages | avec 4c | prix, reliques consommées, conservation au reset, cibles multiples dans l'UI de base. |
-| 4e. Intégration | **après J3** | la tranche Noue seule, sans deuxième moteur de progression ; recette dédiée (états sans cadenas, toucher contre achat, reprise à un palier intermédiaire, ancienne sauvegarde, renaissance sans impasse). |
+| 4a. Inventaire | maintenant | géométrie, caméra, creusement, état et décor réutilisables (#29, #30, #162) ; termes, formules et achats existants (phase A, #162 à #165) pour la phase B. |
+| 4b. Planche | maintenant (prototype) | petite mare initiale, cavité soupçonnée, découverte, ouverture, développement, accès inférieur, vue d'ensemble ; joindre les trois PNG de la revue visuelle, toujours absents du dépôt. **Validation de l'auteur.** |
+| 4c. Fiches | maintenant (documents) | fiche de chaque cavité et passage de la Noue (type d'ouverture, paliers, déclencheur, coût, dépendances sans cycle ni impasse, reset ou conservation), dans le catalogue commun (#114) et la fiche de territoire (#116). |
+| 4d. Arbitrages chiffrés | avec 4c | voir §5 : prix, reliques, matrice de conservation, prédicat d'Explorer. Note chiffrée et simulation avant toute modification du noyau. |
+| 4e. Maquettes | avec 4c | Mare multi-territoires et Explorer en carte, sur composants et sprites réels (pas de refonte de #31, #32, #30). |
+| 4f. Intégration | **après J3** | la tranche Noue seule, sans deuxième moteur de progression ; recette dédiée (partie neuve sans Explorer, cavité soupçonnée puis ouvrable, ouverture unique et par étapes, double achat, reprise à un palier intermédiaire, ancienne sauvegarde, renaissance sans impasse, mobile et PC). |
+
+Après la tranche Noue seulement, et chacun avec sa note chiffrée : l'onglet Aménagements, les
+adaptations de phase B, les expéditions simultanées, l'observatoire global.
 
 **Sortie de J4** : la Noue en monde continu est recettée. Pas de déploiement aux autres lieux avant.
 
@@ -176,14 +191,18 @@ Regroupés, pour une seule séance. Le lot C (A à J) est **rendu** ; ne pas le 
 | # | Question | Quand | Ticket |
 |---|---|---|---|
 | 1 | Inventaire exact des appareils de recette (Q6) | J1, tout de suite | #51, #53 |
-| 2 | La PR #189 : fusionner la spec maintenant ? | J1 | #190 |
-| 3 | Intégrer le monde continu après le refuge **vécu** (proposé) ou seulement recetté ? | J1 | #190, #73 |
-| 4 | Persistance de l'observation (runes de l'eau, faune) | avant le pilote #86 | #86, #88 |
-| 5 | Conflit geste contemplatif / pan | avant le pilote #90 | #90, #122 |
-| 6 | Monde continu : prix, reliques consommées, conservation au reset | J4 (4d) | #190 |
-| 7 | Phase B du corps de l'alevin | après recette de la phase A | #63 |
-| 8 | Nouveaux achats de la Noue (C8), spécialités ciblées, emballement du pic | **après J2** | #162, #116, #165 |
-| 9 | Textes longs des tribus, lots 2 à 4 (Fosse, Faille, Saumure) | en continu | #131 |
+| 2 | Intégrer le monde continu après le refuge **vécu** (proposé) ou seulement recetté ? | J1 | #190, #73 |
+| 3 | Planche de la Noue en monde continu (états, vue d'ensemble) | J4 (4b) | #190 |
+| 4 | Prédicat de révélation d'Explorer, sa persistance entre vies, migration des parties passées par le Gour | J4 (4d) | #55, #190 |
+| 5 | Cavités de la Noue : prix, ouverture unique ou par étapes, reliques consommées | J4 (4d) | #190, #114 |
+| 6 | Matrice de conservation à la renaissance (découvertes, passages, aménagements ; rôle du Sel) | J4 (4d) | #190, #165 |
+| 7 | Persistance de l'observation (runes de l'eau, faune) | avant le pilote #86 | #86, #88 |
+| 8 | Conflit geste contemplatif / pan | avant le pilote #90 | #90, #122 |
+| 9 | Phase B du corps : formules, rangs, coûts, seuils (note chiffrée) | après recette de la phase A | #63 |
+| 10 | Expéditions simultanées : plafond, nœuds, coûts, migration du voyage unique | après J4 | #43, #84 |
+| 11 | Observatoire global : révélation, achats transversaux, réglages des automatismes | après J4 | #57, #164 |
+| 12 | Nouveaux achats de la Noue (C8), spécialités ciblées, emballement du pic | **après J2** | #162, #116, #165 |
+| 13 | Textes longs des tribus, lots 2 à 4 (Fosse, Faille, Saumure) | en continu | #131 |
 
 ---
 
@@ -193,18 +212,19 @@ Une hypothèse : ce qui compte est l'ordre et les conditions de passage.
 
 | Semaine | J1 — preuve | J2 — vraie partie | J3 — refuge | J4 — monde continu | Continu |
 |---|---|---|---|---|---|
-| 16–22 déc. | build à jour, recette iPhone, runner, étiquettes, PR #189 | partie lancée | — | inventaire 4a | éveils #134 |
+| 16–22 déc. | build à jour, recette iPhone, runner | partie lancée | — | inventaire 4a | éveils #134 |
 | 23–29 déc. | recette Chromium / iPad, tri, ≥ 15 tickets fermés | premier relevé | recette #30, #73, #74, #77, #133 | planche 4b | validations tribus, égarés |
-| 30 déc.–5 jan. | correctifs de recette | première renaissance | #31, #56, #124 | fiche 4c, arbitrages 4d | pilote #86 si arbitré |
+| 30 déc.–5 jan. | correctifs de recette | première renaissance | #31, #56, #124 | fiches 4c, arbitrages 4d, maquettes 4e | pilote #86 si arbitré |
 | 6–12 jan. | non-régression | tableau simulé / observé | #55, #29, #34, #41 | — | — |
-| ensuite | à chaque publication | refuge vécu (~vie 7), décision C8 | #75, puis #76, #78 | intégration 4e | le Gour (J5) |
+| ensuite | à chaque publication | refuge vécu (~vie 7), décision C8 | #75, puis #76, #78 | intégration 4f, puis Aménagements, phase B | le Gour (J5) |
 
 ---
 
 ## 7. Gelé
 
-- **Nouvelles études** : aucune avant que le stock soit tranché. Le monde continu (#190) est la
-  seule direction nouvelle admise, et elle reste au stade de la conception jusqu'à J3.
+- **Nouvelles études** : aucune avant que le stock soit tranché. Le monde continu (#190, avec ses
+  volets Mare, Explorer, Héros, expéditions et observatoire) est la seule direction nouvelle admise ;
+  elle reste au stade de la conception jusqu'à J3.
 - Catalogue enrichi des territoires (270 rangs), nouveaux achats de la Noue, spécialités ciblées
   (C8, attendent J2).
 - Royaume P2 : #91, #92, #101, #103, #105, #123 ; identité musicale (#109).
