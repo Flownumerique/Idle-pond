@@ -1,5 +1,7 @@
 # Roadmap proposée après les études de Codex
 
+> **2026-12-16** : reprise et prolongée dans [`ROADMAP.md`](../ROADMAP.md) (jalons J1 à J5). Le lot C du §3 a été rendu et codé le 14 décembre.
+
 Date : 2026-12-14. Statut : **ordre validé par l'auteur le 2026-12-14** ; les arbitrages du §3 restent à rendre. Une fois validée, elle remplace
 l'ordre de [`ROADMAP.md`](../ROADMAP.md) (tenue au 2026-12-09) et [`ROADMAP-TICKETS.md`](../ROADMAP-TICKETS.md)
 se remet à jour. Les arbitrages listés au §3 restent à trancher. Voir la [consolidation des 25 sujets](2026-12-14-consolidation-des-decisions.md) : décisions antérieures, index, critères de passage et nuance concernant le pic/Souffle.
