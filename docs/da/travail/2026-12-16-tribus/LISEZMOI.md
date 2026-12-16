@@ -2,7 +2,7 @@
 
 Suivi [#131](https://github.com/Flownumerique/Idle-pond/issues/131) · [Codex](../../../CODEX.md) · [Comparatif du 10 décembre](../2026-12-10-tribus/LISEZMOI.md)
 
-La direction commune concerne les 21 tribus, y compris les six premières qui n'avaient pas changé le 10 décembre. Quatorze tribus ont été examinées, de la Noue à la Fosse. La Faille est en cours de revue. Les trois tribus de la Saumure restent à présenter. Les planches servent de références pour redessiner les sprites. La validation dans la mare et dans les portraits reste à faire.
+La direction commune concerne les 21 tribus, y compris les six premières qui n'avaient pas changé le 10 décembre. Les six territoires ont été examinés. Voir le [catalogue des 63 spécialisations, 21 harmonies et cinq sceaux](SPECIALISATIONS.md) pour les rôles proposés et le parcours de gestion. Les planches servent de références pour redessiner les sprites. La validation dans la mare et dans les portraits reste à faire.
 
 ## Règles communes
 
@@ -117,11 +117,15 @@ Les quatre stades communs décrivent le développement du peuple. La spécialisa
 
 **Cas de recette.** Au stade III, construire le foyer seul ouvre Charbon. Ajouter le relais conserve Charbon et ouvre Étincelle. Le poste de prospection ouvre enfin Tison. Vérifier que les trois aménagements restent visibles et que chaque branche peut encore progresser. Refaire le test dans un autre ordre.
 
-**Portée.** Les six variantes et le déblocage par construction sont retenus. Les aménagements des Dormeurs de boue, les effets précis, les coûts, les prérequis détaillés et les règles de cumul et de renaissance restent à arbitrer. Les spécialités ciblées restent gelées jusqu’aux relevés de la vraie partie J2 (#116). Aucun changement économique ici. Une variante visuelle antérieure comme Onde lunaire ne devient pas automatiquement une spécialisation.
+**Portée.** Les six variantes et le déblocage par construction sont retenus. Les effets précis, les coûts, les prérequis détaillés et les règles de cumul et de renaissance restent à arbitrer. Les spécialités ciblées restent gelées jusqu’aux relevés de la vraie partie J2 (#116). Aucun changement économique ici. Une variante visuelle antérieure comme Onde lunaire ne devient pas automatiquement une spécialisation.
 
 ### Autres propositions de la Faille
 
 Les Salamandres développent leurs branchies de braise. Les Dragonnets se distinguent par leur crête, leurs écailles en losanges et leur souffle de vapeur.
+
+## VI · La Saumure — Sel
+
+Nacre, vert-de-gris et noir. Les Myxines gardent un corps souple sans nageoires apparentes, les Chimères une silhouette translucide aux yeux d’argent et les cœlacanthes des nageoires lobées pour marcher sur le fond. Préserver la queue à trois lobes en production. La planche montre les spécialisations au même stade. Les quatre stades visuels de la Saumure restent à décliner. Retenir « Scelleuses » pour la branche appelée « Sceleurs » sur l’image.
 
 ## Références visuelles
 
@@ -136,6 +140,15 @@ Liens privés de l'auteur. Les PNG ne sont pas inclus dans le dépôt. Pour l’
 
 - [La Faille : bestiaire des sources ardentes.png](https://chatgpt.com/library?file_id=libfile_d6a841310904819189af5727ec40756b&account_id=personal) — étude initiale.
 - [La Faille : six créatures pixel art.png](https://chatgpt.com/library?file_id=libfile_856372f342e88191a05b8014522a4005&account_id=personal) — référence retenue pour les trois variantes de chacun des deux peuples.
+
+### Planches des branches parallèles
+
+- [La Noue, bestiaire aquatique pixel.png](https://chatgpt.com/library?file_id=libfile_13f2010b95a48191a4a992987452b496&account_id=personal)
+- [Le Gour : bestiaire pixel des rivières.png](https://chatgpt.com/library?file_id=libfile_8bce6c97a5b88191b80cca072003a4c9&account_id=personal)
+- [L’Aven — bestiaire pixel art indigo.png](https://chatgpt.com/library?file_id=libfile_5830f0718d608191b57417f818df29ca&account_id=personal)
+- [La Fosse, bestiaire pixel art des abysses.png](https://chatgpt.com/library?file_id=libfile_cffb2789c160819188fb67604d59de8a&account_id=personal)
+- [Bestiaire pixelisé des sources volcaniques.png](https://chatgpt.com/library?file_id=libfile_4fb3a347cac4819196bdbd170bd645ac&account_id=personal)
+- [Bestiaire marin de La Saumure.png](https://chatgpt.com/library?file_id=libfile_9d2fa6a4cec8819190bb9b796f02cf66&account_id=personal)
 
 ## Recette et décisions connexes
 
