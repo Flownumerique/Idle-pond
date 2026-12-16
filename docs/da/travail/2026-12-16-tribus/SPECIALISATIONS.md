@@ -342,11 +342,13 @@ De retour au repos, conserver l’apparence choisie. En mouvement réduit, disti
 
 **Recette.** Floraison, Orage de verre et Perle de feu ouvrent l’Équilibre. Luciole, Cascade de glace et Perle de feu aussi, même si les planches diffèrent. Floraison, Luciole et Perle de feu répètent la Sève et omettent le Gel. Ajouter Cascade de glace doit rendre l’ensemble éligible sans retirer Floraison. Vérifier les 15 trios valides parmi les 455 combinaisons de trois formes distinctes. Ne jamais dévoiler les magies inconnues.
 
-### Après l’Équilibre — trois destinées à approfondir
+### Après l’Équilibre — les trois destinées et L’Origine
 
-La cinquième planche est validée. La suite ci-dessous est une piste d’écriture au-delà de la fin actuelle du [Codex](../../../CODEX.md), qui reste inchangée. Le héros demi-dieu garde son corps et peut revenir. L’Équilibre reste une forme accessible sans imposer de conclusion au joueur.
+**Option D validée en conception le 16 décembre 2026.** La cinquième planche et les trois destinées sont retenues. Cette progression prolonge la fin actuelle du [Codex](../../../CODEX.md), qui reste inchangée. Le héros demi-dieu garde son corps et peut revenir. L’Équilibre reste une forme accessible sans imposer de conclusion au joueur.
 
-**Proposition.** Réunir les 21 peuples autour du héros avant le choix. La reconnaissance collective ouvre trois devenirs de même importance. Seule la troisième voie mène à la divinité pleine. Ni couronnement ni disparition automatiques. Utiliser un motif commun pour comparer les scènes : à la Noue, les Vairons laissent une place vide au centre de leur cercle.
+Le joueur accomplit les trois destinées dans l’ordre de son choix, au fil de grands cycles sur la même sauvegarde. Chaque voie propose une conclusion et permet de poursuivre la partie. Les accomplissements majeurs restent acquis d’un cycle à l’autre.
+
+**Mise en scène proposée.** Réunir les 21 peuples autour du héros avant le choix. La reconnaissance collective ouvre trois devenirs de même importance. Seule la troisième voie mène à la divinité pleine. Ni couronnement ni disparition automatiques. Utiliser un motif commun pour comparer les scènes : à la Noue, les Vairons laissent une place vide au centre de leur cercle.
 
 | Destinée | Réponse du héros | Signe dans la mare et continuité de jeu |
 | --- | --- | --- |
@@ -354,7 +356,9 @@ La cinquième planche est validée. La suite ci-dessous est une piste d’écrit
 | Gardien de la source | Il entretient le passage et choisit de revenir. | Un filet d’eau pure traverse le cercle avant son retour physique. Le joueur accompagne ses voyages entre la source et les territoires. |
 | Divinité des eaux | Il rejoint sa marraine et renonce au retour physique. | Le cercle reste vide. Une onde répond. Le joueur agit par l’eau, les reflets et les courants. La silhouette lumineuse est un écho. |
 
-À tester avant tout engagement : comment chaque voie conserve l’accès à la gestion, aux apparences acquises et aux pouvoirs, comment représenter une renaissance sans corps, et comment explorer les autres conclusions sans écraser sa partie. Aucun effet économique ou choix irréversible décidé.
+**L’Origine.** Une fois les trois destinées distinctes accomplies, le héros peut créer une nouvelle source et faire naître une nouvelle mare. Cette étape ouvre une progression à l’échelle de plusieurs mares interconnectées, avec des royaumes indépendants, des écosystèmes différents et des échanges entre royaumes.
+
+**Points de conception encore ouverts.** Définir les conditions d’accomplissement, la transition entre grands cycles après la perte du corps, le devenir des apparences et pouvoirs, les règles de conservation détaillées et l’économie des échanges. La validation de cette direction narrative ne modifie pas les règles actuelles de renaissance.
 
 ### Pilote des charges — proposition à arbitrer
 
