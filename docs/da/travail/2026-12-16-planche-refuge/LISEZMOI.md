@@ -91,3 +91,31 @@ sur appareil restent à faire avant la validation définitive.
    - À la première découverte du refuge : un léger mouvement de caméra vers lui.
    - L'indice disparaît après la première visite volontaire.
    - Aucun bouton ni flèche permanente.
+
+## Les ajustements réalisés — 16 décembre 2026
+
+La planche est régénérée sur `main` après fusion des quatre lots. On peut la comparer à la version
+précédente dans l'historique git. Elle a maintenant un rang 6, consacré à l'indice.
+
+| Point | PR | Réalisé |
+|---|---|---|
+| 1. Arche affaissée | #210 | Un pied de voûte reste debout. On voit une cassure franche avec des échardes, une racine pendante et des débris au fond. L'éboulis ne comble plus que la moitié de la bouche. |
+| 2. Égarés | #209 | Ils sont environ 17 % plus grands (le Lobé passe de 18×9 à 21×11) et leurs contours sont éclaircis. Une fois le refuge restauré, une série de sprites un peu colorée prend le relais : vert d'eau pour le Lobé, or Sève pour la Feuille, terre cuite pour le Bossu. Leurs mouvements y sont aussi plus lents et plus amples. |
+| 3. Arche tenue | #210 | Racines tressées avec des nœuds, trois pousses, quatre reflets de Sève d'un pixel, lumière intérieure en dégradé tramé. Tout est statique. |
+| 4. Éclosion | #208 | Le trajet dure 2,5 s à la première éclosion au refuge, puis 1,5 s. La première éclosion est déduite de l'état : elle a lieu à la renaissance qui suit l'aménagement. En mouvement réduit, l'alevin est placé immédiatement. |
+| 5. Indice | #211 | Tant que l'arche est hors champ, une lueur dorée tramée et des grains de Sève apparaissent au bord droit. À la découverte, la caméra fait un aller-retour doux vers l'arche, une seule fois. L'indice disparaît à la première visite volontaire, consignée dans `ScenesJouees`, donc sans nouveau champ de sauvegarde. En mouvement réduit : pas de mouvement de caméra, et une lueur fixe. |
+
+Les suites complètes passent sur `main` (`55e24fc`) : EditMode, 1204 réussis et 0 échec ; PlayMode,
+118 réussis et 0 échec.
+
+### Points à regarder
+
+- **Le Bossu agrandi chevauche le haut de l'arche tenue** (vues 2-3 et 3-3). Il faudra peut-être
+  l'abaisser de 2 ou 3 px, ou le placer plus près du fond de la cavité.
+- **La lumière intérieure de l'arche tenue est très discrète** à l'échelle du téléphone. On peut
+  l'accentuer si tu veux qu'elle se voie au premier regard.
+- **L'arche affaissée reste sombre**, parce que la racine et la terre ont des teintes proches. La
+  structure se lit de près, moins bien à l'échelle réelle. Pour la renforcer, il faudrait des clairs
+  plus marqués.
+- **L'indice ne dépend pas du réglage « Indications »** : il reste toujours visible tant que la
+  visite n'a pas eu lieu.

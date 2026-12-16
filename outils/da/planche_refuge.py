@@ -57,7 +57,7 @@ rangs = []
 
 avant = capture("refuge-tenu-portrait-lieu.png")
 apres = capture("refuge-tenu-portrait-a-droite.png")
-rangs.append(("1 · Le cadrage du lieu, en portrait (correction de cette PR)",
+rangs.append(("1 · Le cadrage du lieu, en portrait (correction de #206)",
               "à gauche : le cadrage d'arrivée, l'arche coupée au bord droit ; à droite : après un glissement vers la droite",
               [("arrivée", avant), ("glissé à droite", apres)]))
 
@@ -78,6 +78,12 @@ rangs.append(("4 · Les trois états en paysage (recadrés)",
 rangs.append(("5 · La première éclosion sous l'arche (#140, portrait)",
               "la caméra du lieu suit l'œuf sous l'arche, puis l'alevin jusqu'à sa place",
               [(titre, capture(f"refuge-eclosion-portrait-{nom}.png")) for nom, titre in ECLOSION]))
+
+indice = capture("refuge-indice-portrait-lieu.png")
+rangs.append(("6 · L'indice de glissement (vrai portrait 1080 × 2340, bas de l'écran)",
+              "tant que l'arche est hors champ : lueur dorée et grains de Sève au bord droit ; disparaît après la première visite volontaire",
+              [("cadrage d'arrivée", indice.crop((0, 1300, 1080, 2100))),
+               ("bord droit, ×2", recadrer(indice, (780, 1550, 1080, 1900), 2))]))
 
 for i, (titre, _, vues) in enumerate(rangs, 1):
     for j, (_, image) in enumerate(vues, 1):
