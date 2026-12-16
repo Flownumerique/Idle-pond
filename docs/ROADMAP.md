@@ -134,7 +134,7 @@ Répartition des écrans :
 
 | Étape | Quand | Contenu |
 |---|---|---|
-| 4a. Inventaire | maintenant | géométrie, caméra, creusement, état et décor réutilisables (#29, #30, #162) ; termes, formules et achats existants (phase A, #162 à #165) pour la phase B. |
+| 4a. Inventaire | **fait le 16 décembre** | [`etudes/2026-12-16-monde-continu-4a-inventaire.md`](etudes/2026-12-16-monde-continu-4a-inventaire.md) : ce qui se réutilise, s'adapte ou manque ; quatre questions pour 4c et 4d. |
 | 4b. Planche | maintenant (prototype) | petite mare initiale, cavité soupçonnée, découverte, ouverture, développement, accès inférieur, vue d'ensemble ; joindre les trois PNG de la revue visuelle, toujours absents du dépôt. **Validation de l'auteur.** |
 | 4c. Fiches | maintenant (documents) | fiche de chaque cavité et passage de la Noue (type d'ouverture, paliers, déclencheur, coût, dépendances sans cycle ni impasse, reset ou conservation), dans le catalogue commun (#114) et la fiche de territoire (#116). |
 | 4d. Arbitrages chiffrés | avec 4c | voir §5 : prix, reliques, matrice de conservation, prédicat d'Explorer. Note chiffrée et simulation avant toute modification du noyau. |
