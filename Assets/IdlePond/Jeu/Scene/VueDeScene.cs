@@ -47,8 +47,9 @@ namespace IdlePond.Jeu.Scene
 
         public VueDeScene(IReadOnlyList<VueDePalier> paliers, VueDuHeros heros, bool eauTroublee, bool sature,
             IReadOnlyList<VueDeRoche> roches = null, VueDeLaNoue noue = null, bool refugeRealise = false,
-            PresenceDesEgares egares = PresenceDesEgares.Aucun)
+            PresenceDesEgares egares = PresenceDesEgares.Aucun, EtatDeCavite passageDesLoches = EtatDeCavite.Inconnue)
         {
+            PassageDesLoches = passageDesLoches;
             Paliers = paliers;
             Roches = roches ?? Array.Empty<VueDeRoche>();
             Noue = noue ?? VueDeLaNoue.NATURELLE;
@@ -70,6 +71,13 @@ namespace IdlePond.Jeu.Scene
         public bool RefugeRealise { get; }
         /// Les égarés qui habitent la cavité (#133), déduits de l'état du refuge.
         public PresenceDesEgares Egares { get; }
+        /// N-4, le passage des loches, dans la paroi droite du creux 3 de la Noue (#190, tranche
+        /// 4b) : inconnue par défaut, rien n'est dessiné.
+        public EtatDeCavite PassageDesLoches { get; }
+
+        /// La même vue, avec un autre état pour N-4 : pour les captures de contrôle.
+        public VueDeScene AvecLePassageDesLoches(EtatDeCavite etat) =>
+            new VueDeScene(Paliers, Heros, EauTroublee, Sature, Roches, Noue, RefugeRealise, Egares, etat);
         public VueDuHeros Heros { get; }
         public bool EauTroublee { get; }
         public bool Sature { get; }
@@ -133,7 +141,8 @@ namespace IdlePond.Jeu.Scene
                     .Select(i => new VueDeRoche(i, Assises.DuPalier(i).Id)).ToArray(),
                 NoueElargie.Lire(etat.Cycle.Bonus),
                 RefugeRealiseDans(etat),
-                HabitantsDuRefuge.Presence(etat));
+                HabitantsDuRefuge.Presence(etat),
+                Cavites.Lire(etat, RegistreDesCavites.PASSAGE_DES_LOCHES));
         }
 
         /// <summary>
@@ -173,7 +182,8 @@ namespace IdlePond.Jeu.Scene
                   .Append("|n").Append(Noue.Vase).Append(':').Append(Noue.Herbier)
                   .Append(':').Append(Noue.Racines).Append(':').Append(Noue.EauCalme)
                   .Append(RefugeRealise ? "|r" : "")
-                  .Append(Egares != PresenceDesEgares.Aucun ? "|e" + (int)Egares : "");
+                  .Append(Egares != PresenceDesEgares.Aucun ? "|e" + (int)Egares : "")
+                  .Append(PassageDesLoches != EtatDeCavite.Inconnue ? "|p" + (int)PassageDesLoches : "");
                 return clef = sb.ToString();
             }
         }

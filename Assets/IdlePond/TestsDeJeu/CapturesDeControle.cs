@@ -1,3 +1,4 @@
+using IdlePond.Noyau;
 using System;
 using System.Collections;
 using System.IO;
@@ -182,6 +183,24 @@ namespace IdlePond.TestsDeJeu
                     scene.Choisir(ModeDeCadrage.Lieu);
                     scene.Recentrer();
                 }
+            }
+            // N-4, le passage des loches (#190) : des états réels, lus par la vue dans le noyau.
+            foreach (var cadre in CADRES)
+            {
+                scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
+                foreach (var nom in new[] { "decouverte", "ouverte" })
+                {
+                    var etat = ScenePixelTests.EtatDeLaNoue(16, false);
+                    etat = etat with { Permanent = etat.Permanent with { TribusAccueillies = new[] { "loche" } } };
+                    if (nom == "ouverte")
+                        etat = etat with { Cycle = etat.Cycle with { CavitesOuvertes = new[] { IdlePond.Noyau.Donnees.RegistreDesCavites.PASSAGE_DES_LOCHES } } };
+                    partie.Remplacer(etat);
+                    scene.Choisir(ModeDeCadrage.Ensemble);
+                    yield return new WaitForSeconds(1.2f);
+                    Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-n4-{nom}-{cadre.Nom}-ensemble.png"));
+                }
+                scene.Choisir(ModeDeCadrage.Lieu);
+                scene.Recentrer();
             }
             // La troisième couche : la même Noue naturelle (la vie vient de recommencer), le refuge réalisé.
             foreach (var cadre in CADRES)
