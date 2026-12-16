@@ -6,6 +6,33 @@ Conception du 16 décembre 2026 · [Direction artistique et stades](LISEZMOI.md)
 
 **À mesurer après J2.** Les fonctions des tableaux sont des pistes de conception. Aucun prix, seuil, cumul ou rendement n’est fixé. Aucun changement des quatre achats de base de la Noue. Pour les noms répétés, identifier une branche par son peuple et sa spécialisation. Les Passeuses des épinoches et celles des Chimères sont distinctes.
 
+## Progression des spécialisations — option D retenue
+
+Chaque branche ouverte possède ses propres niveaux. Les améliorations régulières font progresser son effet. Des paliers majeurs rendent cette progression visible par une transformation du groupe, un changement de son aménagement ou une capacité supplémentaire. Une branche peut avancer pendant que les deux autres attendent leur construction.
+
+Le stade décrit le peuple entier. Le niveau et le prochain palier décrivent une branche. L’harmonie réunit les trois branches du peuple. Franchir un palier individuel ne suffit donc pas à faire passer le peuple au stade Civilisé ni à déclencher son harmonie.
+
+### Exemple à éprouver — Cultivateurs du Chœur des vairons
+
+Les seuils 5, 10, 25, 50 et 100 illustrent une cadence possible. Ils ne fixent ni le plafond ni une grille commune aux 63 branches. Les transformations suivantes sont des propositions pour la maquette.
+
+| Niveau indicatif | Ce que le joueur découvre |
+| --- | --- |
+| 5 | Les premières feuilles des Jardins flottants se déploient. |
+| 10 | Des nervures dorées apparaissent sur la queue des Cultivateurs. |
+| 25 | Une couronne de fleurs entoure le jardin. |
+| 50 | Les Cultivateurs récoltent le pollen en formation autour des fleurs. |
+| 100 | Le jardin fleurit entièrement et le banc fait éclore une vague de lumière. |
+
+Conserver des signes fixes en mouvement réduit. La floraison ne fait intervenir que les Cultivateurs. Le Grand Chœur reste reconnaissable à la réunion des trois groupes.
+
+### Proposition d’interface et points de recette
+
+- Sur la fiche du peuple, résumer chaque branche par son niveau, son rôle et sa prochaine action. Dans le détail, annoncer le prochain changement concret, par exemple « Encore 2 niveaux avant les nervures dorées » au niveau 8.
+- Pour un achat groupé, afficher le niveau de départ, le niveau atteint, le coût total et les paliers traversés avant confirmation. En passant de 8 à 28, appliquer une seule fois les transformations 10 et 25 et présenter un seul récapitulatif. Une annulation laisse niveaux, monnaie et décor inchangés.
+- Tester la sauvegarde et le rechargement au niveau 28. Les nervures et les fleurs restent visibles sans rejouer les récompenses. Les autres branches restent inchangées.
+- À arbitrer après les relevés de J2 : cadence, coûts, plafonds, effets et interaction avec les capacités du stade Civilisé. La matrice 4d déterminera ce qui subsiste à la renaissance.
+
 ## Parcours de gestion proposé pour la recette
 
 Suivre la [fiche 4c](../../../etudes/2026-12-16-monde-continu-4c-fiches-noue.md). Dans **Mare › Tribus**, ouvrir un peuple. Afficher ses trois branches sur sa fiche, sans liste globale des 63 ni onglet principal supplémentaire.
