@@ -1,6 +1,6 @@
 # IdlePond — annexe : l'état des tickets
 
-**Tenue au** : 2026-12-14 ; 78 tickets ouverts, états et priorités relus sur GitHub. Les anciennes notes de travail restent historiques ; un état GitHub n'est pas une preuve de recette. Voir [consolidation des études](etudes/2026-12-14-consolidation-des-decisions.md). Ordre de travail : [`etudes/2026-12-14-roadmap-proposee.md`](etudes/2026-12-14-roadmap-proposee.md). Annexe opérationnelle de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre
+**Tenue au** : 2026-12-14 ; 78 tickets ouverts, états et priorités relus sur GitHub. Les anciennes notes de travail restent historiques ; un état GitHub n'est pas une preuve de recette. Voir [consolidation des études](etudes/2026-12-14-consolidation-des-decisions.md). Ordre de travail : [`ROADMAP.md`](ROADMAP.md) (jalons J1 à J5, réécrite le 2026-12-16). Annexe opérationnelle de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre
 et les principes. Ce tableau reprend les étiquettes GitHub `état : …` et `priorité : …` posées le
 2026-12-09 et le commentaire « État au 2026-12-09 » de chaque ticket (travail restant, PR, tests).
 Quand une étiquette change sur GitHub, ce tableau suit ; en cas d'écart, **GitHub fait foi**.
@@ -107,6 +107,12 @@ Mis à jour le 2026-12-10 : lot « Empile tout, on vérifiera plus tard » (#52,
 | #141 | Art : l'animation discrète du retour d'expédition | P1 | en attente de recette | 2026-12-14 : prototype validé (breloque et éclat, tribu retirée de la mare) et intégré (PR #181). Créé le 2026-12-09 à partir des décisions de l'auteur. |
 | #89 | Différencier l'identité visuelle, sonore et exploratoire des territoires | P2 | à concevoir | Le Gour après la Noue (Q34). |
 | #109 | Concevoir une identité musicale évolutive et les signatures sensorielles des six magies | P2 | à concevoir | — |
+
+## Monde continu
+
+| # | Ticket | Priorité | État | Reste |
+|---|---|---|---|---|
+| #190 | Monde continu — prototyper la coupe territoriale et les cavités à débloquer | (aucune étiquette) | (aucune étiquette) | Ouvert le 2026-12-14, direction validée les 14 et 15 décembre, spec dans la PR #189 (ouverte). Roadmap J4 : inventaire, planche, fiche de cavité maintenant ; intégration après le refuge (J3). Étiquettes proposées : à concevoir, P1. |
 
 ## Phase 6 — Le royaume (études)
 
