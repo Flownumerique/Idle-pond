@@ -55,3 +55,6 @@ __pycache__/
 # Ticket #48 : l identite du build, generee par le constructeur, jamais versionnee
 /Assets/IdlePond/Jeu/Resources/identite-du-build.json
 /Assets/IdlePond/Jeu/Resources/identite-du-build.json.meta
+
+# Scènes temporaires laissées par les suites de tests Unity
+/Assets/InitTestScene*
