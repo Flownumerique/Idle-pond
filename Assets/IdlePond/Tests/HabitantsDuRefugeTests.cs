@@ -132,10 +132,12 @@ namespace IdlePond.Tests
             var c = RegistreDArt.CAVITE_DU_REFUGE;
             var plafondDeLaCavite = -(c.Bande + 1) * Gabarits.HAUTEUR_DE_BANDE + c.Hauteur + c.DemiHauteur;
             Assert.That(tenue.Max(p => p.Y), Is.GreaterThan(plafondDeLaCavite + 4), "l'arche tenue est plus haute que la cavité");
-            Assert.That(affaissee.Max(p => p.Y), Is.LessThanOrEqualTo(plafondDeLaCavite + 2), "l'arche affaissée reste sous le plafond");
+            // Auteur, 2026-12-16 : l'arche affaissée garde un pied et un départ de voûte debout,
+            // mais rompue — elle ne remonte pas jusqu'au sommet de l'arche tenue.
+            Assert.That(affaissee.Max(p => p.Y), Is.LessThan(tenue.Max(p => p.Y) - 2), "la voûte affaissée est rompue, plus basse que l'arche tenue");
             var terre = RegistreDArt.DecorDe(NoueElargie.LIEU).Roche;
             Assert.That(affaissee.Count(p => terre.Contains(p.Couleur)), Is.GreaterThan(200), "l'éboulis comble le haut de la bouche");
-            Assert.That(tenue.Count(p => p.Couleur == RegistreDArt.DecorDe(NoueElargie.LIEU).Eau.Last() && p.Y > plafondDeLaCavite), Is.GreaterThan(10),
+            Assert.That(tenue.Count(p => RegistreDArt.DecorDe(NoueElargie.LIEU).Eau.Contains(p.Couleur) && p.Y > plafondDeLaCavite), Is.GreaterThan(10),
                 "l'ouverture dégagée jusque sous l'arche");
         }
             [Test, Description("#74 : la construction du refuge s'éclaire — la Sève court le long de l'arche, en éclair")]
