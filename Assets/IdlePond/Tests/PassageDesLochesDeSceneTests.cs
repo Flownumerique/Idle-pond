@@ -1,6 +1,8 @@
+using IdlePond.Noyau;
 using System.Collections.Generic;
 using System.Linq;
 using IdlePond.Jeu.Scene;
+using IdlePond.Noyau.Donnees;
 using NUnit.Framework;
 
 namespace IdlePond.Tests
@@ -100,6 +102,18 @@ namespace IdlePond.Tests
             Assert.That(vue.AvecLePassageDesLoches(EtatDeCavite.Ouverte).PassageDesLoches, Is.EqualTo(EtatDeCavite.Ouverte));
             Assert.That(vue.AvecLePassageDesLoches(EtatDeCavite.Ouverte).Clef, Is.Not.EqualTo(vue.Clef));
             Assert.That(vue.AvecLePassageDesLoches(EtatDeCavite.Inconnue).Clef, Is.EqualTo(vue.Clef));
+        }
+
+        [Test, Description("la vue lit l'état de N-4 dans le noyau : inconnue, découverte, ouverte")]
+        public void La_vue_projette_l_etat_du_noyau()
+        {
+            var e = Reducteur.EtatInitial(1);
+            Assert.That(VueDeScene.Depuis(e).PassageDesLoches, Is.EqualTo(EtatDeCavite.Inconnue));
+            var connue = e with { Permanent = e.Permanent with { TribusAccueillies = new[] { "loche" } },
+                Cycle = e.Cycle with { PaliersOuverts = 6 } };
+            Assert.That(VueDeScene.Depuis(connue).PassageDesLoches, Is.EqualTo(EtatDeCavite.Decouverte));
+            var ouverte = connue with { Cycle = connue.Cycle with { CavitesOuvertes = new[] { RegistreDesCavites.PASSAGE_DES_LOCHES } } };
+            Assert.That(VueDeScene.Depuis(ouverte).PassageDesLoches, Is.EqualTo(EtatDeCavite.Ouverte));
         }
     }
 }

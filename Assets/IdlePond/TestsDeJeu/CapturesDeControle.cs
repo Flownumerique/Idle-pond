@@ -1,3 +1,4 @@
+using IdlePond.Noyau;
 using System;
 using System.Collections;
 using System.IO;
@@ -183,19 +184,21 @@ namespace IdlePond.TestsDeJeu
                     scene.Recentrer();
                 }
             }
-            // N-4, le passage des loches (#190) : état forcé dans la vue, le noyau ne le projette pas encore.
+            // N-4, le passage des loches (#190) : des états réels, lus par la vue dans le noyau.
             foreach (var cadre in CADRES)
             {
                 scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
-                partie.Remplacer(ScenePixelTests.EtatDeLaNoue(16, false));
-                foreach (var (etatN4, nom) in new[] { (EtatDeCavite.Decouverte, "decouverte"), (EtatDeCavite.Ouverte, "ouverte") })
+                foreach (var nom in new[] { "decouverte", "ouverte" })
                 {
-                    scene.ImposerLePassageDesLoches(etatN4);
+                    var etat = ScenePixelTests.EtatDeLaNoue(16, false);
+                    etat = etat with { Permanent = etat.Permanent with { TribusAccueillies = new[] { "loche" } } };
+                    if (nom == "ouverte")
+                        etat = etat with { Cycle = etat.Cycle with { CavitesOuvertes = new[] { IdlePond.Noyau.Donnees.RegistreDesCavites.PASSAGE_DES_LOCHES } } };
+                    partie.Remplacer(etat);
                     scene.Choisir(ModeDeCadrage.Ensemble);
                     yield return new WaitForSeconds(1.2f);
                     Ecrire(scene.Rendu, Path.Combine(dossier, $"noue-n4-{nom}-{cadre.Nom}-ensemble.png"));
                 }
-                scene.ImposerLePassageDesLoches(null);
                 scene.Choisir(ModeDeCadrage.Lieu);
                 scene.Recentrer();
             }

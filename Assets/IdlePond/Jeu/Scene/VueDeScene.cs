@@ -142,8 +142,7 @@ namespace IdlePond.Jeu.Scene
                 NoueElargie.Lire(etat.Cycle.Bonus),
                 RefugeRealiseDans(etat),
                 HabitantsDuRefuge.Presence(etat),
-                // À brancher : état de N-4 (noyau, PR du passage des loches)
-                EtatDeCavite.Inconnue);
+                Cavites.Lire(etat, RegistreDesCavites.PASSAGE_DES_LOCHES));
         }
 
         /// <summary>

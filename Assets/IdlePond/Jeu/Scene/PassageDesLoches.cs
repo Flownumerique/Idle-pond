@@ -1,14 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 
 namespace IdlePond.Jeu.Scene
 {
-    /// L'état d'une cavité du monde continu (arbitrage de l'auteur du 2026-12-16, §3 et §10 de
-    /// `docs/UI-UX-V2-MONDE-CONTINU.md`) : rien ne la signale, elle est bouchée par l'obstacle
-    /// naturel du lieu, ou son passage est ouvert sur l'espace de nage. Jamais de cadenas.
-    public enum EtatDeCavite { Inconnue, Decouverte, Ouverte }
-
     /// <summary>
     /// IdlePond — N-4, le passage des loches (#190, tranche 4b) : une poche dans la paroi droite
     /// du creux d'index 3 de la Noue, bouchée de vase. Découverte : des lits de vase, une fente,
@@ -28,8 +25,8 @@ namespace IdlePond.Jeu.Scene
     /// </summary>
     public static class PassageDesLoches
     {
-        /// Le creux de la paroi droite où s'ouvre la poche.
-        public const int CREUX = 3;
+        /// Le creux de la paroi droite où s'ouvre la poche : celui de la cavité du registre du noyau.
+        public static int CREUX => RegistreDesCavites.ParId(RegistreDesCavites.PASSAGE_DES_LOCHES).Creux;
         /// Le centre de la poche, au-dessus du bas du creux, et son éloignement du bord droit de
         /// l'eau (mesurés sur la planche validée).
         public const int HAUTEUR_DU_CENTRE = 41;
