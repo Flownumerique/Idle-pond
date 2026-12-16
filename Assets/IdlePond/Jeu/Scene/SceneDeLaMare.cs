@@ -12,7 +12,7 @@ namespace IdlePond.Jeu.Scene
     /// affiche la texture du rendu pixel en fond de l'élément #scene de l'interface.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class SceneDeLaMare : MonoBehaviour
+    public sealed partial class SceneDeLaMare : MonoBehaviour
     {
         [SerializeField] CatalogueDArt catalogue;
         /// Les sons (spec du 2026-11-29) ; absent, la mare est muette.
@@ -168,6 +168,7 @@ namespace IdlePond.Jeu.Scene
             Tribus?.Animer(horloge, Reactions.EnCours, Nageurs);
             FauneDAmbiance?.Animer(horloge, premiereVisible, derniereVisible, Reactions.EnCours);
             Guider(horloge);
+            AnimerLIndice(horloge);
             Suivre(horloge);
             RetoursVisuels?.Animer(horloge);
             decor?.Animer(horloge);
@@ -476,7 +477,7 @@ namespace IdlePond.Jeu.Scene
             {
                 DecalageDuLieu = Cadrage.DecalageBorne(CentreDuLieu, Rendu.Dimensions.Largeur, bordsDuLieu, DecalageDuLieu, Rendu.Dimensions.Rapproche);
                 bords = bordsDuLieu;
-                decalage = DecalageDuLieu;
+                decalage = Cadrage.DecalageBorne(CentreDuLieu, Rendu.Dimensions.Largeur, bordsDuLieu, DecalageDuLieu + decalageAuto, Rendu.Dimensions.Rapproche);
             }
             else if (Mode == ModeDeCadrage.Ensemble && extension > 0)
             {

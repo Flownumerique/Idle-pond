@@ -248,11 +248,14 @@ namespace IdlePond.TestsDeJeu
         static IEnumerator CapturerLeRefuge(Partie partie, SceneDeLaMare scene, string dossier)
         {
             var refuge = IdlePond.Noyau.Donnees.Amenagements.REFUGE;
-            EtatJeu AvecLeRefuge(EtatJeu e, int decouvert, int? realise, int renaissances) => e with
+            // `montre` : le mouvement de caméra de la découverte est déjà joué (sinon il fausserait les
+            // cadrages de la planche) ; le laisser à faux pour voir l'indice naître.
+            EtatJeu AvecLeRefuge(EtatJeu e, int decouvert, int? realise, int renaissances, bool montre = true) => e with
             {
                 Permanent = e.Permanent with
                 {
                     NombreDeRenaissances = renaissances,
+                    ScenesJouees = montre ? new[] { IdlePond.Noyau.Donnees.MisesEnScene.DECOUVERTE_DU_REFUGE_MONTREE } : e.Permanent.ScenesJouees,
                     Amenagements = new System.Collections.Generic.Dictionary<string, IdlePond.Noyau.EntreeDAmenagement>
                     {
                         [refuge] = new IdlePond.Noyau.EntreeDAmenagement(decouvert, realise),
@@ -289,6 +292,21 @@ namespace IdlePond.TestsDeJeu
                     Ecrire(scene.Rendu, Path.Combine(dossier, $"refuge-{nom}-{cadre.Nom}-a-droite-plus-tard.png"));
                 }
                 scene.Recentrer();
+            }
+
+            // L'indice du glissement (arbitrage du 16 décembre, point 5) : la première découverte, en
+            // portrait. La caméra va montrer l'arche d'elle-même, puis revient ; la lueur et la
+            // Sève restent au bord droit tant que le joueur n'y est pas allé.
+            {
+                // Un vrai portrait de téléphone : c'est là que l'arche est hors champ à l'arrivée.
+                scene.ImposerLaTaille(1080, 2340);
+                partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(16, false), 0, null, 1, montre: false));
+                scene.Choisir(ModeDeCadrage.Lieu);
+                scene.Recentrer();
+                yield return new WaitForSeconds((float)(IndiceDuRefuge.ALLER_S + 0.1));
+                Ecrire(scene.Rendu, Path.Combine(dossier, "refuge-indice-portrait-decouverte.png"));
+                yield return new WaitForSeconds((float)(IndiceDuRefuge.TENIR_S + IndiceDuRefuge.RETOUR_S + 1.2));
+                Ecrire(scene.Rendu, Path.Combine(dossier, "refuge-indice-portrait-lieu.png"));
             }
 
             // #140 : la première éclosion sous l'arche tenue — une renaissance de plus, l'œuf
