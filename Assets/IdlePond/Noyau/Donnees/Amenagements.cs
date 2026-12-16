@@ -47,7 +47,21 @@ namespace IdlePond.Noyau.Donnees
         /// #77 : le premier retour volontaire à la berge après un réveil au refuge.
         public const string PREMIER_RETOUR_A_LA_NOUE = "premier-retour-a-la-noue";
 
-        public static readonly IReadOnlyList<string> Toutes = new[] { PREMIER_RETOUR_A_LA_NOUE };
+        /// L'indice du glissement vers l'arche (2026-12-16, arbitrage de l'auteur, point 5) : le
+        /// léger mouvement de caméra de la première découverte du refuge, joué une fois.
+        public const string DECOUVERTE_DU_REFUGE_MONTREE = "decouverte-du-refuge-montree";
+
+        /// … et la première visite voulue : le joueur a lui-même glissé jusqu'à l'arche, l'indice
+        /// (lueur et Sève au bord droit) s'éteint pour de bon.
+        public const string PREMIERE_VISITE_DU_REFUGE = "premiere-visite-du-refuge";
+
+        public static readonly IReadOnlyList<string> Toutes = new[]
+        {
+            PREMIER_RETOUR_A_LA_NOUE, DECOUVERTE_DU_REFUGE_MONTREE, PREMIERE_VISITE_DU_REFUGE,
+        };
+
+        /// Celles qui se disent par une annonce ; les autres sont silencieuses (un geste de la caméra).
+        public static bool EstAnnoncee(string id) => id == PREMIER_RETOUR_A_LA_NOUE;
 
         public static bool Existe(string id) => id != null && Toutes.Contains(id);
     }

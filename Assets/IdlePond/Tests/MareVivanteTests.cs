@@ -143,7 +143,7 @@ namespace IdlePond.Tests
             foreach (GenreDeGerbe genre in System.Enum.GetValues(typeof(GenreDeGerbe)))
             {
                 // L'écho en mouvement réduit ne s'écarte pas, par définition : son test est à part.
-                if (genre == GenreDeGerbe.EchoFixe || genre == GenreDeGerbe.RetourFixe || genre == GenreDeGerbe.ReliqueFixe) continue;
+                if (genre == GenreDeGerbe.EchoFixe || genre == GenreDeGerbe.RetourFixe || genre == GenreDeGerbe.ReliqueFixe || genre == GenreDeGerbe.IndiceFixe) continue;
                 var gerbe = new Gerbe(genre, new Pixel(180, -100), 10.0);
                 Assert.That(Gerbes.Points(gerbe, 9.9), Is.Empty, "pas avant");
                 Assert.That(Gerbes.Points(gerbe, 10.0 + Gerbes.DureeDe(genre)), Is.Empty, "pas après");
@@ -156,6 +156,24 @@ namespace IdlePond.Tests
                 Assert.That(Gerbes.Points(gerbe, 10.0 + Gerbes.DureeDe(genre) * 0.9).Count, Is.LessThan(debut.Count), "elle s'éteint en clignotant");
                 Assert.That(Gerbes.Points(gerbe, 10.3), Is.EqualTo(Gerbes.Points(gerbe, 10.3)), "déterministe");
             }
+        }
+
+        [Test, Description("l'indice du refuge : une lueur tramée fixe au bord ; des grains de Sève qui dérivent seulement hors mouvement réduit")]
+        public void L_indice_du_refuge_est_une_lueur_et_de_la_seve()
+        {
+            var bord = new Pixel(300, -330);
+            var fixe = new Gerbe(GenreDeGerbe.IndiceFixe, bord, 10.0);
+            var mobile = new Gerbe(GenreDeGerbe.IndiceDuRefuge, bord, 10.0);
+            Assert.That(Gerbes.Points(fixe, 10.1), Is.EqualTo(Gerbes.Points(fixe, 11.0)), "la lueur fixe ne bouge pas");
+            var lueur = Gerbes.Points(mobile, 10.1).Take(Gerbes.LUEUR_DE_L_INDICE).ToList();
+            Assert.That(lueur, Is.EqualTo(Gerbes.Points(fixe, 10.1)), "mêmes points de trame, mouvement ou non");
+            Assert.That(lueur.All(p => p.X <= bord.X && p.X >= bord.X - 4), Is.True, "collée au bord droit, sur le champ");
+            Assert.That(lueur.Select(p => (p.X, p.Y)).Distinct().Count(), Is.EqualTo(lueur.Count), "chaque point à sa place : une trame, pas un halo");
+            var graines = Gerbes.Points(mobile, 11.5).Skip(Gerbes.LUEUR_DE_L_INDICE).ToList();
+            Assert.That(graines, Is.Not.Empty);
+            Assert.That(graines.Any(p => p.X < bord.X - 8), Is.True, "les grains dérivent vers l'intérieur du champ");
+            Assert.That(Gerbes.Brille(GenreDeGerbe.IndiceDuRefuge, 1), Is.True, "de la lumière, même dans une bande sombre");
+            Assert.That(Gerbes.CouleursDe(GenreDeGerbe.IndiceFixe), Does.Contain(0xFFE070), "le doré du seuil et de la Sève");
         }
 
         [Test, Description("#99 : ce qui se fait seul a son signe — l'écho sur le banc, la poussière sur la roche rouverte")]

@@ -301,7 +301,7 @@ namespace IdlePond.Jeu
             // Une mise en scène unique (D7) se dit quand elle commence.
             if (!ReferenceEquals(avant.Permanent.ScenesJouees, apres.Permanent.ScenesJouees))
                 foreach (var scene in apres.Permanent.ScenesJouees)
-                    if (!avant.Permanent.ScenesJouees.Contains(scene)) aAnnoncer.Add(ANNONCE_DE_SCENE + scene);
+                    if (MisesEnScene.EstAnnoncee(scene) && !avant.Permanent.ScenesJouees.Contains(scene)) aAnnoncer.Add(ANNONCE_DE_SCENE + scene);
         }
 
         /* ─── #99 : ce que « Le chemin connu » refait seul, dit une fois par vie ─── */

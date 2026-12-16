@@ -64,6 +64,9 @@ namespace IdlePond.Jeu.Scene
         /// Les gerbes en cours de ce genre, pour les tests.
         public int EnCoursDe(GenreDeGerbe genre) => enCours.Count(g => g.Genre == genre);
 
+        /// Retirer les gerbes en cours de ces genres (l'indice du refuge, quand le bord a bougé).
+        public void Retirer(params GenreDeGerbe[] genres) => enCours.RemoveAll(g => Array.IndexOf(genres, g.Genre) >= 0);
+
         public void Animer(double instant)
         {
             enCours.RemoveAll(g => Gerbes.EstFinie(g, instant));

@@ -50,6 +50,11 @@ namespace IdlePond.Jeu.Scene
         Relique,
         /// La relique en mouvement réduit : la breloque, immobile, sans éclat.
         ReliqueFixe,
+        /// L'indice du refuge hors champ (2026-12-16, arbitrage de l'auteur) : une lueur tramée au
+        /// bord droit du champ et quelques grains de Sève qui s'en détachent vers l'intérieur.
+        IndiceDuRefuge,
+        /// La même lueur en mouvement réduit : la trame seule, sans grains qui bougent.
+        IndiceFixe,
     }
 
     /// `Origine` : d'où elle jaillit, en pixels de la scène ; `Debut` : l'instant de la scène.
@@ -94,6 +99,9 @@ namespace IdlePond.Jeu.Scene
     /// </summary>
     public static class Gerbes
     {
+        /// Les points de trame de la lueur de l'indice du refuge (douze : six rangées, deux colonnes).
+        public const int LUEUR_DE_L_INDICE = 12;
+
         public static double DureeDe(GenreDeGerbe genre) => genre switch
         {
             GenreDeGerbe.RocheQuiCede => 0.9,
@@ -112,6 +120,8 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.RetourFixe => 0.8,
             GenreDeGerbe.Relique => 1.8,
             GenreDeGerbe.ReliqueFixe => 1.8,
+            GenreDeGerbe.IndiceDuRefuge => 2.4,
+            GenreDeGerbe.IndiceFixe => 3.0,
             _ => 1.6,
         };
 
@@ -133,6 +143,8 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.RetourFixe => 1,
             GenreDeGerbe.Relique => 12,
             GenreDeGerbe.ReliqueFixe => 8,
+            GenreDeGerbe.IndiceDuRefuge => LUEUR_DE_L_INDICE + 6,
+            GenreDeGerbe.IndiceFixe => LUEUR_DE_L_INDICE,
             _ => 18,
         };
 
@@ -154,6 +166,8 @@ namespace IdlePond.Jeu.Scene
             GenreDeGerbe.RetourDExpedition or GenreDeGerbe.RetourFixe => new[] { 0xFFECAA, 0xFFFBEA },
             // La breloque : le crème de l'éveil, l'or, l'or sombre de son anneau.
             GenreDeGerbe.Relique or GenreDeGerbe.ReliqueFixe => new[] { 0xFFFBEA, 0xFFE070, 0xC8963C },
+            // La Sève : l'or sombre de la lueur, l'or du seuil, le crème de l'éveil pour les grains.
+            GenreDeGerbe.IndiceDuRefuge or GenreDeGerbe.IndiceFixe => new[] { 0xC8963C, 0xFFE070, 0xFFFBEA },
             _ => new[] { 0x4A3424, 0x6A4C30 },
         };
 
@@ -169,7 +183,8 @@ namespace IdlePond.Jeu.Scene
             // Le regard aussi : un banc observé au fond, dans l'ombre, doit rester trouvable.
             GenreDeGerbe.Seuil or GenreDeGerbe.Ralliement or GenreDeGerbe.Apport or GenreDeGerbe.Pente or GenreDeGerbe.Refuge or GenreDeGerbe.Regard
                 or GenreDeGerbe.Echo or GenreDeGerbe.EchoFixe
-                or GenreDeGerbe.RetourDExpedition or GenreDeGerbe.RetourFixe or GenreDeGerbe.Relique or GenreDeGerbe.ReliqueFixe => true,
+                or GenreDeGerbe.RetourDExpedition or GenreDeGerbe.RetourFixe or GenreDeGerbe.Relique or GenreDeGerbe.ReliqueFixe
+                or GenreDeGerbe.IndiceDuRefuge or GenreDeGerbe.IndiceFixe => true,
             _ => false,
         };
 
@@ -311,6 +326,27 @@ namespace IdlePond.Jeu.Scene
                             dx = branche switch { 0 => -portee, 1 => portee, _ => 0 };
                             dy = montee + 1 + branche switch { 2 => portee, 3 => -portee, _ => 0 };
                             couleur = 0;
+                        }
+                        break;
+                    case GenreDeGerbe.IndiceDuRefuge:
+                    case GenreDeGerbe.IndiceFixe:
+                        if (i < LUEUR_DE_L_INDICE)
+                        {
+                            // La lueur : une trame en damier, deux colonnes de deux pixels collées au
+                            // bord droit (l'origine), plus claires contre le bord ; elle ne bouge pas.
+                            var colonne = i % 2;
+                            var rangee = i / 2;
+                            dx = -colonne * 2 - (rangee % 2) * 2;
+                            dy = (int)Math.Round((rangee - (LUEUR_DE_L_INDICE / 2 - 1) / 2.0) * 4);
+                            couleur = colonne == 0 && rangee % 2 == 0 ? 1 : 0;
+                        }
+                        else
+                        {
+                            // Les grains de Sève : ils se détachent du bord et dérivent vers l'intérieur
+                            // du champ, en montant à peine, chacun de son côté.
+                            dx = -(4 + (4 + u * 26) * a);
+                            dy = (v - 0.5) * 30 + Math.Sin(age * 3 + i) * 2 + 6 * a;
+                            couleur = 1 + i % 2;
                         }
                         break;
                     case GenreDeGerbe.Apport:
