@@ -110,8 +110,8 @@ tranche. Elle reprend la mission candidate « Traces dans la vase » de la fiche
 | Nature | petite cavité latérale, **vestige** d'un ancien passage que les loches connaissent |
 | Ancrage | paroi droite, creux 3, sous leurs terriers. La paroi gauche est prise par le bras (N-2), le creux 5 droit par le refuge (N-3). **Localisation à arbitrer** : elle devient canonique si l'auteur la valide. |
 | Fonction | exploration : la première expansion de la Noue, celle qui révèle Explorer |
-| Signal naturel | loches qui s'agitent près de la paroi, vase qui s'écoule par une fente ; **aucune arche, aucune racine taillée**, rien qui annonce le refuge |
-| États | inconnue → **découverte** (fente lisible, obstruée de vase) → **débloquée** (vase dégagée, poche nageable) → développée : hors tranche |
+| Signal naturel | loches qui s'agitent près de la paroi, vase qui s'écoule par une fente, particules de vase dans le puits ; **aucune arche, aucune racine taillée**, rien qui annonce le refuge |
+| États | inconnue → **découverte** (fente lisible, obstruée de vase) → **débloquée** (vase dégagée, poche nageable, reliée au puits par un goulet large : les loches y entrent et en sortent, le héros peut les rejoindre ; revue du 16 décembre) → développée : hors tranche |
 | Découverte | les loches **accueillies** au moins une fois (`TribusAccueillies` contient `loche`) **et** le creux 3 ouvert dans la vie. Aucun champ nouveau. |
 | Ouverture | **unique** (petite cavité, choix C de la conception) |
 | Coût (piste) | `1 × CoutBaseDuPalier(5)` = **1 990,7 mana**, ancré comme le refuge et sans levier : le prix d'une descente d'avance. En vie 1, c'est un vrai choix contre creuser. À partir de la vie 2, il ne pèse plus rien (Finding 17), comme les achats de la Noue. Variantes à simuler en 4d : 0,5× et 2×. |
@@ -179,7 +179,7 @@ tranche. La conservation acquise (conception §5) attend une cavité qui la just
 | # | Question | Proposition |
 |---|---|---|
 | Q1 | Avant qu'Explorer existe, où s'achète la **première** ouverture (N-4) ? Explorer ne peut pas porter l'achat qui le révèle. | Explorer paraît à la **découverte** (§4) : il existe donc déjà quand N-4 devient achetable. La question disparaît si ce prédicat est retenu. |
-| Q2 | Valider N-4 : un vestige des loches, paroi droite, creux 3 ? | Oui, ou la refuser : Explorer garde alors le seuil du Gour. |
+| Q2 | Valider N-4 : un vestige des loches, paroi droite, creux 3 ? | **Retenue le 16 décembre** pour la suite de la tranche (revue de la planche 4b : emplacement, vase, goulet). Voir la conception, §10. |
 | Q3 | L'ouverture de N-4 n'a **aucun effet de production** ? | Oui. Un effet ferait un cinquième achat de production pour la Noue, ce que la fiche du 12 décembre et le gel de C8 écartent. |
 | Q4 | Le prix de N-4 : 1× `CoutBaseDuPalier(5)` ? | Oui : mesuré en 4d (§7), 4 min de retard au Gour en vie 1, rien ensuite. |
 | Q5 | Le bras de gauche (N-2) reste un développement de Mare, hors Explorer ? | Oui (§2, N-2). |

@@ -135,7 +135,7 @@ Répartition des écrans :
 | Étape | Quand | Contenu |
 |---|---|---|
 | 4a. Inventaire | **fait le 16 décembre** | [`etudes/2026-12-16-monde-continu-4a-inventaire.md`](etudes/2026-12-16-monde-continu-4a-inventaire.md) : ce qui se réutilise, s'adapte ou manque ; quatre questions pour 4c et 4d. |
-| 4b. Planche | **prototype du 16 décembre**, à valider : [`da/travail/2026-12-16-planche-noue/`](da/travail/2026-12-16-planche-noue/LISEZMOI.md) | petite mare initiale, cavité soupçonnée, découverte, ouverture, développement, accès inférieur, vue d'ensemble ; joindre les trois PNG de la revue visuelle, toujours absents du dépôt. **Validation de l'auteur.** |
+| 4b. Planche | **validée avec retouches le 16 décembre** (GO ; conception §10) : [`da/travail/2026-12-16-planche-noue/`](da/travail/2026-12-16-planche-noue/LISEZMOI.md) | petite mare initiale, cavité soupçonnée, découverte, ouverture, développement, accès inférieur, vue d'ensemble ; joindre les trois PNG de la revue visuelle, toujours absents du dépôt. **Validation de l'auteur.** |
 | 4c. Fiches | **proposées le 16 décembre**, à valider : [`etudes/2026-12-16-monde-continu-4c-fiches-noue.md`](etudes/2026-12-16-monde-continu-4c-fiches-noue.md) (trois fiches existantes, une candidate, questions Q1 à Q6) | fiche de chaque cavité et passage de la Noue (type d'ouverture, paliers, déclencheur, coût, dépendances sans cycle ni impasse, reset ou conservation), dans le catalogue commun (#114) et la fiche de territoire (#116). |
 | 4d. Arbitrages chiffrés | avec 4c ; **prix de N-4 mesuré le 16 décembre** (fiches 4c, §7) | voir §5 : prix, reliques, matrice de conservation, prédicat d'Explorer. Note chiffrée et simulation avant toute modification du noyau. |
 | 4e. Maquettes | avec 4c ; **Explorer à sa première apparition, maquette du 16 décembre**, à valider : [`da/travail/2026-12-16-explorer/`](da/travail/2026-12-16-explorer/LISEZMOI.md) | Mare multi-territoires et Explorer en carte, sur composants et sprites réels (pas de refonte de #31, #32, #30). |
@@ -192,7 +192,7 @@ Regroupés, pour une seule séance. Le lot C (A à J) est **rendu** ; ne pas le 
 |---|---|---|---|
 | 1 | Inventaire exact des appareils de recette (Q6) | J1, tout de suite | #51, #53 |
 | 2 | Intégrer le monde continu après le refuge **vécu** (proposé) ou seulement recetté ? | J1 | #190, #73 |
-| 3 | Planche de la Noue en monde continu (états, vue d'ensemble) | J4 (4b) | #190 |
+| 3 | Planche de la Noue en monde continu (états, vue d'ensemble) — **rendu le 16 décembre** : GO avec retouches, obstacle par territoire, cavités nageables (conception §10) | J4 (4b) | #190 |
 | 4 | Prédicat de révélation d'Explorer, sa persistance entre vies, migration des parties passées par le Gour | J4 (4d) | #55, #190 |
 | 5 | Cavités de la Noue : prix, ouverture unique ou par étapes, reliques consommées | J4 (4d) | #190, #114 |
 | 6 | Matrice de conservation à la renaissance (découvertes, passages, aménagements ; rôle du Sel) | J4 (4d) | #190, #165 |
