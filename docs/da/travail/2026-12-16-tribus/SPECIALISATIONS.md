@@ -298,9 +298,13 @@ Les six affinités se combinent deux à deux en quinze formes mythiques hybrides
 
 **Deuxième chemin validé.** Luciole associe les feuilles et leurs nervures lumineuses. Marée ancestrale réunit les voiles du Courant et les cristaux de Sel dans le sillage. Obsidienne porte une dorsale de verre volcanique bordée de glace et parcourue de fissures incandescentes. Leur Équilibre conserve le visage et le corps dorés.
 
+**Troisième chemin validé — Équilibre céleste.** Jardin de cristal donne à la dorsale ses feuilles givrées. Vapeur prolonge les nageoires cuivrées en volutes claires. Constellation oubliée déploie des voiles indigo étoilés et un sillage de cristaux de sel. Pour le sprite en jeu, alléger la dorsale afin de préserver la silhouette dorée. Tester les étoiles fixes en mouvement réduit.
+
 **Personnalisation avancée validée en principe.** Après la maîtrise de plusieurs chemins, le joueur compose son apparence d’Équilibre à partir des hybrides débloqués, y compris ceux de trios différents. Cinq éléments sont personnalisables. Exemple : dorsale d’Obsidienne, queue de Marée ancestrale, branchies de Floraison, motifs d’Orage de verre et aura de Perle de feu. Le Sel reste visible dans l’eau autour du héros. La composition est cosmétique et ne modifie ni les pouvoirs ni la condition des six magies. Le nombre exact de chemins requis reste à décider.
 
-**Recette proposée.** Prévisualiser les cinq éléments, annuler sans modifier le héros puis appliquer et recharger. Vérifier la lisibilité aux quatre tailles, en portrait et dans la mare. Tester le retour à l’apparence du trio et le mouvement réduit.
+**Apparences favorites validées.** Dans Héros › Apparence, permettre d’enregistrer plusieurs compositions et de les retrouver sans devoir recomposer les cinq éléments. Rappeler une favorite conserve la croissance actuelle et ne consomme aucune charge. Le nombre d’emplacements reste à déterminer.
+
+**Recette proposée.** Enregistrer deux compositions distinctes, changer de taille puis recharger la partie. Rappeler chaque favorite à la taille actuelle et vérifier que les deux restent disponibles. Prévisualiser les cinq éléments, annuler sans modifier le héros puis appliquer et recharger. Vérifier la lisibilité aux quatre tailles, en portrait et dans la mare. Tester le retour à l’apparence du trio et le mouvement réduit.
 
 **Organisation des études graphiques.** Il existe quinze chemins complets distincts. Les cinq planches proposées ci-dessous permettent de présenter les quinze hybrides une fois chacun. Le joueur peut combiner librement des hybrides de planches différentes. Les noms restent des noms de travail.
 
