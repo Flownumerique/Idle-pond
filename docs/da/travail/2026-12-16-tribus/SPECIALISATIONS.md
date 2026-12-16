@@ -255,6 +255,25 @@ Chaque activation transforme visiblement l’environnement. Prévoir un état fi
 
 Ce rang de maîtrise est distinct de l’harmonie des trois branches d’un peuple. Associations proposées pour le premier catalogue : Sève et Courant pour la dispersion du pollen, Courant et Éclat pour l’orage sous-marin, Gel et Éclat pour les cristaux conducteurs, Braise et Gel pour les sources thermales, Sel et Sève pour la floraison des souvenirs.
 
+### Apparence du héros — affinité dominante (option D validée)
+
+Le héros reste un poisson doré reconnaissable à ses quatre tailles. Les marques corporelles acquises se cumulent discrètement. Le joueur choisit parmi les magies maîtrisées celle qui domine visuellement. Distinguer la croissance, les éveils, les marques, les adaptations du corps (#63) et la manifestation temporaire d’un pouvoir. Respecter les libellés du [Codex](../../../CODEX.md) et ne préfigurer aucune magie inconnue.
+
+| Affinité | Marque acquise mise en valeur | Pendant l’activation |
+| --- | --- | --- |
+| Sève | Branchies de la Sève, forme végétale | Floraison lumineuse |
+| Courant | Membranes du Courant, voiles fluides | Sillage tourbillonnant |
+| Éclat | Lueur de l’Éclat, points lumineux sur les écailles | Arcs électriques |
+| Gel | Écailles du Gel, extrémités cristallines | Aura de givre |
+| Braise | Cuirasse de la Braise, écailles épaissies | Veines incandescentes |
+| Sel | Aucune marque corporelle. Sa marque reste la pierre. | Reflets nacrés autour du héros |
+
+La forme d’équilibre réunit les affinités très tard dans le récit. Préserver la silhouette, l’or et les yeux du héros. Le Sel ne devient jamais une sixième marque corporelle. Le seuil de cette forme reste à définir.
+
+Trois axes envisagés dans les connaissances : puissance de l’effet, durée d’activation et rayonnement territorial. Leurs coûts, leur articulation avec les cinq rangs de maîtrise et les limites de cumul restent à tester.
+
+**Proposition de fiche Héros.** Prévisualiser une affinité connue puis confirmer le choix visuel gratuitement, sans déclencher le pouvoir, modifier le rendement ou consommer une charge. Pour le Sel, conserver le corps acquis et réserver la nacre à l’eau autour du poisson. Tester dans la mare et le portrait aux quatre tailles, en mouvement réduit et au retour d’une activation. Vérifier qu’aucune silhouette inconnue ne figure dans le sélecteur.
+
 ### Pilote des charges — proposition à arbitrer
 
 Tester trois charges communes, une charge récupérée toutes les dix minutes, une pour un pouvoir simple et deux pour une combinaison. Conserver la progression partielle jusqu’au plafond, sans crédit supplémentaire au-delà. Au retour, appliquer une seule fois le temps écoulé. Ne jamais activer automatiquement un pouvoir pendant l’absence dans ce pilote.
