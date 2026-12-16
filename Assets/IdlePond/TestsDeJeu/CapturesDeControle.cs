@@ -239,6 +239,74 @@ namespace IdlePond.TestsDeJeu
                 scene.FileDuCortege.Arreter();
                 scene.Choisir(ModeDeCadrage.Lieu);
             }
+            yield return CapturerLeRefuge(partie, scene, dossier);
+        }
+
+        /// Le refuge vu de près (J3, recette DA : #74, #133, #140) : l'arche dans ses états réels,
+        /// avec les égarés que chaque état appelle, cadrée au lieu puis vers la cavité ; puis la
+        /// première éclosion sous l'arche tenue.
+        static IEnumerator CapturerLeRefuge(Partie partie, SceneDeLaMare scene, string dossier)
+        {
+            var refuge = IdlePond.Noyau.Donnees.Amenagements.REFUGE;
+            EtatJeu AvecLeRefuge(EtatJeu e, int decouvert, int? realise, int renaissances) => e with
+            {
+                Permanent = e.Permanent with
+                {
+                    NombreDeRenaissances = renaissances,
+                    Amenagements = new System.Collections.Generic.Dictionary<string, IdlePond.Noyau.EntreeDAmenagement>
+                    {
+                        [refuge] = new IdlePond.Noyau.EntreeDAmenagement(decouvert, realise),
+                    },
+                },
+            };
+            // Lobé seul (la vie de la découverte), Lobé et Feuille (la vie suivante), tous (réalisé).
+            // Le nombre de renaissances ne change pas d'un état à l'autre : sinon la scène joue
+            // une éclosion au milieu de la capture.
+            var etats = new (string Nom, int Decouvert, int? Realise)[]
+            {
+                ("lobe", 1, null), ("feuille", 0, null), ("tenu", 0, 0),
+            };
+            partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(16, false), 1, null, 1));
+            yield return new WaitForSeconds((float)SortieDeLOeuf.Duree(false) + 0.5f);
+            foreach (var cadre in CADRES)
+            {
+                scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
+                foreach (var (nom, decouvert, realise) in etats)
+                {
+                    partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(16, false), decouvert, realise, 1));
+                    scene.Choisir(ModeDeCadrage.Lieu);
+                    scene.Recentrer();
+                    yield return new WaitForSeconds(1.2f);
+                    Ecrire(scene.Rendu, Path.Combine(dossier, $"refuge-{nom}-{cadre.Nom}-lieu.png"));
+                    if (scene.PeutExplorer(+1))
+                    {
+                        for (var i = 0; i < 20; i++) scene.Explorer(+1);
+                        yield return new WaitForSeconds(0.3f);
+                        Ecrire(scene.Rendu, Path.Combine(dossier, $"refuge-{nom}-{cadre.Nom}-a-droite.png"));
+                    }
+                    // Deux instants de plus : les égarés bougent, la planche montre leur va-et-vient.
+                    yield return new WaitForSeconds(3.5f);
+                    Ecrire(scene.Rendu, Path.Combine(dossier, $"refuge-{nom}-{cadre.Nom}-a-droite-plus-tard.png"));
+                }
+                scene.Recentrer();
+            }
+
+            // #140 : la première éclosion sous l'arche tenue — une renaissance de plus, l'œuf
+            // posé sous l'arche, puis l'alevin qui nage à sa place. La caméra du lieu la suit.
+            {
+                var cadre = CADRES[0];
+                scene.ImposerLaTaille(cadre.Largeur, cadre.Hauteur);
+                scene.Choisir(ModeDeCadrage.Lieu);
+                scene.Recentrer();
+                partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(256, false), 0, 0, 1));
+                yield return new WaitForSeconds(1.2f);
+                partie.Remplacer(AvecLeRefuge(ScenePixelTests.EtatDeLaNoue(1, false), 0, 0, 2));
+                foreach (var (attente, nom) in new[] { (0.3f, "oeuf"), (1.1f, "fendu"), (0.6f, "larve"), (1.5f, "alevin"), (2.5f, "a-sa-place") })
+                {
+                    yield return new WaitForSeconds(attente);
+                    Ecrire(scene.Rendu, Path.Combine(dossier, $"refuge-eclosion-{cadre.Nom}-{nom}.png"));
+                }
+            }
         }
 
         /// La texture, agrandie de k au plus proche voisin : la capture montre ce que voit le

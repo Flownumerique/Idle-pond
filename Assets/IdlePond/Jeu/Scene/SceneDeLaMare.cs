@@ -415,13 +415,16 @@ namespace IdlePond.Jeu.Scene
         int CentreDuLieu => Rendu?.Dimensions != null && Rendu.Dimensions.Rapproche ? Gabarits.X_DU_HEROS : Gabarits.LARGEUR_VISEE / 2;
 
         /// Le lieu se parcourt en largeur : cadrage « le lieu », sur une bande de la Noue élargie.
-        /// #74 étendra la condition à la Noue dont le refuge est découvert.
+        /// Le creux du refuge, dès sa découverte, se parcourt aussi dans la Noue naturelle : l'arche
+        /// entre dans le cadrage du lieu (#74, spec du refuge §6.5 et §6.6).
         bool Explorable(out BordsDuDecor bords)
         {
             bords = null;
             var extension = ExtensionDeLaNoue;
-            if (Mode != ModeDeCadrage.Lieu || extension <= 0 || Vue == null || Vue.Paliers.Count == 0) return false;
+            if (Mode != ModeDeCadrage.Lieu || Vue == null || Vue.Paliers.Count == 0) return false;
             var bande = Mathf.Clamp(BandeObservee ?? Vue.Paliers.Count - 1, 0, Vue.Paliers.Count - 1);
+            var versLeRefuge = Vue.Egares != PresenceDesEgares.Aucun && bande == HabitantsDuRefuge.Bande;
+            if (extension <= 0 && !versLeRefuge) return false;
             if (!NoueElargie.EstDeLaNoue(Vue.Paliers[bande].Assise)) return false;
             bords = NoueElargie.Bords(extension);
             return true;
