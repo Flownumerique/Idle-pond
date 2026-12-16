@@ -314,6 +314,10 @@ namespace IdlePond.Jeu.UI
                 SurVisiter = VisiterLeLieu,
                 SurAmeliorations = lieu => OuvrirLesAmeliorations(lieu),
                 SurCarnet = OuvrirLeCarnetDuLieu,
+                SpriteDeLEspece = id => CatalogueDeLaScene()?.EspeceDe(id, 0),
+                SpriteDuHeros = stade => CatalogueDeLaScene()?.CorpsDe(stade, 0),
+                BandeObservee = () => SceneDessinee()?.BandeObservee,
+                SurCreux = AllerAuCreux,
             };
             // #77 : le premier retour à la berge après un réveil au refuge, joué une fois.
             premierRetour = new PremierRetourALaNoue(racine, SceneDessinee, id => p.ConsignerUneScene(id));
@@ -1428,6 +1432,26 @@ namespace IdlePond.Jeu.UI
             scene.MontrerLEnsemble(false);
             scene.Observer(assise.IndexPremierPalier);
             ChoisirLaHauteur(HauteurDuVolet.Compact, racine?.Q<VisualElement>("visiter-" + lieu));
+        }
+
+        /// <summary>
+        /// #41 (arbitrage du 2026-12-16, point 3) : toucher un creux ouvert dans la miniature d'un
+        /// lieu. La caméra y glisse et le volet se replie pour rendre la mare ; rien d'autre, aucune
+        /// dépense. Si les creux sont trop petits à l'écran pour être choisis au doigt, le premier
+        /// toucher agrandit d'abord le volet, et la miniature avec lui.
+        /// </summary>
+        public void AllerAuCreux(int bande, float hauteurDUnCreux)
+        {
+            if (hauteurDUnCreux < ApercuDuLieu.HAUTEUR_MIN_D_UN_CREUX && HauteurChoisie != HauteurDuVolet.Etendu && !VoletEpingle)
+            {
+                ChoisirLaHauteur(HauteurDuVolet.Etendu, racine?.Q<VisualElement>("apercu-" + Assises.DuPalier(bande).Id));
+                return;
+            }
+            var scene = SceneDessinee();
+            if (scene == null || bande < 0 || bande >= scene.BandesOuvertes) return;
+            scene.MontrerLEnsemble(false);
+            scene.Observer(bande);
+            if (!VoletEpingle) ChoisirLaHauteur(HauteurDuVolet.Compact, racine?.Q<VisualElement>("apercu-" + Assises.DuPalier(bande).Id));
         }
 
         /// <summary>

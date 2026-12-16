@@ -1376,6 +1376,69 @@
     background-color: rgb(124, 196, 122);
 }
 
+/* #41 (arbitrage du 2026-12-16) : la miniature du lieu, sous sa maîtrise. Les hauteurs en px de
+   l'interface (référence 1080) : 330 ≈ 120 px CSS d'un téléphone de 390, 470 ≈ 170. Masquée au
+   volet compact, 330 à l'intermédiaire (repliable), 470 étendu et au PC. */
+.apercu-du-lieu {
+    height: 330px;
+    margin-top: 20px;
+    border-radius: 14px;
+    border-width: 3px;
+    border-color: rgb(46, 90, 88);
+    overflow: hidden;
+}
+.volet-etendu .apercu-du-lieu,
+.pc .apercu-du-lieu { height: 470px; }
+.volet-compact .apercu-du-lieu,
+.volet-compact .apercu-du-lieu-repli { display: none; }
+.pc .apercu-du-lieu,
+.pc .apercu-du-lieu-repli { display: flex; }
+/* Après les deux règles d'avant, à spécificité égale : le repli l'emporte partout. */
+.apercu-du-lieu.apercu-du-lieu-replie { display: none; }
+
+.apercu-du-lieu-toile,
+.apercu-du-lieu-dessus {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+.apercu-du-lieu-toile {
+    -unity-background-scale-mode: scale-to-fit;
+}
+.apercu-du-lieu-numero {
+    position: absolute;
+    -unity-text-align: middle-left;
+    color: var(--couleur-jour-tu);
+    opacity: 0.8;
+}
+.apercu-du-lieu-numero.apercu-du-lieu-numero-observe {
+    color: rgb(240, 196, 80);
+    opacity: 1;
+    -unity-font-style: bold;
+}
+.apercu-du-lieu-sprite {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.apercu-du-lieu-heros {
+    position: absolute;
+    border-radius: 50%;
+    border-width: 4px;
+    border-color: rgb(240, 196, 80);
+}
+.apercu-du-lieu-heros-corps {
+    left: -20%;
+    top: 10%;
+    width: 140%;
+    height: 80%;
+}
+.apercu-du-lieu-repli {
+    margin-top: 8px;
+    align-self: flex-end;
+}
+
 /* Le refuge (2026-12-09, #74) : sa fiche, au bas de la carte de la Noue. */
 .fiche-du-refuge {
     margin-top: 24px;

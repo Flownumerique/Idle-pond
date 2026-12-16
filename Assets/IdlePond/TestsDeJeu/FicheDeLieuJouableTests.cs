@@ -117,5 +117,108 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Journal));
             Assert.That(racine.RayonOuvert, Is.EqualTo(RayonDeLaBibliotheque.Tribus));
         }
+    
+        /* ─── #41, arbitrage du 2026-12-16 : la miniature du lieu ───────────────────── */
+
+        [UnityTest]
+        public IEnumerator La_miniature_se_montre_selon_le_volet_et_se_replie()
+        {
+            // Au téléphone : au PC, la miniature garde sa grande taille à toute hauteur du volet.
+            var magasin = Boucle.ObtenirOuCreerLesReglages();
+            var format = magasin.Courants.Affichage;
+            magasin.Modifier(r => r with { Affichage = FormatDAffichage.Telephone });
+            try
+            {
+                yield return Miniature();
+            }
+            finally
+            {
+                magasin.Modifier(r => r with { Affichage = format });
+            }
+
+            // Le lien qui la replie, puis la déplie (au format des autres touchers de ces tests).
+            yield return null;
+            yield return null;
+            var apercu = arbre.Q<VisualElement>("apercu-noue");
+            yield return ToucherEnHaut("apercu-repli-noue");
+            Assert.That(apercu.ClassListContains("apercu-du-lieu-replie"), Is.True, "repliée");
+            Assert.That(Visible(apercu), Is.False, "repliée");
+            yield return ToucherEnHaut("apercu-repli-noue");
+            Assert.That(Visible(apercu), Is.True, "dépliée");
+        }
+
+        IEnumerator Miniature()
+        {
+            Volet.EpingleChoisi = false;
+            scene.Observer(2);
+            racine.Ouvrir(Tiroir.Debloquer);
+            racine.ChoisirLaHauteur(HauteurDuVolet.Intermediaire);
+            yield return null;
+            yield return null;
+            yield return null;
+            var apercu = arbre.Q<VisualElement>("apercu-noue");
+            Assert.That(Visible(apercu), Is.True, "intermédiaire : la miniature se voit");
+            var intermediaire = apercu.resolvedStyle.height;
+            Assert.That(apercu.Q<VisualElement>("apercu-heros"), Is.Not.Null, "le héros, au fond, dans son anneau");
+            Assert.That(apercu.Q<Label>("apercu-numero-2")?.ClassListContains("apercu-du-lieu-numero-observe"), Is.True, "le creux montré, en or");
+            Assert.That(apercu.Q<Label>("apercu-numero-1")?.ClassListContains("apercu-du-lieu-numero-observe"), Is.False);
+
+            racine.ChoisirLaHauteur(HauteurDuVolet.Etendu);
+            yield return null;
+            yield return null;
+            Assert.That(apercu.resolvedStyle.height, Is.GreaterThan(intermediaire), "étendu : plus grande");
+
+            racine.ChoisirLaHauteur(HauteurDuVolet.Compact);
+            yield return null;
+            yield return null;
+            Assert.That(Visible(apercu), Is.False, "compact : masquée");
+
+            racine.ChoisirLaHauteur(HauteurDuVolet.Intermediaire);
+        }
+
+        /// Toucher un élément du volet après l'avoir amené en haut de la vue (loin du bas, que la
+        /// barre des tiroirs peut recouvrir).
+        IEnumerator ToucherEnHaut(string nom)
+        {
+            var element = arbre.Q<VisualElement>(nom);
+            var vue = element.GetFirstAncestorOfType<ScrollView>();
+            vue.scrollOffset = new Vector2(0, vue.scrollOffset.y + element.worldBound.yMin - vue.contentViewport.worldBound.yMin - 20);
+            yield return null;
+            yield return null;
+            yield return Doigt.Toucher(element);
+            yield return null;
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Toucher_un_creux_agrandit_d_abord_puis_y_mene_sans_rien_depenser()
+        {
+            var mana = partie.Etat.Cycle.ManaCourant.ToNumber();
+            // Le volet d'un téléphone : au PC, épinglé, il ne change pas de hauteur.
+            Volet.EpingleChoisi = false;
+            scene.Observer(4);
+            racine.ChoisirLaHauteur(HauteurDuVolet.Intermediaire);
+            racine.Ouvrir(Tiroir.Debloquer);
+            yield return null;
+
+            // Des creux trop petits pour le doigt : le premier toucher agrandit, la caméra ne bouge pas.
+            racine.AllerAuCreux(1, ApercuDuLieu.HAUTEUR_MIN_D_UN_CREUX - 1);
+            yield return null;
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Etendu));
+            Assert.That(scene.BandeObservee, Is.EqualTo(4));
+
+            // Assez grands : la caméra va au creux, le volet rend la mare.
+            racine.AllerAuCreux(1, ApercuDuLieu.HAUTEUR_MIN_D_UN_CREUX + 1);
+            yield return null;
+            Assert.That(scene.BandeObservee, Is.EqualTo(1));
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact));
+            Assert.That(partie.Etat.Cycle.ManaCourant.ToNumber(), Is.GreaterThanOrEqualTo(mana), "aucune dépense");
+
+            // Au doigt, volet étendu : le creux sous le doigt.
+            racine.ChoisirLaHauteur(HauteurDuVolet.Etendu);
+            yield return ToucherDansExplorer("apercu-noue");
+            Assert.That(scene.BandeObservee, Is.InRange(0, 5), "un creux de la Noue");
+            Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact));
+        }
     }
 }
