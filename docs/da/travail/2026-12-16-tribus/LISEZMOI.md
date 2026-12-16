@@ -2,7 +2,7 @@
 
 Suivi [#131](https://github.com/Flownumerique/Idle-pond/issues/131) · [Codex](../../../CODEX.md) · [Comparatif du 10 décembre](../2026-12-10-tribus/LISEZMOI.md)
 
-La direction commune concerne les 21 tribus, y compris les six premières qui n'avaient pas changé le 10 décembre. Dix tribus ont été examinées. La Fosse, la Faille et la Saumure restent à présenter. Les planches servent de références pour redessiner les sprites. La validation dans la mare et dans les portraits reste à faire.
+La direction commune concerne les 21 tribus, y compris les six premières qui n'avaient pas changé le 10 décembre. Quatorze tribus ont été examinées, de la Noue à la Fosse. Les sept tribus de la Faille et de la Saumure restent à valider. Les planches servent de références pour redessiner les sprites. La validation dans la mare et dans les portraits reste à faire.
 
 ## Règles communes
 
@@ -42,15 +42,25 @@ Les études des Archers et des Hachettes ci-dessous remplacent leurs premières 
 - **Hachettes-miroirs** — Dos indigo, ventre miroir arrondi en lame et longues nageoires translucides au-dessus et au-dessous dans les deux versions. **Nacre ondoyante** est la forme principale, nacre argentée et reflets d'eau discrets. **Onde lunaire** est une variante liée à la lune, avec un croissant et son reflet sur le ventre bleu nuit. Elle conserve la même silhouette. Ce n'est pas un cinquième stade. Pleine lune, fréquence, phases et inscription au Carnet restent des pistes.
 - **Torpillons** — Corps prune allongé, nageoire inférieure ondulante, zigzags violets puis cristaux conducteurs. Décharge en arc ponctuelle.
 
+## IV · La Fosse — Gel
+
+Planche acceptée le 16 décembre. Les quatre évolutions restent dans la direction présentée, sans retouche demandée.
+
+- **Tailleurs de givre** — Le corps de verre laisse voir l’arête et les côtes. Le givre gagne les nageoires, puis la dorsale se taille en lame. Chez le Maître tailleur, elle porte un flocon gravé.
+- **Chant des aveugles** — Conserver la tête sans yeux et la peau rose pâle. La ligne latérale argentée se fragmente en perles puis ondule. Les nageoires s’allongent et la gorge du Premier Chanteur s’éclaire quand il chante.
+- **Dormeurs de la Fosse** — Silure massif, tête large, regard assoupi. Le givre poudre le dos, puis apparaissent des plaques gravées. Les longs barbillons de l’Ancêtre se ramifient comme des racines blanches.
+- **Esturgeons de quartz** — Garder le museau en éperon et la queue asymétrique. Les écussons deviennent des plaques de quartz imbriquées. Une fissure bleue lumineuse distingue la cuirasse du Gardien des eaux.
+
 ## Références visuelles
 
-Liens privés de l'auteur. Les PNG ne sont pas inclus dans le dépôt. Pour l’Aven, les deux derniers liens font foi pour les espèces concernées.
+Liens privés de l'auteur. Les PNG ne sont pas inclus dans le dépôt. Pour l’Aven, les deux études complémentaires font foi pour les espèces concernées.
 
 - [Bestiaire pixel de La Noue.png](https://chatgpt.com/library?file_id=libfile_2a113798e06c8191942715be8b7b8e45&account_id=personal)
 - [Le Gour : bestiaire aquatique pixelisé.png](https://chatgpt.com/library?file_id=libfile_17a1657194dc8191b4a7cbd088d81ab1&account_id=personal)
 - [Le bestiaire évolutif de L’Aven.png](https://chatgpt.com/library?file_id=libfile_f4d0459f97b8819198177f5ca6da6419&account_id=personal)
 - [Archers du récif et hachettes-miroirs.png](https://chatgpt.com/library?file_id=libfile_3af04ba0bde88191bc3a1903c2244066&account_id=personal) — retenir les deux Hachettes. Les trois Archers sont des recherches intermédiaires.
 - [Deux archers du récif en pixel art.png](https://chatgpt.com/library?file_id=libfile_deae342bac5c8191b2753482736d53f5&account_id=personal) — version retenue pour le banc et la Sentinelle.
+- [Bestiaire glacé de la Fosse.png](https://chatgpt.com/library?file_id=libfile_468a2fe3f7188191af03960198e703fc&account_id=personal)
 
 ## Recette et décisions connexes
 
