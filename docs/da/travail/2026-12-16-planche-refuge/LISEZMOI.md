@@ -59,3 +59,35 @@ naturelle ne se parcourent toujours pas. Le test PlayMode
 - le toucher de l'arche, qui ouvre Explorer sur la fiche du refuge ;
 - le mouvement réduit ;
 - le rechargement de la partie.
+
+## Arbitrage de l'auteur — 16 décembre 2026
+
+**GO pour poursuivre J3 avec ces ajustements.** L'auteur valide la correction du déplacement
+horizontal dans la Noue naturelle. Le refuge doit devenir un lieu auquel le joueur s'attache : c'est
+la première construction permanente de sa civilisation et son futur point de renaissance. Les tests
+sur appareil restent à faire avant la validation définitive.
+
+1. **Arche affaissée : à retravailler.** On y voit surtout une poche sombre. L'auteur veut garder
+   une partie de la structure debout, avec une cassure identifiable, une racine pendante et
+   quelques débris. Le joueur doit comprendre d'instinct qu'il peut restaurer cet endroit.
+2. **Égarés : à rendre plus visibles.**
+   - Garder leur aspect désaturé, mais éclaircir un peu leurs contours.
+   - Les agrandir de 15 à 20 %, pour qu'on les reconnaisse un par un sur téléphone.
+   - Leur rendre un peu de couleur après la restauration du refuge.
+3. **Différence entre les deux arches : validée, avec retouches.** Le refuge aménagé doit avoir
+   plus de vie, et donner un sentiment de sécurité et de permanence :
+   - des racines tressées plus détaillées ;
+   - quelques pousses végétales ;
+   - des reflets dorés de Sève ;
+   - une lumière intérieure douce ;
+   - des égarés au comportement plus serein.
+4. **Éclosion : œuf validé, trajet à ralentir.** Le trajet de l'alevin jusqu'à sa place dure
+   aujourd'hui 0,88 s, en ralentissant. Il passera à **2,5 s** pour la première éclosion au refuge et
+   à **1,5 s** pour les suivantes. En mouvement réduit, l'alevin reste placé immédiatement. Le
+   ressenti reste à confirmer en jeu.
+5. **Glissement horizontal : ajouter un indice naturel.**
+   - Tant que le refuge est hors champ : une légère lueur au bord droit et quelques particules de
+     Sève.
+   - À la première découverte du refuge : un léger mouvement de caméra vers lui.
+   - L'indice disparaît après la première visite volontaire.
+   - Aucun bouton ni flèche permanente.
