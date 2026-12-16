@@ -206,6 +206,38 @@ Reprendre l’[étude des interactions](../../../etudes/2026-12-13-mare-vivante-
 3. Proposer une première note dans le Carnet après observation volontaire. Permettre de revoir la scène sans entrée supplémentaire. Tester ce choix avant de généraliser la mémorisation aux runes.
 4. Essayer sur téléphone et PC un glissement débutant sur le repère, un toucher bref, la commande Observer et un retour depuis le Carnet. Un glissement doit déplacer la vue sans récolte ni observation. La résolution du conflit entre appui et déplacement reste à vérifier dans le jeu.
 
+### Six mystères environnementaux — direction validée (#86, #88, #90, #122)
+
+| Territoire | Mystère | Manifestation |
+| --- | --- | --- |
+| Noue | Le jardin qui respire | Les plantes pulsent au rythme du héros. |
+| Gour | Le courant impossible | Une partie de l’eau remonte en silence. |
+| Aven | La constellation oubliée | Les Néonelles dessinent un symbole ancien. |
+| Fosse | Le chant emprisonné | Une mélodie semble venir d’un cristal. |
+| Faille | Le cœur endormi | La roche volcanique bat comme un cœur. |
+| Saumure | Les reflets du passé | Des silhouettes reproduisent les mouvements d’une vie antérieure. |
+
+**Quatre étapes.** Observation d’un phénomène discret, curiosité avec première note après observation volontaire, compréhension grâce à une connaissance acquise, puis révélation par une manifestation complète et un fragment de récit. La compréhension peut intervenir plusieurs vies après le premier indice. Ne révéler aucun nom de lieu, peuple ou élément narratif avant son accès normal.
+
+**Conservation D.** Les indices consignés et les connaissances acquises restent dans le Carnet après renaissance. La manifestation dans la mare exige la présence effective du lieu, de son support et des prérequis dans la vie actuelle. Relire un souvenir ne recrée pas ce support. Réutiliser les identifiants d’observation existants lorsque cela convient. Aucune sauvegarde de chaque réaction décorative.
+
+### Gestes retenus et vérifications à mener
+
+| Geste en vue locale | Résultat attendu |
+| --- | --- |
+| Toucher bref sur l’eau libre | Une seule récolte de Mana |
+| Toucher une créature observable | Réaction de la créature sans récolte |
+| Toucher un élément remarquable | Fiche contextuelle avec Observer si disponible |
+| Glisser | Déplacement de la caméra |
+| Pincer | Zoom, avec molette sur ordinateur |
+| Appui long | Contemplation temporaire, accessible aussi par les commandes existantes |
+
+Une séquence de toucher ne produit qu’une commande. Respecter les contrôles d’interface, la sélection des tribus et la navigation de la vue d’ensemble. Aucun achat direct dans le décor.
+
+**Proposition technique à tester.** Répondre immédiatement à l’appui par une onde visuelle. Créditer le Mana au relâchement uniquement si le toucher bref est confirmé. Annuler la récolte potentielle en cas de glissement, second doigt, contemplation, perte de focus ou interruption. Comparer cadence et ressenti des rafales à l’existant avant tout changement du code. L’étude du 13 décembre signale un conflit entre récolte à l’appui et déplacement au relâchement. Cette décision de conception ne démontre pas sa résolution.
+
+**Recette du jardin.** Observer puis renaître. Si le support manque dans la vie suivante, la note reste lisible et aucun effet ne se joue dans la mare. Si le jardin est présent et les conditions remplies, retrouver la manifestation sans doublon. Vérifier également l’accès sans appui long et une version fixe en mouvement réduit.
+
 ### Proposition à arbitrer — objectifs en attente
 
 - **Mana insuffisant** — continuer l’épargne selon le réglage choisi. Garder la cible active.
