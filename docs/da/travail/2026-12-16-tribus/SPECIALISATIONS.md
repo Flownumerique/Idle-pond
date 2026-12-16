@@ -302,6 +302,8 @@ Les six affinités se combinent deux à deux en quinze formes mythiques hybrides
 
 **Quatrième chemin validé — Équilibre élémentaire.** Phénix végétal déploie des feuilles aux pointes incandescentes et aux nervures dorées. Tempête mêle les vagues et la foudre. Glacier éternel forme une dorsale de glace et laisse les cristaux de sel en suspension dans l’eau. La silhouette d’Équilibre réunit ces trois signes autour du corps doré.
 
+**Cinquième chemin validé — Équilibre primordial.** Racines éternelles tresse les pousses et les racines dorées entre les cristaux de sel en suspension. Cascade de glace dessine une queue en voiles étagés, à alléger au repos pour préserver la nage. Éruption solaire donne à la dorsale ses rayons cuivrés traversés d’éclairs. Les cinq planches de référence couvrent désormais les quinze hybrides.
+
 **Trois états visuels validés pour chaque hybride.** Ils décrivent l’intensité de la manifestation et restent distincts des éveils acquis par renaissance (#134).
 
 | État | Déclenchement | Exemple de Tempête |
@@ -339,6 +341,20 @@ De retour au repos, conserver l’apparence choisie. En mouvement réduit, disti
 | 5 | Éclat + Braise | Éruption solaire |
 
 **Recette.** Floraison, Orage de verre et Perle de feu ouvrent l’Équilibre. Luciole, Cascade de glace et Perle de feu aussi, même si les planches diffèrent. Floraison, Luciole et Perle de feu répètent la Sève et omettent le Gel. Ajouter Cascade de glace doit rendre l’ensemble éligible sans retirer Floraison. Vérifier les 15 trios valides parmi les 455 combinaisons de trois formes distinctes. Ne jamais dévoiler les magies inconnues.
+
+### Après l’Équilibre — trois destinées à approfondir
+
+La cinquième planche est validée. La suite ci-dessous est une piste d’écriture au-delà de la fin actuelle du [Codex](../../../CODEX.md), qui reste inchangée. Le héros demi-dieu garde son corps et peut revenir. L’Équilibre reste une forme accessible sans imposer de conclusion au joueur.
+
+**Proposition.** Réunir les 21 peuples autour du héros avant le choix. La reconnaissance collective ouvre trois devenirs de même importance. Seule la troisième voie mène à la divinité pleine. Ni couronnement ni disparition automatiques. Utiliser un motif commun pour comparer les scènes : à la Noue, les Vairons laissent une place vide au centre de leur cercle.
+
+| Destinée | Réponse du héros | Signe dans la mare et continuité de jeu |
+| --- | --- | --- |
+| Roi des profondeurs | Il revient vivre auprès des peuples. | Il rejoint le cercle. Le joueur continue à incarner le poisson et peut revoir les cérémonies des peuples. |
+| Gardien de la source | Il entretient le passage et choisit de revenir. | Un filet d’eau pure traverse le cercle avant son retour physique. Le joueur accompagne ses voyages entre la source et les territoires. |
+| Divinité des eaux | Il rejoint sa marraine et renonce au retour physique. | Le cercle reste vide. Une onde répond. Le joueur agit par l’eau, les reflets et les courants. La silhouette lumineuse est un écho. |
+
+À tester avant tout engagement : comment chaque voie conserve l’accès à la gestion, aux apparences acquises et aux pouvoirs, comment représenter une renaissance sans corps, et comment explorer les autres conclusions sans écraser sa partie. Aucun effet économique ou choix irréversible décidé.
 
 ### Pilote des charges — proposition à arbitrer
 
