@@ -75,7 +75,7 @@ Voir [les trois concepts de progression et leur argumentaire](da/travail/2026-12
 
 ## 9. Gestion territoriale et état de la revue
 
-Choix C validé le 15 décembre : Mare ouvre le territoire observé par défaut et permet de gérer les autres territoires déjà ouverts sans déplacement obligatoire. Voir [spécification Mare et récapitulatif des arbitrages](UI-UX-V2-MARE-MONDE-CONTINU.md) et [adaptations corporelles et Héros](UI-UX-V2-CORPS-PHASE-B.md). Les achats restent dans l'UI de base ; la répartition des ouvertures de cavités et des aménagements entre Mare et Explorer reste à étudier, sans nouvelle mécanique autorisée.
+Choix C validé le 15 décembre : Mare ouvre le territoire observé par défaut et permet de gérer les autres territoires déjà ouverts sans déplacement obligatoire. Voir [spécification Mare et récapitulatif des arbitrages](UI-UX-V2-MARE-MONDE-CONTINU.md) et [adaptations corporelles et Héros](UI-UX-V2-CORPS-PHASE-B.md). Les achats restent dans l'UI de base. Arbitrage auteur du 16 décembre : Explorer adopte une carte interactive de la coupe continue avec liste compacte et porte les découvertes, ouvertures de passages et visites ; Mare porte les tribus, améliorations et aménagements. Explorer se révèle à la première expansion territoriale réellement possible, éventuellement dans la Noue avant le Gour si une cavité y est validée et disponible. Voir [spécification Explorer](UI-UX-V2-EXPLORATION.md), dont le complément du 16 décembre prime sur le seuil historique du Gour. Ne pas modifier le prédicat de révélation ou la persistance avant leur définition et recette dans #55/#190.
 
 ## 10. Coordination
 
