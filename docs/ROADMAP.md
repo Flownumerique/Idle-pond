@@ -135,7 +135,7 @@ Répartition des écrans :
 | Étape | Quand | Contenu |
 |---|---|---|
 | 4a. Inventaire | **fait le 16 décembre** | [`etudes/2026-12-16-monde-continu-4a-inventaire.md`](etudes/2026-12-16-monde-continu-4a-inventaire.md) : ce qui se réutilise, s'adapte ou manque ; quatre questions pour 4c et 4d. |
-| 4b. Planche | maintenant (prototype) | petite mare initiale, cavité soupçonnée, découverte, ouverture, développement, accès inférieur, vue d'ensemble ; joindre les trois PNG de la revue visuelle, toujours absents du dépôt. **Validation de l'auteur.** |
+| 4b. Planche | **prototype du 16 décembre**, à valider : [`da/travail/2026-12-16-planche-noue/`](da/travail/2026-12-16-planche-noue/LISEZMOI.md) | petite mare initiale, cavité soupçonnée, découverte, ouverture, développement, accès inférieur, vue d'ensemble ; joindre les trois PNG de la revue visuelle, toujours absents du dépôt. **Validation de l'auteur.** |
 | 4c. Fiches | **proposées le 16 décembre**, à valider : [`etudes/2026-12-16-monde-continu-4c-fiches-noue.md`](etudes/2026-12-16-monde-continu-4c-fiches-noue.md) (trois fiches existantes, une candidate, questions Q1 à Q6) | fiche de chaque cavité et passage de la Noue (type d'ouverture, paliers, déclencheur, coût, dépendances sans cycle ni impasse, reset ou conservation), dans le catalogue commun (#114) et la fiche de territoire (#116). |
 | 4d. Arbitrages chiffrés | avec 4c ; **prix de N-4 mesuré le 16 décembre** (fiches 4c, §7) | voir §5 : prix, reliques, matrice de conservation, prédicat d'Explorer. Note chiffrée et simulation avant toute modification du noyau. |
 | 4e. Maquettes | avec 4c | Mare multi-territoires et Explorer en carte, sur composants et sprites réels (pas de refonte de #31, #32, #30). |
