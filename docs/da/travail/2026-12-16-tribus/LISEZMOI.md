@@ -1,0 +1,59 @@
+# Tribus en pixel art — arbitrages du 16 décembre 2026
+
+Suivi [#131](https://github.com/Flownumerique/Idle-pond/issues/131) · [Codex](../../../CODEX.md) · [Comparatif du 10 décembre](../2026-12-10-tribus/LISEZMOI.md)
+
+La direction commune concerne les 21 tribus, y compris les six premières qui n'avaient pas changé le 10 décembre. Dix tribus ont été examinées. La Fosse, la Faille et la Saumure restent à présenter. Les planches servent de références pour redessiner les sprites. La validation dans la mare et dans les portraits reste à faire.
+
+## Règles communes
+
+Pixel art à toutes les étapes, y compris les reflets, les particules et les animations image par image. Contours nets, aplats de couleur, contrastes lisibles à petite échelle. Soigner la silhouette, les yeux et les nageoires dès la découverte. Garder une anatomie aquatique. Les matériaux et les motifs racontent la culture locale. Réserver les détails les plus fins aux représentants. Conserver les signes distinctifs dans la troupe, même sans effets.
+
+**Option D retenue.** La progression de la tribu et les aménagements de son territoire déterminent ensemble son aspect.
+
+| Stade | Condition de principe | Ce que le joueur voit |
+| --- | --- | --- |
+| I · Sauvage | Découverte | Anatomie et palette naturelles |
+| II · Éveillé | Progression individuelle | Premiers signes de la magie locale |
+| III · Organisé | Niveau requis et premier aménagement associé | Motifs collectifs et premier artisanat |
+| IV · Civilisé | Niveau avancé et développement territorial | Parures et traditions propres au peuple |
+
+Les seuils, les aménagements précis et le calcul après renaissance restent à définir. Aucun coût supplémentaire décidé. Pour la première comparaison, conserver les cadres existants de 39 × 27 px et 94 × 58 px. Les formats 48 × 32, 96 × 64 et 192 × 128 restent des pistes à tester.
+
+## I · La Noue — Sève
+
+- **Chœur des vairons** — Vert jade et ventre rouge, puis pollen et écailles lumineuses. Les nageoires prennent la forme de feuilles nervurées. Tresses végétales et perles de Sève au dernier stade. La nage se synchronise progressivement jusqu'aux figures collectives.
+- **Loches devineresses** — Corps ocre allongé et tacheté, proche de la vase. La lumière gagne le bout des barbillons, puis les flancs portent des spirales. Les racines tressées et les pierres polies signalent les oracles. Piste de comportement à tester, un rassemblement avant certains événements.
+
+## II · Le Gour — Courant
+
+- **Garde des épinoches** — Garder la gorge carmin et les trois épines. Elles deviennent de verre rouge. Les tressages du nid se retrouvent sur le corps.
+- **Chabots-gardiens** — Tête large marbrée et nageoires en éventail. Les fissures bleues, les plaques de rivière et le lichen d'or évoquent la pétrification.
+- **Lamproies pèlerines** — Corps lilas sinueux et bouche en ventouse. Anneau froid, runes, puis perles et cristaux de pèlerinage.
+- **Ombres-hérauts** — Corps argenté. La grande dorsale irisée passe du violet au turquoise et devient un étendard de vitrail.
+
+Préserver les différences entre les quatre peuples en limitant les dorures communes.
+
+## III · L’Aven — Éclat
+
+Les études des Archers et des Hachettes ci-dessous remplacent leurs premières silhouettes sur la planche générale.
+
+- **Constellation des néonelles** — Petit corps indigo, trait cyan continu puis dédoublé. Les nageoires s'allongent et portent des étoiles. Réserver la constellation de sept étoiles aux moments prévus au Codex.
+- **Archers du récif** — Fusion Ramure et Éventail pour le banc ET la Sentinelle. Ramure de corail ivoire inclinée vers l'arrière, membrane violette entre les branches, extrémités libres. Bouche relevée, flancs blanc-lilas barrés, œil violet. Une barre de plus, œil cerclé et dorsale plus ample pour la Sentinelle. Aucun fil, trait bleu ou goutte suspendue sur le sprite au repos. Le jet ponctuel de ralliement du Codex reste distinct.
+- **Hachettes-miroirs** — Dos indigo, ventre miroir arrondi en lame et longues nageoires translucides au-dessus et au-dessous dans les deux versions. **Nacre ondoyante** est la forme principale, nacre argentée et reflets d'eau discrets. **Onde lunaire** est une variante liée à la lune, avec un croissant et son reflet sur le ventre bleu nuit. Elle conserve la même silhouette. Ce n'est pas un cinquième stade. Pleine lune, fréquence, phases et inscription au Carnet restent des pistes.
+- **Torpillons** — Corps prune allongé, nageoire inférieure ondulante, zigzags violets puis cristaux conducteurs. Décharge en arc ponctuelle.
+
+## Références visuelles
+
+Liens privés de l'auteur. Les PNG ne sont pas inclus dans le dépôt. Pour l’Aven, les deux derniers liens font foi pour les espèces concernées.
+
+- [Bestiaire pixel de La Noue.png](https://chatgpt.com/library?file_id=libfile_2a113798e06c8191942715be8b7b8e45&account_id=personal)
+- [Le Gour : bestiaire aquatique pixelisé.png](https://chatgpt.com/library?file_id=libfile_17a1657194dc8191b4a7cbd088d81ab1&account_id=personal)
+- [Le bestiaire évolutif de L’Aven.png](https://chatgpt.com/library?file_id=libfile_f4d0459f97b8819198177f5ca6da6419&account_id=personal)
+- [Archers du récif et hachettes-miroirs.png](https://chatgpt.com/library?file_id=libfile_3af04ba0bde88191bc3a1903c2244066&account_id=personal) — retenir les deux Hachettes. Les trois Archers sont des recherches intermédiaires.
+- [Deux archers du récif en pixel art.png](https://chatgpt.com/library?file_id=libfile_deae342bac5c8191b2753482736d53f5&account_id=personal) — version retenue pour le banc et la Sentinelle.
+
+## Recette et décisions connexes
+
+- **#51 et #53** — Matériel confirmé par l'auteur : iPhone, iPad, PC Windows. Prévoir Safari sur les deux premiers et Chromium sur PC. Relever les modèles et versions lors des essais. Android reste à couvrir selon disponibilité. Aucun résultat de test déduit de cet inventaire.
+- **#134** — Direction des éveils du héros acceptée provisoirement. Garder la version actuelle pour la recette et prévoir une refonte complète ultérieure. Les seuils existants restent inchangés. Vérifier la lisibilité dans la mare et le portrait.
+- **#131** — Comparer chaque stade à taille de jeu sur fond du territoire, seul puis en banc. Vérifier que la tribu et le représentant restent identifiables sans particules, que les longues nageoires ne sont pas coupées et que les reflets ne masquent pas le héros. La revue des textes longs reste distincte.
