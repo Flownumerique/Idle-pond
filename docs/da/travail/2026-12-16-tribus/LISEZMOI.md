@@ -17,7 +17,22 @@ Pixel art à toutes les étapes, y compris les reflets, les particules et les an
 | III · Organisé | Niveau requis et premier aménagement associé | Motifs collectifs et premier artisanat |
 | IV · Civilisé | Niveau avancé et développement territorial | Parures et traditions propres au peuple |
 
-Les seuils, les aménagements précis et le calcul après renaissance restent à définir. Aucun coût supplémentaire décidé. Pour la première comparaison, conserver les cadres existants de 39 × 27 px et 94 × 58 px. Les formats 48 × 32, 96 × 64 et 192 × 128 restent des pistes à tester.
+### Débloquer les spécialisations par la construction
+
+Décision du 16 décembre 2026 pour les 21 peuples. Chaque spécialisation possède un aménagement distinct, visible dans la mare à un emplacement prédéfini. Le joueur décide de sa construction depuis l’interface du territoire. La construction achevée ouvre uniquement la spécialisation correspondante. Les trois branches peuvent ensuite progresser en parallèle, sans ordre imposé entre elles.
+
+| Stade | Accès aux spécialisations |
+| --- | --- |
+| I · Sauvage | La tribu fonctionne sans spécialisation. |
+| II · Éveillé | Le joueur découvre les trois possibilités et le rôle de chaque aménagement. La découverte seule ne débloque rien. |
+| III · Organisé | Le joueur ouvre les branches une par une en construisant leurs aménagements respectifs. Les trois peuvent coexister dès ce stade. |
+| IV · Civilisé | Le joueur accède aux améliorations avancées des branches ouvertes. Les branches restantes nécessitent toujours leur propre construction. |
+
+Lors du réglage des seuils, vérifier que le premier aménagement requis pour atteindre le stade III est constructible sans exiger au préalable ce même stade. Les seuils, les coûts et les règles de renaissance restent à définir après les relevés de J2.
+
+### Recette visuelle
+
+Pour la première comparaison, conserver les cadres existants de 39 × 27 px et 94 × 58 px. Les formats 48 × 32, 96 × 64 et 192 × 128 restent des pistes à tester.
 
 ## I · La Noue — Sève
 
@@ -68,7 +83,17 @@ Les quatre stades communs décrivent le développement du peuple. La spécialisa
 | Dormeurs de boue | Basalte | Plaques gravées en terre cuite | Conservation |
 | Dormeurs de boue | Ocre | Nageoires souples et motifs ondulés | Connaissances |
 
-**Portée.** Le principe et les six variantes sont retenus. Les rôles précis, effets, coûts, conditions de déblocage, règles de cumul et de renaissance restent à arbitrer. Les spécialités ciblées restent gelées jusqu’aux relevés de la vraie partie J2 (#116). Aucun changement économique ici. Une variante visuelle antérieure comme Onde lunaire ne devient pas automatiquement une spécialisation.
+### Aménagements des Braises vives
+
+| Construction | Branche ouverte | Fonction |
+| --- | --- | --- |
+| Relais de départ | Étincelle | Départ en expédition |
+| Foyer de production de Mana | Charbon | Production de Mana |
+| Poste de prospection | Tison | Recherche de ressources |
+
+**Cas de recette.** Au stade III, construire le foyer seul ouvre Charbon. Ajouter le relais conserve Charbon et ouvre Étincelle. Le poste de prospection ouvre enfin Tison. Vérifier que les trois aménagements restent visibles et que chaque branche peut encore progresser. Refaire le test dans un autre ordre.
+
+**Portée.** Les six variantes et le déblocage par construction sont retenus. Les aménagements des Dormeurs de boue, les effets précis, les coûts, les prérequis détaillés et les règles de cumul et de renaissance restent à arbitrer. Les spécialités ciblées restent gelées jusqu’aux relevés de la vraie partie J2 (#116). Aucun changement économique ici. Une variante visuelle antérieure comme Onde lunaire ne devient pas automatiquement une spécialisation.
 
 ### Autres propositions de la Faille
 
