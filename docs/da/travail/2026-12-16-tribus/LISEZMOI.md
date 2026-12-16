@@ -2,13 +2,13 @@
 
 Suivi [#131](https://github.com/Flownumerique/Idle-pond/issues/131) · [Codex](../../../CODEX.md) · [Comparatif du 10 décembre](../2026-12-10-tribus/LISEZMOI.md)
 
-La direction commune concerne les 21 tribus, y compris les six premières qui n'avaient pas changé le 10 décembre. Quatorze tribus ont été examinées, de la Noue à la Fosse. Les sept tribus de la Faille et de la Saumure restent à valider. Les planches servent de références pour redessiner les sprites. La validation dans la mare et dans les portraits reste à faire.
+La direction commune concerne les 21 tribus, y compris les six premières qui n'avaient pas changé le 10 décembre. Quatorze tribus ont été examinées, de la Noue à la Fosse. La Faille est en cours de revue. Les trois tribus de la Saumure restent à présenter. Les planches servent de références pour redessiner les sprites. La validation dans la mare et dans les portraits reste à faire.
 
 ## Règles communes
 
 Pixel art à toutes les étapes, y compris les reflets, les particules et les animations image par image. Contours nets, aplats de couleur, contrastes lisibles à petite échelle. Soigner la silhouette, les yeux et les nageoires dès la découverte. Garder une anatomie aquatique. Les matériaux et les motifs racontent la culture locale. Réserver les détails les plus fins aux représentants. Conserver les signes distinctifs dans la troupe, même sans effets.
 
-**Option D retenue.** La progression de la tribu et les aménagements de son territoire déterminent ensemble son aspect.
+**Évolution visuelle (option D).** La progression de la tribu et les aménagements de son territoire déterminent ensemble son aspect.
 
 | Stade | Condition de principe | Ce que le joueur voit |
 | --- | --- | --- |
@@ -51,6 +51,29 @@ Planche acceptée le 16 décembre. Les quatre évolutions restent dans la direct
 - **Dormeurs de la Fosse** — Silure massif, tête large, regard assoupi. Le givre poudre le dos, puis apparaissent des plaques gravées. Les longs barbillons de l’Ancêtre se ramifient comme des racines blanches.
 - **Esturgeons de quartz** — Garder le museau en éperon et la queue asymétrique. Les écussons deviennent des plaques de quartz imbriquées. Une fissure bleue lumineuse distingue la cuirasse du Gardien des eaux.
 
+## V · La Faille — Braise
+
+### Spécialisations parallèles (option D validée le 16 décembre)
+
+Chaque peuple dispose de trois spécialisations propres à son identité. Le joueur peut débloquer et développer chacune indépendamment, puis faire progresser les trois simultanément. Aucune branche n’en remplace une autre. Le joueur peut investir dans sa première spécialisation après avoir ouvert les deux autres.
+
+Les quatre stades communs décrivent le développement du peuple. La spécialisation indique le rôle d’un groupe au sein du peuple. Conserver les trois variantes de chaque étude sur un même plan. En particulier, Argile ne se transforme pas en Basalte puis en Ocre. Les deux peuples ci-dessous constituent le premier cas de conception.
+
+| Peuple | Variante retenue | Repère en pixel art | Rôle proposé à tester |
+| --- | --- | --- | --- |
+| Braises vives | Étincelle | Silhouette effilée jaune soufre | Expéditions |
+| Braises vives | Charbon | Dos anthracite ponctué de braises | Production de Mana |
+| Braises vives | Tison | Rayures sombres et nageoires ardentes | Découverte de ressources |
+| Dormeurs de boue | Argile | Corps allongé et spirale lumineuse | Construction |
+| Dormeurs de boue | Basalte | Plaques gravées en terre cuite | Conservation |
+| Dormeurs de boue | Ocre | Nageoires souples et motifs ondulés | Connaissances |
+
+**Portée.** Le principe et les six variantes sont retenus. Les rôles précis, effets, coûts, conditions de déblocage, règles de cumul et de renaissance restent à arbitrer. Les spécialités ciblées restent gelées jusqu’aux relevés de la vraie partie J2 (#116). Aucun changement économique ici. Une variante visuelle antérieure comme Onde lunaire ne devient pas automatiquement une spécialisation.
+
+### Autres propositions de la Faille
+
+Les Salamandres développent leurs branchies de braise. Les Dragonnets se distinguent par leur crête, leurs écailles en losanges et leur souffle de vapeur.
+
 ## Références visuelles
 
 Liens privés de l'auteur. Les PNG ne sont pas inclus dans le dépôt. Pour l’Aven, les deux études complémentaires font foi pour les espèces concernées.
@@ -61,6 +84,9 @@ Liens privés de l'auteur. Les PNG ne sont pas inclus dans le dépôt. Pour l’
 - [Archers du récif et hachettes-miroirs.png](https://chatgpt.com/library?file_id=libfile_3af04ba0bde88191bc3a1903c2244066&account_id=personal) — retenir les deux Hachettes. Les trois Archers sont des recherches intermédiaires.
 - [Deux archers du récif en pixel art.png](https://chatgpt.com/library?file_id=libfile_deae342bac5c8191b2753482736d53f5&account_id=personal) — version retenue pour le banc et la Sentinelle.
 - [Bestiaire glacé de la Fosse.png](https://chatgpt.com/library?file_id=libfile_468a2fe3f7188191af03960198e703fc&account_id=personal)
+
+- [La Faille : bestiaire des sources ardentes.png](https://chatgpt.com/library?file_id=libfile_d6a841310904819189af5727ec40756b&account_id=personal) — étude initiale.
+- [La Faille : six créatures pixel art.png](https://chatgpt.com/library?file_id=libfile_856372f342e88191a05b8014522a4005&account_id=personal) — référence retenue pour les trois variantes de chacun des deux peuples.
 
 ## Recette et décisions connexes
 
