@@ -268,7 +268,7 @@ Le héros reste un poisson doré reconnaissable à ses quatre tailles. Les marqu
 | Braise | Cuirasse de la Braise, écailles épaissies | Veines incandescentes |
 | Sel | Aucune marque corporelle. Sa marque reste la pierre. | Reflets nacrés autour du héros |
 
-La forme d’équilibre réunit les affinités très tard dans le récit. Préserver la silhouette, l’or et les yeux du héros. Le Sel ne devient jamais une sixième marque corporelle. Le seuil de cette forme reste à définir.
+La forme d’équilibre réunit les affinités très tard dans le récit. Préserver la silhouette, l’or et les yeux du héros. Le Sel ne devient jamais une sixième marque corporelle. Le chemin vers cette forme passe par trois hybrides complémentaires.
 
 Trois axes envisagés dans les connaissances : puissance de l’effet, durée d’activation et rayonnement territorial. Leurs coûts, leur articulation avec les cinq rangs de maîtrise et les limites de cumul restent à tester.
 
@@ -289,6 +289,34 @@ Récompenses cosmétiques tardives envisagées. L’étude compare les silhouett
 | Équilibre | Trois grands voiles dorés et turquoise, nervures de givre et accents violets |
 
 Comparer la lisibilité en petit format, particules désactivées. Pour le Sel, conserver une trace externe fixe en mouvement réduit. Vérifier le cadrage des nageoires dans la mare et le portrait.
+
+### Chemins de l’Équilibre — option D validée
+
+Les six affinités se combinent deux à deux en quinze formes mythiques hybrides. Chaque paire est unique, quel que soit l’ordre. Le joueur collectionne les formes au fil des renaissances et peut revenir librement à une apparence acquise. Distinguer la collection cosmétique de la combinaison temporaire des pouvoirs actifs. Elle ne crée pas quinze pouvoirs supplémentaires.
+
+**Condition d’Équilibre.** Parmi les hybrides acquis, il doit exister trois paires qui couvrent chacune des six magies exactement une fois. Les hybrides supplémentaires permettent de perfectionner l’apparence et d’ouvrir d’autres chemins. Ils ne sont pas requis pour le premier accès. Le choix du trio peut nuancer l’apparence finale. Les conditions d’obtention de chaque hybride et le détail des variations restent à préciser.
+
+**Organisation des études graphiques.** Il existe quinze chemins complets distincts. Les cinq planches proposées ci-dessous permettent de présenter les quinze hybrides une fois chacun. Le joueur peut combiner librement des hybrides de planches différentes. Les noms restent des noms de travail.
+
+| Planche | Magies | Hybride |
+| --- | --- | --- |
+| 1 | Sève + Courant | Floraison |
+| 1 | Éclat + Gel | Orage de verre |
+| 1 | Braise + Sel | Perle de feu |
+| 2 | Sève + Éclat | Luciole |
+| 2 | Courant + Sel | Marée ancestrale |
+| 2 | Gel + Braise | Obsidienne |
+| 3 | Sève + Gel | Jardin de cristal |
+| 3 | Courant + Braise | Vapeur |
+| 3 | Éclat + Sel | Constellation oubliée |
+| 4 | Sève + Braise | Phénix végétal |
+| 4 | Courant + Éclat | Tempête |
+| 4 | Gel + Sel | Glacier éternel |
+| 5 | Sève + Sel | Racines éternelles |
+| 5 | Courant + Gel | Cascade de glace |
+| 5 | Éclat + Braise | Éruption solaire |
+
+**Recette.** Floraison, Orage de verre et Perle de feu ouvrent l’Équilibre. Luciole, Cascade de glace et Perle de feu aussi, même si les planches diffèrent. Floraison, Luciole et Perle de feu répètent la Sève et omettent le Gel. Ajouter Cascade de glace doit rendre l’ensemble éligible sans retirer Floraison. Vérifier les 15 trios valides parmi les 455 combinaisons de trois formes distinctes. Ne jamais dévoiler les magies inconnues.
 
 ### Pilote des charges — proposition à arbitrer
 
