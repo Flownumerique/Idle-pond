@@ -296,6 +296,12 @@ Les six affinités se combinent deux à deux en quinze formes mythiques hybrides
 
 **Condition d’Équilibre.** Parmi les hybrides acquis, il doit exister trois paires qui couvrent chacune des six magies exactement une fois. Les hybrides supplémentaires permettent de perfectionner l’apparence et d’ouvrir d’autres chemins. Ils ne sont pas requis pour le premier accès. Le choix du trio peut nuancer l’apparence finale. Les conditions d’obtention de chaque hybride et le détail des variations restent à préciser.
 
+**Deuxième chemin validé.** Luciole associe les feuilles et leurs nervures lumineuses. Marée ancestrale réunit les voiles du Courant et les cristaux de Sel dans le sillage. Obsidienne porte une dorsale de verre volcanique bordée de glace et parcourue de fissures incandescentes. Leur Équilibre conserve le visage et le corps dorés.
+
+**Personnalisation avancée validée en principe.** Après la maîtrise de plusieurs chemins, le joueur compose son apparence d’Équilibre à partir des hybrides débloqués, y compris ceux de trios différents. Cinq éléments sont personnalisables. Exemple : dorsale d’Obsidienne, queue de Marée ancestrale, branchies de Floraison, motifs d’Orage de verre et aura de Perle de feu. Le Sel reste visible dans l’eau autour du héros. La composition est cosmétique et ne modifie ni les pouvoirs ni la condition des six magies. Le nombre exact de chemins requis reste à décider.
+
+**Recette proposée.** Prévisualiser les cinq éléments, annuler sans modifier le héros puis appliquer et recharger. Vérifier la lisibilité aux quatre tailles, en portrait et dans la mare. Tester le retour à l’apparence du trio et le mouvement réduit.
+
 **Organisation des études graphiques.** Il existe quinze chemins complets distincts. Les cinq planches proposées ci-dessous permettent de présenter les quinze hybrides une fois chacun. Le joueur peut combiner librement des hybrides de planches différentes. Les noms restent des noms de travail.
 
 | Planche | Magies | Hybride |
