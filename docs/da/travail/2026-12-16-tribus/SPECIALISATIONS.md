@@ -159,6 +159,28 @@ Le Carnet distingue ce qui est connu, possédé dans cette vie ou conservé. Une
 
 **Recette.** Vérifier les limites à 99, 100 et 101 entrées, la survie d’une première découverte à la rotation et à la renaissance, la reprise sans doublon et l’absence de second gain lors d’une relecture. Tester un souvenir d’un lieu redevenu inaccessible.
 
+### Mémoire du royaume — option C validée
+
+Les Chroniques gardent le souvenir des vies. Dans la mare, des vestiges, des réactions instinctives des peuples et des monuments commémoratifs rendent cette histoire visible. Ces signes n’accordent aucun avantage économique. Seules les règles de conservation acquises au Souffle déterminent les gains conservés. Une trace ne rouvre aucune galerie, ne rend aucun ralliement gratuit et ne transforme pas un ancien bâtiment en aménagement actif.
+
+**Vestiges.** Quelques fleurs pour un jardin disparu, des fondations moussues pour une ancienne civilisation, un fragment décoratif après une expédition exceptionnelle, une gravure après une harmonie ou des ruines pour un ancien royaume. Le fragment ne doit pas ressembler à une relique à ramasser. Distinguer une trace du refuge réellement habité et des aménagements conservés. Respecter les lieux accessibles et les révélations du [Codex](../../../CODEX.md), notamment le refuge à partir de l’acte IV.
+
+**Retrouvailles.** À la première rencontre, le peuple observe le héros avec prudence. Aux suivantes, une familiarité apparaît dans les mouvements, puis un accueil collectif. Une ancienne civilisation peut donner lieu à une cérémonie et une Apogée passée à une manifestation exceptionnelle. Le peuple reste à convaincre selon les règles de la vie en cours. Aucun dialogue ne suppose que les mêmes individus ont vécu les vies précédentes.
+
+**Monuments.** Emplacements prédéfinis, souvenir permanent. Les noms ci-dessous sont des appellations de travail. Ne montrer un monument que dans un lieu accessible et au stade narratif approprié.
+
+| Monument envisagé | Accomplissement | Précaution narrative |
+| --- | --- | --- |
+| Pierre des origines | Première renaissance | Proposer un simple galet sans nom révélateur avant l’acte VII. Il ne révèle pas la source de l’eau. |
+| Arche des peuples | Tous les peuples d’un territoire rencontrés | Silhouette distincte de l’arche du refuge. |
+| Jardin des souvenirs | Plusieurs civilisations développées | Rester distinct des Jardins flottants et des jardins de Sève. |
+| Sanctuaire des harmonies | Harmonies suprêmes accomplies | Nombre d’Apogées à préciser. |
+| Trône des profondeurs | Accomplissement narratif final | Arbitrage de récit requis. La fin actuelle du Codex accorde un aller-retour, sans couronnement. Proposition alternative à examiner : le Seuil du retour. |
+
+**Pilote proposé dans la Noue.** Après la renaissance, une fleur pâle subsiste au bord de l’ancien jardin des Cultivateurs, si sa construction passée est attestée et si le jardin a disparu. Le toucher ouvre le souvenir correspondant. À la prochaine rencontre, les Vairons esquissent un cercle avant de se disperser. Une fois le jardin rebâti, intégrer la fleur à sa végétation. Limiter la scène à une trace par emplacement, sans empilement au fil des vies.
+
+**Recette.** Comparer une première vie, une vie après disparition du jardin et une vie avec conservation effective. Vérifier le ralliement, les coûts et le débit à état économique égal. Recharger la sauvegarde sans dupliquer la trace. En mouvement réduit, préférer une posture collective fixe. Ne déduire aucun accomplissement absent de la sauvegarde.
+
 ### Proposition à arbitrer — objectifs en attente
 
 - **Mana insuffisant** — continuer l’épargne selon le réglage choisi. Garder la cible active.
