@@ -181,13 +181,41 @@ tranche. La conservation acquise (conception §5) attend une cavité qui la just
 | Q1 | Avant qu'Explorer existe, où s'achète la **première** ouverture (N-4) ? Explorer ne peut pas porter l'achat qui le révèle. | Explorer paraît à la **découverte** (§4) : il existe donc déjà quand N-4 devient achetable. La question disparaît si ce prédicat est retenu. |
 | Q2 | Valider N-4 : un vestige des loches, paroi droite, creux 3 ? | Oui, ou la refuser : Explorer garde alors le seuil du Gour. |
 | Q3 | L'ouverture de N-4 n'a **aucun effet de production** ? | Oui. Un effet ferait un cinquième achat de production pour la Noue, ce que la fiche du 12 décembre et le gel de C8 écartent. |
-| Q4 | Le prix de N-4 : 1× `CoutBaseDuPalier(5)` ? | À simuler en 4d avec 0,5× et 2× sur la vie 1 (temps perdu sur la descente). |
+| Q4 | Le prix de N-4 : 1× `CoutBaseDuPalier(5)` ? | Oui : mesuré en 4d (§7), 4 min de retard au Gour en vie 1, rien ensuite. |
 | Q5 | Le bras de gauche (N-2) reste un développement de Mare, hors Explorer ? | Oui (§2, N-2). |
 | Q6 | L'achat du refuge passe à Mare › Aménagements quand l'onglet existera ? | Oui, conformément au 15 décembre ; sans changer son prix ni ses règles. |
 
-## 7. Ce qui suit
+## 7. Mesure 4d du prix de N-4 (16 décembre)
 
-- **4d** : simuler le prix de N-4 sur la vie 1, avec le simulateur, avant toute constante.
+Outil : `Assets/IdlePond/Tests/MesureDuPassageDesLochesTests.cs` (`Explicit`, à la demande). Il
+tourne dans Unity (`outils/unity.sh tests EditMode IdlePond.Tests.MesureDuPassageDesLochesTests`)
+ou sous .NET, et écrit `Logs/mesures/passage-des-loches.md`. Simulateur de référence, graine 7,
+trois vies, pas d'une minute. La cavité est **émulée** : son prix est retiré du mana une fois par
+vie, sans effet en retour. Aucune constante ni aucun registre ne bouge.
+
+| Prix (vie 1) | Retard au Gour, si le joueur épargne dès la découverte | Retard en fin de vie |
+|---|---:|---:|
+| ×0,5 = 995 mana | 1 min | 0 |
+| ×1 = 1 991 mana | **4 min** | 0 |
+| ×2 = 3 981 mana | 7 min | 0 |
+
+- **Vie 1** : les loches sont accueillies et le creux 3 ouvert à **22 min** ; le Gour est percé à
+  **27 min** sans la cavité. Au prix ×1, épargner pour elle coûte 4 minutes, soit environ 15 % du
+  temps jusqu'au Gour : un vrai choix, sans blocage. Un joueur qui n'achète que s'il lui reste
+  du mana (« opportuniste ») l'ouvre juste après le Gour, sans retard.
+- **Vies 2 et 3** : tout arrive à la première minute (découverte, achat, Gour). Le prix ne pèse
+  plus rien, comme les achats de la Noue (Finding 17).
+- **La fin de la vie ne bouge pas** (188 min en vie 1), à aucun prix.
+
+**Ce que cela dit de N-4.** En vie 1, elle ne révélerait Explorer que **cinq minutes** avant la
+percée du Gour, qui le révèle de toute façon. Son intérêt pour la navigation est donc mince. Il
+reste celui d'une première cavité à ouvrir dans la Noue, avec ses états visuels, avant le Gour.
+C'est une donnée pour Q2 : valider N-4 pour ce qu'elle montre, pas pour avancer Explorer.
+Pour Q4, si N-4 est validée, **×1** est le seul prix qui pèse sans freiner.
+
+## 8. Ce qui suit
+
+- **4d** : fait pour N-4 (§7). Reste le chiffrage d'éventuelles autres cavités, une fois Q2 tranchée.
 - **4b** : la planche de la Noue peut montrer N-4 dans ses états découverte et débloquée, à côté
   de N-3, sans jamais montrer une arche avant « Un endroit ».
 - **4e** : maquette d'Explorer à sa première apparition, avec une seule cible (N-4) et la percée
