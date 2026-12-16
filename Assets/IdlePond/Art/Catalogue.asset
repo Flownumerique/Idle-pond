@@ -470,6 +470,20 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 485575b628c04731b779cbf8c6a93faa, type: 3}
     - {fileID: 21300000, guid: 2f8140a4d64247fcb292e88c7b1fda76, type: 3}
     - {fileID: 21300000, guid: 40292094d6ac4d3898861f28d1912485, type: 3}
+  - Nom: egare-lobe-restaure
+    Images:
+    - {fileID: 21300000, guid: 433031ae877c3304b8e8d354ccdc9890, type: 3}
+    - {fileID: 21300000, guid: 0ca9ec652625fce4896dd57052408a8e, type: 3}
+    - {fileID: 21300000, guid: 29dbcd22190c0af4981bae10705971a5, type: 3}
+  - Nom: egare-feuille-restaure
+    Images:
+    - {fileID: 21300000, guid: 059d10e8bd4d7e54f83dadb60e89718e, type: 3}
+    - {fileID: 21300000, guid: 0b59e448ab83714488fe2753d35c523c, type: 3}
+  - Nom: egare-bossu-restaure
+    Images:
+    - {fileID: 21300000, guid: 98535559351b48d4ba29b745f0c6d0ca, type: 3}
+    - {fileID: 21300000, guid: 1e06be139f8cb6c4897aec2db8e499fb, type: 3}
+    - {fileID: 21300000, guid: 125645b9568f8fd4f9f415a449f27b98, type: 3}
   Decors:
   - Assise: noue
     Eaux:

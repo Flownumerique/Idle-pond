@@ -42,6 +42,10 @@ namespace IdlePond.Jeu.Scene
         public const string EGARE_LOBE = "egare-lobe";
         public const string EGARE_FEUILLE = "egare-feuille";
         public const string EGARE_BOSSU = "egare-bossu";
+        /// Une fois le refuge aménagé (2026-12-16), ils retrouvent légèrement leurs couleurs :
+        /// une seconde série d'images, au même cadre (`outils/da/egares.py`).
+        public const string SUFFIXE_RESTAURE = "-restaure";
+        public static string Restaure(string egare) => egare + SUFFIXE_RESTAURE;
 
         /// Les dessins (`outils/da/faune.py`) : le cadre commun de chaque bête et son nombre
         /// d'images.
@@ -60,9 +64,13 @@ namespace IdlePond.Jeu.Scene
                 [OEUFS] = (new Cadre(7, 5), 1),
                 [FEUILLE] = (new Cadre(6, 4), 2),
                 [FLEUR] = (new Cadre(7, 9), 3),
-                [EGARE_LOBE] = (new Cadre(18, 9), 3),
-                [EGARE_FEUILLE] = (new Cadre(18, 7), 2),
-                [EGARE_BOSSU] = (new Cadre(17, 10), 3),
+                // Agrandis de 15 à 20 % le 2026-12-16 (lisibles un à un sur téléphone).
+                [EGARE_LOBE] = (new Cadre(21, 11), 3),
+                [EGARE_FEUILLE] = (new Cadre(21, 8), 2),
+                [EGARE_BOSSU] = (new Cadre(20, 12), 3),
+                [Restaure(EGARE_LOBE)] = (new Cadre(21, 11), 3),
+                [Restaure(EGARE_FEUILLE)] = (new Cadre(21, 8), 2),
+                [Restaure(EGARE_BOSSU)] = (new Cadre(20, 12), 3),
             };
 
         public const int LIBELLULES = 2;
