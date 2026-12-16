@@ -230,7 +230,40 @@ Le jour et la lune suivent une horloge du jeu indépendante de l’heure locale.
 
 **Saisons et météo.** Conserver les saisons existantes du calendrier de l’appareil et leurs conditions de faune. Enrichir le printemps par les fleurs et le pollen, l’été par les insectes et la végétation, l’automne par les feuilles et migrations, l’hiver par la glace et une nage visuellement plus lente. Ne modifier aucun débit. Prévoir des épisodes de pluie légère ou forte, d’orage, de brume, de vent, de neige et d’éclaircie. Préserver une lecture stable en mouvement réduit.
 
-**Maîtrise tardive des éléments.** Le principe d’une connaissance permettant d’influencer temporairement certains phénomènes naturels est retenu. Les phénomènes disponibles, le coût éventuel, la durée et les conditions narratives restent à arbitrer. Ne pas anticiper l’ascension du héros.
+### Pouvoirs du héros — direction validée
+
+Une connaissance tardive donne au héros une influence temporaire sur les phénomènes des magies découvertes. L’activation est manuelle au départ. Une automatisation pourra être débloquée très tard. La réserve de charges est commune aux six pouvoirs et se reconstitue naturellement, y compris pendant l’absence. Des runes autour du portrait indiquent les charges sans ajouter de barre permanente. Elles restent un indicateur d’interface, distinct des marques corporelles et des éveils. La Saumure n’ajoute aucune marque au héros. Les charges ne puisent ni dans le Mana ni dans le Souffle.
+
+| Magie | Pouvoir | Effet de référence à équilibrer |
+| --- | --- | --- |
+| Sève | Éveil de la Sève | Floraison et stimulation temporaire de la production |
+| Courant | Appel du Courant | Accélération temporaire des expéditions |
+| Éclat | Décharge céleste | Pic de production de Mana |
+| Gel | Souffle du Gel | Suspension du décompte des bonus actifs admissibles |
+| Braise | Renaissance des Braises | Accélération du développement des tribus, sans déclencher de renaissance |
+| Sel | Mémoire du Sel | Réactivation temporaire d’un effet déjà conservé, sans nouvelle conservation |
+
+Chaque activation transforme visiblement l’environnement. Prévoir un état fixe en mouvement réduit. Conserver les conditions de révélation du récit.
+
+| Rang de maîtrise | Possibilité |
+| --- | --- |
+| I · Sensibilité | Percevoir une manifestation naturelle |
+| II · Affinité | Amplifier une manifestation présente |
+| III · Invocation | La déclencher volontairement |
+| IV · Domination | Étendre son influence à plusieurs territoires |
+| V · Harmonie | Combiner des magies selon des associations prédéfinies |
+
+Ce rang de maîtrise est distinct de l’harmonie des trois branches d’un peuple. Associations proposées pour le premier catalogue : Sève et Courant pour la dispersion du pollen, Courant et Éclat pour l’orage sous-marin, Gel et Éclat pour les cristaux conducteurs, Braise et Gel pour les sources thermales, Sel et Sève pour la floraison des souvenirs.
+
+### Pilote des charges — proposition à arbitrer
+
+Tester trois charges communes, une charge récupérée toutes les dix minutes, une pour un pouvoir simple et deux pour une combinaison. Conserver la progression partielle jusqu’au plafond, sans crédit supplémentaire au-delà. Au retour, appliquer une seule fois le temps écoulé. Ne jamais activer automatiquement un pouvoir pendant l’absence dans ce pilote.
+
+Depuis le portrait, sélectionner une magie connue, lire l’effet, la cible, la durée et le coût, puis confirmer. Pour une combinaison, prévisualiser le résultat et dépenser les deux charges en une seule opération. Annuler ou perdre la cible avant confirmation ne consomme rien. En l’absence d’expédition, expliquer pourquoi l’Appel du Courant attend. Le Gel ne suspend ni sa propre fin ni la recharge. Aucun cumul récursif via le Sel.
+
+Exemple de recette : partir de trois charges, lancer une combinaison puis quitter avec une charge et aucune progression partielle. Après quinze minutes, retrouver deux charges et cinq minutes avant la suivante. Recharger immédiatement ne crédite rien de plus. Tester aussi le plafond et l’annulation.
+
+Restent à décider après essais : capacité et cadence définitives, durée, chevauchement, périmètre des effets admissibles, prérequis, sort des charges à la renaissance et conditions d’automatisation.
 
 ### Proposition de recette — reprendre après une absence
 
