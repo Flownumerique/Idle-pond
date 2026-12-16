@@ -1157,6 +1157,9 @@ namespace IdlePond.Noyau.Donnees
             /// #41 (revue Exploration) : la fiche d'un lieu atteint — ses tribus, et où aller.
             public const string TRIBUS_ACCUEILLIES = "Tribus accueillies : {0} / {1}";
             public const string LIEU_VISITER = "Visiter";
+            /// #41 : replier ou montrer la miniature du lieu, dans sa fiche (volet intermédiaire).
+            public const string LIEU_REPLIER_LA_CARTE = "Replier la carte";
+            public const string LIEU_VOIR_LA_CARTE = "Voir la carte du lieu";
             /// #99 : ce que « Le chemin connu » a refait seul, une fois par vie.
             public const string CHEMIN_REFAIT = "Ton chemin se refait seul : {0}, {1}.";
             public const string CHEMIN_UN_CREUX = "1 creux";

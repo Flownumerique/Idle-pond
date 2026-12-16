@@ -49,6 +49,8 @@ namespace IdlePond.Jeu.UI
             public Label Magie;
             public Label Marque;
             public VisualElement Liens;
+            public ApercuDuLieu Apercu;
+            public Label Repli;
         }
 
         /// <summary>
@@ -59,6 +61,15 @@ namespace IdlePond.Jeu.UI
         public Action<string> SurVisiter { get; set; }
         public Action<string> SurAmeliorations { get; set; }
         public Action<string> SurCarnet { get; set; }
+        /// #41 : la miniature du lieu. Les sprites des tribus et du héros (le catalogue de la
+        /// scène), la bande que montre la caméra, et le toucher d'un creux (sa bande, la hauteur
+        /// d'un creux à l'écran).
+        public Func<string, UnityEngine.Sprite> SpriteDeLEspece { get; set; }
+        public Func<int, UnityEngine.Sprite> SpriteDuHeros { get; set; }
+        public Func<int?> BandeObservee { get; set; }
+        public Action<int, float> SurCreux { get; set; }
+        /// La miniature est repliée (au volet intermédiaire), le temps de la session.
+        public bool ApercuReplie { get; private set; }
 
         readonly List<CarteDeLieu> cartes = new List<CarteDeLieu>();
         readonly Label lieuxAtteints;
@@ -110,7 +121,7 @@ namespace IdlePond.Jeu.UI
 
         /* ─── La construction ─────────────────────────────────────────────────────── */
 
-        static CarteDeLieu CreerCarteDeLieu(Assise lieu)
+        CarteDeLieu CreerCarteDeLieu(Assise lieu)
         {
             var carte = new CarteDeLieu { Lieu = lieu };
             carte.Racine = Elements.Conteneur("carte carte-de-lieu", "lieu-" + lieu.Id);
@@ -140,6 +151,20 @@ namespace IdlePond.Jeu.UI
             rail.Add(carte.Remplissage);
             carte.Maitrise.Add(rail);
 
+            // #41 (arbitrage du 2026-12-16) : la miniature du lieu, sous la maîtrise, avant ce
+            // qu'elle ouvre. Repliable ; le volet décide de sa hauteur (`Mare.uss`).
+            carte.Apercu = new ApercuDuLieu(lieu.Id, id => SpriteDeLEspece?.Invoke(id), stade => SpriteDuHeros?.Invoke(stade))
+            {
+                SurCreux = (bande, hauteur) => SurCreux?.Invoke(bande, hauteur),
+            };
+            carte.Maitrise.Add(carte.Apercu.Racine);
+            // Comme les liens de la fiche : un conteneur qui porte le toucher, son texte dedans.
+            var repli = Elements.Conteneur("lien apercu-du-lieu-repli", "apercu-repli-" + lieu.Id);
+            carte.Repli = Elements.Texte("xs", E.LIEU_REPLIER_LA_CARTE);
+            repli.Add(carte.Repli);
+            repli.AddManipulator(new Clic(() => Replier(!ApercuReplie)));
+            carte.Maitrise.Add(repli);
+
             // Ce que la maîtrise ouvre, dans l'ordre où elle l'ouvre.
             foreach (var bonus in RegistreDesBonus.DuLieu(lieu.Id).OrderBy(b => b.MaitriseRequise))
             {
@@ -166,6 +191,17 @@ namespace IdlePond.Jeu.UI
             carte.Liens = Elements.Conteneur("rangee-espece-liens carte-de-lieu-liens");
             carte.Racine.Add(carte.Liens);
             return carte;
+        }
+
+        /// Replier ou montrer la miniature de chaque lieu (une seule préférence, pour la session).
+        public void Replier(bool replie)
+        {
+            ApercuReplie = replie;
+            foreach (var carte in cartes)
+            {
+                Elements.Marquer(carte.Apercu.Racine, "apercu-du-lieu-replie", replie);
+                Elements.Poser(carte.Repli, replie ? E.LIEU_VOIR_LA_CARTE : E.LIEU_REPLIER_LA_CARTE);
+            }
         }
 
         void PoserLesLiens(CarteDeLieu carte)
@@ -220,6 +256,7 @@ namespace IdlePond.Jeu.UI
                     var maitrise = Economie.MaitriseDuLieu(etat, lieu);
                     Elements.Poser(carte.Compte, Format.Remplir(E.MAITRISE_SUR, maitrise, lieu.NombreDePaliers));
                     Elements.RegleLaLargeur(carte.Remplissage, maitrise / (double)lieu.NombreDePaliers);
+                    carte.Apercu.Rafraichir(etat, BandeObservee?.Invoke());
                     var plusBas = Math.Max(0, Math.Min(etat.Cycle.PaliersOuverts, lieu.IndexPremierPalier + lieu.NombreDePaliers) - 1);
                     Elements.Poser(carte.SousTitre, Format.JusquA(plusBas));
                     var tribus = Especes.Toutes.Where(e => e.Assise == lieu.Id).ToList();

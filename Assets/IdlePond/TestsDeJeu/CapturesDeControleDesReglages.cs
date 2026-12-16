@@ -1,8 +1,12 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using System.IO;
 using IdlePond.Jeu;
 using IdlePond.Jeu.UI;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -300,6 +304,9 @@ namespace IdlePond.TestsDeJeu
                     yield return new WaitForSeconds(0.3f);
                     Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-garde-des-reliques.png"));
 
+                    // #41 (arbitrage du 2026-12-16) : la miniature du lieu dans la fiche d'Explorer.
+                    yield return CapturerLesMiniatures(partie, interfaceDeLaMare, document, rt, dossier, CADRES[0].Nom);
+
                     panneau.targetTexture = null;
                     Object.Destroy(rt);
                 }
@@ -311,6 +318,73 @@ namespace IdlePond.TestsDeJeu
                 panneau.colorClearValue = couleur;
                 ServicesDePartie.Oublier();
             }
+        }
+
+        /// <summary>
+        /// #41 : la fiche de la Noue et sa miniature, en début de vie (les loches pas encore
+        /// accueillies, en silhouette), épanouie (bras, refuge tenu, passage ouvert, troupes) au
+        /// volet intermédiaire puis étendu, et la fiche du Gour une fois atteint.
+        /// </summary>
+        static IEnumerator CapturerLesMiniatures(Partie partie, RacineDeLInterface ui, UIDocument document, RenderTexture rt, string dossier, string cadre)
+        {
+            var base_ = partie.Etat;
+            EtatJeu Etat(int paliers, IDictionary<string, int> niveaux, string[] accueillies, IDictionary<string, int> bonus,
+                IReadOnlyDictionary<string, EntreeDAmenagement> amenagements, string[] cavites) => base_ with
+            {
+                Cycle = base_.Cycle with
+                {
+                    PaliersOuverts = paliers,
+                    Especes = niveaux.ToDictionary(kv => kv.Key, kv => new EtatEspece(true, kv.Value)),
+                    Bonus = new Dictionary<string, int>(bonus),
+                    CavitesOuvertes = cavites,
+                    CreuxDemandes = 0,
+                    Expedition = null,
+                },
+                Permanent = base_.Permanent with
+                {
+                    ProfondeurMaxAtteinte = Math.Max(paliers, base_.Permanent.ProfondeurMaxAtteinte),
+                    TribusAccueillies = accueillies,
+                    Amenagements = amenagements,
+                },
+            };
+            var aucun = new Dictionary<string, int>();
+            var sansAmenagement = new Dictionary<string, EntreeDAmenagement>();
+            IEnumerator Ecrire_(string nom, string lieu)
+            {
+                ui.Ouvrir(Tiroir.Debloquer);
+                yield return new WaitForSeconds(0.6f);
+                // La fiche du lieu en haut de la vue : son titre, sa maîtrise, sa miniature.
+                var tete = document.rootVisualElement.Q<VisualElement>("lieu-" + lieu);
+                var vue = tete?.GetFirstAncestorOfType<ScrollView>();
+                if (vue != null)
+                    vue.scrollOffset = new Vector2(0, vue.scrollOffset.y + tete.worldBound.yMin - vue.contentViewport.worldBound.yMin);
+                yield return new WaitForSeconds(0.4f);
+                Ecrire(rt, Path.Combine(dossier, $"ui-{cadre}-{nom}.png"));
+            }
+
+            partie.Remplacer(Etat(3, new Dictionary<string, int> { ["vairon"] = 6 }, new[] { "vairon" }, aucun, sansAmenagement, Array.Empty<string>()));
+            ui.ChoisirLaHauteur(HauteurDuVolet.Intermediaire);
+            yield return Ecrire_("explorer-noue-debut", "noue");
+
+            var epanouie = new Dictionary<string, int>
+            {
+                [IdlePond.Jeu.Scene.NoueElargie.VASE] = 5,
+                [IdlePond.Jeu.Scene.NoueElargie.HERBIER] = 5,
+                [IdlePond.Jeu.Scene.NoueElargie.RACINES] = 3,
+            };
+            var refugeTenu = new Dictionary<string, EntreeDAmenagement> { [Amenagements.REFUGE] = new EntreeDAmenagement(0, 0) };
+            partie.Remplacer(Etat(6, new Dictionary<string, int> { ["vairon"] = 120, ["loche"] = 9 }, new[] { "vairon", "loche" },
+                epanouie, refugeTenu, new[] { RegistreDesCavites.PASSAGE_DES_LOCHES }));
+            yield return Ecrire_("explorer-noue-epanouie", "noue");
+            ui.ChoisirLaHauteur(HauteurDuVolet.Etendu);
+            yield return Ecrire_("explorer-noue-epanouie-etendu", "noue");
+
+            var gour = Assises.Toutes[1];
+            partie.Remplacer(Etat(gour.IndexPremierPalier + 3, new Dictionary<string, int> { ["vairon"] = 40, ["loche"] = 20 },
+                new[] { "vairon", "loche" }, aucun, sansAmenagement, Array.Empty<string>()));
+            ui.ChoisirLaHauteur(HauteurDuVolet.Intermediaire);
+            yield return Ecrire_("explorer-gour", gour.Id);
+            ui.Ouvrir(Tiroir.Aucun);
         }
 
         /// Trois touchers sur la mare, capturés en plein vol (spec du toucher, §2).
