@@ -54,13 +54,40 @@ Les seuils sont des exemples à mesurer après J2. Aucun multiplicateur économi
 - **Automatisation progressive.** Après acquisition des connaissances correspondantes, le joueur active les branches individuellement et choisit entre trois priorités. Une réserve minimale de Mana protège les dépenses manuelles. Les premières constructions, les projets et la renaissance restent à l’initiative du joueur.
 - **Contrôle commun.** Réutiliser la pause générale et le moteur existants (#164). La fiche locale et l’Observatoire tardif de Mare (#57) partagent les mêmes réglages. Suspendre ne doit pas effacer les choix individuels. Voir [interface du monde continu, §2 octies](../../../UI-UX-V2-MARE-MONDE-CONTINU.md).
 
-### Proposition à arbitrer — répartition du Mana
+### Budget des automatismes — direction validée
 
-Réserve commune aux achats automatiques en Mana. À chaque dépense, recalculer le disponible au-dessus de la réserve. Parmi les branches activées et éligibles, servir la priorité la plus haute qui peut payer un niveau. À priorité égale, alterner les branches après chaque achat. Signaler lorsqu’une branche attend faute de budget. Les achats manuels restent libres et ne relancent pas un automatisme en pause.
+Une branche désactivée reste manuelle. Pour les branches actives, servir les priorités haute, normale puis faible. À priorité égale, alterner après chaque achat. La réserve limite les dépenses automatiques et reste accessible au joueur. Les exemples chiffrés illustrent les règles sans fixer l’équilibrage.
 
-Exemple fictif avec 1 000 Mana et 300 de réserve. Un niveau prioritaire à 800 attend. Un niveau normal à 200 peut passer. Il reste 800 Mana dont 500 disponibles pour l’automatisation. Ce choix favorise la progression continue, mais peut retarder un achat coûteux. Alternative à discuter : bloquer les priorités inférieures jusqu’à cet achat.
+| Mode de réserve | Ce que le joueur protège |
+| --- | --- |
+| Fixe | Un montant choisi, par exemple 10 000 Mana. En dessous de ce seuil, les automatismes ne dépensent rien. |
+| Pourcentage | Une part des nouveaux gains. À 20 %, un gain de 500 ajoute 100 à la réserve, une seule fois. |
+| Dynamique | Le coût d’un objectif choisi, par exemple un passage, une expédition ou une construction. Atteindre la cible ne confirme aucun achat manuel. |
 
-À préciser avant développement : ordre avec les autres automatismes, cadence, gains hors ligne, reprise après renaissance et migration des réglages. Tester la pause depuis les deux écrans et le cas où le solde est inférieur à la réserve.
+**Épargne progressive par défaut.** Si un achat prioritaire coûte trop cher, lui réserver une partie des gains. Les autres branches restent libres d’utiliser le surplus. Dans l’Observatoire avancé, le joueur peut conserver cette règle, passer en mode strict (les priorités inférieures attendent) ou opportuniste (le prochain achat éligible et abordable passe). Seul un manque de Mana justifie une attente budgétaire. Une branche dont un prérequis manque ne bloque pas la file.
+
+### Six profils de dépenses
+
+Déblocage progressif par les connaissances. Le joueur peut enregistrer plusieurs configurations et les rappeler sans reprendre chaque branche. La personnalisation complète arrive tardivement dans l’Observatoire.
+
+| Profil | Orientation |
+| --- | --- |
+| Croissance | Recrutement et niveaux des tribus |
+| Production | Production de Mana |
+| Exploration | Préparation des passages et expéditions |
+| Renaissance | Préparation de la prochaine vie, déclenchement manuel |
+| Équilibré | Répartition du développement entre les peuples |
+| Personnalisé | Réglage libre des branches et de leurs priorités |
+
+Les profils utilisent uniquement les automatismes acquis. Ils ne donnent aucune autorisation de première ouverture, de construction ou de renaissance. La pause générale reste prioritaire.
+
+### Proposition à arbitrer — changer de profil sans perdre son épargne
+
+Conserver la réserve et l’objectif au niveau du royaume. Un profil règle les priorités des branches déjà activées. Préserver les exclusions manuelles. Avant application, montrer les priorités modifiées, la somme protégée et le disponible. Changer de profil ne lance aucun achat immédiat. Si une épargne automatique en cours doit être réaffectée, proposer explicitement de la garder ou de la libérer.
+
+**Cas de recette.** En pause, avec 1 200 Mana dont 800 réservés à une expédition, passer d’Exploration à Production. Le solde reste de 1 200, la réserve de 800, le disponible de 400. La pause et les branches désactivées restent inchangées. Après reprise, un achat automatique de 450 attend et un achat de 400 ne peut passer que si la stratégie active le permet. Annuler le changement doit restituer la configuration initiale.
+
+À préciser avant développement : part des gains affectée à l’épargne progressive, articulation avec la réserve sans compter deux fois le même Mana, plafond du mode pourcentage, ordre avec les autres automatismes, cadence, absence, renaissance et migration. Vérifier la pause sur les deux écrans et le cas d’un solde inférieur à la réserve.
 
 ## Parcours de gestion proposé pour la recette
 
