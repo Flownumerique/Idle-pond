@@ -37,11 +37,13 @@ focus, verrouillage), le réseau, la mémoire et la fluidité sur appareil. C'es
    `outils/servir.py`). Noter le SHA : `git log -1 --format=%H`.
 2. Profil navigateur **dédié** ou fenêtre neuve ; jamais la partie personnelle. Préparer un
    code de partie d'avance (neuve, avancée proche d'une renaissance, ancien schéma) pour
-   l'import. **Parties de recette** (2026-12-14) : `bash outils/unity.sh tests EditMode
-   IdlePond.Tests.PartiesDeRecetteTests` écrit dans `Logs/recette/` dix codes relus par le vrai
-   import (vie 1 à deux tribus, percée du Gour, prête à renaître, expédition en route, Aven à
-   quatre creux, refuge proposé, bâti, réveil au refuge, Saumure, fond). Joueur simulé, graine 7 :
-   pour voir un moment, jamais pour mesurer le rythme. Vider IndexedDB entre deux parcours qui exigent une partie neuve
+   l'import. **Parties de recette** (versionnées, 2026-12-16) : `outils/recette/parties/` (liste, lignes servies et
+   codes dans `parties-de-recette.md` ; un `<id>.txt` et un `<id>.json` par partie). Régénérer :
+   `bash outils/unity.sh tests EditMode IdlePond.Tests.PartiesDeRecetteTests` (joueur simulé, graine 7 :
+   pour voir un moment, jamais pour mesurer le rythme). Mode d'emploi sur iPhone :
+   [recette/MODE-D-EMPLOI.md](recette/MODE-D-EMPLOI.md) ; rapport daté à remplir :
+   `python outils/recette/rapport.py modele`, tickets à fermer : `... rapport.py tickets <rapport>`.
+   Vider IndexedDB entre deux parcours qui exigent une partie neuve
    (devtools ▸ Application ▸ IndexedDB ▸ `/idbfs`).
 3. Matériel : Chromium ordinateur ; Safari iOS (réel) ; Android Chrome ; tablette si possible.
 4. Ouvrir le rapport (§5) et le remplir au fil de l'eau.
