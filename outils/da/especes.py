@@ -513,26 +513,35 @@ ESPECES=[
  # Les planches du 16 décembre 2026 (docs/da/travail/2026-12-16-tribus/references/) donnent la
  # livrée commune de chaque peuple : ce que ses trois spécialisations partagent. Le poisson de
  # troupe la porte au stade I ; les parures des spécialisations viendront avec elles.
- # La Noue, la Sève — le vairon : dos vert écaillé, ventre rouge, joue rouge, queue-feuille.
+ # La Noue, la Sève — le vairon (stade I) : dos vert, liseré clair, ventre rouge, nageoires vertes.
+ # La queue-feuille vient au stade III (Cultivateurs) ; le Coryphée la porte déjà.
  dict(nom='le vairon · le Chœur', seed=1, h=17, taper=0.5, cut=(0.32,0.6), joue='#FF5A4A', dos='#1E6A48', corps='#3FA070', ventre='#E8483A', reflet='#8AD8A8',
-      fin='#5DB07E', acc='#B8E86A', acc2='#6FA83A', tailtype='leaf', tail=13, tailh=6, dorsh=6, dorsx=-0.05, pect=3, eye=4.2, eyex=0.6, eyey=0.12,
-      extra=[semis('#1E6A48', 10, 1, 0.55)]),
+      fin='#5DB07E', acc='#B8E86A', acc2='#6FA83A', tailtype='fork', tail=12, tailh=6, dorsh=6, dorsx=-0.05, pect=3, eye=4.2, eyex=0.6, eyey=0.12,
+      extra=[semis('#1E6A48', 10, 1, 0.55)],
+      rep=dict(tailtype='leaf', tail=13)),
  # la loche : dorée, grosses taches brunes, barbillons ; la rune des devineresses.
  dict(nom='la loche · les Devineresses', seed=2, h=13, taper=0.7, cut=(0.35,0.66), dos='#8A5420', corps='#D89A40', ventre='#F0D9A0', reflet='#F0BC68', tache='#5A3418', spots=22,
       fin='#B8703A', tailtype='round', tail=7, tailh=5, dorsh=3, dorsx=-0.2, pect=2, eye=3.4, eyex=0.66, eyey=0.18, mouthy=0.35,
-      extra=[runes('#A060E0'), barbillons('#C8889A','#FFFFFF')]),
+      extra=[barbillons('#C8A070','#F0D9A0')],
+      # La Doyenne : la rune des devineresses et les barbillons qui luisent (stades III-IV).
+      rep=dict(extra=[runes('#40E0A0'), barbillons('#C8A070','#40E0A0')])),
  # Le Gour, le Courant — l'épinoche : vert écaillé, ventre orangé, épines rouges, œil bleu.
  dict(nom="l'épinoche · la Garde", seed=3, h=18, taper=0.42, joue='#FF8A60', cut=(0.33,0.58), dos='#2F5A35', corps='#5A9048', ventre='#E8502A', reflet='#A8D88A', gorge=True,
       fin='#7AB040', tailtype='fork', tail=9, tailh=6, dorsh=3, dorsx=-0.45, pect=4, eye=4.0, eyex=0.6, eyey=0.12, iris='#2F7FE0',
-      extra=[semis('#2F5A35', 10, 3, 0.5), epines('#D83A2A','#FF9A80')]),
+      extra=[semis('#2F5A35', 10, 3, 0.5), epines('#E8E0C8','#FFFFFF')],
+      # Le Capitaine de la Garde : les épines rougies (stade II).
+      rep=dict(extra=[semis('#2F5A35', 10, 3, 0.5), epines('#D83A2A','#FF9A80')])),
  # le chabot : brun sable moucheté, grandes pectorales en éventail, lichen jaune.
- dict(nom='le chabot · les Gardiens', seed=4, h=21, taper=0.3, cut=(0.4,0.7), dos='#6A5434', corps='#9A7E52', ventre='#D8C08A', reflet='#B8A070', tache='#3E2E1A', spots=26,
-      fin='#B89A68', tailtype='round', tail=7, tailh=5, dorsh=4, dorsx=-0.25, pect=7, eye=3.8, eyex=0.6, eyey=0.3, mouthy=0.3, iris='#2F7FE0',
-      extra=[lichen('#C8A040','#F0D070')]),
+ dict(nom='le chabot · les Gardiens', seed=4, h=21, taper=0.3, cut=(0.4,0.7), dos='#5A5850', corps='#8A8478', ventre='#C8C0A8', reflet='#A8A090', tache='#3A3830', spots=26,
+      fin='#C8B48A', tailtype='round', tail=7, tailh=5, dorsh=4, dorsx=-0.25, pect=7, eye=3.8, eyex=0.6, eyey=0.3, mouthy=0.3, iris='#2F7FE0',
+      # Le Vieux Gardien : le lichen jaune des Archivistes (stade III).
+      rep=dict(extra=[lichen('#C8A040','#F0D070')])),
  # la lamproie : violette, chevrons de lumière, ventouse rose dentée de rouge.
- dict(nom='la lamproie · les Pèlerines', seed=5, h=10, taper=0.6, cut=(0.35,0.62), dos='#5A3F7A', corps='#9B6FC0', ventre='#D9C8F0', reflet='#C4A8E8',
+ dict(nom='la lamproie · les Pèlerines', seed=5, h=10, taper=0.6, cut=(0.35,0.62), dos='#5A3F7A', corps='#9B6FC0', ventre='#D9C8F0', reflet='#C4A8E8', tache='#4A2E68', spots=12,
       fin='#7E60A8', tailtype='point', tail=8, tailh=4, dorsh=2, dorsx=-0.45, pect=0, eye=2.8, eyex=0.68, eyey=0.12, mouth='none', gill=0.3,
-      extra=[chevrons('#7FE0F0'), ventouse('#8A2030','#F0A0A8')]),
+      extra=[ventouse('#8A2030','#F0A0A8')],
+      # La Mère pèlerine : les signes de lumière sur le flanc (stade III).
+      rep=dict(extra=[chevrons('#7FE0F0'), ventouse('#8A2030','#9FF0FF')])),
  # l'ombre : argent gris finement écaillé, nageoires lilas, la grande voile.
  dict(nom="l'ombre · les Hérauts", seed=6, h=16, taper=0.5, cut=(0.32,0.6), joue='#F0A0A0', dos='#5A5C70', corps='#9A9CAC', ventre='#D4D4DE', reflet='#C0C2D0', tache='#4A4C60', spots=14,
       fin='#A890D8', acc='#C060F0', acc2='#FFE070', sail=13, sailcols=['#8A50E0','#40D0C0','#F070C0'], tailtype='fork', tail=9, tailh=6, dorsx=0, pect=3, eye=4.0, eyex=0.6, eyey=0.12),
@@ -559,43 +568,42 @@ ESPECES=[
  # le torpillon : prune sombre, longue anale ondulante, l'éclair blanc sur le flanc.
  dict(nom='le torpillon · les Foudroyés', seed=10, h=12, taper=0.75, cut=(0.36,0.68), dos='#1E1430', corps='#4A2E6A', ventre='#8A70A8', reflet='#6A5088', tache='#2A1C40', spots=6,
       fin='#A080D8', tailtype='point', tail=6, tailh=4, dorsh=1, dorsx=-0.5, pect=0, eye=2.8, eyex=0.7, eyey=0.15, gill=0.35, allonge=1.15, iris='#40B8E8',
-      derriere=[anale('#A080D8')], extra=[eclairs('#E8D8FF','#FFFFFF')],
+      derriere=[anale('#A080D8')], extra=[eclairs('#8A60C0','#C080FF')],
       # Le Grand Foudroyé : une cicatrice blanche en zigzag (un ornement, pas une lumière).
       rep=dict(dessus=[cicatrice('#F4F0FF')])),
  # La Fosse, le Gel — le givrin : un corps de verre bleu, l'arête et les côtes blanches.
- dict(nom='le givrin · les Tailleurs', seed=11, h=13, taper=0.5, cut=(0.3,0.6), dos='#2A5AA8', corps='#5A98E0', ventre='#9AC8F0', reflet='#B8DCFF',
-      fin='#7AB0F0', tailtype='fork', tail=8, tailh=5, dorsh=3, dorsx=-0.2, pect=2, eye=4.0, eyex=0.62, eyey=0.12, iris='#1E2A50',
+ dict(nom='le givrin · les Tailleurs', seed=11, h=13, taper=0.5, cut=(0.3,0.6), dos='#1E3A78', corps='#3A5AA0', ventre='#6A8AC8', reflet='#8AAAE0',
+      fin='#5A7AC0', tailtype='fork', tail=8, tailh=5, dorsh=3, dorsx=-0.2, pect=2, eye=4.0, eyex=0.62, eyey=0.12, iris='#1E2A50',
       extra=[aretes('#F0F8FF'), givre('#E8F4FF',6)],
       # Le Maître tailleur : une dorsale en lame de givre.
       rep=dict(lame='#E8F4FF', dorsh=9)),
  # l'aveugle-qui-chante : rose, sans yeux, la ligne latérale égrenée de perles.
  dict(nom="l'aveugle-qui-chante · le Chant", seed=12, h=13, taper=0.55, cut=(0.34,0.64), dos='#C86A98', corps='#E890B8', ventre='#F4C0D8', reflet='#F8D0E4',
       fin='#F0A0C8', tailtype='round', tail=7, tailh=5, dorsh=3, dorsx=-0.3, pect=4, eye=3.0, eyex=0.66, eyey=0.12, sans_oeil=True,
-      extra=[perles('#F4F0FF'), ondes('#F4C0E0')],
-      # Le Premier Chanteur : la gorge plus large.
-      rep=dict(bas=1.45, bas_u=0.55)),
+      extra=[ligne('#F4F0FF', y_rel=0.0)],
+      # Le Premier Chanteur : la gorge plus large, la ligne en perles, le chant.
+      rep=dict(bas=1.45, bas_u=0.55, extra=[perles('#F4F0FF'), ondes('#F4C0E0')])),
  # le silure : bleu nuit, regard assoupi, givre sur le dos, longs barbillons pâles.
- dict(nom='le silure · les Dormeurs', seed=13, h=17, taper=0.55, cut=(0.4,0.7), dos='#1E2450', corps='#3A4290', ventre='#6A74B8', reflet='#5058A8', tache='#161C40', spots=8,
+ dict(nom='le silure · les Dormeurs', seed=13, h=17, taper=0.55, cut=(0.4,0.7), dos='#1E2450', corps='#3A4290', ventre='#6A74B8', reflet='#5058A8', tache='#161C40', spots=16,
       fin='#4A54A0', tailtype='round', tail=7, tailh=5, dorsh=2, dorsx=-0.35, pect=4, eye=2.6, eyex=0.74, eyey=0.25, mouthy=0.3, allonge=0.92, endormi=True,
-      extra=[givre_du_dos('#E8F4FF', 13), barbillons('#C8D4F0','#FFFFFF'), racines('#C8D4F0')],
+      extra=[barbillons('#C8D4F0','#FFFFFF'), racines('#C8D4F0')],
       # L'Ancêtre : couvert de givre fin.
-      rep=dict(dessus=[semis('#E8F4FF', 22, 13)])),
+      rep=dict(extra=[givre_du_dos('#E8F4FF', 13), barbillons('#C8D4F0','#FFFFFF'), racines('#C8D4F0')], dessus=[semis('#E8F4FF', 22, 13)])),
  # l'esturgeon de quartz : bleu-violet, rostre en éperon, rang d'écussons cyan.
  dict(nom="l'esturgeon · les Quartz", seed=14, h=12, taper=0.55, cut=(0.36,0.64), dos='#2E3270', corps='#5A62A8', ventre='#A8B0E0', reflet='#7A82C0',
       fin='#6A70B8', tailtype='fork', tail=9, tailh=6, dorsh=3, dorsx=-0.5, pect=3, eye=2.8, eyex=0.62, eyey=0.15, mouth='none', allonge=0.95,
-      derriere=[museau('#7A82C0')], extra=[ecussons('#40E8FF')],
-      # Le Gardien : une plaque fendue.
-      rep=dict(dessus=[fente('#161A40')])),
- # La Faille, la Braise — les Braises vives : soufre et orangé, la queue sombre.
- dict(nom='le cyprin · les Braises', seed=15, h=14, taper=0.5, cut=(0.3,0.6), joue='#FF8A30', dos='#E06A18', corps='#FFC030', ventre='#FFE070', reflet='#FFE8A0',
-      fin='#FF8A20', queue='#3A2420', tailtype='fork', tail=8, tailh=5, dorsh=4, dorsx=-0.2, pect=3, eye=4.0, eyex=0.62, eyey=0.12, echelle=0.75,
-      extra=[ligne('#FF5A1A', y_rel=0.05)],
+      derriere=[museau('#7A82C0')], extra=[ecussons('#E8E0D0')],
+      # Le Gardien : les plaques de quartz et leur fissure bleue.
+      rep=dict(extra=[ecussons('#40E8FF')], dessus=[fente('#161A40')])),
+ # La Faille, la Braise — les Braises vives (stade I) : orangé, ventre soufre, nageoires orange.
+ dict(nom='le cyprin · les Braises', seed=15, h=15, taper=0.5, cut=(0.3,0.6), joue='#FFE070', dos='#D85A10', corps='#FF7A1A', ventre='#FFC030', reflet='#FFA040',
+      fin='#FF8A20', tailtype='fork', tail=8, tailh=5, dorsh=4, dorsx=-0.2, pect=3, eye=4.0, eyex=0.62, eyey=0.12, echelle=0.75,
       # L'Étincelle : le bord des nageoires blanc chaud.
       rep=dict(fin='#FFE8C8')),
  # les salamandres : des axolotls roses, branchies de corail en panache, quatre pattes.
- dict(nom='la salamandre · les Salamandres', seed=16, h=13, taper=0.6, cut=(0.34,0.64), joue='#FF6A60', dos='#C05A58', corps='#E8807A', ventre='#F8B8A8', reflet='#F0A098', tache='#FFC040', spots=6,
+ dict(nom='la salamandre · les Salamandres', seed=16, h=13, taper=0.6, cut=(0.34,0.64), joue='#FF6A60', dos='#C05A58', corps='#E8807A', ventre='#F8B8A8', reflet='#F0A098',
       fin='#D86A60', tailtype='point', tail=10, tailh=5, dorsh=2, dorsx=-0.4, pect=0, eye=3.4, eyex=0.66, eyey=0.15,
-      derriere=[pattes('#D86A60')], extra=[branchies('#F08A70','#FFC040')],
+      derriere=[pattes('#D86A60')], extra=[branchies('#F09A90','#F8C0B8')],
       # La Mère : plus grande, les branchies sombres au repos.
       rep=dict(echelle=1.05, extra=[branchies('#6A2A20','#A84A3A')])),
  # les dormeurs de boue : longs, brun d'argile, grande dorsale, regard assoupi, fils dorés.
@@ -607,7 +615,7 @@ ESPECES=[
  # les dragonnets : cuirasse de losanges, crête de pinnules orangées, cœurs dorés.
  dict(nom='le bichir · les Dragonnets', seed=18, h=12, taper=0.7, cut=(0.34,0.66), dos='#5A2A18', corps='#8A4A2A', ventre='#D8A878', reflet='#A8603A', tache='#3A1A10', spots=0,
       fin='#C8602A', tailtype='round', tail=7, tailh=5, dorsh=1, dorsx=-0.5, pect=4, eye=3.2, eyex=0.66, eyey=0.12, endormi=True,
-      extra=[armure('#5A2A18'), semis('#FFB040', 6, 18, 0.6), crete('#FF8A30','#FFE070')],
+      extra=[armure('#5A2A18'), crete('#C8602A','#FF8A30')],
       # Le Vieux Dragon : la crête ébréchée.
       rep=dict(extra=[armure('#5A2A18'), semis('#FFB040', 8, 18, 0.6), crete('#FF8A30','#FFE070', ebrechee=True)])),
  # La Saumure, le Sel : nacre, vert-de-gris, noir — la myxine : rose nacré, irisée, moustaches.

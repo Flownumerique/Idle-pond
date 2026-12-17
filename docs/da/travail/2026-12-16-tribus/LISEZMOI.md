@@ -145,19 +145,45 @@ Les planches sont versionnées dans [`references/`](references/) depuis le 17 d�
 | Les formes mythiques | [formes-mythiques.webp](references/formes-mythiques.webp) |
 | Chemins de l’Équilibre, planches 1 à 5 | [1](references/equilibre-1.webp) · [2](references/equilibre-2.webp) · [3 céleste](references/equilibre-3-celeste.webp) · [4 élémentaire](references/equilibre-4-elementaire.webp) · [5 primordial](references/equilibre-5-primordial.webp) |
 | Les trois destinées | [destinees.webp](references/destinees.webp) |
+| Les quatre stades, de I · Sauvage à IV · Civilisé | [Noue](references/noue-stades.webp) ([variante lissée](references/noue-stades-variante-hd.webp)) · [Gour](references/gour-stades.webp) · [Aven](references/aven-stades.webp) · [Fosse](references/fosse-stades.webp) · [Faille](references/faille-stades.webp) |
+| Études de l’Aven : Archers A · Ramure, B · Éventail, C · Diadème ; Hachettes Nacre ondoyante et Onde lunaire | [aven-etude-archers-hachettes.webp](references/aven-etude-archers-hachettes.webp) |
+| Études de l’Aven : Hachettes A · Nacre, B · Onde, C · Éclipse | [aven-etude-hachettes-abc.webp](references/aven-etude-hachettes-abc.webp) |
+| Études de l’Aven : actuel, A · Naturel, B · Enchanté | [aven-comparaison-naturel-enchante.webp](references/aven-comparaison-naturel-enchante.webp) |
 
 ### Mise en place dans le jeu — 17 décembre 2026
 
-Les 21 poissons de troupe et leurs représentants sont redessinés dans `outils/da/especes.py` d’après ces planches. Chacun porte la livrée commune aux trois spécialisations de son peuple. Les cadres communs restent à 39 × 27 et 94 × 58, et la palette est reportée dans `RegistreDArt.ESPECES_DESSINEES`. Comparaison : [apercu-especes-avant-apres.png](apercu-especes-avant-apres.png). Rangées impaires : avant. Rangées paires : après.
+Les 21 poissons de troupe et leurs représentants sont redessinés dans `outils/da/especes.py` d’après ces planches. Le jeu ne connaît pas encore les stades : **le poisson de troupe suit la colonne I · Sauvage** des planches de stades, et prend aux planches des spécialisations l’anatomie commune du peuple. **Le représentant garde les détails les plus fins**, empruntés aux stades suivants. Les cadres communs restent à 39 × 27 et 94 × 58, et la palette est reportée dans `RegistreDArt.ESPECES_DESSINEES`. Comparaison : [apercu-especes-avant-apres.png](apercu-especes-avant-apres.png). Rangées impaires : avant. Rangées paires : après. Dans chaque rangée, le représentant est en haut et la troupe en dessous.
 
-- **La Noue.** Vairon plus vert et écaillé, joue rouge. Loche dorée à grosses taches, barbillons roses, rune violette des Oracles.
-- **Le Gour.** Épinoche aux épines rouges et au ventre orangé. Chabot brun sable moucheté. Lamproie aux chevrons cyan et à la ventouse rose. Ombre argent gris aux nageoires lilas.
-- **L’Aven.** Archers avec ramure de corail ivoire et membrane violette, œil violet, sans fil. Hachettes au ventre nacré et aux longues nageoires au-dessus et au-dessous. Œil cyan des néonelles, éclair blanc des Torpillons.
-- **La Fosse.** Givrin de verre bleu aux arêtes blanches. Aveugle rose à la ligne latérale perlée. Silure bleu nuit, regard assoupi, givre sur le dos et barbillons pâles. Esturgeon bleu-violet aux écussons cyan.
-- **La Faille.** Braises vives soufre à la queue sombre. Salamandres en axolotls, avec pattes et panache de branchies. Dormeurs de boue d’argile à grande dorsale, regard assoupi. Dragonnets aux cœurs dorés.
-- **La Saumure.** Myxine rose nacrée. Chimère vert d’eau à bec. Cœlacanthe bleu-vert sombre aux perles blanches.
+| Peuple | Troupe (stade I) | Le représentant en plus |
+| --- | --- | --- |
+| Chœur des vairons | Dos vert, ventre rouge, queue fourchue verte | Queue-feuille (stade III) |
+| Loches devineresses | Dorée à grosses taches, barbillons simples | Rune et barbillons luisants (III-IV) |
+| Garde des épinoches | Verte écaillée, gorge rouge, épines pâles | Épines rouges (II) |
+| Chabots-gardiens | Gris moucheté, pectorales sable en éventail | Lichen jaune (III) |
+| Lamproies pèlerines | Violette tachetée, ventouse rose | Chevrons de lumière, ventouse claire (III) |
+| Ombres-hérauts | Argent gris, nageoires lilas, voile | — |
+| Néonelles | Indigo, trait cyan, œil cyan | Trait dédoublé, nageoires longues |
+| Archers du récif | Ramure de corail et membrane violette, barres indigo, sans fil | Une barre de plus, œil cerclé |
+| Hachettes-miroirs | Dos indigo, ventre nacré, longues nageoires | Miroir terni |
+| Torpillons | Prune, longue anale, zigzags éteints | Cicatrice blanche |
+| Tailleurs de givre | Verre bleu nuit, arêtes blanches | Dorsale en lame |
+| Chant des aveugles | Rose, sans yeux, ligne latérale blanche continue | Ligne en perles, gorge large, chant |
+| Dormeurs de la Fosse | Bleu nuit tacheté, regard assoupi, barbillons pâles | Givre sur le dos |
+| Esturgeons de quartz | Bleu-violet, rostre, écussons crème | Écussons cyan, plaque fendue |
+| Braises vives | Orangé, ventre soufre | Bord des nageoires blanc chaud |
+| Salamandres | Axolotl rose, pattes, branchies corail pâle | Plus grande, branchies sombres au repos |
+| Dormeurs de boue | Long corps d’argile, grande dorsale, regard assoupi | Éclats de croûte |
+| Dragonnets | Cuirasse de losanges, crête de pinnules | Crête ébréchée |
+| Myxines scelleuses | Rose nacrée, moustaches | Cristaux de sel |
+| Chimères | Vert d’eau, grand œil d’argent, bec | Œil plus clair |
+| Gardiens de la mer close | Bleu-vert sombre, perles blanches, nageoires lobées | Le plus sombre |
 
-**Pas encore intégré.** Les parures propres aux 63 spécialisations, les quatre stades visuels, les affinités et formes mythiques du héros, les quinze hybrides et les trois destinées. Le jeu n’a pas encore les systèmes correspondants. Ces planches restent les références de ces étapes.
+**Choix faits, à confirmer par l’auteur.**
+- **Archers et Hachettes.** La planche des stades de l’Aven les montre encore dans leur première version. Conformément à la décision ci-dessus (§ III), les études retenues l’emportent : ramure sans fil et Nacre ondoyante.
+- **Dormeurs de boue.** Au stade I, la planche de la Faille montre un poisson-chat tacheté à dorsale courte. La référence retenue pour les variantes (Argile, Basalte, Ocre) montre un corps long à grande dorsale. La troupe suit la référence retenue. À trancher.
+- **Ombres-hérauts.** La voile garde ses couleurs alternées en nage (`#C060F0` puis `#40D0C0`). La voile lilas unie du stade I demanderait de retoucher cette alternance.
+
+**Pas encore intégré.** Les parures propres aux 63 spécialisations, les stades II à IV, les affinités et formes mythiques du héros, les quinze hybrides et les trois destinées. Le jeu n’a pas encore les systèmes correspondants. Ces planches restent les références de ces étapes.
 
 **À vérifier dans Unity.** Lancer `GabaritsTests` (cadres et palette) et comparer chaque tribu à taille de jeu sur le fond de son territoire, seule puis en banc (#131). Les cadres et la palette ont été contrôlés hors Unity.
 
