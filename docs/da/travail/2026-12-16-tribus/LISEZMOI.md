@@ -129,7 +129,7 @@ Nacre, vert-de-gris et noir. Les Myxines gardent un corps souple sans nageoires 
 
 ## Références visuelles
 
-Les planches sont versionnées dans [`references/`](references/) depuis le 17 décembre 2026, converties en WebP pour alléger le dépôt. Elles font foi pour redessiner les sprites. Pour l’Aven, les deux études complémentaires font foi pour les espèces concernées.
+Les planches sont versionnées dans [`references/`](references/) depuis le 17 décembre 2026, converties en WebP pour alléger le dépôt. Seules les planches retenues sont conservées. Les études intermédiaires ont servi de cheminement et ne sont pas versionnées. Les planches font foi pour redessiner les sprites. Pour l’Aven, les deux études complémentaires font foi pour les espèces concernées.
 
 | Planche | Fichier |
 | --- | --- |
@@ -142,13 +142,10 @@ Les planches sont versionnées dans [`references/`](references/) depuis le 17 d�
 | La Faille, spécialisations | [faille-specialisations.webp](references/faille-specialisations.webp) |
 | La Saumure, spécialisations (« Sceleurs » se lit « Scelleuses ») | [saumure-specialisations.webp](references/saumure-specialisations.webp) |
 | Les affinités du héros | [affinites-du-heros.webp](references/affinites-du-heros.webp) |
-| Les formes mythiques | [formes-mythiques.webp](references/formes-mythiques.webp) |
 | Chemins de l’Équilibre, planches 1 à 5 | [1](references/equilibre-1.webp) · [2](references/equilibre-2.webp) · [3 céleste](references/equilibre-3-celeste.webp) · [4 élémentaire](references/equilibre-4-elementaire.webp) · [5 primordial](references/equilibre-5-primordial.webp) |
 | Les trois destinées | [destinees.webp](references/destinees.webp) |
-| Les quatre stades, de I · Sauvage à IV · Civilisé | [Noue](references/noue-stades.webp) ([variante lissée](references/noue-stades-variante-hd.webp)) · [Gour](references/gour-stades.webp) · [Aven](references/aven-stades.webp) · [Fosse](references/fosse-stades.webp) · [Faille](references/faille-stades.webp) |
-| Études de l’Aven : Archers A · Ramure, B · Éventail, C · Diadème ; Hachettes Nacre ondoyante et Onde lunaire | [aven-etude-archers-hachettes.webp](references/aven-etude-archers-hachettes.webp) |
-| Études de l’Aven : Hachettes A · Nacre, B · Onde, C · Éclipse | [aven-etude-hachettes-abc.webp](references/aven-etude-hachettes-abc.webp) |
-| Études de l’Aven : actuel, A · Naturel, B · Enchanté | [aven-comparaison-naturel-enchante.webp](references/aven-comparaison-naturel-enchante.webp) |
+| Les quatre stades, de I · Sauvage à IV · Civilisé | [Noue](references/noue-stades.webp) · [Gour](references/gour-stades.webp) · [Aven](references/aven-stades.webp) (Archers et Hachettes remplacés par les études) · [Fosse](references/fosse-stades.webp) |
+| Hachettes-miroirs : Nacre ondoyante (forme principale) et Onde lunaire (les Archers de cette planche sont des recherches) | [aven-etude-archers-hachettes.webp](references/aven-etude-archers-hachettes.webp) |
 
 ### Mise en place dans le jeu — 17 décembre 2026
 
@@ -178,10 +175,12 @@ Les 21 poissons de troupe et leurs représentants sont redessinés dans `outils/
 | Chimères | Vert d’eau, grand œil d’argent, bec | Œil plus clair |
 | Gardiens de la mer close | Bleu-vert sombre, perles blanches, nageoires lobées | Le plus sombre |
 
-**Choix faits, à confirmer par l’auteur.**
-- **Archers et Hachettes.** La planche des stades de l’Aven les montre encore dans leur première version. Conformément à la décision ci-dessus (§ III), les études retenues l’emportent : ramure sans fil et Nacre ondoyante.
-- **Dormeurs de boue.** Au stade I, la planche de la Faille montre un poisson-chat tacheté à dorsale courte. La référence retenue pour les variantes (Argile, Basalte, Ocre) montre un corps long à grande dorsale. La troupe suit la référence retenue. À trancher.
-- **Ombres-hérauts.** La voile garde ses couleurs alternées en nage (`#C060F0` puis `#40D0C0`). La voile lilas unie du stade I demanderait de retoucher cette alternance.
+**Arbitrages appliqués (17 décembre 2026).** Seules les références retenues font foi.
+- **Archers et Hachettes.** Les études retenues remplacent la première version de la planche des stades de l’Aven : ramure sans fil, Nacre ondoyante.
+- **Dormeurs de boue.** Long corps d’argile à grande dorsale, comme les variantes retenues Argile, Basalte et Ocre. La Faille n’a pas encore de planche de stades retenue.
+- **Formes mythiques du héros.** L’étude reste à valider et n’est pas versionnée.
+
+**Reste à décider.** Les Ombres-hérauts gardent leurs couleurs de voile alternées en nage (`#C060F0` puis `#40D0C0`). La voile lilas unie du stade I demanderait de retoucher cette alternance.
 
 **Pas encore intégré.** Les parures propres aux 63 spécialisations, les stades II à IV, les affinités et formes mythiques du héros, les quinze hybrides et les trois destinées. Le jeu n’a pas encore les systèmes correspondants. Ces planches restent les références de ces étapes.
 
