@@ -129,26 +129,37 @@ Nacre, vert-de-gris et noir. Les Myxines gardent un corps souple sans nageoires 
 
 ## Références visuelles
 
-Liens privés de l'auteur. Les PNG ne sont pas inclus dans le dépôt. Pour l’Aven, les deux études complémentaires font foi pour les espèces concernées.
+Les planches sont versionnées dans [`references/`](references/) depuis le 17 décembre 2026, converties en WebP pour alléger le dépôt. Elles font foi pour redessiner les sprites. Pour l’Aven, les deux études complémentaires font foi pour les espèces concernées.
 
-- [Bestiaire pixel de La Noue.png](https://chatgpt.com/library?file_id=libfile_2a113798e06c8191942715be8b7b8e45&account_id=personal)
-- [Le Gour : bestiaire aquatique pixelisé.png](https://chatgpt.com/library?file_id=libfile_17a1657194dc8191b4a7cbd088d81ab1&account_id=personal)
-- [Le bestiaire évolutif de L’Aven.png](https://chatgpt.com/library?file_id=libfile_f4d0459f97b8819198177f5ca6da6419&account_id=personal)
-- [Archers du récif et hachettes-miroirs.png](https://chatgpt.com/library?file_id=libfile_3af04ba0bde88191bc3a1903c2244066&account_id=personal) — retenir les deux Hachettes. Les trois Archers sont des recherches intermédiaires.
-- [Deux archers du récif en pixel art.png](https://chatgpt.com/library?file_id=libfile_deae342bac5c8191b2753482736d53f5&account_id=personal) — version retenue pour le banc et la Sentinelle.
-- [Bestiaire glacé de la Fosse.png](https://chatgpt.com/library?file_id=libfile_468a2fe3f7188191af03960198e703fc&account_id=personal)
+| Planche | Fichier |
+| --- | --- |
+| La Noue, spécialisations | [noue-specialisations.webp](references/noue-specialisations.webp) |
+| Le Gour, spécialisations | [gour-specialisations.webp](references/gour-specialisations.webp) |
+| L’Aven, spécialisations | [aven-specialisations.webp](references/aven-specialisations.webp) |
+| Archers du récif, banc et Sentinelle (version retenue) | [archers-du-recif.webp](references/archers-du-recif.webp) |
+| La Fosse, spécialisations | [fosse-specialisations.webp](references/fosse-specialisations.webp) |
+| La Faille, variantes retenues des Braises vives et des Dormeurs de boue | [faille-variantes.webp](references/faille-variantes.webp) |
+| La Faille, spécialisations | [faille-specialisations.webp](references/faille-specialisations.webp) |
+| La Saumure, spécialisations (« Sceleurs » se lit « Scelleuses ») | [saumure-specialisations.webp](references/saumure-specialisations.webp) |
+| Les affinités du héros | [affinites-du-heros.webp](references/affinites-du-heros.webp) |
+| Les formes mythiques | [formes-mythiques.webp](references/formes-mythiques.webp) |
+| Chemins de l’Équilibre, planches 1 à 5 | [1](references/equilibre-1.webp) · [2](references/equilibre-2.webp) · [3 céleste](references/equilibre-3-celeste.webp) · [4 élémentaire](references/equilibre-4-elementaire.webp) · [5 primordial](references/equilibre-5-primordial.webp) |
+| Les trois destinées | [destinees.webp](references/destinees.webp) |
 
-- [La Faille : bestiaire des sources ardentes.png](https://chatgpt.com/library?file_id=libfile_d6a841310904819189af5727ec40756b&account_id=personal) — étude initiale.
-- [La Faille : six créatures pixel art.png](https://chatgpt.com/library?file_id=libfile_856372f342e88191a05b8014522a4005&account_id=personal) — référence retenue pour les trois variantes de chacun des deux peuples.
+### Mise en place dans le jeu — 17 décembre 2026
 
-### Planches des branches parallèles
+Les 21 poissons de troupe et leurs représentants sont redessinés dans `outils/da/especes.py` d’après ces planches. Chacun porte la livrée commune aux trois spécialisations de son peuple. Les cadres communs restent à 39 × 27 et 94 × 58, et la palette est reportée dans `RegistreDArt.ESPECES_DESSINEES`. Comparaison : [apercu-especes-avant-apres.png](apercu-especes-avant-apres.png). Rangées impaires : avant. Rangées paires : après.
 
-- [La Noue, bestiaire aquatique pixel.png](https://chatgpt.com/library?file_id=libfile_13f2010b95a48191a4a992987452b496&account_id=personal)
-- [Le Gour : bestiaire pixel des rivières.png](https://chatgpt.com/library?file_id=libfile_8bce6c97a5b88191b80cca072003a4c9&account_id=personal)
-- [L’Aven — bestiaire pixel art indigo.png](https://chatgpt.com/library?file_id=libfile_5830f0718d608191b57417f818df29ca&account_id=personal)
-- [La Fosse, bestiaire pixel art des abysses.png](https://chatgpt.com/library?file_id=libfile_cffb2789c160819188fb67604d59de8a&account_id=personal)
-- [Bestiaire pixelisé des sources volcaniques.png](https://chatgpt.com/library?file_id=libfile_4fb3a347cac4819196bdbd170bd645ac&account_id=personal)
-- [Bestiaire marin de La Saumure.png](https://chatgpt.com/library?file_id=libfile_9d2fa6a4cec8819190bb9b796f02cf66&account_id=personal)
+- **La Noue.** Vairon plus vert et écaillé, joue rouge. Loche dorée à grosses taches, barbillons roses, rune violette des Oracles.
+- **Le Gour.** Épinoche aux épines rouges et au ventre orangé. Chabot brun sable moucheté. Lamproie aux chevrons cyan et à la ventouse rose. Ombre argent gris aux nageoires lilas.
+- **L’Aven.** Archers avec ramure de corail ivoire et membrane violette, œil violet, sans fil. Hachettes au ventre nacré et aux longues nageoires au-dessus et au-dessous. Œil cyan des néonelles, éclair blanc des Torpillons.
+- **La Fosse.** Givrin de verre bleu aux arêtes blanches. Aveugle rose à la ligne latérale perlée. Silure bleu nuit, regard assoupi, givre sur le dos et barbillons pâles. Esturgeon bleu-violet aux écussons cyan.
+- **La Faille.** Braises vives soufre à la queue sombre. Salamandres en axolotls, avec pattes et panache de branchies. Dormeurs de boue d’argile à grande dorsale, regard assoupi. Dragonnets aux cœurs dorés.
+- **La Saumure.** Myxine rose nacrée. Chimère vert d’eau à bec. Cœlacanthe bleu-vert sombre aux perles blanches.
+
+**Pas encore intégré.** Les parures propres aux 63 spécialisations, les quatre stades visuels, les affinités et formes mythiques du héros, les quinze hybrides et les trois destinées. Le jeu n’a pas encore les systèmes correspondants. Ces planches restent les références de ces étapes.
+
+**À vérifier dans Unity.** Lancer `GabaritsTests` (cadres et palette) et comparer chaque tribu à taille de jeu sur le fond de son territoire, seule puis en banc (#131). Les cadres et la palette ont été contrôlés hors Unity.
 
 ## Recette et décisions connexes
 
