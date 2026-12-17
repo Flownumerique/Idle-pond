@@ -219,9 +219,9 @@ Provisoire : le stade suit le niveau de la tribu (II au niveau 10, III au 25, IV
 
 | # | Ticket | Scénario | Résultat attendu | Partie | App. |
 |---|---|---|---|---|---|
-| 89 | #131 | passer au stade II | monter le vairon du niveau 9 au 10 : la troupe change de dessin (nageoires claires, paillettes dans l'eau), sans saut de position ni d'effectif | neuve | R |
+| 89 | #131 | passer au stade II | avant le niveau 10, la carte du vairon dit « Production ×2 au niveau 10, et la tribu s’éveille » ; monter au 10 : la troupe change de dessin (nageoires claires, points de magie dans l'eau), sans saut de position ni d'effectif ; la carte annonce ensuite « … et la tribu s’organise » | neuve | R |
 | 90 | #131 | stades III et IV côte à côte | vairon et loche au IV (queue-feuille, tresse dorée, rune), épinoche et chabot au III (treillis doré, lichen) ; lisibles sur le fond de la Noue, seuls puis en banc | vie1-prete-a-renaitre | R |
-| 91 | #131 | tribus sans stades | Faille, Saumure, Archers et Hachettes gardent leur dessin du stade I au-delà du niveau 50 ; aucune image manquante | fond | E |
+| 91 | #131 | tribus sans stades | Faille, Saumure, Archers et Hachettes gardent leur dessin du stade I au-delà du niveau 50, et leur carte ne promet aucun changement de dessin ; aucune image manquante | fond | E |
 
 Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.

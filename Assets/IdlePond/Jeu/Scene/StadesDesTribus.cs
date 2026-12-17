@@ -42,6 +42,31 @@ namespace IdlePond.Jeu.Scene
         public static int StadeDessine(string tribu, int niveau) =>
             TRIBUS_DESSINEES.Contains(tribu) ? StadeDe(niveau) : SAUVAGE;
 
+        /// Le niveau qui ouvre ce stade (de II à IV).
+        public static int SeuilDe(int stade) => SEUILS_DE_NIVEAU[stade - 1];
+
+        /// Le prochain stade dessiné de cette tribu, ou null : déjà Civilisée, ou sans stades dessinés.
+        public static int? ProchainStade(string tribu, int niveau)
+        {
+            if (!TRIBUS_DESSINEES.Contains(tribu)) return null;
+            var stade = StadeDe(niveau);
+            return stade < CIVILISE ? stade + 1 : (int?)null;
+        }
+
+        /// Ce que le seuil `seuil` changera au dessin de la tribu, à dire après la production
+        /// promise (« et la tribu s’éveille »), ou null s'il ne change pas de stade.
+        public static string ChangementAuSeuil(string tribu, int niveau, int seuil)
+        {
+            var prochain = ProchainStade(tribu, niveau);
+            if (prochain == null || SeuilDe(prochain.Value) != seuil) return null;
+            return prochain.Value switch
+            {
+                EVEILLE => IdlePond.Noyau.Donnees.Textes.Ecran.TRIBU_S_EVEILLE,
+                ORGANISE => IdlePond.Noyau.Donnees.Textes.Ecran.TRIBU_S_ORGANISE,
+                _ => IdlePond.Noyau.Donnees.Textes.Ecran.TRIBU_SE_CIVILISE,
+            };
+        }
+
         public static string Nom(int stade) => stade switch
         {
             SAUVAGE => "I · Sauvage",

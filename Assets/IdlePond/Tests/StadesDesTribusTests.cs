@@ -47,6 +47,19 @@ namespace IdlePond.Tests
             Assert.That(StadesDesTribus.TRIBUS_DESSINEES.All(ids.Contains), Is.True);
         }
 
+        [Test, Description("la carte annonce le changement de dessin au seuil qui l'apporte, et seulement là")]
+        public void Le_seuil_qui_change_le_stade_le_dit()
+        {
+            Assert.That(StadesDesTribus.ChangementAuSeuil("vairon", 3, 10), Is.EqualTo("s’éveille"));
+            Assert.That(StadesDesTribus.ChangementAuSeuil("vairon", 12, 25), Is.EqualTo("s’organise"));
+            Assert.That(StadesDesTribus.ChangementAuSeuil("vairon", 30, 50), Is.EqualTo("se civilise"));
+            Assert.That(StadesDesTribus.ChangementAuSeuil("vairon", 60, 100), Is.Null, "après le IV, plus de stade");
+            Assert.That(StadesDesTribus.ChangementAuSeuil("vairon", 3, 25), Is.Null, "pas le prochain seuil de stade");
+            Assert.That(StadesDesTribus.ChangementAuSeuil("archer", 3, 10), Is.Null, "pas de promesse sans dessin");
+            var ligne = string.Format(Textes.Ecran.SEUIL_ET_STADE, string.Format(Textes.Ecran.PROCHAIN_SEUIL, "2", 10), "s’éveille");
+            Assert.That(ligne, Is.EqualTo("Production ×2 au niveau 10, et la tribu s’éveille"));
+        }
+
         [Test]
         public void Chaque_stade_a_son_nom()
         {

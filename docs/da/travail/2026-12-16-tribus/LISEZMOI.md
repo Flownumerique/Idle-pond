@@ -192,6 +192,8 @@ Les stades II à IV de la troupe sont dessinés pour les douze tribus qui ont un
 | III · Organisé | Tresse dorée, queue-feuille, rune, treillis, lichen et pierres, vitrail doré de la voile, cristaux, lame de givre, gravures |
 | IV · Civilisé | Pendeloques, cairn de galets, constellation, givre, fissure de quartz |
 
+**Sur la carte de la tribu**, la ligne du prochain seuil annonce le changement de dessin quand ce seuil l’apporte : « Production ×2 au niveau 10, et la tribu s’éveille », puis « s’organise » et « se civilise ». Les tribus sans stades dessinés ne promettent rien.
+
 **Provisoire.** Faute d’aménagements, le stade ne dépend que du niveau de la tribu : II au niveau 10, III au 25, IV au 50, soit trois jalons du noyau. Il faudra ajouter le premier aménagement associé (III) et le développement du territoire (IV) quand ils existeront. Recette : lignes 89 à 91 de `RECETTE-WEBGL.md`. Planche de contrôle : [apercu-stades.png](apercu-stades.png), une tribu par ligne, du stade I au stade IV.
 
 **Pas encore intégré.** Les parures propres aux 63 spécialisations, les stades de la Faille, de la Saumure, des Archers et des Hachettes, les affinités et formes mythiques du héros, les quinze hybrides et les trois destinées. Le jeu n’a pas encore les systèmes correspondants. Ces planches restent les références de ces étapes.

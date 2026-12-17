@@ -1471,6 +1471,12 @@ namespace IdlePond.Noyau.Donnees
             public const string PENTE_PRESQUE_RIEN = "presque rien";
             public const string PENTE_RIEN_ENCORE = "rien encore";
             public const string PROCHAIN_SEUIL = "Production ×{0} au niveau {1}";
+            /// Les stades des tribus (option D, 2026-12-17) : le seuil qui change aussi le dessin
+            /// de la troupe le dit, sur la même ligne.
+            public const string SEUIL_ET_STADE = "{0}, et la tribu {1}";
+            public const string TRIBU_S_EVEILLE = "s’éveille";
+            public const string TRIBU_S_ORGANISE = "s’organise";
+            public const string TRIBU_SE_CIVILISE = "se civilise";
             /// Ticket #57 : le lot payable s'arrête avant le seuil.
             public const string LOT_EN_DECA = "{0} · ce lot s’arrête au niveau {1}";
             /// Ticket #57 : la comparaison, optionnelle, sous les filtres des espèces.
