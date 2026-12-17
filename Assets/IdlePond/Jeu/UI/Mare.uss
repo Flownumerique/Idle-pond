@@ -3330,3 +3330,36 @@
 .reglages-categorie:focus > .reglages-picto {
     color: var(--couleur-mana);
 }
+
+/* Le lieu regardé et le héros restent lisibles séparément pendant la navigation libre. */
+.lieu { flex-direction: column; align-items: flex-start; }
+.lieu-profondeur { margin-left: 0; }
+.lieu-heros { margin-top: 6px; }
+.visite-repere { margin-top: 6px; padding: 6px 12px; background-color: var(--abysse-75); border-radius: 12px; }
+#visite-zoomer, #visite-dezoomer { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+
+/* Option D : dock commun en bas, catégories rétractables à gauche sur PC. */
+.navigation-laterale { display: none; }
+.pc.paysage > .navigation-laterale {
+    display: flex; position: absolute; left: 0; top: 170px; bottom: 104px; width: 220px;
+    padding: 12px; background-color: var(--abysse-75);
+}
+.navigation-groupe { margin-top: 8px; }
+.navigation-sous-menu { display: none; margin-left: 12px; }
+.navigation-groupe.actif > .navigation-sous-menu { display: flex; }
+.pc.paysage.navigation-repliee > .navigation-laterale { width: 64px; }
+.pc.paysage.navigation-repliee .navigation-laterale > ScrollView { display: none; }
+.pc.paysage.navigation-repliee > .centre { margin-left: 64px; }
+.pc.paysage > .dock {
+    position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto;
+    height: 104px; flex-direction: row; justify-content: center; padding: 8px 12px;
+    border-right-width: 0; border-top-width: 2px;
+}
+.pc.paysage .dock-bouton { flex-grow: 1; margin: 0 6px; padding: 4px 8px; }
+.pc.paysage > .barre { margin-left: 0; }
+.vue-contemplation > .navigation-laterale, .vue-minimaliste > .navigation-laterale,
+.accueil-ouvert > .navigation-laterale, .pause-ouverte > .navigation-laterale { display: none; }
+.navigation-replier { flex-direction: row; min-width: 44px; min-height: 44px; }
+.navigation-titre { margin-left: 12px; }
+.navigation-repliee .navigation-titre { display: none; }
+.pc.paysage .lieu { left: 25%; right: 25%; align-items: center; }

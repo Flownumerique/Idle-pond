@@ -92,13 +92,14 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             Assert.That(scene.BandeObservee, Is.Null, "au fond");
 
-            // Une descente ramène au fond d'elle-même.
+            // Une descente ne reprend pas une caméra détachée du héros.
             scene.Observer(1);
             yield return null;
             partie.Remplacer(partie.Etat with { Cycle = partie.Etat.Cycle with { PaliersOuverts = 5 } });
             // La nouvelle profondeur entre dans la vue après l'ouverture du sol : quelques images.
-            for (var i = 0; i < 120 && scene.BandeObservee != null; i++) yield return null;
-            Assert.That(scene.BandeObservee, Is.Null, "après une descente, on suit l'alevin");
+            for (var i = 0; i < 5; i++) yield return null;
+            Assert.That(scene.BandeObservee, Is.EqualTo(1), "la consultation reste indépendante de la descente");
+            Assert.That(scene.Navigation.SuitLeHeros, Is.False);
         }
 
         [UnityTest]

@@ -15,6 +15,7 @@ namespace IdlePond.Jeu.UI
     {
         readonly Label nom;
         readonly Label profondeur;
+        readonly Label heros;
         readonly Func<Scene.SceneDeLaMare> scene;
 
         /// `scene` : celle qu'on regarde (tickets #28, #55). Le HUD dit le lieu OBSERVÉ, pas le
@@ -26,6 +27,8 @@ namespace IdlePond.Jeu.UI
             profondeur = Elements.Texte("doux sm lieu-profondeur", "", "lieu-profondeur");
             racine.Add(nom);
             racine.Add(profondeur);
+            heros = Elements.Texte("doux sm lieu-heros", "", "lieu-heros");
+            racine.Add(heros);
         }
 
         /// La profondeur que l'étiquette décrit : celle qu'on observe, bornée aux creux
@@ -41,6 +44,10 @@ namespace IdlePond.Jeu.UI
             var lue = ProfondeurLue(etat, scene?.Invoke()?.BandeObservee);
             Elements.Poser(nom, Format.NomDeLAssiseCapitale(Assises.DuPalier(lue).Id));
             Elements.Poser(profondeur, Format.Profondeur(lue));
+            var s = scene?.Invoke();
+            var bande = s != null ? s.BandeDuHeros : Math.Max(0, etat.Cycle.PaliersOuverts - 1);
+            Elements.Poser(heros, Format.Remplir(E.LOCALISATION_HEROS,
+                Format.NomDeLAssiseCapitale(Assises.DuPalier(bande).Id), Format.Profondeur(bande)));
         }
     }
 

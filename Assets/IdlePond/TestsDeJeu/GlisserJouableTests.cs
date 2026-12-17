@@ -10,8 +10,7 @@ using UnityEngine.UIElements;
 namespace IdlePond.TestsDeJeu
 {
     /// <summary>
-    /// #30 : glisser le doigt sur l'eau explore la Noue élargie d'un pas, comme les flèches ; un
-    /// geste court ou vertical n'explore pas ; une Noue naturelle ne se parcourt pas.
+    /// Navigation libre : glisser dans les deux axes sans commande économique, appel et suivi.
     /// </summary>
     public class GlisserJouableTests
     {
@@ -67,9 +66,9 @@ namespace IdlePond.TestsDeJeu
 
             var apres = scene.DecalageDuLieu;
             yield return Glisser(-sens * 30f, 0f);
-            Assert.That(scene.DecalageDuLieu, Is.EqualTo(apres), "trop court : un toucher, pas un glisser");
+            Assert.That(System.Math.Abs(scene.DecalageDuLieu), Is.GreaterThanOrEqualTo(System.Math.Abs(apres)), "le petit glisser est continu");
             yield return Glisser(-sens * 150f, 160f);
-            Assert.That(scene.DecalageDuLieu, Is.EqualTo(apres), "trop vertical : pas un glisser");
+            Assert.That(scene.Navigation.SuitLeHeros, Is.False, "le déplacement diagonal est aussi libre");
         }
 
         [UnityTest]
@@ -81,7 +80,42 @@ namespace IdlePond.TestsDeJeu
             for (var i = 0; i < 5; i++) yield return null;
             yield return Glisser(-200f, 0f);
             yield return Glisser(200f, 0f);
-            Assert.That(scene.DecalageDuLieu, Is.EqualTo(0));
+            Assert.That(scene.Navigation.CibleX, Is.InRange(BordsDuDecor.ORDINAIRES.Gauche, BordsDuDecor.ORDINAIRES.Droite));
+        }
+
+        [UnityTest]
+        public IEnumerator Glisser_ne_recolte_pas_et_ne_paie_rien()
+        {
+            partie.Remplacer(NoueElargieJouableTests.Epanouie());
+            yield return null;
+            yield return null;
+            var boucle = Object.FindAnyObjectByType<Boucle>();
+            boucle.enabled = false;
+            var avant = partie.Etat;
+            yield return Glisser(60, -120);
+            Assert.That(partie.Etat, Is.SameAs(avant), "aucune commande économique pendant le glisser");
+            boucle.enabled = true;
+        }
+
+        [UnityTest]
+        public IEnumerator Appeler_le_heros_conserve_la_camera_et_recentrer_reprend_le_suivi()
+        {
+            partie.Remplacer(NoueElargieJouableTests.Epanouie());
+            yield return null;
+            yield return null;
+            scene.Observer(0);
+            yield return new WaitForSecondsRealtime(0.5f);
+            var x = scene.Navigation.CibleX;
+            var y = scene.Navigation.CibleY;
+            var depart = scene.Promenade.Position;
+            Assert.That(scene.FaireVenirLeHeros(), Is.True);
+            yield return null;
+            Assert.That(scene.Navigation.CibleX, Is.EqualTo(x));
+            Assert.That(scene.Navigation.CibleY, Is.EqualTo(y));
+            Assert.That(scene.Promenade.EnRoute, Is.True);
+            Assert.That(System.Math.Abs(scene.Promenade.Position.Y - depart.Y), Is.LessThanOrEqualTo(PromenadeDuHeros.VITESSE * 0.1));
+            scene.RecentrerSurLeHeros();
+            Assert.That(scene.Navigation.SuitLeHeros, Is.True);
         }
     }
 }

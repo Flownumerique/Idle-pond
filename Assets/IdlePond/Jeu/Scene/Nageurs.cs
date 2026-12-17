@@ -162,8 +162,12 @@ namespace IdlePond.Jeu.Scene
                     if (n.Rendu.enabled) n.Rendu.enabled = false;
                     continue;
                 }
-                if (n.Bande < premiere || n.Bande > derniere) continue;
-                if (n.Absent && !n.Rendu.enabled) n.Rendu.enabled = true;
+                if (n.Bande < premiere || n.Bande > derniere)
+                {
+                    if (n.Rendu.enabled) n.Rendu.enabled = false;
+                    continue;
+                }
+                if (!n.Rendu.enabled) n.Rendu.enabled = true;
 
                 // La pierre ne nage pas : le chabot reste où l'eau trouble l'a pris.
                 if (n.Espece == Tribus.CHABOT && tribus.ChabotsPetrifies)

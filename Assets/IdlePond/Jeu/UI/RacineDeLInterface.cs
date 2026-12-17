@@ -253,17 +253,7 @@ namespace IdlePond.Jeu.UI
                 });
             // #74 : toucher l'arche du refuge ouvre sa fiche, dans la carte de la Noue (Explorer).
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(),
-                point => visite.Intercepter(point) || OuvrirLeRefugeSiTouche(point) || ObserverSiTouche(point));
-            // #30 : glisser le doigt sur l'eau explore la Noue élargie (le toucher, lui, récolte à l'appui).
-            var departDuGlisser = (Vector2?)null;
-            racine.Q<VisualElement>("toucher").RegisterCallback<PointerDownEvent>(e => departDuGlisser = e.position);
-            racine.Q<VisualElement>("toucher").RegisterCallback<PointerUpEvent>(e =>
-            {
-                if (departDuGlisser.HasValue) visite.Glisser(departDuGlisser.Value, e.position);
-                departDuGlisser = null;
-            });
-            racine.Q<VisualElement>("toucher").RegisterCallback<WheelEvent>(
-                molette => { if (visite.Molette(molette.delta.y, molette.timestamp, molette.delta.x)) molette.StopPropagation(); });
+                point => visite.Intercepter(point) || OuvrirLeRefugeSiTouche(point) || ObserverSiTouche(point), SceneDessinee);
             retour = new Retour(racine.Q<VisualElement>("retour"), () => p.OublierRetour(),
                 () => OuvrirLaBibliotheque(RayonDeLaBibliotheque.Sommaire));
             fiche = new FicheDuHeros(racine.Q<VisualElement>("fiche-du-heros"), CatalogueDeLaScene,
@@ -432,9 +422,13 @@ namespace IdlePond.Jeu.UI
             // Toucher la mare voilée referme le tiroir : on revient à la vue sans viser.
             voile.AddManipulator(new Clic(() => dock.Fermer()));
 
+            var navigationLaterale = new NavigationLaterale(racine, dock,
+                page => { pagesDeLaMare.Ouvrir(page); dock.Choisir(Tiroir.Especes); },
+                OuvrirLaCarte,
+                page => { pagesDeLOeuf.Ouvrir(page); dock.Choisir(Tiroir.Oeuf); });
             rafraichisseurs = new Action<EtatJeu>[]
             {
-                barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
+                navigationLaterale.Rafraichir, barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
                 ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, techniques.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
