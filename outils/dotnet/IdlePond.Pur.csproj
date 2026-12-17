@@ -32,6 +32,7 @@
     <Compile Include="$(IdlePond)/Jeu/Scene/CorpsDeLAlevin.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/IndiceDuRefuge.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Phenomenes.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/StadesDesTribus.cs" />
     <Compile Include="$(IdlePond)/Simulateur/*.cs" />
     <Compile Include="$(IdlePond)/Tests/Outils/*.cs" />
     <Compile Include="$(IdlePond)/Tests/*.cs" />

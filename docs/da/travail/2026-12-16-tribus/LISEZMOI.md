@@ -180,9 +180,21 @@ Les 21 poissons de troupe et leurs représentants sont redessinés dans `outils/
 - **Dormeurs de boue.** Long corps d’argile à grande dorsale, comme les variantes retenues Argile, Basalte et Ocre. La Faille n’a pas encore de planche de stades retenue.
 - **Formes mythiques du héros.** L’étude reste à valider et n’est pas versionnée.
 
-**Reste à décider.** Les Ombres-hérauts gardent leurs couleurs de voile alternées en nage (`#C060F0` puis `#40D0C0`). La voile lilas unie du stade I demanderait de retoucher cette alternance.
+**Ombres-hérauts.** La voile garde ses couleurs alternées en nage (`#C060F0` puis `#40D0C0`), décision du 17 décembre.
 
-**Pas encore intégré.** Les parures propres aux 63 spécialisations, les stades II à IV, les affinités et formes mythiques du héros, les quinze hybrides et les trois destinées. Le jeu n’a pas encore les systèmes correspondants. Ces planches restent les références de ces étapes.
+### Stades visuels dans le jeu — 17 décembre 2026
+
+Les stades II à IV de la troupe sont dessinés pour les douze tribus qui ont une planche de stades retenue : Noue, Gour, Aven hors Archers et Hachettes, Fosse. Les images sont dans `Art/Especes/stades/` et la règle dans `StadesDesTribus`. Le stade change le dessin, jamais le rendement ni l’effectif. Le représentant garde son dessin.
+
+| Stade | Ce qui s’ajoute, en général |
+| --- | --- |
+| II · Éveillé | Quelques points de magie dans l’eau, nageoires ou trait qui s’éclairent, épines rougies, ventouse claire, perles |
+| III · Organisé | Tresse dorée, queue-feuille, rune, treillis, lichen et pierres, vitrail doré de la voile, cristaux, lame de givre, gravures |
+| IV · Civilisé | Pendeloques, cairn de galets, constellation, givre, fissure de quartz |
+
+**Provisoire.** Faute d’aménagements, le stade ne dépend que du niveau de la tribu : II au niveau 10, III au 25, IV au 50, soit trois jalons du noyau. Il faudra ajouter le premier aménagement associé (III) et le développement du territoire (IV) quand ils existeront. Recette : lignes 89 à 91 de `RECETTE-WEBGL.md`. Planche de contrôle : [apercu-stades.png](apercu-stades.png), une tribu par ligne, du stade I au stade IV.
+
+**Pas encore intégré.** Les parures propres aux 63 spécialisations, les stades de la Faille, de la Saumure, des Archers et des Hachettes, les affinités et formes mythiques du héros, les quinze hybrides et les trois destinées. Le jeu n’a pas encore les systèmes correspondants. Ces planches restent les références de ces étapes.
 
 **À vérifier dans Unity.** Lancer `GabaritsTests` (cadres et palette) et comparer chaque tribu à taille de jeu sur le fond de son territoire, seule puis en banc (#131). Les cadres et la palette ont été contrôlés hors Unity.
 

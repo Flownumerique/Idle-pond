@@ -509,6 +509,95 @@ def givre_du_dos(col, graine):
                 if 0<=y<H and px[x,y][3] and rr.random()<0.6: px[x,y]=C(col)
     return f
 
+# — Les stades II à IV (planches de stades retenues : Noue, Gour, Aven, Fosse) —
+def paillettes(col, n, graine, eclat=None):
+    """Stade II : quelques points de magie dans l'eau autour du poisson, jamais sur lui."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        rr=random.Random(graine); reste=n
+        for _ in range(n*20):
+            x=rr.randint(0,W-1); y=rr.randint(0,H-1)
+            if px[x,y][3]: continue
+            if any(0<=x+dx<W and 0<=y+dy<H and px[x+dx,y+dy][3] for dx in (-1,0,1) for dy in (-1,0,1)): continue
+            px[x,y]=C(col); reste-=1
+            if eclat and k>1 and y+1<H and px[x,y+1][3]==0: px[x,y+1]=C(eclat)
+            if reste<=0: break
+    return f
+def collier(col, ombre):
+    """Stade III : la tresse dorée, un anneau derrière l'opercule."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        x=int(cx+a*0.3); h_=hh(x+0.5)
+        for y in range(int(cy-h_), int(cy+h_)+1):
+            for dx in range(max(1,int(k*1.5))):
+                if 0<=x+dx<W and 0<=y<H and px[x+dx,y][3]: px[x+dx,y]=C(col if (y+dx)%2 else ombre)
+    return f
+def treillis(col):
+    """Stade III de l'épinoche : le treillis d'herbes dorées tressé sur le corps."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        pas=max(3,int(4*k))
+        for x in range(int(cx-a*0.55), int(cx+a*0.3)):
+            h_=hh(x+0.5)
+            for y in range(int(cy-h_)+1, int(cy+h_)):
+                if px[x,y][3] and ((x+y)%pas==0 or (x-y)%pas==0): px[x,y]=C(col)
+    return f
+def pendeloques(col, tip, n=2):
+    """Stade IV : de petites pendeloques sous le ventre."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for i in range(n):
+            x=int(cx+a*(0.15-0.3*i)); y=int(cy+getattr(hh,'bas',hh)(x+0.5))
+            for t in range(1, 2+int(k*2)):
+                if 0<=x<W and 0<=y+t<H: px[x,y+t]=C(col)
+            if 0<=x<W and 0<=y+2+int(k*2)<H: px[x,y+2+int(k*2)]=C(tip)
+    return f
+def fissures(col):
+    """Les veines de magie qui craquellent le corps (le chabot au stade II, la cuirasse du Gardien)."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        rr=random.Random(5)
+        for _ in range(3):
+            x=cx+a*rr.uniform(-0.5,0.3); y=cy+b*rr.uniform(-0.4,0.3)
+            pts=[(x,y)]
+            for _ in range(3):
+                x+=rr.choice((-1,1))*2*k; y+=rr.uniform(-1.5,1.5)*k; pts.append((x,y))
+            for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+                for t in range(6):
+                    xx=int(x0+(x1-x0)*t/5); yy=int(y0+(y1-y0)*t/5)
+                    if 0<=xx<W and 0<=yy<H and px[xx,yy][3]: px[xx,yy]=C(col)
+    return f
+def cairn(col, col2):
+    """Les chabots-gardiens au stade IV : des galets empilés sur le dos."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        x=cx-a*0.05; y=cy-hh(x)
+        for i,(w,h) in enumerate(((3.2,1.6),(2.4,1.3),(1.5,1.1))):
+            yy=y-1.4*k*i-h*k*0.6
+            d.ellipse([x-w*k,yy-h*k,x+w*k,yy+h*k],fill=C(col if i%2==0 else col2))
+    return f
+def cristaux(col, col2, n=3):
+    """Le torpillon au stade III-IV : des cristaux en losange le long du flanc."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for i in range(n):
+            x=int(cx-a*0.5+i*a*0.8/max(1,n-1)); y=int(cy-b*0.15); r=max(1,int(k*1.6))
+            for dy in range(-r,r+1):
+                for dx in range(-(r-abs(dy)), r-abs(dy)+1):
+                    if 0<=x+dx<W and 0<=y+dy<H and px[x+dx,y+dy][3]: px[x+dx,y+dy]=C(col2 if dx==0 and dy==0 else col)
+    return f
+def double_ligne(col):
+    """Le Chant des aveugles au stade III : la ligne latérale ondule en deux traits."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for decal in (-0.25, 0.25):
+            for x in range(int(cx-a*0.75), int(cx+a*0.6)):
+                y=int(cy+b*decal+math.sin(x/max(1.5,2*k))*k)
+                if 0<=x<W and 0<=y<H and px[x,y][3]: px[x,y]=C(col)
+    return f
+def gravures(col):
+    """Les dormeurs de la Fosse au stade III : des plaques gravées sur le dos."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        pas=max(3,int(4*k))
+        for i,x0 in enumerate(range(int(cx-a*0.5), int(cx+a*0.3), pas)):
+            h_=hh(x0+0.5)
+            for t in range(pas-1):
+                for (x,y) in ((x0+t,int(cy-h_*0.7)),(x0,int(cy-h_*0.7)+t//2)):
+                    if 0<=x<W and 0<=y<H and px[x,y][3]: px[x,y]=C(col)
+    return f
+
 ESPECES=[
  # Les planches du 16 décembre 2026 (docs/da/travail/2026-12-16-tribus/references/) donnent la
  # livrée commune de chaque peuple : ce que ses trois spécialisations partagent. Le poisson de
@@ -639,6 +728,65 @@ ESPECES=[
 ]
 
 
+# Les stades II · Éveillé, III · Organisé, IV · Civilisé de la troupe (LISEZMOI du 16 décembre,
+# option D), d'après les planches de stades retenues de la Noue, du Gour, de l'Aven et de la Fosse.
+# Chaque stade ajoute aux traits du précédent (« plus_* » s'ajoute aux listes, le reste remplace).
+# La Faille et la Saumure, les Archers et les Hachettes n'ont pas de planche de stades retenue :
+# ils gardent leur dessin du stade I.
+OR='#F0C040'; OR_SOMBRE='#A87820'
+STADES={
+ 'vairon': [dict(fin='#8AD8A0', plus_dessus=[paillettes('#F0E080', 3, 1)]),
+            dict(tailtype='leaf', tail=12, plus_extra=[collier(OR, OR_SOMBRE)]),
+            dict(plus_dessus=[paillettes(OR, 5, 11, '#FFF0A0')])],
+ 'loche':  [dict(extra=[barbillons('#C8A070','#40E0A0')]),
+            dict(plus_extra=[runes('#40E0A0'), collier(OR, OR_SOMBRE)]),
+            dict(plus_dessus=[semis('#6A4420', 8, 22, 0.55), semis('#40E0A0', 2, 23, 0.4)])],
+ 'epinoche': [dict(extra=[semis('#2F5A35', 10, 3, 0.5), epines('#D83A2A','#FFFFFF')], plus_dessus=[paillettes('#7FE0F0', 3, 3)]),
+              dict(plus_extra=[treillis(OR)]),
+              dict(plus_dessus=[pendeloques(OR, '#D83A2A')])],
+ 'chabot': [dict(plus_extra=[fissures('#7FE0F0')], plus_dessus=[paillettes('#7FE0F0', 3, 4)]),
+            dict(plus_extra=[lichen('#C8A040','#F0D070'), semis('#6A6860', 8, 44, 0.5)]),
+            dict(plus_derriere=[cairn('#8A8A84','#B8B4A8')])],
+ 'lamproie': [dict(extra=[ventouse('#8A2030','#9FF0FF')], plus_dessus=[paillettes('#7FE0F0', 3, 5)]),
+              dict(plus_extra=[chevrons('#7FE0F0'), collier(OR, OR_SOMBRE)]),
+              dict(plus_dessus=[pendeloques(OR, '#9FF0FF', 3)])],
+ 'ombre': [dict(sailcols=['#8A50E0','#40D0C0','#C8A8F0'], plus_dessus=[paillettes('#7FE0F0', 3, 6)]),
+           dict(sailcols=[OR,'#40D0C0',OR], acc2=OR),
+           dict(plus_dessus=[pendeloques(OR, '#9FF0FF', 1), paillettes('#40D0C0', 4, 16)])],
+ 'neonelle': [dict(fin='#40C8F0', plus_dessus=[paillettes('#40E8FF', 3, 7)]),
+              dict(tail=10, tailh=6, dorsh=5, pect=4, fin='#5A48C8', plus_extra=[semis('#F4F0FF', 3, 7, 0.4)]),
+              dict(extra=[ligne('#40E8FF','#C8FAFF',double=True)], plus_dessus=[paillettes('#F4F0FF', 5, 17)])],
+ 'torpillon': [dict(extra=[eclairs('#E8D8FF','#FFFFFF')], plus_dessus=[paillettes('#9FF0FF', 3, 10)]),
+               dict(extra=[cristaux('#A070E0','#E8D8FF')]),
+               dict(extra=[cristaux('#A070E0','#E8D8FF', 4), eclairs('#E8D8FF','#FFFFFF')], plus_dessus=[paillettes('#C080FF', 3, 20)])],
+ 'givrin': [dict(fin='#9AC8F0', plus_dessus=[paillettes('#E8F4FF', 3, 11)]),
+            dict(lame='#9AD8FF', dorsh=6),
+            dict(lame='#E8F4FF', dorsh=8, plus_extra=[semis('#E8F4FF', 4, 31, 0.3)])],
+ 'aveugle': [dict(extra=[perles('#F4F0FF')]),
+             dict(extra=[double_ligne('#F4F0FF')], pect=6, tail=9, tailh=6, dorsh=4),
+             dict(plus_extra=[ondes('#F4C0E0')], bas=1.3, bas_u=0.55)],
+ 'silure': [dict(plus_extra=[givre_du_dos('#E8F4FF', 13)]),
+            dict(plus_extra=[gravures('#8A94D8')]),
+            dict(plus_extra=[semis('#E8F4FF', 10, 33, 0.6)])],
+ 'esturgeon': [dict(extra=[ecussons('#C8D8F0')]),
+               dict(extra=[ecussons('#E8F0FF'), semis('#A8B8E8', 8, 14, 0.6)]),
+               dict(plus_dessus=[fente('#40E8FF')])],
+}
+
+
+def au_stade(id_, sp, stade):
+    """Le dessin de la troupe au stade `stade` (0 = I · Sauvage) : les ajouts de chaque stade
+    franchi, dans l'ordre. Rien si la tribu n'a pas de stades dessinés."""
+    sp = dict(sp)
+    for o in STADES.get(id_, [])[:stade]:
+        for cle, v in o.items():
+            if cle.startswith('plus_'):
+                cle = cle[5:]; sp[cle] = list(sp.get(cle, [])) + list(v)
+            else:
+                sp[cle] = v
+    return sp
+
+
 def battre(im, decalage):
     """La queue (le tiers arrière) monte ou descend d'un pixel ; le reste ne bouge pas."""
     if decalage == 0: return im.copy()
@@ -680,12 +828,17 @@ def representant(sp):
     return [battre(a, 0), battre(a, -1), battre(b, 0), battre(b, 1)]
 
 
-def rogner(toutes, dossier):
-    """Écrit chaque image dans le cadre commun (plus un pixel transparent de chaque côté) ;
-    rend le cadre et les couleurs employées."""
+def boite_de(toutes):
     boites = [im.getbbox() for ims in toutes.values() for im in ims]
-    boite = (min(b[0] for b in boites) - 1, min(b[1] for b in boites) - 1,
-             max(b[2] for b in boites) + 1, max(b[3] for b in boites) + 1)
+    return (min(b[0] for b in boites) - 1, min(b[1] for b in boites) - 1,
+            max(b[2] for b in boites) + 1, max(b[3] for b in boites) + 1)
+
+
+def rogner(toutes, dossier, boite=None):
+    """Écrit chaque image dans le cadre commun (plus un pixel transparent de chaque côté) ;
+    rend le cadre et les couleurs employées. Les stades sont rognés à la boîte du stade I : un
+    ornement qui déborde est coupé, le cadre de la troupe ne bouge pas."""
+    boite = boite or boite_de(toutes)
     os.makedirs(dossier, exist_ok=True)
     couleurs = set()
     for i, ims in toutes.items():
@@ -711,7 +864,11 @@ def images(sp):
 
 def main():
     voir = sys.argv[sys.argv.index("--voir") + 1] if "--voir" in sys.argv else None
-    cadre, couleurs = rogner({i: images(sp) for i, sp in zip(IDS, ESPECES)}, ART)
+    troupe = {i: images(sp) for i, sp in zip(IDS, ESPECES)}
+    cadre, couleurs = rogner(troupe, ART)
+    stades = {f"{i}-s{n}": images(au_stade(i, sp, n)) for i, sp in zip(IDS, ESPECES) if i in STADES for n in (1, 2, 3)}
+    _, couleurs_s = rogner(stades, os.path.join(ART, "stades"), boite_de(troupe))
+    couleurs |= couleurs_s
     dossier = os.path.join(ART, "representants")
     cadre_r, couleurs_r = rogner({i: representant(sp) for i, sp in zip(IDS, ESPECES)}, dossier)
     print(json.dumps({"cadre": cadre, "representant": cadre_r, "palette": sorted(couleurs | couleurs_r)}))
@@ -726,6 +883,15 @@ def main():
             im = Image.open(os.path.join(ART, f"{i}-i0.png"))
             gr = im.resize((im.width * E, im.height * E), Image.NEAREST); out.paste(gr, (x, 32 + cadre_r[1] * E), gr)
         out.save(os.path.join(voir, "especes.png"))
+        # Les stades : une ligne par tribu qui en a, de I à IV, à l'échelle 6.
+        E = 6; lignes = [i for i in IDS if i in STADES]
+        out = Image.new("RGB", (4 * (cadre[0] * E + 16) + 16, len(lignes) * (cadre[1] * E + 8) + 8), (40, 110, 100))
+        for r, i in enumerate(lignes):
+            for n in range(4):
+                f = os.path.join(ART, f"{i}-i0.png") if n == 0 else os.path.join(ART, "stades", f"{i}-s{n}-i0.png")
+                im = Image.open(f); gr = im.resize((im.width * E, im.height * E), Image.NEAREST)
+                out.paste(gr, (16 + n * (cadre[0] * E + 16), 8 + r * (cadre[1] * E + 8)), gr)
+        out.save(os.path.join(voir, "stades.png"))
 
 
 main()

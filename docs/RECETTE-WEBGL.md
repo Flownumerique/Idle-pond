@@ -213,6 +213,16 @@ indiquée est un code de `Logs/recette/`.
 | 87 | #140 | première éclosion au refuge | renaître : le trajet de l'alevin de l'arche à sa place dure ~2,5 s ; mouvement réduit : immédiat | refuge-realise | R |
 | 88 | #140 | éclosions suivantes | renaître encore : le même trajet en ~1,5 s | reveil-au-refuge | R |
 
+### 3.12 Stades visuels des tribus (option D, 17 décembre)
+
+Provisoire : le stade suit le niveau de la tribu (II au niveau 10, III au 25, IV au 50). Seules la Noue, le Gour, l'Aven (hors Archers et Hachettes) et la Fosse ont leurs stades dessinés.
+
+| # | Ticket | Scénario | Résultat attendu | Partie | App. |
+|---|---|---|---|---|---|
+| 89 | #131 | passer au stade II | monter le vairon du niveau 9 au 10 : la troupe change de dessin (nageoires claires, paillettes dans l'eau), sans saut de position ni d'effectif | neuve | R |
+| 90 | #131 | stades III et IV côte à côte | vairon et loche au IV (queue-feuille, tresse dorée, rune), épinoche et chabot au III (treillis doré, lichen) ; lisibles sur le fond de la Noue, seuls puis en banc | vie1-prete-a-renaitre | R |
+| 91 | #131 | tribus sans stades | Faille, Saumure, Archers et Hachettes gardent leur dessin du stade I au-delà du niveau 50 ; aucune image manquante | fond | E |
+
 Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.
 
