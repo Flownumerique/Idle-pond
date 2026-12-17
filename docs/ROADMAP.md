@@ -8,7 +8,9 @@ fusionné du 14 décembre (PR #169 à #191) et la conception du monde continu (#
 16 décembre avec la PR #189.
 
 **Objet** : ce qui reste à faire, dans l'ordre, et pourquoi cet ordre. C'est **la** roadmap.
-[`ROADMAP-TICKETS.md`](ROADMAP-TICKETS.md) en est l'annexe opérationnelle (l'état de chaque ticket,
+Elle se décline par agent, sans recoupement de tickets : [`ROADMAP-CODEX.md`](ROADMAP-CODEX.md)
+(conception, planches de DA, monde continu / Explorer) et [`ROADMAP-CLAUDE.md`](ROADMAP-CLAUDE.md)
+(recette, refuge et interface de J3, intégration des sprites, outillage). [`ROADMAP-TICKETS.md`](ROADMAP-TICKETS.md) en est l'annexe opérationnelle (l'état de chaque ticket,
 tenu avec les étiquettes GitHub, qui font foi). Ne jamais écrire ici de définition (→ `CODEX.md`) ni
 de mesure (→ `RESULTATS.md` ou le commentaire de la constante). Un chantier fini est **retiré**,
 pas coché.

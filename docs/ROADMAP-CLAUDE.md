@@ -1,0 +1,79 @@
+# IdlePond — la roadmap de Claude
+
+**Tenue au** : 2026-12-17. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
+jalons J1 à J5 et les principes. En cas d'écart, `ROADMAP.md` fait foi. Roadmap jumelle :
+[`ROADMAP-CODEX.md`](ROADMAP-CODEX.md), qui fixe aussi les règles du partage (§1) : un ticket,
+un propriétaire ; branches `claude/…` ; fichiers partagés en petits commits ; Unity absent du cloud.
+
+**Le domaine de Claude** : la preuve (recette, parties de recette, rapport, tri des tickets), le
+**refuge vécu** et les tickets d'interface de J3, l'**intégration des sprites** à partir des
+planches retenues (`outils/da/`, catalogue d'art, stades des tribus), l'outillage et les tests.
+Claude ne conçoit pas de nouvelle direction : il intègre ce qui est retenu et signale ce qui manque.
+
+---
+
+## 1. Maintenant — J1 : fermer la boucle de preuve
+
+| Ordre | Ticket | Travail | Sortie |
+|---|---|---|---|
+| 1 | #53, #48 | Préparer la recette du build de `main` à jour : vérifier que chaque ligne 1 à 92 de `RECETTE-WEBGL.md` a sa partie de recette, régénérer celles qui manquent (`outils/recette/parties/`), grille prête à remplir. | grille et parties prêtes |
+| 2 | #130 | Aider l'installation du runner Unity : `outils/verifier_poste_unity.sh`, workflow, rapport par niveaux. | suites Unity à chaque push |
+| 3 | #53 | Dès que l'auteur a joué : rapport de recette daté (`outils/recette/rapport.py`), PASS / FAIL / non testé ligne à ligne. | rapport dans `docs/recette/` |
+| 4 | les 35 « en attente de recette » | Trier d'après le rapport : fermer ce qui passe, ouvrir un correctif court pour ce qui échoue, et le faire (sauf Explorer / monde continu → Codex). | ≥ 15 tickets fermés |
+| 5 | #131 | Corriger ce que Unity remonte sur les stades des tribus (PR #219) : compilation, `GabaritsTests`, `TribusTests`, `.meta` et `Catalogue.asset` écrits sans l'éditeur. | stades verts dans Unity |
+
+## 2. En parallèle — J2 : la vraie partie
+
+| Ticket | Travail |
+|---|---|
+| #110 | Lire chaque relevé hebdomadaire (`outils/lire_releve.py`) et tenir le tableau « simulé contre observé » dans `RESULTATS.md`. |
+| #21, #115, #104 | Répondre, relevé après relevé, aux questions de J2 : première descente, première renaissance, reconquête, message de l'œuf, rythme des découvertes. |
+| — | Maintenir les sauvegardes de test avancées (refuge, Saumure, 7 et 8 dons, générique) au format courant. |
+
+## 3. Ensuite — J3 : le refuge vécu
+
+Dès que J1 a trié les régressions.
+
+| Ordre | Ticket | Travail |
+|---|---|---|
+| 1 | #30, #73, #74, #77, #133, #44, #140 | Corrections de la recette DA de la Noue élargie et du refuge. |
+| 2 | #31 | Ligne et fiche d'espèce. |
+| 3 | #56 | Achats, attente et blocages. |
+| 4 | #124 | Reprise du contexte. |
+| 5 | #66, #135 | Accueil et réglages ; disposition PC. |
+| 6 | #73 | Refuge vécu dans la vraie partie : fondé, deux renaissances, reprise de sauvegarde, aucun achat répété. |
+| 7 | #75, puis #76, #78 | Après le refuge vécu : l'abri des départs, puis la halte de la Saumure et l'alcôve des Carapaces. |
+
+(#55, #29, #34, #41 sont à Codex, avec la ligne Explorer.)
+
+## 4. En continu — l'art retenu, intégré
+
+Chaque ligne attend une planche retenue de Codex (`ROADMAP-CODEX.md` §2.2).
+
+| Ticket | Quand la planche est retenue |
+|---|---|
+| #131 | Stades II à IV de la Faille, de la Saumure, des Archers et des Hachettes : sprites dans `especes.py`, catalogue, palette, tests, recette. `StadesDesTribus.TRIBUS_DESSINEES` s'allonge d'autant. |
+| #131 | Représentants aux stades II à IV, si l'auteur le retient. |
+| #134 | Éveils du héros (runes I, voile II). |
+| #100 | Stades III et IV branchés sur les aménagements, à la place des seuils de niveau provisoires (10, 25, 50), une fois le document de Codex validé. |
+
+Et sans planche : les **validations à l'œil** demandées par l'auteur (#131, #133, #74), préparées
+en planches de contrôle (`especes.py --voir`, captures), jamais présentées comme une recette.
+
+## 5. Outillage et dette
+
+- Tenir les tests purs verts sur `main` ; y ajouter chaque nouveau fichier pur
+  (`outils/dotnet/IdlePond.Pur.csproj`).
+- Dette : `ECHELLE_DE_PRODUCTION` sans ligne dans les détails de captation et du toucher ;
+  `CaptationTests` tombe dès qu'elle quitte 1.
+- Ne pas « réparer » le test `PARQUÉ` de `plancher-de-cadence.test.ts` (`ROADMAP.md` §7).
+
+## 6. Après J2
+
+- **Spécialisations** : interface de la fiche du peuple (branches, prochain palier, achat groupé
+  qui traverse des paliers), sprites des branches et pilote des Cultivateurs, sur la note chiffrée
+  de Codex.
+- **Héros › Apparence** : écran et sprites, une fois les formes retenues et l'écran spécifié.
+- **J5** : intégration du Gour enrichi, territoire par territoire.
+
+**Gelé** comme pour Codex (`ROADMAP.md` §7) : pas de nouveau système avant que J1 et J2 l'autorisent.
