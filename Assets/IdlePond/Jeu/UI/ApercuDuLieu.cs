@@ -65,9 +65,9 @@ namespace IdlePond.Jeu.UI
             Racine.RegisterCallback<GeometryChangedEvent>(_ => Poser());
         }
 
-        public void Rafraichir(EtatJeu etat, int? observee)
+        public void Rafraichir(EtatJeu etat, int? observee, int? heros = null)
         {
-            var lecture = MiniatureDuLieu.Lire(etat, lieu, observee);
+            var lecture = MiniatureDuLieu.Lire(etat, lieu, observee, heros);
             if (lecture == null) return;
             Lecture = lecture;
             var nouvelle = lecture.Cle;

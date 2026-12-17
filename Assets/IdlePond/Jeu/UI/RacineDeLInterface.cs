@@ -222,7 +222,8 @@ namespace IdlePond.Jeu.UI
                 () => reglages != null && reglages.Courants.MouvementReduit, AfficherLesAnnonces);
             // Rien à rafraîchir : la couche ne fait que rendre le toucher à la partie.
             carteDesProfondeurs = new CarteDesProfondeurs(racine.Q<VisualElement>("carte-des-profondeurs"), SceneDessinee,
-                OuvrirLesAmeliorations);
+                OuvrirLesAmeliorations, OuvrirLaFicheDeLaCavite)
+            { SpriteDeLEspece = id => CatalogueDeLaScene()?.EspeceDe(id, 0) };
             visite = new Visite(racine.Q<VisualElement>("visite"), SceneDessinee, () =>
             {
                 carteDesProfondeurs.Ouvrir(true);
@@ -307,6 +308,7 @@ namespace IdlePond.Jeu.UI
                 SpriteDeLEspece = id => CatalogueDeLaScene()?.EspeceDe(id, 0),
                 SpriteDuHeros = stade => CatalogueDeLaScene()?.CorpsDe(stade, 0),
                 BandeObservee = () => SceneDessinee()?.BandeObservee,
+                BandeDuHeros = () => SceneDessinee()?.BandeDuHeros,
                 SurCreux = AllerAuCreux,
             };
             // #77 : le premier retour à la berge après un réveil au refuge, joué une fois.
@@ -697,22 +699,32 @@ namespace IdlePond.Jeu.UI
 
         /// <summary>
         /// La carte des profondeurs depuis Explorer (navigation du 2026-12-08) : le volet se
-        /// ferme pour rendre la mare, qui passe en vue d'ensemble, et la carte s'y pose.
+        /// ferme pour rendre la mare et la carte s'y pose sans changer son cadrage.
         /// Rien que la caméra : ni achat, ni récolte.
         /// </summary>
         public void OuvrirLaCarte()
         {
-            if (partie == null || partie.Etat.Cycle.PaliersOuverts <= 1) return;
+            if (partie == null) return;
             dock?.Fermer();
-            SceneDessinee()?.MontrerLEnsemble(true);
             carteDesProfondeurs.Ouvrir(true);
             carteDesProfondeurs.Rafraichir(partie.Etat);
         }
 
         /// <summary>
-        /// #74 : un toucher sur l'arche (découverte ou tenue) ouvre Explorer sur la fiche du
-        /// refuge, au lieu de récolter. Rien que de la navigation : aucun achat.
+        /// Une cavité connue sélectionnée sur la carte mène à sa fiche existante, sans paiement.
         /// </summary>
+        void OuvrirLaFicheDeLaCavite(string id)
+        {
+            if (partie == null || Cavites.Lire(partie.Etat, id) == EtatDeCavite.Inconnue) return;
+            dock?.Choisir(Tiroir.Debloquer);
+            debloquer?.Rafraichir(partie.Etat);
+            var cible = racine.Q<VisualElement>("fiche-de-cavite-" + id);
+            if (cible != null) defilement.schedule.Execute(() =>
+            {
+                if (dock.Actif == Tiroir.Debloquer) defilement.ScrollTo(cible);
+            }).StartingIn(50);
+        }
+
         bool OuvrirLeRefugeSiTouche(Vector2 pointDuPanneau)
         {
             var s = SceneDessinee();
@@ -988,6 +1000,11 @@ namespace IdlePond.Jeu.UI
 
         void Reculer()
         {
+            if (CarteOuverte)
+            {
+                carteDesProfondeurs.Ouvrir(false);
+                return;
+            }
             // Le menu de disposition se range avant tout : Échap ne ferme pas le panneau d'un coup.
             if (MenuDuVoletOuvert)
             {
@@ -1197,6 +1214,7 @@ namespace IdlePond.Jeu.UI
         {
             if (racine == null) return;
             var actif = dock.Actif;
+            if (actif != Tiroir.Aucun) carteDesProfondeurs?.Ouvrir(false);
             // Changer de tiroir ou le fermer range le menu de disposition.
             OuvrirLeMenuDuVolet(false);
             // Chaque tiroir s'ouvre à sa hauteur (choisie dans la session, sinon la sienne).

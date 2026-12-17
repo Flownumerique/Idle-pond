@@ -30,6 +30,22 @@
     <Compile Include="$(IdlePond)/Jeu/Scene/Gabarits.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Cadrage.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/NavigationLibre.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/LectureDeLaCarte.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/Puits.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/Lieux.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/Gerbes.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/Faune.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/Saisons.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/Nage.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/Tribus.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/Palette.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/RegistreDArt.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/NoueElargie.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/HabitantsDuRefuge.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/PassageDesLoches.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/VueDeScene.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/MiniatureDuLieu.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Scene/CoupeDuRoyaume.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/CorpsDeLAlevin.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/IndiceDuRefuge.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Phenomenes.cs" />
@@ -59,9 +75,7 @@
     <Compile Remove="$(IdlePond)/Tests/BibliothequeEnRayonsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/BibliothequeTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/BilanDAbsenceLisibleTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/CadrageTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/CaptationTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/CarteDesProfondeursTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/CatalogueDeSonsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ComparaisonDesEspecesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ConfirmationTests.cs" />
@@ -70,9 +84,8 @@
     <Compile Remove="$(IdlePond)/Tests/EvenementsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ExplicationsDuHerosTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FauneTests.cs" />
-    <!-- Scène (RegistreDArt → Palette, Unity) : vérifié hors CI le 2026-12-10, à faire tourner dans Unity. -->
+    <!-- Autres tests de scène : restent aux suites Unity ; les projections de carte sont incluses. -->
     <Compile Remove="$(IdlePond)/Tests/HabitantsDuRefugeTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/MiniatureDuLieuTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/TrajetDeLaSortieTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FiltresDEspecesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/FinTests.cs" />

@@ -48,6 +48,10 @@ La navigation libre et le héros contemplatif sont décrits dans
 [`docs/NAVIGATION-LIBRE-HEROS.md`](docs/NAVIGATION-LIBRE-HEROS.md) : molette, glisser,
 pincement, recentrage et appel du héros, sans décision économique autonome.
 
+Explorer possède une coupe interactive des territoires ouverts et une liste accessible :
+[`docs/EXPLORER-COUPE-CONTINUE.md`](docs/EXPLORER-COUPE-CONTINUE.md). La carte distingue la caméra,
+le héros et le fond et se consulte sans réinitialiser le cadrage.
+
 ## Commandes
 
 **Éditeur ouvert** — le projet embarque MCP for Unity (`com.coplaydev.unity-mcp`,

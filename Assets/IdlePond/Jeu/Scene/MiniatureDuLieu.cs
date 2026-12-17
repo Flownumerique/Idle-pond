@@ -103,7 +103,7 @@ namespace IdlePond.Jeu.Scene
 
         /// La miniature d'un lieu, ou null s'il n'existe pas. `observee` : la bande que montre la
         /// caméra (null : le fond).
-        public static LectureDeLaMiniature Lire(EtatJeu etat, string lieu, int? observee)
+        public static LectureDeLaMiniature Lire(EtatJeu etat, string lieu, int? observee, int? bandeDuHeros = null)
         {
             var assise = Assises.ParId(lieu);
             if (assise == null) return null;
@@ -135,7 +135,8 @@ namespace IdlePond.Jeu.Scene
 
             bool DansLeLieu(int b) => b >= premier && b < premier + assise.NombreDePaliers && b < ouvertes;
             var fond = ouvertes - 1;
-            var regardee = observee ?? fond;
+            var regardee = Math.Max(0, Math.Min(fond, observee ?? fond));
+            var nageur = Math.Max(0, Math.Min(fond, bandeDuHeros ?? fond));
             var noue = NoueElargie.EstDeLaNoue(lieu);
             var cavites = RegistreDesCavites.DuLieu(lieu)
                 .Select(c => (c, etatDeCavite: Cavites.Lire(etat, c.Id)))
@@ -144,7 +145,7 @@ namespace IdlePond.Jeu.Scene
                 .ToList();
             return new LectureDeLaMiniature(
                 lieu, creux,
-                DansLeLieu(fond) ? fond : (int?)null,
+                DansLeLieu(nageur) ? nageur : (int?)null,
                 DansLeLieu(regardee) ? regardee : (int?)null,
                 noue ? NoueElargie.Lire(etat.Cycle.Bonus).Extension : 0,
                 noue ? HabitantsDuRefuge.Arche(HabitantsDuRefuge.Presence(etat)) : EtatDeLArche.Cachee,

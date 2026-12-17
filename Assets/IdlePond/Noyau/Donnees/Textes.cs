@@ -1554,7 +1554,12 @@ namespace IdlePond.Noyau.Donnees
             public const string CARTE_DES_PROFONDEURS = "Carte des profondeurs";
             public const string OUVRIR_LA_CARTE = "Carte";
             public const string TRIBU_INCONNUE = "un banc pas encore accueilli";
-            public const string CARTE_FOND = "le fond · l’alevin";
+            public const string CARTE_FOND = "le fond";
+            public const string CARTE_HEROS = "le héros";
+            public const string CARTE_MODE_COUPE = "Coupe du royaume";
+            public const string CARTE_MODE_LISTE = "Liste des profondeurs";
+            public const string CARTE_LEGENDE = "Cadre turquoise : caméra · Anneau doré : héros · Trait clair : fond atteint";
+            public const string CARTE_RESUME = "Regard : {0} · Héros : {1} · Fond : {2}";
             public const string CARTE_ICI = "on regarde ici";
             /// La maîtrise et les bonus de chaque lieu, sur la carte (tickets #41, #32).
             public const string CARTE_MAITRISE = "Maîtrise {0} / {1}";

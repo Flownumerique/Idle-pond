@@ -120,6 +120,7 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             racine.OuvrirLaCarte();
             yield return new WaitForSecondsRealtime(0.5f);
+            yield return Doigt.Toucher(arbre.Q("carte-mode-liste"));
             var voyages = arbre.Query<Label>(className: "carte-voyage").ToList().Where(Visible).ToList();
             Assert.That(voyages, Has.Count.EqualTo(1), "une seule ligne : le lieu de destination");
             Assert.That(voyages[0].text, Does.StartWith(Format.Capitale(Format.NomDeLEspece("chabot"))));

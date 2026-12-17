@@ -104,5 +104,16 @@ namespace IdlePond.Tests
             Assert.That(LectureDeLaCarte.Accueillis(Avec(b + 1, premier.Id, second.Id), lieuDuSecond),
                 Is.EqualTo(lieuDuSecond == lieu ? 2 : 1), "creux ouvert : compté");
         }
+
+        [Test]
+        public void Le_heros_le_regard_et_le_fond_sont_trois_reperes_distincts()
+        {
+            var lignes = LectureDeLaCarte.Lire(Avec(10), 1, 3);
+            Assert.That(lignes.Single(l => l.Fond).Bande, Is.EqualTo(9));
+            Assert.That(lignes.Single(l => l.Heros).Bande, Is.EqualTo(3));
+            Assert.That(lignes.Single(l => l.Observee).Bande, Is.EqualTo(1));
+            var ensemble = LectureDeLaCarte.Lire(Avec(4), 3, 3).Last();
+            Assert.That(ensemble.Heros && ensemble.Fond && ensemble.Observee, Is.True);
+        }
     }
 }

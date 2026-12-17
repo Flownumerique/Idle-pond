@@ -8,6 +8,11 @@ interactive, éditeur ouvert.
 Workflow : `.github/workflows/tests.yml`. Rapport : `outils/rapport_ci.py`. Vérification du poste :
 `outils/verifier_poste_unity.sh`.
 
+**17 décembre 2026 — lot Explorer :** 583 tests purs .NET passent localement. Les projections
+et le dessin de carte/miniature ainsi que les tests de cadrage tournent désormais hors Unity.
+Cela ne valide pas le contrôleur UI Toolkit ni le rendu du build ; le runner Unity reste désactivé
+sur le dépôt à cette date. Voir [état du lot](EXPLORER-COUPE-CONTINUE.md).
+
 ## Les niveaux de validation (décision de l'auteur du 2026-12-10)
 
 Ils ne se confondent jamais : un niveau réussi ne vaut pas pour le suivant. Le rapport de chaque
