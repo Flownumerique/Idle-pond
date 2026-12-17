@@ -67,6 +67,7 @@ namespace IdlePond.Jeu.UI
         public Func<string, UnityEngine.Sprite> SpriteDeLEspece { get; set; }
         public Func<int, UnityEngine.Sprite> SpriteDuHeros { get; set; }
         public Func<int?> BandeObservee { get; set; }
+        public Func<int?> BandeDuHeros { get; set; }
         public Action<int, float> SurCreux { get; set; }
         /// La miniature est repliée (au volet intermédiaire), le temps de la session.
         public bool ApercuReplie { get; private set; }
@@ -256,7 +257,7 @@ namespace IdlePond.Jeu.UI
                     var maitrise = Economie.MaitriseDuLieu(etat, lieu);
                     Elements.Poser(carte.Compte, Format.Remplir(E.MAITRISE_SUR, maitrise, lieu.NombreDePaliers));
                     Elements.RegleLaLargeur(carte.Remplissage, maitrise / (double)lieu.NombreDePaliers);
-                    carte.Apercu.Rafraichir(etat, BandeObservee?.Invoke());
+                    carte.Apercu.Rafraichir(etat, BandeObservee?.Invoke(), BandeDuHeros?.Invoke());
                     var plusBas = Math.Max(0, Math.Min(etat.Cycle.PaliersOuverts, lieu.IndexPremierPalier + lieu.NombreDePaliers) - 1);
                     Elements.Poser(carte.SousTitre, Format.JusquA(plusBas));
                     var tribus = Especes.Toutes.Where(e => e.Assise == lieu.Id).ToList();

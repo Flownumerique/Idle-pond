@@ -1,92 +1,13 @@
 using System;
 using System.Collections.Generic;
 using IdlePond.Noyau;
+using IdlePond.Jeu.Scene;
 using IdlePond.Noyau.Donnees;
 using UnityEngine.UIElements;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
 {
-    /// <summary>
-    /// La carte verticale des profondeurs découvertes (ticket #41), ouverte depuis la vue
-    /// d'ensemble (#29). Une ligne par creux ouvert, regroupés par lieu : sa profondeur, le banc
-    /// qui y vit (nommé s'il est accueilli, sinon « banc inconnu »), où regarde la caméra et où
-    /// est le fond. Toucher une ligne y va (le même état que la visite, #28) ; « Revenir au
-    /// fond » ramène à l'alevin. Sous le fond, un seul lieu à venir, anonyme.
-    ///
-    /// Rien que la caméra : consulter ou choisir ne coûte rien, ne récolte rien, ne découvre rien.
-    /// </summary>
-    public static class LectureDeLaCarte
-    {
-        /// `Lieu` : l'id du lieu, posé sur la première ligne de chaque lieu (son en-tête) ;
-        /// null sur les suivantes. `Espece` : l'id du banc du creux ; `Accueillie` : on peut le nommer.
-        public sealed record Ligne(int Bande, string Lieu, string Espece, bool Accueillie, bool Fond, bool Observee);
-
-        public static IReadOnlyList<Ligne> Lire(EtatJeu etat, int? observee)
-        {
-            var lignes = new List<Ligne>();
-            var ouvertes = Math.Min(etat.Cycle.PaliersOuverts, Constantes.NOMBRE_DE_PALIERS);
-            var fond = ouvertes - 1;
-            var regardee = observee ?? fond;
-            string lieuPrecedent = null;
-            for (var b = 0; b < ouvertes; b++)
-            {
-                var lieu = Assises.DuPalier(b).Id;
-                var espece = Paliers.EspeceDuPalier(b);
-                var accueillie = espece != null && etat.Cycle.Especes.TryGetValue(espece.Id, out var v) && v.Debloquee;
-                lignes.Add(new Ligne(b, lieu != lieuPrecedent ? lieu : null, espece?.Id, accueillie, b == fond, b == regardee));
-                lieuPrecedent = lieu;
-            }
-            return lignes;
-        }
-
-        /// <summary>
-        /// Où en est un lieu atteint (tickets #41, #32) : sa maîtrise dans cette vie, combien de
-        /// ses bonus sont à prendre (ouverts, pas au maximum), et la maîtrise qui ouvre le
-        /// prochain. Des comptes, pas des noms : la carte ne dit rien des bonus qu'on n'a pas vus.
-        /// </summary>
-        public sealed record EtatDuLieu(int Maitrise, int Creux, int BonusAPrendre, int? ProchaineMaitrise);
-
-        public static EtatDuLieu DuLieu(EtatJeu etat, string lieu)
-        {
-            var assise = Assises.ParId(lieu);
-            var bonus = RegistreDesBonus.DuLieu(lieu);
-            var aPrendre = 0;
-            int? prochaine = null;
-            foreach (var b in bonus)
-            {
-                if (Economie.BonusOuvert(etat, b))
-                {
-                    if (!Economie.BonusAuMaximum(etat, b)) aPrendre++;
-                }
-                else
-                {
-                    var requise = Math.Max(1, b.MaitriseRequise);
-                    if (!prochaine.HasValue || requise < prochaine.Value) prochaine = requise;
-                }
-            }
-            return new EtatDuLieu(Economie.MaitriseDuLieu(etat, assise), assise.NombreDePaliers, aPrendre, prochaine);
-        }
-
-        /// Combien de bancs un lieu atteint accueille déjà, parmi ses creux ouverts (ticket #41 :
-        /// « indiquer les espèces présentes »). Un compte : aucun nom, aucun banc non accueilli.
-        public static int Accueillis(EtatJeu etat, string lieu)
-        {
-            var ouvertes = Math.Min(etat.Cycle.PaliersOuverts, Constantes.NOMBRE_DE_PALIERS);
-            var n = 0;
-            for (var b = 0; b < ouvertes; b++)
-            {
-                if (Assises.DuPalier(b).Id != lieu) continue;
-                var espece = Paliers.EspeceDuPalier(b);
-                if (espece != null && etat.Cycle.Especes.TryGetValue(espece.Id, out var v) && v.Debloquee) n++;
-            }
-            return n;
-        }
-
-        /// Reste-t-il de la roche sous le fond ? Elle se dit « ??? », sans nom ni faune.
-        public static bool RocheAVenir(EtatJeu etat) => !Economie.ToutEstCreuse(etat);
-    }
-
     public sealed class CarteDesProfondeurs
     {
         sealed class Rangee
@@ -113,13 +34,26 @@ namespace IdlePond.Jeu.UI
         readonly List<Rangee> rangees = new List<Rangee>();
         readonly Func<Scene.SceneDeLaMare> scene;
         readonly Action<string> surBonus;
+        readonly CoupeInteractive coupe;
+        readonly ScrollView defilementCoupe;
+        readonly Label resume;
+        readonly VisualElement modeCoupe;
+        readonly VisualElement modeListe;
+        readonly Action<string> surCavite;
+        readonly VisualElement passage;
+        readonly Label etatPassage;
+        VisualElement focusAvantCarte;
+        bool enCoupe = true;
         public bool Ouverte { get; private set; }
+        public bool EnCoupe => enCoupe;
+        public Func<string, UnityEngine.Sprite> SpriteDeLEspece { get => coupe.SpriteDeLEspece; set => coupe.SpriteDeLEspece = value; }
 
         /// `surBonus` : ouvre les bonus du lieu de la rangée (ticket #32 ; revue Exploration :
         /// le lien vise ce lieu-là, pas la liste en général), sans rien acheter.
-        public CarteDesProfondeurs(VisualElement racine, Func<Scene.SceneDeLaMare> scene, Action<string> surBonus = null)
+        public CarteDesProfondeurs(VisualElement racine, Func<Scene.SceneDeLaMare> scene, Action<string> surBonus = null, Action<string> surCavite = null)
         {
             this.surBonus = surBonus;
+            this.surCavite = surCavite;
             this.racine = racine;
             this.scene = scene;
             racine.AddToClassList("carte-des-profondeurs");
@@ -130,24 +64,84 @@ namespace IdlePond.Jeu.UI
             fermer.AddManipulator(new Clic(() => Ouvrir(false)));
             tete.Add(fermer);
             racine.Add(tete);
+            resume = Elements.Texte("doux sm carte-resume", "", "carte-resume");
+            racine.Add(resume);
+            var modes = Elements.Conteneur("filtres carte-modes");
+            modeCoupe = Elements.Conteneur("filtre", "carte-mode-coupe");
+            modeCoupe.Add(Elements.Texte("sm", E.CARTE_MODE_COUPE));
+            modeCoupe.AddManipulator(new Clic(() => ChoisirLaVue(true)));
+            modeListe = Elements.Conteneur("filtre", "carte-mode-liste");
+            modeListe.Add(Elements.Texte("sm", E.CARTE_MODE_LISTE));
+            modeListe.AddManipulator(new Clic(() => ChoisirLaVue(false)));
+            modes.Add(modeCoupe);
+            modes.Add(modeListe);
+            racine.Add(modes);
+            defilementCoupe = new ScrollView(ScrollViewMode.Vertical) { name = "carte-defilement-coupe" };
+            defilementCoupe.AddToClassList("carte-des-profondeurs-liste");
+            coupe = new CoupeInteractive { SurChoix = ChoisirLaCible };
+            defilementCoupe.Add(coupe.Racine);
+            defilementCoupe.Add(Elements.Texte("doux xs", E.CARTE_LEGENDE));
+            racine.Add(defilementCoupe);
             liste = new ScrollView(ScrollViewMode.Vertical) { name = "carte-liste" };
             liste.AddToClassList("carte-des-profondeurs-liste");
             liste.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             liste.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             racine.Add(liste);
+            passage = Elements.Conteneur("carte-ligne", "carte-fiche-passage");
+            passage.Add(Elements.Texte("sm", E.PASSAGE_DES_LOCHES_NOM));
+            etatPassage = Elements.Texte("doux xs");
+            passage.Add(etatPassage);
+            passage.AddManipulator(new Clic(() =>
+            {
+                if (surCavite != null) { Ouvrir(false); surCavite(RegistreDesCavites.PASSAGE_DES_LOCHES); }
+            }));
             aVenir = Elements.Conteneur("carte-ligne carte-a-venir", "carte-a-venir");
             aVenir.Add(Elements.Texte("doux sm", E.INCONNU));
             var auFond = Elements.Conteneur("lien carte-au-fond", "carte-au-fond");
             auFond.Add(Elements.Texte("sm", E.VISITE_AU_FOND));
-            auFond.AddManipulator(new Clic(() => Aller(null)));
+            auFond.AddManipulator(new Clic(() => Aller(Math.Max(0, (scene()?.BandesOuvertes ?? 1) - 1))));
             racine.Add(auFond);
+            var versHeros = Elements.Conteneur("lien carte-au-fond", "carte-vers-heros");
+            versHeros.Add(Elements.Texte("sm", E.RECENTRER_HEROS));
+            versHeros.AddManipulator(new Clic(() => { scene()?.RecentrerSurLeHeros(); Ouvrir(false); }));
+            racine.Add(versHeros);
+            ChoisirLaVue(true);
             Elements.Montrer(racine, false);
         }
 
         public void Ouvrir(bool ouvrir)
         {
+            if (Ouverte == ouvrir) return;
+            if (ouvrir) focusAvantCarte = racine.panel?.focusController?.focusedElement as VisualElement;
             Ouverte = ouvrir;
             Elements.Montrer(racine, ouvrir);
+            if (ouvrir) racine.schedule.Execute(() => { if (Ouverte) (enCoupe ? modeCoupe : modeListe).Focus(); });
+            else if (focusAvantCarte?.panel != null && focusAvantCarte.resolvedStyle.display != DisplayStyle.None)
+                focusAvantCarte.Focus();
+            else racine.panel?.visualTree.Q<VisualElement>("dock-explorer")?.Focus();
+        }
+
+        public void ChoisirLaVue(bool montrerCoupe)
+        {
+            enCoupe = montrerCoupe;
+            Elements.Montrer(defilementCoupe, enCoupe);
+            Elements.Montrer(liste, !enCoupe);
+            Elements.Marquer(modeCoupe, "actif", enCoupe);
+            Elements.Marquer(modeListe, "actif", !enCoupe);
+        }
+
+        void ChoisirLaCible(CibleDeLaCoupe cible)
+        {
+            var s = scene();
+            if (s == null) return;
+            if (cible.Cavite != null)
+            {
+                // Revalidation de l'accès au clic ; les données de l'image peuvent être périmées.
+                if (s.ObserverLaCavite(cible.Cavite)) Ouvrir(false);
+                else if (surCavite != null) { Ouvrir(false); surCavite(cible.Cavite); }
+                return;
+            }
+            Aller(cible.Bande);
         }
 
         void Aller(int? bande)
@@ -185,7 +179,6 @@ namespace IdlePond.Jeu.UI
                 lien.AddManipulator(new Clickable(evt =>
                 {
                     Ouvrir(false);
-                    scene()?.MontrerLEnsemble(false);
                     if (r.LieuId != null) surBonus(r.LieuId);
                     evt.StopPropagation();
                 }));
@@ -204,10 +197,15 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             var s = scene();
-            // La carte vit avec la vue d'ensemble : la quitter la referme.
-            if (Ouverte && (s == null || !s.VueDEnsemble || etat.Cycle.PaliersOuverts <= 1)) Ouvrir(false);
+            // La consultation conserve le cadrage choisi, y compris avec un seul creux.
+            if (Ouverte && s == null) Ouvrir(false);
             if (!Ouverte) return;
-            var lignes = LectureDeLaCarte.Lire(etat, s.BandeObservee);
+            var position = s.Heros != null ? new PointDeNage(s.Heros.Centre.X, s.Heros.Centre.Y) : (PointDeNage?)null;
+            var lecture = CoupeDuRoyaume.Lire(etat, s.BandeObservee, position);
+            coupe.Rafraichir(lecture, s.Rendu?.Champ);
+            Elements.Poser(resume, Format.Remplir(E.CARTE_RESUME, Format.Profondeur(lecture.Observee),
+                Format.Profondeur(lecture.Heros), Format.Profondeur(lecture.Bandes - 1)));
+            var lignes = LectureDeLaCarte.Lire(etat, lecture.Observee, lecture.Heros);
             while (rangees.Count < lignes.Count)
             {
                 var r = Creer(rangees.Count);
@@ -248,9 +246,22 @@ namespace IdlePond.Jeu.UI
                 }
                 Elements.Poser(r.Profondeur, Format.Profondeur(l.Bande));
                 Elements.Poser(r.Faune, l.Espece == null ? "" : l.Accueillie ? Format.Capitale(Format.NomDeLEspece(l.Espece)) : E.TRIBU_INCONNUE);
-                Elements.Poser(r.Marque, l.Fond ? E.CARTE_FOND : l.Observee ? E.CARTE_ICI : "");
+                var reperes = new List<string>();
+                if (l.Fond) reperes.Add(E.CARTE_FOND);
+                if (l.Heros) reperes.Add(E.CARTE_HEROS);
+                if (l.Observee) reperes.Add(E.CARTE_ICI);
+                Elements.Poser(r.Marque, string.Join(" · ", reperes));
                 Elements.Marquer(r.Racine, "carte-observee", l.Observee);
             }
+            var connu = surCavite != null && Cavites.Lire(etat, RegistreDesCavites.PASSAGE_DES_LOCHES) != EtatDeCavite.Inconnue
+                && etat.Cycle.PaliersOuverts > RegistreDesCavites.ParId(RegistreDesCavites.PASSAGE_DES_LOCHES).Creux;
+            if (connu)
+            {
+                if (passage.parent != liste) liste.Add(passage);
+                passage.BringToFront();
+                Elements.Poser(etatPassage, Cavites.Lire(etat, RegistreDesCavites.PASSAGE_DES_LOCHES) == EtatDeCavite.Ouverte ? E.CAVITE_OUVERTE : E.CAVITE_DECOUVERTE);
+            }
+            else passage.RemoveFromHierarchy();
             if (LectureDeLaCarte.RocheAVenir(etat))
             {
                 if (aVenir.parent != liste) liste.Add(aVenir);

@@ -217,5 +217,15 @@ namespace IdlePond.Tests
             Assert.That(MiniatureDuLieu.Dessiner(lo), Has.None.EqualTo(0x6E5A3A));
             Assert.That(lo.Cle, Is.Not.EqualTo(l.Cle), "la miniature se repeint");
         }
+
+        [Test]
+        public void La_miniature_recoit_la_position_du_heros_independamment_du_fond()
+        {
+            var etat = Avec(10);
+            Assert.That(MiniatureDuLieu.Lire(etat, NOUE, 2, 1).BandeDuHeros, Is.EqualTo(1));
+            Assert.That(MiniatureDuLieu.Lire(etat, "gour", 2, 1).BandeDuHeros, Is.Null);
+            Assert.That(MiniatureDuLieu.Lire(etat, "gour", 2, 7).BandeDuHeros, Is.EqualTo(7));
+            Assert.That(MiniatureDuLieu.Lire(etat, NOUE, 2, 7).BandeDuHeros, Is.Null);
+        }
     }
 }

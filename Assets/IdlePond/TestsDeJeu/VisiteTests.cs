@@ -181,6 +181,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Racine().Q("carte-des-profondeurs").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
             FigerLaProduction();
             var avant = partie.Etat;
+            yield return Doigt.Toucher(Racine().Q("carte-mode-liste"));
             yield return Doigt.Toucher(Racine().Q("carte-bande-1"));
             yield return null;
             Assert.That(scene.BandeObservee, Is.EqualTo(1));
@@ -208,6 +209,7 @@ namespace IdlePond.TestsDeJeu
             yield return new WaitForSecondsRealtime(0.3f);
             yield return Doigt.Toucher(Racine().Q("visite-carte"));
             yield return null;
+            yield return Doigt.Toucher(Racine().Q("carte-mode-liste"));
             FigerLaProduction();
             var avant = partie.Etat;
             var lien = Racine().Q("carte-vers-les-bonus-" + second.IndexPremierPalier);
@@ -226,6 +228,67 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo(premier.Id));
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant), "rien ne se paie");
             Assert.That(partie.Etat.Cycle.Bonus, Is.EqualTo(avant.Cycle.Bonus), "aucun bonus acheté");
+        }
+
+        [UnityTest]
+        public IEnumerator Consulter_et_fermer_la_carte_conserve_le_regard_et_le_zoom()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10 } });
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            var ui = Object.FindAnyObjectByType<RacineDeLInterface>();
+            for (var n = 0; n < 30; n++) yield return null;
+            scene.Observer(2);
+            scene.ZoomerLaCamera(1.5);
+            yield return null;
+            var x = scene.Navigation.CibleX;
+            var y = scene.Navigation.CibleY;
+            var zoom = scene.Navigation.Zoom;
+            var mode = scene.Mode;
+            var avant = partie.Etat.Cycle.ManaCourant;
+            FigerLaProduction();
+            ui.OuvrirLaCarte();
+            yield return null;
+            yield return null;
+            Assert.That(ui.CarteOuverte, Is.True);
+            Assert.That(scene.Mode, Is.EqualTo(mode));
+            Assert.That(scene.Navigation.CibleX, Is.EqualTo(x));
+            Assert.That(scene.Navigation.CibleY, Is.EqualTo(y));
+            Assert.That(scene.Navigation.Zoom, Is.EqualTo(zoom));
+            yield return Doigt.Toucher(Racine().Q("carte-fermer"));
+            Assert.That(ui.CarteOuverte, Is.False);
+            Assert.That(scene.Navigation.Zoom, Is.EqualTo(zoom));
+            Assert.That(scene.Navigation.CibleY, Is.EqualTo(y));
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant));
+            RelancerLaProduction();
+        }
+
+        [UnityTest]
+        public IEnumerator Choisir_un_creux_sur_la_coupe_ne_change_que_la_camera()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10 } });
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            var ui = Object.FindAnyObjectByType<RacineDeLInterface>();
+            for (var n = 0; n < 30; n++) yield return null;
+            ui.OuvrirLaCarte();
+            yield return null;
+            yield return null;
+            var image = Racine().Q("carte-coupe");
+            var k = image.worldBound.width / CoupeDuRoyaume.LARGEUR;
+            var point = image.worldBound.position + new Vector2((float)CoupeDuRoyaume.X(225) * k, (float)CoupeDuRoyaume.Milieu(1) * k);
+            FigerLaProduction();
+            var avant = partie.Etat.Cycle.ManaCourant;
+            var herosAvant = scene.BandeDuHeros;
+            yield return Doigt.ToucherEn(image, point);
+            Assert.That(ui.CarteOuverte, Is.False);
+            Assert.That(scene.BandeObservee, Is.EqualTo(1));
+            Assert.That(scene.BandeDuHeros, Is.EqualTo(herosAvant));
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant));
+            Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(10));
+            RelancerLaProduction();
         }
 }
 }

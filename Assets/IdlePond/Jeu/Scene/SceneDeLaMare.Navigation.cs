@@ -90,6 +90,20 @@ namespace IdlePond.Jeu.Scene
             DecalageDuLieu = (int)Math.Round(Navigation.CibleX - CentreDuLieu);
         }
 
+        /// Une cavité ouverte se visite ; une cavité fermée se consulte dans Explorer.
+        public bool ObserverLaCavite(string id)
+        {
+            var cavite = RegistreDesCavites.ParId(id);
+            if (!vueAJour || Vue == null || cavite == null || cavite.Creux >= BandesOuvertes
+                || id != RegistreDesCavites.PASSAGE_DES_LOCHES || Vue.PassageDesLoches != EtatDeCavite.Ouverte) return false;
+            Observer(cavite.Creux);
+            QuitterLEnsembleEnLibre();
+            var centre = PassageDesLoches.Centre;
+            Navigation.Poser(centre.X, centre.Y);
+            LireLeRegard();
+            return true;
+        }
+
         /// L'appel conserve le regard ; la cible est validée de nouveau contre la vue réelle.
         public bool FaireVenirLeHeros()
         {

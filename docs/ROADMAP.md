@@ -31,6 +31,14 @@ l'intégration de nouveaux systèmes attend.
 
 ## 2. Le constat au 16 décembre
 
+**Complément de développement du 17 décembre.** La navigation libre et le héros contemplatif
+sont fusionnés dans `main` (PR #218). Le lot suivant poursuit les tickets UI déjà en développement
+#41/#55 : coupe interactive d'Explorer issue des miniatures réelles, liste accessible, repères
+caméra / héros / fond distincts et maintien du contexte. Voir [état du lot Explorer](EXPLORER-COUPE-CONTINUE.md).
+Ce travail ne clôt aucun ticket de recette et n'ajoute aucun système économique. Les conditions
+de passage J1 à J5 restent à vérifier, notamment compilation Unity et appareils réels.
+
+
 | | État |
 |---|---|
 | Tickets ouverts | **79** : 31 à concevoir · 1 prêt à développer · 11 en développement · 1 en attente d'art · **35 en attente de recette** (étiquettes réalignées le 16 décembre). |
@@ -105,7 +113,8 @@ corriger et le vivre.
    achats, attente et blocages (#56), reprise du contexte (#124) ; puis le HUD et la révélation de
    la navigation (#55).
 3. Finir ce qui est en développement autour de la mare : cadrages et dézoom (#29, #34), carte des
-   profondeurs (#41), accueil et réglages (#66), disposition PC (#135).
+   profondeurs (#41), accueil et réglages (#66), disposition PC (#135). Le lot du 17 décembre
+   complète la carte par la coupe interactive et l'alternative liste ; recette Unity encore requise.
 4. **Refuge vécu** dans la vraie partie : fondé, deux renaissances, reprise de sauvegarde, aucun
    achat répété.
 
