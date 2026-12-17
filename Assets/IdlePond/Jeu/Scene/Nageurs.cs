@@ -41,6 +41,9 @@ namespace IdlePond.Jeu.Scene
         static readonly Color PIERRE = new Color(0.62f, 0.64f, 0.66f, 1f);
         /// Le rouge de la vague du Chœur : le ventre du vairon, sur tout le corps.
         static readonly Color ROUGE_DU_CHOEUR = Briques.Couleur(0xFF6050);
+        /// La mue d'un stade (option D) : la troupe passe à l'or pâle, et s'efface à moitié le
+        /// temps que le nouveau dessin s'installe.
+        static readonly Color OR_DE_LA_MUE = new Color(1f, 0.9f, 0.55f, 0.5f);
 
         readonly Transform racine;
         readonly CatalogueDArt catalogue;
@@ -219,6 +222,10 @@ namespace IdlePond.Jeu.Scene
                 n.Rendu.color = n.Espece == Tribus.VAIRON && vague != null && Tribus.EstRouge(rang, n.Effectif + 1, avancementDeLaVague)
                     ? ROUGE_DU_CHOEUR
                     : Color.white;
+                var mue = reactions?.MueDe(n.Espece, secondes);
+                if (mue != null)
+                    n.Rendu.color = Color.Lerp(n.Rendu.color, OR_DE_LA_MUE,
+                        (float)StadesDesTribus.LueurDeLaMue(rang, n.Effectif + 1, mue.Avancement(secondes)));
 
                 // Une lamproie accrochée ne bat pas de la queue : elle tient. Le représentant en
                 // grand a quatre images, comme le héros.

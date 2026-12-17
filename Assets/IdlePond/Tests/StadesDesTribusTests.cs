@@ -66,5 +66,28 @@ namespace IdlePond.Tests
             Assert.That(Enumerable.Range(0, StadesDesTribus.NOMBRE_DE_STADES).Select(StadesDesTribus.Nom),
                 Is.EqualTo(new[] { "I · Sauvage", "II · Éveillé", "III · Organisé", "IV · Civilisé" }));
         }
+
+        [Test, Description("la mue suit les seuils de stade des tribus dessinées")]
+        public void La_mue_vient_aux_seuils_de_stade()
+        {
+            Assert.That(StadesDesTribus.EstUnSeuilDeStade("vairon", 10), Is.True);
+            Assert.That(StadesDesTribus.EstUnSeuilDeStade("vairon", 50), Is.True);
+            Assert.That(StadesDesTribus.EstUnSeuilDeStade("vairon", 100), Is.False, "un jalon sans stade");
+            Assert.That(StadesDesTribus.EstUnSeuilDeStade("salamandre", 10), Is.False, "pas de mue sans dessin");
+        }
+
+        [Test, Description("la lueur passe du représentant au dernier, chacun à son tour, et s'éteint à la fin")]
+        public void La_lueur_parcourt_la_troupe()
+        {
+            Assert.That(StadesDesTribus.LueurDeLaMue(0, 5, 0), Is.Zero);
+            Assert.That(StadesDesTribus.LueurDeLaMue(0, 5, 1), Is.Zero);
+            Assert.That(StadesDesTribus.LueurDeLaMue(0, 5, StadesDesTribus.PART_DE_LUEUR / 2), Is.EqualTo(1).Within(1e-9), "le représentant d'abord");
+            Assert.That(StadesDesTribus.LueurDeLaMue(4, 5, StadesDesTribus.PART_DE_LUEUR / 2), Is.Zero, "le dernier attend");
+            Assert.That(StadesDesTribus.LueurDeLaMue(4, 5, 1 - StadesDesTribus.PART_DE_LUEUR / 2), Is.EqualTo(1).Within(1e-9), "le dernier à la fin");
+            Assert.That(StadesDesTribus.LueurDeLaMue(0, 1, 0.2), Is.EqualTo(1).Within(1e-9), "seul, il s'éclaire au milieu de sa part");
+            for (var t = 0.0; t <= 1; t += 0.05)
+                for (var rang = 0; rang < 6; rang++)
+                    Assert.That(StadesDesTribus.LueurDeLaMue(rang, 6, t), Is.InRange(0.0, 1.0));
+        }
     }
 }

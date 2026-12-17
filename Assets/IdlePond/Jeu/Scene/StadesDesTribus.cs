@@ -67,6 +67,25 @@ namespace IdlePond.Jeu.Scene
             };
         }
 
+        /// Ce seuil de niveau fait-il changer cette tribu de stade dessiné ? (la mue)
+        public static bool EstUnSeuilDeStade(string tribu, int seuil) =>
+            TRIBUS_DESSINEES.Contains(tribu) && SEUILS_DE_NIVEAU.Contains(seuil);
+
+        /// La part de la mue que chaque poisson porte en lueur : elle passe du représentant
+        /// (rang 0) au dernier de la troupe, chacun s'éclaire puis s'éteint à son tour.
+        public const double PART_DE_LUEUR = 0.4;
+
+        /// L'intensité de la lueur (0 à 1) du `rang`-ième poisson d'une troupe de `total`, à cet
+        /// avancement de la mue : un triangle, au plus haut au milieu de son passage.
+        public static double LueurDeLaMue(int rang, int total, double avancement)
+        {
+            if (total <= 0 || avancement <= 0 || avancement >= 1) return 0;
+            var depart = total == 1 ? 0 : (1 - PART_DE_LUEUR) * rang / (total - 1);
+            var t = (avancement - depart) / PART_DE_LUEUR;
+            if (t <= 0 || t >= 1) return 0;
+            return 1 - Math.Abs(2 * t - 1);
+        }
+
         public static string Nom(int stade) => stade switch
         {
             SAUVAGE => "I · Sauvage",
