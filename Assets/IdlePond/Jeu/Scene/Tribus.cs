@@ -43,6 +43,10 @@ namespace IdlePond.Jeu.Scene
         /// #141 : elle revient — toute la troupe rentre par la gauche, en ralentissant, et
         /// reprend sa place. `Source` : la tribu.
         Retour,
+        /// Les stades (option D, 2026-12-17) : au seuil qui change son stade, la troupe mue — une
+        /// lueur d'or pâle la parcourt du représentant au dernier, une gerbe part du premier.
+        /// `Source` : la tribu.
+        Mue,
     }
 
     /// `Debut` : l'instant de la scène (en secondes) où la réaction commence.
@@ -134,6 +138,7 @@ namespace IdlePond.Jeu.Scene
         public const double DUREE_DE_L_ECLAT = 0.9;
         public const double DUREE_DU_DEPART = 1.2;
         public const double DUREE_DU_RETOUR = 1.6;
+        public const double DUREE_DE_LA_MUE = 1.4;
         /// Au retour, chaque poisson de la troupe part un peu après le précédent : un banc, pas un bloc.
         public const double ECART_DANS_LA_TROUPE = 0.05;
 
@@ -154,6 +159,7 @@ namespace IdlePond.Jeu.Scene
             GenreDeReaction.Eclat => DUREE_DE_L_ECLAT,
             GenreDeReaction.Depart => DUREE_DU_DEPART,
             GenreDeReaction.Retour => DUREE_DU_RETOUR,
+            GenreDeReaction.Mue => DUREE_DE_LA_MUE,
             _ => DUREE_DU_MIRAGE,
         };
 
@@ -448,6 +454,14 @@ namespace IdlePond.Jeu.Scene
                             enCours.Add(new Reaction(GenreDeReaction.Trait, e.Sujet, instant));
                         break;
                 }
+                // La mue : une seule par tribu, même si un achat groupé franchit deux stades d'un
+                // coup. En mouvement réduit, le dessin change sans elle.
+                if (e.Genre == GenreDEvenement.SeuilFranchi && e.Sujet != null && presentes.Contains(e.Sujet)
+                    && StadesDesTribus.EstUnSeuilDeStade(e.Sujet, (int)e.Valeur) && !(MouvementReduit?.Invoke() ?? false))
+                {
+                    enCours.RemoveAll(r => r.Genre == GenreDeReaction.Mue && r.Source == e.Sujet);
+                    enCours.Add(new Reaction(GenreDeReaction.Mue, e.Sujet, instant));
+                }
                 foreach (var eclat in Tribus.ECLATS)
                 {
                     if (!presentes.Contains(eclat.Key) || e.Genre != eclat.Value.Quand) continue;
@@ -490,6 +504,10 @@ namespace IdlePond.Jeu.Scene
 
         public Reaction RetourDe(string espece, double instant) =>
             enCours.FirstOrDefault(r => r.Genre == GenreDeReaction.Retour && r.Source == espece && !r.EstFinie(instant));
+
+        /// La mue en cours de cette tribu, ou null.
+        public Reaction MueDe(string espece, double instant) =>
+            enCours.FirstOrDefault(r => r.Genre == GenreDeReaction.Mue && r.Source == espece && !r.EstFinie(instant));
 
         public Reaction VagueEnCours(double instant) =>
             enCours.FirstOrDefault(r => r.Genre == GenreDeReaction.VagueRouge && !r.EstFinie(instant));

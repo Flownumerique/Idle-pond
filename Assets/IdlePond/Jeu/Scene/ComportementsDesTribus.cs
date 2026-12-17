@@ -19,6 +19,8 @@ namespace IdlePond.Jeu.Scene
         static readonly Color NEON = Briques.Couleur(RegistreDArt.CouleursDEspece(6).Accent ?? 0xB8F0FF);
         static readonly Color BLANC_D_ECLAT = Briques.Couleur(0xF4ECFF);
         static readonly Color VIOLET_D_ECLAT = Briques.Couleur(0xC080FF);
+        // La gerbe de la mue (stades, option D) : l'or des tresses.
+        static readonly Color OR_DE_LA_MUE = Briques.Couleur(0xF0C040);
 
         readonly Transform nids;
         readonly Transform eclairs;
@@ -118,7 +120,8 @@ namespace IdlePond.Jeu.Scene
 
         static bool EstDeLAven(GenreDeReaction genre) =>
             genre == GenreDeReaction.Constellation || genre == GenreDeReaction.Trait
-            || genre == GenreDeReaction.Bond || genre == GenreDeReaction.Arc || genre == GenreDeReaction.Eclat;
+            || genre == GenreDeReaction.Bond || genre == GenreDeReaction.Arc || genre == GenreDeReaction.Eclat
+            || genre == GenreDeReaction.Mue;
 
         /// Les points d'une réaction de l'Aven, et leur couleur. Rien si la tribu ne nage pas.
         static IEnumerable<(Pixel, Color)> PointsDeLAven(Reaction r, double avancement, Nageurs nageurs)
@@ -153,6 +156,13 @@ namespace IdlePond.Jeu.Scene
                     if (centre == null || !Tribus.ECLATS.TryGetValue(r.Source, out var eclat)) yield break;
                     var couleur = Briques.Couleur(eclat.Couleur);
                     foreach (var p in Tribus.PointsDeLEclat(centre, avancement)) yield return (p, couleur);
+                    break;
+                }
+                case GenreDeReaction.Mue:
+                {
+                    var centre = nageurs.CentreDuPremier(r.Source);
+                    if (centre == null) yield break;
+                    foreach (var p in Tribus.PointsDeLEclat(centre, avancement)) yield return (p, OR_DE_LA_MUE);
                     break;
                 }
                 case GenreDeReaction.Arc:

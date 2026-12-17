@@ -153,6 +153,33 @@ namespace IdlePond.Tests
             Assert.That(reactions.EnCours, Is.Empty);
         }
 
+        [Test, Description("au seuil d'un stade, la troupe mue une fois ; ni sans dessin, ni en mouvement réduit")]
+        public void Un_seuil_de_stade_fait_muer_la_troupe()
+        {
+            var presentes = new HashSet<string>(Toutes) { "archer" };
+            var reactions = new ReactionsDesTribus();
+            // Un achat groupé de 8 à 28 franchit 10 et 25 : une seule mue.
+            reactions.Recevoir(new[]
+            {
+                new EvenementDeJeu(GenreDEvenement.SeuilFranchi, Tribus.VAIRON, 10),
+                new EvenementDeJeu(GenreDEvenement.SeuilFranchi, Tribus.VAIRON, 25),
+            }, 5.0, presentes);
+            Assert.That(reactions.EnCours.Count(r => r.Genre == GenreDeReaction.Mue), Is.EqualTo(1));
+            Assert.That(reactions.MueDe(Tribus.VAIRON, 5.5), Is.Not.Null);
+            Assert.That(reactions.MueDe(Tribus.VAIRON, 5.0 + Tribus.DUREE_DE_LA_MUE), Is.Null);
+            Assert.That(reactions.VagueEnCours(5.5), Is.Not.Null, "la vague du Chœur garde sa place");
+
+            reactions.Recevoir(new[] { new EvenementDeJeu(GenreDEvenement.SeuilFranchi, Tribus.LOCHE, 100) }, 6.0, presentes);
+            Assert.That(reactions.MueDe(Tribus.LOCHE, 6.5), Is.Null, "un jalon sans stade");
+
+            reactions.Recevoir(new[] { new EvenementDeJeu(GenreDEvenement.SeuilFranchi, "archer", 10) }, 6.0, presentes);
+            Assert.That(reactions.MueDe("archer", 6.5), Is.Null, "pas de stades dessinés");
+
+            var reduites = new ReactionsDesTribus { MouvementReduit = () => true };
+            reduites.Recevoir(new[] { new EvenementDeJeu(GenreDEvenement.SeuilFranchi, Tribus.LOCHE, 10) }, 1.0, presentes);
+            Assert.That(reduites.MueDe(Tribus.LOCHE, 1.5), Is.Null, "en mouvement réduit, le dessin change sans elle");
+        }
+
         [Test, Description("une tribu qui monte envoie un fil aux lamproies — un par seconde au plus")]
         public void Un_fil_par_tribu_et_par_seconde()
         {

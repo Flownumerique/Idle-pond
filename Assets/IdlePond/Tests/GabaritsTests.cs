@@ -317,6 +317,22 @@ namespace IdlePond.Tests
                 }
         }
 
+        [Test, Description("chaque tribu dessinée par stades a ses images des stades II à IV, au cadre de sa troupe")]
+        public void Chaque_tribu_a_ses_stades()
+        {
+            foreach (var id in StadesDesTribus.TRIBUS_DESSINEES)
+            {
+                var espece = Especes.Toutes.First(e => e.Id == id);
+                for (var stade = StadesDesTribus.EVEILLE; stade < StadesDesTribus.NOMBRE_DE_STADES; stade++)
+                    for (var image = 0; image < Gabarits.IMAGES_D_ESPECE; image++)
+                    {
+                        var px = LirePng(Art(Chemins.ImageDEspeceAuStade(id, stade, image)), out var l, out var h);
+                        Assert.That(new Cadre(l, h), Is.EqualTo(Gabarits.CadreDEspece(espece.Rang)), $"{id}, stade {stade}, image {image}");
+                        Assert.That(px.Any(c => c.a == 255), Is.True, $"{id}, stade {stade}, image {image} vide");
+                    }
+            }
+        }
+
         [Test, Description("chaque bête de la faune d'ambiance a ses images, au cadre de son dessin")]
         public void Chaque_bete_a_ses_images()
         {
@@ -459,6 +475,13 @@ namespace IdlePond.Tests
             foreach (var espece in Chemins.EspecesLivrees())
             {
                 for (var image = 0; image < Gabarits.IMAGES_D_ESPECE; image++) Assert.That(catalogue.EspeceDe(espece.Id, image), Is.Not.Null);
+                for (var stade = 0; stade < StadesDesTribus.NOMBRE_DE_STADES; stade++)
+                {
+                    var images = catalogue.ImagesDeLEspece(espece.Id, stade);
+                    Assert.That(images, Has.Length.EqualTo(Gabarits.IMAGES_D_ESPECE).And.All.Not.Null, $"{espece.Id}, stade {stade}");
+                    var dessine = StadesDesTribus.TRIBUS_DESSINEES.Contains(espece.Id) && stade > StadesDesTribus.SAUVAGE;
+                    Assert.That(images[0] != catalogue.EspeceDe(espece.Id, 0), Is.EqualTo(dessine), $"{espece.Id}, stade {stade} : son propre dessin");
+                }
                 var representant = catalogue.ImagesDuRepresentant(espece.Id);
                 Assert.That(representant, Has.Length.EqualTo(Gabarits.IMAGES_DE_NAGE).And.All.Not.Null, espece.Id);
                 Assert.That(catalogue.PortraitDe(espece.Id), Is.SameAs(representant[0]));

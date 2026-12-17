@@ -61,7 +61,7 @@ def poisson(sp, L):
     x0=cx-a+1
     tl=sp['tail']*k; th=sp['tailh']*k
     if sp['tailtype']=='fork':
-        d.polygon([(x0+2,cy-1),(x0-tl,cy-th),(x0-tl*0.55,cy),(x0-tl,cy+th),(x0+2,cy+1)],fill=C(sp['fin']))
+        d.polygon([(x0+2,cy-1),(x0-tl,cy-th),(x0-tl*0.55,cy),(x0-tl,cy+th),(x0+2,cy+1)],fill=C(sp.get('queue',sp['fin'])))
     elif sp['tailtype']=='leaf':
         d.polygon([(x0+2,cy),(x0-tl*0.5,cy-th),(x0-tl,cy),(x0-tl*0.5,cy+th)],fill=C(sp['acc']))
         d.line([(x0+1,cy),(x0-tl+1,cy)],fill=C(sp['acc2']))
@@ -169,6 +169,11 @@ def poisson(sp, L):
         pr=max(1,r-1)
         ImageDraw.Draw(out).ellipse([ex-pr+1,ey-pr+1,ex+pr-1+1,ey+pr-1+1],fill=C(sp.get('iris','#121C1A')))
         po[ex-pr+1 if pr>1 else ex, ey-pr+1 if pr>1 else ey-1]=SHINE
+    if sp.get('endormi'):
+        # Le regard assoupi des planches : une paupière tombe sur la moitié haute de l'œil.
+        for yy in range(ey-r, ey+(0 if r>1 else 1)):
+            for xx in range(ex-r, ex+r+1):
+                if 0<=xx<W and 0<=yy<H and po[xx,yy][3] and po[xx,yy]!=OUT: po[xx,yy]=C(sp['dos'])
     # bouche souriante
     mx=int(cx+a*0.97); my=int(cy+b*sp.get('mouthy',0.15))
     if sp.get('mouth','smile')=='smile' and mx<W:
@@ -298,9 +303,15 @@ def branchies(col, tip):
     """La salamandre : des branchies de flamme en panache derrière la tête."""
     def f(d,px,cx,cy,a,b,k,W,H,hh):
         x=cx+a*0.5
-        for i,(ex,ey) in enumerate(((-3,-5),(-1,-6),(1,-5))):
-            d.line([(x,cy-b*0.6),(x+ex*k,cy-b*0.6+ey*k)],fill=C(col))
-            tx,ty=int(x+ex*k),int(cy-b*0.6+ey*k)
+        for i,(ex,ey) in enumerate(((-7,-6),(-3,-9),(1,-8))):
+            y0=cy-b*0.6
+            d.line([(x,y0),(x+ex*k,y0+ey*k)],fill=C(col))
+            if k>0.6:
+                # les barbes du panache, comme une branchie d'axolotl
+                for t in (0.45,0.75):
+                    mx,my=x+ex*k*t,y0+ey*k*t
+                    d.line([(mx,my),(mx-1.8*k,my-0.6*k)],fill=C(col))
+            tx,ty=int(x+ex*k),int(y0+ey*k)
             if 0<=tx<W and 0<=ty<H: px[tx,ty]=C(tip)
     return f
 def crete(col, tip, ebrechee=False):
@@ -422,104 +433,358 @@ def fente(col):
         d.line([(x-k,y-k),(x+k,y+2*k)],fill=C(col))
     return f
 
+# — D'après les planches du 16 décembre 2026 (docs/da/travail/2026-12-16-tribus/references) —
+def ramure(membrane, branche):
+    """L'archer du récif : une ramure de corail ivoire inclinée vers l'arrière, une membrane
+    violette tendue entre les branches, les extrémités libres (planche « Archers du récif »)."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        x1=cx+a*0.38; x0=cx-a*0.62
+        haut=lambda x: cy-hh(x)
+        d.polygon([(x1,haut(x1)+1),(x1-a*0.2,haut(x1)-5*k),(cx-a*0.2,haut(cx)-7*k),(x0+a*0.05,haut(x0)-7*k),(x0-a*0.12,haut(x0)-3*k),(x0,haut(x0)+1)],fill=C(membrane))
+        for u in (0.3, 0.02, -0.28, -0.55):
+            x=cx+a*u; y=haut(x)
+            bout=(x-6*k, y-8.5*k)
+            d.line([(x,y),bout],fill=C(branche))
+            if k>0.6:
+                mi=(x-2.5*k, y-4*k)
+                d.line([mi,(mi[0]+1.5*k, mi[1]-2.5*k)],fill=C(branche))
+    return f
+def longues_nageoires(col):
+    """La hachette-miroir : de longues nageoires translucides au-dessus et au-dessous."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        xd=cx+a*0.05; yd=cy-hh(xd)
+        d.polygon([(xd+a*0.2,yd+1),(xd-a*0.3,yd-4.5*k),(xd-a*0.9,yd-3*k),(xd-a*0.55,yd+1)],fill=C(col))
+        bas=getattr(hh,'bas',hh)
+        xv=cx+a*0.1; yv=cy+bas(xv)
+        d.polygon([(xv+a*0.15,yv-1),(xv-a*0.35,yv+2*k),(xv-a*0.9,yv+1*k),(xv-a*0.6,yv-2)],fill=C(col))
+    return f
+def pattes(col):
+    """La salamandre de la Faille : un axolotl, quatre petites pattes sous le corps."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for u in (0.42, -0.25):
+            x=cx+a*u; y=cy+hh(x)-1
+            d.line([(x,y),(x-1.5*k,y+3.5*k)],fill=C(col),width=max(1,int(1.4*k)))
+            d.line([(x-1.5*k,y+3.5*k),(x+0.5*k,y+4*k)],fill=C(col))
+    return f
+def grande_dorsale(col, nervure):
+    """Le dormeur de boue : une grande dorsale qui court du milieu du dos jusqu'à la queue."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        x1=cx+a*0.25; x0=cx-a*1.05
+        d.polygon([(x1,cy-hh(x1)+1),(cx-a*0.2,cy-b-6*k),(cx-a*0.75,cy-b-7*k),(x0-2*k,cy-2*k),(x0,cy)],fill=C(col))
+        for i in range(5):
+            x=x1-a*0.25*(i+0.5)
+            d.line([(x,cy-hh(x)),(x-2*k,cy-b-5*k+i*1.2*k)],fill=C(nervure))
+    return f
+def bec(col):
+    """La chimère : un petit bec sous le grand œil."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        x=cx+a*0.96; y=cy+b*0.1
+        d.polygon([(x-k,y-1.5*k),(x+2.5*k,y+1.5*k),(x-k,y+1.5*k)],fill=C(col))
+    return f
+def chevrons(col):
+    """La lamproie pèlerine : des chevrons de lumière le long du flanc."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        pas=max(3,int(5*k))
+        for x in range(int(cx-a*0.75), int(cx+a*0.45), pas):
+            for t in (-1,0,1):
+                xx=x+abs(t)*max(1,int(k)); yy=int(cy+t*max(1,int(k)))
+                if 0<=xx<W and 0<=yy<H and px[xx,yy][3]: px[xx,yy]=C(col)
+    return f
+def perles(col, y_rel=0.0):
+    """L'aveugle-qui-chante : la ligne latérale égrenée en perles."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        y=int(cy+b*y_rel); pas=max(2,int(2.5*k))
+        for x in range(int(cx-a*0.75), int(cx+a*0.6), pas):
+            if 0<=x<W and px[x,y][3]: px[x,y]=C(col)
+    return f
+def givre_du_dos(col, graine):
+    """Le dormeur de la Fosse : le givre poudre le dos."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        rr=random.Random(graine)
+        for x in range(int(cx-a*0.7), int(cx+a*0.6)):
+            h_=hh(x+0.5)
+            if h_<=1: continue
+            for dy in range(0, 1+int(k>0.6)):
+                y=int(cy-h_)+1+dy
+                if 0<=y<H and px[x,y][3] and rr.random()<0.6: px[x,y]=C(col)
+    return f
+
+# — Les stades II à IV (planches de stades retenues : Noue, Gour, Aven, Fosse) —
+def paillettes(col, n, graine, eclat=None):
+    """Stade II : quelques points de magie dans l'eau autour du poisson, jamais sur lui."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        rr=random.Random(graine); reste=n
+        for _ in range(n*20):
+            x=rr.randint(0,W-1); y=rr.randint(0,H-1)
+            if px[x,y][3]: continue
+            if any(0<=x+dx<W and 0<=y+dy<H and px[x+dx,y+dy][3] for dx in (-1,0,1) for dy in (-1,0,1)): continue
+            px[x,y]=C(col); reste-=1
+            if eclat and k>1 and y+1<H and px[x,y+1][3]==0: px[x,y+1]=C(eclat)
+            if reste<=0: break
+    return f
+def collier(col, ombre):
+    """Stade III : la tresse dorée, un anneau derrière l'opercule."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        x=int(cx+a*0.3); h_=hh(x+0.5)
+        for y in range(int(cy-h_), int(cy+h_)+1):
+            for dx in range(max(1,int(k*1.5))):
+                if 0<=x+dx<W and 0<=y<H and px[x+dx,y][3]: px[x+dx,y]=C(col if (y+dx)%2 else ombre)
+    return f
+def treillis(col):
+    """Stade III de l'épinoche : le treillis d'herbes dorées tressé sur le corps."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        pas=max(3,int(4*k))
+        for x in range(int(cx-a*0.55), int(cx+a*0.3)):
+            h_=hh(x+0.5)
+            for y in range(int(cy-h_)+1, int(cy+h_)):
+                if px[x,y][3] and ((x+y)%pas==0 or (x-y)%pas==0): px[x,y]=C(col)
+    return f
+def pendeloques(col, tip, n=2):
+    """Stade IV : de petites pendeloques sous le ventre."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for i in range(n):
+            x=int(cx+a*(0.15-0.3*i)); y=int(cy+getattr(hh,'bas',hh)(x+0.5))
+            for t in range(1, 2+int(k*2)):
+                if 0<=x<W and 0<=y+t<H: px[x,y+t]=C(col)
+            if 0<=x<W and 0<=y+2+int(k*2)<H: px[x,y+2+int(k*2)]=C(tip)
+    return f
+def fissures(col):
+    """Les veines de magie qui craquellent le corps (le chabot au stade II, la cuirasse du Gardien)."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        rr=random.Random(5)
+        for _ in range(3):
+            x=cx+a*rr.uniform(-0.5,0.3); y=cy+b*rr.uniform(-0.4,0.3)
+            pts=[(x,y)]
+            for _ in range(3):
+                x+=rr.choice((-1,1))*2*k; y+=rr.uniform(-1.5,1.5)*k; pts.append((x,y))
+            for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+                for t in range(6):
+                    xx=int(x0+(x1-x0)*t/5); yy=int(y0+(y1-y0)*t/5)
+                    if 0<=xx<W and 0<=yy<H and px[xx,yy][3]: px[xx,yy]=C(col)
+    return f
+def cairn(col, col2):
+    """Les chabots-gardiens au stade IV : des galets empilés sur le dos."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        x=cx-a*0.05; y=cy-hh(x)
+        for i,(w,h) in enumerate(((3.2,1.6),(2.4,1.3),(1.5,1.1))):
+            yy=y-1.4*k*i-h*k*0.6
+            d.ellipse([x-w*k,yy-h*k,x+w*k,yy+h*k],fill=C(col if i%2==0 else col2))
+    return f
+def cristaux(col, col2, n=3):
+    """Le torpillon au stade III-IV : des cristaux en losange le long du flanc."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for i in range(n):
+            x=int(cx-a*0.5+i*a*0.8/max(1,n-1)); y=int(cy-b*0.15); r=max(1,int(k*1.6))
+            for dy in range(-r,r+1):
+                for dx in range(-(r-abs(dy)), r-abs(dy)+1):
+                    if 0<=x+dx<W and 0<=y+dy<H and px[x+dx,y+dy][3]: px[x+dx,y+dy]=C(col2 if dx==0 and dy==0 else col)
+    return f
+def double_ligne(col):
+    """Le Chant des aveugles au stade III : la ligne latérale ondule en deux traits."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        for decal in (-0.25, 0.25):
+            for x in range(int(cx-a*0.75), int(cx+a*0.6)):
+                y=int(cy+b*decal+math.sin(x/max(1.5,2*k))*k)
+                if 0<=x<W and 0<=y<H and px[x,y][3]: px[x,y]=C(col)
+    return f
+def gravures(col):
+    """Les dormeurs de la Fosse au stade III : des plaques gravées sur le dos."""
+    def f(d,px,cx,cy,a,b,k,W,H,hh):
+        pas=max(3,int(4*k))
+        for i,x0 in enumerate(range(int(cx-a*0.5), int(cx+a*0.3), pas)):
+            h_=hh(x0+0.5)
+            for t in range(pas-1):
+                for (x,y) in ((x0+t,int(cy-h_*0.7)),(x0,int(cy-h_*0.7)+t//2)):
+                    if 0<=x<W and 0<=y<H and px[x,y][3]: px[x,y]=C(col)
+    return f
+
 ESPECES=[
- dict(nom='le vairon · le Chœur', seed=1, h=17, taper=0.5, cut=(0.32,0.6), joue='#FF8AA0', dos='#2E7D5B', corps='#7FC8A0', ventre='#E8483A', reflet='#B9F0CF',
-      fin='#5DB07E', acc='#B8E86A', acc2='#6FA83A', tailtype='leaf', tail=13, tailh=6, dorsh=6, dorsx=-0.05, pect=3, eye=4.2, eyex=0.6, eyey=0.12,
-      extra=[]),
- dict(nom='la loche · les Devineresses', seed=2, h=13, taper=0.7, cut=(0.35,0.66), dos='#6E4A22', corps='#C08A3E', ventre='#F0D9A0', reflet='#E2B470', tache='#7A5020', spots=14,
-      fin='#A8783A', tailtype='round', tail=7, tailh=5, dorsh=3, dorsx=-0.2, pect=2, eye=3.4, eyex=0.66, eyey=0.18, mouthy=0.35,
-      extra=[runes('#4FE0D0'), barbillons('#5A3A18','#FFFFFF')]),
- dict(nom="l'épinoche · la Garde", seed=3, h=18, taper=0.42, joue='#FF8AA0', cut=(0.33,0.58), dos='#2F5A35', corps='#6FA05A', ventre='#D8283A', reflet='#A8D88A', gorge=True,
-      fin='#5A8A48', tailtype='fork', tail=9, tailh=6, dorsh=3, dorsx=-0.45, pect=4, eye=4.0, eyex=0.6, eyey=0.12, iris='#2F7FE0',
-      extra=[epines('#FF8FA0','#FFE4EA')]),
- dict(nom='le chabot · les Gardiens', seed=4, h=21, taper=0.3, cut=(0.4,0.7), dos='#4B545C', corps='#7C8790', ventre='#C9CFC9', reflet='#A4AFB8', tache='#3A4148', spots=26,
-      fin='#69747C', tailtype='round', tail=7, tailh=5, dorsh=4, dorsx=-0.25, pect=7, eye=3.8, eyex=0.6, eyey=0.3, mouthy=0.3,
-      extra=[lichen('#C8A040','#F0D070')]),
- dict(nom='la lamproie · les Pèlerines', seed=5, h=10, taper=0.6, cut=(0.35,0.62), dos='#5A3F7A', corps='#9B7FC0', ventre='#D9C8F0', reflet='#C4A8E8',
+ # Les planches du 16 décembre 2026 (docs/da/travail/2026-12-16-tribus/references/) donnent la
+ # livrée commune de chaque peuple : ce que ses trois spécialisations partagent. Le poisson de
+ # troupe la porte au stade I ; les parures des spécialisations viendront avec elles.
+ # La Noue, la Sève — le vairon (stade I) : dos vert, liseré clair, ventre rouge, nageoires vertes.
+ # La queue-feuille vient au stade III (Cultivateurs) ; le Coryphée la porte déjà.
+ dict(nom='le vairon · le Chœur', seed=1, h=17, taper=0.5, cut=(0.32,0.6), joue='#FF5A4A', dos='#1E6A48', corps='#3FA070', ventre='#E8483A', reflet='#8AD8A8',
+      fin='#5DB07E', acc='#B8E86A', acc2='#6FA83A', tailtype='fork', tail=12, tailh=6, dorsh=6, dorsx=-0.05, pect=3, eye=4.2, eyex=0.6, eyey=0.12,
+      extra=[semis('#1E6A48', 10, 1, 0.55)],
+      rep=dict(tailtype='leaf', tail=13)),
+ # la loche : dorée, grosses taches brunes, barbillons ; la rune des devineresses.
+ dict(nom='la loche · les Devineresses', seed=2, h=13, taper=0.7, cut=(0.35,0.66), dos='#8A5420', corps='#D89A40', ventre='#F0D9A0', reflet='#F0BC68', tache='#5A3418', spots=22,
+      fin='#B8703A', tailtype='round', tail=7, tailh=5, dorsh=3, dorsx=-0.2, pect=2, eye=3.4, eyex=0.66, eyey=0.18, mouthy=0.35,
+      extra=[barbillons('#C8A070','#F0D9A0')],
+      # La Doyenne : la rune des devineresses et les barbillons qui luisent (stades III-IV).
+      rep=dict(extra=[runes('#40E0A0'), barbillons('#C8A070','#40E0A0')])),
+ # Le Gour, le Courant — l'épinoche : vert écaillé, ventre orangé, épines rouges, œil bleu.
+ dict(nom="l'épinoche · la Garde", seed=3, h=18, taper=0.42, joue='#FF8A60', cut=(0.33,0.58), dos='#2F5A35', corps='#5A9048', ventre='#E8502A', reflet='#A8D88A', gorge=True,
+      fin='#7AB040', tailtype='fork', tail=9, tailh=6, dorsh=3, dorsx=-0.45, pect=4, eye=4.0, eyex=0.6, eyey=0.12, iris='#2F7FE0',
+      extra=[semis('#2F5A35', 10, 3, 0.5), epines('#E8E0C8','#FFFFFF')],
+      # Le Capitaine de la Garde : les épines rougies (stade II).
+      rep=dict(extra=[semis('#2F5A35', 10, 3, 0.5), epines('#D83A2A','#FF9A80')])),
+ # le chabot : brun sable moucheté, grandes pectorales en éventail, lichen jaune.
+ dict(nom='le chabot · les Gardiens', seed=4, h=21, taper=0.3, cut=(0.4,0.7), dos='#5A5850', corps='#8A8478', ventre='#C8C0A8', reflet='#A8A090', tache='#3A3830', spots=26,
+      fin='#C8B48A', tailtype='round', tail=7, tailh=5, dorsh=4, dorsx=-0.25, pect=7, eye=3.8, eyex=0.6, eyey=0.3, mouthy=0.3, iris='#2F7FE0',
+      # Le Vieux Gardien : le lichen jaune des Archivistes (stade III).
+      rep=dict(extra=[lichen('#C8A040','#F0D070')])),
+ # la lamproie : violette, chevrons de lumière, ventouse rose dentée de rouge.
+ dict(nom='la lamproie · les Pèlerines', seed=5, h=10, taper=0.6, cut=(0.35,0.62), dos='#5A3F7A', corps='#9B6FC0', ventre='#D9C8F0', reflet='#C4A8E8', tache='#4A2E68', spots=12,
       fin='#7E60A8', tailtype='point', tail=8, tailh=4, dorsh=2, dorsx=-0.45, pect=0, eye=2.8, eyex=0.68, eyey=0.12, mouth='none', gill=0.3,
-      extra=[ventouse('#2A1A40','#9FF0FF')]),
- dict(nom="l'ombre · les Hérauts", seed=6, h=16, taper=0.5, cut=(0.32,0.6), joue='#F0A0D0', dos='#4A5A8A', corps='#A8B8D8', ventre='#E8EEF8', reflet='#D4E0F4', tache='#3A4870', spots=8,
-      fin='#7888B0', acc='#C060F0', acc2='#FFE070', sail=13, sailcols=['#8A50E0','#40D0C0','#F070C0'], tailtype='fork', tail=9, tailh=6, dorsx=0, pect=3, eye=4.0, eyex=0.6, eyey=0.12),
+      extra=[ventouse('#8A2030','#F0A0A8')],
+      # La Mère pèlerine : les signes de lumière sur le flanc (stade III).
+      rep=dict(extra=[chevrons('#7FE0F0'), ventouse('#8A2030','#9FF0FF')])),
+ # l'ombre : argent gris finement écaillé, nageoires lilas, la grande voile.
+ dict(nom="l'ombre · les Hérauts", seed=6, h=16, taper=0.5, cut=(0.32,0.6), joue='#F0A0A0', dos='#5A5C70', corps='#9A9CAC', ventre='#D4D4DE', reflet='#C0C2D0', tache='#4A4C60', spots=14,
+      fin='#A890D8', acc='#C060F0', acc2='#FFE070', sail=13, sailcols=['#8A50E0','#40D0C0','#F070C0'], tailtype='fork', tail=9, tailh=6, dorsx=0, pect=3, eye=4.0, eyex=0.6, eyey=0.12),
  # L'Aven, l'Éclat : violet électrique et blanc. Une tribu brille en éclair, jamais en continu
- # (Codex §2) — l'ornement est une couleur, la lumière viendra des événements. Silhouettes des
- # fiches validées le 2026-12-10 (docs/etudes/2026-12-10-fiches-tribus-aven.md).
- dict(nom='la néonelle · la Constellation', seed=7, h=11, taper=0.55, cut=(0.34,0.62), joue='#FF8AC8', dos='#1E1850', corps='#3A3090', ventre='#C8C4F0', reflet='#5A50B8',
-      fin='#6A60C8', tailtype='fork', tail=8, tailh=5, dorsh=3, dorsx=-0.15, pect=2, eye=4.4, eyex=0.62, eyey=0.12, echelle=0.8,
+ # (Codex §2) — l'ornement est une couleur, la lumière viendra des événements.
+ dict(nom='la néonelle · la Constellation', seed=7, h=11, taper=0.55, cut=(0.34,0.62), joue='#FF8AC8', dos='#1E1850', corps='#4A3AA8', ventre='#C8C4F0', reflet='#6A5AC8',
+      fin='#8A70D8', tailtype='fork', tail=8, tailh=5, dorsh=3, dorsx=-0.15, pect=2, eye=4.4, eyex=0.62, eyey=0.12, echelle=0.8, iris='#40E8FF',
       extra=[ligne('#40E8FF','#C8FAFF')],
       # L'Étoile-mère : à peine plus grande, nageoires plus longues, le trait cyan dédoublé.
       rep=dict(echelle=0.85, tail=11, tailh=7, dorsh=5, pect=4, extra=[ligne('#40E8FF','#C8FAFF',double=True)])),
- dict(nom="l'archer · les Sentinelles", seed=8, h=22, taper=0.42, cut=(0.3,0.58), dos='#4A3E80', corps='#C8C0EC', ventre='#F6F4FF', reflet='#E4E0FA',
-      fin='#8A7CC8', tailtype='fork', tail=8, tailh=6, dorsh=5, dorsx=-0.4, pect=3, eye=4.8, eyex=0.62, eyey=0.3, iris='#C080FF', mouth='none',
-      extra=[barres('#2E2650', 4), bouche_haute('#C8C0EC')],
-      # La Sentinelle : une barre de plus, l'œil cerclé de blanc.
-      rep=dict(extra=[barres('#2E2650', 5), bouche_haute('#C8C0EC')], cercle='#FFFFFF')),
- dict(nom='la hachette · les Miroirs', seed=9, h=15, taper=0.3, cut=(0.3,0.42), dos='#3A3470', corps='#A8A8D8', ventre='#F4F4FF', reflet='#FFFFFF',
-      fin='#C8C8F0', tailtype='fork', tail=7, tailh=5, dorsh=3, dorsx=-0.35, pect=6, eye=4.6, eyex=0.62, eyey=0.35, mouthy=-0.3, bas=2.3, bas_u=0.25,
-      sans_pectorale=True, extra=[carene('#C080FF')],
+ # l'archer (planche « Archers du récif », version retenue pour le banc et la Sentinelle) : flancs
+ # blanc-lilas barrés d'indigo, ramure de corail ivoire et membrane violette, œil violet, bouche relevée.
+ dict(nom="l'archer · les Sentinelles", seed=8, h=20, taper=0.42, cut=(0.3,0.58), dos='#6A5CB0', corps='#C8C0EC', ventre='#F0ECFF', reflet='#E4E0FA',
+      fin='#C890E0', tailtype='fork', tail=8, tailh=6, dorsh=0, dorsx=-0.4, pect=3, eye=4.4, eyex=0.62, eyey=0.25, iris='#6A2AB8', mouth='none',
+      derriere=[ramure('#8A5AD8','#F4E4D8')], extra=[barres('#2E2660', 4), bouche_haute('#C8C0EC')],
+      # La Sentinelle : une barre de plus, l'œil cerclé, la ramure plus ample.
+      rep=dict(extra=[barres('#2E2660', 5), bouche_haute('#C8C0EC')], cercle='#FFFFFF', h=21)),
+ # la hachette-miroir (Nacre ondoyante) : dos indigo, ventre-miroir nacré en lame, longues nageoires.
+ dict(nom='la hachette · les Miroirs', seed=9, h=15, taper=0.3, cut=(0.3,0.42), dos='#3A2E80', corps='#8A7AC8', ventre='#F4E8F8', reflet='#FFFFFF',
+      fin='#C8A8F0', tailtype='fork', tail=7, tailh=5, dorsh=0, dorsx=-0.35, pect=6, eye=4.6, eyex=0.62, eyey=0.35, mouthy=-0.3, bas=2.3, bas_u=0.25, iris='#3A70D0',
+      sans_pectorale=True, derriere=[longues_nageoires('#C8A8F0')], extra=[carene('#F0A0D0')],
       # Le Miroir ancien : le miroir terni par endroits, comme un vieux tain.
       rep=dict(dessus=[semis('#B0A8C8', 14, 9, 0.5)])),
- dict(nom='le torpillon · les Foudroyés', seed=10, h=12, taper=0.75, cut=(0.36,0.68), dos='#1E1430', corps='#4A3460', ventre='#8A70A8', reflet='#6A5088', tache='#2A1C40', spots=6,
-      fin='#6A5090', tailtype='point', tail=6, tailh=4, dorsh=1, dorsx=-0.5, pect=0, eye=2.8, eyex=0.7, eyey=0.15, gill=0.35, allonge=1.15,
-      derriere=[anale('#8060B0')], extra=[eclairs('#C080FF','#FFFFFF')],
+ # le torpillon : prune sombre, longue anale ondulante, l'éclair blanc sur le flanc.
+ dict(nom='le torpillon · les Foudroyés', seed=10, h=12, taper=0.75, cut=(0.36,0.68), dos='#1E1430', corps='#4A2E6A', ventre='#8A70A8', reflet='#6A5088', tache='#2A1C40', spots=6,
+      fin='#A080D8', tailtype='point', tail=6, tailh=4, dorsh=1, dorsx=-0.5, pect=0, eye=2.8, eyex=0.7, eyey=0.15, gill=0.35, allonge=1.15, iris='#40B8E8',
+      derriere=[anale('#A080D8')], extra=[eclairs('#8A60C0','#C080FF')],
       # Le Grand Foudroyé : une cicatrice blanche en zigzag (un ornement, pas une lumière).
       rep=dict(dessus=[cicatrice('#F4F0FF')])),
- # La Fosse, le Gel : bleu glacier et argent (fiches validées le 2026-12-10).
- dict(nom='le givrin · les Tailleurs', seed=11, h=13, taper=0.5, cut=(0.3,0.6), dos='#8AB8D0', corps='#CDEBF7', ventre='#EAF8FF', reflet='#FFFFFF',
-      fin='#B0DCEC', tailtype='fork', tail=8, tailh=5, dorsh=3, dorsx=-0.2, pect=2, eye=4.0, eyex=0.62, eyey=0.12, iris='#5A8AA8',
-      extra=[aretes('#9CC8DC'), givre('#E8F4FF',6)],
+ # La Fosse, le Gel — le givrin : un corps de verre bleu, l'arête et les côtes blanches.
+ dict(nom='le givrin · les Tailleurs', seed=11, h=13, taper=0.5, cut=(0.3,0.6), dos='#1E3A78', corps='#3A5AA0', ventre='#6A8AC8', reflet='#8AAAE0',
+      fin='#5A7AC0', tailtype='fork', tail=8, tailh=5, dorsh=3, dorsx=-0.2, pect=2, eye=4.0, eyex=0.62, eyey=0.12, iris='#1E2A50',
+      extra=[aretes('#F0F8FF'), givre('#E8F4FF',6)],
       # Le Maître tailleur : une dorsale en lame de givre.
-      rep=dict(lame='#F0FAFF', dorsh=9)),
- dict(nom="l'aveugle-qui-chante · le Chant", seed=12, h=13, taper=0.55, cut=(0.34,0.64), dos='#C8A0A8', corps='#F0D4D8', ventre='#FAECEE', reflet='#FFF4F6',
-      fin='#E0C0C8', tailtype='round', tail=7, tailh=5, dorsh=2, dorsx=-0.3, pect=2, eye=3.0, eyex=0.66, eyey=0.12, sans_oeil=True,
-      extra=[ligne('#D8E8F0', y_rel=0.0), ondes('#BFF0FF')],
-      # Le Premier Chanteur : la gorge plus large.
-      rep=dict(bas=1.45, bas_u=0.55)),
- dict(nom='le silure · les Dormeurs', seed=13, h=17, taper=0.55, cut=(0.4,0.7), dos='#2E3A48', corps='#56687A', ventre='#C8D4DC', reflet='#7A8CA0', tache='#22303C', spots=10,
-      fin='#46586A', tailtype='round', tail=7, tailh=5, dorsh=1, dorsx=-0.35, pect=4, eye=2.2, eyex=0.74, eyey=0.25, mouthy=0.3, allonge=0.92,
-      extra=[barbillons('#2E3A48','#BFF0FF'), racines('#2E3A48')],
+      rep=dict(lame='#E8F4FF', dorsh=9)),
+ # l'aveugle-qui-chante : rose, sans yeux, la ligne latérale égrenée de perles.
+ dict(nom="l'aveugle-qui-chante · le Chant", seed=12, h=13, taper=0.55, cut=(0.34,0.64), dos='#C86A98', corps='#E890B8', ventre='#F4C0D8', reflet='#F8D0E4',
+      fin='#F0A0C8', tailtype='round', tail=7, tailh=5, dorsh=3, dorsx=-0.3, pect=4, eye=3.0, eyex=0.66, eyey=0.12, sans_oeil=True,
+      extra=[ligne('#F4F0FF', y_rel=0.0)],
+      # Le Premier Chanteur : la gorge plus large, la ligne en perles, le chant.
+      rep=dict(bas=1.45, bas_u=0.55, extra=[perles('#F4F0FF'), ondes('#F4C0E0')])),
+ # le silure : bleu nuit, regard assoupi, givre sur le dos, longs barbillons pâles.
+ dict(nom='le silure · les Dormeurs', seed=13, h=17, taper=0.55, cut=(0.4,0.7), dos='#1E2450', corps='#3A4290', ventre='#6A74B8', reflet='#5058A8', tache='#161C40', spots=16,
+      fin='#4A54A0', tailtype='round', tail=7, tailh=5, dorsh=2, dorsx=-0.35, pect=4, eye=2.6, eyex=0.74, eyey=0.25, mouthy=0.3, allonge=0.92, endormi=True,
+      extra=[barbillons('#C8D4F0','#FFFFFF'), racines('#C8D4F0')],
       # L'Ancêtre : couvert de givre fin.
-      rep=dict(dessus=[semis('#E8F4FF', 22, 13)])),
- dict(nom="l'esturgeon · les Quartz", seed=14, h=12, taper=0.55, cut=(0.36,0.64), dos='#46607A', corps='#8FA8C0', ventre='#E0EAF2', reflet='#B8CCDC',
-      fin='#6E88A0', tailtype='fork', tail=9, tailh=6, dorsh=3, dorsx=-0.5, pect=3, eye=2.8, eyex=0.62, eyey=0.15, mouth='none', allonge=0.95,
-      derriere=[museau('#8FA8C0')], extra=[ecussons('#BFEFFF')],
-      # Le Gardien : une plaque fendue.
-      rep=dict(dessus=[fente('#26343E')])),
- # La Faille, la Braise : rouge sang, orange, soufre.
- dict(nom='le cyprin · les Braises', seed=15, h=15, taper=0.5, cut=(0.3,0.6), joue='#FFE070', dos='#C8402A', corps='#FF8A30', ventre='#FFE070', reflet='#FFC060',
-      fin='#FF6A20', tailtype='fork', tail=8, tailh=5, dorsh=4, dorsx=-0.2, pect=3, eye=4.2, eyex=0.62, eyey=0.12, echelle=0.75,
+      rep=dict(extra=[givre_du_dos('#E8F4FF', 13), barbillons('#C8D4F0','#FFFFFF'), racines('#C8D4F0')], dessus=[semis('#E8F4FF', 22, 13)])),
+ # l'esturgeon de quartz : bleu-violet, rostre en éperon, rang d'écussons cyan.
+ dict(nom="l'esturgeon · les Quartz", seed=14, h=12, taper=0.55, cut=(0.36,0.64), dos='#2E3270', corps='#5A62A8', ventre='#A8B0E0', reflet='#7A82C0',
+      fin='#6A70B8', tailtype='fork', tail=9, tailh=6, dorsh=3, dorsx=-0.5, pect=3, eye=2.8, eyex=0.62, eyey=0.15, mouth='none', allonge=0.95,
+      derriere=[museau('#7A82C0')], extra=[ecussons('#E8E0D0')],
+      # Le Gardien : les plaques de quartz et leur fissure bleue.
+      rep=dict(extra=[ecussons('#40E8FF')], dessus=[fente('#161A40')])),
+ # La Faille, la Braise — les Braises vives (stade I) : orangé, ventre soufre, nageoires orange.
+ dict(nom='le cyprin · les Braises', seed=15, h=15, taper=0.5, cut=(0.3,0.6), joue='#FFE070', dos='#D85A10', corps='#FF7A1A', ventre='#FFC030', reflet='#FFA040',
+      fin='#FF8A20', tailtype='fork', tail=8, tailh=5, dorsh=4, dorsx=-0.2, pect=3, eye=4.0, eyex=0.62, eyey=0.12, echelle=0.75,
       # L'Étincelle : le bord des nageoires blanc chaud.
       rep=dict(fin='#FFE8C8')),
- dict(nom='la salamandre · les Salamandres', seed=16, h=12, taper=0.6, cut=(0.34,0.64), joue='#FF8A80', dos='#B03A30', corps='#E87868', ventre='#F8C0B0', reflet='#F0A090',
-      fin='#C86A58', tailtype='point', tail=10, tailh=4, dorsh=2, dorsx=-0.4, pect=3, eye=3.4, eyex=0.66, eyey=0.15,
-      extra=[branchies('#FF6A20','#FFC040')],
+ # les salamandres : des axolotls roses, branchies de corail en panache, quatre pattes.
+ dict(nom='la salamandre · les Salamandres', seed=16, h=13, taper=0.6, cut=(0.34,0.64), joue='#FF6A60', dos='#C05A58', corps='#E8807A', ventre='#F8B8A8', reflet='#F0A098',
+      fin='#D86A60', tailtype='point', tail=10, tailh=5, dorsh=2, dorsx=-0.4, pect=0, eye=3.4, eyex=0.66, eyey=0.15,
+      derriere=[pattes('#D86A60')], extra=[branchies('#F09A90','#F8C0B8')],
       # La Mère : plus grande, les branchies sombres au repos.
       rep=dict(echelle=1.05, extra=[branchies('#6A2A20','#A84A3A')])),
- dict(nom='le dormeur · les Scellés', seed=17, h=10, taper=0.75, cut=(0.36,0.66), dos='#4A3E34', corps='#7A6A5A', ventre='#B8A890', reflet='#9A8A72', tache='#3A2814', spots=10,
-      fin='#6A5C4C', tailtype='point', tail=8, tailh=4, dorsh=1, dorsx=-0.5, pect=0, eye=2.6, eyex=0.7, eyey=0.12, allonge=1.1,
-      extra=[filaments('#8A7A66')],
+ # les dormeurs de boue : longs, brun d'argile, grande dorsale, regard assoupi, fils dorés.
+ dict(nom='le dormeur · les Scellés', seed=17, h=11, taper=0.75, cut=(0.36,0.66), dos='#5A2A1A', corps='#A8603A', ventre='#C88A5A', reflet='#B87048', tache='#4A2414', spots=8,
+      fin='#9A3A22', tailtype='point', tail=8, tailh=4, dorsh=0, dorsx=-0.5, pect=0, eye=2.6, eyex=0.7, eyey=0.12, allonge=1.1, endormi=True,
+      derriere=[grande_dorsale('#9A3A22','#C8603A')], extra=[filaments('#E8A040')],
       # Le Scellé : des éclats de croûte collés au flanc.
       rep=dict(dessus=[semis('#3A2814', 10, 17, 0.5), semis('#C8A880', 6, 71, 0.5)])),
+ # les dragonnets : cuirasse de losanges, crête de pinnules orangées, cœurs dorés.
  dict(nom='le bichir · les Dragonnets', seed=18, h=12, taper=0.7, cut=(0.34,0.66), dos='#5A2A18', corps='#8A4A2A', ventre='#D8A878', reflet='#A8603A', tache='#3A1A10', spots=0,
-      fin='#6A3A20', tailtype='round', tail=7, tailh=5, dorsh=1, dorsx=-0.5, pect=4, eye=3.2, eyex=0.66, eyey=0.12,
-      extra=[armure('#5A2A18'), crete('#FF8A30','#FFE070')],
+      fin='#C8602A', tailtype='round', tail=7, tailh=5, dorsh=1, dorsx=-0.5, pect=4, eye=3.2, eyex=0.66, eyey=0.12, endormi=True,
+      extra=[armure('#5A2A18'), crete('#C8602A','#FF8A30')],
       # Le Vieux Dragon : la crête ébréchée.
-      rep=dict(extra=[armure('#5A2A18'), crete('#FF8A30','#FFE070', ebrechee=True)])),
- # La Saumure, le Sel : nacre, vert-de-gris, noir.
- dict(nom='la myxine · les Scelleuses', seed=19, h=8, taper=0.85, cut=(0.36,0.66), dos='#A89894', corps='#E0D4D0', ventre='#F4ECE8', reflet='#F0E8E4',
-      fin='#C8BCB8', tailtype='point', tail=4, tailh=3, dorsh=0, dorsx=-0.5, pect=0, eye=2.2, eyex=0.74, eyey=0.12, mouth='none', allonge=1.15,
-      extra=[barbillons('#A89894','#F4ECE8',0.4)],
+      rep=dict(extra=[armure('#5A2A18'), semis('#FFB040', 8, 18, 0.6), crete('#FF8A30','#FFE070', ebrechee=True)])),
+ # La Saumure, le Sel : nacre, vert-de-gris, noir — la myxine : rose nacré, irisée, moustaches.
+ dict(nom='la myxine · les Scelleuses', seed=19, h=8, taper=0.85, cut=(0.36,0.66), dos='#C8A0B8', corps='#E8C8D8', ventre='#F4E4EC', reflet='#C8F0E8',
+      fin='#D8B8C8', tailtype='point', tail=4, tailh=3, dorsh=0, dorsx=-0.5, pect=0, eye=2.2, eyex=0.74, eyey=0.12, mouth='none', allonge=1.15,
+      extra=[barbillons('#C8A0B8','#F4E4EC',0.5)],
       # La Plus-Ancienne : la peau couverte de cristaux de sel.
       rep=dict(dessus=[semis('#FFFFFF', 20, 19, 0.8)])),
- dict(nom='la chimère · les Chimères', seed=20, h=15, taper=0.25, cut=(0.3,0.6), dos='#5E7874', corps='#A8C0B8', ventre='#D8E8E2', reflet='#C8DCD6',
-      fin='#8CA4A0', tailtype='fouet', tail=11, tailh=3, dorsh=5, dorsx=-0.1, pect=5, eye=5.6, eyex=0.6, eyey=0.15, iris='#C8D0D8',
+ # la chimère : translucide vert d'eau, grand œil d'argent, bec, queue en fouet.
+ dict(nom='la chimère · les Chimères', seed=20, h=15, taper=0.25, cut=(0.3,0.6), dos='#3E7A80', corps='#7AB8B8', ventre='#B8E0DC', reflet='#A8D8D4',
+      fin='#8AC8C8', tailtype='fouet', tail=11, tailh=3, dorsh=6, dorsx=-0.1, pect=6, eye=5.6, eyex=0.6, eyey=0.15, iris='#C8D0D8', mouth='none',
+      extra=[bec('#D8E8E4')],
       # L'Œil d'argent : un œil plus clair que l'autre (celui qu'on voit).
       rep=dict(iris='#F4F8FF')),
- dict(nom='le cœlacanthe · les Gardiens', seed=21, h=19, taper=0.5, cut=(0.36,0.66), dos='#1E2A34', corps='#34485A', ventre='#56707E', reflet='#46607A', tache='#E8E0D0', spots=12,
-      fin='#2A3A4A', tailtype='trilobe', tail=8, tailh=6, dorsh=4, dorsx=-0.3, pect=0, eye=3.8, eyex=0.66, eyey=0.15, iris='#7F9C90',
-      derriere=[lobees('#34485A','#46607A')],
+ # les gardiens de la mer close : cœlacanthes bleu-vert sombre, perles blanches, nageoires lobées.
+ dict(nom='le cœlacanthe · les Gardiens', seed=21, h=19, taper=0.5, cut=(0.36,0.66), dos='#1E3440', corps='#2E4E5E', ventre='#56707E', reflet='#46687A', tache='#E8E0D0', spots=14,
+      fin='#3E6A70', tailtype='trilobe', tail=8, tailh=6, dorsh=4, dorsx=-0.3, pect=0, eye=3.6, eyex=0.66, eyey=0.15, iris='#7F9C90', endormi=True,
+      derriere=[lobees('#2E4E5E','#4E8088')],
       # Le Premier Gardien : le plus sombre de tous.
       rep=dict(dos='#141C24', corps='#24323E', ventre='#3E5262', reflet='#34485A', derriere=[lobees('#24323E','#34485A')])),
 ]
+
+
+# Les stades II · Éveillé, III · Organisé, IV · Civilisé de la troupe (LISEZMOI du 16 décembre,
+# option D), d'après les planches de stades retenues de la Noue, du Gour, de l'Aven et de la Fosse.
+# Chaque stade ajoute aux traits du précédent (« plus_* » s'ajoute aux listes, le reste remplace).
+# La Faille et la Saumure, les Archers et les Hachettes n'ont pas de planche de stades retenue :
+# ils gardent leur dessin du stade I.
+OR='#F0C040'; OR_SOMBRE='#A87820'
+STADES={
+ 'vairon': [dict(fin='#8AD8A0', plus_dessus=[paillettes('#F0E080', 3, 1)]),
+            dict(tailtype='leaf', tail=12, plus_extra=[collier(OR, OR_SOMBRE)]),
+            dict(plus_dessus=[paillettes(OR, 5, 11, '#FFF0A0')])],
+ 'loche':  [dict(extra=[barbillons('#C8A070','#40E0A0')]),
+            dict(plus_extra=[runes('#40E0A0'), collier(OR, OR_SOMBRE)]),
+            dict(plus_dessus=[semis('#6A4420', 8, 22, 0.55), semis('#40E0A0', 2, 23, 0.4)])],
+ 'epinoche': [dict(extra=[semis('#2F5A35', 10, 3, 0.5), epines('#D83A2A','#FFFFFF')], plus_dessus=[paillettes('#7FE0F0', 3, 3)]),
+              dict(plus_extra=[treillis(OR)]),
+              dict(plus_dessus=[pendeloques(OR, '#D83A2A')])],
+ 'chabot': [dict(plus_extra=[fissures('#7FE0F0')], plus_dessus=[paillettes('#7FE0F0', 3, 4)]),
+            dict(plus_extra=[lichen('#C8A040','#F0D070'), semis('#6A6860', 8, 44, 0.5)]),
+            dict(plus_derriere=[cairn('#8A8A84','#B8B4A8')])],
+ 'lamproie': [dict(extra=[ventouse('#8A2030','#9FF0FF')], plus_dessus=[paillettes('#7FE0F0', 3, 5)]),
+              dict(plus_extra=[chevrons('#7FE0F0'), collier(OR, OR_SOMBRE)]),
+              dict(plus_dessus=[pendeloques(OR, '#9FF0FF', 3)])],
+ 'ombre': [dict(sailcols=['#8A50E0','#40D0C0','#C8A8F0'], plus_dessus=[paillettes('#7FE0F0', 3, 6)]),
+           dict(sailcols=[OR,'#40D0C0',OR], acc2=OR),
+           dict(plus_dessus=[pendeloques(OR, '#9FF0FF', 1), paillettes('#40D0C0', 4, 16)])],
+ 'neonelle': [dict(fin='#40C8F0', plus_dessus=[paillettes('#40E8FF', 3, 7)]),
+              dict(tail=10, tailh=6, dorsh=5, pect=4, fin='#5A48C8', plus_extra=[semis('#F4F0FF', 3, 7, 0.4)]),
+              dict(extra=[ligne('#40E8FF','#C8FAFF',double=True)], plus_dessus=[paillettes('#F4F0FF', 5, 17)])],
+ 'torpillon': [dict(extra=[eclairs('#E8D8FF','#FFFFFF')], plus_dessus=[paillettes('#9FF0FF', 3, 10)]),
+               dict(extra=[cristaux('#A070E0','#E8D8FF')]),
+               dict(extra=[cristaux('#A070E0','#E8D8FF', 4), eclairs('#E8D8FF','#FFFFFF')], plus_dessus=[paillettes('#C080FF', 3, 20)])],
+ 'givrin': [dict(fin='#9AC8F0', plus_dessus=[paillettes('#E8F4FF', 3, 11)]),
+            dict(lame='#9AD8FF', dorsh=6),
+            dict(lame='#E8F4FF', dorsh=8, plus_extra=[semis('#E8F4FF', 4, 31, 0.3)])],
+ 'aveugle': [dict(extra=[perles('#F4F0FF')]),
+             dict(extra=[double_ligne('#F4F0FF')], pect=6, tail=9, tailh=6, dorsh=4),
+             dict(plus_extra=[ondes('#F4C0E0')], bas=1.3, bas_u=0.55)],
+ 'silure': [dict(plus_extra=[givre_du_dos('#E8F4FF', 13)]),
+            dict(plus_extra=[gravures('#8A94D8')]),
+            dict(plus_extra=[semis('#E8F4FF', 10, 33, 0.6)])],
+ 'esturgeon': [dict(extra=[ecussons('#C8D8F0')]),
+               dict(extra=[ecussons('#E8F0FF'), semis('#A8B8E8', 8, 14, 0.6)]),
+               dict(plus_dessus=[fente('#40E8FF')])],
+}
+
+
+def au_stade(id_, sp, stade):
+    """Le dessin de la troupe au stade `stade` (0 = I · Sauvage) : les ajouts de chaque stade
+    franchi, dans l'ordre. Rien si la tribu n'a pas de stades dessinés."""
+    sp = dict(sp)
+    for o in STADES.get(id_, [])[:stade]:
+        for cle, v in o.items():
+            if cle.startswith('plus_'):
+                cle = cle[5:]; sp[cle] = list(sp.get(cle, [])) + list(v)
+            else:
+                sp[cle] = v
+    return sp
 
 
 def battre(im, decalage):
@@ -563,12 +828,17 @@ def representant(sp):
     return [battre(a, 0), battre(a, -1), battre(b, 0), battre(b, 1)]
 
 
-def rogner(toutes, dossier):
-    """Écrit chaque image dans le cadre commun (plus un pixel transparent de chaque côté) ;
-    rend le cadre et les couleurs employées."""
+def boite_de(toutes):
     boites = [im.getbbox() for ims in toutes.values() for im in ims]
-    boite = (min(b[0] for b in boites) - 1, min(b[1] for b in boites) - 1,
-             max(b[2] for b in boites) + 1, max(b[3] for b in boites) + 1)
+    return (min(b[0] for b in boites) - 1, min(b[1] for b in boites) - 1,
+            max(b[2] for b in boites) + 1, max(b[3] for b in boites) + 1)
+
+
+def rogner(toutes, dossier, boite=None):
+    """Écrit chaque image dans le cadre commun (plus un pixel transparent de chaque côté) ;
+    rend le cadre et les couleurs employées. Les stades sont rognés à la boîte du stade I : un
+    ornement qui déborde est coupé, le cadre de la troupe ne bouge pas."""
+    boite = boite or boite_de(toutes)
     os.makedirs(dossier, exist_ok=True)
     couleurs = set()
     for i, ims in toutes.items():
@@ -594,7 +864,11 @@ def images(sp):
 
 def main():
     voir = sys.argv[sys.argv.index("--voir") + 1] if "--voir" in sys.argv else None
-    cadre, couleurs = rogner({i: images(sp) for i, sp in zip(IDS, ESPECES)}, ART)
+    troupe = {i: images(sp) for i, sp in zip(IDS, ESPECES)}
+    cadre, couleurs = rogner(troupe, ART)
+    stades = {f"{i}-s{n}": images(au_stade(i, sp, n)) for i, sp in zip(IDS, ESPECES) if i in STADES for n in (1, 2, 3)}
+    _, couleurs_s = rogner(stades, os.path.join(ART, "stades"), boite_de(troupe))
+    couleurs |= couleurs_s
     dossier = os.path.join(ART, "representants")
     cadre_r, couleurs_r = rogner({i: representant(sp) for i, sp in zip(IDS, ESPECES)}, dossier)
     print(json.dumps({"cadre": cadre, "representant": cadre_r, "palette": sorted(couleurs | couleurs_r)}))
@@ -609,6 +883,15 @@ def main():
             im = Image.open(os.path.join(ART, f"{i}-i0.png"))
             gr = im.resize((im.width * E, im.height * E), Image.NEAREST); out.paste(gr, (x, 32 + cadre_r[1] * E), gr)
         out.save(os.path.join(voir, "especes.png"))
+        # Les stades : une ligne par tribu qui en a, de I à IV, à l'échelle 6.
+        E = 6; lignes = [i for i in IDS if i in STADES]
+        out = Image.new("RGB", (4 * (cadre[0] * E + 16) + 16, len(lignes) * (cadre[1] * E + 8) + 8), (40, 110, 100))
+        for r, i in enumerate(lignes):
+            for n in range(4):
+                f = os.path.join(ART, f"{i}-i0.png") if n == 0 else os.path.join(ART, "stades", f"{i}-s{n}-i0.png")
+                im = Image.open(f); gr = im.resize((im.width * E, im.height * E), Image.NEAREST)
+                out.paste(gr, (16 + n * (cadre[0] * E + 16), 8 + r * (cadre[1] * E + 8)), gr)
+        out.save(os.path.join(voir, "stades.png"))
 
 
 main()

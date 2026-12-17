@@ -15,6 +15,8 @@ namespace IdlePond.Jeu.Scene
         [Serializable] public sealed class Images { public Sprite[] Sprites = Array.Empty<Sprite>(); }
         [Serializable] public sealed class MarqueDAssise { public string Assise; public Sprite[] ParStade = Array.Empty<Sprite>(); }
         [Serializable] public sealed class ImagesDEspece { public string Espece; public Sprite[] Images = Array.Empty<Sprite>(); }
+        /// La troupe d'une tribu à l'un de ses stades II à IV (`StadesDesTribus`).
+        [Serializable] public sealed class ImagesDeStade { public string Espece; public int Stade; public Sprite[] Images = Array.Empty<Sprite>(); }
         [Serializable] public sealed class ImagesDeFaune { public string Nom; public Sprite[] Images = Array.Empty<Sprite>(); }
         [Serializable] public sealed class DecorDAssise
         {
@@ -69,6 +71,8 @@ namespace IdlePond.Jeu.Scene
         }
         public MarqueDAssise[] Marques = Array.Empty<MarqueDAssise>();
         public ImagesDEspece[] Especes = Array.Empty<ImagesDEspece>();
+        /// Les stades II à IV dessinés de la troupe ; le stade I est `Especes`.
+        public ImagesDeStade[] StadesDesEspeces = Array.Empty<ImagesDeStade>();
         /// Le représentant de chaque tribu (Codex v1.4) : quatre images de nage, comme le héros.
         public ImagesDEspece[] Representants = Array.Empty<ImagesDEspece>();
         /// La faune d'ambiance (Codex v1.3) : une entrée par bête, ses images.
@@ -100,6 +104,18 @@ namespace IdlePond.Jeu.Scene
         /// nageur, au lieu de refaire la recherche à chaque image.
         public Sprite[] ImagesDeLEspece(string espece) =>
             Especes?.FirstOrDefault(e => e != null && e.Espece == espece)?.Images;
+
+        /// Les images de la troupe à son stade (`StadesDesTribus`) : le stade demandé s'il est
+        /// dessiné, sinon le plus proche en dessous, et au pire le stade I.
+        public Sprite[] ImagesDeLEspece(string espece, int stade)
+        {
+            for (var s = stade; s > StadesDesTribus.SAUVAGE; s--)
+            {
+                var images = StadesDesEspeces?.FirstOrDefault(e => e != null && e.Espece == espece && e.Stade == s)?.Images;
+                if (images != null && images.Length > 0 && images.All(i => i != null)) return images;
+            }
+            return ImagesDeLEspece(espece);
+        }
 
         /// Les images du représentant d'une tribu, ou null s'il n'est pas dessiné.
         public Sprite[] ImagesDuRepresentant(string espece) =>

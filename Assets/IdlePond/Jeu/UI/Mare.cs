@@ -305,6 +305,9 @@ namespace IdlePond.Jeu.UI
                     texteDuSeuil = prochain == null
                         ? E.TOUS_LES_SEUILS
                         : Format.Remplir(E.PROCHAIN_SEUIL, prochain.MultiplicateurCumule.ToString("0", CultureInfo.InvariantCulture), prochain.Seuil);
+                    // Le seuil qui change aussi le dessin de la troupe (stades, option D) le dit.
+                    var changement = prochain == null ? null : StadesDesTribus.ChangementAuSeuil(espece.Id, niveau, prochain.Seuil);
+                    if (changement != null) texteDuSeuil = Format.Remplir(E.SEUIL_ET_STADE, texteDuSeuil, changement);
                 }
                 var libelle = niveau == 0 ? E.VERBE_DEBLOQUER : E.MONTER;
                 if (niveau > 0)

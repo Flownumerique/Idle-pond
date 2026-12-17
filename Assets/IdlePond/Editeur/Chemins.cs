@@ -34,6 +34,8 @@ namespace IdlePond.Editeur
         public static string SortieDeLOeuf(int image) => $"Heros/renouveau/sortie-i{image:00}.png";
         public static string SortieReduite(int image) => $"Heros/renouveau/sortie-reduite-i{image}.png";
         public static string ImageDEspece(string espece, int image) => $"Especes/{espece}-i{image}.png";
+        /// La troupe aux stades II à IV (`StadesDesTribus`, `stade` de 1 à 3).
+        public static string ImageDEspeceAuStade(string espece, int stade, int image) => $"Especes/stades/{espece}-s{stade}-i{image}.png";
         public static string ImageDuRepresentant(string espece, int image) => $"Especes/representants/{espece}-i{image}.png";
         public static string ImageDeFaune(string nom, int image) => $"Faune/{nom}-i{image}.png";
         /// Le puits (2026-11-25) : l'eau du `rang`-ième palier du lieu, une tranche d'un dégradé

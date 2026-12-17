@@ -57,6 +57,13 @@ namespace IdlePond.Editeur
                 Espece = e.Id,
                 Images = Enumerable.Range(0, Gabarits.IMAGES_D_ESPECE).Select(i => S(Chemins.ImageDEspece(e.Id, i))).ToArray(),
             }).ToArray();
+            catalogue.StadesDesEspeces = StadesDesTribus.TRIBUS_DESSINEES
+                .SelectMany(e => Enumerable.Range(StadesDesTribus.EVEILLE, StadesDesTribus.NOMBRE_DE_STADES - 1).Select(s => new CatalogueDArt.ImagesDeStade
+                {
+                    Espece = e,
+                    Stade = s,
+                    Images = Enumerable.Range(0, Gabarits.IMAGES_D_ESPECE).Select(i => S(Chemins.ImageDEspeceAuStade(e, s, i))).ToArray(),
+                })).ToArray();
             catalogue.Representants = Chemins.EspecesLivrees().Select(e => new CatalogueDArt.ImagesDEspece
             {
                 Espece = e.Id,

@@ -129,26 +129,78 @@ Nacre, vert-de-gris et noir. Les Myxines gardent un corps souple sans nageoires 
 
 ## Références visuelles
 
-Liens privés de l'auteur. Les PNG ne sont pas inclus dans le dépôt. Pour l’Aven, les deux études complémentaires font foi pour les espèces concernées.
+Les planches sont versionnées dans [`references/`](references/) depuis le 17 décembre 2026, converties en WebP pour alléger le dépôt. Seules les planches retenues sont conservées. Les études intermédiaires ont servi de cheminement et ne sont pas versionnées. Les planches font foi pour redessiner les sprites. Pour l’Aven, les deux études complémentaires font foi pour les espèces concernées.
 
-- [Bestiaire pixel de La Noue.png](https://chatgpt.com/library?file_id=libfile_2a113798e06c8191942715be8b7b8e45&account_id=personal)
-- [Le Gour : bestiaire aquatique pixelisé.png](https://chatgpt.com/library?file_id=libfile_17a1657194dc8191b4a7cbd088d81ab1&account_id=personal)
-- [Le bestiaire évolutif de L’Aven.png](https://chatgpt.com/library?file_id=libfile_f4d0459f97b8819198177f5ca6da6419&account_id=personal)
-- [Archers du récif et hachettes-miroirs.png](https://chatgpt.com/library?file_id=libfile_3af04ba0bde88191bc3a1903c2244066&account_id=personal) — retenir les deux Hachettes. Les trois Archers sont des recherches intermédiaires.
-- [Deux archers du récif en pixel art.png](https://chatgpt.com/library?file_id=libfile_deae342bac5c8191b2753482736d53f5&account_id=personal) — version retenue pour le banc et la Sentinelle.
-- [Bestiaire glacé de la Fosse.png](https://chatgpt.com/library?file_id=libfile_468a2fe3f7188191af03960198e703fc&account_id=personal)
+| Planche | Fichier |
+| --- | --- |
+| La Noue, spécialisations | [noue-specialisations.webp](references/noue-specialisations.webp) |
+| Le Gour, spécialisations | [gour-specialisations.webp](references/gour-specialisations.webp) |
+| L’Aven, spécialisations | [aven-specialisations.webp](references/aven-specialisations.webp) |
+| Archers du récif, banc et Sentinelle (version retenue) | [archers-du-recif.webp](references/archers-du-recif.webp) |
+| La Fosse, spécialisations | [fosse-specialisations.webp](references/fosse-specialisations.webp) |
+| La Faille, variantes retenues des Braises vives et des Dormeurs de boue | [faille-variantes.webp](references/faille-variantes.webp) |
+| La Faille, spécialisations | [faille-specialisations.webp](references/faille-specialisations.webp) |
+| La Saumure, spécialisations (« Sceleurs » se lit « Scelleuses ») | [saumure-specialisations.webp](references/saumure-specialisations.webp) |
+| Les affinités du héros | [affinites-du-heros.webp](references/affinites-du-heros.webp) |
+| Chemins de l’Équilibre, planches 1 à 5 | [1](references/equilibre-1.webp) · [2](references/equilibre-2.webp) · [3 céleste](references/equilibre-3-celeste.webp) · [4 élémentaire](references/equilibre-4-elementaire.webp) · [5 primordial](references/equilibre-5-primordial.webp) |
+| Les trois destinées | [destinees.webp](references/destinees.webp) |
+| Les quatre stades, de I · Sauvage à IV · Civilisé | [Noue](references/noue-stades.webp) · [Gour](references/gour-stades.webp) · [Aven](references/aven-stades.webp) (Archers et Hachettes remplacés par les études) · [Fosse](references/fosse-stades.webp) |
+| Hachettes-miroirs : Nacre ondoyante (forme principale) et Onde lunaire (les Archers de cette planche sont des recherches) | [aven-etude-archers-hachettes.webp](references/aven-etude-archers-hachettes.webp) |
 
-- [La Faille : bestiaire des sources ardentes.png](https://chatgpt.com/library?file_id=libfile_d6a841310904819189af5727ec40756b&account_id=personal) — étude initiale.
-- [La Faille : six créatures pixel art.png](https://chatgpt.com/library?file_id=libfile_856372f342e88191a05b8014522a4005&account_id=personal) — référence retenue pour les trois variantes de chacun des deux peuples.
+### Mise en place dans le jeu — 17 décembre 2026
 
-### Planches des branches parallèles
+Les 21 poissons de troupe et leurs représentants sont redessinés dans `outils/da/especes.py` d’après ces planches. Le jeu ne connaît pas encore les stades : **le poisson de troupe suit la colonne I · Sauvage** des planches de stades, et prend aux planches des spécialisations l’anatomie commune du peuple. **Le représentant garde les détails les plus fins**, empruntés aux stades suivants. Les cadres communs restent à 39 × 27 et 94 × 58, et la palette est reportée dans `RegistreDArt.ESPECES_DESSINEES`. Comparaison : [apercu-especes-avant-apres.png](apercu-especes-avant-apres.png). Rangées impaires : avant. Rangées paires : après. Dans chaque rangée, le représentant est en haut et la troupe en dessous.
 
-- [La Noue, bestiaire aquatique pixel.png](https://chatgpt.com/library?file_id=libfile_13f2010b95a48191a4a992987452b496&account_id=personal)
-- [Le Gour : bestiaire pixel des rivières.png](https://chatgpt.com/library?file_id=libfile_8bce6c97a5b88191b80cca072003a4c9&account_id=personal)
-- [L’Aven — bestiaire pixel art indigo.png](https://chatgpt.com/library?file_id=libfile_5830f0718d608191b57417f818df29ca&account_id=personal)
-- [La Fosse, bestiaire pixel art des abysses.png](https://chatgpt.com/library?file_id=libfile_cffb2789c160819188fb67604d59de8a&account_id=personal)
-- [Bestiaire pixelisé des sources volcaniques.png](https://chatgpt.com/library?file_id=libfile_4fb3a347cac4819196bdbd170bd645ac&account_id=personal)
-- [Bestiaire marin de La Saumure.png](https://chatgpt.com/library?file_id=libfile_9d2fa6a4cec8819190bb9b796f02cf66&account_id=personal)
+| Peuple | Troupe (stade I) | Le représentant en plus |
+| --- | --- | --- |
+| Chœur des vairons | Dos vert, ventre rouge, queue fourchue verte | Queue-feuille (stade III) |
+| Loches devineresses | Dorée à grosses taches, barbillons simples | Rune et barbillons luisants (III-IV) |
+| Garde des épinoches | Verte écaillée, gorge rouge, épines pâles | Épines rouges (II) |
+| Chabots-gardiens | Gris moucheté, pectorales sable en éventail | Lichen jaune (III) |
+| Lamproies pèlerines | Violette tachetée, ventouse rose | Chevrons de lumière, ventouse claire (III) |
+| Ombres-hérauts | Argent gris, nageoires lilas, voile | — |
+| Néonelles | Indigo, trait cyan, œil cyan | Trait dédoublé, nageoires longues |
+| Archers du récif | Ramure de corail et membrane violette, barres indigo, sans fil | Une barre de plus, œil cerclé |
+| Hachettes-miroirs | Dos indigo, ventre nacré, longues nageoires | Miroir terni |
+| Torpillons | Prune, longue anale, zigzags éteints | Cicatrice blanche |
+| Tailleurs de givre | Verre bleu nuit, arêtes blanches | Dorsale en lame |
+| Chant des aveugles | Rose, sans yeux, ligne latérale blanche continue | Ligne en perles, gorge large, chant |
+| Dormeurs de la Fosse | Bleu nuit tacheté, regard assoupi, barbillons pâles | Givre sur le dos |
+| Esturgeons de quartz | Bleu-violet, rostre, écussons crème | Écussons cyan, plaque fendue |
+| Braises vives | Orangé, ventre soufre | Bord des nageoires blanc chaud |
+| Salamandres | Axolotl rose, pattes, branchies corail pâle | Plus grande, branchies sombres au repos |
+| Dormeurs de boue | Long corps d’argile, grande dorsale, regard assoupi | Éclats de croûte |
+| Dragonnets | Cuirasse de losanges, crête de pinnules | Crête ébréchée |
+| Myxines scelleuses | Rose nacrée, moustaches | Cristaux de sel |
+| Chimères | Vert d’eau, grand œil d’argent, bec | Œil plus clair |
+| Gardiens de la mer close | Bleu-vert sombre, perles blanches, nageoires lobées | Le plus sombre |
+
+**Arbitrages appliqués (17 décembre 2026).** Seules les références retenues font foi.
+- **Archers et Hachettes.** Les études retenues remplacent la première version de la planche des stades de l’Aven : ramure sans fil, Nacre ondoyante.
+- **Dormeurs de boue.** Long corps d’argile à grande dorsale, comme les variantes retenues Argile, Basalte et Ocre. La Faille n’a pas encore de planche de stades retenue.
+- **Formes mythiques du héros.** L’étude reste à valider et n’est pas versionnée.
+
+**Ombres-hérauts.** La voile garde ses couleurs alternées en nage (`#C060F0` puis `#40D0C0`), décision du 17 décembre.
+
+### Stades visuels dans le jeu — 17 décembre 2026
+
+Les stades II à IV de la troupe sont dessinés pour les douze tribus qui ont une planche de stades retenue : Noue, Gour, Aven hors Archers et Hachettes, Fosse. Les images sont dans `Art/Especes/stades/` et la règle dans `StadesDesTribus`. Le stade change le dessin, jamais le rendement ni l’effectif. Le représentant garde son dessin.
+
+| Stade | Ce qui s’ajoute, en général |
+| --- | --- |
+| II · Éveillé | Quelques points de magie dans l’eau, nageoires ou trait qui s’éclairent, épines rougies, ventouse claire, perles |
+| III · Organisé | Tresse dorée, queue-feuille, rune, treillis, lichen et pierres, vitrail doré de la voile, cristaux, lame de givre, gravures |
+| IV · Civilisé | Pendeloques, cairn de galets, constellation, givre, fissure de quartz |
+
+**Sur la carte de la tribu**, la ligne du prochain seuil annonce le changement de dessin quand ce seuil l’apporte : « Production ×2 au niveau 10, et la tribu s’éveille », puis « s’organise » et « se civilise ». Les tribus sans stades dessinés ne promettent rien.
+
+**La mue.** Au seuil qui change le stade, la troupe mue une seule fois, même si un achat groupé franchit deux stades : une lueur d’or pâle la parcourt du représentant au dernier poisson en 1,4 s, et une gerbe dorée part du premier. En mouvement réduit, le dessin change sans lueur.
+
+**Provisoire.** Faute d’aménagements, le stade ne dépend que du niveau de la tribu : II au niveau 10, III au 25, IV au 50, soit trois jalons du noyau. Il faudra ajouter le premier aménagement associé (III) et le développement du territoire (IV) quand ils existeront. Recette : lignes 89 à 92 de `RECETTE-WEBGL.md`. Planche de contrôle : [apercu-stades.png](apercu-stades.png), une tribu par ligne, du stade I au stade IV.
+
+**Pas encore intégré.** Les parures propres aux 63 spécialisations, les stades de la Faille, de la Saumure, des Archers et des Hachettes, les affinités et formes mythiques du héros, les quinze hybrides et les trois destinées. Le jeu n’a pas encore les systèmes correspondants. Ces planches restent les références de ces étapes.
+
+**À vérifier dans Unity.** Lancer `GabaritsTests` (cadres et palette) et comparer chaque tribu à taille de jeu sur le fond de son territoire, seule puis en banc (#131). Les cadres et la palette ont été contrôlés hors Unity.
 
 ## Recette et décisions connexes
 
