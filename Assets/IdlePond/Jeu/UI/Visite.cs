@@ -34,6 +34,8 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement aDroite;
         readonly Label ici;
         readonly Label aide;
+        readonly VisualElement appel;
+        readonly Label repere;
 
         /// `ouvrirLaCarte` (ticket #41) : dans la vue d'ensemble, la carte des profondeurs.
         public Visite(VisualElement racine, Func<Scene.SceneDeLaMare> scene, Action ouvrirLaCarte = null)
@@ -54,9 +56,16 @@ namespace IdlePond.Jeu.UI
             carte = Geste(E.OUVRIR_LA_CARTE, "visite-carte", () => ouvrirLaCarte?.Invoke(), out _);
             plusHaut = Geste(E.VISITE_PLUS_HAUT, "visite-plus-haut", () => Aller(-1), out _);
             plusBas = Geste(E.VISITE_PLUS_BAS, "visite-plus-bas", () => Aller(+1), out _);
-            auFond = Geste(E.VISITE_AU_FOND, "visite-au-fond", () => scene()?.Observer(null), out _);
+            auFond = Geste(E.RECENTRER_HEROS, "visite-au-fond", () => scene()?.RecentrerSurLeHeros(), out _);
+            appel = Geste(E.FAIRE_VENIR_HEROS, "visite-appel", () => scene()?.FaireVenirLeHeros(), out _);
+            repere = Elements.Texte("doux sm visite-repere", "", "visite-repere");
+            racine.Add(repere);
+            var zoom = Elements.Conteneur("visite-cadrages");
+            racine.Add(zoom);
+            PuceDeCadrage(zoom, E.ZOOM_MOINS, "visite-dezoomer", () => scene()?.ZoomerLaCamera(0.8));
+            PuceDeCadrage(zoom, E.ZOOM_PLUS, "visite-zoomer", () => scene()?.ZoomerLaCamera(1.25));
             ici = Elements.Texte("doux sm visite-ici");
-            aide = Elements.Texte("doux sm visite-aide", E.VUE_D_ENSEMBLE_AIDE);
+            aide = Elements.Texte("doux sm visite-aide", E.AIDE_NAVIGATION_LIBRE);
             racine.Add(ici);
             racine.Add(aide);
             Elements.Montrer(racine, false);
@@ -123,45 +132,23 @@ namespace IdlePond.Jeu.UI
             return true;
         }
 
-        /// <summary>
-        /// Le glisser du doigt (#30) : un geste surtout horizontal et assez long explore la Noue
-        /// élargie d'un pas, comme les flèches — le doigt tire l'eau : glisser vers la gauche
-        /// montre ce qui est à droite. Le toucher du départ a déjà récolté (il récolte à l'appui) :
-        /// c'est le geste de base de la mare, glisser ne le retire pas. Faux si ce n'est pas un
-        /// glisser, ou s'il n'y a rien à voir de ce côté.
-        /// </summary>
+        /// Compatibilité des commandes de visite : le geste parcourt les deux axes.
         public bool Glisser(Vector2 depart, Vector2 arrivee)
         {
-            var s = scene();
-            var d = arrivee - depart;
-            if (s == null || s.VueDEnsemble || !EstUnGlisser(d)) return false;
-            var sens = d.x < 0 ? +1 : -1;
-            if (!s.PeutExplorer(sens)) return false;
-            Explorer(sens);
+            if (!EstUnGlisser(arrivee - depart)) return false;
+            scene()?.GlisserLaCamera(arrivee - depart);
             return true;
         }
 
-        /// Assez long (en unités du panneau) et deux fois plus large que haut.
-        public static bool EstUnGlisser(Vector2 d) => Math.Abs(d.x) >= SEUIL_DU_GLISSER && Math.Abs(d.x) >= 2 * Math.Abs(d.y);
+        public const float SEUIL_DU_GLISSER = GestesSurLaMare.SEUIL;
+        public static bool EstUnGlisser(Vector2 d) => d.sqrMagnitude >= SEUIL_DU_GLISSER * SEUIL_DU_GLISSER;
 
-        public const float SEUIL_DU_GLISSER = 80f;
-
-        long derniereMolette = long.MinValue;
-        const long PAUSE_DE_LA_MOLETTE_MS = 250;
-
-        /// La molette de la souris change de cadrage d'un cran (alternative aux puces, #29).
-        /// Les rafales d'une molette libre ou d'un pavé tactile ne comptent que pour un cran.
-        /// La molette horizontale (#30) explore la Noue élargie d'un pas, quand elle est explorable.
-        public bool Molette(float deltaY, long horodatageMs, float deltaX = 0f)
+        public bool Molette(float deltaY, long horodatageMs, float deltaX = 0f, bool controle = false)
         {
             var s = scene();
-            var lateral = Math.Abs(deltaX) > Math.Abs(deltaY);
-            if (s == null || (lateral ? deltaX : deltaY) == 0f) return false;
-            if (lateral && !s.PeutExplorer(Math.Sign(deltaX))) return false;
-            if (derniereMolette != long.MinValue && horodatageMs >= derniereMolette && horodatageMs - derniereMolette < PAUSE_DE_LA_MOLETTE_MS) return true;
-            derniereMolette = horodatageMs;
-            if (lateral) Explorer(Math.Sign(deltaX));
-            else s.Choisir(Scene.Cadrage.ApresLaMolette(s.Mode, deltaY, s.BandesOuvertes > 1));
+            if (s == null) return false;
+            if (controle) s.ZoomerLaCamera(Math.Exp(-deltaY * 0.06));
+            else s.DeplacerLaCamera(deltaX * 12, -deltaY * 12, false);
             return true;
         }
 
@@ -179,14 +166,25 @@ namespace IdlePond.Jeu.UI
             MontrerLExploration();
             var fond = Math.Max(0, etat.Cycle.PaliersOuverts - 1);
             var regardee = s.BandeObservee ?? fond;
+            Elements.Montrer(auFond, !s.Navigation.SuitLeHeros || s.HerosHorsChamp);
+            Elements.Montrer(appel, !s.Navigation.SuitLeHeros);
+            appel.SetEnabled(s.Heros != null && !s.Heros.EnRenouveau);
+            Elements.Montrer(repere, s.HerosHorsChamp);
+            if (s.HerosHorsChamp && s.Rendu?.Champ != null && s.Heros != null)
+            {
+                var c = s.Rendu.Champ;
+                var p = s.Heros.Centre;
+                var dx = p.X < c.Gauche ? "←" : p.X > c.Gauche + c.Largeur ? "→" : "";
+                var dy = p.Y > c.Haut ? "↑" : p.Y < c.Bas ? "↓" : "";
+                Elements.Poser(repere, Format.Remplir(E.DIRECTION_HEROS, dy + dx, Format.Profondeur(s.BandeDuHeros)));
+            }
             if (!plusieurs)
             {
-                foreach (var e in new VisualElement[] { plusHaut, plusBas, auFond, ici, aide, carte }) Elements.Montrer(e, false);
+                foreach (var e in new VisualElement[] { plusHaut, plusBas, ici, aide, carte }) Elements.Montrer(e, false);
                 return;
             }
             Elements.Montrer(plusHaut, !vueDEnsemble && regardee > 0);
             Elements.Montrer(plusBas, !vueDEnsemble && regardee < fond);
-            Elements.Montrer(auFond, !vueDEnsemble && regardee < fond - 1);
             Elements.Montrer(ici, !vueDEnsemble && regardee < fond);
             Elements.Poser(ici, Format.Remplir(E.VISITE_ICI, Format.Profondeur(regardee)));
             Elements.Montrer(aide, vueDEnsemble);

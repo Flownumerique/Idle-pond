@@ -64,23 +64,23 @@ namespace IdlePond.TestsDeJeu
 
             yield return null;
             yield return null;
-            Assert.That(scene.Heros.PlongeesJouees, Is.EqualTo(1), "il plonge dans le creux");
-            Assert.That(scene.Heros.EnPlongee(Time.timeAsDouble), Is.True);
-            Assert.That(scene.Heros.DecalageDePlongee(Time.timeAsDouble), Is.GreaterThan(0), "il voit d'abord le fond s'ouvrir");
-            yield return new WaitForSeconds((float)Plongee.DUREE + 0.2f);
-            Assert.That(scene.Heros.EnPlongee(Time.timeAsDouble), Is.False, "il a la main, dans le nouvel espace");
+            Assert.That(scene.Promenade.EnRoute, Is.True, "il nage vers le creux ouvert");
+            Assert.That(scene.Heros.Centre.Y, Is.GreaterThan(-126), "la descente est visible, sans téléportation");
+            yield return new WaitForSecondsRealtime((float)(Gabarits.HAUTEUR_DE_BANDE / PromenadeDuHeros.VITESSE + 0.3));
+            Assert.That(scene.BandeDuHeros, Is.EqualTo(1));
+            Assert.That(scene.Promenade.EnRoute, Is.False);
 
             // Une partie reprise à la même profondeur : ni plongée, ni dépense.
             var reprise = partie.Etat;
             partie.Remplacer(reprise);
             yield return null;
             yield return null;
-            Assert.That(scene.Heros.PlongeesJouees, Is.EqualTo(1));
+            Assert.That(scene.Promenade.EnRoute, Is.False, "la reprise ne relance aucun trajet");
             Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(2));
         }
 
         [UnityTest]
-        public IEnumerator En_mouvement_reduit_l_alevin_se_pose_dans_le_creux_sans_plonger()
+        public IEnumerator En_mouvement_reduit_la_descente_garde_un_trajet_lineaire()
         {
             partie.Remplacer(DeQuoiDescendreDeuxFois());
             SceneDeLaMare scene = null;
@@ -95,6 +95,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.Heros.BandeAffichee, Is.EqualTo(1), "il vit dans le nouvel espace");
             Assert.That(scene.Heros.PlongeesJouees, Is.EqualTo(0), "sans plongée");
             Assert.That(scene.Heros.EnPlongee(Time.timeAsDouble), Is.False);
+            Assert.That(scene.Promenade.EnRoute, Is.True, "le déplacement demandé reste visible sans effet de plongée");
         }
     }
 }

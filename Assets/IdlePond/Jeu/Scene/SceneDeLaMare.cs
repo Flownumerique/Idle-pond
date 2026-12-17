@@ -51,11 +51,6 @@ namespace IdlePond.Jeu.Scene
         VisualElement cadre;
         float prochaineRecherche;
         (DimensionsDuRendu Dimensions, int Largeur, int Hauteur) affichee;
-        // Le dernier cadrage appliqué : on ne le refait que si la taille ou le nombre de bandes
-        // change, ou si un redessin a recréé les lumières.
-        DimensionsDuRendu cadrageDe;
-        int cadrageBandes = -1;
-        int cadrageRoches = -1;
         int premiereVisible, derniereVisible = int.MaxValue;
         Vector2Int? tailleImposee;
 
@@ -122,19 +117,6 @@ namespace IdlePond.Jeu.Scene
         public EtapeDuGuidage EtapeDuGuidage { get; private set; }
         double prochaineIndication;
 
-        /// La caméra suit l'alevin qui plonge (ticket #22) ; à la fin, le cadrage se refait.
-        int reculDeLaCamera;
-
-        void Suivre(double horloge)
-        {
-            if (reculDeLaCamera <= 0 || Heros == null || Rendu == null) return;
-            var age = Heros.EnPlongee(horloge) ? Heros.DecalageDePlongee(horloge) : 0;
-            Rendu.Decaler(Mathf.Min(age, reculDeLaCamera));
-            if (age > 0) return;
-            reculDeLaCamera = 0;
-            cadrageBandes = -1;
-        }
-
         /// Le réglage « mouvement réduit » ; sans magasin de réglages (un test), la plongée se joue.
         static bool MouvementReduitPermis() =>
             ServicesDePartie.EstInstallee && Boucle.ObtenirOuCreerLesReglages().Courants.MouvementReduit;
@@ -169,7 +151,7 @@ namespace IdlePond.Jeu.Scene
             FauneDAmbiance?.Animer(horloge, premiereVisible, derniereVisible, Reactions.EnCours);
             Guider(horloge);
             AnimerLIndice(horloge);
-            Suivre(horloge);
+            AnimerLaPromenade(horloge);
             RetoursVisuels?.Animer(horloge);
             decor?.Animer(horloge);
             Passages?.Animer(horloge, Rendu?.Champ);
@@ -244,13 +226,10 @@ namespace IdlePond.Jeu.Scene
             EauVivante.Dessiner(v);
             var assiseDuBas = v.Paliers.Count > 0 ? v.Paliers[v.Paliers.Count - 1].Assise : RegistreDArt.ASSISES_DESSINEES[0];
             Voile.Viser(v.EauTroublee, RegistreDArt.DecorDe(assiseDuBas).Voile);
-            // L'ambiance est celle du lieu du bas : elle change à la percée et à la renaissance.
-            JoueurDeSons.Lieu(assiseDuBas, Time.timeAsDouble);
+            // Le son suit désormais le regard dans Cadrer, avec le fondu existant.
             // Le redessin remet les pièces au départ : on les replace avant que l'image soit rendue.
             Nageurs.Animer(Time.timeAsDouble, premiereVisible, derniereVisible, EtatDesTribus, Reactions);
             Heros.Animer(Time.timeAsDouble);
-            // Les lumières viennent d'être recréées : le cadrage doit les rallumer.
-            cadrageBandes = -1;
         }
 
         /* ─── Revisiter les bandes découvertes (ticket #28), la vue d'ensemble (#29) ─── */
@@ -265,18 +244,16 @@ namespace IdlePond.Jeu.Scene
         public bool VueDEnsemble => Mode == ModeDeCadrage.Ensemble;
         /// Le cadrage d'avant la vue d'ensemble, rendu quand on la quitte.
         ModeDeCadrage avantLEnsemble = ModeDeCadrage.Lieu;
-        /// Les bandes ouvertes que la scène connaît : en descendre une ramène la caméra au fond.
+        /// Les bandes ouvertes que la scène connaît ; le regard peut rester ailleurs.
         public int BandesOuvertes => Vue != null ? Vue.Paliers.Count : 0;
-        int bandesConnues = -1;
-        int? cadrageObservee;
 
-        /// Va voir la bande `bande` (null : revenir au fond). Bornée aux bandes ouvertes ; la
-        /// dernière, c'est le fond.
+        /// Va voir la bande `bande` (null : suivre le héros), bornée aux creux ouverts.
         public void Observer(int? bande)
         {
-            if (bande.HasValue && (BandesOuvertes == 0 || bande.Value >= BandesOuvertes - 1)) bande = null;
-            if (bande.HasValue && bande.Value < 0) bande = 0;
+            if (BandesOuvertes == 0) return;
+            if (bande.HasValue) bande = Mathf.Clamp(bande.Value, 0, BandesOuvertes - 1);
             BandeObservee = bande;
+            CibleDeVisite(bande);
             // Aller voir une autre bande, c'est regarder le lieu : la vue du héros la céderait.
             if (bande.HasValue && Mode == ModeDeCadrage.Heros) Choisir(ModeDeCadrage.Lieu);
         }
@@ -325,11 +302,18 @@ namespace IdlePond.Jeu.Scene
         public void Choisir(ModeDeCadrage mode)
         {
             if (mode == ModeDeCadrage.Ensemble && BandesOuvertes <= 1) mode = ModeDeCadrage.Lieu;
-            if (Mode == mode) return;
+            if (Mode == mode)
+            {
+                if (mode != ModeDeCadrage.Ensemble) Navigation.ReglerLeZoom(mode == ModeDeCadrage.Heros ? 2 : 1);
+                if (mode == ModeDeCadrage.Heros) RecentrerSurLeHeros();
+                return;
+            }
+            if (mode == ModeDeCadrage.Ensemble) zoomAvantEnsemble = Navigation.Zoom;
+            else Navigation.ReglerLeZoom(Mode == ModeDeCadrage.Ensemble ? zoomAvantEnsemble : mode == ModeDeCadrage.Heros ? 2 : 1);
+            refaireLeCadre = true;
             if (mode == ModeDeCadrage.Ensemble) avantLEnsemble = Mode;
             Mode = mode;
-            // Le cadre change de taille de pixel : la texture et le cadrage se refont.
-            cadrageDe = null;
+            if (mode == ModeDeCadrage.Heros) RecentrerSurLeHeros();
         }
 
         /// Entrer dans la vue d'ensemble, ou en revenir au cadrage d'avant (#29).
@@ -407,8 +391,6 @@ namespace IdlePond.Jeu.Scene
         /// Le décalage latéral du cadrage « le lieu », en pixels du monde (négatif : à gauche).
         /// Rien que la caméra : borné au décor réel, jamais sauvegardé.
         public int DecalageDuLieu { get; private set; }
-        int cadrageDecalage;
-        int cadrageExtension = -1;
 
         int ExtensionDeLaNoue => Vue != null && Vue.Noue != null ? Vue.Noue.Extension : 0;
 
@@ -441,81 +423,21 @@ namespace IdlePond.Jeu.Scene
         }
 
         /// Revenir au cadrage ordinaire du lieu, sans décalage.
-        public void Recentrer() => DecalageDuLieu = 0;
+        public void Recentrer() { DecalageDuLieu = 0; RecentrerSurLeHeros(); }
 
         /// #124 : reprendre un décalage gardé ; le cadrage le reborne aux limites réelles du décor.
-        public void PoserLeDecalage(int decalage) => DecalageDuLieu = decalage;
+        public void PoserLeDecalage(int decalage)
+        {
+            DecalageDuLieu = decalage;
+            Navigation.Poser(CentreDuLieu + decalage, Navigation.CibleY, Navigation.SuitLeHeros && decalage == 0);
+        }
 
         /// Un pas d'exploration de ce côté, borné au décor.
         public void Explorer(int sens)
         {
             if (sens == 0 || Rendu?.Dimensions == null || !Explorable(out var bords)) return;
             var d = Rendu.Dimensions;
-            DecalageDuLieu = Cadrage.DecalageBorne(CentreDuLieu, d.Largeur, bords,
-                DecalageDuLieu + System.Math.Sign(sens) * Cadrage.PasLateral(d.Largeur), d.Rapproche);
-        }
-
-        void Cadrer()
-        {
-            if (!TailleDuCadre(out var largeur, out var hauteur)) return;
-            var bandes = Vue != null ? Vue.Paliers.Count : 0;
-            var roches = Vue != null ? Vue.Roches.Count : 0;
-            // Une descente ramène au fond : on suit l'alevin, pas la visite.
-            if (bandesConnues >= 0 && bandes > bandesConnues) BandeObservee = null;
-            bandesConnues = bandes;
-            var extension = ExtensionDeLaNoue;
-            var dimensions = Mode == ModeDeCadrage.Ensemble ? Cadrage.DimensionsDEnsemble(largeur, hauteur, bandes, Cadrage.LargeurDEnsemble(extension))
-                : Mode == ModeDeCadrage.Heros ? Cadrage.DimensionsDuHeros(largeur, hauteur)
-                : Cadrage.Dimensions(largeur, hauteur);
-            if (Rendu.Redimensionner(dimensions)) affichee = default;
-            if (Rendu.Dimensions == null) return;
-            // La largeur (#30) : le lieu se parcourt dans une Noue élargie ; l'ensemble la montre entière.
-            BordsDuDecor bords = null;
-            int? centre = null;
-            var decalage = 0;
-            if (Explorable(out var bordsDuLieu))
-            {
-                DecalageDuLieu = Cadrage.DecalageBorne(CentreDuLieu, Rendu.Dimensions.Largeur, bordsDuLieu, DecalageDuLieu, Rendu.Dimensions.Rapproche);
-                bords = bordsDuLieu;
-                decalage = Cadrage.DecalageBorne(CentreDuLieu, Rendu.Dimensions.Largeur, bordsDuLieu, DecalageDuLieu + decalageAuto, Rendu.Dimensions.Rapproche);
-            }
-            else if (Mode == ModeDeCadrage.Ensemble && extension > 0)
-            {
-                bords = NoueElargie.Bords(extension);
-                centre = Cadrage.CentreDEnsemble(extension);
-            }
-            // #140 : la sortie de l'œuf sous l'arche du refuge se regarde. Au lieu, la caméra suit
-            // l'œuf, puis l'alevin jusqu'à sa place, dans les bords du décor (la Noue de la vie
-            // nouvelle n'est pas encore élargie), sans toucher au décalage choisi.
-            if (Mode == ModeDeCadrage.Lieu && Heros?.XDeLaSortie is int xSortie)
-            {
-                bords ??= NoueElargie.Bords(extension);
-                decalage = Cadrage.DecalageBorne(CentreDuLieu, Rendu.Dimensions.Largeur, bords, xSortie - CentreDuLieu, Rendu.Dimensions.Rapproche);
-            }
-            if (cadrageDe != Rendu.Dimensions || cadrageBandes != bandes || cadrageRoches != roches || cadrageObservee != BandeObservee
-                || cadrageDecalage != decalage || cadrageExtension != extension)
-            {
-                cadrageObservee = BandeObservee;
-                cadrageDecalage = decalage;
-                cadrageExtension = extension;
-                var hautAvant = Rendu.Champ != null && cadrageDe == Rendu.Dimensions ? Rendu.Champ.Haut : (int?)null;
-                cadrageDe = Rendu.Dimensions;
-                cadrageBandes = bandes;
-                cadrageRoches = roches;
-                // La roche est dessinée, mais n'a ni lumière ni nageur : seules les bandes
-                // d'eau comptent pour ce qui s'allume.
-                Rendu.Cadrer(bandes, bandes + roches, BandeObservee, bords, decalage, centre);
-                // Une plongée (ticket #22) : la caméra part d'où elle était, et ce qui s'allume
-                // couvre le chemin, de l'ancien champ au nouveau.
-                reculDeLaCamera = Heros != null && Heros.ChuteDeLaPlongee > 0 && hautAvant.HasValue ? Mathf.Max(0, hautAvant.Value - Rendu.Champ.Haut) : 0;
-                var champ = Rendu.Champ;
-                if (reculDeLaCamera > 0) champ = champ with { Haut = champ.Haut + reculDeLaCamera, Hauteur = champ.Hauteur + reculDeLaCamera };
-                (premiereVisible, derniereVisible) = Cadrage.BandesVisibles(champ, bandes);
-                if (reculDeLaCamera > 0) Rendu.Decaler(reculDeLaCamera);
-                Eclairage.Activer(premiereVisible, derniereVisible);
-                Voile.Couvrir(Rendu.Champ);
-            }
-            if (Rendu.Texture != null && cadre != null && cadre.panel != null && affichee != (Rendu.Dimensions, largeur, hauteur)) Afficher(largeur, hauteur);
+            DeplacerLaCamera(System.Math.Sign(sens) * Cadrage.PasLateral(d.Largeur), 0);
         }
 
         /// La taille de #scene en pixels d'écran. Le panneau couvre tout l'écran, quelle que

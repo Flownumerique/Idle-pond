@@ -45,7 +45,7 @@ namespace IdlePond.Jeu.UI
 
         /// Ticket #29 : dans la vue d'ensemble, toucher choisit une bande au lieu de récolter.
         /// L'intercepteur reçoit le point (monde du panneau) et dit s'il a pris le toucher.
-        public CoucheDuToucher(VisualElement racine, Func<GainDuToucher> toucher, Func<Vector2, bool> intercepter = null)
+        public CoucheDuToucher(VisualElement racine, Func<GainDuToucher> toucher, Func<Vector2, bool> intercepter = null, Func<Scene.SceneDeLaMare> scene = null)
         {
             couche = racine;
             racine.pickingMode = PickingMode.Position;
@@ -62,19 +62,19 @@ namespace IdlePond.Jeu.UI
                 racine.Add(onde);
                 ondes[i] = onde;
             }
-            racine.RegisterCallback<PointerDownEvent>(evenement =>
+            _ = new GestesSurLaMare(racine, (position, horodatage) =>
             {
-                if (intercepter != null && intercepter(evenement.position)) return;
+                if (intercepter != null && intercepter(position)) return;
                 var gain = toucher();
                 var texte = TexteDeLEnvol(gain);
                 if (texte == null) return;
-                Vector2 point = evenement.localPosition;
+                Vector2 point = racine.WorldToLocal(position);
                 Onduler(point);
-                var rejoint = rafale.Ajouter(gain, evenement.timestamp, point) && envolDeLaRafale >= 0;
+                var rejoint = rafale.Ajouter(gain, horodatage, point) && envolDeLaRafale >= 0;
                 var total = TexteDeLEnvol(rafale.Total) ?? texte;
                 if (rejoint) Relancer(envolDeLaRafale, total);
                 else envolDeLaRafale = Envoler(total, point);
-            });
+            }, scene);
         }
 
         /// <summary>

@@ -44,6 +44,10 @@ l'auteur du 2026-12-09 : [`docs/QUESTIONS-AUTEUR-2026-12-09.md`](docs/QUESTIONS-
 lexique et la fiction : [`docs/CODEX.md`](docs/CODEX.md). Qui fait foi sur quoi :
 [`docs/PRESEANCE.md`](docs/PRESEANCE.md).
 
+La navigation libre et le héros contemplatif sont décrits dans
+[`docs/NAVIGATION-LIBRE-HEROS.md`](docs/NAVIGATION-LIBRE-HEROS.md) : molette, glisser,
+pincement, recentrage et appel du héros, sans décision économique autonome.
+
 ## Commandes
 
 **Éditeur ouvert** — le projet embarque MCP for Unity (`com.coplaydev.unity-mcp`,

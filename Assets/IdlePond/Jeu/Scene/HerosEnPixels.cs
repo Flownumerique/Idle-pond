@@ -71,10 +71,22 @@ namespace IdlePond.Jeu.Scene
         int x, y;
 
         /// Son milieu, en pixels de la scène : d'où part l'onde d'un toucher (ticket #21).
+        public PointDeNage? PositionLibre { get; set; }
+        public bool VersLaDroite { get; set; } = true;
+
+        public void EclairerLaBande(int bande)
+        {
+            if (sienne == null) return;
+            sienne.intensity = (float)RegistreDArt.IntensiteDuHeros(RegistreDArt.LumiereDuPalier(bande));
+            sienne.enabled = sienne.intensity > 0;
+        }
+
         public Pixel Centre
         {
             get
             {
+                if (PositionLibre.HasValue && !EnRenouveau && !EnPlongee(Time.timeAsDouble))
+                    return new Pixel((int)PositionLibre.Value.X, (int)PositionLibre.Value.Y);
                 var c = Gabarits.CadreDuCorps(stade);
                 return new Pixel(x + c.Largeur / 2, y + c.Hauteur / 2);
             }
@@ -155,7 +167,7 @@ namespace IdlePond.Jeu.Scene
             var bandeDuBas = Mathf.Max(0, vue.Paliers.Count - 1);
             // Une bande de plus pendant qu'on regarde : il y plonge (ticket #22). Pas au
             // chargement (aucune bande affichée), pas en renaissant (le nombre baisse).
-            if (BandeAffichee.HasValue && bandeDuBas > BandeAffichee.Value && !EnRenouveau && !(MouvementReduit?.Invoke() ?? false))
+            if (BandeAffichee.HasValue && bandeDuBas > BandeAffichee.Value && !EnRenouveau && !PositionLibre.HasValue && !(MouvementReduit?.Invoke() ?? false))
             {
                 chuteDeLaPlongee = (bandeDuBas - BandeAffichee.Value) * Gabarits.HAUTEUR_DE_BANDE;
                 plongeePendante = true;
@@ -526,7 +538,19 @@ namespace IdlePond.Jeu.Scene
             XDeLaSortie = SousLArche && sortieDeLOeuf
                 ? x + Gabarits.CadreDuCorps(stade).Largeur / 2 + (SortieDeLOeuf.ImageA(horloge - debutDuRenouveau, sortieReduite) >= 0 ? DecalageSousLArche().x : reveil.x)
                 : (int?)null;
-            racine.localPosition = new Vector3(x + reveil.x, y + monte + sursaut + plongee + reveil.y, 0f);
+            if (PositionLibre.HasValue && !EnRenouveau && plongee == 0)
+            {
+                var libre = PositionLibre.Value;
+                var taille = Gabarits.CadreDuCorps(stade);
+                racine.localScale = new Vector3(VersLaDroite ? 1 : -1, 1, 1);
+                racine.localPosition = new Vector3(Mathf.RoundToInt((float)libre.X) + (VersLaDroite ? -taille.Largeur / 2 : taille.Largeur / 2),
+                    Mathf.RoundToInt((float)libre.Y) - taille.Hauteur / 2 + ((MouvementReduit?.Invoke() ?? false) ? 0 : monte), 0f);
+            }
+            else
+            {
+                racine.localScale = Vector3.one;
+                racine.localPosition = new Vector3(x + reveil.x, y + monte + sursaut + plongee + reveil.y, 0f);
+            }
             AnimerLEveil(secondes);
             AnimerLeRenouveau(horloge);
             AnimerLaMue(horloge);

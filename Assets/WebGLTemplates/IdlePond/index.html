@@ -60,6 +60,11 @@
      *  - à l'échec, l'identité du build (version.json, #48) s'affiche pour un signalement, ou
      *    « version inconnue » si elle ne se lit pas.
      */
+    // Ctrl + molette appartient à la caméra, pas au zoom de la page. Garder la propagation
+    // vers Unity ; seule l'action native du navigateur est annulée sur la toile.
+    document.getElementById("toile").addEventListener("wheel", function (e) {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
     var chargement = document.getElementById("chargement");
     var barre = document.querySelector("#jauge > div");
     var etat = document.getElementById("etat");

@@ -65,6 +65,12 @@ namespace IdlePond.Jeu.Scene
             Camera.transform.position = new Vector3(Champ.Gauche + Champ.Largeur / 2f, Champ.Haut - Champ.Hauteur / 2f, -10f);
         }
 
+        public void Cadrer(ChampDeCamera champ)
+        {
+            Champ = champ;
+            Camera.transform.position = new Vector3(champ.Gauche + champ.Largeur / 2f, champ.Haut - champ.Hauteur / 2f, -10f);
+        }
+
         /// La caméra monte de `pixels` au-dessus du champ, le temps d'une plongée (ticket #22) :
         /// le champ, lui, reste celui d'arrivée.
         public void Decaler(int pixels)
