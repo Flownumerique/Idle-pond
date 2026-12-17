@@ -52,6 +52,9 @@ Explorer possède une coupe interactive des territoires ouverts et une liste acc
 [`docs/EXPLORER-COUPE-CONTINUE.md`](docs/EXPLORER-COUPE-CONTINUE.md). La carte distingue la caméra,
 le héros et le fond et se consulte sans réinitialiser le cadrage.
 
+Mare partage un [territoire géré et une mémoire de séance](docs/MARE-GESTION-TERRITOIRES.md)
+entre Tribus et Améliorations, indépendamment de la caméra.
+
 ## Commandes
 
 **Éditeur ouvert** — le projet embarque MCP for Unity (`com.coplaydev.unity-mcp`,

@@ -2,6 +2,10 @@
 
 **Arbitrage auteur :** choix C validé, gestion locale par défaut et accès aux autres territoires déjà ouverts depuis l'interface. L'auteur approuve la direction générale de Mare. Les maquettes sont des hypothèses d'ergonomie, non des valeurs ou contenus canoniques. Voir [monde continu](UI-UX-V2-MONDE-CONTINU.md), [Héros et adaptations](UI-UX-V2-CORPS-PHASE-B.md), [Espèces](UI-UX-V2-ESPECES.md), [navigation](UI-UX-V2-NAVIGATION.md), #32, #31, #55, #56, #162, #190. Le dernier arbitrage du #32 (Mare remplace Tribus, techniques globales dans Héros, Explorer pour destinations) prime sur les intitulés historiques des documents.
 
+**Développement du 17 décembre :** le choix géographique C est intégré pour les deux onglets
+existants, avec sélection commune et mémoire de séance. [Comportement et validation](MARE-GESTION-TERRITOIRES.md).
+Les aménagements nouveaux, expéditions simultanées et observatoire global restent hors de ce lot.
+
 ## 1. Gestion géographique — choix C
 
 Mare s'ouvre par défaut sur le territoire réellement observé (à défaut, lieu accessible pertinent). Un sélecteur explicite permet de gérer n'importe quel territoire déjà ouvert sans pan, zoom, déplacement du héros ni téléportation narrative. Distinguer identifiant du territoire géré, territoire observé, position du héros et fond maximal ; indiquer clairement le lieu géré et la portée de l'achat. Changer de sélection ne déplace pas la caméra. Une action volontaire Observer/Visiter peut la recadrer ; retour au contexte. Mémoriser onglet et position de liste par territoire pendant la séance, sans créer de donnée économique ou de sauvegarde nouvelle. Si la sélection devient inaccessible après renaissance, revenir à un lieu autorisé ; aucun accès ni achat à distance dans une cavité fermée. Les achats dont les règles exigent une présence ou un autre prérequis conservent leurs conditions réelles. Un seul territoire accessible : ne pas afficher de sélecteur inutile.

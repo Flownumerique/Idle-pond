@@ -65,5 +65,16 @@ namespace IdlePond.Tests
             Assert.That(memoire.Retrouver(Tiroir.Especes), Is.EqualTo(Vector2.zero), "et la position est oubliée");
             Assert.That(memoire.Retrouver(Tiroir.Oeuf), Is.EqualTo(new Vector2(0, 90)), "le lien ne vaut qu'une fois");
         }
+
+        [Test]
+        public void Les_filtres_restent_dans_le_territoire_gere()
+        {
+            var etat = Avec(1e20, 10);
+            foreach (var filtre in new[] { FiltreDEspeces.Toutes, FiltreDEspeces.LieuActuel, FiltreDEspeces.Disponibles })
+            {
+                Assert.That(Especes.Toutes.Where(e => Mare.Retenue(filtre, etat, e, "noue")).All(e => e.Assise == "noue"), Is.True);
+                Assert.That(Especes.Toutes.Any(e => Mare.Retenue(filtre, etat, e, "saumure")), Is.False);
+            }
+        }
     }
 }
