@@ -217,6 +217,8 @@ namespace IdlePond.Jeu.UI
         readonly Func<int?> observee;
         readonly List<Page> pages = new List<Page>();
         readonly Label maitrise;
+        readonly VisualElement choixDesLieux;
+        public Func<string> TerritoireGere { get; set; }
         /// Le lieu visé par une puce ou un lien ; null : le lieu actuel.
         string vise;
 
@@ -232,6 +234,7 @@ namespace IdlePond.Jeu.UI
             racine.AddToClassList("panneau");
 
             var puces = Elements.Conteneur("filtres filtres-mana", "ameliorations-lieux");
+            choixDesLieux = puces;
             racine.Add(puces);
             racine.Add(Elements.Texte("doux sm debloquer-explique", E.BONUS_DU_LIEU_EXPLIQUE));
             maitrise = Elements.Texte("chiffre doux sm ameliorations-maitrise", "", "ameliorations-maitrise");
@@ -267,8 +270,9 @@ namespace IdlePond.Jeu.UI
 
         string LieuAMontrer(EtatJeu etat)
         {
-            var page = vise != null ? pages.FirstOrDefault(p => p.Lieu.Id == vise) : null;
-            if (page != null && Atteint(etat, page.Lieu)) return vise;
+            var souhaite = TerritoireGere != null ? TerritoireGere() : vise;
+            var page = souhaite != null ? pages.FirstOrDefault(p => p.Lieu.Id == souhaite) : null;
+            if (page != null && Atteint(etat, page.Lieu)) return souhaite;
             return LieuActuel(etat, observee());
         }
 
@@ -285,6 +289,7 @@ namespace IdlePond.Jeu.UI
         {
             dernier = etat;
             LieuMontre = LieuAMontrer(etat);
+            Elements.Montrer(choixDesLieux, TerritoireGere == null && pages.Count(p => Atteint(etat, p.Lieu)) > 1);
             foreach (var page in pages)
             {
                 var montre = page.Lieu.Id == LieuMontre;
@@ -297,8 +302,6 @@ namespace IdlePond.Jeu.UI
             }
         }
     }
-
-    public enum PageDeLaMare { Tribus, Ameliorations }
 
     /// <summary>
     /// Le tiroir Mare en deux onglets (ticket #32, arbitrage du 2026-12-09) : les tribus, et les
@@ -314,6 +317,7 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement point;
 
         public PageDeLaMare Ouverte { get; private set; } = PageDeLaMare.Tribus;
+        public Action<PageDeLaMare> SurChoix { get; set; }
 
         public PagesDeLaMare(VisualElement tiroir, VisualElement tribus, VisualElement ameliorations, Func<EtatJeu, bool> achetable)
         {
@@ -335,7 +339,7 @@ namespace IdlePond.Jeu.UI
         {
             var puce = Elements.Conteneur("filtre", nom);
             puce.Add(Elements.Texte("sm", libelle));
-            puce.AddManipulator(new Clic(() => Ouvrir(page)));
+            puce.AddManipulator(new Clic(() => { if (SurChoix != null) SurChoix(page); else Ouvrir(page); }));
             barre.Add(puce);
             puces[page] = puce;
             return puce;

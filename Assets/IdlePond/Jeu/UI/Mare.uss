@@ -4602,3 +4602,10 @@
 .portrait .pause .accueil-paire > .bouton > .texte {
     font-size: var(--t-sm);
 }
+/* Mare : une cible territoriale commune aux onglets, indépendante de la caméra. */
+.mare-territoires { display: none; flex-shrink: 0; padding: 12px 24px 16px 24px; margin-bottom: 12px; border-bottom-width: 1px; border-bottom-color: var(--couleur-bord); }
+.mare-territoires .lien { align-self: flex-start; margin-top: 8px; }
+
+.mare-territoires.mare-territoires-active { display: flex; }
+.volet-compact .mare-territoires-controles { display: none; }
+.volet-replie .mare-territoires.mare-territoires-active { display: none; }

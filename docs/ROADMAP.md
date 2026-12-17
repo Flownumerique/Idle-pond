@@ -37,6 +37,9 @@ l'intégration de nouveaux systèmes attend.
 sont fusionnés dans `main` (PR #218). Le lot suivant poursuit les tickets UI déjà en développement
 #41/#55 : coupe interactive d'Explorer issue des miniatures réelles, liste accessible, repères
 caméra / héros / fond distincts et maintien du contexte. Voir [état du lot Explorer](EXPLORER-COUPE-CONTINUE.md).
+Le complément Mare partage maintenant le territoire géré entre Tribus et Améliorations,
+avec un sélecteur fixe, une mémoire d'onglet/liste et des gardes de cible. Voir
+[gestion territoriale de Mare](MARE-GESTION-TERRITOIRES.md).
 Ce travail ne clôt aucun ticket de recette et n'ajoute aucun système économique. Les conditions
 de passage J1 à J5 restent à vérifier, notamment compilation Unity et appareils réels.
 
