@@ -226,8 +226,7 @@ namespace IdlePond.Jeu.Scene
             EauVivante.Dessiner(v);
             var assiseDuBas = v.Paliers.Count > 0 ? v.Paliers[v.Paliers.Count - 1].Assise : RegistreDArt.ASSISES_DESSINEES[0];
             Voile.Viser(v.EauTroublee, RegistreDArt.DecorDe(assiseDuBas).Voile);
-            // L'ambiance est celle du lieu du bas : elle change à la percée et à la renaissance.
-
+            // Le son suit désormais le regard dans Cadrer, avec le fondu existant.
             // Le redessin remet les pièces au départ : on les replace avant que l'image soit rendue.
             Nageurs.Animer(Time.timeAsDouble, premiereVisible, derniereVisible, EtatDesTribus, Reactions);
             Heros.Animer(Time.timeAsDouble);
@@ -245,11 +244,10 @@ namespace IdlePond.Jeu.Scene
         public bool VueDEnsemble => Mode == ModeDeCadrage.Ensemble;
         /// Le cadrage d'avant la vue d'ensemble, rendu quand on la quitte.
         ModeDeCadrage avantLEnsemble = ModeDeCadrage.Lieu;
-        /// Les bandes ouvertes que la scène connaît : en descendre une ramène la caméra au fond.
+        /// Les bandes ouvertes que la scène connaît ; le regard peut rester ailleurs.
         public int BandesOuvertes => Vue != null ? Vue.Paliers.Count : 0;
 
-        /// Va voir la bande `bande` (null : revenir au fond). Bornée aux bandes ouvertes ; la
-        /// dernière, c'est le fond.
+        /// Va voir la bande `bande` (null : suivre le héros), bornée aux creux ouverts.
         public void Observer(int? bande)
         {
             if (BandesOuvertes == 0) return;
@@ -310,7 +308,8 @@ namespace IdlePond.Jeu.Scene
                 if (mode == ModeDeCadrage.Heros) RecentrerSurLeHeros();
                 return;
             }
-            Navigation.ReglerLeZoom(mode == ModeDeCadrage.Heros ? 2 : 1);
+            if (mode == ModeDeCadrage.Ensemble) zoomAvantEnsemble = Navigation.Zoom;
+            else Navigation.ReglerLeZoom(Mode == ModeDeCadrage.Ensemble ? zoomAvantEnsemble : mode == ModeDeCadrage.Heros ? 2 : 1);
             refaireLeCadre = true;
             if (mode == ModeDeCadrage.Ensemble) avantLEnsemble = Mode;
             Mode = mode;

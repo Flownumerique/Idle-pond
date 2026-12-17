@@ -72,6 +72,14 @@ namespace IdlePond.Jeu.Scene
 
         /// Son milieu, en pixels de la scène : d'où part l'onde d'un toucher (ticket #21).
         public PointDeNage? PositionLibre { get; set; }
+        public bool VersLaDroite { get; set; } = true;
+
+        public void EclairerLaBande(int bande)
+        {
+            if (sienne == null) return;
+            sienne.intensity = (float)RegistreDArt.IntensiteDuHeros(RegistreDArt.LumiereDuPalier(bande));
+            sienne.enabled = sienne.intensity > 0;
+        }
 
         public Pixel Centre
         {
@@ -534,10 +542,15 @@ namespace IdlePond.Jeu.Scene
             {
                 var libre = PositionLibre.Value;
                 var taille = Gabarits.CadreDuCorps(stade);
-                racine.localPosition = new Vector3(Mathf.RoundToInt((float)libre.X) - taille.Largeur / 2,
+                racine.localScale = new Vector3(VersLaDroite ? 1 : -1, 1, 1);
+                racine.localPosition = new Vector3(Mathf.RoundToInt((float)libre.X) + (VersLaDroite ? -taille.Largeur / 2 : taille.Largeur / 2),
                     Mathf.RoundToInt((float)libre.Y) - taille.Hauteur / 2 + ((MouvementReduit?.Invoke() ?? false) ? 0 : monte), 0f);
             }
-            else racine.localPosition = new Vector3(x + reveil.x, y + monte + sursaut + plongee + reveil.y, 0f);
+            else
+            {
+                racine.localScale = Vector3.one;
+                racine.localPosition = new Vector3(x + reveil.x, y + monte + sursaut + plongee + reveil.y, 0f);
+            }
             AnimerLEveil(secondes);
             AnimerLeRenouveau(horloge);
             AnimerLaMue(horloge);

@@ -13,10 +13,25 @@ namespace IdlePond.Jeu.Scene
         int vieDeLaPromenade = -1;
         int bandesDeLaPromenade;
         double prochainePromenade;
+        bool trajetDemande;
         int numeroDePromenade;
+        int sensPromenade = -1;
         string ambianceObservee;
         PointDeNage? avantEnsemble;
         bool suiviAvantEnsemble;
+        double zoomAvantEnsemble = 1;
+
+        void QuitterLEnsembleEnLibre()
+        {
+            if (!VueDEnsemble) return;
+            if (Rendu?.Dimensions != null && TailleDuCadre(out var largeur, out var hauteur))
+            {
+                var normal = Cadrage.Dimensions(largeur, hauteur);
+                Navigation.ReglerLeZoom(Rendu.Dimensions.Facteur / (double)normal.Facteur);
+            }
+            avantEnsemble = null;
+            Mode = ModeDeCadrage.Lieu;
+        }
 
         public int BandeDuHeros => Promenade.Initialisee ? Math.Min(Math.Max(0, BandesOuvertes - 1), Promenade.Bande) : Math.Max(0, BandesOuvertes - 1);
         public bool HerosHorsChamp
@@ -49,7 +64,7 @@ namespace IdlePond.Jeu.Scene
         {
             if (Rendu?.Champ == null) return;
             ArreterLeMouvementDeDecouverte();
-            if (VueDEnsemble) { avantEnsemble = null; Mode = ModeDeCadrage.Lieu; }
+            QuitterLEnsembleEnLibre();
             Navigation.Poser(Navigation.CibleX + dx, Navigation.CibleY + dy, false, immediat);
             LireLeRegard();
         }
@@ -63,7 +78,7 @@ namespace IdlePond.Jeu.Scene
 
         public void ZoomerLaCamera(double rapport)
         {
-            if (VueDEnsemble) { Mode = ModeDeCadrage.Lieu; avantEnsemble = null; }
+            QuitterLEnsembleEnLibre();
             Navigation.Zoomer(rapport);
         }
 
@@ -88,12 +103,13 @@ namespace IdlePond.Jeu.Scene
             {
                 var centre = PassageDesLoches.Centre;
                 x = centre.X;
-                y = centre.Y;
+                y = centre.Y - 2;
             }
             else if (bande < NoueElargie.Creux && ExtensionDeLaNoue > 0 && Navigation.CibleX < 0)
                 x = 30 - ExtensionDeLaNoue / 2;
             // Détacher même si le suivi était actif : l'appel ne tire jamais la caméra.
             Navigation.Poser(Navigation.CibleX, Navigation.CibleY);
+            trajetDemande = true;
             Promenade.Rejoindre(new PointDeNage(x, y), Gabarits.X_DU_HEROS);
             prochainePromenade = Time.timeAsDouble + 20;
             return true;
@@ -117,26 +133,39 @@ namespace IdlePond.Jeu.Scene
                 Navigation.Poser(fond.X, fond.Y, true, true);
                 prochainePromenade = horloge + 12;
             }
-            else if (bandes > bandesDeLaPromenade) Promenade.Rejoindre(fond, Gabarits.X_DU_HEROS);
+            else if (bandes > bandesDeLaPromenade)
+            {
+                trajetDemande = true;
+                Promenade.Rejoindre(fond, Gabarits.X_DU_HEROS);
+            }
             vieDeLaPromenade = vie;
             bandesDeLaPromenade = bandes;
             if (Heros.EnRenouveau) return;
+            if (MouvementReduitPermis() && !trajetDemande && Promenade.EnRoute) Promenade.Replacer(Promenade.Position);
             if (!Promenade.EnRoute && horloge >= prochainePromenade && !MouvementReduitPermis())
             {
                 // Visites lentes des creux ouverts et de leurs habitants, déterministes et locales.
+                trajetDemande = false;
                 numeroDePromenade++;
-                var bande = Math.Max(0, Math.Min(bandes - 1, Promenade.Bande + (numeroDePromenade % 2 == 0 ? 1 : -1)));
+                if (Promenade.Bande <= 0) sensPromenade = 1;
+                else if (Promenade.Bande >= bandes - 1) sensPromenade = -1;
+                var bande = Math.Max(0, Math.Min(bandes - 1, Promenade.Bande + sensPromenade));
                 var x = numeroDePromenade % 2 == 0 ? 160 : Gabarits.X_DU_HEROS;
                 var cible = new PointDeNage(x, -(bande + 0.5) * Gabarits.HAUTEUR_DE_BANDE);
                 if (numeroDePromenade % 4 == 0 && Vue.PassageDesLoches == EtatDeCavite.Ouverte && Vue.Heros.Stade == 0)
-                    cible = new PointDeNage(PassageDesLoches.Centre.X, PassageDesLoches.Centre.Y);
+                    cible = new PointDeNage(PassageDesLoches.Centre.X, PassageDesLoches.Centre.Y - 2);
                 else if (numeroDePromenade % 3 == 0 && ExtensionDeLaNoue > 0 && bande < NoueElargie.Creux)
                     cible = new PointDeNage(30 - ExtensionDeLaNoue / 2, cible.Y);
                 Promenade.Rejoindre(cible, Gabarits.X_DU_HEROS);
                 prochainePromenade = horloge + 18 + Vue.Heros.Stade * 3;
             }
+            var avant = Promenade.Position;
+            var enRoute = Promenade.EnRoute;
             Promenade.Avancer(Time.unscaledDeltaTime);
+            if (Promenade.Position.X != avant.X) Heros.VersLaDroite = Promenade.Position.X > avant.X;
+            if (enRoute && !Promenade.EnRoute) prochainePromenade = Math.Max(prochainePromenade, horloge + 8);
             Heros.PositionLibre = Promenade.Position;
+            Heros.EclairerLaBande(BandeDuHeros);
         }
 
         void Cadrer()
@@ -178,14 +207,22 @@ namespace IdlePond.Jeu.Scene
                 }
             }
             if (Navigation.SuitLeHeros && Heros != null)
-                Navigation.Poser(Heros.Centre.X, Heros.Centre.Y, true);
+                Navigation.Poser(Heros.XDeLaSortie ?? Heros.Centre.X, Heros.Centre.Y, true);
             // La largeur de la Noue est permise seulement dans ses creux ouverts.
             var regardee = Mathf.Clamp((int)(-Navigation.CibleY / Gabarits.HAUTEUR_DE_BANDE), 0, Math.Max(0, bandes - 1));
             var bords = regardee < NoueElargie.Creux || VueDEnsemble ? NoueElargie.Bords(extension) : BordsDuDecor.ORDINAIRES;
             var champ = Navigation.Avancer(Time.unscaledDeltaTime, dimensions.Largeur, dimensions.Hauteur, bandes, bords, MouvementReduitPermis());
+            if (decalageAuto != 0 && !MouvementReduitPermis())
+                champ = champ with { Gauche = Cadrage.GaucheBornee(champ.Gauche + decalageAuto, champ.Largeur, bords) };
             Rendu.Cadrer(champ);
             LireLeRegard();
-            (premiereVisible, derniereVisible) = Cadrage.BandesVisibles(champ, bandes);
+            var visibles = Cadrage.BandesVisibles(champ, bandes);
+            if (visibles.Premiere != premiereVisible || visibles.Derniere != derniereVisible)
+            {
+                Nageurs.Animer(Time.timeAsDouble, visibles.Premiere, visibles.Derniere, EtatDesTribus, Reactions);
+                FauneDAmbiance.Animer(Time.timeAsDouble, visibles.Premiere, visibles.Derniere, Reactions.EnCours);
+            }
+            (premiereVisible, derniereVisible) = visibles;
             Eclairage.Activer(premiereVisible, derniereVisible);
             Voile.Couvrir(champ);
             var observee = Mathf.Clamp((int)(-Navigation.Y / Gabarits.HAUTEUR_DE_BANDE), 0, Math.Max(0, bandes - 1));

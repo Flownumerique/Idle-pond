@@ -95,6 +95,18 @@ function verifier(nom, condition) { if (!condition) echecs.push(nom); console.lo
       if (cas === "ok") {
         verifier("chargement normal : l'écran de chargement s'efface", l.chargement === "none");
         verifier("chargement normal : ni erreur ni Réessayer", !l.erreurVisible && !l.reessayer);
+        const molette = await page.evaluate(() => {
+          const toile = document.getElementById("toile");
+          const normale = new WheelEvent("wheel", { deltaY: 10, bubbles: true, cancelable: true });
+          const zoom = new WheelEvent("wheel", { deltaY: 10, ctrlKey: true, bubbles: true, cancelable: true });
+          let propage = false;
+          document.addEventListener("wheel", () => { propage = true; }, { once: true });
+          toile.dispatchEvent(zoom);
+          toile.dispatchEvent(normale);
+          return { zoom: zoom.defaultPrevented, normale: normale.defaultPrevented, propage };
+        });
+        verifier("Ctrl + molette réserve le zoom à Unity et conserve la propagation", molette.zoom && molette.propage);
+        verifier("la molette simple conserve son événement normal", !molette.normale);
       } else if (cas === "absent") {
         verifier("loader introuvable : un message", l.erreurVisible && /télécharg/.test(l.erreur));
         verifier("loader introuvable : Réessayer", l.reessayer);

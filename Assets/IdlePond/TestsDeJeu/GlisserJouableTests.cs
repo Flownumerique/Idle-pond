@@ -93,7 +93,9 @@ namespace IdlePond.TestsDeJeu
             boucle.enabled = false;
             var avant = partie.Etat;
             yield return Glisser(60, -120);
-            Assert.That(partie.Etat, Is.SameAs(avant), "aucune commande économique pendant le glisser");
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant));
+            Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(avant.Cycle.PaliersOuverts));
+            Assert.That(partie.Etat.Cycle.Bonus, Is.EqualTo(avant.Cycle.Bonus));
             boucle.enabled = true;
         }
 

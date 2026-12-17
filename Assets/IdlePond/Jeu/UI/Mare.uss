@@ -3357,8 +3357,10 @@
 }
 .pc.paysage .dock-bouton { flex-grow: 1; margin: 0 6px; padding: 4px 8px; }
 .pc.paysage > .barre { margin-left: 0; }
-.vue-contemplation > .navigation-laterale, .vue-minimaliste > .navigation-laterale,
-.accueil-ouvert > .navigation-laterale, .pause-ouverte > .navigation-laterale { display: none; }
+.pc.paysage.vue-contemplation > .navigation-laterale, .pc.paysage.vue-minimaliste > .navigation-laterale,
+.pc.paysage.accueil-ouvert > .navigation-laterale, .pc.paysage.pause-ouverte > .navigation-laterale { display: none; }
+.pc.paysage.navigation-repliee.vue-contemplation > .centre,
+.pc.paysage.navigation-repliee.vue-minimaliste > .centre { margin-left: 0; }
 .navigation-replier { flex-direction: row; min-width: 44px; min-height: 44px; }
 .navigation-titre { margin-left: 12px; }
 .navigation-repliee .navigation-titre { display: none; }

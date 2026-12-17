@@ -70,5 +70,9 @@ Recette Unity/WebGL à exécuter sur PC, iPhone et iPad (portrait et paysage) : 
 pincement à deux doigts puis relâchement successif, annulation du geste, panneaux défilants,
 recentrage, appel dans un autre territoire et la cavité ouverte/fermée, renaissance en trajet,
 production pendant la visite, mode de mouvement réduit, lisibilité du HUD et profilage mémoire/GPU.
-L'environnement Cloud de développement ne contient pas l'éditeur Unity : aucune validation
+Résultats de cette livraison : **539 tests .NET réussis**, ainsi que les **26 vérifications du
+gabarit WebGL** sous Chromium headless, dont Ctrl + molette. Le workflow GitHub a également
+réussi ses suites .NET et gabarit sur la première révision. Son job Unity est **désactivé par
+la configuration du dépôt** (`RUNNER_UNITY`), donc ni compilation Unity ni PlayMode ne sont
+validés ici. L'environnement Cloud ne contient pas l'éditeur Unity : aucune validation
 visuelle ou matérielle n'est revendiquée par les tests purs.
