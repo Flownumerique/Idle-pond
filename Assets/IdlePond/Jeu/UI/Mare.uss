@@ -3951,3 +3951,145 @@
 .pc .tiroir-tete {
     padding: 28px var(--marge) 16px var(--marge);
 }
+
+/* ─── Refonte du 18 décembre, phase 4 : la ligne d'achat ───────────────────────────
+   Maquette « La ligne d'achat » : le portrait à gauche, le nom et le niveau, la production,
+   l'avancée vers le palier, et l'achat d'un niveau à droite. Les lots (jusqu'au palier,
+   ×10, Max) sont de petits boutons sous les infos ; les liens de la fiche, discrets. */
+.rangee-espece {
+    align-items: flex-start;
+    margin-bottom: 10px;
+    padding: 18px 20px;
+}
+
+.rangee-espece > .vignette {
+    width: 150px;
+    height: 104px;
+    margin-right: 22px;
+}
+
+.rangee-espece-infos > .titre {
+    font-size: var(--t-lg);
+}
+
+.rail-de-seuil {
+    height: 10px;
+    margin: 10px 0 6px 0;
+}
+
+.rail-de-seuil-remplissage {
+    background-color: var(--couleur-densite);
+}
+
+.rangee-espece > .bouton-compact {
+    min-width: 170px;
+    margin: 0 0 0 16px;
+    padding: 10px 18px;
+}
+
+.rangee-espece-lots {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.rangee-espece-lots > .bouton {
+    flex-direction: row;
+    min-height: 0;
+    min-width: 0;
+    margin: 0 10px 10px 0;
+    padding: 8px 16px;
+}
+
+.rangee-espece-lots > .bouton > .texte {
+    font-size: var(--t-xs);
+}
+
+.rangee-espece-lots > .bouton > .bouton-cout {
+    margin: 0 0 0 10px;
+    font-size: var(--t-sm);
+}
+
+.rangee-espece-liens {
+    margin-top: 4px;
+}
+
+.rangee-espece-liens > .lien > .texte {
+    font-size: var(--t-xs);
+    color: var(--couleur-jour-doux);
+}
+
+/* L'en-tête d'un lieu : un intertitre, pas une carte. */
+.entete-de-lieu {
+    margin: 18px 0 10px 0;
+    padding: 6px 4px 10px 4px;
+    border-width: 0;
+    border-bottom-width: 3px;
+    background-color: var(--transparent);
+}
+
+.entete-de-lieu > .icone {
+    width: 40px;
+    height: 40px;
+}
+
+.entete-de-lieu.verrouillee {
+    background-color: var(--transparent);
+}
+
+.expedition-de-tribu {
+    padding: 12px 20px 14px 20px;
+    margin-bottom: 10px;
+}
+
+/* L'achat d'un niveau, accroché en haut à droite : les lots et les liens prennent toute la
+   largeur sous les infos, au lieu de s'empiler dans une colonne étroite. */
+.rangee-espece > .bouton-compact {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    margin: 0;
+}
+
+.rangee-espece-infos > .titre,
+.rangee-espece-detail > .rangee-espece-ligne,
+.rangee-espece-detail > .rail-de-seuil,
+.rangee-espece-detail > .souffle-doux {
+    margin-right: 200px;
+}
+
+.rangee-espece-ligne > .lien {
+    margin-left: 8px;
+}
+
+.rangee-espece {
+    min-height: 150px;
+}
+
+/* ─── Refonte du 18 décembre, phase 3 : la scène rangée ───────────────────────────
+   En haut à droite, les cadrages puis de petits gestes ; plus d'étiquettes qui répètent
+   la carte du lieu (« On regarde à 7 brasses », « ↓ Héros · 19 brasses ») : elle dit déjà
+   la profondeur regardée et où est le héros. Retirées du flux, pas du code. */
+.visite-geste {
+    min-height: 56px;
+    margin-bottom: 6px;
+    padding: 0 18px;
+}
+
+.visite-geste > .texte {
+    font-size: var(--t-xs);
+}
+
+.visite-cadrage > .texte {
+    font-size: var(--t-sm);
+}
+
+.visite-ici,
+.visite-repere {
+    position: absolute;
+    visibility: hidden;
+}
+
+.lieu {
+    padding: 10px 22px 14px 22px;
+}

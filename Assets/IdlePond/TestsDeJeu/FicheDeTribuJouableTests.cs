@@ -65,15 +65,20 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             var lien = arbre.Q<VisualElement>(nom);
             Assert.That(Visible(lien), Is.True, nom + " : visible sur la fiche d'une tribu ralliée");
-            lien.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(lien);
-            yield return null;
-            yield return null;
-            // ScrollTo pose le lien au ras du bas de la vue ; le réancrage différé du volet
-            // (120 ms) peut encore la déplacer. On attend qu'il soit passé, puis on revise.
+            // ScrollTo pose le lien au ras du bas de la vue, où le moindre réancrage le sort du
+            // cadre : on attend le réancrage différé du volet (120 ms), puis on le centre.
             yield return new WaitForSecondsRealtime(0.2f);
-            lien.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(lien);
-            yield return null;
-            yield return null;
+            var vue = lien.GetFirstAncestorOfType<ScrollView>();
+            if (vue != null)
+            {
+                vue.ScrollTo(lien);
+                yield return null;
+                vue.scrollOffset += new Vector2(0, lien.worldBound.center.y - vue.contentViewport.worldBound.center.y);
+                yield return null;
+                yield return null;
+            }
+            Assert.That(lien.panel.Pick(lien.worldBound.center), Is.EqualTo(lien).Or.Matches<VisualElement>(e => e.FindCommonAncestor(lien) == lien),
+                nom + " : rien ne le couvre");
             yield return Doigt.Toucher(lien);
             yield return null;
         }
