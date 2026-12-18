@@ -28,7 +28,7 @@ namespace IdlePond.Tests
             var jalons = Constantes.SEUILS_DE_JALON.Select(j => j.Seuil).ToList();
             Assert.That(StadesDesTribus.SEUILS_DE_NIVEAU, Is.Ordered.Ascending);
             Assert.That(StadesDesTribus.SEUILS_DE_NIVEAU.All(jalons.Contains), Is.True);
-            Assert.That(StadesDesTribus.SEUILS_DE_NIVEAU, Has.Count.EqualTo(StadesDesTribus.NOMBRE_DE_STADES - 1));
+            Assert.That(StadesDesTribus.SEUILS_DE_NIVEAU.Count, Is.EqualTo(StadesDesTribus.NOMBRE_DE_STADES - 1));
         }
 
         [Test, Description("une tribu sans planche de stades retenue reste dessinée au stade I")]
