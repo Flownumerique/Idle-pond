@@ -76,3 +76,20 @@ réussi ses suites .NET et gabarit sur la première révision. Son job Unity est
 la configuration du dépôt** (`RUNNER_UNITY`), donc ni compilation Unity ni PlayMode ne sont
 validés ici. L'environnement Cloud ne contient pas l'éditeur Unity : aucune validation
 visuelle ou matérielle n'est revendiquée par les tests purs.
+
+## Correctifs après la première compilation Unity (18 décembre 2026)
+
+La PR #218 n'avait pas pu passer PlayMode ; six tests y échouaient. Trois règles en sortent :
+
+- **Le dernier creux, c'est le fond.** `BandeObservee` vaut `null` quand le regard est au
+  dernier creux ouvert, comme avant : le lieu actuel (Mare ▸ Améliorations), l'exploration
+  latérale et les mises en scène (cortège du refuge) lisent cette convention.
+- **Suivre n'est pas décaler.** Tant que la caméra suit le héros (ou l'œuf qui sort sous
+  l'arche), `DecalageDuLieu` vaut 0 : seul un regard détaché par le joueur porte un décalage.
+  Sinon, la sortie de l'œuf sous l'arche passait pour un « bord droit déjà atteint ».
+- **Un saut de plusieurs creux est une autre partie.** Une descente ouvre un creux à la fois ;
+  si le nombre de creux augmente de plus d'un (sauvegarde rechargée), le héros est replacé au
+  fond au lieu de nager depuis le haut.
+
+Le test de l'indice du refuge compare désormais l'axe latéral au pixel près : la caméra suit le
+héros qui rejoint sa place, le vertical est à lui.

@@ -161,7 +161,10 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.MouvementDeDecouverte, Is.False);
             Assert.That(scene.DecalageAutomatique, Is.EqualTo(0), "puis elle revient où le joueur l'avait laissée");
             Assert.That(scene.DecalageDuLieu, Is.EqualTo(decalageDuDepart), "sans toucher à son cadrage");
-            if (scene.Heros.XDeLaSortie == null) Assert.That(scene.Rendu.Champ, Is.EqualTo(depart), "au pixel près");
+            // Navigation libre (#218) : la caméra suit le héros qui finit de rejoindre sa place ; le
+            // vertical est à lui. Le mouvement de découverte, latéral, rend l'axe au pixel près.
+            Assert.That(scene.Navigation.SuitLeHeros, Is.True, "le suivi du héros reprend");
+            if (scene.Heros.XDeLaSortie == null) Assert.That(scene.Rendu.Champ.Gauche, Is.EqualTo(depart.Gauche), "au pixel près");
             Assert.That(partie.Etat.Permanent.ScenesJouees, Does.Not.Contain(MisesEnScene.PREMIERE_VISITE_DU_REFUGE));
 
             // L'indice : une lueur et de la Sève au bord droit.
