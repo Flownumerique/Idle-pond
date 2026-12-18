@@ -21,7 +21,7 @@ namespace IdlePond.Jeu.UI
             var panneau = racine.Q<VisualElement>("navigation-laterale");
             var replier = Elements.Conteneur("visite-geste navigation-replier", "navigation-replier");
             replier.tooltip = E.NAVIGATION_CATEGORIES;
-            replier.Add(Elements.Texte("sm", E.NAVIGATION_MENU));
+            replier.Add(new Icone(Icones.REPLIER)); // « ☰ » n'est pas dans la police du jeu
             replier.Add(Elements.Texte("sm navigation-titre", E.NAVIGATION_CATEGORIES));
             replier.AddManipulator(new Clic(() => racine.EnableInClassList("navigation-repliee", !racine.ClassListContains("navigation-repliee"))));
             panneau.Add(replier);

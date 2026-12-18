@@ -1970,6 +1970,7 @@
 .accueil-ouvert .barre,
 .accueil-ouvert .dock,
 .accueil-ouvert .lieu,
+.accueil-ouvert .visite,
 .accueil-ouvert .creuser,
 .accueil-ouvert .retour,
 .accueil-ouvert .annonces,
@@ -3345,7 +3346,8 @@
     padding: 12px; background-color: var(--abysse-75);
 }
 .navigation-groupe { margin-top: 8px; }
-.navigation-sous-menu { display: none; margin-left: 12px; }
+.navigation-sous-menu { display: none; margin-left: 4px; padding: 0 12px; }
+.navigation-sous-menu > Label { white-space: nowrap; }
 .navigation-groupe.actif > .navigation-sous-menu { display: flex; }
 .pc.paysage.navigation-repliee > .navigation-laterale { width: 64px; }
 .pc.paysage.navigation-repliee .navigation-laterale > ScrollView { display: none; }
@@ -3362,7 +3364,6 @@
 .navigation-replier { flex-direction: row; min-width: 44px; min-height: 44px; }
 .navigation-titre { margin-left: 12px; }
 .navigation-repliee .navigation-titre { display: none; }
-.pc.paysage .lieu { left: 25%; right: 25%; align-items: center; }
 
 /* Explorer : la coupe et la liste partagent les mêmes accès, sans recadrage à l'ouverture. */
 .carte-resume { margin-top: 8px; }

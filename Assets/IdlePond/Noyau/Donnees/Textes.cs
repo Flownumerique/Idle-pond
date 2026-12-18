@@ -1527,7 +1527,6 @@ namespace IdlePond.Noyau.Donnees
             /* — Revisiter ce qu’on a creusé (tickets #28, #29) ———————————————————— */
             public const string VISITE_PLUS_HAUT = "Remonter voir";
             public const string VISITE_PLUS_BAS = "Redescendre";
-            public const string NAVIGATION_MENU = "☰";
             public const string NAVIGATION_CATEGORIES = "Catégories";
             public const string RECENTRER_HEROS = "Recentrer";
             public const string FAIRE_VENIR_HEROS = "Faire venir le héros";
