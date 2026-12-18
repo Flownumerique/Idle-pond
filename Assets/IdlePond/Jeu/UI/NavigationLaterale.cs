@@ -1,52 +1,66 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using IdlePond.Noyau;
 using UnityEngine.UIElements;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
 {
-    /// Raccourcis PC vers les contrôleurs existants ; le dock demeure la navigation commune.
+    /// <summary>
+    /// La navigation du PC en paysage (option D, recette du 18 décembre) : la colonne de gauche
+    /// tient lieu de dock. Même langage que lui — icône pixel, libellé, tuile allumée au mana,
+    /// L'œuf en or — et la maquette « PC large » (`docs/da/inspirations/ui-ux-v2/navigation.svg`) :
+    /// des tuiles empilées. Sous la tuile ouverte, ses pages, en liens discrets. Repliée, la
+    /// colonne garde ses icônes. Tout passe par les contrôleurs existants ; la révélation est
+    /// celle du dock.
+    /// </summary>
     public sealed class NavigationLaterale
     {
         readonly Dock dock;
         readonly List<(Tiroir Tiroir, VisualElement Groupe)> groupes = new List<(Tiroir, VisualElement)>();
-        /// Au PC, la colonne remplace le dock (recette du 18 décembre) : elle porte sa pastille.
+        readonly List<(VisualElement Lien, Func<bool> Ouvert)> liens = new List<(VisualElement, Func<bool>)>();
         readonly Label pastille;
 
-        public NavigationLaterale(VisualElement racine, Dock dock, Action<PageDeLaMare> mare,
-            Action carte, Action<PageDeLOeuf> oeuf)
+        public NavigationLaterale(VisualElement racine, Dock dock, Action<PageDeLaMare> mare, Func<PageDeLaMare> pageDeLaMare,
+            Action carte, Action<PageDeLOeuf> oeuf, Func<PageDeLOeuf> pageDeLOeuf)
         {
             this.dock = dock;
             var panneau = racine.Q<VisualElement>("navigation-laterale");
-            var replier = Elements.Conteneur("visite-geste navigation-replier", "navigation-replier");
-            replier.tooltip = E.NAVIGATION_CATEGORIES;
-            replier.Add(new Icone(Icones.REPLIER)); // « ☰ » n'est pas dans la police du jeu
-            replier.Add(Elements.Texte("sm navigation-titre", E.NAVIGATION_CATEGORIES));
-            replier.AddManipulator(new Clic(() => racine.EnableInClassList("navigation-repliee", !racine.ClassListContains("navigation-repliee"))));
-            panneau.Add(replier);
-            var liste = new ScrollView();
+            var liste = new ScrollView { name = "navigation-liste" };
+            liste.AddToClassList("navigation-liste");
             panneau.Add(liste);
-            Groupe(liste, Tiroir.Toi, E.DOCK_TOI);
-            var gestion = Groupe(liste, Tiroir.Especes, E.DOCK_MARE);
-            Lien(gestion, E.PAGE_DE_LA_MARE_TRIBUS, () => mare(PageDeLaMare.Tribus));
-            Lien(gestion, E.PAGE_DE_LA_MARE_AMELIORATIONS, () => mare(PageDeLaMare.Ameliorations));
-            var explorer = Groupe(liste, Tiroir.Debloquer, E.DOCK_EXPLORER);
-            Lien(explorer, E.EXPLORER_LA_CARTE, carte);
-            var journal = Groupe(liste, Tiroir.Journal, E.DOCK_JOURNAL);
-            pastille = Elements.Texte("chiffre xs dock-pastille navigation-pastille", "", "navigation-pastille");
+
+            Groupe(liste, Tiroir.Toi, Icones.TOI, E.DOCK_TOI);
+            var gestion = Groupe(liste, Tiroir.Especes, Icones.ESPECES, E.DOCK_MARE);
+            Lien(gestion, E.PAGE_DE_LA_MARE_TRIBUS, () => mare(PageDeLaMare.Tribus), () => pageDeLaMare() == PageDeLaMare.Tribus);
+            Lien(gestion, E.PAGE_DE_LA_MARE_AMELIORATIONS, () => mare(PageDeLaMare.Ameliorations), () => pageDeLaMare() == PageDeLaMare.Ameliorations);
+            var explorer = Groupe(liste, Tiroir.Debloquer, Icones.BOUSSOLE, E.DOCK_EXPLORER);
+            Lien(explorer, E.EXPLORER_LA_CARTE, carte, () => false);
+            var journal = Groupe(liste, Tiroir.Journal, Icones.JOURNAL, E.DOCK_JOURNAL);
+            pastille = Elements.Texte("chiffre xs navigation-pastille", "", "navigation-pastille");
             journal[0].Add(pastille);
             Elements.Montrer(pastille, false);
-            var naissance = Groupe(liste, Tiroir.Oeuf, E.DOCK_OEUF);
-            Lien(naissance, E.PAGE_DE_L_OEUF_RENTRER, () => oeuf(PageDeLOeuf.Rentrer));
-            Lien(naissance, E.PAGE_DE_L_OEUF_SOUFFLE, () => oeuf(PageDeLOeuf.Souffle));
+            var naissance = Groupe(liste, Tiroir.Oeuf, Icones.OEUF, E.DOCK_OEUF);
+            naissance.AddToClassList("navigation-doree");
+            Lien(naissance, E.PAGE_DE_L_OEUF_RENTRER, () => oeuf(PageDeLOeuf.Rentrer), () => pageDeLOeuf() == PageDeLOeuf.Rentrer);
+            Lien(naissance, E.PAGE_DE_L_OEUF_SOUFFLE, () => oeuf(PageDeLOeuf.Souffle), () => pageDeLOeuf() == PageDeLOeuf.Souffle);
+
+            // Replier : un chevron au pied de la colonne ; repliée, il ne reste que les icônes.
+            var replier = Elements.Conteneur("navigation-replier", "navigation-replier");
+            replier.tooltip = E.NAVIGATION_CATEGORIES;
+            replier.Add(new Icone(Icones.REPLIER));
+            replier.AddManipulator(new Clic(() => racine.EnableInClassList("navigation-repliee", !racine.ClassListContains("navigation-repliee"))));
+            panneau.Add(replier);
         }
 
-        VisualElement Groupe(VisualElement parent, Tiroir tiroir, string texte)
+        VisualElement Groupe(VisualElement parent, Tiroir tiroir, string[] icone, string texte)
         {
             var groupe = Elements.Conteneur("navigation-groupe", "navigation-" + tiroir.ToString().ToLowerInvariant());
-            var bouton = Elements.Conteneur("visite-geste navigation-categorie");
-            bouton.Add(Elements.Texte("base titre", texte));
+            var bouton = Elements.Conteneur("navigation-categorie");
+            bouton.tooltip = texte;
+            bouton.Add(new Icone(icone));
+            bouton.Add(Elements.Texte("base navigation-libelle", texte));
             bouton.AddManipulator(new Clic(() => dock.Choisir(dock.Actif == tiroir ? Tiroir.Aucun : tiroir)));
             groupe.Add(bouton);
             parent.Add(groupe);
@@ -54,12 +68,18 @@ namespace IdlePond.Jeu.UI
             return groupe;
         }
 
-        static void Lien(VisualElement groupe, string texte, Action action)
+        void Lien(VisualElement groupe, string texte, Action action, Func<bool> ouvert)
         {
-            var lien = Elements.Conteneur("visite-geste navigation-sous-menu");
-            lien.Add(Elements.Texte("sm", texte));
-            lien.AddManipulator(new Clic(action));
+            var lien = Elements.Conteneur("navigation-sous-menu");
+            lien.Add(Elements.Texte("sm navigation-lien", texte));
+            lien.AddManipulator(new Clic(() => { action(); MarquerLesLiens(); }));
             groupe.Add(lien);
+            liens.Add((lien, ouvert));
+        }
+
+        void MarquerLesLiens()
+        {
+            foreach (var (lien, ouvert) in liens) Elements.Marquer(lien, "actif", ouvert());
         }
 
         public void Rafraichir(EtatJeu etat)
@@ -69,9 +89,10 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(groupe.Groupe, dock.EstMontre(groupe.Tiroir));
                 Elements.Marquer(groupe.Groupe, "actif", dock.Actif == groupe.Tiroir);
             }
+            MarquerLesLiens();
             var nouveaux = dock.SuccesNouveaux;
             Elements.Montrer(pastille, nouveaux > 0);
-            if (nouveaux > 0) Elements.Poser(pastille, nouveaux.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            if (nouveaux > 0) Elements.Poser(pastille, nouveaux.ToString(CultureInfo.InvariantCulture));
         }
     }
 }

@@ -3204,7 +3204,7 @@
 
 .pc.paysage > .barre,
 .pc.paysage > .centre {
-    margin-left: 220px;
+    margin-left: 240px;
 }
 
 .pc.paysage.vue-contemplation > .barre,
@@ -3339,27 +3339,122 @@
 .visite-repere { margin-top: 6px; padding: 6px 12px; background-color: var(--abysse-75); border-radius: 12px; }
 #visite-zoomer, #visite-dezoomer { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 
-/* Option D : catégories rétractables à gauche sur PC, à la place du dock. */
+/* ─── PC en paysage : la colonne de navigation (option D, recette du 18 décembre) ───
+   Elle tient lieu de dock et parle sa langue : icône pixel, libellé gras, tuile allumée au
+   mana, L'œuf en or. Maquette « PC large » : des tuiles empilées, sur toute la hauteur. */
 .navigation-laterale { display: none; }
-.pc.paysage > .navigation-laterale {
-    display: flex; position: absolute; left: 0; top: 170px; bottom: 12px; width: 220px;
-    padding: 12px; background-color: var(--abysse-75);
-}
-.navigation-groupe { margin-top: 8px; }
-.navigation-sous-menu { display: none; margin-left: 4px; padding: 0 12px; }
-.navigation-sous-menu > Label { white-space: nowrap; }
-.navigation-groupe.actif > .navigation-sous-menu { display: flex; }
-.pc.paysage.navigation-repliee > .navigation-laterale { width: 64px; }
-.pc.paysage.navigation-repliee .navigation-laterale > ScrollView { display: none; }
-.pc.paysage.navigation-repliee > .centre { margin-left: 64px; }
-/* Recette du 18 décembre : au PC, la colonne de gauche seule ; le dock du bas s'efface. */
 .pc.paysage > .dock { display: none; }
-.navigation-categorie { flex-direction: row; align-items: center; }
-.navigation-pastille { position: relative; top: 0; left: auto; margin-left: 8px; }
-.pc.paysage > .barre { margin-left: 0; }
-.pc.paysage.vue-contemplation > .navigation-laterale, .pc.paysage.vue-minimaliste > .navigation-laterale,
-.pc.paysage.accueil-ouvert > .navigation-laterale, .pc.paysage.pause-ouverte > .navigation-laterale { display: none; }
+.pc.paysage > .navigation-laterale {
+    display: flex;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 240px;
+    padding: 28px 16px 16px 16px;
+    background-color: var(--couleur-abysse);
+    border-right-width: 2px;
+    border-right-color: var(--couleur-bord);
+}
+.navigation-liste { flex-grow: 1; }
+
+.navigation-groupe { margin-bottom: 8px; }
+.navigation-categorie {
+    flex-direction: row;
+    align-items: center;
+    min-height: 80px;
+    padding: 0 18px;
+    border-radius: 24px;
+    color: var(--couleur-jour-doux);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s;
+}
+.navigation-categorie:hover { background-color: var(--couleur-fond); }
+.navigation-categorie:active { scale: 0.96 0.96; }
+.navigation-categorie > .icone { width: var(--icone); height: var(--icone); flex-shrink: 0; }
+.navigation-libelle {
+    flex-grow: 1;
+    margin-left: 16px;
+    color: var(--couleur-jour-doux);
+    -unity-font: url("../Polices/Nunito-Bold.ttf");
+    white-space: nowrap;
+}
+.navigation-groupe.actif > .navigation-categorie { background-color: var(--couleur-surface); color: var(--couleur-mana); }
+.navigation-groupe.actif > .navigation-categorie > .navigation-libelle { color: var(--couleur-mana); }
+.navigation-doree > .navigation-categorie,
+.navigation-doree > .navigation-categorie > .navigation-libelle,
+.navigation-groupe.navigation-doree.actif > .navigation-categorie,
+.navigation-groupe.navigation-doree.actif > .navigation-categorie > .navigation-libelle { color: var(--couleur-souffle); }
+
+/* Les pages de la tuile ouverte : un filet les rattache à elle, la page lue s'allume. */
+.navigation-sous-menu {
+    display: none;
+    min-height: 52px;
+    justify-content: center;
+    margin-left: 42px;
+    padding-left: 22px;
+    border-left-width: 2px;
+    border-left-color: var(--couleur-bord);
+}
+.navigation-groupe.actif > .navigation-sous-menu { display: flex; }
+.navigation-lien { color: var(--couleur-jour-doux); white-space: nowrap; }
+.navigation-sous-menu:hover > .navigation-lien { color: var(--couleur-jour); }
+.navigation-sous-menu.actif { border-left-color: var(--couleur-mana); }
+.navigation-sous-menu.actif > .navigation-lien { color: var(--couleur-mana); }
+
+/* La pastille du Carnet, comme celle du dock : les succès arrivés depuis la dernière lecture. */
+.navigation-pastille {
+    min-width: 40px;
+    height: 40px;
+    margin-left: 8px;
+    padding: 0 10px;
+    border-radius: 20px;
+    background-color: var(--couleur-souffle);
+    color: var(--couleur-souffle-fond);
+    -unity-text-align: middle-center;
+}
+
+.navigation-replier {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    min-height: 56px;
+    border-radius: 20px;
+    color: var(--couleur-jour-tu);
+}
+.navigation-replier:hover { background-color: var(--couleur-fond); color: var(--couleur-jour); }
+/* La flèche montre où va la colonne : vers la gauche ouverte, vers la droite repliée. */
+.navigation-replier > .icone { width: 40px; height: 40px; rotate: 180deg; }
+.navigation-repliee .navigation-replier > .icone { rotate: 0deg; }
+
+.navigation-categorie:focus,
+.navigation-sous-menu:focus,
+.navigation-replier:focus {
+    border-width: 3px;
+    border-color: var(--couleur-mana);
+}
+
+/* Repliée : les icônes seules, la pastille à leur coin. */
+.pc.paysage.navigation-repliee > .navigation-laterale { width: 104px; padding-left: 12px; padding-right: 12px; }
+.navigation-repliee .navigation-libelle,
+.navigation-repliee .navigation-groupe.actif > .navigation-sous-menu { display: none; }
+.navigation-repliee .navigation-categorie { justify-content: center; padding: 0; }
+.navigation-repliee .navigation-pastille { position: absolute; top: 2px; right: 2px; margin-left: 0; }
+.pc.paysage.navigation-repliee > .barre,
+.pc.paysage.navigation-repliee > .centre { margin-left: 104px; }
+
+/* Sans colonne (contemplation, affichage minimal, accueil, pause) : la mare reprend la place. */
+.pc.paysage.vue-contemplation > .navigation-laterale,
+.pc.paysage.vue-minimaliste > .navigation-laterale,
+.pc.paysage.accueil-ouvert > .navigation-laterale,
+.pc.paysage.pause-ouverte > .navigation-laterale { display: none; }
+.pc.paysage.vue-contemplation > .barre,
+.pc.paysage.vue-contemplation > .centre,
+.pc.paysage.vue-minimaliste > .barre,
+.pc.paysage.vue-minimaliste > .centre,
+.pc.paysage.navigation-repliee.vue-contemplation > .barre,
 .pc.paysage.navigation-repliee.vue-contemplation > .centre,
+.pc.paysage.navigation-repliee.vue-minimaliste > .barre,
 .pc.paysage.navigation-repliee.vue-minimaliste > .centre { margin-left: 0; }
 .navigation-replier { flex-direction: row; min-width: 44px; min-height: 44px; }
 .navigation-titre { margin-left: 12px; }
