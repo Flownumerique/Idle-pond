@@ -245,9 +245,6 @@ Une hypothèse : ce qui compte est l'ordre et les conditions de passage.
   non bloquants.
 - **`plancher-de-cadence.test.ts`, le test `PARQUÉ`** : il échoue, c'est voulu ; ne pas le « réparer ».
 
-**Dette courante** : `ECHELLE_DE_PRODUCTION` n'a pas de ligne dans les détails de captation et du
-toucher ; `CaptationTests` tombe dès qu'elle quitte 1.
-
 ---
 
 ## 8. La méthode (inchangée)

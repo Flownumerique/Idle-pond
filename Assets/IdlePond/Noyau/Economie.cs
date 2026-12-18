@@ -128,7 +128,8 @@ namespace IdlePond.Noyau
         /// `ECHELLE_DE_PRODUCTION` y entre aussi, malgré son statut de simple cadran :
         /// elle doit multiplier TOUT ce qui produit, pas seulement le total, sous
         /// peine de refaire diverger la somme par espèce du total dès qu'elle
-        /// bougera (revue de qualité de la tâche 9, minor A).
+        /// bougera (revue de qualité de la tâche 9, minor A). Les deux détails la
+        /// montrent dès qu'elle n'est plus neutre (`LigneDeLEchelle`).
         /// </summary>
         public static Decimal MultiplicateursGlobaux(EtatJeu etat) =>
             MultiplicateurDeProfondeur(etat)
@@ -255,6 +256,7 @@ namespace IdlePond.Noyau
             switch (ligne.Source.Quoi)
             {
                 case QuoiSource.DrapeauxPermanents:
+                case QuoiSource.Echelle:
                     return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
                 case QuoiSource.Profondeur:
                 case QuoiSource.Densite:
@@ -312,7 +314,7 @@ namespace IdlePond.Noyau
             var niveau = etat.Cycle.NiveauDuHeros;
             var heros = new SourceDeTerme(QuoiSource.Heros, niveau);
             var densite = Densite.DuSejour(etat);
-            return new[]
+            var lignes = new List<LigneDeCaptation>
             {
                 new LigneDeCaptation(TermeDeFormule.BaseDuToucher, Constantes.BASE_DU_TOUCHER, heros),
                 new LigneDeCaptation(TermeDeFormule.Niveau, niveau, heros),
@@ -327,7 +329,18 @@ namespace IdlePond.Noyau
                     TermeDeFormule.MultiplicateurDuToucher, MultiplicateurDuToucher(etat),
                     new SourceDeTerme(QuoiSource.AmeliorationDeRenaissance, RangDuToucher(etat))),
             };
+            var echelle = LigneDeLEchelle(Constantes.ECHELLE_DE_PRODUCTION);
+            if (echelle != null) lignes.Add(echelle);
+            return lignes;
         }
+
+        /// <summary>
+        /// La ligne de l'échelle de production (`MultiplicateursGlobaux`), dans les deux détails :
+        /// null tant qu'elle est neutre, comme le voyage n'a de ligne que pendant le voyage. Sans
+        /// elle, le produit des lignes cesserait de dire vrai dès que l'échelle quitterait 1.
+        /// </summary>
+        public static LigneDeCaptation LigneDeLEchelle(double echelle) =>
+            echelle == 1 ? null : new LigneDeCaptation(TermeDeFormule.EchelleDeProduction, echelle, new SourceDeTerme(QuoiSource.Echelle, echelle));
 
         /// <summary>
         /// Détail de la captation (§8.2) : chaque terme actif attribuable à sa source.
@@ -369,6 +382,8 @@ namespace IdlePond.Noyau
             // produit des lignes dirait ce qu'elle capterait si elle était là.
             if (Expeditions.EnVoyage(etat, espece.Id))
                 lignes.Add(new LigneDeCaptation(TermeDeFormule.EnExpedition, 0, new SourceDeTerme(QuoiSource.Expedition, 1)));
+            var echelle = LigneDeLEchelle(Constantes.ECHELLE_DE_PRODUCTION);
+            if (echelle != null) lignes.Add(echelle);
             return lignes;
         }
 

@@ -355,6 +355,8 @@ namespace IdlePond.Jeu.UI
                     return valeur == 0 ? E.AUCUNE_RELIQUE_VISEE : valeur == 1 ? E.UNE_RELIQUE_VISEE : Remplir(E.RELIQUES_VISEES, valeur);
                 case QuoiSource.Expedition:
                     return E.EN_VOYAGE_NE_CAPTE_RIEN;
+                case QuoiSource.Echelle:
+                    return E.RYTHME_DE_TOUTE_LA_MARE;
                 default:
                     return E.PLUS_BAS;
             }

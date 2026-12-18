@@ -199,7 +199,7 @@ indiquée est un code de `Logs/recette/`.
 | 78 | #140 | sortie de l'œuf | 4,4 s : tremblement, fêlure en trois temps, calotte, larve, silhouette de lumière brève, alevin ; un toucher la passe ; mouvement réduit : quatre images | vie1-prete-a-renaitre | R |
 | 79 | #140 | au refuge | l'œuf sous l'arche, la caméra l'y suit, puis l'alevin nage à sa place (automatismes en pause, sinon les galeries l'emmènent plus bas) | refuge-realise | R |
 | 80 | — | flèche « → » | les aperçus « avant → après » (Grandir, L'œuf, Monter ×10) sans carré | vie1-gour | E |
-| 81 | #88 | observer les gerris-scribes | toucher un gerris à la surface : anneau de regard, aucune récolte, « Au Carnet : les gerris-scribes, observés de près. » une fois ; fiche complétée au Carnet ; gardé après renaissance et rechargement ; ensuite le toucher récolte normalement | partie neuve | R |
+| 81 | #88 | observer les gerris-scribes | toucher un gerris à la surface : anneau de regard, aucune récolte, « Au Carnet : les gerris-scribes, observés de près. » une fois ; fiche complétée au Carnet ; gardé après renaissance et rechargement ; ensuite le toucher récolte normalement | neuve | R |
 
 ### 3.11 Refuge J3, ajustements du 16 décembre (arbitrage DA, PR #208 à #213)
 
@@ -219,10 +219,10 @@ Provisoire : le stade suit le niveau de la tribu (II au niveau 10, III au 25, IV
 
 | # | Ticket | Scénario | Résultat attendu | Partie | App. |
 |---|---|---|---|---|---|
-| 89 | #131 | passer au stade II | avant le niveau 10, la carte du vairon dit « Production ×2 au niveau 10, et la tribu s’éveille » ; monter au 10 : la troupe change de dessin (nageoires claires, points de magie dans l'eau), sans saut de position ni d'effectif ; la carte annonce ensuite « … et la tribu s’organise » | neuve | R |
+| 89 | #131 | passer au stade II | la carte du vairon (niveau 5) dit « Production ×2 au niveau 10, et la tribu s’éveille » ; monter au 10 : la troupe mue et change de dessin (nageoires claires, points de magie dans l'eau), sans saut de position ni d'effectif ; la carte annonce ensuite « … et la tribu s’organise » | vie1-deux-tribus | R |
 | 90 | #131 | stades III et IV côte à côte | vairon et loche au IV (queue-feuille, tresse dorée, rune), épinoche et chabot au III (treillis doré, lichen) ; lisibles sur le fond de la Noue, seuls puis en banc | vie1-prete-a-renaitre | R |
 | 91 | #131 | tribus sans stades | Faille, Saumure, Archers et Hachettes gardent leur dessin du stade I au-delà du niveau 50, et leur carte ne promet aucun changement de dessin ; aucune image manquante | fond | E |
-| 92 | #131 | la mue | monter la loche de 8 à 28 d'un achat groupé : une seule mue (~1,4 s), une lueur d'or pâle du représentant au dernier poisson, une gerbe dorée au premier, puis le dessin du stade III ; mouvement réduit : le dessin change sans lueur | neuve | R |
+| 92 | #131 | la mue | monter la loche du niveau 9 au 10 : une seule mue (~1,4 s), une lueur d'or pâle du représentant au dernier poisson, une gerbe dorée au premier, puis le dessin du stade II ; un achat groupé qui franchit deux stades n'en fait qu'une ; mouvement réduit : le dessin change sans lueur | vie1-gour | R |
 
 Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.

@@ -1,6 +1,6 @@
 # Recette J1 sur iPhone : mode d'emploi
 
-Une page. But : dérouler la grille ([RECETTE-WEBGL](../RECETTE-WEBGL.md), lignes 1 à 81), iPhone Safari d'abord, et finir avec un rapport qui dit quels tickets fermer.
+Une page. But : dérouler la grille ([RECETTE-WEBGL](../RECETTE-WEBGL.md), lignes 1 à 92), iPhone Safari d'abord, et finir avec un rapport qui dit quels tickets fermer.
 
 ## 1. Servir le build (sur le PC)
 

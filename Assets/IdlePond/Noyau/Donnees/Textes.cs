@@ -1200,6 +1200,8 @@ namespace IdlePond.Noyau.Donnees
             public const string UNE_RELIQUE_VISEE = "1 relique la vise";
             public const string RELIQUES_VISEES = "{0} reliques la visent";
             public const string EN_VOYAGE_NE_CAPTE_RIEN = "en voyage, elle ne capte rien";
+            /// L'échelle de production, quand elle n'est plus neutre : le rythme de toute la partie.
+            public const string RYTHME_DE_TOUTE_LA_MARE = "le rythme de toute la mare";
 
             /* — Le dock : un mot sous chaque icône, qui tient sous le pouce ————————— */
             /* Codex v1.6 (2026-12-08) : les libellés de navigation validés. Les identifiants

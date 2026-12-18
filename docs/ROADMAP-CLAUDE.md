@@ -64,8 +64,6 @@ en planches de contrôle (`especes.py --voir`, captures), jamais présentées co
 
 - Tenir les tests purs verts sur `main` ; y ajouter chaque nouveau fichier pur
   (`outils/dotnet/IdlePond.Pur.csproj`).
-- Dette : `ECHELLE_DE_PRODUCTION` sans ligne dans les détails de captation et du toucher ;
-  `CaptationTests` tombe dès qu'elle quitte 1.
 - Ne pas « réparer » le test `PARQUÉ` de `plancher-de-cadence.test.ts` (`ROADMAP.md` §7).
 
 ## 6. Après J2

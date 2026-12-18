@@ -111,16 +111,25 @@ namespace IdlePond.Tests
                 Assert.That(Economie.DetailDeCaptation(etat, espece).Any(l => l.Terme == TermeDeFormule.EnExpedition), Is.False, espece.Id);
         }
 
-        [Test, Description("l'échelle de production est neutre : le détail de captation n'a pas de ligne pour elle")]
-        public void L_echelle_de_production_est_neutre_tant_que_le_detail_ne_la_montre_pas()
+        [Test, Description("l'échelle de production a sa ligne aux deux détails dès qu'elle n'est plus neutre")]
+        public void L_echelle_de_production_a_sa_ligne_des_qu_elle_n_est_plus_neutre()
         {
-            // `ECHELLE_DE_PRODUCTION` multiplie toute la production (`MultiplicateursGlobaux`)
-            // mais n'a pas de ligne dans `DetailDeCaptation` ni dans `DetailDuToucher` : le test
-            // du produit, plus haut, ne passe que parce qu'elle vaut 1. Le jour où elle bouge,
-            // ce test tombe d'abord : ajouter alors un terme, sa ligne dans les deux détails et
-            // son texte, puis seulement changer la valeur.
-            Assert.That(Constantes.ECHELLE_DE_PRODUCTION, Is.EqualTo(1),
-                "ajouter la ligne de l'échelle aux détails de captation et du toucher avant de la changer");
+            // Neutre, pas de ligne : les détails restent ceux qu'on connaît.
+            Assert.That(Economie.LigneDeLEchelle(1), Is.Null);
+            // Hors de 1, une ligne de production, dite par sa source, qui vaut pour toute la mare.
+            var ligne = Economie.LigneDeLEchelle(1.5);
+            Assert.That(ligne.Terme, Is.EqualTo(TermeDeFormule.EchelleDeProduction));
+            Assert.That(ligne.Valeur, Is.EqualTo(1.5));
+            Assert.That(Termes.EstDeProduction(ligne.Terme), Is.True);
+            Assert.That(Termes.Identifiant(ligne.Terme), Is.EqualTo("echelle_de_production"));
+            Assert.That(IdlePond.Jeu.UI.Format.SourceDuTerme(ligne.Source), Is.EqualTo(Textes.Ecran.RYTHME_DE_TOUTE_LA_MARE));
+            Assert.That(Economie.NatureDeLaLigne(ligne), Is.EqualTo(new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent)));
+            // Et les deux détails la portent exactement quand elle n'est pas neutre.
+            var etat = Reducteur.EtatInitial(7, Assises.PALIERS_LIVRES);
+            var neutre = Constantes.ECHELLE_DE_PRODUCTION == 1;
+            Assert.That(Economie.DetailDuToucher(etat).Any(l => l.Terme == TermeDeFormule.EchelleDeProduction), Is.EqualTo(!neutre));
+            foreach (var espece in Especes.Toutes)
+                Assert.That(Economie.DetailDeCaptation(etat, espece).Any(l => l.Terme == TermeDeFormule.EchelleDeProduction), Is.EqualTo(!neutre), espece.Id);
         }
     }
 }

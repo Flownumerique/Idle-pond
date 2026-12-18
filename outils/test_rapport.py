@@ -1,5 +1,6 @@
 """Tests du rapport de recette. Lancer : python -m unittest outils/test_rapport.py"""
 import os
+import re
 import sys
 import unittest
 
@@ -24,10 +25,17 @@ def remplir(texte, appareil, resultats):
     return "\n".join(sortie)
 
 
+# Les numéros de ligne de la grille écrite (docs/RECETTE-WEBGL.md), qui fait foi.
+_RECETTE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "RECETTE-WEBGL.md")
+LIGNES_DE_LA_RECETTE = sorted(int(m.group(1)) for m in re.finditer(r"^\| (\d+) \|", open(_RECETTE, encoding="utf-8").read(), re.M))
+
+
 class RapportTests(unittest.TestCase):
-    def test_la_grille_donne_les_81_lignes_et_les_tickets(self):
+    def test_la_grille_donne_les_lignes_de_la_recette_et_les_tickets(self):
+        # La grille interactive suit RECETTE-WEBGL.md : mêmes numéros, sans trou ni oubli.
         grille = rapport.lignes_a_plat()
-        self.assertEqual(sorted(grille), list(range(1, 82)))
+        self.assertEqual(sorted(grille), LIGNES_DE_LA_RECETTE)
+        self.assertEqual(LIGNES_DE_LA_RECETTE, list(range(1, len(LIGNES_DE_LA_RECETTE) + 1)))
         self.assertEqual(rapport.tickets_de(grille[42][4]), ["#28", "#41"])
         self.assertEqual(rapport.tickets_de(grille[80][4]), [])
 
@@ -36,7 +44,8 @@ class RapportTests(unittest.TestCase):
         i = [t.index(f"## {n}") for n in ("iPhone Safari", "PC Chromium", "iPad Safari")]
         self.assertEqual(i, sorted(i))
         self.assertIn("`abc`", t)
-        self.assertEqual(sum(1 for l in t.splitlines() if l.startswith("| 81 |")), 4)
+        derniere = LIGNES_DE_LA_RECETTE[-1]
+        self.assertEqual(sum(1 for l in t.splitlines() if l.startswith(f"| {derniere} |")), 4)
 
     def test_les_tickets_a_fermer_a_corriger_en_attente(self):
         t = rapport.modele("abc", "2026-12-16")
