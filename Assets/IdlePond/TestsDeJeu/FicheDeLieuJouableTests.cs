@@ -137,8 +137,9 @@ namespace IdlePond.TestsDeJeu
             }
 
             // Le lien qui la replie, puis la déplie (au format des autres touchers de ces tests).
-            yield return null;
-            yield return null;
+            // Le volet vient de changer de hauteur : son réancrage différé (120 ms) ramènerait le
+            // défilement après celui du toucher, et le lien sous le dock du PC (#218).
+            yield return new WaitForSecondsRealtime(0.2f);
             var apercu = arbre.Q<VisualElement>("apercu-noue");
             yield return ToucherEnHaut("apercu-repli-noue");
             Assert.That(apercu.ClassListContains("apercu-du-lieu-replie"), Is.True, "repliée");

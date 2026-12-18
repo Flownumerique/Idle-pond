@@ -86,8 +86,12 @@ namespace IdlePond.Jeu.Scene
         {
             if (!Navigation.Initialisee) return;
             var bande = Mathf.Clamp((int)(-Navigation.CibleY / Gabarits.HAUTEUR_DE_BANDE), 0, Math.Max(0, BandesOuvertes - 1));
-            BandeObservee = Navigation.SuitLeHeros && BandeDuHeros == BandesOuvertes - 1 ? (int?)null : bande;
-            DecalageDuLieu = (int)Math.Round(Navigation.CibleX - CentreDuLieu);
+            // Le dernier creux, c'est le fond : null, comme l'entendent le lieu actuel, l'exploration
+            // et les mises en scène.
+            BandeObservee = bande >= BandesOuvertes - 1 ? (int?)null : bande;
+            // Le décalage est celui que le joueur a choisi : suivre le héros (ou l'œuf qui sort sous
+            // l'arche), c'est le cadrage ordinaire, sans décalage.
+            DecalageDuLieu = Navigation.SuitLeHeros ? 0 : (int)Math.Round(Navigation.CibleX - CentreDuLieu);
         }
 
         /// Une cavité ouverte se visite ; une cavité fermée se consulte dans Explorer.
@@ -135,7 +139,9 @@ namespace IdlePond.Jeu.Scene
             var bandes = Vue.Paliers.Count;
             var vie = Vue.Heros.Renaissances;
             var fond = new PointDeNage(Gabarits.X_DU_HEROS, -(bandes - 0.5) * Gabarits.HAUTEUR_DE_BANDE);
-            if (!Promenade.Initialisee || vie != vieDeLaPromenade || bandes < bandesDeLaPromenade)
+            // Une descente ouvre un seul creux : un saut plus grand est une autre partie (une
+            // sauvegarde rechargée), où le héros est déjà au fond, pas en route depuis le haut.
+            if (!Promenade.Initialisee || vie != vieDeLaPromenade || bandes < bandesDeLaPromenade || bandes > bandesDeLaPromenade + 1)
             {
                 if (vieDeLaPromenade >= 0)
                 {
