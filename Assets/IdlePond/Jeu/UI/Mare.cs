@@ -479,6 +479,10 @@ namespace IdlePond.Jeu.UI
             carte.Detail.Add(rail);
             carte.Seuil = Elements.Texte("souffle-doux xs");
             carte.Detail.Add(carte.Seuil);
+            // Refonte du 18 décembre : les achats en lot (jusqu'au palier, ×10, Max) sur une
+            // ligne de petits boutons, sous les infos ; leurs raisons, dessous.
+            var lots = Elements.Conteneur("rangee-espece-lots");
+            carte.Detail.Add(lots);
             carte.AchatAuSeuil = new BoutonDAchat("bouton-compact bouton-au-seuil", E.MONTER_JUSQU_AU_SEUIL, () =>
             {
                 if (dernier == null || NiveauDe(dernier, espece.Id) == 0) return;
@@ -487,7 +491,7 @@ namespace IdlePond.Jeu.UI
                 Confirmer(carte, avant, dernier);
             }) { TaireLeManque = true };
             carte.AchatAuSeuil.Racine.name = "au-seuil-" + espece.Id;
-            carte.Detail.Add(carte.AchatAuSeuil.Racine);
+            lots.Add(carte.AchatAuSeuil.Racine);
             carte.AchatAuSeuil.PoserLaRaisonDans(carte.Detail);
             carte.AchatDix = new BoutonDAchat("bouton-compact bouton-lot", E.MONTER_X10, () =>
             {
@@ -497,7 +501,7 @@ namespace IdlePond.Jeu.UI
                 Confirmer(carte, avant, dernier);
             });
             carte.AchatDix.Racine.name = "lot-dix-" + espece.Id;
-            carte.Detail.Add(carte.AchatDix.Racine);
+            lots.Add(carte.AchatDix.Racine);
             carte.AchatDix.PoserLaRaisonDans(carte.Detail);
             // Max ne bloque que faute d'un seul niveau : la raison est celle du bouton d'un cran.
             carte.AchatMax = new BoutonDAchat("bouton-compact bouton-lot", E.MONTER_MAX, () =>
@@ -508,7 +512,7 @@ namespace IdlePond.Jeu.UI
                 Confirmer(carte, avant, dernier);
             }) { TaireLeManque = true };
             carte.AchatMax.Racine.name = "lot-max-" + espece.Id;
-            carte.Detail.Add(carte.AchatMax.Racine);
+            lots.Add(carte.AchatMax.Racine);
             carte.AchatMax.PoserLaRaisonDans(carte.Detail);
             carte.Liens = Elements.Conteneur("rangee-espece-liens");
             carte.Liens.Add(Lien(E.OBSERVER_LA_TRIBU, "observer-" + espece.Id, () => SurObserver?.Invoke(espece.Id)));

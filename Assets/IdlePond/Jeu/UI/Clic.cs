@@ -26,12 +26,28 @@ namespace IdlePond.Jeu.UI
             target.focusable = true;
             target.tabIndex = 0;
             target.RegisterCallback<KeyDownEvent>(SurTouche);
+            target.RegisterCallback<PointerUpEvent>(SurLacher);
         }
 
         protected override void UnregisterCallbacksFromTarget()
         {
             base.UnregisterCallbacksFromTarget();
             target.UnregisterCallback<KeyDownEvent>(SurTouche);
+            target.UnregisterCallback<PointerUpEvent>(SurLacher);
+        }
+
+        /// <summary>
+        /// Refonte du 18 décembre (audit) : cliqué à la souris ou au doigt, l'élément ne garde
+        /// pas le liseré du focus — il ne sert qu'à qui navigue au clavier. Rendu à l'image
+        /// suivante, et seulement s'il a encore le focus (l'action a pu le donner ailleurs).
+        /// </summary>
+        void SurLacher(PointerUpEvent evt)
+        {
+            var cible = target;
+            cible?.schedule.Execute(() =>
+            {
+                if (cible.panel?.focusController?.focusedElement == cible) cible.Blur();
+            });
         }
 
         void SurTouche(KeyDownEvent evt)
