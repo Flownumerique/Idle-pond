@@ -68,7 +68,10 @@ namespace IdlePond.Tests
         [Test, Description("au-delà du dernier suffixe, un montant passe en écriture exponentielle")]
         public void Au_dela_du_dernier_suffixe_un_montant_passe_en_exponentielle()
         {
-            Assert.That(Format.Montant(Decimal.Pow10(21)), Is.EqualTo("1,00e+21"));
+            Assert.That(Format.Montant(Decimal.Pow10(21)), Is.EqualTo("1,00 Z"));
+            Assert.That(Format.Montant(new Decimal(2.22e25)), Is.EqualTo("22,2 Y"));
+            Assert.That(Format.Montant(Decimal.Pow10(30)), Is.EqualTo("1,00 Q"));
+            Assert.That(Format.Montant(Decimal.Pow10(33)), Is.EqualTo("1,00e+33"));
             Assert.That(Format.Montant(Decimal.Pow10(400)), Is.EqualTo("1,00e+400"));
             // 9,996e400 s'arrondit à 10,00 : la retenue passe dans l'exposant.
             Assert.That(Format.Montant(new Decimal(9.996).Mul(Decimal.Pow10(400))), Is.EqualTo("1,00e+401"));

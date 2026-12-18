@@ -53,7 +53,11 @@ namespace IdlePond.TestsDeJeu
         }
 
         [TearDown]
-        public void Ranger() => ServicesDePartie.Oublier();
+        public void Ranger()
+        {
+            ServicesDePartie.Oublier();
+            Volet.Oublier();
+        }
 
         static bool Visible(VisualElement e)
         {
@@ -143,6 +147,9 @@ namespace IdlePond.TestsDeJeu
         [UnityTest]
         public IEnumerator Tiroir_ouvert_les_annonces_attendent()
         {
+            // Un tiroir qui couvre la mare : pas la colonne fixe du PC, à côté d'elle (refonte
+            // du 18 décembre), sous laquelle les annonces se lisent.
+            Volet.EpingleChoisi = false;
             racine.Ouvrir(Tiroir.Especes);
             yield return null;
             for (var i = 0; i < 60; i++) yield return null;

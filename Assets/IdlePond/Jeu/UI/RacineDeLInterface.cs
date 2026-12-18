@@ -401,7 +401,11 @@ namespace IdlePond.Jeu.UI
                 () => dock.Choisir(Tiroir.Reglages),
                 AffichageDeLApplication.QuitterPossible, Application.Quit, Format.Identite(IdentiteDuBuild.DuJeu()),
                 () => reglages != null && reglages.Courants.MouvementReduit,
-                AfficherLesAnnonces);
+                () =>
+                {
+                    AfficherLesAnnonces();
+                    OuvrirLePanneauDuPc();
+                });
             pause = new Pause(racine.Q<VisualElement>("pause"), reglages, AffichageDeLApplication.Mobile,
                 () =>
                 {
@@ -418,7 +422,7 @@ namespace IdlePond.Jeu.UI
             vues = new VuesDeLaMare(racine, vue =>
             {
                 // Les annonces attendent le retour ; revenues, elles reprennent leur file.
-                annonces?.Suspendre(vue != VueDeLaMare.Normale || dock.Actif != Tiroir.Aucun);
+                annonces?.Suspendre(vue != VueDeLaMare.Normale || (dock.Actif != Tiroir.Aucun && !PanneauFixe));
             });
             ConstruireLaTeteDuTiroir(racine.Q<VisualElement>("tiroir-tete"));
             // Toucher la mare voilée referme le tiroir : on revient à la vue sans viser.
@@ -607,6 +611,10 @@ namespace IdlePond.Jeu.UI
         public bool VoletEpingle => Volet.EpingleAuPc && EstAuPc;
         public bool VoletReplie => Volet.Replie && EstAuPc;
         bool EstAuPc => racine != null && racine.ClassListContains(Adaptation.CLASSE_PC);
+
+        /// Le panneau de droite du PC en paysage, épinglé : une colonne à côté de la mare,
+        /// qui ne la couvre pas (refonte du 18 décembre).
+        bool PanneauFixe => VoletEpingle && paysage;
 
         /// Les classes du volet sur la racine : le .uss en tire hauteur, largeur et repli, et la
         /// mare se range dans ce qui reste. L'épingle et le repli ne valent qu'au PC.
@@ -953,6 +961,21 @@ namespace IdlePond.Jeu.UI
             if (dock.Actif == Tiroir.Aucun) dock.Choisir(quel);
         }
 
+        /// <summary>
+        /// Refonte du 18 décembre (maquettes validées) : au PC en paysage, le panneau de droite
+        /// est une colonne fixe, pas un tiroir qu'on appelle. En entrant dans la mare, il s'ouvre
+        /// donc sur la Mare si rien n'est ouvert, que le volet est épinglé (le défaut au PC) et
+        /// que la Mare est déjà révélée. La croix le ferme toujours : c'est un choix du joueur.
+        /// </summary>
+        void OuvrirLePanneauDuPc()
+        {
+            if (!VoletEpingle || !paysage || dock.Actif != Tiroir.Aucun) return;
+            if (pause != null && pause.Ouverte) return;
+            if (vues != null && vues.Reduite) return;
+            if (!dock.EstMontre(Tiroir.Especes)) return;
+            dock.Choisir(Tiroir.Especes);
+        }
+
         public VueDeLaMare VueCourante => vues?.Vue ?? VueDeLaMare.Normale;
 
         /// Revue #66 : le tiroir ouvert montre-t-il une page sous son sommaire ?
@@ -1222,8 +1245,9 @@ namespace IdlePond.Jeu.UI
             // Le bilan d'absence ne reste pas derrière un tiroir : ouvrir un tiroir, c'est
             // reprendre (ticket #24).
             if (actif != Tiroir.Aucun) retour?.Fermer();
-            // Tiroir ouvert, les annonces narratives attendent qu'il se referme (ticket #25).
-            annonces?.Suspendre(actif != Tiroir.Aucun);
+            // Tiroir ouvert, les annonces narratives attendent qu'il se referme (ticket #25) —
+            // sauf la colonne fixe du PC, qui ne couvre jamais la mare (refonte du 18 décembre).
+            annonces?.Suspendre(actif != Tiroir.Aucun && !PanneauFixe);
             // Quitter la Bibliothèque : ce qu'elle racontait est lu.
             // Tickets #26, #35 : le tiroir qu'on quitte garde sa position de défilement.
             if (tiroirPrecedent != actif) defilements.Garder(tiroirPrecedent, defilement.scrollOffset);

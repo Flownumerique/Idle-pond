@@ -28,7 +28,9 @@ namespace IdlePond.Jeu.UI
     /// </summary>
     public static class Format
     {
-        static readonly string[] SUFFIXES = { "", " k", " M", " G", " T", " P", " E" };
+        /// Refonte du 18 décembre : jusqu'à Q (10³⁰), pour qu'un gain du milieu de partie se lise
+        /// « 22,2 Y » et non « 2,22e+25 » — une seule notation à l'écran tant que c'est possible.
+        static readonly string[] SUFFIXES = { "", " k", " M", " G", " T", " P", " E", " Z", " Y", " R", " Q" };
 
         /// <summary>
         /// Les chiffres à la française (guide UI/UX V2, §5, ticket #55) : virgule décimale,
@@ -75,7 +77,7 @@ namespace IdlePond.Jeu.UI
                 reste /= 1000;
                 rang += 1;
             }
-            if (rang == SUFFIXES.Length - 1 && reste >= 1000) return Exponentielle(valeur, 2);
+            if (rang == SUFFIXES.Length - 1 && reste >= 999.95) return Exponentielle(valeur, 2);
             return reste.ToString(reste < 10 ? "F2" : "F1", Chiffres) + SUFFIXES[rang];
         }
 

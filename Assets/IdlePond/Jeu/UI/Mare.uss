@@ -3475,3 +3475,479 @@
 .tablette .carte-des-profondeurs { width: 64%; min-width: 0; }
 .pc .carte-des-profondeurs { width: 64%; min-width: 0; }
 .coupe-territoire { position: absolute; left: 8px; max-width: 180px; padding: 3px 6px; background-color: var(--abysse-75); border-radius: 6px; }
+
+/* ═══ Refonte du 18 décembre : la matière de l'interface ═══════════════════════════════
+   Maquettes validées par l'auteur (phase 0, docs/da/travail/2026-12-18-audit-ui/) :
+   - des panneaux opaques, bordés de la terre des parois (une image de 12 × 12 découpée en
+     neuf, Cadres/*.png : les coins ne s'étirent jamais) ;
+   - Jersey 15 (OFL) pour ce qu'on regarde vite — solde, prix, titres —, Nunito pour le reste ;
+   - pas d'arrondi lisse : des angles nets, des boutons posés sur une ombre ;
+   - au PC, la colonne de navigation, la mare, et le panneau fixe à droite.
+   Cette couche vient en dernier : à spécificité égale, elle l'emporte sur ce qui précède. */
+
+.racine {
+    --couleur-terre: rgb(80, 58, 42);
+    --couleur-terre-sombre: rgb(36, 24, 15);
+    --couleur-mana-ombre: rgb(47, 154, 128);
+    --couleur-mana-survol: rgb(150, 236, 223);
+    --couleur-souffle-ombre: rgb(192, 122, 42);
+    /* Un pixel du cadre : ~3 px au PC, ~2 points au téléphone. */
+    --pixel: 5px;
+    --largeur-navigation: 387px;
+    --largeur-panneau: 707px;
+}
+
+/* — Angles nets partout (hors les ondes et les points ronds du portrait) — */
+.pastille-souffle,
+.lieu,
+.visite-geste,
+.visite-ici,
+.visite-aide,
+.retour-ligne,
+.creuser > .bouton,
+.envol,
+.tiroir,
+.paysage .tiroir,
+.tiroir-fermer,
+.dock-bouton,
+.dock-pastille,
+.carte,
+.jauge,
+.jauge-remplissage,
+.bouton,
+.succes-acquis,
+.succes-en-cours,
+.succes-rail,
+.puce,
+.emplacement-vide,
+.annonce,
+.vignette,
+.vignette-heros,
+.vignette-oeuf,
+.tuile,
+.entete-de-lieu,
+.rangee-espece,
+.rail-de-seuil,
+.lieu-a-venir,
+.filtre,
+.apercu-du-lieu,
+.apercu-du-lieu-heros,
+.etiquette-de-genre,
+.carte-de-succes,
+.barre-reglages,
+.reglages-danger,
+.code-champ > .unity-base-text-field__input,
+.pas-bouton,
+.raccourci > .touche,
+.bibliotheque-acces,
+.carte-de-tribu,
+.rangee-espece.avec-expedition,
+.expedition-de-tribu,
+.puce-de-relique,
+.garde-des-reliques,
+.coche,
+.niche,
+.point-achetable,
+.objectif-carte,
+.objectif-pastille,
+.carte-des-profondeurs,
+.retour-de-vue,
+.voyage-carte,
+.comparaison-panneau,
+.apercu-de-tout,
+.volet-bouton,
+.volet-menu,
+.marque-ligne,
+.marque-fiche,
+.visite-repere,
+.navigation-categorie,
+.navigation-pastille,
+.navigation-replier,
+.coupe-territoire {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* — La police des chiffres et des titres — */
+.barre-valeur,
+.pastille-souffle > .chiffre,
+#tiroir-titre,
+.bouton-cout,
+#lieu-nom,
+.accueil-titre,
+.pause-titre,
+.dock-pastille,
+.navigation-pastille,
+.objectif-prix,
+.comparaison-prix,
+.pixel {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+}
+
+.barre-valeur { font-size: 72px; }
+.portrait .barre-valeur,
+.pc.paysage .barre-valeur { font-size: 86px; }
+#tiroir-titre { font-size: 58px; }
+.portrait #tiroir-titre { font-size: 70px; }
+.bouton-cout { font-size: 34px; }
+.portrait .bouton-cout { font-size: 46px; }
+#lieu-nom { font-size: 44px; }
+.portrait #lieu-nom { font-size: 50px; }
+.pastille-souffle > .chiffre { font-size: 40px; }
+.portrait .pastille-souffle > .chiffre { font-size: 50px; }
+
+/* — Les cadres — */
+.tiroir,
+.volet-menu,
+.lieu,
+.retour-ligne,
+.annonce,
+.voyage-carte,
+.objectif-carte,
+.visite-geste,
+.visite-ici,
+.visite-aide,
+.visite-repere,
+.accueil-resume,
+.carte-des-profondeurs {
+    background-image: url("Cadres/cadre.png");
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 4;
+    -unity-slice-bottom: 4;
+    -unity-slice-scale: var(--pixel);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    background-color: var(--transparent);
+    border-width: 0;
+}
+
+.tiroir {
+    padding: 4px;
+}
+
+.pastille-souffle {
+    background-image: url("Cadres/cadre-or.png");
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 4;
+    -unity-slice-bottom: 4;
+    -unity-slice-scale: var(--pixel);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    background-color: var(--transparent);
+    border-width: 0;
+    padding: 6px 22px;
+}
+
+.visite-cadrage.actif,
+.dock-bouton.actif,
+.navigation-groupe.actif > .navigation-categorie {
+    background-image: url("Cadres/cadre-actif.png");
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 4;
+    -unity-slice-bottom: 4;
+    -unity-slice-scale: var(--pixel);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    background-color: var(--transparent);
+    border-width: 0;
+}
+
+.visite-cadrage.actif > .texte,
+.visite-cadrage.actif > Label {
+    color: var(--couleur-mana);
+}
+
+/* L'annonce d'un lieu garde sa couleur d'eau, celle d'un chapitre son liseré : sur le cadre. */
+.annonce-de-lieu { color: rgb(230, 248, 255); }
+
+/* — La barre du haut, sur une ligne — */
+.barre {
+    border-bottom-width: 7px;
+    border-bottom-color: var(--couleur-terre);
+}
+
+.barre-haut {
+    align-items: center;
+}
+
+.barre-reserve {
+    flex-grow: 1;
+    flex-shrink: 1;
+    max-width: 640px;
+    margin: 0 48px;
+    justify-content: center;
+}
+
+.barre-reserve > .barre-jauge {
+    height: 12px;
+    margin: 0;
+}
+
+.barre-reserve > .barre-jauge-libelle {
+    margin-top: 8px;
+}
+
+.barre-droite {
+    align-items: center;
+}
+
+.barre-en-rentrant {
+    align-self: center;
+    margin: 0 24px 0 0;
+}
+
+/* Au téléphone en portrait : la réserve devient un filet au pied de la barre ; ce que rentrer
+   vaudrait passe sous la pastille du Souffle. */
+.portrait .barre {
+    padding-bottom: 62px;
+}
+
+.portrait .barre-reserve {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -50px;
+    max-width: none;
+    margin: 0;
+}
+
+.portrait .barre-reserve > .barre-jauge {
+    height: 10px;
+}
+
+.portrait .barre-reserve > .barre-jauge-libelle {
+    display: none;
+}
+
+.portrait .barre-droite {
+    position: relative;
+}
+
+.portrait .barre-en-rentrant {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin: 4px 0 0 0;
+}
+
+/* — Le dock (téléphone, tablette) — */
+.dock {
+    border-top-width: 10px;
+    border-top-color: var(--couleur-terre);
+}
+
+/* — Les boutons : posés sur leur ombre ; le survol éclaircit, ne blanchit jamais — */
+.bouton {
+    border-bottom-width: 6px;
+    border-bottom-color: var(--couleur-mana-ombre);
+}
+
+.bouton:hover {
+    background-color: var(--couleur-mana-survol);
+}
+
+.bouton:active {
+    background-color: var(--couleur-mana);
+    translate: 0 3px;
+    scale: 1 1;
+}
+
+.creuser > .bouton {
+    border-bottom-width: 8px;
+    border-bottom-color: var(--couleur-mana-ombre);
+}
+
+.creuser > .bouton:hover {
+    background-color: var(--couleur-mana-survol);
+}
+
+.bouton-souffle {
+    border-bottom-color: var(--couleur-souffle-ombre);
+}
+
+.bouton-souffle:hover {
+    background-color: var(--couleur-souffle-doux);
+}
+
+/* Le bouton sobre est clair sur sombre : son survol reste sombre (l'audit le trouvait blanc
+   sur blanc, « Lire ce code », le menu pause). */
+.bouton-sobre {
+    border-bottom-color: var(--couleur-terre-sombre);
+}
+
+.bouton-sobre:hover,
+.bouton-sobre:active {
+    background-color: var(--couleur-clair);
+}
+
+.bouton-danger {
+    border-width: 2px;
+    border-bottom-width: 6px;
+    border-color: var(--couleur-alerte);
+}
+
+.bouton-danger:hover {
+    background-color: rgb(74, 38, 32);
+}
+
+.bouton-danger.a-confirmer:hover {
+    background-color: var(--couleur-alerte);
+}
+
+.bouton-renaissance {
+    border-width: 2px;
+    border-color: var(--couleur-bord);
+}
+
+.bouton-renaissance:hover {
+    background-color: var(--couleur-fond);
+}
+
+.bouton-renaissance.pressant {
+    border-width: 0;
+    border-bottom-width: 6px;
+    border-bottom-color: var(--couleur-souffle-ombre);
+}
+
+.bouton-renaissance.pressant:hover {
+    background-color: var(--couleur-souffle-doux);
+}
+
+.bouton.inactif,
+.creuser > .bouton.inactif {
+    border-width: 2px;
+    border-color: var(--couleur-clair);
+}
+
+.bouton.inactif:hover,
+.creuser > .bouton.inactif:hover {
+    background-color: var(--transparent);
+}
+
+.creuser > .bouton.inactif {
+    background-color: var(--fond-95);
+}
+
+/* — Le focus clavier : l'or du Souffle, qu'aucun état ne porte déjà — */
+.bouton:focus,
+.dock-bouton:focus,
+.carte:focus,
+.lien:focus,
+.filtre:focus,
+.puce:focus,
+.onglet:focus,
+.marque-ligne:focus,
+.portrait-point:focus,
+.volet-bouton:focus,
+.tiroir-fermer:focus,
+.navigation-categorie:focus,
+.navigation-sous-menu:focus,
+.navigation-replier:focus {
+    border-color: var(--couleur-souffle);
+}
+
+/* ─── Le PC en paysage : colonne | mare | panneau fixe (maquette « PC 1920 × 1080 ») ─── */
+
+.pc.paysage > .navigation-laterale {
+    width: var(--largeur-navigation);
+    padding: 34px 20px 24px 16px;
+    border-right-width: 7px;
+    border-right-color: var(--couleur-terre);
+}
+
+.pc.paysage > .barre,
+.pc.paysage > .centre {
+    margin-left: var(--largeur-navigation);
+}
+
+.pc.paysage.navigation-repliee > .navigation-laterale { width: 130px; }
+.pc.paysage.navigation-repliee > .barre,
+.pc.paysage.navigation-repliee > .centre { margin-left: 130px; }
+
+.pc.paysage > .barre {
+    padding: 18px 40px 18px 40px;
+}
+
+.navigation-categorie {
+    min-height: 86px;
+    margin-bottom: 4px;
+}
+
+.navigation-libelle {
+    font-size: 30px;
+}
+
+/* Le panneau : une colonne fixe de 424 px à 1080p, quelle que soit la hauteur choisie. */
+.pc.paysage .tiroir,
+.pc.paysage.volet-compact .tiroir,
+.pc.paysage.volet-etendu .tiroir {
+    width: var(--largeur-panneau);
+    min-width: 0;
+}
+
+.pc.paysage .centre.tiroir-ouvert > .scene,
+.pc.paysage .centre.tiroir-ouvert > .toucher,
+.pc.paysage.volet-compact .centre.tiroir-ouvert > .scene,
+.pc.paysage.volet-compact .centre.tiroir-ouvert > .toucher,
+.pc.paysage.volet-etendu .centre.tiroir-ouvert > .scene,
+.pc.paysage.volet-etendu .centre.tiroir-ouvert > .toucher {
+    bottom: 0;
+    right: var(--largeur-panneau);
+}
+
+.pc.paysage .centre.tiroir-ouvert > .creuser,
+.pc.paysage.volet-compact .centre.tiroir-ouvert > .creuser,
+.pc.paysage.volet-etendu .centre.tiroir-ouvert > .creuser {
+    right: var(--largeur-panneau);
+}
+
+.pc.paysage .centre.tiroir-ouvert > .visite,
+.pc.paysage.volet-compact .centre.tiroir-ouvert > .visite,
+.pc.paysage.volet-etendu .centre.tiroir-ouvert > .visite {
+    right: 760px;
+}
+
+/* Une colonne fixe n'a pas de hauteurs : agrandir et réduire ne valent qu'ailleurs. */
+.pc.paysage .volet-bouton#volet-agrandir,
+.pc.paysage .volet-bouton#volet-reduire,
+.pc.paysage .tiroir-poignee {
+    display: none;
+}
+
+.paysage .tiroir {
+    border-width: 0;
+}
+
+/* Les annonces se lisent sur l'eau, pas sous le panneau fixe. */
+.pc.paysage .centre.tiroir-ouvert > .annonces {
+    right: var(--largeur-panneau);
+}
+
+/* Sous l'accueil et la pause, la colonne est rangée : la mare et l'écran reprennent toute la
+   largeur (l'audit trouvait l'accueil décalé de la largeur de la colonne). */
+.pc.paysage.accueil-ouvert > .barre,
+.pc.paysage.accueil-ouvert > .centre,
+.pc.paysage.pause-ouverte > .barre,
+.pc.paysage.pause-ouverte > .centre {
+    margin-left: 0;
+}
+
+/* Au PC, les commandes du panneau à la taille de la souris. */
+.pc .filtre {
+    min-height: 64px;
+    margin: 0 10px 10px 0;
+    padding: 0 26px;
+}
+
+.pc .tiroir-fermer,
+.pc .volet-bouton {
+    width: 72px;
+    height: 72px;
+}
+
+.pc .tiroir-tete {
+    padding: 28px var(--marge) 16px var(--marge);
+}

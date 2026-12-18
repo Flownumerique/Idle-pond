@@ -68,6 +68,12 @@ namespace IdlePond.TestsDeJeu
             lien.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(lien);
             yield return null;
             yield return null;
+            // ScrollTo pose le lien au ras du bas de la vue ; le réancrage différé du volet
+            // (120 ms) peut encore la déplacer. On attend qu'il soit passé, puis on revise.
+            yield return new WaitForSecondsRealtime(0.2f);
+            lien.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(lien);
+            yield return null;
+            yield return null;
             yield return Doigt.Toucher(lien);
             yield return null;
         }
