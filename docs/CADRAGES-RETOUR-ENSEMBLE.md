@@ -36,6 +36,8 @@ ou une destination garde son comportement de navigation volontaire.
   ce contrôle ne résout pas les API Unity.
 - PlayMode ajouté dans `GlisserJouableTests` : retour d'ensemble normal et entre deux images,
   avec mode Héros détaché et zoom manuel ; rive visible dans un cadre portrait imposé.
+- Gabarit WebGL : **26 vérifications réussies** sous Chromium headless, Playwright 1.49.1
+  comme dans le workflow du dépôt. Le faux loader ne compile ni ne charge le jeu Unity.
 - **Non exécutés : compilation Unity, EditMode/PlayMode Unity, captures, build WebGL et essais
   PC/iPhone/iPad.** Unity n'est pas installé dans cet environnement.
 
