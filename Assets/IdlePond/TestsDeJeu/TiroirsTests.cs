@@ -577,5 +577,30 @@ namespace IdlePond.TestsDeJeu
             Assert.That(textes, Has.Some.EqualTo("Le Gour"), "le Gour s'y ajoute");
             Assert.That(arbre.Q("filtre-toutes").ClassListContains("actif"), Is.True, "la liste s'ouvre entière");
         }
+
+        [UnityTest, Description("recette du 18 décembre : au PC en paysage, la colonne de gauche tient lieu de dock, dans sa langue")]
+        public IEnumerator Au_pc_la_colonne_remplace_le_dock()
+        {
+            yield return null;
+            var racineVisuelle = arbre.Q(className: "racine");
+            Assume.That(racineVisuelle.ClassListContains("pc") && racineVisuelle.ClassListContains("paysage"), "format PC en paysage");
+            Assert.That(Visible(arbre.Q("dock")), Is.False, "pas de dock en bas");
+            var colonne = arbre.Q("navigation-laterale");
+            Assert.That(Visible(colonne), Is.True);
+            var mare = colonne.Q("navigation-especes");
+            Assert.That(mare.Q<Icone>(), Is.Not.Null, "chaque tuile porte l'icône du dock");
+            racine.Ouvrir(Tiroir.Especes);
+            // La colonne se rafraîchit au rythme du jeu, pas à chaque image.
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.That(mare.ClassListContains("actif"), Is.True);
+            Assert.That(mare.Query(className: "navigation-sous-menu").Where(Visible).ToList().Count, Is.EqualTo(2), "Tribus, Améliorations");
+            yield return Doigt.Toucher(colonne.Q("navigation-replier"));
+            yield return new WaitForSecondsRealtime(0.2f);
+            Assert.That(racineVisuelle.ClassListContains("navigation-repliee"), Is.True);
+            Assert.That(Visible(mare.Q<Icone>()), Is.True, "repliée, l'icône reste");
+            Assert.That(Visible(mare.Q(className: "navigation-libelle")), Is.False, "le libellé s'efface");
+            Assert.That(colonne.worldBound.width, Is.LessThan(arbre.Q("centre").worldBound.xMin + 1), "la colonne ne couvre pas la mare");
+            racineVisuelle.RemoveFromClassList("navigation-repliee");
+        }
     }
 }

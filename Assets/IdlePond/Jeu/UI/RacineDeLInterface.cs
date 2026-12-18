@@ -425,9 +425,9 @@ namespace IdlePond.Jeu.UI
             voile.AddManipulator(new Clic(() => dock.Fermer()));
 
             var navigationLaterale = new NavigationLaterale(racine, dock,
-                page => { pagesDeLaMare.Ouvrir(page); dock.Choisir(Tiroir.Especes); },
+                page => { pagesDeLaMare.Ouvrir(page); dock.Choisir(Tiroir.Especes); }, () => pagesDeLaMare.Ouverte,
                 OuvrirLaCarte,
-                page => { pagesDeLOeuf.Ouvrir(page); dock.Choisir(Tiroir.Oeuf); });
+                page => { pagesDeLOeuf.Ouvrir(page); dock.Choisir(Tiroir.Oeuf); }, () => pagesDeLOeuf.Ouverte);
             rafraichisseurs = new Action<EtatJeu>[]
             {
                 navigationLaterale.Rafraichir, barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
