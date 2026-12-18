@@ -50,6 +50,46 @@ namespace IdlePond.TestsDeJeu
             yield return Doigt.Glisser(toucher, centre, centre + new Vector2(dx, dy));
         }
 
+        IEnumerator VerifierLeRetourDEnsemble(bool attendre)
+        {
+            partie.Remplacer(NoueElargieJouableTests.Epanouie());
+            yield return null;
+            yield return null;
+            scene.Choisir(ModeDeCadrage.Heros);
+            scene.Navigation.Poser(140, -210);
+            scene.Navigation.ReglerLeZoom(1.7);
+            scene.MontrerLEnsemble(true);
+            if (attendre) { yield return null; yield return null; }
+            scene.MontrerLEnsemble(false);
+            yield return null;
+            Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Heros));
+            Assert.That(scene.Navigation.CibleX, Is.EqualTo(140));
+            Assert.That(scene.Navigation.CibleY, Is.EqualTo(-210));
+            Assert.That(scene.Navigation.Zoom, Is.EqualTo(1.7));
+            Assert.That(scene.Navigation.SuitLeHeros, Is.False, "revenir ne reprend pas un suivi détaché");
+        }
+
+        [UnityTest]
+        public IEnumerator Ensemble_restitue_le_regard_et_le_zoom() => VerifierLeRetourDEnsemble(true);
+
+        [UnityTest]
+        public IEnumerator Un_aller_retour_entre_deux_images_restitue_aussi_le_regard() => VerifierLeRetourDEnsemble(false);
+
+        [UnityTest]
+        public IEnumerator Le_cadrage_libre_au_fond_montre_la_rive_en_portrait()
+        {
+            partie.Remplacer(NoueElargieJouableTests.Epanouie());
+            yield return null;
+            yield return null;
+            scene.ImposerLaTaille(390, 600);
+            scene.Choisir(ModeDeCadrage.Lieu);
+            scene.Navigation.Poser(225, -100000, false, true);
+            yield return null;
+            var fond = -scene.BandesOuvertes * Gabarits.HAUTEUR_DE_BANDE;
+            Assert.That(scene.Rendu.Champ.Bas, Is.LessThan(fond), "la roche à creuser est visible");
+            Assert.That(scene.Rendu.Champ.Haut, Is.GreaterThanOrEqualTo(fond + Gabarits.HAUTEUR_DE_BANDE));
+        }
+
         [UnityTest]
         public IEnumerator Glisser_explore_la_noue_elargie()
         {

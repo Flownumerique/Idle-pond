@@ -308,12 +308,25 @@ namespace IdlePond.Jeu.Scene
                 if (mode == ModeDeCadrage.Heros) RecentrerSurLeHeros();
                 return;
             }
-            if (mode == ModeDeCadrage.Ensemble) zoomAvantEnsemble = Navigation.Zoom;
-            else Navigation.ReglerLeZoom(Mode == ModeDeCadrage.Ensemble ? zoomAvantEnsemble : mode == ModeDeCadrage.Heros ? 2 : 1);
+            var retour = VueDEnsemble && mode == avantLEnsemble && avantEnsemble.HasValue;
+            if (mode == ModeDeCadrage.Ensemble)
+            {
+                // Mémoriser au clic, avant le prochain LateUpdate : un aller-retour rapide
+                // doit lui aussi restituer la cible, le suivi et le zoom précédents.
+                zoomAvantEnsemble = Navigation.Zoom;
+                avantLEnsemble = Mode;
+                avantEnsemble = new PointDeNage(Navigation.CibleX, Navigation.CibleY);
+                suiviAvantEnsemble = Navigation.SuitLeHeros;
+            }
+            else
+            {
+                Navigation.ReglerLeZoom(retour ? zoomAvantEnsemble : mode == ModeDeCadrage.Heros ? 2 : 1);
+                if (retour) Navigation.Poser(avantEnsemble.Value.X, avantEnsemble.Value.Y, suiviAvantEnsemble);
+                avantEnsemble = null;
+            }
             refaireLeCadre = true;
-            if (mode == ModeDeCadrage.Ensemble) avantLEnsemble = Mode;
             Mode = mode;
-            if (mode == ModeDeCadrage.Heros) RecentrerSurLeHeros();
+            if (mode == ModeDeCadrage.Heros && !retour) RecentrerSurLeHeros();
         }
 
         /// Entrer dans la vue d'ensemble, ou en revenir au cadrage d'avant (#29).
