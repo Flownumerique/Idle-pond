@@ -68,13 +68,13 @@ namespace IdlePond.Tests
             int? vieDuRefuge = null;
             var moments = new List<Moment>
             {
-                new Moment { Id = "vie1-deux-tribus", Lignes = "21, 39, 63", Titre = "Vie 1 : deux tribus dans la Noue",
+                new Moment { Id = "vie1-deux-tribus", Lignes = "21, 39, 63, 89", Titre = "Vie 1 : deux tribus dans la Noue",
                     Pourquoi = "ligne et fiche d'espèce (#31), deux rythmes de production, achats et attente (#56)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && Debloquees(e) >= 2 },
-                new Moment { Id = "vie1-gour", Lignes = "25, 41, 43, 50, 62, 64, 65, 80", Titre = "Vie 1 : la percée vers le Gour faite",
+                new Moment { Id = "vie1-gour", Lignes = "25, 41, 43, 50, 62, 64, 65, 80, 92", Titre = "Vie 1 : la percée vers le Gour faite",
                     Pourquoi = "carte des profondeurs (#41), revisiter un étage (#28), cadrages (#29, #34)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && e.Cycle.PaliersOuverts > premierDuGour },
-                new Moment { Id = "vie1-prete-a-renaitre", Lignes = "23, 40, 47, 48, 67, 78", Titre = "Vie 1 : bloquée, prête à renaître",
+                new Moment { Id = "vie1-prete-a-renaitre", Lignes = "23, 40, 47, 48, 67, 78, 90", Titre = "Vie 1 : bloquée, prête à renaître",
                     Pourquoi = "l'œuf, rester ou renaître, bilan (#44, #115), historique des vies ensuite (#45)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && DoitRenaitre(e, politique) },
                 new Moment { Id = "expedition-en-route", Lignes = "22, 42, 49, 66, 72, 74", Titre = "Une expédition en route",
@@ -95,7 +95,7 @@ namespace IdlePond.Tests
                 new Moment { Id = "saumure", Lignes = "56", Titre = "La Saumure atteinte",
                     Pourquoi = "tribus VI (#131), fin du récit proche",
                     Atteint = e => e.Cycle.PaliersOuverts > premierDeLaSaumure },
-                new Moment { Id = "fond", Lignes = "24", Titre = "Le fond : tout est creusé",
+                new Moment { Id = "fond", Lignes = "24, 91", Titre = "Le fond : tout est creusé",
                     Pourquoi = "offrandes, générique, retour à la mare (recette §3.4 n° 24)",
                     Atteint = e => Economie.ToutEstCreuse(e) },
             };
