@@ -29,7 +29,7 @@ ou une destination garde son comportement de navigation volontaire.
 
 ## Validation
 
-- Tests purs .NET : **591 réussis**, aucun échec ; les mesures `Explicit` ne sont pas incluses.
+- Tests purs .NET : **601 réussis**, aucun échec ; les mesures `Explicit` ne sont pas incluses.
   Les 30 tests ciblés de `NavigationLibreTests` et `CadrageTests` passent, dont dix nouveaux cas
   couvrant rive, dernier creux, coupe entière, absence de roche et cadres courts.
 - Syntaxe C# 9 : sept fichiers modifiés analysés avec Roslyn, aucune erreur de syntaxe ;
