@@ -1136,6 +1136,9 @@ namespace IdlePond.Noyau.Donnees
             public const string SOUS_TITRE_DEBLOQUER = "La carte, les lieux atteints, et ce qu’il faut pour aller plus loin";
             /* Ticket #32, arbitrage du 2026-12-09 : la gestion locale dans Mare, deux onglets ;
                les techniques, qui valent partout, chez le héros. */
+            public const string MARE_TERRITOIRE_GERE = "Territoire géré : {0}";
+            public const string MARE_CONTEXTE = "Observé : {0} · Héros : {1}";
+            public const string MARE_OBSERVER_LE_TERRITOIRE = "Observer ce territoire";
             public const string PAGE_DE_LA_MARE_TRIBUS = "Tribus";
             public const string PAGE_DE_LA_MARE_AMELIORATIONS = "Améliorations";
             public const string TECHNIQUES = "Techniques";

@@ -98,6 +98,7 @@ namespace IdlePond.Jeu.UI
         public FiltreDEspeces Filtre { get; private set; } = FiltreDEspeces.LieuActuel;
 
         public ComparaisonDesEspeces Comparaison { get; }
+        public Func<string> TerritoireGere { get; set; }
 
         sealed class Groupe
         {
@@ -117,6 +118,7 @@ namespace IdlePond.Jeu.UI
         // Le clic lit l'état d'AU MOMENT du clic : le niveau de l'espèce décide si l'on
         // débloque ou si l'on monte, et il a pu changer depuis le dernier tick.
         EtatJeu dernier;
+        string territoireAffiche;
 
         /// Creuser n'est plus ici : c'est un bouton posé sur la mare (`Creusement`, spec du
         /// 2026-10-07), visible sans ouvrir ce tiroir.
@@ -202,11 +204,13 @@ namespace IdlePond.Jeu.UI
         /// ou un niveau — est payable à l'instant (`Disponibilites`). Le filtre ne révèle rien :
         /// les règles de visibilité de la liste s'appliquent en plus.
         /// </summary>
-        public static bool Retenue(FiltreDEspeces filtre, EtatJeu etat, Espece espece)
+        public static bool Retenue(FiltreDEspeces filtre, EtatJeu etat, Espece espece, string lieuGere = null)
         {
+            if (lieuGere != null && (!ContexteDeLaMare.Accessible(etat, lieuGere) || espece.Assise != lieuGere)) return false;
             switch (filtre)
             {
                 case FiltreDEspeces.LieuActuel:
+                    if (lieuGere != null) return true;
                     var fond = Math.Max(0, etat.Cycle.PaliersOuverts - 1);
                     return Assises.DuPalier(espece.Palier).Id == Assises.DuPalier(fond).Id;
                 case FiltreDEspeces.Disponibles:
@@ -252,14 +256,24 @@ namespace IdlePond.Jeu.UI
             // comparaison à la deuxième tribu accueillie. Avant, la carte du premier vairon est
             // seule en tête, avec son niveau et son action Améliorer.
             var lieuxAtteints = groupes.Count(g => g.Lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts);
-            var tribusAccueillies = cartes.Count(c => NiveauDe(etat, c.Espece.Id) > 0);
-            Elements.Montrer(filtres, tribusAccueillies > 0 && lieuxAtteints >= 2);
+            var lieuGere = TerritoireGere?.Invoke();
+            if (lieuGere != null && Filtre == FiltreDEspeces.LieuActuel) Filtrer(FiltreDEspeces.Toutes);
+            if (lieuGere != territoireAffiche)
+            {
+                Comparaison.Ouvrir(false);
+                territoireAffiche = lieuGere;
+            }
+            var tribusAccueillies = cartes.Count(c => NiveauDe(etat, c.Espece.Id) > 0 && (lieuGere == null || c.Espece.Assise == lieuGere));
+            Elements.Montrer(filtres, tribusAccueillies > 0 && (lieuGere != null || lieuxAtteints >= 2));
+            Elements.Montrer(pucesDeFiltre[FiltreDEspeces.LieuActuel], lieuGere == null);
+            Comparaison.TerritoireGere = lieuGere;
             Elements.Montrer(Comparaison.Racine, tribusAccueillies >= 2);
             Comparaison.Rafraichir(etat);
             // Un seul lieu atteint : le filtre choisi ne trie rien, la liste se montre entière.
-            var filtre = lieuxAtteints >= 2 ? Filtre : FiltreDEspeces.Toutes;
+            var filtre = lieuGere != null ? (Filtre == FiltreDEspeces.LieuActuel ? FiltreDEspeces.Toutes : Filtre)
+                : lieuxAtteints >= 2 ? Filtre : FiltreDEspeces.Toutes;
             var prochaine = ProchaineRencontre(etat);
-            var retenues = new HashSet<Carte>(cartes.Where(c => Retenue(filtre, etat, c.Espece)));
+            var retenues = new HashSet<Carte>(cartes.Where(c => Retenue(filtre, etat, c.Espece, lieuGere)));
 
             foreach (var carte in cartes)
             {
@@ -356,6 +370,7 @@ namespace IdlePond.Jeu.UI
                 // Filtrée, la liste ne garde que les lieux où une carte reste à voir.
                 if (filtre != FiltreDEspeces.Toutes)
                     visible &= groupe.Cartes.Any(c => retenues.Contains(c) && (c.Espece.Palier < etat.Cycle.PaliersOuverts || ReferenceEquals(c, prochaine)));
+                if (lieuGere != null) visible &= lieu.Id == lieuGere;
                 if (visible) unLieuVisible = true;
                 var replie = lieuxReplies.Contains(lieu.Id);
                 Elements.Montrer(groupe.Tete, visible);
@@ -377,7 +392,7 @@ namespace IdlePond.Jeu.UI
                 precedent = lieu;
             }
             // « ??? » au-delà de ce qui est livré : seulement quand tout le reste est atteint.
-            if (plusLoin != null) Elements.Montrer(plusLoin, toutAtteint && filtre == FiltreDEspeces.Toutes);
+            if (plusLoin != null) Elements.Montrer(plusLoin, toutAtteint && filtre == FiltreDEspeces.Toutes && lieuGere == null);
             Elements.Montrer(aucune, !unLieuVisible && filtre != FiltreDEspeces.Toutes);
         }
 
