@@ -30,6 +30,9 @@ namespace IdlePond.Noyau
         // production, ajouté le 2026-11-28 : une tribu en voyage ne capte rien. Ce facteur nul
         // n'apparaît au détail que pendant le voyage, pour que le produit des lignes dise vrai.
         EnExpedition,
+        // production, ajouté le 2026-12-18 : l'échelle globale de production (cadran de calibrage,
+        // neutre à 1). Comme `EnExpedition`, elle n'apparaît au détail que lorsqu'elle n'est pas neutre.
+        EchelleDeProduction,
     }
 
     public enum CapaciteId
@@ -332,7 +335,7 @@ namespace IdlePond.Noyau
 
     /* ─── Détail de captation (§8.2) ──────────────────────────────────────── */
 
-    public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu, Reliques, Expedition }
+    public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu, Reliques, Expedition, Echelle }
 
     /// Une structure, jamais une phrase : le noyau ne fabrique aucun texte d'écran.
     /// `Valeur` est le niveau, le palier, le nombre d'espèces, les paliers ouverts,
