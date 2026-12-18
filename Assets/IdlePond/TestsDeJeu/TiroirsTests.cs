@@ -556,5 +556,26 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Envols(couche), Has.Count.EqualTo(1), "le gain s'envole");
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "le panneau reste ouvert");
         }
+
+        [UnityTest, Description("recette du 18 décembre : percer vers le Gour, l'onglet Mare ouvert, garde les tribus ralliées en vue")]
+        public IEnumerator Percer_vers_le_gour_onglet_mare_ouvert_garde_les_tribus()
+        {
+            var partie = ServicesDePartie.Partie;
+            var auBord = ScenePixelTests.EtatDeLaNoue(16, false);
+            for (var acquis = 1.0; acquis <= 64 && Economie.EstBloque(auBord); acquis *= 2)
+                auBord = auBord with { Cycle = auBord.Cycle with { AcquisDeSejour = acquis } };
+            partie.Remplacer(auBord with { Cycle = auBord.Cycle with { ManaCourant = Economie.Contenance(auBord) } });
+            racine.Ouvrir(Tiroir.Especes);
+            yield return new WaitForSecondsRealtime(0.5f);
+            var paliers = partie.Etat.Cycle.PaliersOuverts;
+            partie.Creuser();
+            Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(paliers + 1), "la percée a eu lieu");
+            yield return new WaitForSecondsRealtime(1f);
+            Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
+            var textes = arbre.Q("page-tribus").Query<Label>().Where(l => Visible(l) && l.worldBound.height > 0).ToList().Select(l => l.text).ToList();
+            Assert.That(textes, Has.Some.EqualTo("La Noue"), "la Noue reste dans la liste");
+            Assert.That(textes, Has.Some.EqualTo("Le Gour"), "le Gour s'y ajoute");
+            Assert.That(arbre.Q("filtre-toutes").ClassListContains("actif"), Is.True, "la liste s'ouvre entière");
+        }
     }
 }

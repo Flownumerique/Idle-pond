@@ -11,6 +11,8 @@ namespace IdlePond.Jeu.UI
     {
         readonly Dock dock;
         readonly List<(Tiroir Tiroir, VisualElement Groupe)> groupes = new List<(Tiroir, VisualElement)>();
+        /// Au PC, la colonne remplace le dock (recette du 18 décembre) : elle porte sa pastille.
+        readonly Label pastille;
 
         public NavigationLaterale(VisualElement racine, Dock dock, Action<PageDeLaMare> mare,
             Action carte, Action<PageDeLOeuf> oeuf)
@@ -19,7 +21,7 @@ namespace IdlePond.Jeu.UI
             var panneau = racine.Q<VisualElement>("navigation-laterale");
             var replier = Elements.Conteneur("visite-geste navigation-replier", "navigation-replier");
             replier.tooltip = E.NAVIGATION_CATEGORIES;
-            replier.Add(Elements.Texte("sm", E.NAVIGATION_MENU));
+            replier.Add(new Icone(Icones.REPLIER)); // « ☰ » n'est pas dans la police du jeu
             replier.Add(Elements.Texte("sm navigation-titre", E.NAVIGATION_CATEGORIES));
             replier.AddManipulator(new Clic(() => racine.EnableInClassList("navigation-repliee", !racine.ClassListContains("navigation-repliee"))));
             panneau.Add(replier);
@@ -31,7 +33,10 @@ namespace IdlePond.Jeu.UI
             Lien(gestion, E.PAGE_DE_LA_MARE_AMELIORATIONS, () => mare(PageDeLaMare.Ameliorations));
             var explorer = Groupe(liste, Tiroir.Debloquer, E.DOCK_EXPLORER);
             Lien(explorer, E.EXPLORER_LA_CARTE, carte);
-            Groupe(liste, Tiroir.Journal, E.DOCK_JOURNAL);
+            var journal = Groupe(liste, Tiroir.Journal, E.DOCK_JOURNAL);
+            pastille = Elements.Texte("chiffre xs dock-pastille navigation-pastille", "", "navigation-pastille");
+            journal[0].Add(pastille);
+            Elements.Montrer(pastille, false);
             var naissance = Groupe(liste, Tiroir.Oeuf, E.DOCK_OEUF);
             Lien(naissance, E.PAGE_DE_L_OEUF_RENTRER, () => oeuf(PageDeLOeuf.Rentrer));
             Lien(naissance, E.PAGE_DE_L_OEUF_SOUFFLE, () => oeuf(PageDeLOeuf.Souffle));
@@ -39,7 +44,7 @@ namespace IdlePond.Jeu.UI
 
         VisualElement Groupe(VisualElement parent, Tiroir tiroir, string texte)
         {
-            var groupe = Elements.Conteneur("navigation-groupe");
+            var groupe = Elements.Conteneur("navigation-groupe", "navigation-" + tiroir.ToString().ToLowerInvariant());
             var bouton = Elements.Conteneur("visite-geste navigation-categorie");
             bouton.Add(Elements.Texte("base titre", texte));
             bouton.AddManipulator(new Clic(() => dock.Choisir(dock.Actif == tiroir ? Tiroir.Aucun : tiroir)));
@@ -64,6 +69,9 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(groupe.Groupe, dock.EstMontre(groupe.Tiroir));
                 Elements.Marquer(groupe.Groupe, "actif", dock.Actif == groupe.Tiroir);
             }
+            var nouveaux = dock.SuccesNouveaux;
+            Elements.Montrer(pastille, nouveaux > 0);
+            if (nouveaux > 0) Elements.Poser(pastille, nouveaux.ToString(System.Globalization.CultureInfo.InvariantCulture));
         }
     }
 }
