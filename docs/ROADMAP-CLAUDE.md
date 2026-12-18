@@ -1,6 +1,6 @@
 # IdlePond — la roadmap de Claude
 
-**Tenue au** : 2026-12-17. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
+**Tenue au** : 2026-12-18. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
 jalons J1 à J5 et les principes. En cas d'écart, `ROADMAP.md` fait foi. Roadmap jumelle :
 [`ROADMAP-CODEX.md`](ROADMAP-CODEX.md), qui fixe aussi les règles du partage (§1) : un ticket,
 un propriétaire ; branches `claude/…` ; fichiers partagés en petits commits ; Unity absent du cloud.
@@ -16,11 +16,15 @@ Claude ne conçoit pas de nouvelle direction : il intègre ce qui est retenu et 
 
 | Ordre | Ticket | Travail | Sortie |
 |---|---|---|---|
-| 1 | #53, #48 | Préparer la recette du build de `main` à jour : vérifier que chaque ligne 1 à 92 de `RECETTE-WEBGL.md` a sa partie de recette, régénérer celles qui manquent (`outils/recette/parties/`), grille prête à remplir. | grille et parties prêtes |
+| 1 | #53, #48 | Préparer la recette du build de `main` à jour : vérifier que chaque ligne 1 à 92 de `RECETTE-WEBGL.md` a sa partie de recette, régénérer celles qui manquent (`outils/recette/parties/`), grille prête à remplir. | grille et parties prêtes — **fait** (#223, 18 déc.) |
 | 2 | #130 | Aider l'installation du runner Unity : `outils/verifier_poste_unity.sh`, workflow, rapport par niveaux. | suites Unity à chaque push |
 | 3 | #53 | Dès que l'auteur a joué : rapport de recette daté (`outils/recette/rapport.py`), PASS / FAIL / non testé ligne à ligne. | rapport dans `docs/recette/` |
 | 4 | les 35 « en attente de recette » | Trier d'après le rapport : fermer ce qui passe, ouvrir un correctif court pour ce qui échoue, et le faire (sauf Explorer / monde continu → Codex). | ≥ 15 tickets fermés |
-| 5 | #131 | Corriger ce que Unity remonte sur les stades des tribus (PR #219) : compilation, `GabaritsTests`, `TribusTests`, `.meta` et `Catalogue.asset` écrits sans l'éditeur. | stades verts dans Unity |
+| 5 | #131 | Corriger ce que Unity remonte sur les stades des tribus (PR #219) : compilation, `GabaritsTests`, `TribusTests`, `.meta` et `Catalogue.asset` écrits sans l'éditeur. | stades verts dans Unity — **fait** le 18 déc. : compilation, `GabaritsTests`, `TribusTests`, `StadesDesTribusTests` verts, rien réécrit par l'éditeur (#224) |
+
+Le 18 déc., la première passe Unity après #218 (navigation libre, écrite sans éditeur) a
+remonté 6 échecs PlayMode, corrigés par #225 : **EditMode 1244/1244, PlayMode 124/124**. Tant
+que #130 n'est pas installé, Claude lance les deux suites en local avant chaque fusion.
 
 ## 2. En parallèle — J2 : la vraie partie
 
