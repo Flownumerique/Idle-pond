@@ -93,9 +93,10 @@ namespace IdlePond.Jeu.UI
         /// Les lieux repliés d'un toucher sur leur en-tête (ticket #35) : le temps de la séance.
         readonly HashSet<string> lieuxReplies = new HashSet<string>();
 
-        /// Ticket #35 : la liste s'ouvre sur les habitants du lieu actuel. Tant qu'un seul lieu
-        /// est atteint, ce filtre ne distingue rien : la liste entière se montre, sans filtres.
-        public FiltreDEspeces Filtre { get; private set; } = FiltreDEspeces.LieuActuel;
+        /// Ticket #35 : les filtres paraissent quand un second lieu est atteint. Recette du
+        /// 18 décembre : la liste s'ouvre entière, sinon la percée effaçait d'un coup, tiroir
+        /// ouvert, toutes les tribus ralliées au profit d'un lieu encore vide.
+        public FiltreDEspeces Filtre { get; private set; } = FiltreDEspeces.Toutes;
 
         public ComparaisonDesEspeces Comparaison { get; }
 

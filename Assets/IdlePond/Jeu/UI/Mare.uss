@@ -3338,10 +3338,10 @@
 .visite-repere { margin-top: 6px; padding: 6px 12px; background-color: var(--abysse-75); border-radius: 12px; }
 #visite-zoomer, #visite-dezoomer { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 
-/* Option D : dock commun en bas, catégories rétractables à gauche sur PC. */
+/* Option D : catégories rétractables à gauche sur PC, à la place du dock. */
 .navigation-laterale { display: none; }
 .pc.paysage > .navigation-laterale {
-    display: flex; position: absolute; left: 0; top: 170px; bottom: 104px; width: 220px;
+    display: flex; position: absolute; left: 0; top: 170px; bottom: 12px; width: 220px;
     padding: 12px; background-color: var(--abysse-75);
 }
 .navigation-groupe { margin-top: 8px; }
@@ -3350,12 +3350,10 @@
 .pc.paysage.navigation-repliee > .navigation-laterale { width: 64px; }
 .pc.paysage.navigation-repliee .navigation-laterale > ScrollView { display: none; }
 .pc.paysage.navigation-repliee > .centre { margin-left: 64px; }
-.pc.paysage > .dock {
-    position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto;
-    height: 104px; flex-direction: row; justify-content: center; padding: 8px 12px;
-    border-right-width: 0; border-top-width: 2px;
-}
-.pc.paysage .dock-bouton { flex-grow: 1; margin: 0 6px; padding: 4px 8px; }
+/* Recette du 18 décembre : au PC, la colonne de gauche seule ; le dock du bas s'efface. */
+.pc.paysage > .dock { display: none; }
+.navigation-categorie { flex-direction: row; align-items: center; }
+.navigation-pastille { position: relative; top: 0; left: auto; margin-left: 8px; }
 .pc.paysage > .barre { margin-left: 0; }
 .pc.paysage.vue-contemplation > .navigation-laterale, .pc.paysage.vue-minimaliste > .navigation-laterale,
 .pc.paysage.accueil-ouvert > .navigation-laterale, .pc.paysage.pause-ouverte > .navigation-laterale { display: none; }

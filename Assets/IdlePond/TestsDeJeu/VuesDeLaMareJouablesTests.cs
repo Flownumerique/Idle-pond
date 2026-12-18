@@ -49,6 +49,7 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Aucun), "le tiroir se ferme");
             Assert.That(Affiche(arbre.Q("dock")), Is.False);
+            Assert.That(Affiche(arbre.Q("navigation-laterale")), Is.False);
             Assert.That(Affiche(arbre.Q("barre")), Is.False);
             Assert.That(Affiche(arbre.Q("creuser")), Is.False, "pas d'achat sans bouton");
             Assert.That(Affiche(arbre.Q("retour-de-vue")), Is.True);
@@ -57,7 +58,8 @@ namespace IdlePond.TestsDeJeu
             racine.ChoisirLaVue(VueDeLaMare.Normale);
             yield return null;
             yield return null;
-            Assert.That(Affiche(arbre.Q("dock")), Is.True);
+            // Au PC en paysage, la colonne de gauche tient lieu de dock (recette du 18 décembre).
+            Assert.That(Affiche(arbre.Q("dock")) || Affiche(arbre.Q("navigation-laterale")), Is.True, "la navigation revient");
             Assert.That(Affiche(arbre.Q("barre")), Is.True);
             Assert.That(Affiche(arbre.Q("retour-de-vue")), Is.False);
         }

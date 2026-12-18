@@ -93,9 +93,12 @@ namespace IdlePond.Jeu.UI
             MettreLaPastille();
         }
 
+        /// Les succès arrivés depuis la dernière ouverture du Carnet (la pastille).
+        public int SuccesNouveaux => Math.Max(0, succesConnus - Math.Max(0, succesVus));
+
         void MettreLaPastille()
         {
-            var nouveaux = Math.Max(0, succesConnus - Math.Max(0, succesVus));
+            var nouveaux = SuccesNouveaux;
             Elements.Montrer(pastille, nouveaux > 0);
             if (nouveaux > 0) Elements.Poser(pastille, nouveaux.ToString(CultureInfo.InvariantCulture));
         }
