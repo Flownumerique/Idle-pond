@@ -9,6 +9,16 @@ artistique, et la ligne **monde continu / Explorer** déjà engagée (PR #218, #
 pas aux sprites du jeu ni au pipeline `outils/da/` : il livre des planches retenues, Claude les
 intègre.
 
+**Lot du 18 décembre — à relire / à recetter.** Correctifs de cadrage #29/#34 : rive au fond,
+zoom borné par la hauteur disponible et restitution du regard avant la vue d'ensemble
+([détail](CADRAGES-RETOUR-ENSEMBLE.md)). Le [dossier 4d](etudes/2026-12-18-monde-continu-4d-arbitrages.md)
+est prêt avec la mesure N-4 réexécutée ; [séance groupée](etudes/2026-12-18-seance-arbitrage-codex.md),
+[contrat #100](etudes/2026-12-18-stades-amenagements.md) et
+[catalogue commun Noue #114](etudes/2026-12-18-catalogue-commun-noue.md) proposés.
+Les trois planches de stades manquantes ont des propositions hors Git à examiner ; aucune
+n'est encore retenue. Q1/Q2 et le principe des gestes sont déjà décidés ; Q3 à Q6 restent à rendre.
+Aucun jalon, ticket ou résultat de recette Unity n'est déclaré acquis par ce lot.
+
 ---
 
 ## 1. Les règles du partage
