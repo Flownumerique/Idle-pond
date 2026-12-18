@@ -36,8 +36,13 @@ namespace IdlePond.Jeu.UI
         /// sans quoi elle ne serait qu'un téléphone agrandi.
         public const double ECHELLE_TABLETTE = 0.8;
 
-        /// Le PC se lit de plus près et à la souris : son interface est plus dense.
-        public const double ECHELLE_PC = 0.85;
+        /// <summary>
+        /// Le PC se lit de plus près et à la souris : son interface est plus dense. Refonte du
+        /// 18 décembre : 0,6 et non plus 0,85. À 1920 × 1080, une unité du .uss vaut alors 0,6
+        /// pixel : le texte courant (26 en paysage) fait ~16 px, comme sur les maquettes
+        /// validées, au lieu d'une interface de téléphone agrandie.
+        /// </summary>
+        public const double ECHELLE_PC = 0.6;
 
         public const string CLASSE_TELEPHONE = "telephone";
         public const string CLASSE_TABLETTE = "tablette";

@@ -59,7 +59,28 @@ namespace IdlePond.Jeu.UI
             pastille.Add(souffle);
             pastille.Add(Elements.Texte("souffle-doux xs", E.SOUFFLE));
 
+            // Refonte du 18 décembre : une seule ligne. La réserve (la jauge et son nom) entre
+            // le mana et le Souffle ; au téléphone en portrait, le .uss la couche en filet au
+            // pied de la barre.
+            var reserve = Elements.Conteneur("barre-reserve", "barre-reserve");
+            var rail = Elements.Conteneur("jauge barre-jauge");
+            fantome = Elements.Conteneur("jauge-fantome");
+            remplissage = Elements.Conteneur("jauge-remplissage");
+            rail.Add(fantome);
+            rail.Add(remplissage);
+            reserve.Add(rail);
+            // La jauge a un nom (ticket #23) : sans lui, un rail presque vide ne disait rien.
+            libelleDeLaJauge = Elements.Texte("doux xs barre-jauge-libelle", "", "jauge-libelle");
+            reserve.Add(libelleDeLaJauge);
+            haut.Add(reserve);
+
             var droite = Elements.Conteneur("barre-droite");
+            // « Lire l'eau » : ce que rentrer vaudrait, à côté du Souffle, toujours sous les yeux
+            // une fois le nœud appris. Hors de la pastille : elle n'apparaît qu'à l'approche
+            // d'une renaissance.
+            enRentrant = Elements.Texte("souffle xs barre-en-rentrant", "", "souffle-en-rentrant");
+            Elements.Montrer(enRentrant, false);
+            droite.Add(enRentrant);
             droite.Add(pastille);
             var roue = Elements.Conteneur("barre-reglages", "roue-reglages");
             roue.Add(new Icone(Icones.ENGRENAGE));
@@ -67,22 +88,6 @@ namespace IdlePond.Jeu.UI
             droite.Add(roue);
             haut.Add(droite);
             racine.Add(haut);
-
-            var rail = Elements.Conteneur("jauge barre-jauge");
-            fantome = Elements.Conteneur("jauge-fantome");
-            remplissage = Elements.Conteneur("jauge-remplissage");
-            rail.Add(fantome);
-            rail.Add(remplissage);
-            racine.Add(rail);
-            // La jauge a un nom (ticket #23) : sans lui, un rail presque vide ne disait rien.
-            libelleDeLaJauge = Elements.Texte("doux xs barre-jauge-libelle", "", "jauge-libelle");
-            racine.Add(libelleDeLaJauge);
-
-            // « Lire l'eau » : ce que rentrer vaudrait, sous la jauge, toujours sous les yeux une
-            // fois le nœud appris. Pas dans la pastille : un Souffle à cent chiffres la ferait déborder.
-            enRentrant = Elements.Texte("souffle xs barre-en-rentrant", "", "souffle-en-rentrant");
-            Elements.Montrer(enRentrant, false);
-            racine.Add(enRentrant);
         }
 
         /// Le solde, au dixième tant qu'un toucher rapporte une fraction de mana (ticket #18) :

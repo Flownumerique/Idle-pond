@@ -44,9 +44,29 @@ namespace IdlePond.TestsDeJeu
             arbre = racine.GetComponent<UIDocument>().rootVisualElement;
         }
 
+        /// Les trois hauteurs du volet sont celles du téléphone et de la tablette : au PC en
+        /// paysage, le panneau est une colonne fixe (refonte du 18 décembre). Ces tests se
+        /// jouent donc au format téléphone ; `Ranger` rend le format d'origine.
+        IEnumerator AuTelephone()
+        {
+            var magasin = Boucle.ObtenirOuCreerLesReglages();
+            formatDOrigine ??= magasin.Courants.Affichage;
+            magasin.Modifier(r => r with { Affichage = FormatDAffichage.Telephone });
+            yield return null;
+            yield return null;
+        }
+
+        FormatDAffichage? formatDOrigine;
+
         [TearDown]
         public void Ranger()
         {
+            if (formatDOrigine.HasValue)
+            {
+                var origine = formatDOrigine.Value;
+                Boucle.ObtenirOuCreerLesReglages().Modifier(r => r with { Affichage = origine });
+                formatDOrigine = null;
+            }
             ServicesDePartie.Oublier();
             Volet.Oublier();
         }
@@ -149,6 +169,7 @@ namespace IdlePond.TestsDeJeu
         [UnityTest, Description("navigation du 2026-12-08 (#26) : trois hauteurs, gardées tiroir par tiroir, la mare toujours jouable")]
         public IEnumerator Le_volet_a_trois_hauteurs_et_s_en_souvient()
         {
+            yield return AuTelephone();
             racine.Ouvrir(Tiroir.Toi);
             yield return new WaitForSecondsRealtime(0.5f);
             var racineVisuelle = arbre.Q("racine");
@@ -502,6 +523,7 @@ namespace IdlePond.TestsDeJeu
         [UnityTest, Description("arbitrage du 2026-12-09 (#26) : le redimensionnement et la fermeture se prennent au clavier (focus, Entrée, Espace)")]
         public IEnumerator Le_redimensionnement_et_la_fermeture_se_prennent_au_clavier()
         {
+            yield return AuTelephone();
             racine.Ouvrir(Tiroir.Toi);
             yield return new WaitForSecondsRealtime(0.5f);
             foreach (var nom in new[] { "volet-menu-bouton", "volet-reduire", "volet-agrandir", "tiroir-fermer" })
