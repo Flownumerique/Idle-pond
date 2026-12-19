@@ -27,4 +27,5 @@ La planche a révélé trois défauts, corrigés : bouton du Souffle turquoise q
 son focus invisible, survol de la colonne et du dock invisible. Phase 4, Héros (19 déc.) : en-tête court, portrait sur l'abysse, tuiles sombres en police
 pixel, sections à plat, « Grandir » en ligne d'achat (`phase4-*.webp`). Onglets fins (19 déc.) : fond de surface,
 choisi plein, turquoise dans le panneau Mare (`phase4-onglets-*.webp`). Reste : phase 4
-(Explorer, L'œuf ; le Carnet, sans maquette, est laissé tel quel) et phase 5.
+(L'œuf ; le Carnet, sans maquette, est laissé tel quel) et phase 5. Explorer, la coupe et la
+PR #221 sont confiés à Codex : `ROADMAP-CODEX.md` §2.1 bis.

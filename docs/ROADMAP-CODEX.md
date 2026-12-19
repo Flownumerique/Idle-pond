@@ -45,6 +45,33 @@ intègre.
 puis l'onglet Aménagements, les expéditions simultanées (#43, #84) et l'observatoire global
 (#57, #164), chacun avec sa note chiffrée.
 
+### 2.1 bis Refonte UI — ce que Claude laisse à Codex (19 décembre)
+
+La refonte de l'interface validée le 18 décembre (audit et maquettes :
+`docs/da/travail/2026-12-18-audit-ui/`, artifact « Maquettes UI IdlePond — phase 0 ») est
+appliquée par Claude partout **sauf sur la ligne Explorer / monde continu**, qui reste à Codex.
+Le système de composants est déjà sur `main` (PR #230 à #234) : Codex l'applique, il ne le
+redéfinit pas.
+
+| Ordre | Travail | Fichiers | Sortie |
+|---|---|---|---|
+| 1 | **Rebaser la PR #221** (brouillon, `feat/mare-territoires`) sur `main` : elle touche `Mare.uss`, `Mare.cs` et `RacineDeLInterface.cs`, que la refonte a beaucoup changés. Garder les règles de la refonte (onglets fins, lignes d'achat compactes, tailles en jetons) et y reposer les territoires. | `Mare.uss`, `Mare.cs`, `TerritoiresDeLaMare.cs`, `ContexteDeLaMare.cs` | #221 prête, suites Unity vertes |
+| 2 | **Panneau Explorer** (`#tiroir-debloquer`) d'après le système : en-tête court, sections à plat séparées d'un filet (comme le panneau Héros), noms de lieux et prix en Jersey 15 (`--t-lieu`, `--t-prix`), fiche de chaque cavité en tuiles sombres (`.tuile`, fond abysse), « Voir la carte des profondeurs » en bouton sobre. Aucune maquette d'Explorer n'existe : en proposer une (artifact ou planche) et la faire valider **avant** de coder, comme prévu en 4e. | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | maquette validée, puis panneau |
+| 3 | **Commandes de la coupe sur la scène** (« De près / Le lieu / Ensemble », « Remonter voir », « Redescendre », zoom, « On regarde à … brasses ») : elles chevauchent la pastille du lieu et l'expédition (problème 2 de l'audit, `pc-explorer.webp`). Les regrouper dans un seul bloc pixel, à droite, sans recouvrir les pastilles, aux quatre formats. | `Visite.cs`, `CoupeInteractive.cs` | captures `ui-*-explorer` sans chevauchement |
+
+Règles à tenir, vérifiées par les tests de la planche (`PlancheDesComposantsTests`) :
+
+- toute règle `:hover`, `:active` ou `:focus` ajoutée dans `Mare.uss` a sa classe jumelle
+  (`.etat-survol`, `.etat-enfonce`, `.etat-focus`) dans le même sélecteur, sinon
+  `Chaque_pseudo_classe_a_sa_jumelle` échoue ;
+- tailles, marges et couleurs par jetons (`Theme.uss` : `--e-1`…`--e-6`, `--t-*`,
+  `--couleur-*`) ; jamais de taille en dur dans la police pixel ;
+- captures de contrôle (`outils/unity.sh captures`) avant et après, aux quatre formats, déposées en
+  WebP dans le dossier de l'audit ; une ligne d'avancement dans son `README.md`.
+
+Claude, de son côté, fait L'œuf, puis la phase 5 (accueil sur la vraie mare, pause, réglages,
+retour d'absence, ressenti) ; il ne touche pas aux fichiers listés ci-dessus.
+
 ### 2.2 Planches de direction artistique
 
 Prioritaires : elles débloquent du travail d'intégration déjà prêt chez Claude.
