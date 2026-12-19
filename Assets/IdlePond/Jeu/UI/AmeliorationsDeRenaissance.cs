@@ -148,27 +148,32 @@ namespace IdlePond.Jeu.UI
         Carte NouvelleCarte(AmeliorationDeRenaissance amelioration, Espece espece, Action<string> surAmelioration)
         {
             var carte = new Carte { Amelioration = amelioration, Espece = espece };
-            carte.Racine = Elements.Conteneur("carte carte-d-amelioration", "amelioration-" + amelioration.Id);
+            carte.Racine = Elements.Conteneur("carte carte-d-amelioration ligne-d-achat", "amelioration-" + amelioration.Id);
+            // Refonte UI, phase 4 : une ligne d'achat, comme « Grandir » — ce que l'amélioration
+            // fait à gauche, le bouton compact à droite, la raison d'attendre sous les infos.
+            var infos = Elements.Conteneur("ligne-d-achat-infos");
+            carte.Racine.Add(infos);
             var entete = Elements.Conteneur("rangee entre");
             carte.Nom = Elements.Texte("titre base", espece == null ? NomDe(amelioration) : "", "nom-" + amelioration.Id);
             entete.Add(carte.Nom);
             carte.Rang = Elements.Texte("chiffre tu xs", "", "rang-" + amelioration.Id);
             entete.Add(carte.Rang);
-            carte.Racine.Add(entete);
-            carte.Racine.Add(Elements.Texte("doux xs portee-d-amelioration", Format.Remplir(E.PORTEE, PorteeDe(amelioration)),
+            infos.Add(entete);
+            infos.Add(Elements.Texte("doux xs portee-d-amelioration", Format.Remplir(E.PORTEE, PorteeDe(amelioration)),
                 "portee-" + amelioration.Id));
-            if (espece == null) carte.Racine.Add(Elements.Texte("tu xs", EffetDe(amelioration)));
+            if (espece == null) infos.Add(Elements.Texte("tu xs", EffetDe(amelioration)));
             // Une tribu : ralliée, connue mais pas ralliée, ou aperçue — dit clairement.
             carte.Etat = Elements.Texte("doux xs etat-de-tribu", "", "etat-" + amelioration.Id);
-            carte.Racine.Add(carte.Etat);
+            infos.Add(carte.Etat);
             Elements.Montrer(carte.Etat, espece != null);
             // Ticket #58 : ce qu'un rang de plus change vraiment, avant » après.
             carte.Effet = Elements.Texte("souffle xs apercu-d-amelioration", "", "effet-" + amelioration.Id);
-            carte.Racine.Add(carte.Effet);
+            infos.Add(carte.Effet);
 
             var id = amelioration.Id;
-            carte.Achat = new BoutonDAchat("bouton-souffle", E.AMELIORER, () => surAmelioration(id));
+            carte.Achat = new BoutonDAchat("bouton-compact bouton-souffle", E.AMELIORER, () => surAmelioration(id));
             carte.Racine.Add(carte.Achat.Racine);
+            carte.Achat.PoserLaRaisonDans(infos);
             cartes.Add(carte);
             return carte;
         }

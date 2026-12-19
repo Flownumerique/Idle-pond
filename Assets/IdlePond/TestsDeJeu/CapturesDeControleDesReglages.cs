@@ -38,7 +38,7 @@ namespace IdlePond.TestsDeJeu
         static readonly (string Nom, Tiroir Tiroir)[] VUES =
         {
             ("mare", Tiroir.Aucun), ("toi", Tiroir.Toi), ("especes", Tiroir.Especes), ("reglages", Tiroir.Reglages),
-            ("bibliotheque", Tiroir.Journal), ("debloquer", Tiroir.Debloquer),
+            ("bibliotheque", Tiroir.Journal), ("debloquer", Tiroir.Debloquer), ("oeuf", Tiroir.Oeuf),
         };
 
         [UnityTest]
@@ -120,6 +120,14 @@ namespace IdlePond.TestsDeJeu
                             yield return new WaitForSeconds(0.6f);
                             Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-toi-grandir.png"));
                             defilement.scrollOffset = Vector2.zero;
+                        }
+                        // Refonte, phase 4 : la seconde page de l'œuf, dépenser le Souffle.
+                        if (vue.Tiroir == Tiroir.Oeuf)
+                        {
+                            yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("oeuf-souffle"));
+                            yield return new WaitForSeconds(0.6f);
+                            Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-oeuf-souffle.png"));
+                            yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("oeuf-rentrer"));
                         }
                     }
                     // Revue #66 : deux pages de réglages, les plus denses.

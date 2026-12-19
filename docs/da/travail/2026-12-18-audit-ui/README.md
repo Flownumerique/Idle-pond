@@ -26,6 +26,8 @@ planche « Six états » et « Cadres pixel » (`phase2-composants-*.webp`, norm
 La planche a révélé trois défauts, corrigés : bouton du Souffle turquoise quand on l'enfonce,
 son focus invisible, survol de la colonne et du dock invisible. Phase 4, Héros (19 déc.) : en-tête court, portrait sur l'abysse, tuiles sombres en police
 pixel, sections à plat, « Grandir » en ligne d'achat (`phase4-*.webp`). Onglets fins (19 déc.) : fond de surface,
-choisi plein, turquoise dans le panneau Mare (`phase4-onglets-*.webp`). Reste : phase 4
-(L'œuf ; le Carnet, sans maquette, est laissé tel quel) et phase 5. Explorer, la coupe et la
+choisi plein, turquoise dans le panneau Mare (`phase4-onglets-*.webp`). L'œuf (19 déc.) : sans maquette,
+il reprend le panneau Héros — titre pixel en or, œuf sur l'abysse, tuiles sombres ; les
+améliorations du Souffle en lignes d'achat, bouton compact à droite (`phase4-oeuf-*.webp`, avant :
+`phase4-oeuf-avant-*`). Le Carnet, sans maquette, est laissé tel quel. Reste : phase 5. Explorer, la coupe et la
 PR #221 sont confiés à Codex : `ROADMAP-CODEX.md` §2.1 bis.
