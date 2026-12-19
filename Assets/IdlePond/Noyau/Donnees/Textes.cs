@@ -1227,7 +1227,11 @@ namespace IdlePond.Noyau.Donnees
             public const string CONTINUER = "Continuer";
             public const string QUITTER = "Quitter";
             public const string ACCUEIL_MANA = "{0} de mana";
-            public const string ACCUEIL_ABSENT = "absent {0}";
+            /// Refonte UI, phase 5 : la ligne de la partie sur l'accueil (« ta partie · il y a 2 h »).
+            public const string ACCUEIL_ABSENT = "il y a {0}";
+            public const string ACCUEIL_TA_PARTIE = "ta partie";
+            /// Le bouton de l'accueil, à côté de Réglages (maquette) ; le tiroir garde son titre long.
+            public const string ACCUEIL_SAUVEGARDE = "Sauvegarde";
             /* Ticket #48 : quel build tourne. */
             public const string VERSION_DU_BUILD = "version {0} · {1} · {2} UTC";
             public const string VERSION_LOCALE = "version {0} · build local, sans identité";

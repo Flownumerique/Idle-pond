@@ -29,5 +29,10 @@ pixel, sections à plat, « Grandir » en ligne d'achat (`phase4-*.webp`). Ongle
 choisi plein, turquoise dans le panneau Mare (`phase4-onglets-*.webp`). L'œuf (19 déc.) : sans maquette,
 il reprend le panneau Héros — titre pixel en or, œuf sur l'abysse, tuiles sombres ; les
 améliorations du Souffle en lignes d'achat, bouton compact à droite (`phase4-oeuf-*.webp`, avant :
-`phase4-oeuf-avant-*`). Le Carnet, sans maquette, est laissé tel quel. Reste : phase 5. Explorer, la coupe et la
+`phase4-oeuf-avant-*`). Le Carnet, sans maquette, est laissé tel quel. Phase 5, accueil et pause (19 déc.) : voile
+d'abysse plus dense, titre pixel ombré, un seul menu dans le cadre de terre — la partie sur
+l'abysse (point, lieu, « ta partie · il y a … », mana en police pixel), « Continuer », Réglages et
+Sauvegarde côte à côte ; la pause reprend ce menu, gestes secondaires par paires, réglages rapides
+à côté en paysage au doigt (`phase5-*.webp` ; avant : `pc-accueil.webp`, `pc-pause.webp`). Reste
+(phase 5) : retour d'absence, ressenti (chiffres qui s'envolent à l'achat, transitions courtes). Explorer, la coupe et la
 PR #221 sont confiés à Codex : `ROADMAP-CODEX.md` §2.1 bis.

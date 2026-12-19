@@ -15,7 +15,7 @@ namespace IdlePond.Jeu.UI
     /// au lieu d'un résumé à zéro, et ne propose rien qui écrase quoi que ce soit.
     /// </summary>
     public sealed record ResumeDeLaPartie(string Principal, string Lieu, string Mana, string Absence, string Vie,
-        string Avertissement = null)
+        string Avertissement = null, string Montant = null)
     {
         public static ResumeDeLaPartie De(EtatJeu etat, AbsenceCreditee absence, bool premiereFois,
             LectureDeLaSauvegarde lecture = LectureDeLaSauvegarde.Lue)
@@ -31,7 +31,9 @@ namespace IdlePond.Jeu.UI
                 Format.Remplir(E.ACCUEIL_MANA, Format.Montant(etat.Cycle.ManaCourant)),
                 absence != null ? Format.Remplir(E.ACCUEIL_ABSENT, Format.Duree(absence.SecondesCreditees)) : null,
                 renaissances > 0 ? Format.Remplir(E.VIE_NUMERO, renaissances + 1) : null,
-                lecture == LectureDeLaSauvegarde.RepriseDuSecours ? E.PARTIE_REPRISE_DU_SECOURS : null);
+                lecture == LectureDeLaSauvegarde.RepriseDuSecours ? E.PARTIE_REPRISE_DU_SECOURS : null,
+                // Refonte UI, phase 5 : l'accueil dit le montant seul, en police pixel.
+                Format.Montant(etat.Cycle.ManaCourant));
         }
     }
 }
