@@ -4304,3 +4304,50 @@
 .portrait #tiroir-toi .fiche-tete.fiche-tete-grande > .vignette-heros {
     height: 220px;
 }
+
+/* — Les filtres deviennent des onglets fins (maquette « PC — Mare ouvert ») : un fond de
+   surface sans bordure, l'onglet choisi plein ; le survol souligne, sans changer de fond (le
+   choisi garde sa couleur) ; éteint, un simple contour. Au doigt, la cible reste haute. — */
+.filtres {
+    margin-bottom: var(--e-4);
+}
+
+.filtre {
+    min-height: 100px;
+    margin: 0 var(--e-2) var(--e-2) 0;
+    padding: 0 var(--e-5);
+    border-width: 0;
+    background-color: var(--couleur-surface);
+}
+
+.filtre > .texte {
+    font-size: var(--t-sm);
+    -unity-font-style: bold;
+}
+
+.pc .filtre {
+    min-height: 60px;
+    margin: 0 var(--e-2) var(--e-2) 0;
+    padding: 0 var(--e-5);
+}
+
+.pc .filtre:hover,
+.filtre.etat-survol {
+    border-bottom-width: 4px;
+    border-color: var(--couleur-jour-doux);
+}
+
+.filtre.inactif {
+    border-width: 2px;
+}
+
+/* Dans le panneau Mare, on dépense du mana : l'onglet choisi est à sa couleur (maquette). */
+.pages-de-la-mare > .filtre.actif,
+.filtres-especes > .filtre.actif {
+    background-color: var(--couleur-mana);
+}
+
+.pages-de-la-mare > .filtre.actif > .texte,
+.filtres-especes > .filtre.actif > .texte {
+    color: var(--couleur-abysse);
+}

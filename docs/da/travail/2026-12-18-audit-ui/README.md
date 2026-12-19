@@ -25,5 +25,6 @@ ayant sa classe jumelle (`.etat-survol`, `.etat-enfonce`, `.etat-focus`), vérif
 planche « Six états » et « Cadres pixel » (`phase2-composants-*.webp`, normal et contraste).
 La planche a révélé trois défauts, corrigés : bouton du Souffle turquoise quand on l'enfonce,
 son focus invisible, survol de la colonne et du dock invisible. Phase 4, Héros (19 déc.) : en-tête court, portrait sur l'abysse, tuiles sombres en police
-pixel, sections à plat, « Grandir » en ligne d'achat (`phase4-*.webp`). Reste : phase 4
-(Explorer, Carnet, L'œuf ; filtres en onglets fins) et phase 5.
+pixel, sections à plat, « Grandir » en ligne d'achat (`phase4-*.webp`). Onglets fins (19 déc.) : fond de surface,
+choisi plein, turquoise dans le panneau Mare (`phase4-onglets-*.webp`). Reste : phase 4
+(Explorer, L'œuf ; le Carnet, sans maquette, est laissé tel quel) et phase 5.
