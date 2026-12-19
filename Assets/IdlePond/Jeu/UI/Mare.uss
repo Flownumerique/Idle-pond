@@ -4283,18 +4283,21 @@
     background-color: var(--couleur-abysse);
 }
 
-.ligne-grandir {
+.ligne-grandir,
+.ligne-d-achat {
     flex-direction: row;
     align-items: flex-start;
 }
 
-.grandir-infos {
+.grandir-infos,
+.ligne-d-achat-infos {
     flex-grow: 1;
     flex-shrink: 1;
     margin-right: var(--e-4);
 }
 
-.ligne-grandir > .bouton-compact {
+.ligne-grandir > .bouton-compact,
+.ligne-d-achat > .bouton-compact {
     min-width: 170px;
     margin: 0;
     padding: 10px 18px;
@@ -4350,4 +4353,61 @@
 .pages-de-la-mare > .filtre.actif > .texte,
 .filtres-especes > .filtre.actif > .texte {
     color: var(--couleur-abysse);
+}
+
+/* — Le panneau L'œuf (refonte, phase 4) : sans maquette propre, il reprend le panneau Héros.
+   Le titre « Rentrer dans l'œuf » en police pixel, l'œuf sur l'abysse, les deux chiffres en
+   tuiles sombres (le Souffle en or, la capacité en turquoise) ; les améliorations du Souffle
+   deviennent des lignes d'achat à plat, séparées d'un filet, bouton compact à droite. Le bilan
+   du retour et l'aperçu de « Tout améliorer » restent des cartes : ils sont passagers. — */
+#tiroir-oeuf .vignette-oeuf {
+    background-color: var(--couleur-abysse);
+}
+
+#tiroir-oeuf .fiche-tete > .fiche-noms > .titre {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-xxl);
+    color: var(--couleur-souffle);
+}
+
+#tiroir-oeuf .fiche-tete {
+    margin-bottom: var(--e-4);
+}
+
+#tiroir-oeuf .tuile {
+    width: 49%;
+    margin-bottom: var(--e-2);
+    padding: var(--e-3) var(--e-4);
+    border-width: 0;
+    background-color: var(--couleur-abysse);
+}
+
+#tiroir-oeuf .tuile > .chiffre {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-xl);
+    margin-top: var(--e-1);
+}
+
+#tiroir-oeuf .carte-d-amelioration,
+#tiroir-oeuf .carte-vers-les-tribus {
+    margin: 0;
+    padding: var(--e-4) 0;
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-color: var(--couleur-abysse);
+    background-color: var(--transparent);
+}
+
+#tiroir-oeuf .carte-d-amelioration:focus,
+#tiroir-oeuf .carte-d-amelioration.etat-focus,
+#tiroir-oeuf .carte-vers-les-tribus:focus,
+#tiroir-oeuf .carte-vers-les-tribus.etat-focus {
+    border-color: var(--couleur-souffle);
+}
+
+#tiroir-oeuf .garde-des-reliques {
+    border-width: 0;
+    background-color: var(--couleur-abysse);
 }
