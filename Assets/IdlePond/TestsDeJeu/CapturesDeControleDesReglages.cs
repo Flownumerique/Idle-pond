@@ -152,6 +152,13 @@ namespace IdlePond.TestsDeJeu
                         Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-volet-replie.png"));
                     }
                     interfaceDeLaMare.ChoisirLaHauteur(HauteurDuVolet.Intermediaire);
+                    // Refonte, phase 5 : la pause, le menu de l'accueil dans son cadre.
+                    interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
+                    yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("roue-reglages"));
+                    yield return new WaitForSeconds(0.6f);
+                    Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-pause.png"));
+                    yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("pause-reprendre"));
+                    yield return new WaitForSeconds(0.4f);
                     // Navigation du 2026-12-08 (#46) : le cadrage de près, tiroir fermé.
                     interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
                     var scene = Object.FindAnyObjectByType<IdlePond.Jeu.Scene.SceneDeLaMare>();

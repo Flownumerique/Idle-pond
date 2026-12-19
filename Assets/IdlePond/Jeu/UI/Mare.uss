@@ -1995,6 +1995,7 @@
 .accueil-ouvert .retour,
 .accueil-ouvert .annonces,
 .pause-ouverte .barre,
+.pause-ouverte .visite,
 .pause-ouverte .dock,
 .pause-ouverte .lieu,
 .pause-ouverte .creuser,
@@ -3647,7 +3648,7 @@
 .visite-ici,
 .visite-aide,
 .visite-repere,
-.accueil-resume,
+.accueil-menu,
 .carte-des-profondeurs {
     background-image: url("Cadres/cadre.png");
     -unity-slice-left: 4;
@@ -4410,4 +4411,194 @@
 #tiroir-oeuf .garde-des-reliques {
     border-width: 0;
     background-color: var(--couleur-abysse);
+}
+
+/* — L'accueil et la pause (refonte, phase 5 ; maquettes « PC — Accueil », « Téléphone —
+   Accueil ») : la mare sous un voile d'abysse plus dense ; le titre pixel avec son ombre ; un
+   seul menu dans le cadre de terre — la partie sur l'abysse (un point, le lieu, la ligne de la
+   partie, le mana en police pixel), « Continuer », puis les gestes secondaires par paires.
+   Mesures de la maquette : 520 px au PC (× 1/0,6), 334 px au téléphone (× 2,77). — */
+.accueil {
+    background-color: rgba(11, 23, 22, 0.68);
+}
+
+.accueil-titre,
+.pause-titre {
+    font-size: 120px;
+    letter-spacing: 2px;
+    text-shadow: 0 6px 0 rgb(22, 62, 68);
+}
+
+.accueil-sous-titre {
+    margin: 0 0 var(--e-6) 0;
+    font-size: var(--t-lg);
+    color: var(--couleur-jour);
+}
+
+.accueil-colonne,
+.pc .accueil-colonne,
+.tablette .accueil-colonne {
+    max-width: 960px;
+    align-items: center;
+}
+
+.accueil-menu {
+    width: 100%;
+    max-width: 900px;
+    padding: 24px;
+}
+
+.accueil-resume,
+.paysage .accueil-resume {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 0 16px 0;
+    padding: 20px 24px;
+    background-color: var(--couleur-abysse);
+}
+
+.accueil-point {
+    width: 16px;
+    height: 16px;
+    margin-right: 24px;
+    background-color: var(--couleur-densite);
+}
+
+.accueil-resume-noms {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.accueil-mana {
+    margin: 0 0 0 var(--e-4);
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-xxl);
+}
+
+.accueil-menu > .accueil-principal {
+    height: 100px;
+    margin: 0;
+    border-bottom-width: 8px;
+    border-color: rgb(47, 154, 128);
+}
+
+.accueil-principal-texte {
+    font-size: var(--t-xl);
+    -unity-font-style: bold;
+}
+
+/* Sans :last-child en UI Toolkit : l'écart se pose au-dessus de ce qui suit le bouton principal. */
+.accueil-paire {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+.accueil-paire > .bouton,
+.accueil-menu > .bouton-sobre {
+    height: 90px;
+    min-height: 0;
+    margin: 0;
+}
+
+.accueil-menu > .bouton-sobre {
+    margin-top: 16px;
+}
+
+.accueil-paire > .bouton {
+    width: 49%;
+    padding: 0 var(--e-2);
+}
+
+.accueil-paire > .bouton > .texte,
+.accueil-menu > .bouton-sobre > .texte {
+    font-size: var(--t-lg);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.accueil-menu > .accueil-avertissement {
+    margin: 0 0 16px 0;
+}
+
+.pause .accueil-menu {
+    margin-bottom: var(--e-4);
+}
+
+.portrait .accueil-menu > .accueil-principal {
+    height: 144px;
+}
+
+.portrait .accueil-paire > .bouton,
+.portrait .accueil-menu > .bouton-sobre {
+    height: 127px;
+}
+
+.portrait .accueil-paire,
+.portrait .accueil-menu > .bouton-sobre {
+    margin-top: 28px;
+}
+
+.portrait .accueil-resume {
+    margin-bottom: 28px;
+    padding: 32px 38px;
+}
+
+.portrait .accueil-point {
+    width: 28px;
+    height: 28px;
+    margin-right: 38px;
+}
+
+.paysage .accueil-titre {
+    font-size: 96px;
+}
+
+/* Au téléphone, le sous-titre tient sur une ligne, comme sur la maquette ; les paires de la
+   pause (« Contempler la mare ») aussi. */
+.portrait .accueil-sous-titre,
+.portrait .accueil-paire > .bouton > .texte {
+    font-size: var(--t-base);
+}
+
+/* En paysage au doigt, la hauteur manque : la pause pose ses réglages rapides à côté du menu,
+   et la version de l'accueil descend sous le cadre. */
+.paysage.telephone .pause .accueil-colonne,
+.paysage.tablette .pause .accueil-colonne {
+    max-width: 2200px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.paysage.telephone .pause .pause-titre,
+.paysage.telephone .pause .accueil-sous-titre,
+.paysage.telephone .pause .pause-sauvegarde,
+.paysage.tablette .pause .pause-titre,
+.paysage.tablette .pause .accueil-sous-titre,
+.paysage.tablette .pause .pause-sauvegarde {
+    width: 100%;
+}
+
+.paysage.telephone .pause .accueil-menu,
+.paysage.tablette .pause .accueil-menu {
+    max-width: 800px;
+    margin: 0 var(--e-5) 0 0;
+}
+
+.paysage.telephone .pause .pause-rapides,
+.paysage.tablette .pause .pause-rapides {
+    width: 620px;
+    margin-top: 0;
+}
+
+.paysage .accueil-version {
+    bottom: 8px;
+}
+
+/* « Contempler la mare » tient sur une ligne dans la paire de la pause, au téléphone. */
+.portrait .pause .accueil-paire > .bouton > .texte {
+    font-size: var(--t-sm);
 }

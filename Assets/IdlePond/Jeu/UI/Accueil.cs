@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine.UIElements;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
@@ -26,7 +27,6 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement resume;
         readonly Label lieu;
         readonly Label mana;
-        readonly Label absence;
         readonly Label vie;
         readonly Label avertissement;
 
@@ -47,29 +47,36 @@ namespace IdlePond.Jeu.UI
             colonne.Add(Elements.Texte("titre accueil-titre", E.TITRE));
             colonne.Add(Elements.Texte("doux base accueil-sous-titre", E.ACCUEIL_SOUS_TITRE));
 
-            resume = Elements.Conteneur("carte accueil-resume", "accueil-resume");
-            lieu = Elements.Texte("titre lg");
-            mana = Elements.Texte("chiffre mana base");
-            absence = Elements.Texte("doux sm");
+            // Refonte UI, phase 5 (maquette « PC — Accueil ») : un seul menu dans un cadre pixel —
+            // la partie sur l'abysse, « Continuer », puis Réglages et Sauvegarde côte à côte.
+            var menu = Elements.Conteneur("accueil-menu", "accueil-menu");
+            resume = Elements.Conteneur("accueil-resume", "accueil-resume");
+            resume.Add(Elements.Conteneur("accueil-point"));
+            var noms = Elements.Conteneur("accueil-resume-noms");
+            lieu = Elements.Texte("gras lg");
             vie = Elements.Texte("doux sm", "", "accueil-vie");
-            resume.Add(lieu);
+            noms.Add(lieu);
+            noms.Add(vie);
+            resume.Add(noms);
+            mana = Elements.Texte("chiffre mana accueil-mana", "", "accueil-mana");
             resume.Add(mana);
-            resume.Add(vie);
-            resume.Add(absence);
-            colonne.Add(resume);
+            menu.Add(resume);
 
             avertissement = Elements.Texte("carte base accueil-avertissement", "", "accueil-avertissement");
-            colonne.Add(avertissement);
+            menu.Add(avertissement);
 
             var bouton = Elements.Conteneur("bouton accueil-principal", "accueil-principal");
             principal = Elements.Texte("base titre accueil-principal-texte", "", "accueil-principal-libelle");
             bouton.Add(principal);
             bouton.AddManipulator(new Clic(Entrer));
-            colonne.Add(bouton);
+            menu.Add(bouton);
 
-            colonne.Add(BoutonSobre(E.REGLAGES, "accueil-reglages", reglages));
-            colonne.Add(BoutonSobre(E.ACCUEIL_GERER_LA_PARTIE, "accueil-partie", gererLaPartie));
-            if (quitterDisponible) colonne.Add(BoutonSobre(E.QUITTER, "accueil-quitter", quitter));
+            var paire = Elements.Conteneur("accueil-paire");
+            paire.Add(BoutonSobre(E.REGLAGES, "accueil-reglages", reglages));
+            paire.Add(BoutonSobre(E.ACCUEIL_SAUVEGARDE, "accueil-partie", gererLaPartie));
+            menu.Add(paire);
+            if (quitterDisponible) menu.Add(BoutonSobre(E.QUITTER, "accueil-quitter", quitter));
+            colonne.Add(menu);
 
             racine.Add(colonne);
             racine.Add(Elements.Texte("tu xs accueil-version", version, "accueil-version"));
@@ -89,11 +96,11 @@ namespace IdlePond.Jeu.UI
             Elements.Poser(principal, r.Principal);
             Elements.Montrer(resume, r.Lieu != null);
             Elements.Poser(lieu, r.Lieu ?? "");
-            Elements.Poser(mana, r.Mana ?? "");
-            Elements.Poser(absence, r.Absence ?? "");
-            Elements.Montrer(absence, r.Absence != null);
-            Elements.Poser(vie, r.Vie ?? "");
-            Elements.Montrer(vie, r.Vie != null);
+            Elements.Poser(mana, r.Montant ?? r.Mana ?? "");
+            // Une ligne : la vie (ou « ta partie ») et l'absence, comme sur la maquette.
+            Elements.Poser(vie, r.Vie != null || r.Absence != null
+                ? string.Join(" · ", new[] { r.Vie ?? E.ACCUEIL_TA_PARTIE, r.Absence }.Where(t => t != null))
+                : E.ACCUEIL_TA_PARTIE);
             Elements.Poser(avertissement, r.Avertissement ?? "");
             Elements.Montrer(avertissement, r.Avertissement != null);
             Ouvert = true;

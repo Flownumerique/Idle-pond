@@ -47,19 +47,27 @@ namespace IdlePond.Jeu.UI
             colonne.Add(Elements.Texte("titre pause-titre", E.PAUSE));
             colonne.Add(Elements.Texte("doux base accueil-sous-titre pause-sous-titre", E.PAUSE_SOUS_TITRE));
 
+            // Refonte UI, phase 5 : le menu de l'accueil, dans le même cadre pixel ; les gestes
+            // secondaires vont par paires.
+            var menu = Elements.Conteneur("accueil-menu", "pause-menu");
             var reprendre = Elements.Conteneur("bouton accueil-principal", "pause-reprendre");
             reprendre.Add(Elements.Texte("base titre accueil-principal-texte", E.REPRENDRE));
             reprendre.AddManipulator(new Clic(Fermer));
-            colonne.Add(reprendre);
+            menu.Add(reprendre);
             // Ticket #46 : regarder la mare sans l'interface, ou avec le seul mana.
             if (surVue != null)
             {
-                colonne.Add(BoutonSobre(E.CONTEMPLER_LA_MARE, "pause-contempler", () => surVue(VueDeLaMare.Contemplation)));
-                colonne.Add(BoutonSobre(E.AFFICHAGE_MINIMAL, "pause-minimal", () => surVue(VueDeLaMare.Minimaliste)));
+                var vues = Elements.Conteneur("accueil-paire");
+                vues.Add(BoutonSobre(E.CONTEMPLER_LA_MARE, "pause-contempler", () => surVue(VueDeLaMare.Contemplation)));
+                vues.Add(BoutonSobre(E.AFFICHAGE_MINIMAL, "pause-minimal", () => surVue(VueDeLaMare.Minimaliste)));
+                menu.Add(vues);
             }
-            colonne.Add(BoutonSobre(E.REGLAGES, "pause-reglages", reglages));
-            colonne.Add(BoutonSobre(E.ECRAN_D_ACCUEIL, "pause-accueil", ecranDAccueil));
-            if (quitterDisponible) colonne.Add(BoutonSobre(E.QUITTER, "pause-quitter", quitter));
+            var paire = Elements.Conteneur("accueil-paire");
+            paire.Add(BoutonSobre(E.REGLAGES, "pause-reglages", reglages));
+            paire.Add(BoutonSobre(E.ECRAN_D_ACCUEIL, "pause-accueil", ecranDAccueil));
+            menu.Add(paire);
+            if (quitterDisponible) menu.Add(BoutonSobre(E.QUITTER, "pause-quitter", quitter));
+            colonne.Add(menu);
 
             var rapides = Elements.Conteneur("carte pause-rapides");
             rapides.Add(Elements.Texte("doux sm", E.REGLAGES_RAPIDES));
