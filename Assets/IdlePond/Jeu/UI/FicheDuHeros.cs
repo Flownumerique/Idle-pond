@@ -80,7 +80,7 @@ namespace IdlePond.Jeu.UI
             // Ticket #20 : les marques des lieux, nommées, sous le portrait et ses points.
             marques = new MarquesDuHeros(racine, id => dessin.Choisir(id));
 
-            var carte = Elements.Conteneur("carte");
+            var carte = Elements.Conteneur("carte fiche-sejour");
             var ligne = Elements.Conteneur("rangee entre");
             ligne.Add(Elements.Texte("doux sm", E.GAIN_DU_SEJOUR));
             sejour = Elements.Texte("chiffre mana base");
@@ -89,12 +89,12 @@ namespace IdlePond.Jeu.UI
             racine.Add(carte);
 
             var grille = Elements.Conteneur("grille");
-            captation = Tuile(grille, E.FICHE_CAPTATION);
+            captation = Tuile(grille, E.FICHE_CAPTATION, "mana");
             contenance = Tuile(grille, E.FICHE_CONTENANCE);
-            parToucher = Tuile(grille, E.FICHE_PAR_TOUCHER);
+            parToucher = Tuile(grille, E.FICHE_PAR_TOUCHER, "mana");
             sejourParToucher = Elements.Texte("doux xs");
             parToucher.parent.Add(sejourParToucher);
-            retours = Tuile(grille, E.FICHE_RETOURS);
+            retours = Tuile(grille, E.FICHE_RETOURS, "souffle");
             racine.Add(grille);
 
             // Ce que la tuile « Ce que tu peux porter » veut dire (ticket #23) : sans cela, 8 k à
@@ -132,11 +132,11 @@ namespace IdlePond.Jeu.UI
             racine.Add(savoir);
         }
 
-        static Label Tuile(VisualElement grille, string nom)
+        static Label Tuile(VisualElement grille, string nom, string couleur = "")
         {
             var tuile = Elements.Conteneur("tuile");
             tuile.Add(Elements.Texte("doux xs", nom));
-            var valeur = Elements.Texte("chiffre lg");
+            var valeur = Elements.Texte(("chiffre lg " + couleur).Trim());
             tuile.Add(valeur);
             grille.Add(tuile);
             return valeur;

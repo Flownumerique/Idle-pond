@@ -4200,3 +4200,107 @@
 .dock-bouton.etat-survol {
     background-color: var(--couleur-surface);
 }
+
+/* ═══ Refonte du 18 décembre, phase 4 : l'en-tête des panneaux et le panneau Héros ═══════
+   Maquette « PC — Héros » : un en-tête court (titre pixel, une ligne dessous) ; le portrait
+   sur l'abysse ; les chiffres en tuiles sombres, en police pixel ; « Grandir » en ligne
+   d'achat, le bouton à droite ; plus de cartes empilées : des sections à plat, séparées d'un
+   filet d'abysse. */
+.tiroir-titres > .doux {
+    font-size: var(--t-xs);
+    margin-top: 2px;
+}
+
+.pc .tiroir-tete {
+    padding: 18px var(--marge) 12px var(--marge);
+}
+
+#tiroir-toi .vignette-heros {
+    background-color: var(--couleur-abysse);
+}
+
+#tiroir-toi .fiche-tete-grande > .fiche-noms > .titre {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-xxl);
+    color: var(--couleur-souffle);
+}
+
+#tiroir-toi .fiche-tete {
+    margin-bottom: var(--e-4);
+}
+
+#tiroir-toi .grille {
+    margin-bottom: var(--e-2);
+}
+
+#tiroir-toi .tuile {
+    width: 49%;
+    margin-bottom: var(--e-2);
+    padding: var(--e-3) var(--e-4);
+    border-width: 0;
+    background-color: var(--couleur-abysse);
+}
+
+#tiroir-toi .tuile > .chiffre {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-xl);
+    margin-top: var(--e-1);
+}
+
+#tiroir-toi .carte {
+    margin: 0;
+    padding: var(--e-4) 0;
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-color: var(--couleur-abysse);
+    background-color: var(--transparent);
+}
+
+#tiroir-toi .carte:focus,
+#tiroir-toi .carte.etat-focus {
+    border-color: var(--couleur-souffle);
+}
+
+#tiroir-toi .marque-ligne {
+    min-height: 64px;
+    margin-top: 0;
+    padding: 0 var(--e-2);
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-color: var(--couleur-abysse);
+    background-color: var(--transparent);
+}
+
+#tiroir-toi .marque-ligne.choisi {
+    border-width: 2px;
+    border-bottom-width: 4px;
+    border-color: var(--couleur-souffle);
+}
+
+#tiroir-toi .marque-fiche {
+    background-color: var(--couleur-abysse);
+}
+
+.ligne-grandir {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.grandir-infos {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: var(--e-4);
+}
+
+.ligne-grandir > .bouton-compact {
+    min-width: 170px;
+    margin: 0;
+    padding: 10px 18px;
+}
+
+/* Au téléphone, le portrait laisse voir les chiffres sous lui. */
+.portrait #tiroir-toi .fiche-tete.fiche-tete-grande > .vignette-heros {
+    height: 220px;
+}

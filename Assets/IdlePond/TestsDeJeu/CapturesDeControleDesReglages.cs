@@ -112,6 +112,15 @@ namespace IdlePond.TestsDeJeu
                         yield return new WaitForSeconds(0.6f);
                         Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-{vue.Nom}.png"));
                         if (vue.Tiroir == Tiroir.Aucun) yield return CapturerUnToucher(document, horloge, rt, Path.Combine(dossier, $"ui-{cadre.Nom}-toucher.png"));
+                        // Refonte, phase 4 : le bas du panneau Héros, « Grandir » en ligne d'achat.
+                        if (vue.Tiroir == Tiroir.Toi)
+                        {
+                            var defilement = document.rootVisualElement.Q<ScrollView>("defilement");
+                            defilement.ScrollTo(document.rootVisualElement.Q<VisualElement>("heros"));
+                            yield return new WaitForSeconds(0.6f);
+                            Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-toi-grandir.png"));
+                            defilement.scrollOffset = Vector2.zero;
+                        }
                     }
                     // Revue #66 : deux pages de réglages, les plus denses.
                     foreach (var (categorie, nom) in new[] { (CategorieDeReglages.Accessibilite, "reglages-accessibilite"), (CategorieDeReglages.Sauvegarde, "reglages-sauvegarde") })

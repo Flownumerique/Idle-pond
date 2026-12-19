@@ -24,5 +24,6 @@ d'espacement, de rayon et de tailles pixel dans `Theme.uss` ; six états, chaque
 ayant sa classe jumelle (`.etat-survol`, `.etat-enfonce`, `.etat-focus`), vérifié par un test ;
 planche « Six états » et « Cadres pixel » (`phase2-composants-*.webp`, normal et contraste).
 La planche a révélé trois défauts, corrigés : bouton du Souffle turquoise quand on l'enfonce,
-son focus invisible, survol de la colonne et du dock invisible. Reste : phase 4 (Héros,
-Explorer, Carnet, L'œuf ; en-tête de 56 px, filtres en onglets fins) et phase 5.
+son focus invisible, survol de la colonne et du dock invisible. Phase 4, Héros (19 déc.) : en-tête court, portrait sur l'abysse, tuiles sombres en police
+pixel, sections à plat, « Grandir » en ligne d'achat (`phase4-*.webp`). Reste : phase 4
+(Explorer, Carnet, L'œuf ; filtres en onglets fins) et phase 5.

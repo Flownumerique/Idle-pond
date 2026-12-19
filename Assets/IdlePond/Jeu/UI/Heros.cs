@@ -31,27 +31,33 @@ namespace IdlePond.Jeu.UI
         {
             racine.AddToClassList("carte");
             racine.AddToClassList("carte-souffle");
+            // Refonte du 18 décembre (phase 4) : une ligne d'achat — ce que grandir donne à
+            // gauche, le bouton accroché à droite ; la raison d'attendre, sous les infos.
+            racine.AddToClassList("ligne-grandir");
+            var infos = Elements.Conteneur("grandir-infos");
+            racine.Add(infos);
 
             // Le nom et la taille du héros sont dans la fiche, juste au-dessus : la carte ne
             // porte que ce qu'il capte et de quoi grandir.
             cible = Elements.Texte("doux sm heros-cible", "", "heros-cible");
-            racine.Add(cible);
+            infos.Add(cible);
             var milieu = Elements.Conteneur("rangee wrap");
             production = Elements.Texte("chiffre mana base", "", "heros-toucher");
             bonus = Elements.Texte("chiffre tu sm heros-bonus");
             milieu.Add(production);
             milieu.Add(bonus);
-            racine.Add(milieu);
+            infos.Add(milieu);
             global = Elements.Texte("chiffre tu sm heros-global", "", "heros-global");
-            racine.Add(global);
+            infos.Add(global);
             // Revue 2026-12-09 : ne jamais laisser croire que le héros produit lui-même.
             nature = Elements.Texte("doux xs heros-nature", E.GRANDIR_NE_PRODUIT_PAS, "heros-ne-produit-pas");
-            racine.Add(nature);
+            infos.Add(nature);
             forme = Elements.Texte("tu sm heros-forme", E.GRANDIR_CHANGE_DE_FORME, "heros-forme");
-            racine.Add(forme);
+            infos.Add(forme);
 
-            grandir = new BoutonDAchat("bouton-souffle", E.GRANDIR, surCroissance);
+            grandir = new BoutonDAchat("bouton-compact bouton-souffle", E.GRANDIR, surCroissance);
             racine.Add(grandir.Racine);
+            grandir.PoserLaRaisonDans(infos);
         }
 
         public void Rafraichir(EtatJeu etat)
