@@ -93,3 +93,53 @@
     --bord-60: rgba(74, 112, 105, 0.9);
     --voile: rgba(4, 10, 9, 0.8);
 }
+
+/*
+ * Le système de composants (refonte du 18 décembre, phase 2).
+ *
+ * Espacements, en unités de la référence (le format les met à l'échelle avec tout le reste) :
+ *   --e-1 4   --e-2 8   --e-3 12   --e-4 18   --e-5 24   --e-6 36
+ * Rayons : --rayon 0, partout — des angles nets, la matière est le cadre pixel (Cadres/).
+ *
+ * Tailles de texte : cinq pour la lecture, en Nunito (Mare.uss, selon le format) —
+ *   --t-xs  --t-sm  --t-base  --t-lg  --t-xl
+ * et celles de la police pixel (Jersey 15), pour ce qu'on regarde vite :
+ *   --t-solde  le solde de la barre     --t-titre  le titre d'un panneau
+ *   --t-lieu   le nom du lieu            --t-prix   un prix sur un bouton
+ *   --t-pastille  le Souffle de la barre (--t-xxl reste celui des compteurs.)
+ *
+ * Six états, pour tout ce qui se touche :
+ *   repos · survol (:hover) · enfoncé (:active) · focus clavier (:focus, en or) ·
+ *   choisi (.actif) · éteint (.inactif, et SetEnabled(false)).
+ * Chaque pseudo-classe a sa classe jumelle dans la même règle (.etat-survol, .etat-enfonce,
+ * .etat-focus) : la planche des composants pose les états à l'arrêt, avec les règles du jeu.
+ * Un état qui n'a pas de sens pour un composant (un bouton n'est pas « choisi ») n'est pas
+ * inventé : la planche le dit.
+ */
+.racine {
+    --e-1: 4px;
+    --e-2: 8px;
+    --e-3: 12px;
+    --e-4: 18px;
+    --e-5: 24px;
+    --e-6: 36px;
+    --rayon: 0px;
+
+    --t-solde: 72px;
+    --t-titre: 58px;
+    --t-lieu: 44px;
+    --t-prix: 34px;
+    --t-pastille: 40px;
+}
+
+.racine.portrait {
+    --t-solde: 86px;
+    --t-titre: 70px;
+    --t-lieu: 50px;
+    --t-prix: 46px;
+    --t-pastille: 50px;
+}
+
+.racine.pc.paysage {
+    --t-solde: 86px;
+}

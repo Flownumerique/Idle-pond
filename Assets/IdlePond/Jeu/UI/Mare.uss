@@ -292,7 +292,8 @@
     background-color: var(--abysse-75);
 }
 
-.visite-geste:hover {
+.visite-geste:hover,
+.visite-geste.etat-survol {
     background-color: var(--fond-95);
 }
 
@@ -343,7 +344,8 @@
     background-color: var(--fond-95);
 }
 
-.retour-ligne:hover {
+.retour-ligne:hover,
+.retour-ligne.etat-survol {
     border-color: var(--couleur-clair);
 }
 
@@ -378,7 +380,8 @@
     color: var(--couleur-abysse);
 }
 
-.creuser > .bouton:hover {
+.creuser > .bouton:hover,
+.creuser > .bouton.etat-survol {
     background-color: var(--couleur-jour);
 }
 
@@ -621,11 +624,13 @@
 }
 
 /* Au doigt, le bouton s'enfonce un peu : le toucher a été entendu. */
-.dock-bouton:active {
+.dock-bouton:active,
+.dock-bouton.etat-enfonce {
     scale: 0.92 0.92;
 }
 
-.dock-bouton:hover {
+.dock-bouton:hover,
+.dock-bouton.etat-survol {
     background-color: var(--couleur-fond);
 }
 
@@ -771,7 +776,8 @@
     transition-duration: 0.15s;
 }
 
-.bouton:active {
+.bouton:active,
+.bouton.etat-enfonce {
     scale: 0.97 0.97;
 }
 
@@ -801,11 +807,13 @@
     color: var(--couleur-abysse);
 }
 
-.bouton:hover {
+.bouton:hover,
+.bouton.etat-survol {
     background-color: var(--couleur-jour);
 }
 
-.bouton:active {
+.bouton:active,
+.bouton.etat-enfonce {
     background-color: var(--couleur-clair);
 }
 
@@ -817,7 +825,8 @@
     background-color: var(--couleur-souffle);
 }
 
-.bouton-souffle:hover {
+.bouton-souffle:hover,
+.bouton-souffle.etat-survol {
     background-color: var(--couleur-souffle-doux);
 }
 
@@ -832,7 +841,8 @@
     color: var(--couleur-jour-doux);
 }
 
-.bouton.inactif:hover {
+.bouton.inactif:hover,
+.bouton.inactif.etat-survol {
     background-color: var(--transparent);
 }
 
@@ -867,13 +877,15 @@
     border-bottom-color: var(--couleur-clair);
 }
 
-.lien:hover {
+.lien:hover,
+.lien.etat-survol {
     border-bottom-color: var(--couleur-jour);
 }
 
 /* Sans « Compter les siens », la pente ne s'ouvre sur rien : elle n'a pas l'air d'un lien. */
 .lien.lien-muet,
-.lien.lien-muet:hover {
+.lien.lien-muet:hover,
+.lien.lien-muet.etat-survol {
     border-bottom-width: 0;
 }
 
@@ -1624,11 +1636,13 @@
     transition-duration: 0.15s;
 }
 
-.barre-reglages:hover {
+.barre-reglages:hover,
+.barre-reglages.etat-survol {
     background-color: var(--couleur-fond);
 }
 
-.barre-reglages:active {
+.barre-reglages:active,
+.barre-reglages.etat-enfonce {
     scale: 0.92 0.92;
 }
 
@@ -1652,7 +1666,8 @@
     padding: 26px 32px;
 }
 
-.reglages-categorie:hover {
+.reglages-categorie:hover,
+.reglages-categorie.etat-survol {
     border-color: var(--couleur-mana);
 }
 
@@ -1726,7 +1741,8 @@
     -unity-text-align: middle-left;
 }
 
-.code-champ:focus > .unity-base-text-field__input {
+.code-champ:focus > .unity-base-text-field__input,
+.code-champ.etat-focus > .unity-base-text-field__input {
     border-color: var(--couleur-mana);
 }
 
@@ -1766,11 +1782,13 @@
     transition-duration: 0.15s;
 }
 
-.pas-bouton:hover {
+.pas-bouton:hover,
+.pas-bouton.etat-survol {
     background-color: var(--couleur-clair);
 }
 
-.pas-bouton:active {
+.pas-bouton:active,
+.pas-bouton.etat-enfonce {
     scale: 0.92 0.92;
 }
 
@@ -1853,11 +1871,13 @@
     min-width: 240px;
 }
 
-.pc .carte:hover {
+.pc .carte:hover,
+.carte.etat-survol {
     border-color: var(--couleur-clair);
 }
 
-.pc .filtre:hover {
+.pc .filtre:hover,
+.filtre.etat-survol {
     border-color: var(--couleur-jour-doux);
 }
 
@@ -2577,7 +2597,8 @@
     background-color: var(--abysse-75);
 }
 
-.objectif-carte.objectif-actionnable:hover {
+.objectif-carte.objectif-actionnable:hover,
+.objectif-carte.objectif-actionnable.etat-survol {
     background-color: var(--fond-95);
 }
 
@@ -3076,7 +3097,9 @@
 
 /* Le clavier : le bouton qui a le focus se voit (Tab, puis Entree ou Espace). */
 .volet-bouton:focus,
-.tiroir-fermer:focus {
+.volet-bouton.etat-focus,
+.tiroir-fermer:focus,
+.tiroir-fermer.etat-focus {
     border-width: 4px;
     border-color: var(--couleur-mana);
 }
@@ -3306,14 +3329,23 @@
 /* #135 (Q27) : au clavier, tout ce qui se clique se voit quand il a le focus (Tab, Maj+Tab,
    puis Entree ou Espace). Un liseré de la couleur du mana, sans changer la taille. */
 .bouton:focus,
+.bouton.etat-focus,
 .dock-bouton:focus,
+.dock-bouton.etat-focus,
 .carte:focus,
+.carte.etat-focus,
 .lien:focus,
+.lien.etat-focus,
 .filtre:focus,
+.filtre.etat-focus,
 .puce:focus,
+.puce.etat-focus,
 .onglet:focus,
+.onglet.etat-focus,
 .marque-ligne:focus,
-.portrait-point:focus {
+.marque-ligne.etat-focus,
+.portrait-point:focus,
+.portrait-point.etat-focus {
     border-width: 3px;
     border-color: var(--couleur-mana);
 }
@@ -3328,7 +3360,9 @@
 }
 
 .reglages-categorie:hover > .reglages-picto,
-.reglages-categorie:focus > .reglages-picto {
+.reglages-categorie.etat-survol > .reglages-picto,
+.reglages-categorie:focus > .reglages-picto,
+.reglages-categorie.etat-focus > .reglages-picto {
     color: var(--couleur-mana);
 }
 
@@ -3369,8 +3403,10 @@
     transition-property: background-color, scale;
     transition-duration: 0.15s;
 }
-.navigation-categorie:hover { background-color: var(--couleur-fond); }
-.navigation-categorie:active { scale: 0.96 0.96; }
+.navigation-categorie:hover,
+.navigation-categorie.etat-survol { background-color: var(--couleur-fond); }
+.navigation-categorie:active,
+.navigation-categorie.etat-enfonce { scale: 0.96 0.96; }
 .navigation-categorie > .icone { width: var(--icone); height: var(--icone); flex-shrink: 0; }
 .navigation-libelle {
     flex-grow: 1;
@@ -3398,7 +3434,8 @@
 }
 .navigation-groupe.actif > .navigation-sous-menu { display: flex; }
 .navigation-lien { color: var(--couleur-jour-doux); white-space: nowrap; }
-.navigation-sous-menu:hover > .navigation-lien { color: var(--couleur-jour); }
+.navigation-sous-menu:hover > .navigation-lien,
+.navigation-sous-menu.etat-survol > .navigation-lien { color: var(--couleur-jour); }
 .navigation-sous-menu.actif { border-left-color: var(--couleur-mana); }
 .navigation-sous-menu.actif > .navigation-lien { color: var(--couleur-mana); }
 
@@ -3422,14 +3459,18 @@
     border-radius: 20px;
     color: var(--couleur-jour-tu);
 }
-.navigation-replier:hover { background-color: var(--couleur-fond); color: var(--couleur-jour); }
+.navigation-replier:hover,
+.navigation-replier.etat-survol { background-color: var(--couleur-fond); color: var(--couleur-jour); }
 /* La flèche montre où va la colonne : vers la gauche ouverte, vers la droite repliée. */
 .navigation-replier > .icone { width: 40px; height: 40px; rotate: 180deg; }
 .navigation-repliee .navigation-replier > .icone { rotate: 0deg; }
 
 .navigation-categorie:focus,
+.navigation-categorie.etat-focus,
 .navigation-sous-menu:focus,
-.navigation-replier:focus {
+.navigation-sous-menu.etat-focus,
+.navigation-replier:focus,
+.navigation-replier.etat-focus {
     border-width: 3px;
     border-color: var(--couleur-mana);
 }
@@ -3587,17 +3628,12 @@
     -unity-font-style: normal;
 }
 
-.barre-valeur { font-size: 72px; }
-.portrait .barre-valeur,
-.pc.paysage .barre-valeur { font-size: 86px; }
-#tiroir-titre { font-size: 58px; }
-.portrait #tiroir-titre { font-size: 70px; }
-.bouton-cout { font-size: 34px; }
-.portrait .bouton-cout { font-size: 46px; }
-#lieu-nom { font-size: 44px; }
-.portrait #lieu-nom { font-size: 50px; }
-.pastille-souffle > .chiffre { font-size: 40px; }
-.portrait .pastille-souffle > .chiffre { font-size: 50px; }
+/* Les tailles de la police pixel sont des jetons (Theme.uss), réglés par format. */
+.barre-valeur { font-size: var(--t-solde); }
+#tiroir-titre { font-size: var(--t-titre); }
+.bouton-cout { font-size: var(--t-prix); }
+#lieu-nom { font-size: var(--t-lieu); }
+.pastille-souffle > .chiffre { font-size: var(--t-pastille); }
 
 /* — Les cadres — */
 .tiroir,
@@ -3745,11 +3781,13 @@
     border-bottom-color: var(--couleur-mana-ombre);
 }
 
-.bouton:hover {
+.bouton:hover,
+.bouton.etat-survol {
     background-color: var(--couleur-mana-survol);
 }
 
-.bouton:active {
+.bouton:active,
+.bouton.etat-enfonce {
     background-color: var(--couleur-mana);
     translate: 0 3px;
     scale: 1 1;
@@ -3760,7 +3798,8 @@
     border-bottom-color: var(--couleur-mana-ombre);
 }
 
-.creuser > .bouton:hover {
+.creuser > .bouton:hover,
+.creuser > .bouton.etat-survol {
     background-color: var(--couleur-mana-survol);
 }
 
@@ -3768,7 +3807,8 @@
     border-bottom-color: var(--couleur-souffle-ombre);
 }
 
-.bouton-souffle:hover {
+.bouton-souffle:hover,
+.bouton-souffle.etat-survol {
     background-color: var(--couleur-souffle-doux);
 }
 
@@ -3779,7 +3819,9 @@
 }
 
 .bouton-sobre:hover,
-.bouton-sobre:active {
+.bouton-sobre.etat-survol,
+.bouton-sobre:active,
+.bouton-sobre.etat-enfonce {
     background-color: var(--couleur-clair);
 }
 
@@ -3789,11 +3831,13 @@
     border-color: var(--couleur-alerte);
 }
 
-.bouton-danger:hover {
+.bouton-danger:hover,
+.bouton-danger.etat-survol {
     background-color: rgb(74, 38, 32);
 }
 
-.bouton-danger.a-confirmer:hover {
+.bouton-danger.a-confirmer:hover,
+.bouton-danger.a-confirmer.etat-survol {
     background-color: var(--couleur-alerte);
 }
 
@@ -3802,7 +3846,8 @@
     border-color: var(--couleur-bord);
 }
 
-.bouton-renaissance:hover {
+.bouton-renaissance:hover,
+.bouton-renaissance.etat-survol {
     background-color: var(--couleur-fond);
 }
 
@@ -3812,7 +3857,8 @@
     border-bottom-color: var(--couleur-souffle-ombre);
 }
 
-.bouton-renaissance.pressant:hover {
+.bouton-renaissance.pressant:hover,
+.bouton-renaissance.pressant.etat-survol {
     background-color: var(--couleur-souffle-doux);
 }
 
@@ -3823,7 +3869,9 @@
 }
 
 .bouton.inactif:hover,
-.creuser > .bouton.inactif:hover {
+.bouton.inactif.etat-survol,
+.creuser > .bouton.inactif:hover,
+.creuser > .bouton.inactif.etat-survol {
     background-color: var(--transparent);
 }
 
@@ -3833,19 +3881,33 @@
 
 /* — Le focus clavier : l'or du Souffle, qu'aucun état ne porte déjà — */
 .bouton:focus,
+.bouton.etat-focus,
 .dock-bouton:focus,
+.dock-bouton.etat-focus,
 .carte:focus,
+.carte.etat-focus,
 .lien:focus,
+.lien.etat-focus,
 .filtre:focus,
+.filtre.etat-focus,
 .puce:focus,
+.puce.etat-focus,
 .onglet:focus,
+.onglet.etat-focus,
 .marque-ligne:focus,
+.marque-ligne.etat-focus,
 .portrait-point:focus,
+.portrait-point.etat-focus,
 .volet-bouton:focus,
+.volet-bouton.etat-focus,
 .tiroir-fermer:focus,
+.tiroir-fermer.etat-focus,
 .navigation-categorie:focus,
+.navigation-categorie.etat-focus,
 .navigation-sous-menu:focus,
-.navigation-replier:focus {
+.navigation-sous-menu.etat-focus,
+.navigation-replier:focus,
+.navigation-replier.etat-focus {
     border-color: var(--couleur-souffle);
 }
 
@@ -4092,4 +4154,49 @@
 
 .lieu {
     padding: 10px 22px 14px 22px;
+}
+
+/* ═══ Refonte du 18 décembre, phase 2 : les états qui manquaient ════════════════════════
+   Six états pour tout ce qui se touche (Theme.uss) ; la planche des composants les montre.
+   Le filtre n'avait ni enfoncé ni éteint ; le reste les avait déjà. */
+.filtre:active,
+.filtre.etat-enfonce {
+    translate: 0 var(--e-1);
+}
+
+.filtre.inactif {
+    border-color: var(--couleur-bord);
+    background-color: var(--transparent);
+}
+
+.filtre.inactif > .texte {
+    color: var(--couleur-jour-tu);
+}
+
+/* Ce que la planche a montré (19 décembre) :
+   - le bouton du Souffle virait au turquoise quand on l'enfonçait (au doigt, sans survol
+     pour le masquer) : il garde son or ;
+   - son focus, en or sur l'or, ne se voyait pas : il passe au clair ;
+   - le survol de la colonne et du dock, en couleur de fond, ne se distinguait pas du repos. */
+.bouton-souffle:active,
+.bouton-souffle.etat-enfonce,
+.bouton-renaissance.pressant:active,
+.bouton-renaissance.pressant.etat-enfonce {
+    background-color: var(--couleur-souffle);
+}
+
+.bouton-souffle:focus,
+.bouton-souffle.etat-focus,
+.bouton-renaissance.pressant:focus,
+.bouton-renaissance.pressant.etat-focus {
+    border-color: var(--couleur-jour);
+}
+
+.navigation-categorie:hover,
+.navigation-categorie.etat-survol,
+.navigation-replier:hover,
+.navigation-replier.etat-survol,
+.dock-bouton:hover,
+.dock-bouton.etat-survol {
+    background-color: var(--couleur-surface);
 }

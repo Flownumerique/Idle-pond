@@ -163,7 +163,139 @@ namespace IdlePond.Jeu.UI
                 corps.Add(annonce);
             });
 
+            Section(planche, "Six états", corps =>
+            {
+                corps.Add(Elements.Texte("doux sm",
+                    "Repos, survol, enfoncé, focus clavier, choisi, éteint. « — » : l'état n'a pas de sens pour ce composant."));
+                Etats(corps, "Bouton d'achat", "bouton", TousSaufChoisi, () =>
+                {
+                    var bouton = new BoutonDAchat("bouton-compact", "Accueillir", () => { });
+                    Elements.Poser(bouton.Cout, Format.Montant(new Decimal(1200)));
+                    return bouton.Racine;
+                });
+                Etats(corps, "Bouton sobre", "bouton", TousSaufChoisi, () => Bouton("bouton bouton-compact bouton-sobre", "Lire"));
+                Etats(corps, "Bouton du Souffle", "bouton", TousSaufChoisi, () => Bouton("bouton bouton-compact bouton-souffle", "Éveiller"));
+                Etats(corps, "Filtre", "filtre", Tous, () =>
+                {
+                    var filtre = Elements.Conteneur("filtre");
+                    filtre.Add(Elements.Texte("texte base", "Tribus"));
+                    return filtre;
+                });
+                Etats(corps, "Onglet de la colonne", "navigation-categorie", TousSaufEteint, () =>
+                {
+                    var groupe = Elements.Conteneur("navigation-groupe");
+                    var categorie = Elements.Conteneur("navigation-categorie");
+                    categorie.Add(Elements.Texte("base navigation-libelle", "Mare"));
+                    groupe.Add(categorie);
+                    return groupe;
+                });
+                Etats(corps, "Bouton du dock", "dock-bouton", TousSaufEteint, () =>
+                {
+                    var bouton = Elements.Conteneur("dock-bouton");
+                    // Dans le dock, il s'étire ; seul sur la planche, il garde une largeur de dock.
+                    bouton.style.minWidth = 180;
+                    bouton.Add(Elements.Texte("xs dock-libelle", "Héros"));
+                    return bouton;
+                });
+                Etats(corps, "Carte", "carte", new[] { Etat.Repos, Etat.Survol, Etat.Focus }, () =>
+                {
+                    var carte = Elements.Conteneur("carte");
+                    carte.Add(Elements.Texte("sm", "Carte"));
+                    return carte;
+                });
+                Etats(corps, "Lien", "lien", new[] { Etat.Repos, Etat.Survol, Etat.Focus }, () =>
+                {
+                    var lien = Elements.Conteneur("lien");
+                    lien.Add(Elements.Texte("texte sm", "Observer"));
+                    return lien;
+                });
+            });
+
+            Section(planche, "Cadres pixel", corps =>
+            {
+                corps.Add(Elements.Texte("doux sm", "La terre des parois, découpée en neuf : les coins ne s'étirent jamais."));
+                var annonce = Elements.Conteneur("annonce annonce-visible");
+                annonce.Add(Elements.Texte("base", "Cadre : panneaux, lieu, annonces."));
+                corps.Add(annonce);
+                var rangee = Elements.Conteneur("");
+                rangee.style.flexDirection = FlexDirection.Row;
+                rangee.style.alignItems = Align.Center;
+                rangee.style.marginTop = 12;
+                var pastille = Elements.Conteneur("pastille-souffle");
+                pastille.Add(Elements.Texte("chiffre souffle", "12"));
+                rangee.Add(pastille);
+                var actif = Elements.Conteneur("dock-bouton actif");
+                actif.style.flexGrow = 0;
+                actif.style.marginLeft = 24;
+                actif.style.minWidth = 520;
+                actif.Add(Elements.Texte("xs dock-libelle", "Cadre or · cadre actif"));
+                rangee.Add(actif);
+                corps.Add(rangee);
+            });
+
             return planche;
+        }
+
+        /// Les six états (Theme.uss), dans l'ordre de la planche.
+        public enum Etat { Repos, Survol, Enfonce, Focus, Choisi, Eteint }
+
+        public static readonly string[] LIBELLES_DES_ETATS = { "repos", "survol", "enfoncé", "focus", "choisi", "éteint" };
+
+        static readonly Etat[] Tous = { Etat.Repos, Etat.Survol, Etat.Enfonce, Etat.Focus, Etat.Choisi, Etat.Eteint };
+        static readonly Etat[] TousSaufChoisi = { Etat.Repos, Etat.Survol, Etat.Enfonce, Etat.Focus, Etat.Eteint };
+        static readonly Etat[] TousSaufEteint = { Etat.Repos, Etat.Survol, Etat.Enfonce, Etat.Focus, Etat.Choisi };
+
+        /// La classe jumelle d'une pseudo-classe (Theme.uss) ; null pour les états portés autrement.
+        public static string ClasseDe(Etat etat) => etat switch
+        {
+            Etat.Survol => "etat-survol",
+            Etat.Enfonce => "etat-enfonce",
+            Etat.Focus => "etat-focus",
+            Etat.Choisi => "actif",
+            Etat.Eteint => "inactif",
+            _ => null,
+        };
+
+        /// Une rangée : le nom du composant, puis une case par état. `cible` est la classe de
+        /// l'élément qui porte survol, enfoncé, focus et éteint ; « choisi » va à la racine (le
+        /// groupe d'un onglet de la colonne, l'élément lui-même ailleurs).
+        static void Etats(VisualElement corps, string nom, string cible, Etat[] applicables, System.Func<VisualElement> fabrique)
+        {
+            corps.Add(Elements.Texte("lg etats-composant", nom));
+            var rangee = Elements.Conteneur("etats-rangee");
+            rangee.style.flexDirection = FlexDirection.Row;
+            rangee.style.flexWrap = Wrap.Wrap;
+            rangee.style.alignItems = Align.FlexEnd;
+            rangee.style.marginBottom = 18;
+            foreach (Etat etat in System.Enum.GetValues(typeof(Etat)))
+            {
+                var cas = Elements.Conteneur("etats-cas");
+                cas.style.marginRight = 18;
+                cas.style.marginTop = 8;
+                cas.style.alignItems = Align.FlexStart;
+                if (System.Array.IndexOf(applicables, etat) >= 0)
+                {
+                    var racine = fabrique();
+                    racine.style.flexGrow = 0;
+                    var element = racine.ClassListContains(cible) ? racine : racine.Q<VisualElement>(className: cible) ?? racine;
+                    var classe = ClasseDe(etat);
+                    if (etat == Etat.Choisi) racine.AddToClassList(classe);
+                    else if (classe != null) element.AddToClassList(classe);
+                    if (etat == Etat.Eteint) element.SetEnabled(false);
+                    cas.Add(racine);
+                }
+                else cas.Add(Elements.Texte("tu base etats-absent", "—"));
+                cas.Add(Elements.Texte("tu xs etats-libelle", LIBELLES_DES_ETATS[(int)etat]));
+                rangee.Add(cas);
+            }
+            corps.Add(rangee);
+        }
+
+        static VisualElement Bouton(string classes, string libelle)
+        {
+            var bouton = Elements.Conteneur(classes);
+            bouton.Add(Elements.Texte("texte base", libelle));
+            return bouton;
         }
 
         static void Section(VisualElement planche, string titre, System.Action<VisualElement> remplir)

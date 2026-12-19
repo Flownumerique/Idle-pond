@@ -18,3 +18,11 @@ formats et suites Unity vertes à chaque phase ; rien sur l'économie ni le noya
 
 **À décider par l'auteur** : cadre pixel ou plat ; fonte pixel pour titres et solde (modifie
 UI-UX-V2 §7) ; panneau PC fixe ou volet.
+
+**Avancement.** Phases 1, 3 et 4 (Mare) : PR #230 et #231. Phase 2 (19 déc.) : jetons
+d'espacement, de rayon et de tailles pixel dans `Theme.uss` ; six états, chaque pseudo-classe
+ayant sa classe jumelle (`.etat-survol`, `.etat-enfonce`, `.etat-focus`), vérifié par un test ;
+planche « Six états » et « Cadres pixel » (`phase2-composants-*.webp`, normal et contraste).
+La planche a révélé trois défauts, corrigés : bouton du Souffle turquoise quand on l'enfonce,
+son focus invisible, survol de la colonne et du dock invisible. Reste : phase 4 (Héros,
+Explorer, Carnet, L'œuf ; en-tête de 56 px, filtres en onglets fins) et phase 5.
