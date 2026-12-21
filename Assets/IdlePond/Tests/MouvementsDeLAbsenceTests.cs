@@ -69,7 +69,7 @@ namespace IdlePond.Tests
                 "Le vairon : +12 niveaux",
                 "La loche : +1 niveau",
                 "Tu as grandi 2 fois.",
-                "Vase meuble : +2 rangs",
+                "Vase nourricière : +2 rangs",
                 "Appris : Ce qui s’est passé pendant.",
             }));
         }

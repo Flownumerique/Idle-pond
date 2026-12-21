@@ -28,6 +28,26 @@ namespace IdlePond.Jeu.UI
     /// </summary>
     public static class Format
     {
+        /// <summary>
+        /// Le panneau Mare refait (2026-12-21) : ce qu'une amélioration fait, en court, en tête de
+        /// sa rangée — « +10 % de mana », « −8 % pour creuser », « −20 % pour accueillir »,
+        /// « −10 % pour améliorer ». Un autre effet garde sa phrase, sans « par rang ».
+        /// </summary>
+        public static string EffetCourt(Bonus bonus)
+        {
+            var part = Math.Round(bonus.Part * 100).ToString("0", CultureInfo.InvariantCulture);
+            if (bonus.Genre == GenreDeBonus.Production) return "+" + part + " % de mana";
+            if (bonus.Genre == GenreDeBonus.ReductionDeCout)
+                switch (bonus.Terme)
+                {
+                    case TermeDeFormule.CoutCreuser: return "\u2212" + part + " % pour creuser";
+                    case TermeDeFormule.CoutDeblocage: return "\u2212" + part + " % pour accueillir";
+                    case TermeDeFormule.CoutNiveau: return "\u2212" + part + " % pour améliorer";
+                }
+            var phrase = Remplir(Textes.DuBonus(bonus.Id).Effet, part);
+            return phrase.Replace(", par rang", "");
+        }
+
         /// Refonte du 18 décembre : jusqu'à Q (10³⁰), pour qu'un gain du milieu de partie se lise
         /// « 22,2 Y » et non « 2,22e+25 » — une seule notation à l'écran tant que c'est possible.
         static readonly string[] SUFFIXES = { "", " k", " M", " G", " T", " P", " E", " Z", " Y", " R", " Q" };
