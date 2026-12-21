@@ -19,14 +19,12 @@ namespace IdlePond.Jeu.UI
         readonly VisualElement regard;
         readonly VisualElement fond;
         readonly Label inconnu;
+        readonly ToucherUneCarte toucher;
         Texture2D texture;
         Color32[] tampon;
         string cle;
         LectureDeLaCoupe lecture;
         ChampDeCamera champ;
-        Vector2? appui;
-        int pointeur;
-        bool glisse;
 
         public CoupeInteractive()
         {
@@ -45,39 +43,17 @@ namespace IdlePond.Jeu.UI
                 e.pickingMode = PickingMode.Ignore;
                 Racine.Add(e);
             }
-            Racine.RegisterCallback<PointerDownEvent>(e =>
+            toucher = new ToucherUneCarte(Racine, local =>
             {
-                if (e.button != 0) return;
-                if (appui.HasValue) { glisse = true; return; }
-                appui = e.position;
-                pointeur = e.pointerId;
-                glisse = false;
-            });
-            Racine.RegisterCallback<PointerMoveEvent>(e =>
-            {
-                if (appui.HasValue && e.pointerId == pointeur && Vector2.Distance(appui.Value, e.position) >= GestesSurLaMare.SEUIL) glisse = true;
-            });
-            Racine.RegisterCallback<PointerCancelEvent>(_ => appui = null);
-            Racine.RegisterCallback<PointerLeaveEvent>(_ => appui = null);
-            Racine.RegisterCallback<PointerCaptureOutEvent>(_ => { glisse = true; appui = null; });
-            Racine.RegisterCallback<PointerUpEvent>(e =>
-            {
-                if (!appui.HasValue || e.pointerId != pointeur) return;
-                var clic = !glisse && Vector2.Distance(appui.Value, e.position) < GestesSurLaMare.SEUIL;
-                appui = null;
-                if (!clic) return;
-                var local = Racine.WorldToLocal(e.position);
                 var largeur = Racine.resolvedStyle.width;
                 if (lecture == null || !(largeur > 0)) return;
                 var echelle = largeur / CoupeDuRoyaume.LARGEUR;
                 var cible = CoupeDuRoyaume.Sous(lecture, local.x / echelle, local.y / echelle);
                 if (cible != null) SurChoix?.Invoke(cible);
-                e.StopPropagation();
             });
             Racine.RegisterCallback<GeometryChangedEvent>(_ => Poser());
             Racine.RegisterCallback<DetachFromPanelEvent>(_ =>
             {
-                appui = null;
                 Liberer();
                 cle = null;
             });
@@ -89,6 +65,7 @@ namespace IdlePond.Jeu.UI
             champ = camera;
             if (cle != l.CleDuDecor)
             {
+                toucher.Annuler();
                 cle = l.CleDuDecor;
                 Peindre();
                 PoserLesHabitants();

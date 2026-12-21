@@ -291,6 +291,15 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 112 | #24 | Revenir après 3 h puis 10 h ; « Voir le détail » ; Reprendre | carte centrée (900 px au plus au PC), le lieu et le bloc caméra en vue ; durée et gain sur l'abysse, gain en police pixel ; au-delà de 6 h, la ligne du plafond ; en paysage au doigt « Creuser plus bas » caché tant que la carte est là, revenu après Reprendre | vie1-deux-tribus | R |
 | 113 | #59 | Acheter un cran, un bonus de lieu, une amélioration du Souffle ; achats rapides ; mouvement réduit | « −prix » monte du bouton et s'efface en ~0,6 s, avec le son d'achat ; il ne prend aucun clic ; en mouvement réduit, il s'efface sur place | vie1-gour | R |
 
+### 3.19 Gestes sur les cartes (21 décembre)
+
+[Détail du lot](EXPLORER-GESTES.md). Résultats : **non testé** dans Unity et sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 114 | #41 | miniature dépliée puis coupe : glisser horizontalement/verticalement, revenir au départ, relâcher ; toucher ensuite sans glisser | aucun choix au glisser, carte ouverte et volet conservé, caméra/héros/partie inchangés ; le toucher suivant visite toujours un creux ouvert | vie1-gour | R |
+| 115 | #41 | deux doigts dans l'image puis un à l'extérieur ; annuler le toucher, défiler, tourner/redimensionner avant relâchement, détacher/rattacher dans le test dédié | aucun choix après pincement ou annulation, aucun clic périmé ; défilement utilisable ; nouvel appui sélectionnable une seule fois après la fin du geste | vie1-gour | R |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

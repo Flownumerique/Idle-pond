@@ -63,7 +63,7 @@ redéfinit pas.
 
 | Ordre | Travail | Fichiers | Sortie |
 |---|---|---|---|
-| 1 | **Recetter le panneau Explorer intégré** d’après la composition validée le 21 décembre : en-tête court, lieux à plat, cavités en tuiles sombres, action compacte et miniature repliée sur téléphone. [État et tests à lancer](EXPLORER-REFONTE.md). Vérifier aussi le [cache et la libération des miniatures](EXPLORER-MINIATURES.md). | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | captures et recette restantes ; nouveau lot de miniatures à compiler/tester dans Unity |
+| 1 | **Recetter le panneau Explorer intégré** d’après la composition validée le 21 décembre : en-tête court, lieux à plat, cavités en tuiles sombres, action compacte et miniature repliée sur téléphone. [État et tests à lancer](EXPLORER-REFONTE.md). Vérifier le [cache des miniatures](EXPLORER-MINIATURES.md) et les [gestes sur les cartes](EXPLORER-GESTES.md). | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | captures et recette restantes ; lot des gestes à compiler/tester dans Unity |
 | 2 | **Recetter les commandes de la coupe sur la scène** (« De près / Le lieu / Ensemble », « Remonter voir », « Redescendre », zoom, « On regarde à … brasses ») : le bloc pixel défilable à droite est fusionné par #221. Vérifier ses limites et le cadrage choisi aux quatre formats. | `Visite.cs`, `CoupeInteractive.cs` | captures `ui-*-explorer` sans chevauchement |
 
 Règles à tenir, vérifiées par les tests de la planche (`PlancheDesComposantsTests`) :
@@ -97,6 +97,15 @@ ci-dessus pour la base fusionnée ; ils ne remplacent ni les captures ni la rece
 Le nouveau [lot des miniatures](EXPLORER-MINIATURES.md) sépare le cache du décor des repères et
 libère les textures au détachement. Ses nouveaux tests Unity et les lignes 105 à 106 restent
 à exécuter. Les tests d'architecture existants rejoignent aussi la CI .NET sans moteur.
+
+**Suite — #239 fusionnée dans `main` `03ee13a`.** Le lot des miniatures est intégré, avec le
+ressenti des achats de #240 préservé. Le nouveau [lot des gestes](EXPLORER-GESTES.md) harmonise
+la sélection sur miniature et coupe : glissement, plusieurs doigts et annulations ne choisissent
+pas de destination. Ses trois tests PlayMode et les lignes de recette 114 à 115 restent à
+exécuter dans Unity et sur appareils ; aucun PASS matériel n'est déduit des tests purs.
+
+Le lot des gestes est reposé sur `main` `d81d4eb` : Carnet, fenêtres PC et outils de rapport
+conservés. La refonte garde ses lignes 107 à 113 ; les gestes viennent ensuite, 114 et 115.
 
 ### 2.2 Planches de direction artistique
 
