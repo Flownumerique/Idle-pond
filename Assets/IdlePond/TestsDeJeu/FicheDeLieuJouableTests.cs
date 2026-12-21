@@ -3,6 +3,8 @@ using System.Linq;
 using IdlePond.Jeu;
 using IdlePond.Jeu.Scene;
 using IdlePond.Jeu.UI;
+using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -71,6 +73,44 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             yield return Doigt.Toucher(lien);
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator La_premiere_cavite_est_une_tuile_achetable_avant_les_details_du_lieu()
+        {
+            var id = RegistreDesCavites.PASSAGE_DES_LOCHES;
+            var prix = Cavites.Prix(RegistreDesCavites.ParId(id));
+            var e = partie.Etat;
+            partie.Remplacer(e with
+            {
+                Cycle = e.Cycle with { PaliersOuverts = 4, ManaCourant = prix.Mul(2), CavitesOuvertes = System.Array.Empty<string>() },
+                Permanent = e.Permanent with { TribusAccueillies = new[] { "vairon", "loche" }, ContenanceMana = new IdlePond.Noyau.Decimal(1e12) },
+            });
+            racine.Ouvrir(Tiroir.Debloquer);
+            racine.ChoisirLaHauteur(HauteurDuVolet.Etendu);
+            yield return new WaitForSecondsRealtime(0.3f);
+            var lieu = arbre.Q("lieu-noue");
+            var fiche = arbre.Q("fiche-de-cavite-" + id);
+            var bouton = arbre.Q("bouton-ouvrir-" + id);
+            Assert.That(lieu.ClassListContains("carte"), Is.False, "section à plat, identifiant conservé");
+            Assert.That(fiche.ClassListContains("tuile"), Is.True);
+            Assert.That(lieu.IndexOf(fiche), Is.LessThan(lieu.IndexOf(lieu.Q(className: "explorer-lieu-details"))));
+            var boucle = Object.FindAnyObjectByType<Boucle>();
+            boucle.enabled = false;
+            try
+            {
+                var avant = partie.Etat;
+                bouton.GetFirstAncestorOfType<ScrollView>().ScrollTo(bouton);
+                yield return null;
+                yield return null;
+                yield return Doigt.Toucher(bouton);
+                Assert.That(Cavites.EstOuverte(partie.Etat, RegistreDesCavites.ParId(id)), Is.True);
+                Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant.Sub(prix)));
+                Assert.That(partie.Etat.Permanent, Is.SameAs(avant.Permanent));
+            }
+            finally { boucle.enabled = true; }
+            yield return new WaitForSecondsRealtime(0.2f);
+            Assert.That(Visible(bouton), Is.False, "le prix et la commande disparaissent après l'ouverture");
         }
 
         [UnityTest]
@@ -158,7 +198,10 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             yield return null;
             var apercu = arbre.Q<VisualElement>("apercu-noue");
-            Assert.That(Visible(apercu), Is.True, "intermédiaire : la miniature se voit");
+            Assert.That(Visible(apercu), Is.False, "téléphone : la miniature démarre repliée");
+            Assert.That(arbre.Q("apercu-repli-noue").Q<Label>().text, Is.EqualTo(E.LIEU_VOIR_LA_CARTE));
+            yield return ToucherEnHaut("apercu-repli-noue");
+            Assert.That(Visible(apercu), Is.True, "la demande explicite la rend");
             var intermediaire = apercu.resolvedStyle.height;
             Assert.That(apercu.Q<VisualElement>("apercu-heros"), Is.Not.Null, "le héros, au fond, dans son anneau");
             Assert.That(apercu.Q<Label>("apercu-numero-2")?.ClassListContains("apercu-du-lieu-numero-observe"), Is.True, "le creux montré, en or");

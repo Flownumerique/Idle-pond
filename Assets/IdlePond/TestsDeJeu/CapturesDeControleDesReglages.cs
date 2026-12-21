@@ -111,6 +111,7 @@ namespace IdlePond.TestsDeJeu
                         else interfaceDeLaMare.Ouvrir(vue.Tiroir);
                         yield return new WaitForSeconds(0.6f);
                         Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-{vue.Nom}.png"));
+                        if (vue.Tiroir == Tiroir.Debloquer) Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-explorer.png"));
                         if (vue.Tiroir == Tiroir.Aucun) yield return CapturerUnToucher(document, horloge, rt, Path.Combine(dossier, $"ui-{cadre.Nom}-toucher.png"));
                         // Refonte, phase 4 : le bas du panneau Héros, « Grandir » en ligne d'achat.
                         if (vue.Tiroir == Tiroir.Toi)

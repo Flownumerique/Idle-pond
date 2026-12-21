@@ -311,6 +311,54 @@ namespace IdlePond.Tests
             Assert.That(((Label)fiche.Racine.Q("cavite-etat-" + ID)).text, Is.EqualTo(Textes.Ecran.CAVITE_OUVERTE));
         }
 
+        [Test]
+        public void La_tuile_garde_le_prix_et_la_raison_lisibles_hors_du_bouton_eteint()
+        {
+            var fiche = new FicheDeCavite(ID, _ => { });
+            var etat = Vie(4, mana: Prix.Mul(0.5));
+            var avant = Ecrit(etat);
+            fiche.Rafraichir(etat);
+            var bouton = fiche.Racine.Q("bouton-ouvrir-" + ID);
+            var prix = fiche.Racine.Q<Label>("cavite-prix-" + ID);
+            Assert.That(fiche.Racine.ClassListContains("tuile"), Is.True);
+            Assert.That(bouton.ClassListContains("bouton-compact"), Is.True);
+            Assert.That(bouton.enabledSelf, Is.False);
+            Assert.That(prix.text, Is.EqualTo(Format.Cout(Prix)));
+            Assert.That(prix.parent, Is.Not.SameAs(bouton), "le prix ne prend pas l'état éteint du bouton");
+            Assert.That(prix.parent.parent, Is.SameAs(bouton.parent), "une seule ligne d'achat");
+            var raison = prix.parent.Q<Label>(className: "raison-d-achat");
+            Assert.That(raison, Is.Not.Null);
+            Assert.That(Montre(raison), Is.True);
+            Assert.That(raison.text, Is.Not.Empty);
+            Assert.That(Ecrit(etat), Is.EqualTo(avant), "rafraîchir la présentation ne joue pas la partie");
+            fiche.Rafraichir(Ouvert());
+            Assert.That(Montre(fiche.Racine.Q("cavite-achat-" + ID)), Is.False, "plus de prix à payer après ouverture");
+        }
+
+        [Test]
+        public void Le_format_replie_la_miniature_sans_effacer_le_choix_de_seance()
+        {
+            var root = new VisualElement();
+            var explorer = new Debloquer(root);
+            var apercu = root.Q("apercu-noue");
+            var libelle = root.Q("apercu-repli-noue").Q<Label>();
+            explorer.AdapterLeFormat(FormatDAffichage.Pc);
+            Assert.That(explorer.ApercuReplie, Is.False);
+            explorer.AdapterLeFormat(FormatDAffichage.Telephone);
+            Assert.That(apercu.ClassListContains("apercu-du-lieu-replie"), Is.True);
+            Assert.That(libelle.text, Is.EqualTo(Textes.Ecran.LIEU_VOIR_LA_CARTE));
+            explorer.Replier(false);
+            explorer.AdapterLeFormat(FormatDAffichage.Pc);
+            explorer.AdapterLeFormat(FormatDAffichage.Telephone);
+            Assert.That(apercu.ClassListContains("apercu-du-lieu-replie"), Is.False, "le choix explicite prime au retour sur téléphone");
+            explorer.Replier(true);
+            explorer.AdapterLeFormat(FormatDAffichage.Tablette);
+            Assert.That(explorer.ApercuReplie, Is.True);
+            var nouveau = new Debloquer(new VisualElement());
+            nouveau.AdapterLeFormat(FormatDAffichage.Tablette);
+            Assert.That(nouveau.ApercuReplie, Is.False, "pas de nouvelle persistance entre séances");
+        }
+
         [Test, Description("l'ouverture s'annonce une fois, avec son texte")]
         public void L_ouverture_s_annonce()
         {

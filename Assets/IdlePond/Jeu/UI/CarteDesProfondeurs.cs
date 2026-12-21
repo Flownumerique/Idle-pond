@@ -58,7 +58,7 @@ namespace IdlePond.Jeu.UI
             this.scene = scene;
             racine.AddToClassList("carte-des-profondeurs");
             var tete = Elements.Conteneur("carte-des-profondeurs-tete");
-            tete.Add(Elements.Texte("titre base", E.CARTE_DES_PROFONDEURS));
+            tete.Add(Elements.Texte("titre base carte-titre", E.CARTE_DES_PROFONDEURS));
             var fermer = Elements.Conteneur("carte-des-profondeurs-fermer", "carte-fermer");
             fermer.Add(new Icone(Icones.CROIX));
             fermer.AddManipulator(new Clic(() => Ouvrir(false)));
@@ -100,11 +100,13 @@ namespace IdlePond.Jeu.UI
             var auFond = Elements.Conteneur("lien carte-au-fond", "carte-au-fond");
             auFond.Add(Elements.Texte("sm", E.VISITE_AU_FOND));
             auFond.AddManipulator(new Clic(() => Aller(Math.Max(0, (scene()?.BandesOuvertes ?? 1) - 1))));
-            racine.Add(auFond);
+            var retours = Elements.Conteneur("carte-retours");
+            retours.Add(auFond);
             var versHeros = Elements.Conteneur("lien carte-au-fond", "carte-vers-heros");
             versHeros.Add(Elements.Texte("sm", E.RECENTRER_HEROS));
             versHeros.AddManipulator(new Clic(() => { scene()?.RecentrerSurLeHeros(); Ouvrir(false); }));
-            racine.Add(versHeros);
+            retours.Add(versHeros);
+            racine.Add(retours);
             ChoisirLaVue(true);
             Elements.Montrer(racine, false);
         }

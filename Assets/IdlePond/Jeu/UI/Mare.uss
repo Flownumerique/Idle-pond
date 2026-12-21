@@ -4675,3 +4675,74 @@
 
 .informations-de-la-mare .objectif-carte,
 .informations-de-la-mare .voyage-carte { max-width: 100%; }
+
+/* Explorer — composition validée le 21 décembre : sections à plat, cavités sur l'abysse. */
+.explorer-ouvert .tiroir-tete {
+    padding: var(--e-4) var(--marge) var(--e-3) var(--marge);
+}
+.explorer-ouvert .tiroir-poignee { top: var(--e-1); height: var(--e-1); }
+#tiroir-debloquer .explorer-carte {
+    align-self: stretch;
+    margin: 0 0 var(--e-3) 0;
+    padding: var(--e-2) var(--e-4);
+    background-image: none;
+    background-color: var(--transparent);
+    border-width: 1px;
+    border-color: var(--couleur-bord);
+}
+#tiroir-debloquer .explorer-carte:hover,
+#tiroir-debloquer .explorer-carte.etat-survol {
+    background-color: var(--couleur-surface);
+}
+#tiroir-debloquer .explorer-carte:focus,
+#tiroir-debloquer .explorer-carte.etat-focus { border-color: var(--couleur-souffle); }
+#tiroir-debloquer .debloquer-explique { margin-bottom: var(--e-3); }
+#tiroir-debloquer .explorer-lieu {
+    margin: 0;
+    padding: var(--e-4) 0;
+    border-width: 0;
+    border-top-width: 1px;
+    border-color: var(--couleur-bord);
+    background-color: var(--transparent);
+}
+.explorer-lieu-nom,
+.cavite-nom,
+.carte-titre,
+.carte-lieu {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-lieu);
+}
+.carte-titre { font-size: var(--t-titre); color: var(--couleur-souffle); }
+.explorer-lieu-nom { color: var(--couleur-jour); }
+.explorer-lieu .carte-de-lieu-tete { margin-bottom: var(--e-2); }
+.explorer-lieu .carte-de-lieu-maitrise { margin-top: var(--e-2); }
+.explorer-lieu .explorer-lieu-details { margin-top: var(--e-3); }
+.explorer-lieu .carte-de-lieu-jalon { margin-top: var(--e-1); }
+.explorer-lieu .carte-de-lieu-liens { flex-wrap: wrap; margin-top: var(--e-3); }
+.explorer-lieu .carte-de-lieu-liens > .lien { margin: 0 var(--e-3) var(--e-2) 0; }
+#tiroir-debloquer .fiche-de-cavite {
+    align-self: stretch;
+    width: auto;
+    margin: var(--e-3) 0;
+    padding: var(--e-3) var(--e-4);
+    background-color: var(--couleur-abysse);
+}
+.cavite-tete { flex-wrap: wrap; margin-bottom: var(--e-2); }
+.cavite-tete > .cavite-nom { flex-grow: 1; flex-shrink: 1; white-space: normal; }
+.fiche-de-cavite > .texte { margin-bottom: var(--e-2); white-space: normal; }
+.cavite-achat { margin-top: var(--e-2); }
+.cavite-achat .cavite-prix {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-prix);
+    color: var(--couleur-mana);
+    white-space: normal;
+    margin: 0;
+}
+.cavite-achat .raison-d-achat { margin-top: var(--e-2); }
+.cavite-achat > .bouton-compact { margin: 0; }
+.carte-des-profondeurs { padding: var(--e-4); }
+.carte-des-profondeurs-tete { margin-bottom: var(--e-2); }
+.carte-retours { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.carte-retours > .lien { margin: var(--e-2); }

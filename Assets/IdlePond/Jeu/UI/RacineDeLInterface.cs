@@ -231,7 +231,7 @@ namespace IdlePond.Jeu.UI
             });
             // Navigation du 2026-12-08 : Explorer mène à la carte, dès deux profondeurs ouvertes.
             versLaCarte = Elements.Conteneur("bouton bouton-sobre explorer-carte", "explorer-carte");
-            versLaCarte.Add(Elements.Texte("base titre", E.EXPLORER_LA_CARTE));
+            versLaCarte.Add(Elements.Texte("sm", E.EXPLORER_LA_CARTE));
             versLaCarte.AddManipulator(new Clic(OuvrirLaCarte));
             racine.Q<VisualElement>("tiroir-debloquer")?.Insert(0, versLaCarte);
 
@@ -312,6 +312,7 @@ namespace IdlePond.Jeu.UI
                 BandeDuHeros = () => SceneDessinee()?.BandeDuHeros,
                 SurCreux = AllerAuCreux,
             };
+            debloquer.AdapterLeFormat(Adaptation.Resoudre(reglages.Courants.Affichage, FormatReconnu()));
             // #77 : le premier retour à la berge après un réveil au refuge, joué une fois.
             premierRetour = new PremierRetourALaNoue(racine, SceneDessinee, id => p.ConsignerUneScene(id));
             // Ticket #32 (arbitrage du 2026-12-09) : la gestion locale dans Mare, en deux onglets ;
@@ -1190,6 +1191,7 @@ namespace IdlePond.Jeu.UI
                     classeDeFormat = classe;
                     foreach (var autre in Adaptation.CLASSES_DE_FORMAT) racine.EnableInClassList(autre, autre == classe);
                     Echelonner(format);
+                    debloquer?.AdapterLeFormat(format);
                     AppliquerLeVolet();
                 }
             }
@@ -1239,6 +1241,7 @@ namespace IdlePond.Jeu.UI
         {
             if (racine == null) return;
             var actif = dock.Actif;
+            racine.EnableInClassList("explorer-ouvert", actif == Tiroir.Debloquer);
             if (actif != Tiroir.Aucun) carteDesProfondeurs?.Ouvrir(false);
             if (territoiresMare != null) territoiresMare.Racine.EnableInClassList("mare-territoires-active", actif == Tiroir.Especes);
             // Changer de tiroir ou le fermer range le menu de disposition.

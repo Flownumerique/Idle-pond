@@ -65,6 +65,9 @@ namespace IdlePond.Jeu.UI
             Racine.RegisterCallback<GeometryChangedEvent>(_ => Poser());
         }
 
+        /// Le repli est un choix de consultation ; l'état de la miniature et ses accès restent lus.
+        public void Replier(bool replie) => Elements.Marquer(Racine, "apercu-du-lieu-replie", replie);
+
         public void Rafraichir(EtatJeu etat, int? observee, int? heros = null)
         {
             var lecture = MiniatureDuLieu.Lire(etat, lieu, observee, heros);
