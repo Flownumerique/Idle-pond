@@ -654,37 +654,5 @@ namespace IdlePond.TestsDeJeu
             Assert.That(colonne.worldBound.width, Is.LessThan(arbre.Q("centre").worldBound.xMin + 1), "la colonne ne couvre pas la mare");
             racineVisuelle.RemoveFromClassList("navigation-repliee");
         }
-        [UnityTest]
-        public IEnumerator Mare_memorise_onglet_et_liste_par_territoire()
-        {
-            var partie = ServicesDePartie.Partie;
-            var e = Reducteur.EtatInitial(1);
-            var especes = new System.Collections.Generic.Dictionary<string, EtatEspece>(e.Cycle.Especes);
-            foreach (var espece in Especes.Toutes) if (espece.Palier < 10) especes[espece.Id] = new EtatEspece(true, 1);
-            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10, Especes = especes } });
-            yield return null;
-            yield return null;
-            racine.OuvrirLaMare(PageDeLaMare.Tribus, "noue");
-            yield return new WaitForSecondsRealtime(0.5f);
-            var liste = arbre.Q<ScrollView>("defilement");
-            // Le test porte sur la mémoire, indépendamment de la densité des cartes de la refonte.
-            var espace = new VisualElement();
-            espace.style.minHeight = 2000;
-            liste.contentContainer.Add(espace);
-            yield return null;
-            liste.scrollOffset = new Vector2(0, 120);
-            var position = liste.scrollOffset.y;
-            Assert.That(position, Is.GreaterThan(0));
-            // Le sélecteur reste dans l'en-tête fixe, même après avoir fait défiler la liste.
-            Assert.That(arbre.Q("mare-territoires").parent, Is.EqualTo(arbre.Q("tiroir")));
-            yield return Doigt.Toucher(arbre.Q("mare-territoire-gour"));
-            yield return Doigt.Toucher(arbre.Q("mare-ameliorations"));
-            yield return Doigt.Toucher(arbre.Q("mare-territoire-noue"));
-            yield return new WaitForSecondsRealtime(0.1f);
-            Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Tribus));
-            Assert.That(liste.scrollOffset.y, Is.EqualTo(position).Within(1));
-            yield return Doigt.Toucher(arbre.Q("mare-territoire-gour"));
-            Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Ameliorations));
-        }
 }
 }

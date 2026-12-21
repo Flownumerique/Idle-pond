@@ -144,13 +144,6 @@ namespace IdlePond.Jeu.UI
         }
 
         /// Fermée, elle ne calcule rien ; ouverte, elle relit au plus deux fois par seconde.
-        string territoireGere;
-        public string TerritoireGere
-        {
-            get => territoireGere;
-            set { if (territoireGere == value) return; territoireGere = value; Relire(); }
-        }
-
         public void Rafraichir(EtatJeu etat)
         {
             dernier = etat;
@@ -172,7 +165,7 @@ namespace IdlePond.Jeu.UI
 
         void Remplir(EtatJeu etat)
         {
-            var lignes = LectureDeLaComparaison.Lire(etat, Tri, TerritoireGere);
+            var lignes = LectureDeLaComparaison.Lire(etat, Tri);
             while (liste.childCount > lignes.Count) liste.RemoveAt(liste.childCount - 1);
             while (liste.childCount < lignes.Count) liste.Add(NouvelleLigne());
             // La part dans la production se lit avec « Compter les siens », comme la captation.

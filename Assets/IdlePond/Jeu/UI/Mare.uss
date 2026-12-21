@@ -4602,13 +4602,7 @@
 .portrait .pause .accueil-paire > .bouton > .texte {
     font-size: var(--t-sm);
 }
-/* Mare : une cible territoriale commune aux onglets, indépendante de la caméra. */
-.mare-territoires { display: none; flex-shrink: 0; padding: var(--e-3) var(--e-5) var(--e-4) var(--e-5); margin-bottom: var(--e-3); border-bottom-width: 1px; border-bottom-color: var(--couleur-bord); }
-.mare-territoires .lien { align-self: flex-start; margin-top: var(--e-2); }
 
-.mare-territoires.mare-territoires-active { display: flex; }
-.volet-compact .mare-territoires-controles { display: none; }
-.volet-replie .mare-territoires.mare-territoires-active { display: none; }
 
 /* Codex : les informations se suivent, le bloc caméra reste sur la scène visible. */
 .informations-de-la-mare {
@@ -4671,7 +4665,6 @@
 .visite .visite-cadrage.actif.etat-survol { background-color: var(--couleur-mana-survol); }
 .telephone .visite .visite-geste,
 .tablette .visite .visite-geste { min-height: var(--h-bouton); }
-.mare-territoires > .titre { font-size: var(--t-lieu); }
 
 .informations-de-la-mare .objectif-carte,
 .informations-de-la-mare .voyage-carte { max-width: 100%; }

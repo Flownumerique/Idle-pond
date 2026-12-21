@@ -265,21 +265,21 @@ namespace IdlePond.Jeu.UI
                 captation.Fermer();
             });
             mare = new Mare(racine.Q<VisualElement>("mare"),
-                id => { if (TribuDuTerritoireGere(id)) p.Convaincre(id); },
-                id => { if (TribuDuTerritoireGere(id)) p.Monter(id); },
+                id => { if (TribuAccessible(id)) p.Convaincre(id); },
+                id => { if (TribuAccessible(id)) p.Monter(id); },
                 id =>
                 {
-                    if (!TribuDuTerritoireGere(id)) return;
+                    if (!TribuAccessible(id)) return;
                     captation.Ouvrir(id);
                     captation.Rafraichir(p.Etat);
                     // La table s'ouvre en haut du tiroir : on y remonte pour la voir.
                     defilement.scrollOffset = Vector2.zero;
                 },
-                id => { if (TribuDuTerritoireGere(id)) p.MonterJusquAuSeuil(id); },
+                id => { if (TribuAccessible(id)) p.MonterJusquAuSeuil(id); },
                 id => CatalogueDeLaScene()?.PortraitDe(id),
-                (espece, lieu) => { if (TribuDuTerritoireGere(espece)) p.PartirEnExpedition(espece, lieu); },
-                (id, crans) => { if (TribuDuTerritoireGere(id)) p.MonterDe(id, crans); },
-                id => { if (TribuDuTerritoireGere(id)) p.MonterAuMaximum(id); });
+                (espece, lieu) => { if (TribuAccessible(espece)) p.PartirEnExpedition(espece, lieu); },
+                (id, crans) => { if (TribuAccessible(id)) p.MonterDe(id, crans); },
+                id => { if (TribuAccessible(id)) p.MonterAuMaximum(id); });
             mare.SurObserver = ObserverLaTribu;
             // La quantité achetée (2026-12-21) : un réglage du joueur, gardé dans son fichier.
             mare.SurQuantite = q => { if (reglages != null) reglages.Modifier(r => r with { QuantiteDAchat = q }); else mare.Regler(q); };
@@ -321,7 +321,7 @@ namespace IdlePond.Jeu.UI
             // Ticket #32 (arbitrage du 2026-12-09) : la gestion locale dans Mare, en deux onglets ;
             // le lieu actuel est celui que la mare montre, comme l'étiquette du lieu.
             ameliorationsDuLieu = new AmeliorationsDuLieu(racine.Q<VisualElement>("ameliorations-du-lieu"),
-                id => { if (BonusDuTerritoireGere(id)) p.AcheterUnBonus(id); }, () => SceneDessinee()?.BandeObservee);
+                id => { if (BonusAccessible(id)) p.AcheterUnBonus(id); }, () => SceneDessinee()?.BandeObservee);
             pagesDeLaMare = new PagesDeLaMare(racine.Q<VisualElement>("tiroir-especes"),
                 racine.Q<VisualElement>("page-tribus"), racine.Q<VisualElement>("ameliorations-du-lieu"),
                 ameliorationsDuLieu.UneAchetable);
@@ -1251,7 +1251,6 @@ namespace IdlePond.Jeu.UI
             var actif = dock.Actif;
             racine.EnableInClassList("explorer-ouvert", actif == Tiroir.Debloquer);
             if (actif != Tiroir.Aucun) carteDesProfondeurs?.Ouvrir(false);
-            if (territoiresMare != null) territoiresMare.Racine.EnableInClassList("mare-territoires-active", actif == Tiroir.Especes);
             // Changer de tiroir ou le fermer range le menu de disposition.
             OuvrirLeMenuDuVolet(false);
             // Chaque tiroir s'ouvre à sa hauteur (choisie dans la session, sinon la sienne).

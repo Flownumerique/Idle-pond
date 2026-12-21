@@ -8,19 +8,12 @@ namespace IdlePond.Jeu.UI
     public sealed partial class RacineDeLInterface
     {
         readonly ContexteDeLaMare contexteMare = new ContexteDeLaMare();
-        TerritoiresDeLaMare territoiresMare;
         bool ouvertureMarePreparee;
-        public string TerritoireGere => contexteMare.Lieu;
 
         void ConstruireLesTerritoiresDeLaMare()
         {
             contexteMare.Revalider(partie.Etat, SceneDessinee()?.BandeObservee);
             pagesDeLaMare.SurChoix = ChangerLaPageDeLaMare;
-            territoiresMare = new TerritoiresDeLaMare(tiroir,
-                ChoisirLeTerritoireDeLaMare, () => VisiterLeLieu(contexteMare.Lieu));
-            // Les onglets restent eux aussi accessibles sans perdre le défilement de la liste.
-            var onglets = racine.Q<VisualElement>("pages-de-la-mare");
-            if (onglets != null) territoiresMare.Controles.Add(onglets);
         }
 
         void GarderLaPositionDeLaMare()
@@ -51,15 +44,12 @@ namespace IdlePond.Jeu.UI
             mare?.Rafraichir(partie.Etat);
             ameliorationsDuLieu?.Rafraichir(partie.Etat);
             pagesDeLaMare.Rafraichir(partie.Etat);
-            territoiresMare?.Rafraichir(partie.Etat, contexteMare, SceneDessinee()?.BandeObservee, SceneDessinee()?.BandeDuHeros);
             if (restaurer) RestaurerLaPositionDeLaMare();
         }
 
         void RafraichirLesTerritoiresDeLaMare(EtatJeu etat)
         {
             if (contexteMare.Revalider(etat, SceneDessinee()?.BandeObservee)) AppliquerLeContexteDeLaMare();
-            if (territoiresMare != null) territoiresMare.Racine.EnableInClassList("mare-territoires-active", dock?.Actif == Tiroir.Especes);
-            territoiresMare?.Rafraichir(etat, contexteMare, SceneDessinee()?.BandeObservee, SceneDessinee()?.BandeDuHeros);
         }
 
         public void ChoisirLeTerritoireDeLaMare(string lieu)
@@ -118,10 +108,10 @@ namespace IdlePond.Jeu.UI
             AppliquerLeContexteDeLaMare(false);
         }
 
-        bool TribuDuTerritoireGere(string id) => partie != null && dock?.Actif == Tiroir.Especes
+        bool TribuAccessible(string id) => partie != null && dock?.Actif == Tiroir.Especes
             && contexteMare.PeutViserTribu(partie.Etat, id);
 
-        bool BonusDuTerritoireGere(string id) => partie != null && dock?.Actif == Tiroir.Especes
+        bool BonusAccessible(string id) => partie != null && dock?.Actif == Tiroir.Especes
             && contexteMare.PeutViserBonus(partie.Etat, id);
     }
 }
