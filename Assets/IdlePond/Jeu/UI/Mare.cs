@@ -298,7 +298,8 @@ namespace IdlePond.Jeu.UI
         void Apercevoir(Carte carte, EtatJeu etat)
         {
             // L'aperçu dit un niveau de plus : il vit avec le détail, ouvert d'un toucher.
-            var apercu = carte.DetailOuvert ? Apercus.DeLEspece(etat, carte.Espece, false) : null;
+            // Il dit un seul niveau : hors de ×1, il contredirait le bouton (revue finale), il se tait.
+            var apercu = carte.DetailOuvert && Quantite == QuantiteDAchat.Un ? Apercus.DeLEspece(etat, carte.Espece, false) : null;
             var confirme = carte.Confirmation.style.display == DisplayStyle.Flex;
             Elements.Montrer(carte.Apercu, apercu != null && !confirme);
             if (apercu == null) return;

@@ -154,6 +154,17 @@ namespace IdlePond.TestsDeJeu
             Assert.That(partie.Etat.Cycle.Especes["vairon"].Niveau, Is.EqualTo(4), "ouvrir n'achète rien");
         }
 
+        [UnityTest, Description("revue finale : l'aperçu dit un niveau de plus ; en ×5 il contredirait le bouton, il se tait")]
+        public IEnumerator L_apercu_d_un_niveau_se_tait_hors_de_x1()
+        {
+            yield return Poser(4, 1e9);
+            yield return Doigt.Toucher(arbre.Q("espece-vairon").Q(className: "rangee-espece-tete"));
+            yield return null;
+            Assert.That(Visible(arbre.Q("apercu-vairon")), Is.True, "en ×1, l'aperçu dit le niveau suivant");
+            yield return Choisir("quantite-cinq");
+            Assert.That(Visible(arbre.Q("apercu-vairon")), Is.False, "en ×5, pas d'aperçu d'un seul niveau");
+        }
+
         [UnityTest]
         public IEnumerator Une_tribu_de_la_Noue_s_achete_au_Gour()
         {
