@@ -36,3 +36,11 @@ Sauvegarde côte à côte ; la pause reprend ce menu, gestes secondaires par pai
 à côté en paysage au doigt (`phase5-*.webp` ; avant : `pc-accueil.webp`, `pc-pause.webp`). Reste
 (phase 5) : retour d'absence, ressenti (chiffres qui s'envolent à l'achat, transitions courtes). Explorer, la coupe et la
 PR #221 sont confiés à Codex : `ROADMAP-CODEX.md` §2.1 bis.
+
+
+**Codex, 21 décembre.** PR #221 adaptée à la refonte ; sélecteur territorial commun et tests
+préservés. Commandes caméra regroupées dans un bloc pixel défilable, placé selon la scène
+visible et les informations en flux. [Détail](../../../REFONTE-MARE-EXPLORER.md).
+[Maquette Explorer](../2026-12-21-explorer/LISEZMOI.md) à valider avant code du panneau.
+Captures HTML aux quatre formats produites pour revue ; **captures Unity avant/après et essais
+sur appareils non exécutés**, à réaliser avec `outils/unity.sh captures`.

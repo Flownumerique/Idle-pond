@@ -238,6 +238,16 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 94 | #29 | pan et zoom manuel ; Ensemble puis Retour, immédiatement et après plusieurs images ; répéter depuis Héros détaché | mode, zoom et centre voulu restitués, suivi détaché préservé ; un menu et une rotation ne changent pas le souhait | vie1-gour | R |
 | 95 | #34 | zoom maximal puis volet haut / taille UI maximale / paysage court | zoom entier limité par largeur et hauteur disponibles ; corps et bande lisibles si le cadre le permet ; pas de récolte traversante ; contrôler séparément tous les calques d'éveil | fond | R |
 
+### 3.14 Territoires et bloc caméra après refonte (21 décembre)
+
+[État du lot](REFONTE-MARE-EXPLORER.md). Résultats : **non testé** dans Unity et sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 96 | #32, #190 | Mare : choisir Noue/Gour, changer d'onglet, défiler, fermer/rouvrir, renaissance | sélecteur commun et contexte mémorisé ; aucun déplacement, paiement ou ancien territoire inaccessible ; onglets fins et navigation latérale conservés | vie1-gour | R |
+| 97 | #29, #34, #55 | voyage actif et informations longues ; panneau Explorer ouvert aux quatre formats ; rotation, taille UI maximale | lieu/objectif/voyage se suivent ; bloc caméra sans chevauchement, contenu défilable jusqu'à chaque commande, au-dessus de Creuser/Dédier | expedition-en-route | R |
+| 98 | #29, #41 | défiler le bloc, changer de cadrage, zoomer, visiter puis ouvrir la carte | aucun gain ni achat au glisser ; gestes sur l'eau inchangés ; carte/lieux/cavités et retour de contexte conservés ; clavier et focus visibles | aven-echos | R |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

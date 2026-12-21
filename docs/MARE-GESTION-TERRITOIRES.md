@@ -59,3 +59,10 @@ runner Unity du dépôt est désactivé. Restent compilation Unity, suites EditM
 recette sur PC/iPhone/iPad, notamment petit volet, rotation, achats locaux et changement rapide
 de territoire. L'onglet Aménagements et les nouvelles règles de progression attendent leurs
 conditions et arbitrages propres ; ils ne sont pas ajoutés par ce lot.
+
+
+**21 décembre — adaptation à la refonte.** Le code de cette PR est rebasé sur main `39a9729`.
+Les règles de la refonte (onglets fins, lignes compactes, navigation latérale et états) restent
+celles de main ; espacements du sélecteur en jetons. [Rapport](REFONTE-MARE-EXPLORER.md).
+Les résultats chiffrés ci-dessus décrivent le lot initial ; la validation du lot actuel se
+trouve dans ce rapport. Aucun nouveau résultat Unity n'est revendiqué.

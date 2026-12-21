@@ -1,6 +1,6 @@
 # IdlePond — la roadmap de Codex
 
-**Tenue au** : 2026-12-17. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
+**Tenue au** : 2026-12-21. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
 jalons J1 à J5 et les principes. En cas d'écart, `ROADMAP.md` fait foi. Roadmap jumelle :
 [`ROADMAP-CLAUDE.md`](ROADMAP-CLAUDE.md).
 
@@ -80,6 +80,13 @@ Règles à tenir, vérifiées par les tests de la planche (`PlancheDesComposants
 
 Claude, de son côté, fait L'œuf, puis la phase 5 (accueil sur la vraie mare, pause, réglages,
 retour d'absence, ressenti) ; il ne touche pas aux fichiers listés ci-dessus.
+
+**21 décembre — code préparé pour recette.** La PR #221 est adaptée à la refonte de `main`
+`39a9729` ; les tests récents et les composants sont préservés. Le bloc caméra est regroupé et
+sa disposition calculée sur la scène visible. [État et limites](REFONTE-MARE-EXPLORER.md).
+La [maquette Explorer aux quatre formats](da/travail/2026-12-21-explorer/LISEZMOI.md) est prête
+pour validation avant code du panneau. Compilation Unity, captures `ui-*-explorer` et recette
+restent à faire : aucun résultat n'est déduit de la maquette HTML ou des projections pures.
 
 ### 2.2 Planches de direction artistique
 
