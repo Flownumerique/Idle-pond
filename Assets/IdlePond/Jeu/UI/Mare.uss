@@ -4879,3 +4879,61 @@
 .mouvement-reduit .envol-d-achat.envol-d-achat-parti {
     translate: 0 -8px;
 }
+
+/* — Le Carnet (refonte, phase 4, sans maquette) : il reprend le panneau Héros. Les rayons en
+   tuiles sombres sur l'abysse, à plat ; le dernier chapitre en tête, son titre en police
+   pixel ; ce qui est nouveau dans le cadre d'or, comme le Souffle. Survol : la surface. — */
+#tiroir-journal .bibliotheque-acces {
+    width: 49%;
+    min-height: 0;
+    margin-bottom: var(--e-2);
+    padding: var(--e-3) var(--e-4);
+    border-width: 0;
+    background-image: none;
+    background-color: var(--couleur-abysse);
+}
+
+#tiroir-journal .bibliotheque-dernier-carte {
+    margin: 0 0 var(--e-2) 0;
+    padding: var(--e-4);
+    border-width: 0;
+    background-image: none;
+    background-color: var(--couleur-abysse);
+}
+
+#tiroir-journal .bibliotheque-dernier-carte > .titre {
+    margin-top: var(--e-1);
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-lg);
+    color: var(--couleur-jour);
+}
+
+#tiroir-journal .bibliotheque-acces.bibliotheque-acces-nouveau,
+#tiroir-journal .bibliotheque-dernier-carte.journal-chapitre-nouveau {
+    background-image: url("Cadres/cadre-or.png");
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 4;
+    -unity-slice-bottom: 4;
+    -unity-slice-scale: var(--pixel);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    background-color: var(--transparent);
+    /* Le cadre mange le bord : le texte se tient à l'intérieur. */
+    padding: var(--e-4) var(--e-5);
+}
+
+#tiroir-journal .bibliotheque-dernier-carte.journal-chapitre-nouveau {
+    padding: var(--e-5);
+}
+
+#tiroir-journal .bibliotheque-dernier-carte > .journal-nouveau {
+    color: var(--couleur-souffle);
+}
+
+.pc #tiroir-journal .bibliotheque-acces:hover,
+#tiroir-journal .bibliotheque-acces.etat-survol,
+.pc #tiroir-journal .bibliotheque-dernier-carte:hover,
+#tiroir-journal .bibliotheque-dernier-carte.etat-survol {
+    background-color: var(--couleur-surface);
+}
