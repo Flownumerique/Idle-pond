@@ -63,9 +63,8 @@ redéfinit pas.
 
 | Ordre | Travail | Fichiers | Sortie |
 |---|---|---|---|
-| 1 | **Rebaser la PR #221** (brouillon, `feat/mare-territoires`) sur `main` : elle touche `Mare.uss`, `Mare.cs` et `RacineDeLInterface.cs`, que la refonte a beaucoup changés. Garder les règles de la refonte (onglets fins, lignes d'achat compactes, tailles en jetons) et y reposer les territoires. | `Mare.uss`, `Mare.cs`, `TerritoiresDeLaMare.cs`, `ContexteDeLaMare.cs` | #221 prête, suites Unity vertes |
-| 2 | **Recetter le panneau Explorer intégré** d’après la composition validée le 21 décembre : en-tête court, lieux à plat, cavités en tuiles sombres, action compacte et miniature repliée sur téléphone. [État et tests à lancer](EXPLORER-REFONTE.md). | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | compilation, tests Unity et captures restantes |
-| 3 | **Commandes de la coupe sur la scène** (« De près / Le lieu / Ensemble », « Remonter voir », « Redescendre », zoom, « On regarde à … brasses ») : elles chevauchent la pastille du lieu et l'expédition (problème 2 de l'audit, `pc-explorer.webp`). Les regrouper dans un seul bloc pixel, à droite, sans recouvrir les pastilles, aux quatre formats. | `Visite.cs`, `CoupeInteractive.cs` | captures `ui-*-explorer` sans chevauchement |
+| 1 | **Recetter le panneau Explorer intégré** d’après la composition validée le 21 décembre : en-tête court, lieux à plat, cavités en tuiles sombres, action compacte et miniature repliée sur téléphone. [État et tests à lancer](EXPLORER-REFONTE.md). Vérifier aussi le [cache et la libération des miniatures](EXPLORER-MINIATURES.md). | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | captures et recette restantes ; nouveau lot de miniatures à compiler/tester dans Unity |
+| 2 | **Recetter les commandes de la coupe sur la scène** (« De près / Le lieu / Ensemble », « Remonter voir », « Redescendre », zoom, « On regarde à … brasses ») : le bloc pixel défilable à droite est fusionné par #221. Vérifier ses limites et le cadrage choisi aux quatre formats. | `Visite.cs`, `CoupeInteractive.cs` | captures `ui-*-explorer` sans chevauchement |
 
 Règles à tenir, vérifiées par les tests de la planche (`PlancheDesComposantsTests`) :
 
@@ -89,6 +88,15 @@ restent à faire : aucun résultat n'est déduit de la maquette HTML ou des proj
 Le complément clavier de la carte corrige l'accès aux améliorations, le conflit avec Espace,
 le défilement au focus et sa restitution vers la navigation visible. Trois scénarios PlayMode
 et les lignes de recette 102 à 104 sont préparés, toujours **non testés dans Unity**.
+
+**Suite du 21 décembre — #221 fusionnée dans `main` `6d14124`.** Le commit
+[`54740cb`](https://github.com/Flownumerique/Idle-pond/commit/54740cba00e70bf35705b82aff8a62e3b44e78b1)
+rapporte 1276 tests EditMode et 136 PlayMode sans échec sur le poste Unity, après corrections
+des filtres, du contraste de cadrage et du test d'horloge. Ces résultats complètent l'état
+ci-dessus pour la base fusionnée ; ils ne remplacent ni les captures ni la recette sur appareils.
+Le nouveau [lot des miniatures](EXPLORER-MINIATURES.md) sépare le cache du décor des repères et
+libère les textures au détachement. Ses nouveaux tests Unity et les lignes 105 à 106 restent
+à exécuter. Les tests d'architecture existants rejoignent aussi la CI .NET sans moteur.
 
 ### 2.2 Planches de direction artistique
 

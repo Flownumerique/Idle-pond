@@ -33,11 +33,18 @@ namespace IdlePond.Jeu.Scene
         /// reste. Un creux fermé ne dit rien, pas même combien d'autres suivent (point 4).
         public int Lignes => Math.Min(Creux.Count, Creux.Count(c => c.Ouvert) + 1);
 
-        /// Une clé qui change quand le dessin change : la miniature ne se repeint qu'alors.
-        public string Cle =>
-            string.Join("|", Creux.Select(c => $"{(c.Ouvert ? 1 : 0)}{(int)c.Tribu}{c.Effectif}"))
-            + $"/{BandeDuHeros}/{BandeObservee}/{Extension}/{Arche}/{StadeDuHeros}/"
-            + string.Join(",", Cavites.Select(c => c.Id + (c.Ouverte ? "+" : "-")));
+        /// Le fond peint : les creux et leurs bandes, le lieu, le bras, les cavités et l'arche.
+        /// Les sprites, le héros et le regard sont des calques de l'interface, pas des pixels du fond.
+        public string CleDuDecor => Lieu + "/"
+            + string.Join("|", Creux.Select(c => $"{c.Bande}:{(c.Ouvert ? 1 : 0)}"))
+            + $"/{Extension}/{Arche}/"
+            + string.Join(",", Cavites.Select(c => $"{c.Id}:{c.Bande}:{(c.Ouverte ? 1 : 0)}"));
+
+        /// Les calques de la miniature : leur place, leur état et leur troupe peuvent changer
+        /// sans repeindre le fond. Cette clé complète reste celle des consommateurs existants.
+        public string Cle => CleDuDecor + "/"
+            + string.Join("|", Creux.Select(c => $"{c.Numero}:{c.Espece}:{(int)c.Tribu}:{c.Effectif}"))
+            + $"/{BandeDuHeros}/{BandeObservee}/{StadeDuHeros}";
     }
 
     /// <summary>

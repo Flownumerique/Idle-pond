@@ -264,5 +264,81 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.BandeObservee, Is.InRange(0, 5), "un creux de la Noue");
             Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact));
         }
+
+        [UnityTest]
+        public IEnumerator Bouger_les_reperes_de_la_miniature_conserve_les_pixels_du_fond()
+        {
+            var apercu = new ApercuDuLieu("noue", _ => null, _ => null);
+            apercu.Racine.style.width = 600;
+            apercu.Racine.style.height = 400;
+            arbre.Add(apercu.Racine);
+            try
+            {
+                var etat = partie.Etat;
+                apercu.Rafraichir(etat, 0, 0);
+                yield return null;
+                yield return null;
+                var toile = apercu.Racine.Q(className: "apercu-du-lieu-toile");
+                var texture = toile.style.backgroundImage.value.texture;
+                var pixels = apercu.Pixels;
+                var herosAvant = apercu.Racine.Q("apercu-heros").style.top.value.value;
+                Assert.That(texture, Is.Not.Null);
+                apercu.Rafraichir(etat, 2, 3);
+                Assert.That(apercu.Pixels, Is.SameAs(pixels), "aucun nouveau tableau de pixels ni peinture du fond");
+                Assert.That(toile.style.backgroundImage.value.texture, Is.SameAs(texture));
+                Assert.That(apercu.Racine.Q("apercu-numero-2").ClassListContains("apercu-du-lieu-numero-observe"), Is.True);
+                Assert.That(apercu.Racine.Q("apercu-numero-0").ClassListContains("apercu-du-lieu-numero-observe"), Is.False);
+                Assert.That(apercu.Racine.Q("apercu-heros").style.top.value.value, Is.Not.EqualTo(herosAvant));
+
+                var terrainModifie = etat with { Cycle = etat.Cycle with { PaliersOuverts = 5 } };
+                apercu.Rafraichir(terrainModifie, 2, 3);
+                Assert.That(apercu.Pixels, Is.Not.SameAs(pixels), "le terrain modifié se repeint même si sa hauteur tient dans la même texture");
+            }
+            finally { apercu.Racine.RemoveFromHierarchy(); }
+        }
+
+        [UnityTest]
+        public IEnumerator La_miniature_libere_ses_textures_et_se_reconstruit_apres_detachement()
+        {
+            var apercu = new ApercuDuLieu("noue", _ => null, _ => null);
+            apercu.Racine.style.width = 600;
+            apercu.Racine.style.height = 400;
+            var etat = partie.Etat;
+            var petite = etat with { Cycle = etat.Cycle with { PaliersOuverts = 2 } };
+            apercu.Rafraichir(petite, 0, 0);
+            Assert.That(apercu.Pixels, Is.Null, "aucune peinture avant l'attachement du panneau");
+            arbre.Add(apercu.Racine);
+            try
+            {
+                yield return null;
+                var toile = apercu.Racine.Q(className: "apercu-du-lieu-toile");
+                var premiere = toile.style.backgroundImage.value.texture;
+                Assert.That(premiere, Is.Not.Null);
+                apercu.Rafraichir(etat, 1, 2);
+                var suivante = toile.style.backgroundImage.value.texture;
+                var pixels = apercu.Pixels;
+                Assert.That(suivante, Is.Not.SameAs(premiere), "la taille du terrain a changé");
+                yield return null;
+                Assert.That(premiere == null, Is.True, "l'ancienne texture est détruite à la fin de l'image");
+                Assert.That(suivante.filterMode, Is.EqualTo(FilterMode.Point));
+
+                apercu.Racine.RemoveFromHierarchy();
+                Assert.That(apercu.Pixels, Is.Null, "les tableaux sont libérés avec la texture");
+                Assert.That(toile.style.backgroundImage.value.texture, Is.Null, "le style ne retient pas la texture détruite");
+                yield return null;
+                Assert.That(suivante == null, Is.True);
+
+                arbre.Add(apercu.Racine);
+                yield return null;
+                var reconstruite = toile.style.backgroundImage.value.texture;
+                Assert.That(reconstruite, Is.Not.Null, "un rattachement reconstruit le fond depuis la lecture conservée");
+                Assert.That(apercu.Pixels, Is.EqualTo(pixels));
+                Assert.That(apercu.Pixels, Is.Not.SameAs(pixels));
+                apercu.Rafraichir(etat, 1, 2);
+                Assert.That(toile.style.backgroundImage.value.texture, Is.SameAs(reconstruite));
+                Assert.That(apercu.Racine.Q("apercu-heros"), Is.Not.Null);
+            }
+            finally { apercu.Racine.RemoveFromHierarchy(); }
+        }
     }
 }
