@@ -469,5 +469,94 @@ namespace IdlePond.TestsDeJeu
             Assert.That(partie.Etat.Cycle.PaliersOuverts, Is.EqualTo(10));
             RelancerLaProduction();
         }
+
+        [UnityTest]
+        public IEnumerator Glisser_sur_la_coupe_la_garde_ouverte_et_permet_le_toucher_suivant()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10 } });
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            var ui = Object.FindAnyObjectByType<RacineDeLInterface>();
+            for (var n = 0; n < 30; n++) yield return null;
+            scene.Observer(3);
+            ui.OuvrirLaCarte();
+            yield return null;
+            yield return null;
+            var image = Racine().Q("carte-coupe");
+            var k = image.worldBound.width / CoupeDuRoyaume.LARGEUR;
+            var point = image.worldBound.position + new Vector2((float)CoupeDuRoyaume.X(225) * k, (float)CoupeDuRoyaume.Milieu(1) * k);
+            FigerLaProduction();
+            try
+            {
+                var avant = partie.Etat;
+                var cibleX = scene.Navigation.CibleX;
+                var cibleY = scene.Navigation.CibleY;
+                var herosAvant = scene.BandeDuHeros;
+                yield return Doigt.Glisser(image, point, point + new Vector2(40, 0));
+                Assert.That(ui.CarteOuverte, Is.True);
+                Assert.That(scene.BandeObservee, Is.EqualTo(3));
+                Assert.That(scene.Navigation.CibleX, Is.EqualTo(cibleX));
+                Assert.That(scene.Navigation.CibleY, Is.EqualTo(cibleY));
+                Assert.That(scene.BandeDuHeros, Is.EqualTo(herosAvant));
+                Assert.That(partie.Etat, Is.SameAs(avant));
+
+                yield return Doigt.ToucherEn(image, point);
+                Assert.That(ui.CarteOuverte, Is.False);
+                Assert.That(scene.BandeObservee, Is.EqualTo(1));
+                Assert.That(partie.Etat, Is.SameAs(avant));
+            }
+            finally { RelancerLaProduction(); }
+        }
+
+        [UnityTest]
+        public IEnumerator Annuler_redimensionner_ou_detacher_une_carte_retire_l_appui_en_cours()
+        {
+            yield return ScenePixelTests.ChargerLaMare(_ => { });
+            var image = new VisualElement();
+            image.style.position = Position.Absolute;
+            image.style.left = 30;
+            image.style.top = 30;
+            image.style.width = 200;
+            image.style.height = 200;
+            var choix = 0;
+            new ToucherUneCarte(image, _ => choix++);
+            Racine().Add(image);
+            yield return null;
+            var point = Vector2.zero;
+            void Appuyer()
+            {
+                point = image.worldBound.center;
+                using (var evt = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, mousePosition = point, button = 0 }))
+                    image.SendEvent(evt);
+            }
+            void Relacher()
+            {
+                using (var evt = PointerUpEvent.GetPooled(new Event { type = EventType.MouseUp, mousePosition = point, button = 0 }))
+                    image.SendEvent(evt);
+            }
+            try
+            {
+                Appuyer();
+                using (var evt = PointerCancelEvent.GetPooled()) image.SendEvent(evt);
+                Relacher();
+                Assert.That(choix, Is.Zero);
+                Appuyer();
+                image.style.width = 240;
+                yield return null;
+                Relacher();
+                Assert.That(choix, Is.Zero);
+                Appuyer();
+                image.RemoveFromHierarchy();
+                Racine().Add(image);
+                yield return null;
+                Relacher();
+                Assert.That(choix, Is.Zero);
+                Appuyer();
+                Relacher();
+                Assert.That(choix, Is.EqualTo(1), "le nouvel appui ne s'active qu'une fois après le rattachement");
+            }
+            finally { image.RemoveFromHierarchy(); }
+        }
 }
 }

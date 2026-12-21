@@ -35,6 +35,7 @@ namespace IdlePond.Jeu.UI
         readonly Func<int, Sprite> spriteDuHeros;
         readonly VisualElement toile;
         readonly VisualElement dessus;
+        readonly ToucherUneCarte toucher;
         Texture2D texture;
         Color32[] tampon;
         string cle;
@@ -60,9 +61,7 @@ namespace IdlePond.Jeu.UI
             dessus.pickingMode = PickingMode.Ignore;
             Racine.Add(toile);
             Racine.Add(dessus);
-            Clickable clic = null;
-            clic = new Clickable(() => Toucher(clic.lastMousePosition));
-            Racine.AddManipulator(clic);
+            toucher = new ToucherUneCarte(Racine, Toucher);
             Racine.RegisterCallback<GeometryChangedEvent>(_ => Poser());
             Racine.RegisterCallback<AttachToPanelEvent>(_ =>
             {
@@ -79,7 +78,11 @@ namespace IdlePond.Jeu.UI
         }
 
         /// Le repli est un choix de consultation ; l'état de la miniature et ses accès restent lus.
-        public void Replier(bool replie) => Elements.Marquer(Racine, "apercu-du-lieu-replie", replie);
+        public void Replier(bool replie)
+        {
+            if (replie) toucher.Annuler();
+            Elements.Marquer(Racine, "apercu-du-lieu-replie", replie);
+        }
 
         public void Rafraichir(EtatJeu etat, int? observee, int? heros = null)
         {
@@ -92,7 +95,11 @@ namespace IdlePond.Jeu.UI
             var nouvelle = lecture.Cle;
             if (nouvelle == cle && texture != null) return;
             cle = nouvelle;
-            if (cleDuDecor != lecture.CleDuDecor || texture == null) Peindre();
+            if (cleDuDecor != lecture.CleDuDecor || texture == null)
+            {
+                toucher.Annuler();
+                Peindre();
+            }
             Poser();
         }
 

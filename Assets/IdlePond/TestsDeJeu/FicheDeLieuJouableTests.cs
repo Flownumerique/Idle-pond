@@ -298,6 +298,50 @@ namespace IdlePond.TestsDeJeu
         }
 
         [UnityTest]
+        public IEnumerator Glisser_sur_la_miniature_ne_visite_pas_un_creux_et_le_toucher_suivant_fonctionne()
+        {
+            var magasin = Boucle.ObtenirOuCreerLesReglages();
+            var ancienFormat = magasin.Courants.Affichage;
+            var boucle = Object.FindAnyObjectByType<Boucle>();
+            try
+            {
+                magasin.Modifier(r => r with { Affichage = FormatDAffichage.Pc });
+                Volet.EpingleChoisi = false;
+                scene.Observer(4);
+                racine.Ouvrir(Tiroir.Debloquer);
+                racine.ChoisirLaHauteur(HauteurDuVolet.Etendu);
+                yield return new WaitForSecondsRealtime(0.3f);
+                var apercu = arbre.Q("apercu-noue");
+                var vue = apercu.GetFirstAncestorOfType<ScrollView>();
+                vue.ScrollTo(apercu);
+                yield return null;
+                yield return null;
+                var depart = apercu.worldBound.center;
+                Assert.That(vue.contentViewport.worldBound.Contains(depart), Is.True, "le geste commence dans la miniature visible");
+                boucle.enabled = false;
+                var avant = partie.Etat;
+                var cibleX = scene.Navigation.CibleX;
+                var cibleY = scene.Navigation.CibleY;
+                yield return Doigt.Glisser(apercu, depart, depart + new Vector2(40, 0));
+                Assert.That(scene.BandeObservee, Is.EqualTo(4));
+                Assert.That(scene.Navigation.CibleX, Is.EqualTo(cibleX));
+                Assert.That(scene.Navigation.CibleY, Is.EqualTo(cibleY));
+                Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Etendu), "le glisser ne choisit pas de destination");
+                Assert.That(partie.Etat, Is.SameAs(avant));
+
+                yield return Doigt.ToucherEn(apercu, depart);
+                Assert.That(scene.BandeObservee, Is.Not.EqualTo(4));
+                Assert.That(racine.HauteurChoisie, Is.EqualTo(HauteurDuVolet.Compact));
+                Assert.That(partie.Etat, Is.SameAs(avant), "le toucher confirmé reste une visite sans paiement");
+            }
+            finally
+            {
+                boucle.enabled = true;
+                magasin.Modifier(r => r with { Affichage = ancienFormat });
+            }
+        }
+
+        [UnityTest]
         public IEnumerator La_miniature_libere_ses_textures_et_se_reconstruit_apres_detachement()
         {
             var apercu = new ApercuDuLieu("noue", _ => null, _ => null);
