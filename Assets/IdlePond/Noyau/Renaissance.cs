@@ -36,7 +36,16 @@ namespace IdlePond.Noyau
         /// </summary>
         public static Decimal GainDeSoufflePrevu(EtatJeu etat)
         {
-            var rapport = etat.Cycle.ProductionPicParSeconde.Div(Constantes.PRODUCTION_DE_REFERENCE);
+            // Le Souffle de la vie (2026-12-21, option A de l'auteur) : ce que la vie a construit,
+            // au-delà du débit qu'elle avait en naissant. Une vie vide ne rapporte rien.
+            var gain = SouffleDuDebit(etat.Cycle.ProductionPicParSeconde).Sub(SouffleDuDebit(etat.Cycle.ProductionDeDepartParSeconde));
+            return gain.Gt(0) ? gain : new Decimal(0);
+        }
+
+        /// Le barème d'un débit : rien sous la référence, puis `SOUFFLE_BASE · rapport^exposant`.
+        static Decimal SouffleDuDebit(Decimal debit)
+        {
+            var rapport = debit.Div(Constantes.PRODUCTION_DE_REFERENCE);
             if (rapport.Lte(1)) return new Decimal(0);
             return new Decimal(Constantes.SOUFFLE_BASE).Mul(Decimal.Pow(rapport, Constantes.SOUFFLE_EXPOSANT)).Floor();
         }
@@ -100,9 +109,13 @@ namespace IdlePond.Noyau
         /// Seules passent celles tenues dans la vie, sans doublon, et pas plus que
         /// `ReliquesGardables` : l'amélioration des reliques fixe le nombre, le joueur le choix.
         /// Une expédition en cours s'efface avec le reste du cycle, et ne verse rien.
-        public static EtatJeu Renaitre(EtatJeu etat, IReadOnlyList<string> gardees = null) =>
+        public static EtatJeu Renaitre(EtatJeu etat, IReadOnlyList<string> gardees = null)
+        {
             // Rentrer apprend à rentrer : le compteur de renaissances vient de monter.
-            Technique.Apprendre(RenaitreSansApprendre(etat, gardees), BrancheTechnique.Renaissance);
+            var nee = Technique.Apprendre(RenaitreSansApprendre(etat, gardees), BrancheTechnique.Renaissance);
+            // Le débit du premier instant, tout appris : la vie ne paiera que ce qu'elle bâtit au-delà.
+            return nee with { Cycle = nee.Cycle with { ProductionDeDepartParSeconde = Economie.ProductionTotaleParSeconde(nee) } };
+        }
 
         /// Combien de reliques la renaissance laisse garder : le rang, et tout au dernier rang.
         public static int ReliquesGardables(EtatJeu etat)
