@@ -29,7 +29,9 @@ pixel, sections à plat, « Grandir » en ligne d'achat (`phase4-*.webp`). Ongle
 choisi plein, turquoise dans le panneau Mare (`phase4-onglets-*.webp`). L'œuf (19 déc.) : sans maquette,
 il reprend le panneau Héros — titre pixel en or, œuf sur l'abysse, tuiles sombres ; les
 améliorations du Souffle en lignes d'achat, bouton compact à droite (`phase4-oeuf-*.webp`, avant :
-`phase4-oeuf-avant-*`). Le Carnet, sans maquette, est laissé tel quel. Phase 5, accueil et pause (19 déc.) : voile
+`phase4-oeuf-avant-*`). Le Carnet (21 déc.), sans maquette, reprend à son tour le panneau Héros : rayons en tuiles
+sombres, dernier chapitre en tête et son titre en police pixel, ce qui est nouveau dans le cadre
+d'or (`phase4-carnet-*.webp`). Phase 5, accueil et pause (19 déc.) : voile
 d'abysse plus dense, titre pixel ombré, un seul menu dans le cadre de terre — la partie sur
 l'abysse (point, lieu, « ta partie · il y a … », mana en police pixel), « Continuer », Réglages et
 Sauvegarde côte à côte ; la pause reprend ce menu, gestes secondaires par paires, réglages rapides
