@@ -94,8 +94,14 @@ namespace IdlePond.Jeu.UI
         public readonly Label Libelle;
         public readonly Label Cout;
         readonly VisualElement remplissage;
+        Label envol;
+        IVisualElementScheduledItem finDeLEnvol;
 
         bool actif = true;
+
+        /// Refonte, phase 5 : le prix payé monte du bouton et s'efface (le .uss porte le
+        /// mouvement ; en mouvement réduit, il s'efface sur place).
+        const long DUREE_DE_L_ENVOL_MS = 700;
 
         public BoutonDAchat(string classes, string libelle, Action surClic)
         {
@@ -108,7 +114,45 @@ namespace IdlePond.Jeu.UI
             Cout = Elements.Texte("chiffre tu sm bouton-cout");
             Racine.Add(Libelle);
             Racine.Add(Cout);
-            Racine.AddManipulator(new Clic(() => { if (actif) surClic(); }));
+            Racine.AddManipulator(new Clic(() =>
+            {
+                if (!actif) return;
+                // Le prix d'avant l'achat : le clic le change aussitôt.
+                var prix = Cout.text;
+                surClic();
+                if (!string.IsNullOrEmpty(prix)) Envoler("\u2212" + prix);
+            }));
+        }
+
+        void Envoler(string texte)
+        {
+            // Le bouton coupe ce qui déborde (son remplissage) : l'envol vit à côté de lui,
+            // dans son parent, posé sur son rectangle.
+            var parent = Racine.parent;
+            if (parent == null) return;
+            if (envol == null)
+            {
+                envol = Elements.Texte("chiffre envol-d-achat");
+                envol.pickingMode = PickingMode.Ignore;
+            }
+            if (envol.parent != parent) parent.Add(envol);
+            var rectangle = Racine.layout;
+            envol.style.left = rectangle.x;
+            envol.style.top = rectangle.y;
+            envol.style.width = rectangle.width;
+            finDeLEnvol?.Pause();
+            envol.RemoveFromClassList("envol-d-achat-parti");
+            Elements.Poser(envol, texte);
+            Elements.Montrer(envol, true);
+            envol.BringToFront();
+            // Une image plus tard, sinon la transition ne part pas (comme l'envol du toucher).
+            var e = envol;
+            e.schedule.Execute(() => e.AddToClassList("envol-d-achat-parti")).StartingIn(16);
+            finDeLEnvol = e.schedule.Execute(() =>
+            {
+                Elements.Montrer(e, false);
+                e.RemoveFromClassList("envol-d-achat-parti");
+            }).StartingIn(DUREE_DE_L_ENVOL_MS + 16);
         }
 
         /// `SetEnabled(false)` coupe aussi les événements de pointeur ; la garde du clic

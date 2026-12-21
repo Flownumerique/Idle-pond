@@ -257,6 +257,25 @@ namespace IdlePond.TestsDeJeu
                         yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("retour-reprendre"));
                     }
 
+                    // Refonte, phase 5 : le prix payé s'envole du bouton, une image après l'achat.
+                    {
+                        var e = partie.Etat;
+                        partie.Remplacer(e with
+                        {
+                            Cycle = e.Cycle with { PaliersOuverts = 4, ManaCourant = new IdlePond.Noyau.Decimal(1e9), CreuxDemandes = 0 },
+                            Permanent = e.Permanent with { ContenanceMana = new IdlePond.Noyau.Decimal(1e12) },
+                        });
+                        interfaceDeLaMare.Ouvrir(Tiroir.Especes);
+                        yield return new WaitForSeconds(0.6f);
+                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("mare-ameliorations"));
+                        yield return new WaitForSeconds(0.4f);
+                        var bouton = document.rootVisualElement.Q("bonus-noue-vase").Q(className: "bouton-compact");
+                        yield return Doigt.Toucher(bouton);
+                        yield return new WaitForSeconds(0.2f);
+                        Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-achat.png"));
+                        interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
+                    }
+
                     // La percée (2026-11-25) : la Noue creusée jusqu'au fond, la loche pas encore
                     // ralliée — « Rallie d'abord la loche » ; puis ralliée — « Percer vers le Gour ».
                     var auBord = ScenePixelTests.EtatDeLaNoue(16, false);

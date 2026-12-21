@@ -115,6 +115,37 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("voile-du-tiroir")), Is.False);
         }
 
+        [UnityTest, Description("refonte, phase 5 : le prix payé s'envole du bouton d'achat, puis s'efface")]
+        public IEnumerator Le_prix_paye_s_envole_du_bouton()
+        {
+            var partie = ServicesDePartie.Partie;
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with
+            {
+                Cycle = e.Cycle with { PaliersOuverts = 4, ManaCourant = new Decimal(1e9) },
+                Permanent = e.Permanent with { ContenanceMana = new Decimal(1e12) },
+            });
+            racine.Ouvrir(Tiroir.Especes);
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Doigt.Toucher(arbre.Q("mare-ameliorations"));
+            yield return null;
+            var rangee = arbre.Q("bonus-noue-vase");
+            var bouton = rangee.Q(className: "bouton-compact");
+            var cout = rangee.Q<Label>(className: "bouton-cout").text;
+            Assert.That(rangee.Q(className: "envol-d-achat"), Is.Null, "rien ne s'envole avant l'achat");
+            arbre.Q<ScrollView>("defilement").ScrollTo(rangee);
+            yield return null;
+            yield return Doigt.Toucher(bouton);
+            Assert.That(Economie.RangDeBonus(partie.Etat, "noue-vase"), Is.EqualTo(1), "l'achat a eu lieu");
+            var envol = bouton.parent.Q<Label>(className: "envol-d-achat");
+            Assert.That(envol, Is.Not.Null);
+            Assert.That(Visible(envol), Is.True, "le prix s'envole");
+            Assert.That(envol.text, Is.EqualTo("\u2212" + cout), "le prix payé, précédé d'un moins");
+            Assert.That(envol.pickingMode, Is.EqualTo(PickingMode.Ignore), "il ne prend pas le prochain clic");
+            yield return new WaitForSecondsRealtime(1.2f);
+            Assert.That(Visible(envol), Is.False, "puis il s'efface");
+        }
+
         [UnityTest, Description("ticket #26 : Espèces ouvert, toucher l'eau qui reste récolte et laisse le panneau ouvert")]
         public IEnumerator La_mare_reste_jouable_pendant_un_panneau()
         {
