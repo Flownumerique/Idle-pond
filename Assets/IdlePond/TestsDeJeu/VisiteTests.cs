@@ -62,6 +62,26 @@ namespace IdlePond.TestsDeJeu
             using (var evt = KeyDownEvent.GetPooled('\0', touche, EventModifiers.None)) cible.SendEvent(evt);
         }
 
+        [UnityTest, Description("#135 : le bloc caméra lit sa largeur voulue (--largeur-commandes) au PC, quelle que soit la fenêtre")]
+        public IEnumerator Le_bloc_camera_prend_sa_largeur_voulue_au_PC()
+        {
+            var magasin = Boucle.ObtenirOuCreerLesReglages();
+            var origine = magasin.Courants.Affichage;
+            magasin.Modifier(r => r with { Affichage = FormatDAffichage.Pc });
+            try
+            {
+                yield return ScenePixelTests.ChargerLaMare(_ => { });
+                for (var i = 0; i < 10; i++) yield return null;
+                var bloc = Racine().Q("visite");
+                Assert.That(bloc, Is.Not.Null);
+                // 420 unités voulues, moins ce que la scène reprendrait si elle était étroite : jamais
+                // la largeur de son seul contenu, qui la laissait à ~110 et cachait « Le lieu ».
+                Assert.That(bloc.resolvedStyle.width, Is.GreaterThan(300f), "la largeur voulue est lue sur le bloc");
+                Assert.That(bloc.resolvedStyle.width, Is.LessThanOrEqualTo(421f));
+            }
+            finally { magasin.Modifier(r => r with { Affichage = origine }); }
+        }
+
         [UnityTest]
         public IEnumerator Le_bloc_camera_evite_les_informations_et_le_bas_de_la_scene()
         {

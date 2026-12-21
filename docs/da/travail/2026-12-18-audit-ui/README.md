@@ -44,6 +44,11 @@ Ressenti (21 déc.) : le prix payé s'envole de tout bouton d'achat — « −15
 et s'efface en 0,6 s, sur place en mouvement réduit (`phase5-telephone-achat.webp`) ; les panneaux
 glissent déjà en 0,26 s et le mouvement réduit les fige. L'envol part au clic, avec le son `ui-achat`. La phase 5 est faite ; reste la recette sur appareils.
 Explorer et la coupe (Codex) sont arrivés avec la PR #221, fusionnée le 21 déc.
+Fenêtres de PC (21 déc., #135) : captures à 1366 × 768, 1280 × 720, 1024 × 768 et 2560 × 1440
+(`fenetres-*.webp`). Elles ont montré que le bloc caméra ne lisait jamais sa largeur voulue
+(`--largeur-commandes` posé sur `.racine`, invisible pour `customStyle`) : il prenait la largeur
+de son contenu, et à 1366 sa barre de défilement cachait « Le lieu ». Le jeton est posé sur
+`.visite` ; un test PlayMode le garde.
 
 
 **Codex, 21 décembre.** PR #221 adaptée à la refonte ; sélecteur territorial commun et tests
