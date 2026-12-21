@@ -36,29 +36,23 @@ APPAREILS = [
 
 
 def lire_la_grille(chemin=GRILLE):
-    """[(section, [(n, scenario, attendu, app, tickets, partie)])] lu dans le tableau JS de la grille."""
-    sections = []
-    courante = None
+    """[(section, [(n, scenario, attendu, app, tickets, partie)])] lu dans le tableau JS de la grille.
+
+    Le tableau `S` est lu d'un bloc, comme des données JSON : une section écrite sur une seule
+    ligne (3.13 et suivantes) se lit comme une section écrite ligne à ligne."""
     with open(chemin, encoding="utf-8") as f:
-        for ligne in f:
-            ligne = ligne.strip()
-            m = re.match(r'^\["(3\.\d+[^"]*)",\[$', ligne)
-            if m:
-                courante = (m.group(1), [])
-                sections.append(courante)
+        texte = f.read()
+    m = re.search(r"const S=(\[.*?\]);\s*\n\s*const \$", texte, re.S)
+    if m is None:
+        raise ValueError("grille.html : tableau `const S=[...]` introuvable")
+    sections = []
+    for titre, lignes in json.loads(m.group(1)):
+        lues = []
+        for l in lignes:
+            if not isinstance(l, list) or len(l) < 5:
                 continue
-            if courante is None or not re.match(r"^\[\d+,\"", ligne):
-                continue
-            # La ligne finit par `],` ou, en fin de section, `]]],` / `]]];` : on garde un seul `]`.
-            corps = ligne.rstrip(";,]") + "]"
-            try:
-                ligne_lue = json.loads(corps)
-            except ValueError:
-                ligne_lue = None
-            if not isinstance(ligne_lue, list) or len(ligne_lue) < 5:
-                continue
-            partie = ligne_lue[5] if len(ligne_lue) > 5 else ""
-            courante[1].append((ligne_lue[0], ligne_lue[1], ligne_lue[2], ligne_lue[3], ligne_lue[4], partie))
+            lues.append((l[0], l[1], l[2], l[3], l[4], l[5] if len(l) > 5 else ""))
+        sections.append((titre, lues))
     return sections
 
 

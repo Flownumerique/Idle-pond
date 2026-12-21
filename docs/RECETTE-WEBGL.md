@@ -277,6 +277,20 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 105 | #41 | déplier les miniatures ; changer de creux observé, déplacer le héros et faire grandir une troupe ; ouvrir un creux puis une cavité | repères et troupe actualisés, aucun décor figé ; terrain repeint aux ouvertures, y compris à hauteur identique ; dessin pixel inchangé | vie1-gour | R |
 | 106 | #41 | répéter jeu → accueil → jeu, puis détacher/rattacher la miniature dans le test dédié ; profiler les textures | anciennes textures libérées, références de style retirées ; rattachement lisible ; aucune accumulation de textures Miniature après destruction des panneaux | vie1-gour | R |
 
+### 3.18 Refonte de l'interface (18 au 21 décembre)
+
+[Audit et avancement](da/travail/2026-12-18-audit-ui/README.md). Suites Unity vertes et captures de contrôle aux cinq formats ; **non testé** sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 107 | #55 | HUD aux cinq formats, partie avancée : solde, débit, Souffle, capacité | une seule ligne ; une seule notation à suffixes (k, M…), jamais « e+25 » ; solde et prix en police pixel, lisibles | fond | E |
+| 108 | #135 | PC 1920×1080 puis 1366×768 : ouvrir chaque panneau, replier la colonne de gauche | panneau fixe à droite (424 px), mare au centre, navigation à gauche ; rien d'étiré ; la colonne repliée rend la place à la mare | vie1-gour | E |
+| 109 | #55 | Survol, appui, focus au clavier (Tab), bouton indisponible : boutons, onglets, dock ; contraste élevé | six états distincts sur chaque composant ; jamais de texte blanc sur blanc ; focus visible ; le Souffle reste or quand on l'appuie | neuve | E |
+| 110 | #55 | Panneaux Héros, L'œuf et Carnet ; un chapitre non lu | en-tête court au titre pixel ; tuiles sombres sur l'abysse ; « Grandir » et le Souffle en lignes d'achat ; ce qui est nouveau dans le cadre d'or | reveil-au-refuge | E |
+| 111 | #66 | Accueil puis pause (roue ou Échap), portrait, paysage au doigt, PC | un seul menu dans le cadre de terre : la partie sur l'abysse, « Continuer », gestes secondaires par paires ; en paysage au doigt, réglages rapides à côté du menu | neuve | R |
+| 112 | #24 | Revenir après 3 h puis 10 h ; « Voir le détail » ; Reprendre | carte centrée (900 px au plus au PC), le lieu et le bloc caméra en vue ; durée et gain sur l'abysse, gain en police pixel ; au-delà de 6 h, la ligne du plafond ; en paysage au doigt « Creuser plus bas » caché tant que la carte est là, revenu après Reprendre | vie1-deux-tribus | R |
+| 113 | #59 | Acheter un cran, un bonus de lieu, une amélioration du Souffle ; achats rapides ; mouvement réduit | « −prix » monte du bouton et s'efface en ~0,6 s, avec le son d'achat ; il ne prend aucun clic ; en mouvement réduit, il s'efface sur place | vie1-gour | R |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3
