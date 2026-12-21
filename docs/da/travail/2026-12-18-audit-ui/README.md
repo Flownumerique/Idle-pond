@@ -40,3 +40,13 @@ plus sur 1 600 px au PC ni ne passe sous le lieu ; en paysage au doigt, « Creus
 passe plus par-dessus « Reprendre » (`phase5-*-retour*.webp` ; avant : `phase5-retour-avant-*`).
 Reste (phase 5) : ressenti (chiffres qui s'envolent à l'achat, transitions courtes). Explorer, la coupe et la
 PR #221 sont confiés à Codex : `ROADMAP-CODEX.md` §2.1 bis.
+
+
+**Codex, 21 décembre.** PR #221 adaptée à la refonte ; sélecteur territorial commun et tests
+préservés. Commandes caméra regroupées dans un bloc pixel défilable, placé selon la scène
+visible et les informations en flux. [Détail](../../../REFONTE-MARE-EXPLORER.md).
+[Composition Explorer](../2026-12-21-explorer/LISEZMOI.md) validée par l’auteur le 21 décembre
+et intégrée : sections à plat, tuiles sombres, action compacte et miniature repliée sur téléphone.
+[Validation du panneau intégré restant à faire](../../../EXPLORER-REFONTE.md).
+Captures HTML aux quatre formats produites pour revue ; **captures Unity avant/après et essais
+sur appareils non exécutés**, à réaliser avec `outils/unity.sh captures`.

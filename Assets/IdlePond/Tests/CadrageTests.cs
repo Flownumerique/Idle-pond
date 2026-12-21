@@ -7,6 +7,19 @@ namespace IdlePond.Tests
     /// une caméra qui garde visible la bande du héros.
     public class CadrageTests
     {
+        [TestCase(390, 844)]
+        [TestCase(320, 160)]
+        [TestCase(844, 160)]
+        [TestCase(1920, 130)]
+        public void Le_zoom_libre_garde_le_corps_et_sa_bande_dans_un_volet_bas(int largeur, int hauteur)
+        {
+            var d = Cadrage.DimensionsLibres(largeur, hauteur, 4, true);
+            Assert.That(d.Largeur, Is.GreaterThanOrEqualTo(Cadrage.LARGEUR_DU_HEROS_DE_PRES));
+            Assert.That(d.Hauteur, Is.GreaterThanOrEqualTo(Cadrage.HAUTEUR_DU_HEROS_DE_PRES));
+            Assert.That(d.Largeur * d.Facteur, Is.LessThanOrEqualTo(largeur));
+            Assert.That(d.Hauteur * d.Facteur, Is.LessThanOrEqualTo(hauteur));
+        }
+
         [Test, Description("k est l'entier le plus proche de largeur / 360, et la texture tient dans le cadre")]
         public void Le_facteur_est_entier_et_la_texture_tient()
         {

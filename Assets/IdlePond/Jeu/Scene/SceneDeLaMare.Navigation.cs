@@ -198,13 +198,7 @@ namespace IdlePond.Jeu.Scene
             if (normal == null) return;
             DimensionsDuRendu dimensions;
             if (VueDEnsemble) dimensions = Cadrage.DimensionsDEnsemble(largeur, hauteur, bandes, Cadrage.LargeurDEnsemble(extension));
-            else
-            {
-                // Facteur entier : le pixel art reste net. Le centre, lui, se déplace en continu.
-                var k = Math.Max(1, (int)Math.Round(normal.Facteur * Navigation.Zoom));
-                k = Math.Min(k, Math.Max(1, largeur / Cadrage.LARGEUR_DU_HEROS_DE_PRES));
-                dimensions = new DimensionsDuRendu(k, Math.Max(1, largeur / k), Math.Max(1, hauteur / k), normal.Rapproche, Mode == ModeDeCadrage.Heros);
-            }
+            else dimensions = Cadrage.DimensionsLibres(largeur, hauteur, Navigation.Zoom, Mode == ModeDeCadrage.Heros);
             if (Rendu.Redimensionner(dimensions)) affichee = default;
             if (!Navigation.Initialisee)
             {
@@ -216,14 +210,7 @@ namespace IdlePond.Jeu.Scene
                 refaireLeCadre = false;
                 if (VueDEnsemble)
                 {
-                    avantEnsemble = new PointDeNage(Navigation.CibleX, Navigation.CibleY);
-                    suiviAvantEnsemble = Navigation.SuitLeHeros;
                     Navigation.Poser(Cadrage.CentreDEnsemble(extension), -bandes * Gabarits.HAUTEUR_DE_BANDE / 2.0);
-                }
-                else if (avantEnsemble.HasValue)
-                {
-                    Navigation.Poser(avantEnsemble.Value.X, avantEnsemble.Value.Y, suiviAvantEnsemble);
-                    avantEnsemble = null;
                 }
             }
             if (Navigation.SuitLeHeros && Heros != null)
@@ -231,7 +218,8 @@ namespace IdlePond.Jeu.Scene
             // La largeur de la Noue est permise seulement dans ses creux ouverts.
             var regardee = Mathf.Clamp((int)(-Navigation.CibleY / Gabarits.HAUTEUR_DE_BANDE), 0, Math.Max(0, bandes - 1));
             var bords = regardee < NoueElargie.Creux || VueDEnsemble ? NoueElargie.Bords(extension) : BordsDuDecor.ORDINAIRES;
-            var champ = Navigation.Avancer(Time.unscaledDeltaTime, dimensions.Largeur, dimensions.Hauteur, bandes, bords, MouvementReduitPermis());
+            var champ = Navigation.Avancer(Time.unscaledDeltaTime, dimensions.Largeur, dimensions.Hauteur, bandes, bords, MouvementReduitPermis(),
+                Mode == ModeDeCadrage.Heros ? bandes : bandes + Vue.Roches.Count);
             if (decalageAuto != 0 && !MouvementReduitPermis())
                 champ = champ with { Gauche = Cadrage.GaucheBornee(champ.Gauche + decalageAuto, champ.Largeur, bords) };
             Rendu.Cadrer(champ);

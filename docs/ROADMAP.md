@@ -37,8 +37,18 @@ l'intégration de nouveaux systèmes attend.
 sont fusionnés dans `main` (PR #218). Le lot suivant poursuit les tickets UI déjà en développement
 #41/#55 : coupe interactive d'Explorer issue des miniatures réelles, liste accessible, repères
 caméra / héros / fond distincts et maintien du contexte. Voir [état du lot Explorer](EXPLORER-COUPE-CONTINUE.md).
+Le complément Mare partage maintenant le territoire géré entre Tribus et Améliorations,
+avec un sélecteur fixe, une mémoire d'onglet/liste et des gardes de cible. Voir
+[gestion territoriale de Mare](MARE-GESTION-TERRITOIRES.md).
 Ce travail ne clôt aucun ticket de recette et n'ajoute aucun système économique. Les conditions
 de passage J1 à J5 restent à vérifier, notamment compilation Unity et appareils réels.
+
+
+**18 décembre — suivi Codex.** Correctifs réversibles de cadrage #29/#34 en attente de Unity et
+recette ; [dossier 4d prêt pour arbitrage](etudes/2026-12-18-monde-continu-4d-arbitrages.md),
+avec mesure N-4 réexécutée et limites, [séance groupée](etudes/2026-12-18-seance-arbitrage-codex.md)
+qui distingue décisions déjà rendues et choix restants, propositions documentaires #100/#114.
+Les conditions de J1 à J5 et le gel économique restent ceux ci-dessous.
 
 
 | | État |
@@ -149,7 +159,7 @@ Répartition des écrans :
 | 4b. Planche | **validée avec retouches le 16 décembre** (GO ; conception §10) : [`da/travail/2026-12-16-planche-noue/`](da/travail/2026-12-16-planche-noue/LISEZMOI.md) | petite mare initiale, cavité soupçonnée, découverte, ouverture, développement, accès inférieur, vue d'ensemble ; joindre les trois PNG de la revue visuelle, toujours absents du dépôt. **Validation de l'auteur.** |
 | 4c. Fiches | **proposées le 16 décembre**, à valider : [`etudes/2026-12-16-monde-continu-4c-fiches-noue.md`](etudes/2026-12-16-monde-continu-4c-fiches-noue.md) (trois fiches existantes, une candidate, questions Q1 à Q6) | fiche de chaque cavité et passage de la Noue (type d'ouverture, paliers, déclencheur, coût, dépendances sans cycle ni impasse, reset ou conservation), dans le catalogue commun (#114) et la fiche de territoire (#116). |
 | 4d. Arbitrages chiffrés | avec 4c ; **prix de N-4 mesuré le 16 décembre** (fiches 4c, §7) | voir §5 : prix, reliques, matrice de conservation, prédicat d'Explorer. Note chiffrée et simulation avant toute modification du noyau. |
-| 4e. Maquettes | avec 4c ; **Explorer à sa première apparition, maquette du 16 décembre**, à valider : [`da/travail/2026-12-16-explorer/`](da/travail/2026-12-16-explorer/LISEZMOI.md) | Mare multi-territoires et Explorer en carte, sur composants et sprites réels (pas de refonte de #31, #32, #30). |
+| 4e. Maquettes | **composition Explorer validée par l’auteur le 21 décembre** : [maquette](da/travail/2026-12-21-explorer/LISEZMOI.md), [intégration](EXPLORER-REFONTE.md) | En-tête court, sections à plat, cavités en tuiles sombres et miniature repliée sur téléphone. Code du panneau intégré ; compilation Unity, captures et recette restent à faire. Les arbitrages mécaniques de 4c/4d ne sont pas modifiés. |
 | 4f. Intégration | **après J3** | la tranche Noue seule, sans deuxième moteur de progression ; recette dédiée (partie neuve sans Explorer, cavité soupçonnée puis ouvrable, ouverture unique et par étapes, double achat, reprise à un palier intermédiaire, ancienne sauvegarde, renaissance sans impasse, mobile et PC). |
 
 Après la tranche Noue seulement, et chacun avec sa note chiffrée : l'onglet Aménagements, les

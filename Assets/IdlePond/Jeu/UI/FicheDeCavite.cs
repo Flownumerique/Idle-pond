@@ -27,13 +27,14 @@ namespace IdlePond.Jeu.UI
         readonly Label uneFois;
         readonly Label ouverte;
         readonly BoutonDAchat bouton;
+        readonly VisualElement achat;
 
         public FicheDeCavite(string id, Action<string> surOuvrir)
         {
             Id = id;
-            Racine = Elements.Conteneur("fiche-du-refuge fiche-de-cavite", "fiche-de-cavite-" + id);
-            var tete = Elements.Conteneur("rangee entre");
-            tete.Add(Elements.Texte("titre base", E.PASSAGE_DES_LOCHES_NOM));
+            Racine = Elements.Conteneur("tuile fiche-de-cavite", "fiche-de-cavite-" + id);
+            var tete = Elements.Conteneur("rangee entre cavite-tete");
+            tete.Add(Elements.Texte("titre base cavite-nom", E.PASSAGE_DES_LOCHES_NOM));
             libelleDEtat = Elements.Texte("sm carte-de-lieu-etat", "", "cavite-etat-" + id);
             tete.Add(libelleDEtat);
             Racine.Add(tete);
@@ -44,9 +45,17 @@ namespace IdlePond.Jeu.UI
             Racine.Add(indice);
             Racine.Add(effet);
             Racine.Add(uneFois);
-            bouton = new BoutonDAchat("bouton-ouvrir", E.OUVRIR, () => surOuvrir?.Invoke(Id));
+            achat = Elements.Conteneur("ligne-d-achat cavite-achat", "cavite-achat-" + id);
+            var infos = Elements.Conteneur("ligne-d-achat-infos");
+            bouton = new BoutonDAchat("bouton-ouvrir bouton-compact", E.OUVRIR, () => surOuvrir?.Invoke(Id));
             bouton.Racine.name = "bouton-ouvrir-" + id;
-            Racine.Add(bouton.Racine);
+            bouton.Cout.name = "cavite-prix-" + id;
+            bouton.Cout.AddToClassList("cavite-prix");
+            infos.Add(bouton.Cout);
+            bouton.PoserLaRaisonDans(infos);
+            achat.Add(infos);
+            achat.Add(bouton.Racine);
+            Racine.Add(achat);
             Racine.Add(ouverte);
             Elements.Montrer(Racine, false);
         }
@@ -76,6 +85,7 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(indice, decouverte);
             Elements.Montrer(effet, decouverte);
             Elements.Montrer(uneFois, decouverte);
+            Elements.Montrer(achat, decouverte);
             Elements.Montrer(bouton.Racine, decouverte);
             Elements.Montrer(ouverte, !decouverte);
             if (!decouverte)

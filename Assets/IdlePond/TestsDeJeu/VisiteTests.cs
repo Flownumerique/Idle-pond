@@ -47,6 +47,50 @@ namespace IdlePond.TestsDeJeu
             if (boucle != null) boucle.enabled = active;
         }
 
+        static IEnumerator ToucherLaCommande(VisualElement commande)
+        {
+            Assert.That(commande, Is.Not.Null);
+            Racine().Q<ScrollView>("visite-defilement").ScrollTo(commande);
+            yield return null;
+            yield return null;
+            yield return Doigt.Toucher(commande);
+        }
+
+        static void Touche(VisualElement cible, KeyCode touche)
+        {
+            cible.Focus();
+            using (var evt = KeyDownEvent.GetPooled('\0', touche, EventModifiers.None)) cible.SendEvent(evt);
+        }
+
+        [UnityTest]
+        public IEnumerator Le_bloc_camera_evite_les_informations_et_le_bas_de_la_scene()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10 } });
+            yield return ScenePixelTests.ChargerLaMare(_ => { });
+            var ui = Object.FindAnyObjectByType<RacineDeLInterface>();
+            for (var n = 0; n < 30; n++) yield return null;
+            ui.Ouvrir(Tiroir.Debloquer);
+            for (var n = 0; n < 10; n++) yield return null;
+            var racine = Racine();
+            var bloc = racine.Q("visite").worldBound;
+            var infos = racine.Q("informations-de-la-mare").worldBound;
+            var scene = racine.Q("scene").worldBound;
+            Assert.That(bloc.xMin, Is.GreaterThanOrEqualTo(scene.xMin - 1));
+            Assert.That(bloc.xMax, Is.LessThanOrEqualTo(scene.xMax + 1));
+            Assert.That(bloc.yMin, Is.GreaterThanOrEqualTo(scene.yMin - 1));
+            Assert.That(bloc.yMax, Is.LessThanOrEqualTo(scene.yMax + 1));
+            Assert.That(bloc.Overlaps(infos), Is.False, "lieu, objectif et voyage se suivent hors des commandes");
+            var scroller = racine.Q<ScrollView>("visite-defilement");
+            Assert.That(scroller.worldBound.height, Is.GreaterThan(0));
+            FigerLaProduction();
+            var avant = partie.Etat;
+            scroller.scrollOffset = new Vector2(0, 1000);
+            yield return null;
+            Assert.That(partie.Etat, Is.SameAs(avant), "défiler les commandes ne joue aucune action");
+            RelancerLaProduction();
+        }
+
         [UnityTest]
         public IEnumerator Remonter_voir_ne_bouge_que_la_camera()
         {
@@ -67,10 +111,10 @@ namespace IdlePond.TestsDeJeu
             FigerLaProduction();
             var avant = partie.Etat;
 
-            yield return Doigt.Toucher(plusHaut);
+            yield return ToucherLaCommande(plusHaut);
             yield return null;
             Assert.That(scene.BandeObservee, Is.EqualTo(2));
-            yield return Doigt.Toucher(plusHaut);
+            yield return ToucherLaCommande(plusHaut);
             yield return null;
             yield return null;
             Assert.That(scene.BandeObservee, Is.EqualTo(1));
@@ -88,7 +132,7 @@ namespace IdlePond.TestsDeJeu
             }
             // Une image de plus : la mise en page place le bouton qui vient de paraître.
             yield return null;
-            yield return Doigt.Toucher(auFond);
+            yield return ToucherLaCommande(auFond);
             yield return null;
             Assert.That(scene.BandeObservee, Is.Null, "au fond");
 
@@ -116,7 +160,7 @@ namespace IdlePond.TestsDeJeu
                 ensemble = Racine()?.Q("visite-ensemble");
             }
             Assert.That(ensemble, Is.Not.Null);
-            yield return Doigt.Toucher(ensemble);
+            yield return ToucherLaCommande(ensemble);
             yield return null;
             yield return null;
             Assert.That(scene.VueDEnsemble, Is.True);
@@ -148,7 +192,7 @@ namespace IdlePond.TestsDeJeu
             var champDuLieu = scene.Rendu.Champ;
             FigerLaProduction();
             var mana = partie.Etat.Cycle.ManaCourant;
-            yield return Doigt.Toucher(pres);
+            yield return ToucherLaCommande(pres);
             yield return null;
             yield return null;
             Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Heros));
@@ -157,7 +201,7 @@ namespace IdlePond.TestsDeJeu
             RelancerLaProduction();
             yield return new WaitForSecondsRealtime(0.3f);
             Assert.That(pres.ClassListContains("actif"), Is.True);
-            yield return Doigt.Toucher(Racine().Q("cadrage-lieu"));
+            yield return ToucherLaCommande(Racine().Q("cadrage-lieu"));
             yield return null;
             Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Lieu));
         }
@@ -176,7 +220,7 @@ namespace IdlePond.TestsDeJeu
             yield return new WaitForSecondsRealtime(0.3f);
             var bouton = Racine().Q("visite-carte");
             Assert.That(bouton.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "la carte s'ouvre depuis la vue d'ensemble");
-            yield return Doigt.Toucher(bouton);
+            yield return ToucherLaCommande(bouton);
             yield return null;
             Assert.That(Racine().Q("carte-des-profondeurs").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
             FigerLaProduction();
@@ -207,7 +251,7 @@ namespace IdlePond.TestsDeJeu
             }
             scene.MontrerLEnsemble(true);
             yield return new WaitForSecondsRealtime(0.3f);
-            yield return Doigt.Toucher(Racine().Q("visite-carte"));
+            yield return ToucherLaCommande(Racine().Q("visite-carte"));
             yield return null;
             yield return Doigt.Toucher(Racine().Q("carte-mode-liste"));
             FigerLaProduction();
@@ -220,7 +264,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "Mare");
             Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Ameliorations));
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo(second.Id));
-            Assert.That(Racine().Q("ameliorations-lieu-" + second.Id).ClassListContains("actif"), Is.True, "sa puce est choisie");
+            Assert.That(Racine().Q("mare-territoire-" + second.Id).ClassListContains("actif"), Is.True, "sa puce est choisie");
             // Un autre lieu atteint, visé par son id, plutôt que le lieu actuel.
             var premier = Assises.Toutes[0];
             racine.OuvrirLesAmeliorations(premier.Id);
@@ -228,6 +272,121 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo(premier.Id));
             Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(avant.Cycle.ManaCourant), "rien ne se paie");
             Assert.That(partie.Etat.Cycle.Bonus, Is.EqualTo(avant.Cycle.Bonus), "aucun bonus acheté");
+        }
+
+        [UnityTest, Description("#41 : le lien imbriqué des améliorations s'active au clavier sans visiter le creux de sa rangée")]
+        public IEnumerator Le_lien_des_bonus_se_prend_au_clavier_sans_deplacer_la_camera()
+        {
+            var second = Assises.Toutes[1];
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = second.IndexPremierPalier + 1 } });
+            SceneDeLaMare scene = null;
+            yield return ScenePixelTests.ChargerLaMare(s => scene = s);
+            var ui = Object.FindAnyObjectByType<RacineDeLInterface>();
+            for (var n = 0; n < 30; n++) yield return null;
+            scene.Observer(1);
+            scene.ZoomerLaCamera(1.5);
+            yield return null;
+            FigerLaProduction();
+            try
+            {
+                foreach (var touche in new[] { KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Space })
+                {
+                    ui.OuvrirLaCarte();
+                    yield return null;
+                    Touche(Racine().Q("carte-mode-liste"), KeyCode.Return);
+                    yield return null;
+                    var lien = Racine().Q("carte-vers-les-bonus-" + second.IndexPremierPalier);
+                    Assert.That(lien.focusable, Is.True);
+                    Assert.That(lien.tabIndex, Is.GreaterThanOrEqualTo(0));
+                    lien.Focus();
+                    yield return null;
+                    var vue = Racine().Q<ScrollView>("carte-liste");
+                    Assert.That(vue.contentViewport.worldBound.Overlaps(lien.worldBound), Is.True, "le focus amène le lien en vue");
+                    var avant = partie.Etat;
+                    var x = scene.Navigation.CibleX;
+                    var y = scene.Navigation.CibleY;
+                    var zoom = scene.Navigation.Zoom;
+                    Touche(lien, touche);
+                    yield return null;
+                    Assert.That(ui.CarteOuverte, Is.False);
+                    Assert.That(ui.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
+                    Assert.That(ui.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Ameliorations));
+                    Assert.That(ui.LieuDesAmeliorations, Is.EqualTo(second.Id));
+                    Assert.That(scene.BandeObservee, Is.EqualTo(1), "la rangée parente ne reçoit pas l'activation");
+                    Assert.That(scene.Navigation.CibleX, Is.EqualTo(x));
+                    Assert.That(scene.Navigation.CibleY, Is.EqualTo(y));
+                    Assert.That(scene.Navigation.Zoom, Is.EqualTo(zoom));
+                    Assert.That(partie.Etat, Is.SameAs(avant), "aucune commande de partie");
+                }
+            }
+            finally { RelancerLaProduction(); }
+        }
+
+        [UnityTest, Description("#41 : la fermeture au clavier ne libère les raccourcis qu'à l'image suivante")]
+        public IEnumerator La_carte_retient_la_touche_qui_la_ferme()
+        {
+            yield return ScenePixelTests.ChargerLaMare(_ => { });
+            var conteneur = new VisualElement();
+            Racine().Add(conteneur);
+            var carte = new CarteDesProfondeurs(conteneur, () => null);
+            try
+            {
+                Assert.That(carte.RetientLesRaccourcis, Is.False);
+                foreach (var touche in new[] { KeyCode.Return, KeyCode.Space })
+                {
+                    carte.Ouvrir(true);
+                    yield return null;
+                    Assert.That(carte.RetientLesRaccourcis, Is.True);
+                    Touche(conteneur.Q("carte-fermer"), touche);
+                    Assert.That(carte.Ouverte, Is.False);
+                    Assert.That(carte.RetientLesRaccourcis, Is.True, "Update peut suivre l'activation dans la même image");
+                    yield return null;
+                    Assert.That(carte.RetientLesRaccourcis, Is.False, "la fermeture ne bloque pas la suite de la partie");
+                }
+            }
+            finally { conteneur.RemoveFromHierarchy(); }
+        }
+
+        [UnityTest, Description("#41 : fermer la carte rend le focus à la navigation visible, pas au bouton du volet caché")]
+        public IEnumerator Fermer_la_carte_rend_un_focus_visible_sur_PC_et_telephone()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10 } });
+            yield return ScenePixelTests.ChargerLaMare(_ => { });
+            var ui = Object.FindAnyObjectByType<RacineDeLInterface>();
+            for (var n = 0; n < 30; n++) yield return null;
+            var magasin = Boucle.ObtenirOuCreerLesReglages();
+            var ancienFormat = magasin.Courants.Affichage;
+            bool Visible(VisualElement element)
+            {
+                if (element == null) return false;
+                for (var p = element; p != null; p = p.parent)
+                    if (p.resolvedStyle.display == DisplayStyle.None || p.resolvedStyle.visibility == Visibility.Hidden) return false;
+                return true;
+            }
+            try
+            {
+                foreach (var format in new[] { FormatDAffichage.Pc, FormatDAffichage.Telephone })
+                {
+                    magasin.Modifier(r => r with { Affichage = format });
+                    ui.Ouvrir(Tiroir.Debloquer);
+                    yield return new WaitForSecondsRealtime(0.3f);
+                    var source = Racine().Q("explorer-carte");
+                    source.Focus();
+                    Assert.That(Racine().panel.focusController.focusedElement, Is.SameAs(source));
+                    ui.OuvrirLaCarte();
+                    yield return new WaitForSecondsRealtime(0.3f);
+                    Assert.That(Visible(source), Is.False, "le volet est fermé");
+                    Touche(Racine().Q("carte-fermer"), KeyCode.Return);
+                    yield return null;
+                    var navigation = Racine().Q("navigation-debloquer").Q(className: "navigation-categorie");
+                    var attendu = Visible(navigation) ? navigation : Racine().Q("dock-explorer");
+                    Assert.That(Visible(attendu), Is.True);
+                    Assert.That(Racine().panel.focusController.focusedElement, Is.SameAs(attendu));
+                }
+            }
+            finally { magasin.Modifier(r => r with { Affichage = ancienFormat }); }
         }
 
         [UnityTest]

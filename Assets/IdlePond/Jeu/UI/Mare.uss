@@ -4602,6 +4602,163 @@
 .portrait .pause .accueil-paire > .bouton > .texte {
     font-size: var(--t-sm);
 }
+/* Mare : une cible territoriale commune aux onglets, indépendante de la caméra. */
+.mare-territoires { display: none; flex-shrink: 0; padding: var(--e-3) var(--e-5) var(--e-4) var(--e-5); margin-bottom: var(--e-3); border-bottom-width: 1px; border-bottom-color: var(--couleur-bord); }
+.mare-territoires .lien { align-self: flex-start; margin-top: var(--e-2); }
+
+.mare-territoires.mare-territoires-active { display: flex; }
+.volet-compact .mare-territoires-controles { display: none; }
+.volet-replie .mare-territoires.mare-territoires-active { display: none; }
+
+/* Codex : les informations se suivent, le bloc caméra reste sur la scène visible. */
+.informations-de-la-mare {
+    position: absolute;
+    left: var(--e-5);
+    top: var(--e-4);
+    max-width: 52%;
+    align-items: flex-start;
+}
+.informations-de-la-mare > .lieu {
+    position: relative;
+    left: auto;
+    top: auto;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+.informations-de-la-mare > .colonne-de-la-mare {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin-top: var(--e-2);
+    max-width: 100%;
+    flex-shrink: 0;
+}
+.informations-de-la-mare .lieu > .texte,
+.informations-de-la-mare .voyage-titre {
+    white-space: normal;
+}
+.visite {
+    align-items: stretch;
+    margin-right: var(--e-3);
+    padding: var(--e-2);
+    background-image: url("Cadres/cadre.png");
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 4;
+    -unity-slice-bottom: 4;
+    -unity-slice-scale: var(--pixel);
+    background-color: var(--couleur-abysse);
+}
+.visite-defilement { flex-shrink: 1; min-height: 0; }
+.visite-defilement .unity-scroll-view__content-container { align-items: stretch; }
+.visite .visite-cadrages,
+.visite .visite-lateral { flex-wrap: wrap; margin-bottom: var(--e-1); }
+.visite .visite-geste {
+    flex-shrink: 0;
+    margin-bottom: var(--e-1);
+    margin-left: 0;
+    padding: var(--e-1) var(--e-2);
+    background-image: none;
+    background-color: var(--couleur-surface);
+}
+.visite .visite-cadrages > .visite-geste,
+.visite .visite-lateral > .visite-geste { flex-grow: 1; margin-right: var(--e-1); }
+.visite .visite-geste > .texte { white-space: normal; }
+.visite .visite-cadrage.actif { background-color: var(--couleur-mana); }
+.visite .visite-geste:hover,
+.visite .visite-geste.etat-survol { background-color: var(--couleur-clair); }
+.visite .visite-cadrage.actif:hover,
+.visite .visite-cadrage.actif.etat-survol { background-color: var(--couleur-mana-survol); }
+.telephone .visite .visite-geste,
+.tablette .visite .visite-geste { min-height: var(--h-bouton); }
+.mare-territoires > .titre { font-size: var(--t-lieu); }
+
+.informations-de-la-mare .objectif-carte,
+.informations-de-la-mare .voyage-carte { max-width: 100%; }
+
+/* Explorer — composition validée le 21 décembre : sections à plat, cavités sur l'abysse. */
+.explorer-ouvert .tiroir-tete {
+    padding: var(--e-4) var(--marge) var(--e-3) var(--marge);
+}
+.explorer-ouvert .tiroir-poignee { top: var(--e-1); height: var(--e-1); }
+#tiroir-debloquer .explorer-carte {
+    align-self: stretch;
+    margin: 0 0 var(--e-3) 0;
+    padding: var(--e-2) var(--e-4);
+    background-image: none;
+    background-color: var(--transparent);
+    border-width: 1px;
+    border-color: var(--couleur-bord);
+}
+#tiroir-debloquer .explorer-carte:hover,
+#tiroir-debloquer .explorer-carte.etat-survol {
+    background-color: var(--couleur-surface);
+}
+#tiroir-debloquer .explorer-carte:focus,
+#tiroir-debloquer .explorer-carte.etat-focus { border-color: var(--couleur-souffle); }
+#tiroir-debloquer .debloquer-explique { margin-bottom: var(--e-3); }
+#tiroir-debloquer .explorer-lieu {
+    margin: 0;
+    padding: var(--e-4) 0;
+    border-width: 0;
+    border-top-width: 1px;
+    border-color: var(--couleur-bord);
+    background-color: var(--transparent);
+}
+.explorer-lieu-nom,
+.cavite-nom,
+.carte-titre,
+.carte-lieu {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-lieu);
+}
+.carte-titre { font-size: var(--t-titre); color: var(--couleur-souffle); }
+.explorer-lieu-nom { color: var(--couleur-jour); }
+.explorer-lieu .carte-de-lieu-tete { margin-bottom: var(--e-2); }
+.explorer-lieu .carte-de-lieu-maitrise { margin-top: var(--e-2); }
+.explorer-lieu .explorer-lieu-details { margin-top: var(--e-3); }
+.explorer-lieu .carte-de-lieu-jalon { margin-top: var(--e-1); }
+.explorer-lieu .carte-de-lieu-liens { flex-wrap: wrap; margin-top: var(--e-3); }
+.explorer-lieu .carte-de-lieu-liens > .lien { margin: 0 var(--e-3) var(--e-2) 0; }
+#tiroir-debloquer .fiche-de-cavite {
+    align-self: stretch;
+    width: auto;
+    margin: var(--e-3) 0;
+    padding: var(--e-3) var(--e-4);
+    background-color: var(--couleur-abysse);
+}
+.cavite-tete { flex-wrap: wrap; margin-bottom: var(--e-2); }
+.cavite-tete > .cavite-nom { flex-grow: 1; flex-shrink: 1; white-space: normal; }
+.fiche-de-cavite > .texte { margin-bottom: var(--e-2); white-space: normal; }
+.cavite-achat { margin-top: var(--e-2); }
+.cavite-achat .cavite-prix {
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-prix);
+    color: var(--couleur-mana);
+    white-space: normal;
+    margin: 0;
+}
+.cavite-achat .raison-d-achat { margin-top: var(--e-2); }
+.cavite-achat > .bouton-compact { margin: 0; }
+.carte-des-profondeurs { padding: var(--e-4); }
+.carte-des-profondeurs-tete { margin-bottom: var(--e-2); }
+.carte-retours { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.carte-retours > .lien { margin: var(--e-2); }
+
+/* La liste est l'alternative clavier à la coupe ; son focus reste visible sans changer
+   la taille des lignes. La fermeture garde aussi un repère quand on la prend par Tab. */
+.carte-ligne:focus,
+.carte-ligne.etat-focus {
+    border-left-color: var(--couleur-souffle);
+    background-color: var(--abysse-75);
+}
+.carte-des-profondeurs-fermer:focus,
+.carte-des-profondeurs-fermer.etat-focus {
+    background-color: var(--couleur-souffle);
+    color: var(--couleur-abysse);
+}
 
 /* — Le retour d'absence (refonte, phase 5) : sans maquette, il reprend le menu de l'accueil.
    Le cadre de terre, la durée et le gain sur l'abysse (le gain en police pixel), le détail
@@ -4680,4 +4837,16 @@
 /* En portrait, la carte passe sous le lieu entier : elle cachait sa dernière ligne (le héros). */
 .portrait .retour {
     top: 220px;
+}
+
+/* Le bloc caméra pose le cadrage choisi sur l'eau vive : son nom passe en abysse, sinon il
+   disparaît, turquoise sur turquoise. */
+.visite .visite-cadrage.actif > .texte,
+.visite .visite-cadrage.actif > Label {
+    color: var(--couleur-abysse);
+}
+
+/* En portrait, la carte du retour passe aussi sous le bloc caméra, plus haut que le lieu. */
+.portrait .retour {
+    top: 250px;
 }

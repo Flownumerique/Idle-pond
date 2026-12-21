@@ -227,6 +227,47 @@ Provisoire : le stade suit le niveau de la tribu (II au niveau 10, III au 25, IV
 Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.
 
+### 3.13 Cadrages et retour de la vue d'ensemble (18 décembre)
+
+Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
+**Résultats de ces lignes : non testé.** Tester le commit de la PR, pas l'ancien build publié.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 93 | #34 | au fond de la Noue, portrait puis paysage, vue Lieu, pan vers le bas | dernière bande d'eau et rive à creuser visibles ; surface sans ciel vide si toute la coupe tient ; tout creusé : pas de marge de roche ajoutée | vie1-gour | R |
+| 94 | #29 | pan et zoom manuel ; Ensemble puis Retour, immédiatement et après plusieurs images ; répéter depuis Héros détaché | mode, zoom et centre voulu restitués, suivi détaché préservé ; un menu et une rotation ne changent pas le souhait | vie1-gour | R |
+| 95 | #34 | zoom maximal puis volet haut / taille UI maximale / paysage court | zoom entier limité par largeur et hauteur disponibles ; corps et bande lisibles si le cadre le permet ; pas de récolte traversante ; contrôler séparément tous les calques d'éveil | fond | R |
+
+### 3.14 Territoires et bloc caméra après refonte (21 décembre)
+
+[État du lot](REFONTE-MARE-EXPLORER.md). Résultats : **non testé** dans Unity et sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 96 | #32, #190 | Mare : choisir Noue/Gour, changer d'onglet, défiler, fermer/rouvrir, renaissance | sélecteur commun et contexte mémorisé ; aucun déplacement, paiement ou ancien territoire inaccessible ; onglets fins et navigation latérale conservés | vie1-gour | R |
+| 97 | #29, #34, #55 | voyage actif et informations longues ; panneau Explorer ouvert aux quatre formats ; rotation, taille UI maximale | lieu/objectif/voyage se suivent ; bloc caméra sans chevauchement, contenu défilable jusqu'à chaque commande, au-dessus de Creuser/Dédier | expedition-en-route | R |
+| 98 | #29, #41 | défiler le bloc, changer de cadrage, zoomer, visiter puis ouvrir la carte | aucun gain ni achat au glisser ; gestes sur l'eau inchangés ; carte/lieux/cavités et retour de contexte conservés ; clavier et focus visibles | aven-echos | R |
+
+### 3.15 Explorer — composition validée le 21 décembre
+
+[Intégration](EXPLORER-REFONTE.md). Résultats : **non testé** dans Unity et sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 99 | #41, #190 | première cavité découverte, mana suffisant/insuffisant, ouverture, retour et renaissance | lieu à plat ; cavité en tuile avant les détails ; prix/raison lisibles hors du bouton ; un débit exact, aucun second achat ; inconnue jamais montrée | vie1-gour | R |
+| 100 | #41, #55 | ouvrir Explorer sur téléphone, PC et tablette ; déplier/replier, changer de format puis revenir | défaut replié sur téléphone, visible ailleurs ; choix explicite conservé pendant la séance ; liens de carte accessibles ; compact/étendu et gestes de miniature conservés | vie1-gour | R |
+| 101 | #41, #55 | en-tête et sections aux cinq cadres de capture ; carte/liste, retour au fond/héros, liens de lieu | hiérarchie conforme à la composition validée, titres et prix en police pixel, action compacte ; focus visible, retour et sélection identiques ; aucun achat au toucher de carte/décor | aven-echos | R |
+
+### 3.16 Carte — clavier et restitution du focus (21 décembre)
+
+[Détail du correctif](EXPLORER-REFONTE.md#complément--clavier-de-la-carte). Résultats : **non testé** dans Unity et sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 102 | #41 | carte en liste : Tab jusqu'au lien Améliorations du Gour ; Entrée, pavé Entrée puis Espace sur trois ouvertures | focus visible et lien amené en vue ; Mare › Améliorations vise le Gour ; la rangée ne visite aucun creux ; caméra, héros et partie inchangés | vie1-gour | R |
+| 103 | #41 | carte en coupe puis en liste : Espace, touches 1 à 5 ; fermer par Espace puis par Échap ; maintenir puis relâcher Espace | aucune action globale dans la carte ; sa touche de fermeture ne creuse pas dans la même image ; Échap ferme la carte ; après relâchement, les raccourcis de la mare reprennent | vie1-gour | R |
+| 104 | #41 | ouvrir la carte depuis Explorer au clavier, fermer ; refaire sur PC et téléphone, puis changer de format pendant la carte | focus rendu à un accès visible et actif : origine si disponible, sinon Explorer dans la navigation PC ou le dock ; jamais dans le volet fermé | vie1-gour | R |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

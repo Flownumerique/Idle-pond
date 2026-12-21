@@ -226,7 +226,8 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("lieu-noue")), Is.True, "la Noue est atteinte au départ");
             Assert.That(explorer.Q("bonus-noue-vase"), Is.Null, "les bonus de lieu sont dans Mare");
             Assert.That(explorer.Q("bonus-technique-pelle"), Is.Null, "les techniques sont chez le héros");
-            Assert.That(explorer.Q(className: "bouton-compact"), Is.Null, "aucun achat");
+            // L'ouverture d'une cavité est le seul geste d'Explorer (composition validée du 2026-12-21).
+            Assert.That(explorer.Query(className: "bouton-compact").Where(b => !b.ClassListContains("bouton-ouvrir")).First(), Is.Null, "aucun achat de bonus");
             Assert.That(explorer.Q("creuser-moins-cher"), Is.Null, "le raccourci de #71 est remplacé par Mare → Améliorations");
         }
 
@@ -348,7 +349,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("gour"), "le lieu actuel est le Gour");
             Assert.That(arbre.Q<Label>("bonus-niveau-gour-roche-tendre").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 1, 5)));
-            yield return Doigt.Toucher(arbre.Q("ameliorations-lieu-noue"));
+            yield return Doigt.Toucher(arbre.Q("mare-territoire-noue"));
             yield return null;
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("noue"));
             Assert.That(arbre.Q<Label>("bonus-niveau-noue-vase").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 3, 5)));
@@ -596,7 +597,8 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
             var textes = arbre.Q("page-tribus").Query<Label>().Where(l => Visible(l) && l.worldBound.height > 0).ToList().Select(l => l.text).ToList();
             Assert.That(textes, Has.Some.EqualTo("La Noue"), "la Noue reste dans la liste");
-            Assert.That(textes, Has.Some.EqualTo("Le Gour"), "le Gour s'y ajoute");
+            Assert.That(racine.TerritoireGere, Is.EqualTo("noue"), "la percée ne change pas le territoire géré");
+            Assert.That(Visible(arbre.Q("mare-territoire-gour")), Is.True, "le Gour devient une destination de gestion");
             Assert.That(arbre.Q("filtre-toutes").ClassListContains("actif"), Is.True, "la liste s'ouvre entière");
         }
 
@@ -624,5 +626,75 @@ namespace IdlePond.TestsDeJeu
             Assert.That(colonne.worldBound.width, Is.LessThan(arbre.Q("centre").worldBound.xMin + 1), "la colonne ne couvre pas la mare");
             racineVisuelle.RemoveFromClassList("navigation-repliee");
         }
-    }
+        [UnityTest]
+        public IEnumerator Mare_gere_un_territoire_commun_sans_deplacer_la_camera()
+        {
+            var partie = ServicesDePartie.Partie;
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10 } });
+            yield return null;
+            yield return null;
+            var scene = Object.FindAnyObjectByType<IdlePond.Jeu.Scene.SceneDeLaMare>();
+            scene.Observer(0);
+            yield return null;
+            racine.Ouvrir(Tiroir.Especes);
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.That(racine.TerritoireGere, Is.EqualTo("noue"));
+            var x = scene.Navigation.CibleX;
+            var y = scene.Navigation.CibleY;
+            var zoom = scene.Navigation.Zoom;
+            var boucle = Object.FindAnyObjectByType<Boucle>();
+            boucle.enabled = false;
+            var mana = partie.Etat.Cycle.ManaCourant;
+            yield return Doigt.Toucher(arbre.Q("mare-territoire-gour"));
+            Assert.That(racine.TerritoireGere, Is.EqualTo("gour"));
+            Assert.That(Visible(arbre.Q("espece-vairon")), Is.False);
+            Assert.That(Visible(arbre.Q("espece-chabot")), Is.True);
+            yield return Doigt.Toucher(arbre.Q("mare-ameliorations"));
+            Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("gour"));
+            Assert.That(scene.Navigation.CibleX, Is.EqualTo(x));
+            Assert.That(scene.Navigation.CibleY, Is.EqualTo(y));
+            Assert.That(scene.Navigation.Zoom, Is.EqualTo(zoom));
+            Assert.That(partie.Etat.Cycle.ManaCourant, Is.EqualTo(mana));
+            partie.Remplacer(e with { Permanent = e.Permanent with { NombreDeRenaissances = 1 } });
+            yield return null;
+            yield return null;
+            Assert.That(racine.TerritoireGere, Is.EqualTo("noue"));
+            Assert.That(Visible(arbre.Q("mare-choix-territoire")), Is.False);
+            boucle.enabled = true;
+        }
+
+        [UnityTest]
+        public IEnumerator Mare_memorise_onglet_et_liste_par_territoire()
+        {
+            var partie = ServicesDePartie.Partie;
+            var e = Reducteur.EtatInitial(1);
+            var especes = new System.Collections.Generic.Dictionary<string, EtatEspece>(e.Cycle.Especes);
+            foreach (var espece in Especes.Toutes) if (espece.Palier < 10) especes[espece.Id] = new EtatEspece(true, 1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10, Especes = especes } });
+            yield return null;
+            yield return null;
+            racine.OuvrirLaMare(PageDeLaMare.Tribus, "noue");
+            yield return new WaitForSecondsRealtime(0.5f);
+            var liste = arbre.Q<ScrollView>("defilement");
+            // Le test porte sur la mémoire, indépendamment de la densité des cartes de la refonte.
+            var espace = new VisualElement();
+            espace.style.minHeight = 2000;
+            liste.contentContainer.Add(espace);
+            yield return null;
+            liste.scrollOffset = new Vector2(0, 120);
+            var position = liste.scrollOffset.y;
+            Assert.That(position, Is.GreaterThan(0));
+            // Le sélecteur reste dans l'en-tête fixe, même après avoir fait défiler la liste.
+            Assert.That(arbre.Q("mare-territoires").parent, Is.EqualTo(arbre.Q("tiroir")));
+            yield return Doigt.Toucher(arbre.Q("mare-territoire-gour"));
+            yield return Doigt.Toucher(arbre.Q("mare-ameliorations"));
+            yield return Doigt.Toucher(arbre.Q("mare-territoire-noue"));
+            yield return new WaitForSecondsRealtime(0.1f);
+            Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Tribus));
+            Assert.That(liste.scrollOffset.y, Is.EqualTo(position).Within(1));
+            yield return Doigt.Toucher(arbre.Q("mare-territoire-gour"));
+            Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Ameliorations));
+        }
+}
 }

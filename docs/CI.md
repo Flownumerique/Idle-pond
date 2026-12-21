@@ -13,6 +13,10 @@ et le dessin de carte/miniature ainsi que les tests de cadrage tournent désorma
 Cela ne valide pas le contrôleur UI Toolkit ni le rendu du build ; le runner Unity reste désactivé
 sur le dépôt à cette date. Voir [état du lot](EXPLORER-COUPE-CONTINUE.md).
 
+**17 décembre 2026 — lot Mare :** 600 tests purs .NET passent localement, dont les neuf tests
+du contexte territorial. Les tests de filtres et les scénarios PlayMode sont ajoutés/adaptés ;
+les niveaux de validation Unity et appareils réels restent distincts et non exécutés ici.
+
 ## Les niveaux de validation (décision de l'auteur du 2026-12-10)
 
 Ils ne se confondent jamais : un niveau réussi ne vaut pas pour le suivant. Le rapport de chaque

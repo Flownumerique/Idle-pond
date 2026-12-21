@@ -9,6 +9,12 @@ ce qui est déjà décidé et codé ; la fiche « candidate » est neuve et n'en
 des **pistes** pour l'arbitrage 5 de la roadmap, la conservation une **proposition** pour
 l'arbitrage 6. Aucun code, aucune constante, aucun canon modifié.
 
+**Complément du 18 décembre :** le [dossier 4d](2026-12-18-monde-continu-4d-arbitrages.md)
+réexécute la mesure de N-4 et précise stratégies, reliques, conservation et prédicat d'Explorer.
+La [séance groupée](2026-12-18-seance-arbitrage-codex.md) rassemble Q3 à Q6 encore ouvertes ;
+Q1/Q2 ne sont pas redemandées. Les indications « candidate » ou « aucun code » de la première
+rédaction ci-dessous sont historiques : le statut en tête décrit le pilote actuel.
+
 À lire avec : [conception du monde continu](../UI-UX-V2-MONDE-CONTINU.md),
 [Explorer, complément du 16 décembre](../UI-UX-V2-EXPLORATION.md),
 [inventaire 4a](2026-12-16-monde-continu-4a-inventaire.md),

@@ -49,6 +49,7 @@ namespace IdlePond.Jeu.UI
             public Label Magie;
             public Label Marque;
             public VisualElement Liens;
+            public VisualElement Details;
             public ApercuDuLieu Apercu;
             public Label Repli;
         }
@@ -70,7 +71,9 @@ namespace IdlePond.Jeu.UI
         public Func<int?> BandeDuHeros { get; set; }
         public Action<int, float> SurCreux { get; set; }
         /// La miniature est repliée (au volet intermédiaire), le temps de la session.
-        public bool ApercuReplie { get; private set; }
+        public bool ApercuReplie => choixDApercu ?? formatTelephone;
+        bool? choixDApercu;
+        bool formatTelephone;
 
         readonly List<CarteDeLieu> cartes = new List<CarteDeLieu>();
         readonly Label lieuxAtteints;
@@ -112,7 +115,11 @@ namespace IdlePond.Jeu.UI
                     refuge = new FicheDuRefuge(surAmenager);
                     carte.Racine.Add(refuge.Racine);
                 }
+                // Les passages achetables précèdent le détail de maîtrise et les liens.
+                carte.Racine.Add(carte.Details);
+                carte.Racine.Add(carte.Liens);
             }
+            AppliquerLeRepli();
             aVenir = Elements.Conteneur("lieu-a-venir");
             aVenir.Add(new Icone(Icones.CADENAS));
             aVenir.Add(Elements.Texte("doux base", E.INCONNU));
@@ -125,7 +132,7 @@ namespace IdlePond.Jeu.UI
         CarteDeLieu CreerCarteDeLieu(Assise lieu)
         {
             var carte = new CarteDeLieu { Lieu = lieu };
-            carte.Racine = Elements.Conteneur("carte carte-de-lieu", "lieu-" + lieu.Id);
+            carte.Racine = Elements.Conteneur("carte-de-lieu explorer-lieu", "lieu-" + lieu.Id);
 
             var tete = Elements.Conteneur("carte-de-lieu-tete");
             carte.Ouvert = new Icone(Icones.ESPECES);
@@ -133,7 +140,7 @@ namespace IdlePond.Jeu.UI
             tete.Add(carte.Ouvert);
             tete.Add(carte.Ferme);
             var noms = Elements.Conteneur("entete-de-lieu-noms");
-            noms.Add(Elements.Texte("titre base", Format.NomDeLAssiseCapitale(lieu.Id)));
+            noms.Add(Elements.Texte("titre base explorer-lieu-nom", Format.NomDeLAssiseCapitale(lieu.Id)));
             carte.SousTitre = Elements.Texte("doux xs");
             noms.Add(carte.SousTitre);
             tete.Add(noms);
@@ -166,6 +173,7 @@ namespace IdlePond.Jeu.UI
             repli.AddManipulator(new Clic(() => Replier(!ApercuReplie)));
             carte.Maitrise.Add(repli);
 
+            carte.Details = Elements.Conteneur("explorer-lieu-details");
             // Ce que la maîtrise ouvre, dans l'ordre où elle l'ouvre.
             foreach (var bonus in RegistreDesBonus.DuLieu(lieu.Id).OrderBy(b => b.MaitriseRequise))
             {
@@ -178,30 +186,41 @@ namespace IdlePond.Jeu.UI
                 jalon.Racine.Add(Elements.Texte("chiffre sm carte-de-lieu-jalon-niveau",
                     Format.Remplir(E.MAITRISE_SUR, bonus.MaitriseRequise, lieu.NombreDePaliers)));
                 jalon.Racine.Add(Elements.Texte("sm", Textes.DuBonus(bonus.Id).Nom));
-                carte.Maitrise.Add(jalon.Racine);
+                carte.Details.Add(jalon.Racine);
                 carte.Jalons.Add(jalon);
             }
             carte.Racine.Add(carte.Maitrise);
 
             carte.Tribus = Elements.Texte("doux sm carte-de-lieu-tribus", "", "lieu-tribus-" + lieu.Id);
-            carte.Racine.Add(carte.Tribus);
+            carte.Details.Add(carte.Tribus);
             carte.Magie = Elements.Texte("souffle-doux sm", "", "lieu-magie-" + lieu.Id);
-            carte.Racine.Add(carte.Magie);
+            carte.Details.Add(carte.Magie);
             carte.Marque = Elements.Texte("doux sm", "", "lieu-marque-" + lieu.Id);
-            carte.Racine.Add(carte.Marque);
+            carte.Details.Add(carte.Marque);
             carte.Liens = Elements.Conteneur("rangee-espece-liens carte-de-lieu-liens");
-            carte.Racine.Add(carte.Liens);
             return carte;
         }
 
         /// Replier ou montrer la miniature de chaque lieu (une seule préférence, pour la session).
         public void Replier(bool replie)
         {
-            ApercuReplie = replie;
+            choixDApercu = replie;
+            AppliquerLeRepli();
+        }
+
+        /// Le téléphone démarre replié ; un choix explicite prime ensuite dans toute la séance.
+        public void AdapterLeFormat(FormatDAffichage format)
+        {
+            formatTelephone = format == FormatDAffichage.Telephone;
+            AppliquerLeRepli();
+        }
+
+        void AppliquerLeRepli()
+        {
             foreach (var carte in cartes)
             {
-                Elements.Marquer(carte.Apercu.Racine, "apercu-du-lieu-replie", replie);
-                Elements.Poser(carte.Repli, replie ? E.LIEU_VOIR_LA_CARTE : E.LIEU_REPLIER_LA_CARTE);
+                carte.Apercu.Replier(ApercuReplie);
+                Elements.Poser(carte.Repli, ApercuReplie ? E.LIEU_VOIR_LA_CARTE : E.LIEU_REPLIER_LA_CARTE);
             }
         }
 
@@ -242,6 +261,7 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(carte.Ouvert, atteint);
                 Elements.Montrer(carte.Ferme, !atteint);
                 Elements.Montrer(carte.Maitrise, atteint);
+                Elements.Montrer(carte.Details, atteint);
                 Elements.Montrer(carte.Tribus, atteint);
                 var magie = atteint && Textes.MAGIE_DU_LIEU.TryGetValue(lieu.Id, out var m) ? m : null;
                 Elements.Montrer(carte.Magie, magie != null);

@@ -22,11 +22,12 @@ namespace IdlePond.Jeu.UI
         public sealed record Ligne(Espece Espece, int Niveau, Decimal Prix, bool Payable, Decimal Production,
             double Part, Decimal Gain, double? AmortissementSecondes, int NiveauxAvantLeSeuil);
 
-        public static IReadOnlyList<Ligne> Lire(EtatJeu etat, TriDeLaComparaison tri)
+        public static IReadOnlyList<Ligne> Lire(EtatJeu etat, TriDeLaComparaison tri, string lieu = null)
         {
             var lignes = new List<Ligne>();
             foreach (var espece in Especes.Toutes)
             {
+                if (lieu != null && (!ContexteDeLaMare.Accessible(etat, lieu) || espece.Assise != lieu)) continue;
                 if (!etat.Cycle.Especes.TryGetValue(espece.Id, out var vivante) || !vivante.Debloquee) continue;
                 var prix = Economie.CoutDeNiveau(etat, espece, vivante.Niveau);
                 var apercu = Apercus.DeLEspece(etat, espece, parLot: false);
@@ -143,6 +144,13 @@ namespace IdlePond.Jeu.UI
         }
 
         /// Fermée, elle ne calcule rien ; ouverte, elle relit au plus deux fois par seconde.
+        string territoireGere;
+        public string TerritoireGere
+        {
+            get => territoireGere;
+            set { if (territoireGere == value) return; territoireGere = value; Relire(); }
+        }
+
         public void Rafraichir(EtatJeu etat)
         {
             dernier = etat;
@@ -164,7 +172,7 @@ namespace IdlePond.Jeu.UI
 
         void Remplir(EtatJeu etat)
         {
-            var lignes = LectureDeLaComparaison.Lire(etat, Tri);
+            var lignes = LectureDeLaComparaison.Lire(etat, Tri, TerritoireGere);
             while (liste.childCount > lignes.Count) liste.RemoveAt(liste.childCount - 1);
             while (liste.childCount < lignes.Count) liste.Add(NouvelleLigne());
             // La part dans la production se lit avec « Compter les siens », comme la captation.

@@ -5,6 +5,42 @@ namespace IdlePond.Tests
 {
     public class NavigationLibreTests
     {
+        [TestCase(150, 168, 6)]
+        [TestCase(390, 260, 6)]
+        [TestCase(360, 170, 20)]
+        public void Le_fond_garde_la_roche_a_creuser_et_la_derniere_bande(int largeur, int hauteur, int bandes)
+        {
+            var camera = new NavigationLibre();
+            camera.Poser(225, -100000);
+            var champ = camera.Avancer(1, largeur, hauteur, bandes, BordsDuDecor.ORDINAIRES, true, bandes + 1);
+            var fond = -bandes * Gabarits.HAUTEUR_DE_BANDE;
+            Assert.That(champ.Bas, Is.EqualTo(fond - Cadrage.RIVE_DE_ROCHE));
+            Assert.That(champ.Haut, Is.GreaterThanOrEqualTo(fond + Gabarits.HAUTEUR_DE_BANDE));
+            Assert.That(camera.CibleY, Is.EqualTo(fond + Gabarits.HAUTEUR_DE_BANDE / 2.0), "le souhait reste dans l'eau");
+        }
+
+        [TestCase(1)]
+        [TestCase(6)]
+        public void Un_grand_champ_part_de_la_surface_sans_ciel_vide(int bandes)
+        {
+            var camera = new NavigationLibre();
+            camera.Poser(225, -1000);
+            var champ = camera.Avancer(1, 756, 900, bandes, BordsDuDecor.ORDINAIRES, true, bandes + 1);
+            Assert.That(champ.Haut, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void La_rive_cede_a_la_bande_et_n_invente_pas_de_roche()
+        {
+            var camera = new NavigationLibre();
+            camera.Poser(225, -1000);
+            var petit = camera.Avancer(1, 150, 84, 6, BordsDuDecor.ORDINAIRES, true, 7);
+            Assert.That(petit.Bas, Is.EqualTo(-504));
+            Assert.That(petit.Haut, Is.EqualTo(-420));
+            var toutOuvert = camera.Avancer(1, 150, 168, 6, BordsDuDecor.ORDINAIRES, true, 6);
+            Assert.That(toutOuvert.Bas, Is.EqualTo(-504), "pas de rive supplémentaire quand tout est ouvert");
+        }
+
         [Test]
         public void Defiler_ne_deplace_pas_le_heros_et_reste_dans_le_monde_ouvert()
         {

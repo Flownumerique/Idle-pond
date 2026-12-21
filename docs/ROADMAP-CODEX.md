@@ -1,6 +1,6 @@
 # IdlePond — la roadmap de Codex
 
-**Tenue au** : 2026-12-17. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
+**Tenue au** : 2026-12-21. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
 jalons J1 à J5 et les principes. En cas d'écart, `ROADMAP.md` fait foi. Roadmap jumelle :
 [`ROADMAP-CLAUDE.md`](ROADMAP-CLAUDE.md).
 
@@ -8,6 +8,16 @@ jalons J1 à J5 et les principes. En cas d'écart, `ROADMAP.md` fait foi. Roadma
 artistique, et la ligne **monde continu / Explorer** déjà engagée (PR #218, #220). Codex ne touche
 pas aux sprites du jeu ni au pipeline `outils/da/` : il livre des planches retenues, Claude les
 intègre.
+
+**Lot du 18 décembre — à relire / à recetter.** Correctifs de cadrage #29/#34 : rive au fond,
+zoom borné par la hauteur disponible et restitution du regard avant la vue d'ensemble
+([détail](CADRAGES-RETOUR-ENSEMBLE.md)). Le [dossier 4d](etudes/2026-12-18-monde-continu-4d-arbitrages.md)
+est prêt avec la mesure N-4 réexécutée ; [séance groupée](etudes/2026-12-18-seance-arbitrage-codex.md),
+[contrat #100](etudes/2026-12-18-stades-amenagements.md) et
+[catalogue commun Noue #114](etudes/2026-12-18-catalogue-commun-noue.md) proposés.
+Les trois planches de stades manquantes ont des propositions hors Git à examiner ; aucune
+n'est encore retenue. Q1/Q2 et le principe des gestes sont déjà décidés ; Q3 à Q6 restent à rendre.
+Aucun jalon, ticket ou résultat de recette Unity n'est déclaré acquis par ce lot.
 
 ---
 
@@ -38,8 +48,6 @@ intègre.
 | 1 | #41, #55 | Finir le lot Explorer de la PR #220 d'après la compilation Unity et la recette de l'auteur ; corriger ce qu'elle remonte. | lignes de recette Explorer à PASS |
 | 2 | #29, #34 | Cadrages et dézoom de la mare, cohérents avec les repères caméra / héros / fond de #220. | en attente de recette |
 | 3 | #190 (4c) | Faire valider les fiches de la Noue (Q1 à Q6) ; reporter les réponses. | fiches 4c validées |
-| 4 | #190 (4d) | Préparer les arbitrages chiffrés : prix des cavités, reliques, matrice de conservation, prédicat d'Explorer (arbitrages 4 à 6 de `ROADMAP.md` §5). Note chiffrée et simulation avant toute modification du noyau. | note 4d prête pour la séance d'arbitrage |
-| 5 | #190 (4e) | Faire valider la maquette d'Explorer à sa première apparition. | maquette validée |
 
 **Après J3 seulement** : 4f, l'intégration de la tranche Noue en monde continu (`ROADMAP.md` J4),
 puis l'onglet Aménagements, les expéditions simultanées (#43, #84) et l'observatoire global
@@ -56,7 +64,7 @@ redéfinit pas.
 | Ordre | Travail | Fichiers | Sortie |
 |---|---|---|---|
 | 1 | **Rebaser la PR #221** (brouillon, `feat/mare-territoires`) sur `main` : elle touche `Mare.uss`, `Mare.cs` et `RacineDeLInterface.cs`, que la refonte a beaucoup changés. Garder les règles de la refonte (onglets fins, lignes d'achat compactes, tailles en jetons) et y reposer les territoires. | `Mare.uss`, `Mare.cs`, `TerritoiresDeLaMare.cs`, `ContexteDeLaMare.cs` | #221 prête, suites Unity vertes |
-| 2 | **Panneau Explorer** (`#tiroir-debloquer`) d'après le système : en-tête court, sections à plat séparées d'un filet (comme le panneau Héros), noms de lieux et prix en Jersey 15 (`--t-lieu`, `--t-prix`), fiche de chaque cavité en tuiles sombres (`.tuile`, fond abysse), « Voir la carte des profondeurs » en bouton sobre. Aucune maquette d'Explorer n'existe : en proposer une (artifact ou planche) et la faire valider **avant** de coder, comme prévu en 4e. | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | maquette validée, puis panneau |
+| 2 | **Recetter le panneau Explorer intégré** d’après la composition validée le 21 décembre : en-tête court, lieux à plat, cavités en tuiles sombres, action compacte et miniature repliée sur téléphone. [État et tests à lancer](EXPLORER-REFONTE.md). | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | compilation, tests Unity et captures restantes |
 | 3 | **Commandes de la coupe sur la scène** (« De près / Le lieu / Ensemble », « Remonter voir », « Redescendre », zoom, « On regarde à … brasses ») : elles chevauchent la pastille du lieu et l'expédition (problème 2 de l'audit, `pc-explorer.webp`). Les regrouper dans un seul bloc pixel, à droite, sans recouvrir les pastilles, aux quatre formats. | `Visite.cs`, `CoupeInteractive.cs` | captures `ui-*-explorer` sans chevauchement |
 
 Règles à tenir, vérifiées par les tests de la planche (`PlancheDesComposantsTests`) :
@@ -71,6 +79,16 @@ Règles à tenir, vérifiées par les tests de la planche (`PlancheDesComposants
 
 Claude, de son côté, fait L'œuf, puis la phase 5 (accueil sur la vraie mare, pause, réglages,
 retour d'absence, ressenti) ; il ne touche pas aux fichiers listés ci-dessus.
+
+**21 décembre — code préparé pour recette.** La PR #221 est adaptée à la refonte de `main`
+`00a5d19` ; les tests récents et les composants sont préservés. Le bloc caméra est regroupé et
+sa disposition calculée sur la scène visible. [État et limites](REFONTE-MARE-EXPLORER.md).
+La [composition Explorer aux quatre formats](da/travail/2026-12-21-explorer/LISEZMOI.md) est
+validée par l’auteur et intégrée au panneau : [état du lot](EXPLORER-REFONTE.md). Compilation Unity, captures `ui-*-explorer` et recette
+restent à faire : aucun résultat n'est déduit de la maquette HTML ou des projections pures.
+Le complément clavier de la carte corrige l'accès aux améliorations, le conflit avec Espace,
+le défilement au focus et sa restitution vers la navigation visible. Trois scénarios PlayMode
+et les lignes de recette 102 à 104 sont préparés, toujours **non testés dans Unity**.
 
 ### 2.2 Planches de direction artistique
 
@@ -92,11 +110,10 @@ Contraintes de chaque planche : pixel art, cadres de jeu 39 × 27 (troupe) et 94
 
 | Ordre | Ticket | Document | Pour |
 |---|---|---|---|
-| 1 | — | **Séance d'arbitrage** : rassembler les questions ouvertes de `ROADMAP.md` §5 (1, 2, 4 à 8) en une seule fiche, avec option recommandée pour chacune. | l'auteur, en une séance |
-| 2 | #100 | Stades des aménagements : quel aménagement ouvre le stade III d'un peuple, quel développement ouvre le IV ; vérifier qu'aucun n'exige le stade qu'il ouvre (`LISEZMOI` du 16 décembre). | brancher les stades sur les aménagements (Claude) |
-| 3 | #114 | Catalogue commun des cavités et aménagements, servi par J4. | J4 |
-| 4 | #84, #98 | Découvertes des expéditions ; intentions de vie. | après J3 |
-| 5 | #131 | Textes longs des tribus, lots 2 à 4 (Fosse, Faille, Saumure). | en continu |
+| 1 | #100 | Stades des aménagements : quel aménagement ouvre le stade III d'un peuple, quel développement ouvre le IV ; vérifier qu'aucun n'exige le stade qu'il ouvre (`LISEZMOI` du 16 décembre). | brancher les stades sur les aménagements (Claude) |
+| 2 | #114 | Catalogue commun des cavités et aménagements, servi par J4. | J4 |
+| 3 | #84, #98 | Découvertes des expéditions ; intentions de vie. | après J3 |
+| 4 | #131 | Textes longs des tribus, lots 2 à 4 (Fosse, Faille, Saumure). | en continu |
 
 **Gelé pour Codex comme pour Claude** : nouvelles études hors monde continu, spécialisations
 chiffrées et C8 (attendent J2), royaume P2, monétisation (`ROADMAP.md` §7).
