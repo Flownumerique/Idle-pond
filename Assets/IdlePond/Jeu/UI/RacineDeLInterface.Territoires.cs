@@ -15,7 +15,6 @@ namespace IdlePond.Jeu.UI
         void ConstruireLesTerritoiresDeLaMare()
         {
             contexteMare.Revalider(partie.Etat, SceneDessinee()?.BandeObservee);
-            ameliorationsDuLieu.TerritoireGere = () => contexteMare.Lieu;
             pagesDeLaMare.SurChoix = ChangerLaPageDeLaMare;
             territoiresMare = new TerritoiresDeLaMare(tiroir,
                 ChoisirLeTerritoireDeLaMare, () => VisiterLeLieu(contexteMare.Lieu));
@@ -94,7 +93,11 @@ namespace IdlePond.Jeu.UI
                 ouvertureMarePreparee = true;
                 dock.Choisir(Tiroir.Especes);
             }
+            ameliorationsDuLieu?.Viser(lieu);
             AppliquerLeContexteDeLaMare();
+            // Une seule liste (2026-12-21) : un lien vers un lieu amène ses améliorations en vue.
+            var ancre = lieu != null && contexteMare.Page == PageDeLaMare.Ameliorations ? ameliorationsDuLieu?.Ancre(lieu) : null;
+            if (ancre != null) defilement.schedule.Execute(() => defilement.ScrollTo(ancre));
         }
 
         void SurNavigationDeLaMare(Tiroir precedent, Tiroir actif)
@@ -106,7 +109,11 @@ namespace IdlePond.Jeu.UI
                 contexteMare.Fermer();
             }
             if (actif != Tiroir.Especes || precedent == actif) return;
-            if (!ouvertureMarePreparee) contexteMare.Ouvrir(partie.Etat, SceneDessinee()?.BandeObservee);
+            if (!ouvertureMarePreparee)
+            {
+                contexteMare.Ouvrir(partie.Etat, SceneDessinee()?.BandeObservee);
+                ameliorationsDuLieu?.Viser(null);
+            }
             ouvertureMarePreparee = false;
             AppliquerLeContexteDeLaMare(false);
         }

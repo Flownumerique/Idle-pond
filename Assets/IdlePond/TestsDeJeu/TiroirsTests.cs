@@ -288,7 +288,6 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("ameliorations-du-lieu")), Is.True);
             Assert.That(Visible(arbre.Q("page-tribus")), Is.False);
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("noue"), "le lieu actuel");
-            Assert.That(arbre.Q("ameliorations-lieu-noue").ClassListContains("actif"), Is.True);
             Assert.That(arbre.Q("tiroir-especes").Q("bonus-technique-pelle"), Is.Null, "les techniques sont chez le héros");
             var rangee = arbre.Q("bonus-noue-vase");
             Assert.That(Visible(rangee), Is.True);
@@ -380,7 +379,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("gour"), "le lieu actuel est le Gour");
             Assert.That(arbre.Q<Label>("bonus-niveau-gour-roche-tendre").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 1, 5)));
-            yield return Doigt.Toucher(arbre.Q("mare-territoire-noue"));
+            racine.OuvrirLesAmeliorations("noue");
             yield return null;
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("noue"));
             Assert.That(arbre.Q<Label>("bonus-niveau-noue-vase").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 3, 5)));

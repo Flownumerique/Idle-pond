@@ -284,7 +284,6 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "Mare");
             Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Ameliorations));
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo(second.Id));
-            Assert.That(Racine().Q("mare-territoire-" + second.Id).ClassListContains("actif"), Is.True, "sa puce est choisie");
             // Un autre lieu atteint, visé par son id, plutôt que le lieu actuel.
             var premier = Assises.Toutes[0];
             racine.OuvrirLesAmeliorations(premier.Id);
