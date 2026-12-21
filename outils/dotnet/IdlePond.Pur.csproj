@@ -32,6 +32,7 @@
     <Compile Include="$(IdlePond)/Jeu/Scene/NavigationLibre.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/LectureDeLaCarte.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/ContexteDeLaMare.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/DispositionDeLaVisite.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Puits.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Lieux.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Gerbes.cs" />

@@ -16,11 +16,14 @@
             <ui:VisualElement name="scene" class="scene" picking-mode="Ignore" />
             <!-- Toucher la mare : au-dessus de la scène, sous tout le reste (CoucheDuToucher). -->
             <ui:VisualElement name="toucher" class="toucher" />
-            <ui:VisualElement name="lieu" class="lieu" picking-mode="Ignore" />
-            <!-- Sous le lieu : l'objectif de la mare (ticket #40), puis le voyage en cours (#43). -->
-            <ui:VisualElement name="colonne-de-la-mare" class="colonne-de-la-mare" picking-mode="Ignore">
-                <ui:VisualElement name="objectif" class="objectif" picking-mode="Ignore" />
-                <ui:VisualElement name="voyage" class="voyage" picking-mode="Ignore" />
+            <!-- Les informations se suivent dans le flux : leur hauteur dépend du texte. -->
+            <ui:VisualElement name="informations-de-la-mare" class="informations-de-la-mare" picking-mode="Ignore">
+                <ui:VisualElement name="lieu" class="lieu" picking-mode="Ignore" />
+                <!-- Sous le lieu : l'objectif de la mare (ticket #40), puis le voyage en cours (#43). -->
+                <ui:VisualElement name="colonne-de-la-mare" class="colonne-de-la-mare" picking-mode="Ignore">
+                    <ui:VisualElement name="objectif" class="objectif" picking-mode="Ignore" />
+                    <ui:VisualElement name="voyage" class="voyage" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:VisualElement>
             <!-- Revisiter ce qu'on a creusé, et la vue d'ensemble (tickets #28, #29). -->
             <ui:VisualElement name="visite" class="visite" picking-mode="Ignore" />

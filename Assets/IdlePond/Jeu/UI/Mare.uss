@@ -4603,9 +4603,75 @@
     font-size: var(--t-sm);
 }
 /* Mare : une cible territoriale commune aux onglets, indépendante de la caméra. */
-.mare-territoires { display: none; flex-shrink: 0; padding: 12px 24px 16px 24px; margin-bottom: 12px; border-bottom-width: 1px; border-bottom-color: var(--couleur-bord); }
-.mare-territoires .lien { align-self: flex-start; margin-top: 8px; }
+.mare-territoires { display: none; flex-shrink: 0; padding: var(--e-3) var(--e-5) var(--e-4) var(--e-5); margin-bottom: var(--e-3); border-bottom-width: 1px; border-bottom-color: var(--couleur-bord); }
+.mare-territoires .lien { align-self: flex-start; margin-top: var(--e-2); }
 
 .mare-territoires.mare-territoires-active { display: flex; }
 .volet-compact .mare-territoires-controles { display: none; }
 .volet-replie .mare-territoires.mare-territoires-active { display: none; }
+
+/* Codex : les informations se suivent, le bloc caméra reste sur la scène visible. */
+.informations-de-la-mare {
+    position: absolute;
+    left: var(--e-5);
+    top: var(--e-4);
+    max-width: 52%;
+    align-items: flex-start;
+}
+.informations-de-la-mare > .lieu {
+    position: relative;
+    left: auto;
+    top: auto;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+.informations-de-la-mare > .colonne-de-la-mare {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin-top: var(--e-2);
+    max-width: 100%;
+    flex-shrink: 0;
+}
+.informations-de-la-mare .lieu > .texte,
+.informations-de-la-mare .voyage-titre {
+    white-space: normal;
+}
+.visite {
+    align-items: stretch;
+    margin-right: var(--e-3);
+    padding: var(--e-2);
+    background-image: url("Cadres/cadre.png");
+    -unity-slice-left: 4;
+    -unity-slice-right: 4;
+    -unity-slice-top: 4;
+    -unity-slice-bottom: 4;
+    -unity-slice-scale: var(--pixel);
+    background-color: var(--couleur-abysse);
+}
+.visite-defilement { flex-shrink: 1; min-height: 0; }
+.visite-defilement .unity-scroll-view__content-container { align-items: stretch; }
+.visite .visite-cadrages,
+.visite .visite-lateral { flex-wrap: wrap; margin-bottom: var(--e-1); }
+.visite .visite-geste {
+    flex-shrink: 0;
+    margin-bottom: var(--e-1);
+    margin-left: 0;
+    padding: var(--e-1) var(--e-2);
+    background-image: none;
+    background-color: var(--couleur-surface);
+}
+.visite .visite-cadrages > .visite-geste,
+.visite .visite-lateral > .visite-geste { flex-grow: 1; margin-right: var(--e-1); }
+.visite .visite-geste > .texte { white-space: normal; }
+.visite .visite-cadrage.actif { background-color: var(--couleur-mana); }
+.visite .visite-geste:hover,
+.visite .visite-geste.etat-survol { background-color: var(--couleur-clair); }
+.visite .visite-cadrage.actif:hover,
+.visite .visite-cadrage.actif.etat-survol { background-color: var(--couleur-mana-survol); }
+.telephone .visite .visite-geste,
+.tablette .visite .visite-geste { min-height: var(--h-bouton); }
+.mare-territoires > .titre { font-size: var(--t-lieu); }
+
+.informations-de-la-mare .objectif-carte,
+.informations-de-la-mare .voyage-carte { max-width: 100%; }

@@ -47,6 +47,44 @@ namespace IdlePond.TestsDeJeu
             if (boucle != null) boucle.enabled = active;
         }
 
+        static IEnumerator ToucherLaCommande(VisualElement commande)
+        {
+            Assert.That(commande, Is.Not.Null);
+            Racine().Q<ScrollView>("visite-defilement").ScrollTo(commande);
+            yield return null;
+            yield return null;
+            yield return Doigt.Toucher(commande);
+        }
+
+        [UnityTest]
+        public IEnumerator Le_bloc_camera_evite_les_informations_et_le_bas_de_la_scene()
+        {
+            var e = Reducteur.EtatInitial(1);
+            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 10 } });
+            yield return ScenePixelTests.ChargerLaMare(_ => { });
+            var ui = Object.FindAnyObjectByType<RacineDeLInterface>();
+            for (var n = 0; n < 30; n++) yield return null;
+            ui.Ouvrir(Tiroir.Debloquer);
+            for (var n = 0; n < 10; n++) yield return null;
+            var racine = Racine();
+            var bloc = racine.Q("visite").worldBound;
+            var infos = racine.Q("informations-de-la-mare").worldBound;
+            var scene = racine.Q("scene").worldBound;
+            Assert.That(bloc.xMin, Is.GreaterThanOrEqualTo(scene.xMin - 1));
+            Assert.That(bloc.xMax, Is.LessThanOrEqualTo(scene.xMax + 1));
+            Assert.That(bloc.yMin, Is.GreaterThanOrEqualTo(scene.yMin - 1));
+            Assert.That(bloc.yMax, Is.LessThanOrEqualTo(scene.yMax + 1));
+            Assert.That(bloc.Overlaps(infos), Is.False, "lieu, objectif et voyage se suivent hors des commandes");
+            var scroller = racine.Q<ScrollView>("visite-defilement");
+            Assert.That(scroller.worldBound.height, Is.GreaterThan(0));
+            FigerLaProduction();
+            var avant = partie.Etat;
+            scroller.scrollOffset = new Vector2(0, 1000);
+            yield return null;
+            Assert.That(partie.Etat, Is.SameAs(avant), "défiler les commandes ne joue aucune action");
+            RelancerLaProduction();
+        }
+
         [UnityTest]
         public IEnumerator Remonter_voir_ne_bouge_que_la_camera()
         {
@@ -67,10 +105,10 @@ namespace IdlePond.TestsDeJeu
             FigerLaProduction();
             var avant = partie.Etat;
 
-            yield return Doigt.Toucher(plusHaut);
+            yield return ToucherLaCommande(plusHaut);
             yield return null;
             Assert.That(scene.BandeObservee, Is.EqualTo(2));
-            yield return Doigt.Toucher(plusHaut);
+            yield return ToucherLaCommande(plusHaut);
             yield return null;
             yield return null;
             Assert.That(scene.BandeObservee, Is.EqualTo(1));
@@ -88,7 +126,7 @@ namespace IdlePond.TestsDeJeu
             }
             // Une image de plus : la mise en page place le bouton qui vient de paraître.
             yield return null;
-            yield return Doigt.Toucher(auFond);
+            yield return ToucherLaCommande(auFond);
             yield return null;
             Assert.That(scene.BandeObservee, Is.Null, "au fond");
 
@@ -116,7 +154,7 @@ namespace IdlePond.TestsDeJeu
                 ensemble = Racine()?.Q("visite-ensemble");
             }
             Assert.That(ensemble, Is.Not.Null);
-            yield return Doigt.Toucher(ensemble);
+            yield return ToucherLaCommande(ensemble);
             yield return null;
             yield return null;
             Assert.That(scene.VueDEnsemble, Is.True);
@@ -148,7 +186,7 @@ namespace IdlePond.TestsDeJeu
             var champDuLieu = scene.Rendu.Champ;
             FigerLaProduction();
             var mana = partie.Etat.Cycle.ManaCourant;
-            yield return Doigt.Toucher(pres);
+            yield return ToucherLaCommande(pres);
             yield return null;
             yield return null;
             Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Heros));
@@ -157,7 +195,7 @@ namespace IdlePond.TestsDeJeu
             RelancerLaProduction();
             yield return new WaitForSecondsRealtime(0.3f);
             Assert.That(pres.ClassListContains("actif"), Is.True);
-            yield return Doigt.Toucher(Racine().Q("cadrage-lieu"));
+            yield return ToucherLaCommande(Racine().Q("cadrage-lieu"));
             yield return null;
             Assert.That(scene.Mode, Is.EqualTo(ModeDeCadrage.Lieu));
         }
@@ -176,7 +214,7 @@ namespace IdlePond.TestsDeJeu
             yield return new WaitForSecondsRealtime(0.3f);
             var bouton = Racine().Q("visite-carte");
             Assert.That(bouton.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "la carte s'ouvre depuis la vue d'ensemble");
-            yield return Doigt.Toucher(bouton);
+            yield return ToucherLaCommande(bouton);
             yield return null;
             Assert.That(Racine().Q("carte-des-profondeurs").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
             FigerLaProduction();
@@ -207,7 +245,7 @@ namespace IdlePond.TestsDeJeu
             }
             scene.MontrerLEnsemble(true);
             yield return new WaitForSecondsRealtime(0.3f);
-            yield return Doigt.Toucher(Racine().Q("visite-carte"));
+            yield return ToucherLaCommande(Racine().Q("visite-carte"));
             yield return null;
             yield return Doigt.Toucher(Racine().Q("carte-mode-liste"));
             FigerLaProduction();
@@ -220,7 +258,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes), "Mare");
             Assert.That(racine.PageDeLaMareOuverte, Is.EqualTo(PageDeLaMare.Ameliorations));
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo(second.Id));
-            Assert.That(Racine().Q("ameliorations-lieu-" + second.Id).ClassListContains("actif"), Is.True, "sa puce est choisie");
+            Assert.That(Racine().Q("mare-territoire-" + second.Id).ClassListContains("actif"), Is.True, "sa puce est choisie");
             // Un autre lieu atteint, visé par son id, plutôt que le lieu actuel.
             var premier = Assises.Toutes[0];
             racine.OuvrirLesAmeliorations(premier.Id);

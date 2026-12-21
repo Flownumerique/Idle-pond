@@ -143,3 +143,7 @@
 .racine.pc.paysage {
     --t-solde: 86px;
 }
+
+/* Largeur du bloc caméra, en unités de panneau (lue par Visite, sans suffixe px). */
+.racine { --largeur-commandes: 480; }
+.pc { --largeur-commandes: 420; }

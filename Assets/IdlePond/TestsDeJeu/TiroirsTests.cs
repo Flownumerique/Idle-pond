@@ -676,6 +676,11 @@ namespace IdlePond.TestsDeJeu
             racine.OuvrirLaMare(PageDeLaMare.Tribus, "noue");
             yield return new WaitForSecondsRealtime(0.5f);
             var liste = arbre.Q<ScrollView>("defilement");
+            // Le test porte sur la mémoire, indépendamment de la densité des cartes de la refonte.
+            var espace = new VisualElement();
+            espace.style.minHeight = 2000;
+            liste.contentContainer.Add(espace);
+            yield return null;
             liste.scrollOffset = new Vector2(0, 120);
             var position = liste.scrollOffset.y;
             Assert.That(position, Is.GreaterThan(0));
