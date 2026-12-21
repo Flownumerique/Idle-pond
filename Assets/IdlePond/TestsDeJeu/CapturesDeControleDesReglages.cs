@@ -33,6 +33,11 @@ namespace IdlePond.TestsDeJeu
             ("tablette-portrait", FormatDAffichage.Tablette, 1640, 2360),
             ("tablette-paysage", FormatDAffichage.Tablette, 2360, 1640),
             ("pc", FormatDAffichage.Pc, 1920, 1080),
+            // #135 : les fenêtres de PC redimensionnées, de la plus petite à la plus grande.
+            ("pc-1366", FormatDAffichage.Pc, 1366, 768),
+            ("pc-1280", FormatDAffichage.Pc, 1280, 720),
+            ("pc-etroit", FormatDAffichage.Pc, 1024, 768),
+            ("pc-2560", FormatDAffichage.Pc, 2560, 1440),
         };
 
         static readonly (string Nom, Tiroir Tiroir)[] VUES =

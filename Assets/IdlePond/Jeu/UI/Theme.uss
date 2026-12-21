@@ -144,6 +144,8 @@
     --t-solde: 86px;
 }
 
-/* Largeur du bloc caméra, en unités de panneau (lue par Visite, sans suffixe px). */
-.racine { --largeur-commandes: 480; }
-.pc { --largeur-commandes: 420; }
+/* Largeur du bloc caméra, en unités de panneau (lue par Visite, sans suffixe px). Posée sur le
+   bloc lui-même : `customStyle` ne lit pas une propriété déclarée sur un ancêtre, et posée sur
+   .racine la largeur valait 0 — le bloc prenait la largeur de son contenu (#135). */
+.visite { --largeur-commandes: 480; }
+.pc .visite { --largeur-commandes: 420; }
