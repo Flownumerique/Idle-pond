@@ -130,8 +130,9 @@ namespace IdlePond.Tests
         }
 
         [Test]
-        public void Les_anciennes_commandes_sont_refusees_apres_changement_de_cible_ou_d_onglet()
+        public void Les_commandes_suivent_l_onglet_et_l_acces_au_lieu()
         {
+            // Une seule liste (2026-12-21) : tout lieu atteint s'achète, quel que soit le lieu choisi.
             var etat = Avec(10);
             var noue = Especes.Toutes.First(e => e.Assise == "noue");
             var gour = Especes.Toutes.First(e => e.Assise == "gour");
@@ -140,13 +141,11 @@ namespace IdlePond.Tests
             var c = new ContexteDeLaMare();
             c.Ouvrir(etat, 0);
             Assert.That(c.PeutViserTribu(etat, noue.Id), Is.True);
-            Assert.That(c.PeutViserTribu(etat, gour.Id), Is.False);
-            c.Selectionner(etat, "gour");
-            Assert.That(c.PeutViserTribu(etat, noue.Id), Is.False);
             Assert.That(c.PeutViserTribu(etat, gour.Id), Is.True);
+            Assert.That(c.PeutViserTribu(Avec(1), gour.Id), Is.False, "une tribu pas atteinte ne s'achète pas");
             c.ChangerPage(PageDeLaMare.Ameliorations);
             Assert.That(c.PeutViserTribu(etat, gour.Id), Is.False);
-            Assert.That(c.PeutViserBonus(etat, bonusNoue.Id), Is.False);
+            Assert.That(c.PeutViserBonus(etat, bonusNoue.Id), Is.True);
             Assert.That(c.PeutViserBonus(etat, bonusGour.Id), Is.True);
             Assert.That(c.PeutViserBonus(Avec(1, 1), bonusGour.Id), Is.False);
             c.Fermer();

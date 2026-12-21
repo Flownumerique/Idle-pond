@@ -76,15 +76,15 @@ namespace IdlePond.Jeu.UI
         public bool PeutViserTribu(EtatJeu etat, string id)
         {
             var espece = Especes.ParId(id);
-            return Ouvert && Page == PageDeLaMare.Tribus && espece != null && espece.Assise == Lieu
-                && espece.Palier < etat.Cycle.PaliersOuverts;
+            // Une seule liste (2026-12-21) : toute tribu atteinte s'achète, quel que soit le lieu.
+            return Ouvert && Page == PageDeLaMare.Tribus && espece != null && espece.Palier < etat.Cycle.PaliersOuverts;
         }
 
         public bool PeutViserBonus(EtatJeu etat, string id)
         {
             var bonus = RegistreDesBonus.ParId(id);
-            return Ouvert && Page == PageDeLaMare.Ameliorations && bonus != null && bonus.Assise == Lieu
-                && Accessible(etat, Lieu);
+            // Une seule liste (2026-12-21) : toute amélioration d'un lieu atteint s'achète.
+            return Ouvert && Page == PageDeLaMare.Ameliorations && bonus != null && Accessible(etat, bonus.Assise);
         }
 
         public void Fermer() { Ouvert = false; Revision++; }

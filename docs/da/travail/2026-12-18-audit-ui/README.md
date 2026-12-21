@@ -59,3 +59,9 @@ et intégrée : sections à plat, tuiles sombres, action compacte et miniature r
 [Validation du panneau intégré restant à faire](../../../EXPLORER-REFONTE.md).
 Captures HTML aux quatre formats produites pour revue ; **captures Unity avant/après et essais
 sur appareils non exécutés**, à réaliser avec `outils/unity.sh captures`.
+
+Panneau Mare refait (21 déc., test de l'auteur) : sélecteur ×1/×5/×10/Max en tête de l'onglet
+Tribus, une ligne compacte et un bouton par tribu (icône du lieu, jauge « niveau / seuil », détail
+au toucher du nom) ; une seule liste de tribus et une seule d'améliorations, tous lieux ; l'effet
+d'abord, 24 nouveaux noms. Design : `docs/superpowers/specs/2026-12-21-panneau-mare-design.md` ;
+captures `mare-refait-*.webp`.

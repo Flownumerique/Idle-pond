@@ -198,6 +198,133 @@ namespace IdlePond.Jeu.UI
             "............",
         };
 
+        /* ─── Les lieux (panneau Mare refait, 2026-12-21) : une icône et une couleur chacun ─── */
+        /// Un roseau, pour noue.
+        public static readonly string[] LIEU_NOUE =
+        {
+            "............",
+            "....#.......",
+            "....#...#...",
+            "...##...#...",
+            "...#...##...",
+            "...#...#....",
+            "..##...#..#.",
+            "..#...##..#.",
+            "..#...#..##.",
+            ".##..##..#..",
+            "############",
+            ".##########.",
+        };
+
+        /// Un galet, pour gour.
+        public static readonly string[] LIEU_GOUR =
+        {
+            "............",
+            "............",
+            "....####....",
+            "..##.#####..",
+            ".##..######.",
+            ".##########.",
+            "############",
+            "############",
+            ".##########.",
+            "..########..",
+            "............",
+            "............",
+        };
+
+        /// Un éclat, pour aven.
+        public static readonly string[] LIEU_AVEN =
+        {
+            ".....##.....",
+            "....####....",
+            "....####....",
+            "...######...",
+            "...##.###...",
+            "..###.####..",
+            "..###.####..",
+            "...######...",
+            "...######...",
+            "....####....",
+            ".....##.....",
+            "............",
+        };
+
+        /// Un flocon, pour fosse.
+        public static readonly string[] LIEU_FOSSE =
+        {
+            "......#.....",
+            "...#..#..#..",
+            "....#.#.#...",
+            ".....###....",
+            ".##########.",
+            ".....###....",
+            "....#.#.#...",
+            "...#..#..#..",
+            "......#.....",
+            "............",
+            "............",
+            "............",
+        };
+
+        /// Une braise, pour faille.
+        public static readonly string[] LIEU_FAILLE =
+        {
+            ".....#......",
+            ".....##.....",
+            "....###.....",
+            "....####....",
+            "...#####.#..",
+            "...######...",
+            "..###..###..",
+            "..##....##..",
+            "..##....##..",
+            "...##..##...",
+            "....####....",
+            "............",
+        };
+
+        /// Un cube de sel, pour saumure.
+        public static readonly string[] LIEU_SAUMURE =
+        {
+            ".....##.....",
+            "...##..##...",
+            ".##......##.",
+            ".####..####.",
+            ".#..####..#.",
+            ".#....#...#.",
+            ".#....#...#.",
+            ".#....#...#.",
+            ".##...#..##.",
+            "...##.#.##..",
+            ".....##.....",
+            "............",
+        };
+
+        /// L'icône du lieu d'une tribu ou d'une amélioration ; un lieu inconnu garde celle des espèces.
+        public static string[] DuLieu(string assise) => assise switch
+        {
+            "noue" => LIEU_NOUE,
+            "gour" => LIEU_GOUR,
+            "aven" => LIEU_AVEN,
+            "fosse" => LIEU_FOSSE,
+            "faille" => LIEU_FAILLE,
+            "saumure" => LIEU_SAUMURE,
+            _ => ESPECES,
+        };
+
+        /// La couleur de l'icône d'un lieu (maquette validée le 2026-12-21), distincte en clarté aussi.
+        public static UnityEngine.Color CouleurDuLieu(string assise) => assise switch
+        {
+            "noue" => new UnityEngine.Color(143f / 255f, 209f / 255f, 143f / 255f),
+            "gour" => new UnityEngine.Color(143f / 255f, 179f / 255f, 201f / 255f),
+            "aven" => new UnityEngine.Color(111f / 255f, 224f / 255f, 207f / 255f),
+            "fosse" => new UnityEngine.Color(214f / 255f, 236f / 255f, 247f / 255f),
+            "faille" => new UnityEngine.Color(240f / 255f, 151f / 255f, 90f / 255f),
+            "saumure" => new UnityEngine.Color(231f / 255f, 185f / 255f, 196f / 255f),
+            _ => new UnityEngine.Color(159f / 255f, 184f / 255f, 177f / 255f),
+        };
+
         /// La goutte du mana, devant son chiffre dans la barre du haut.
         public static readonly string[] GOUTTE =
         {

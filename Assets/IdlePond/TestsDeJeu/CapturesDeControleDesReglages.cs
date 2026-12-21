@@ -186,6 +186,34 @@ namespace IdlePond.TestsDeJeu
                     yield return new WaitForSeconds(0.6f);
                     Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-de-pres.png"));
                     scene?.Choisir(IdlePond.Jeu.Scene.ModeDeCadrage.Lieu);
+                    // Le panneau Mare refait (2026-12-21) : plusieurs tribus, le Gour atteint, ×5 choisi.
+                    {
+                        var avantMare = partie.Etat;
+                        var e = avantMare;
+                        var especes = new System.Collections.Generic.Dictionary<string, IdlePond.Noyau.EtatEspece>(e.Cycle.Especes)
+                        {
+                            ["vairon"] = new IdlePond.Noyau.EtatEspece(true, 12), ["loche"] = new IdlePond.Noyau.EtatEspece(true, 3),
+                        };
+                        partie.Remplacer(e with
+                        {
+                            Cycle = e.Cycle with { Especes = especes, ManaCourant = IdlePond.Noyau.Decimal.Parse("4200"), PaliersOuverts = Assises.ParId("gour").IndexPremierPalier + 2, CreuxDemandes = 0 },
+                            Permanent = e.Permanent with { ContenanceMana = IdlePond.Noyau.Decimal.Parse("1e9") },
+                        });
+                        interfaceDeLaMare.Ouvrir(Tiroir.Especes);
+                        yield return new WaitForSeconds(0.4f);
+                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("mare-tribus"));
+                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("quantite-cinq"));
+                        document.rootVisualElement.Q<ScrollView>("defilement").scrollOffset = Vector2.zero;
+                        yield return new WaitForSeconds(0.5f);
+                        Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-mare-tribus.png"));
+                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("mare-ameliorations"));
+                        document.rootVisualElement.Q<ScrollView>("defilement").scrollOffset = Vector2.zero;
+                        yield return new WaitForSeconds(0.5f);
+                        Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-mare-ameliorations.png"));
+                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("mare-tribus"));
+                        yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("quantite-un"));
+                        partie.Remplacer(avantMare);
+                    }
                     interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
                     panneau.targetTexture = null;
                     Object.Destroy(rt);

@@ -4602,13 +4602,7 @@
 .portrait .pause .accueil-paire > .bouton > .texte {
     font-size: var(--t-sm);
 }
-/* Mare : une cible territoriale commune aux onglets, indépendante de la caméra. */
-.mare-territoires { display: none; flex-shrink: 0; padding: var(--e-3) var(--e-5) var(--e-4) var(--e-5); margin-bottom: var(--e-3); border-bottom-width: 1px; border-bottom-color: var(--couleur-bord); }
-.mare-territoires .lien { align-self: flex-start; margin-top: var(--e-2); }
 
-.mare-territoires.mare-territoires-active { display: flex; }
-.volet-compact .mare-territoires-controles { display: none; }
-.volet-replie .mare-territoires.mare-territoires-active { display: none; }
 
 /* Codex : les informations se suivent, le bloc caméra reste sur la scène visible. */
 .informations-de-la-mare {
@@ -4671,7 +4665,6 @@
 .visite .visite-cadrage.actif.etat-survol { background-color: var(--couleur-mana-survol); }
 .telephone .visite .visite-geste,
 .tablette .visite .visite-geste { min-height: var(--h-bouton); }
-.mare-territoires > .titre { font-size: var(--t-lieu); }
 
 .informations-de-la-mare .objectif-carte,
 .informations-de-la-mare .voyage-carte { max-width: 100%; }
@@ -4936,4 +4929,103 @@
 .pc #tiroir-journal .bibliotheque-dernier-carte:hover,
 #tiroir-journal .bibliotheque-dernier-carte.etat-survol {
     background-color: var(--couleur-surface);
+}
+
+/* — Le panneau Mare refait (2026-12-21, maquette validée) : le sélecteur de quantité en tête
+   de l'onglet Tribus, une ligne par tribu avec l'icône de son lieu et la jauge du prochain
+   seuil. Les puces reprennent les onglets fins ; le choix est plein, turquoise. — */
+.quantite-achat {
+    flex-direction: row;
+    align-items: center;
+    margin: var(--e-2) 0 var(--e-3) 0;
+    padding: var(--e-2) var(--e-3);
+    background-color: var(--couleur-abysse);
+}
+
+.quantite-achat-titre {
+    margin-right: var(--e-3);
+}
+
+.quantite-achat-puces {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.quantite-achat-puces > .quantite-puce {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 44px;
+    margin: 0 var(--e-1) 0 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.quantite-puce > .pixel {
+    font-size: var(--t-prix);
+    -unity-text-align: middle-center;
+}
+
+.quantite-puce.actif {
+    background-color: var(--couleur-mana);
+}
+
+.quantite-puce.actif > .pixel {
+    color: var(--couleur-abysse);
+}
+
+.rangee-espece-tete {
+    flex-direction: row;
+    align-items: center;
+}
+
+.icone-du-lieu {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    margin-right: var(--e-2);
+}
+
+.rangee-espece-jauge {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--e-1);
+}
+
+.rangee-espece-jauge > .rail-de-seuil {
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: auto;
+    min-width: 0;
+    margin: 0 var(--e-2) 0 0;
+}
+
+.rangee-espece-jauge-texte {
+    flex-shrink: 0;
+    min-width: 48px;
+    font-size: var(--t-prix);
+    -unity-text-align: middle-right;
+}
+
+/* Toucher le nom ouvre le détail : la tête se lit comme un lien. */
+.rangee-espece-tete {
+    min-height: 44px;
+}
+
+/* Le bouton d'achat est posé en haut à droite (position absolue) : la tête et la jauge lui
+   laissent sa place, comme les autres lignes de la rangée. */
+.rangee-espece-infos > .rangee-espece-tete,
+.rangee-espece-infos > .rangee-espece-jauge {
+    margin-right: 200px;
+}
+
+.rangee-espece-tete > .titre {
+    font-size: var(--t-lg);
+}
+
+/* Les améliorations compactes : l'effet et « Nom · Lieu · rang » à gauche du bouton ; le
+   détail (jauge, effet réel, la Noue qui s'élargit) s'ouvre d'un toucher. */
+.rangee-espece-infos > .rangee-bonus-tete-compacte {
+    min-height: 44px;
+    margin-right: 200px;
 }

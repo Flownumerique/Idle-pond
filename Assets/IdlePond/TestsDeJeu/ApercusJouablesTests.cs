@@ -111,6 +111,9 @@ namespace IdlePond.TestsDeJeu
         {
             racine.Ouvrir(Tiroir.Especes);
             yield return new WaitForSeconds(0.5f);
+            // Panneau Mare refait (2026-12-21) : l'aperçu vit avec le détail, ouvert d'un toucher.
+            yield return Doigt.Toucher(arbre.Q("espece-vairon").Q(className: "rangee-espece-tete"));
+            yield return null;
             Assert.That(Visible(arbre.Q("apercu-vairon")), Is.True, "l'aperçu avant l'achat");
             // Le bouton d'un cran, pas « jusqu'au prochain bonus » (#35, dans le détail).
             var bouton = arbre.Q("espece-vairon").Query(className: "bouton").ToList().First(b => !b.ClassListContains("bouton-au-seuil") && !b.ClassListContains("bouton-lot"));

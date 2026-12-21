@@ -31,14 +31,23 @@ namespace IdlePond.Jeu.UI
             public Label Indice;
             public Label Max;
             public BoutonDAchat Achat;
+            /// Panneau Mare refait (2026-12-21) : « Nom · Lieu · rang », et le détail replié.
+            public Label NomEtRang;
+            public VisualElement Detail;
+            public bool DetailOuvert;
         }
 
         readonly List<Rangee> rangees = new List<Rangee>();
 
         public VisualElement Racine { get; }
 
-        public ListeDeBonus(IEnumerable<Bonus> bonus, Action<string> surAchat)
+        readonly bool effetEnTete;
+
+        /// `effetEnTete` (panneau Mare refait, 2026-12-21) : l'effet en court d'abord, l'icône du
+        /// lieu, le nom et le lieu dessous. Les techniques du héros gardent leur rangée.
+        public ListeDeBonus(IEnumerable<Bonus> bonus, Action<string> surAchat, bool effetEnTete = false)
         {
+            this.effetEnTete = effetEnTete;
             Racine = Elements.Conteneur("liste");
             foreach (var b in bonus) Racine.Add(CreerRangee(b, surAchat));
         }
@@ -61,27 +70,52 @@ namespace IdlePond.Jeu.UI
             rangee.Racine = Elements.Conteneur("rangee-espece rangee-bonus", "bonus-" + bonus.Id);
 
             var vignette = Elements.Conteneur("vignette vignette-bonus");
-            vignette.Add(new Icone(IconeDu(bonus.Genre)));
-            rangee.Racine.Add(vignette);
-
             var infos = Elements.Conteneur("rangee-espece-infos");
-            var tete = Elements.Conteneur("rangee-bonus-tete");
-            tete.Add(Elements.Texte("titre base", texte.Nom));
-            tete.Add(Elements.Texte("xs etiquette-de-genre", bonus.Assise == null
-                ? E.PORTEE_PARTOUT : Format.NomDeLAssiseCapitale(bonus.Assise)));
-            infos.Add(tete);
-            infos.Add(Elements.Texte("doux sm", Format.Remplir(texte.Effet, Format.Pourcent(bonus.Part))));
+            if (effetEnTete && bonus.Assise != null)
+            {
+                var iconeDuLieu = new Icone(Icones.DuLieu(bonus.Assise));
+                iconeDuLieu.style.color = Icones.CouleurDuLieu(bonus.Assise);
+                vignette.Add(iconeDuLieu);
+                var effetCourt = Format.EffetCourt(bonus);
+                var gain = bonus.Genre == GenreDeBonus.Production;
+                // Toucher l'effet ou le nom ouvre le détail (un conteneur porte le toucher).
+                var tete = Elements.Conteneur("rangee-bonus-tete-compacte");
+                tete.Add(Elements.Texte((gain ? "mana" : "souffle") + " base gras bonus-effet-court", effetCourt, "bonus-effet-court-" + bonus.Id));
+                rangee.NomEtRang = Elements.Texte("doux sm bonus-nom", texte.Nom, "bonus-nom-" + bonus.Id);
+                tete.Add(rangee.NomEtRang);
+                tete.AddManipulator(new Clic(() =>
+                {
+                    rangee.DetailOuvert = !rangee.DetailOuvert;
+                    Elements.Montrer(rangee.Detail, rangee.DetailOuvert);
+                }));
+                infos.Add(tete);
+                rangee.Detail = Elements.Conteneur("rangee-bonus-detail");
+                Elements.Montrer(rangee.Detail, false);
+                infos.Add(rangee.Detail);
+            }
+            else
+            {
+                vignette.Add(new Icone(IconeDu(bonus.Genre)));
+                var tete = Elements.Conteneur("rangee-bonus-tete");
+                tete.Add(Elements.Texte("titre base", texte.Nom));
+                tete.Add(Elements.Texte("xs etiquette-de-genre", bonus.Assise == null
+                    ? E.PORTEE_PARTOUT : Format.NomDeLAssiseCapitale(bonus.Assise)));
+                infos.Add(tete);
+                infos.Add(Elements.Texte("doux sm", Format.Remplir(texte.Effet, Format.Pourcent(bonus.Part))));
+            }
+            rangee.Racine.Add(vignette);
+            var corps = rangee.Detail ?? infos;
             var rail = Elements.Conteneur("rail-de-seuil");
             rangee.Remplissage = Elements.Conteneur("rail-de-seuil-remplissage");
             rail.Add(rangee.Remplissage);
-            infos.Add(rail);
+            corps.Add(rail);
             rangee.Niveau = Elements.Texte("chiffre doux xs", "", "bonus-niveau-" + bonus.Id);
-            infos.Add(rangee.Niveau);
+            corps.Add(rangee.Niveau);
             rangee.Effet = Elements.Texte("chiffre mana sm bonus-effet", "", "bonus-effet-" + bonus.Id);
-            infos.Add(rangee.Effet);
+            corps.Add(rangee.Effet);
             rangee.DansLeLieu = Elements.Texte("souffle-doux xs bonus-dans-le-lieu", "", "dans-le-lieu-" + bonus.Id);
             Elements.Montrer(rangee.DansLeLieu, false);
-            infos.Add(rangee.DansLeLieu);
+            corps.Add(rangee.DansLeLieu);
             rangee.Indice = Elements.Texte("tu xs");
             infos.Add(rangee.Indice);
             rangee.Racine.Add(infos);
@@ -172,6 +206,8 @@ namespace IdlePond.Jeu.UI
 
                 Elements.Marquer(rangee.Racine, "verrouillee", !ouvert);
                 Elements.Poser(rangee.Niveau, Format.Remplir(E.REDUCTION_NIVEAU, rang, bonus.RangMax));
+                if (rangee.NomEtRang != null)
+                    Elements.Poser(rangee.NomEtRang, Textes.DuBonus(bonus.Id).Nom + " · " + Format.NomDeLAssiseCapitale(bonus.Assise) + " · " + rang + "/" + bonus.RangMax);
                 Elements.RegleLaLargeur(rangee.Remplissage, rang / (double)bonus.RangMax);
                 var effet = ouvert ? EffetEcrit(Reductions.De(etat, bonus)) : null;
                 Elements.Montrer(rangee.Effet, effet != null);
@@ -198,18 +234,16 @@ namespace IdlePond.Jeu.UI
     }
 
     /// <summary>
-    /// Mare → Améliorations (ticket #32, arbitrage du 2026-12-09) : les bonus d'un lieu, là où
-    /// l'on joue. L'onglet s'ouvre sur le lieu actuel — celui que la mare montre, comme
-    /// l'étiquette du lieu ; un bonus vaut pour son lieu entier, quel que soit le creux observé.
-    /// Des puces mènent aux autres lieux atteints ; un lien (la carte des profondeurs) peut
-    /// viser un lieu par son identifiant. Consulter n'achète rien.
+    /// Mare → Améliorations, refait le 2026-12-21 (test de l'auteur) : une seule liste, toutes
+    /// les améliorations des lieux atteints l'une après l'autre, dans l'ordre des lieux ;
+    /// l'icône de chaque rangée dit son lieu. Un lien (la carte des profondeurs) amène un lieu
+    /// en vue (`Ancre`). Consulter n'achète rien.
     /// </summary>
     public sealed class AmeliorationsDuLieu
     {
         sealed class Page
         {
             public Assise Lieu;
-            public VisualElement Puce;
             public VisualElement Racine;
             public ListeDeBonus Liste;
         }
@@ -217,13 +251,14 @@ namespace IdlePond.Jeu.UI
         readonly Func<int?> observee;
         readonly List<Page> pages = new List<Page>();
         readonly Label maitrise;
-        readonly VisualElement choixDesLieux;
-        public Func<string> TerritoireGere { get; set; }
-        /// Le lieu visé par une puce ou un lien ; null : le lieu actuel.
+
+        /// Le lieu amené en vue par le dernier lien, sinon le lieu actuel (celui que la mare
+        /// montre) : sa maîtrise est dite en tête de la liste.
+        public string LieuMontre { get; private set; }
         string vise;
 
-        /// Le lieu dont les améliorations sont montrées (pour les tests et la pastille).
-        public string LieuMontre { get; private set; }
+        /// Un lien vise un lieu (null : revenir au lieu actuel). Rien n'est acheté.
+        public void Viser(string lieu) => vise = lieu;
 
         static IEnumerable<Assise> LieuxLivres() => Assises.Toutes.Where(a => a.IndexPremierPalier < Assises.PALIERS_LIVRES);
 
@@ -232,24 +267,15 @@ namespace IdlePond.Jeu.UI
         {
             this.observee = observee ?? (() => null);
             racine.AddToClassList("panneau");
-
-            var puces = Elements.Conteneur("filtres filtres-mana", "ameliorations-lieux");
-            choixDesLieux = puces;
-            racine.Add(puces);
             racine.Add(Elements.Texte("doux sm debloquer-explique", E.BONUS_DU_LIEU_EXPLIQUE));
             maitrise = Elements.Texte("chiffre doux sm ameliorations-maitrise", "", "ameliorations-maitrise");
             racine.Add(maitrise);
             foreach (var lieu in LieuxLivres())
             {
                 var page = new Page { Lieu = lieu };
-                var id = lieu.Id;
-                page.Puce = Elements.Conteneur("filtre", "ameliorations-lieu-" + id);
-                page.Puce.Add(Elements.Texte("sm", Format.NomDeLAssiseCapitale(id)));
-                page.Puce.AddManipulator(new Clic(() => Viser(id)));
-                puces.Add(page.Puce);
-                page.Liste = new ListeDeBonus(RegistreDesBonus.DuLieu(id), surAchat);
+                page.Liste = new ListeDeBonus(RegistreDesBonus.DuLieu(lieu.Id), surAchat, effetEnTete: true);
                 page.Racine = page.Liste.Racine;
-                page.Racine.name = "ameliorations-de-" + id;
+                page.Racine.name = "ameliorations-de-" + lieu.Id;
                 racine.Add(page.Racine);
                 pages.Add(page);
             }
@@ -261,44 +287,24 @@ namespace IdlePond.Jeu.UI
 
         static bool Atteint(EtatJeu etat, Assise lieu) => lieu.IndexPremierPalier < etat.Cycle.PaliersOuverts;
 
-        /// Vise un lieu (null : revenir au lieu actuel). Rien n'est acheté.
-        public void Viser(string lieu)
-        {
-            vise = lieu;
-            if (dernier != null) Rafraichir(dernier);
-        }
+        /// Le début des améliorations d'un lieu, pour l'amener en vue ; null s'il n'en a pas.
+        public VisualElement Ancre(string lieu) => pages.FirstOrDefault(p => p.Lieu.Id == lieu)?.Racine;
 
-        string LieuAMontrer(EtatJeu etat)
-        {
-            var souhaite = TerritoireGere != null ? TerritoireGere() : vise;
-            var page = souhaite != null ? pages.FirstOrDefault(p => p.Lieu.Id == souhaite) : null;
-            if (page != null && Atteint(etat, page.Lieu)) return souhaite;
-            return LieuActuel(etat, observee());
-        }
-
-        /// Un bonus du lieu montré qu'on peut payer : le point de l'onglet.
-        public bool UneAchetable(EtatJeu etat)
-        {
-            var lieu = LieuAMontrer(etat);
-            return RegistreDesBonus.DuLieu(lieu).Any(b => ListeDeBonus.Achetable(etat, b));
-        }
-
-        EtatJeu dernier;
+        /// Une amélioration d'un lieu atteint qu'on peut payer : le point de l'onglet.
+        public bool UneAchetable(EtatJeu etat) =>
+            pages.Where(p => Atteint(etat, p.Lieu)).Any(p => RegistreDesBonus.DuLieu(p.Lieu.Id).Any(b => ListeDeBonus.Achetable(etat, b)));
 
         public void Rafraichir(EtatJeu etat)
         {
-            dernier = etat;
-            LieuMontre = LieuAMontrer(etat);
-            Elements.Montrer(choixDesLieux, TerritoireGere == null && pages.Count(p => Atteint(etat, p.Lieu)) > 1);
+            LieuMontre = vise != null && pages.Any(p => p.Lieu.Id == vise && Atteint(etat, p.Lieu)) ? vise : LieuActuel(etat, observee());
             foreach (var page in pages)
             {
-                var montre = page.Lieu.Id == LieuMontre;
-                Elements.Montrer(page.Puce, Atteint(etat, page.Lieu));
-                Elements.Marquer(page.Puce, "actif", montre);
-                Elements.Montrer(page.Racine, montre);
-                if (!montre) continue;
+                var atteint = Atteint(etat, page.Lieu);
+                Elements.Montrer(page.Racine, atteint);
+                if (!atteint) continue;
                 page.Liste.Rafraichir(etat);
-                Elements.Poser(maitrise, Format.Remplir(E.CARTE_MAITRISE, Economie.MaitriseDuLieu(etat, page.Lieu), page.Lieu.NombreDePaliers));
+                if (page.Lieu.Id == LieuMontre)
+                    Elements.Poser(maitrise, Format.Remplir(E.CARTE_MAITRISE, Economie.MaitriseDuLieu(etat, page.Lieu), page.Lieu.NombreDePaliers));
             }
         }
     }

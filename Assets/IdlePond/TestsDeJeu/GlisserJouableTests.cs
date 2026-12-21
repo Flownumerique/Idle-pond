@@ -155,7 +155,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(scene.Navigation.CibleX, Is.EqualTo(x));
             Assert.That(scene.Navigation.CibleY, Is.EqualTo(y));
             Assert.That(scene.Promenade.EnRoute, Is.True);
-            Assert.That(System.Math.Abs(scene.Promenade.Position.Y - depart.Y), Is.LessThanOrEqualTo(PromenadeDuHeros.VITESSE * 0.1));
+            Assert.That(System.Math.Abs(scene.Promenade.Position.Y - depart.Y), Is.LessThanOrEqualTo(PromenadeDuHeros.VITESSE * 0.1 + 1e-9), "à un arrondi près");
             scene.RecentrerSurLeHeros();
             Assert.That(scene.Navigation.SuitLeHeros, Is.True);
         }
