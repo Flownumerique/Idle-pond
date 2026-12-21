@@ -268,6 +268,15 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 103 | #41 | carte en coupe puis en liste : Espace, touches 1 à 5 ; fermer par Espace puis par Échap ; maintenir puis relâcher Espace | aucune action globale dans la carte ; sa touche de fermeture ne creuse pas dans la même image ; Échap ferme la carte ; après relâchement, les raccourcis de la mare reprennent | vie1-gour | R |
 | 104 | #41 | ouvrir la carte depuis Explorer au clavier, fermer ; refaire sur PC et téléphone, puis changer de format pendant la carte | focus rendu à un accès visible et actif : origine si disponible, sinon Explorer dans la navigation PC ou le dock ; jamais dans le volet fermé | vie1-gour | R |
 
+### 3.17 Miniatures — cache et textures (21 décembre)
+
+[Détail du lot](EXPLORER-MINIATURES.md). Résultats : **non testé** dans Unity et sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 105 | #41 | déplier les miniatures ; changer de creux observé, déplacer le héros et faire grandir une troupe ; ouvrir un creux puis une cavité | repères et troupe actualisés, aucun décor figé ; terrain repeint aux ouvertures, y compris à hauteur identique ; dessin pixel inchangé | vie1-gour | R |
+| 106 | #41 | répéter jeu → accueil → jeu, puis détacher/rattacher la miniature dans le test dédié ; profiler les textures | anciennes textures libérées, références de style retirées ; rattachement lisible ; aucune accumulation de textures Miniature après destruction des panneaux | vie1-gour | R |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

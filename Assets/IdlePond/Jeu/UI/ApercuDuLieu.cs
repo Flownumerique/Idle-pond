@@ -38,6 +38,7 @@ namespace IdlePond.Jeu.UI
         Texture2D texture;
         Color32[] tampon;
         string cle;
+        string cleDuDecor;
 
         public VisualElement Racine { get; }
         public LectureDeLaMiniature Lecture { get; private set; }
@@ -63,6 +64,18 @@ namespace IdlePond.Jeu.UI
             clic = new Clickable(() => Toucher(clic.lastMousePosition));
             Racine.AddManipulator(clic);
             Racine.RegisterCallback<GeometryChangedEvent>(_ => Poser());
+            Racine.RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                if (Lecture == null || texture != null) return;
+                Peindre();
+                Poser();
+            });
+            Racine.RegisterCallback<DetachFromPanelEvent>(_ =>
+            {
+                LibererLaTexture();
+                cle = null;
+                dessus.Clear();
+            });
         }
 
         /// Le repli est un choix de consultation ; l'état de la miniature et ses accès restent lus.
@@ -73,10 +86,13 @@ namespace IdlePond.Jeu.UI
             var lecture = MiniatureDuLieu.Lire(etat, lieu, observee, heros);
             if (lecture == null) return;
             Lecture = lecture;
+            // Une lecture hors panneau ne doit pas créer une texture sans événement de
+            // détachement pour la libérer. L'attachement peindra la dernière lecture reçue.
+            if (Racine.panel == null) return;
             var nouvelle = lecture.Cle;
-            if (nouvelle == cle) return;
+            if (nouvelle == cle && texture != null) return;
             cle = nouvelle;
-            Peindre();
+            if (cleDuDecor != lecture.CleDuDecor || texture == null) Peindre();
             Poser();
         }
 
@@ -104,14 +120,27 @@ namespace IdlePond.Jeu.UI
             if (creux != null) SurCreux?.Invoke(creux.Bande, HauteurDUnCreux);
         }
 
+        void LibererLaTexture()
+        {
+            toile.style.backgroundImage = new StyleBackground(StyleKeyword.Null);
+            if (texture != null)
+            {
+                if (Application.isPlaying) UnityEngine.Object.Destroy(texture);
+                else UnityEngine.Object.DestroyImmediate(texture);
+            }
+            texture = null;
+            tampon = null;
+            Pixels = null;
+            cleDuDecor = null;
+        }
+
         void Peindre()
         {
             var w = MiniatureDuLieu.Largeur(lieu);
             var h = MiniatureDuLieu.Hauteur(Lecture);
-            Pixels = MiniatureDuLieu.Dessiner(Lecture);
             if (texture == null || texture.width != w || texture.height != h)
             {
-                if (texture != null) UnityEngine.Object.DestroyImmediate(texture);
+                LibererLaTexture();
                 texture = new Texture2D(w, h, TextureFormat.RGBA32, false)
                 {
                     filterMode = FilterMode.Point,
@@ -121,6 +150,7 @@ namespace IdlePond.Jeu.UI
                 tampon = new Color32[w * h];
                 toile.style.backgroundImage = new StyleBackground(texture);
             }
+            Pixels = MiniatureDuLieu.Dessiner(Lecture);
             for (var y = 0; y < h; y++)
                 for (var x = 0; x < w; x++)
                 {
@@ -129,6 +159,7 @@ namespace IdlePond.Jeu.UI
                 }
             texture.SetPixels32(tampon);
             texture.Apply(false);
+            cleDuDecor = Lecture.CleDuDecor;
             // Le fond de l'élément : la roche sombre du lieu, sous les bandes que laisse la toile.
             var roche = MiniatureDuLieu.TeintesDe(lieu).ParoiSombre;
             Racine.style.backgroundColor = (Color)new Color32((byte)(roche >> 16), (byte)(roche >> 8), (byte)roche, 255);

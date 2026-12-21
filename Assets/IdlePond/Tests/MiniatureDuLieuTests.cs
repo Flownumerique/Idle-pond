@@ -227,5 +227,67 @@ namespace IdlePond.Tests
             Assert.That(MiniatureDuLieu.Lire(etat, "gour", 2, 7).BandeDuHeros, Is.EqualTo(7));
             Assert.That(MiniatureDuLieu.Lire(etat, NOUE, 2, 7).BandeDuHeros, Is.Null);
         }
+
+        [TestCase("noue")]
+        [TestCase("gour")]
+        [TestCase("aven")]
+        [TestCase("fosse")]
+        [TestCase("faille")]
+        [TestCase("saumure")]
+        public void Les_calques_changent_sans_repeindre_le_decor(string lieu)
+        {
+            var territoire = Assises.ParId(lieu);
+            var tribu = Especes.Toutes.First(e => e.Assise == lieu).Id;
+            var etat = Avec(territoire.IndexPremierPalier + territoire.NombreDePaliers,
+                new Dictionary<string, int> { [tribu] = 1 });
+            var avant = MiniatureDuLieu.Lire(etat, lieu, territoire.IndexPremierPalier, territoire.IndexPremierPalier);
+            var grande = etat with
+            {
+                Cycle = etat.Cycle with
+                {
+                    Especes = new Dictionary<string, EtatEspece> { [tribu] = new EtatEspece(true, 200) },
+                    NiveauDuHeros = 200,
+                },
+            };
+            var apres = MiniatureDuLieu.Lire(grande, lieu, territoire.IndexPremierPalier + 1, territoire.IndexPremierPalier + 1);
+            Assert.That(apres.Cle, Is.Not.EqualTo(avant.Cle), "le regard, le héros et la troupe doivent se rafraîchir");
+            Assert.That(apres.CleDuDecor, Is.EqualTo(avant.CleDuDecor));
+            Assert.That(MiniatureDuLieu.Dessiner(apres), Is.EqualTo(MiniatureDuLieu.Dessiner(avant)), "les pixels du décor sont identiques");
+        }
+
+        [Test]
+        public void Chaque_changement_du_terrain_invalide_le_fond()
+        {
+            LectureDeLaMiniature Lire(EtatJeu e) => MiniatureDuLieu.Lire(e, NOUE, null);
+            var six = Avec(6);
+            var c = RegistreDesCavites.ParId(RegistreDesCavites.PASSAGE_DES_LOCHES);
+            var decouverte = Avec(6, dejaAccueillies: new[] { c.Tribu });
+            EtatJeu Refuge(int? vie) => six with
+            {
+                Permanent = six.Permanent with
+                {
+                    Amenagements = new Dictionary<string, EntreeDAmenagement> { [Amenagements.REFUGE] = new EntreeDAmenagement(0, vie) },
+                },
+            };
+            var transitions = new[]
+            {
+                ("nouveau creux", Avec(1), Avec(2)),
+                ("dernier creux à hauteur identique", Avec(5), six),
+                ("bras élargi", six, Avec(6, bonus: new Dictionary<string, int> { [NoueElargie.VASE] = 5, [NoueElargie.HERBIER] = 5, [NoueElargie.RACINES] = 3 })),
+                ("cavité découverte", six, decouverte),
+                ("cavité ouverte", decouverte, decouverte with { Cycle = decouverte.Cycle with { CavitesOuvertes = new[] { c.Id } } }),
+                ("arche découverte", six, Refuge(null)),
+                ("arche tenue", Refuge(null), Refuge(0)),
+                ("renaissance", decouverte, Avec(1, dejaAccueillies: new[] { c.Tribu })),
+            };
+            foreach (var (nom, etatAvant, etatApres) in transitions)
+            {
+                var avant = Lire(etatAvant);
+                var apres = Lire(etatApres);
+                Assert.That(apres.CleDuDecor, Is.Not.EqualTo(avant.CleDuDecor), nom);
+                Assert.That(apres.Cle, Is.Not.EqualTo(avant.Cle), "la clé complète inclut aussi le terrain : " + nom);
+                Assert.That(MiniatureDuLieu.Dessiner(apres), Is.Not.EqualTo(MiniatureDuLieu.Dessiner(avant)), nom);
+            }
+        }
     }
 }
