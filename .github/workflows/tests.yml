@@ -52,6 +52,9 @@ jobs:
       - name: Playwright et Chromium
         run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
       - run: node outils/test_gabarit_webgl.js
+      # Les outils de recette : la grille interactive suit RECETTE-WEBGL.md, ligne à ligne.
+      - name: Outils de recette (Python)
+        run: python3 -m unittest outils/test_rapport.py outils/test_releve.py
 
   unity:
     name: Unity (${{ github.event_name == 'workflow_dispatch' && inputs.suite || (github.ref == 'refs/heads/main' && 'complete' || 'rapide') }})
