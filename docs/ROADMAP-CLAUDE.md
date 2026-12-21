@@ -1,6 +1,6 @@
 # IdlePond — la roadmap de Claude
 
-**Tenue au** : 2026-12-18. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
+**Tenue au** : 2026-12-21 (état ci-dessous) ; plan du 2026-12-18. Déclinaison de [`ROADMAP.md`](ROADMAP.md), qui seule fixe l'ordre, les
 jalons J1 à J5 et les principes. En cas d'écart, `ROADMAP.md` fait foi. Roadmap jumelle :
 [`ROADMAP-CODEX.md`](ROADMAP-CODEX.md), qui fixe aussi les règles du partage (§1) : un ticket,
 un propriétaire ; branches `claude/…` ; fichiers partagés en petits commits ; Unity absent du cloud.
@@ -11,6 +11,21 @@ planches retenues (`outils/da/`, catalogue d'art, stades des tribus), l'outillag
 Claude ne conçoit pas de nouvelle direction : il intègre ce qui est retenu et signale ce qui manque.
 
 ---
+
+## 0. État au 21 décembre
+
+- **Refonte de l'interface (phases 0 à 5) : faite.** HUD, composants et six états, panneaux Héros,
+  Mare, L'œuf et Carnet, accueil et pause, retour d'absence, prix qui s'envole à l'achat
+  (PR #230 à #241). Avancement et captures : `docs/da/travail/2026-12-18-audit-ui/README.md`.
+- **PR #221 (Codex, territoires et bloc caméra) et #239 fusionnées** après correctifs (filtres au
+  deuxième lieu, test Explorer, `Time` hors de l'interface).
+- **#135** : fenêtres de PC 1366 à 2560 capturées ; le bloc caméra lit enfin sa largeur (#243).
+- **Recette prête** : `RECETTE-WEBGL.md` §3.18 couvre la refonte (lignes 107 à 113, 113 en tout) ;
+  `rapport.py` lit toute la grille, ses tests tournent en CI (#242). Parties de recette régénérées
+  le 21 : identiques, donc au format courant.
+- **Mesures** : la mesure de la Noue suit les prix du pilote #162 (#245).
+- **Bloqué** : la recette sur appareils (étape 6 de l'auteur), avant toute publication ; les
+  planches de Codex (§4) ; le runner Unity (#130, à activer par l'auteur).
 
 ## 1. Maintenant — J1 : fermer la boucle de preuve
 
