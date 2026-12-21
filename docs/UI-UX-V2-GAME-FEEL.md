@@ -25,9 +25,9 @@ ne vibre moins qu'un plus faible.
 | Creux ordinaire | Courant | `roche` | — | — | roche qui cède |
 | Première brasse (creux 1) | Seuil | `roche` | — | — | roche qui cède, plongée et caméra |
 | Percée vers un lieu | Exceptionnel | `percee` | — | 60 ms | gerbe par la brèche |
-| Crans montés (achat) | Courant | — | `ui-achat` | — | — |
-| Bonus de lieu ou technique acheté | Courant | — | `ui-achat` | — | — |
-| Amélioration de renaissance | Courant | — | `ui-achat` | — | — |
+| Crans montés (achat) | Courant | — | `ui-achat` | — |le prix payé s'envole du bouton (2026-12-21) |
+| Bonus de lieu ou technique acheté | Courant | — | `ui-achat` | — |le prix payé s'envole du bouton (2026-12-21) |
+| Amélioration de renaissance | Courant | — | `ui-achat` | — |le prix payé s'envole du bouton (2026-12-21) |
 | Seuil d'espèce | Seuil | `seuil` | — (déjà sonné) | 25 ms | gerbe au centre du banc |
 | Tribu ralliée | Seuil | `ralliement` | — (déjà sonné) | 40 ms | gerbe à l'habitat |
 | Héros qui grandit | Seuil | — | `ui-important` | — | mue du héros (sprites) |

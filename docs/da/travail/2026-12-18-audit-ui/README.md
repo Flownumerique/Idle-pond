@@ -38,8 +38,10 @@ d'absence (21 déc.) : sans maquette, il reprend le menu de l'accueil — durée
 le gain en police pixel, « Reprendre » en bouton principal ; centré, 900 px au plus, il ne s'étire
 plus sur 1 600 px au PC ni ne passe sous le lieu ; en paysage au doigt, « Creuser plus bas » ne
 passe plus par-dessus « Reprendre » (`phase5-*-retour*.webp` ; avant : `phase5-retour-avant-*`).
-Reste (phase 5) : ressenti (chiffres qui s'envolent à l'achat, transitions courtes). Explorer, la coupe et la
-PR #221 sont confiés à Codex : `ROADMAP-CODEX.md` §2.1 bis.
+Ressenti (21 déc.) : le prix payé s'envole de tout bouton d'achat — « −15 » en police pixel, qui monte
+et s'efface en 0,6 s, sur place en mouvement réduit (`phase5-telephone-achat.webp`) ; les panneaux
+glissent déjà en 0,26 s et le mouvement réduit les fige. L'envol part au clic, avec le son `ui-achat`. La phase 5 est faite ; reste la recette sur appareils.
+Explorer et la coupe (Codex) sont arrivés avec la PR #221, fusionnée le 21 déc.
 
 
 **Codex, 21 décembre.** PR #221 adaptée à la refonte ; sélecteur territorial commun et tests

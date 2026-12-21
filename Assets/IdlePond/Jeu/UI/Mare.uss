@@ -4850,3 +4850,32 @@
 .portrait .retour {
     top: 250px;
 }
+
+/* — Ressenti (refonte, phase 5) : le prix payé monte du bouton d'achat et s'efface. En police
+   pixel, clair sur un contour d'abysse : il se lit sur le bouton turquoise comme sur le fond.
+   Mouvement réduit : il s'efface sur place. — */
+.envol-d-achat {
+    position: absolute;
+    -unity-text-align: middle-center;
+    -unity-font: url("../Polices/Jersey15-Regular.ttf");
+    -unity-font-style: normal;
+    font-size: var(--t-prix);
+    color: var(--couleur-jour);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgba(3, 12, 16, 0.92);
+    translate: 0 -8px;
+    opacity: 1;
+}
+
+.envol-d-achat.envol-d-achat-parti {
+    translate: 0 -64px;
+    opacity: 0;
+    transition-property: translate, opacity;
+    transition-duration: 0.6s, 0.25s;
+    transition-delay: 0s, 0.35s;
+    transition-timing-function: ease-out-cubic, linear;
+}
+
+.mouvement-reduit .envol-d-achat.envol-d-achat-parti {
+    translate: 0 -8px;
+}
