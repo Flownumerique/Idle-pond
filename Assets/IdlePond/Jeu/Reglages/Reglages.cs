@@ -77,6 +77,8 @@ namespace IdlePond.Jeu
         public bool Indications { get; init; } = true;
         /// L'objectif de la mare (ticket #40) replié en une pastille : on le rouvre d'un toucher.
         public bool ObjectifReplie { get; init; }
+        /// Le panneau Mare refait (2026-12-21) : combien de niveaux le bouton d'une tribu achète.
+        public QuantiteDAchat QuantiteDAchat { get; init; } = QuantiteDAchat.Un;
         /// L'objectif de la mare n'est posé que si le joueur le demande (arbitrage du 2026-12-09
         /// sur #40) : masqué par défaut, absent d'un fichier plus ancien.
         public bool ObjectifAffiche { get; init; }
@@ -134,6 +136,7 @@ namespace IdlePond.Jeu
             ["indications"] = r.Indications,
             ["objectifReplie"] = r.ObjectifReplie,
             ["objectifAffiche"] = r.ObjectifAffiche,
+            ["quantiteDAchat"] = r.QuantiteDAchat.ToString(),
         }.ToString(Formatting.Indented);
 
         /// <summary>
@@ -187,6 +190,7 @@ namespace IdlePond.Jeu
                 Indications = Booleen(o["indications"], d.Indications),
                 ObjectifReplie = Booleen(o["objectifReplie"], d.ObjectifReplie),
                 ObjectifAffiche = Booleen(o["objectifAffiche"], d.ObjectifAffiche),
+                QuantiteDAchat = Enumere(o["quantiteDAchat"], d.QuantiteDAchat),
             }.Borner();
         }
 
