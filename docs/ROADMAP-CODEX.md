@@ -48,7 +48,6 @@ Aucun jalon, ticket ou résultat de recette Unity n'est déclaré acquis par ce 
 | 1 | #41, #55 | Finir le lot Explorer de la PR #220 d'après la compilation Unity et la recette de l'auteur ; corriger ce qu'elle remonte. | lignes de recette Explorer à PASS |
 | 2 | #29, #34 | Cadrages et dézoom de la mare, cohérents avec les repères caméra / héros / fond de #220. | en attente de recette |
 | 3 | #190 (4c) | Faire valider les fiches de la Noue (Q1 à Q6) ; reporter les réponses. | fiches 4c validées |
-| 4 | #190 (4e) | Faire valider la maquette d'Explorer à sa première apparition. | maquette validée |
 
 **Après J3 seulement** : 4f, l'intégration de la tranche Noue en monde continu (`ROADMAP.md` J4),
 puis l'onglet Aménagements, les expéditions simultanées (#43, #84) et l'observatoire global
@@ -65,7 +64,7 @@ redéfinit pas.
 | Ordre | Travail | Fichiers | Sortie |
 |---|---|---|---|
 | 1 | **Rebaser la PR #221** (brouillon, `feat/mare-territoires`) sur `main` : elle touche `Mare.uss`, `Mare.cs` et `RacineDeLInterface.cs`, que la refonte a beaucoup changés. Garder les règles de la refonte (onglets fins, lignes d'achat compactes, tailles en jetons) et y reposer les territoires. | `Mare.uss`, `Mare.cs`, `TerritoiresDeLaMare.cs`, `ContexteDeLaMare.cs` | #221 prête, suites Unity vertes |
-| 2 | **Panneau Explorer** (`#tiroir-debloquer`) d'après le système : en-tête court, sections à plat séparées d'un filet (comme le panneau Héros), noms de lieux et prix en Jersey 15 (`--t-lieu`, `--t-prix`), fiche de chaque cavité en tuiles sombres (`.tuile`, fond abysse), « Voir la carte des profondeurs » en bouton sobre. Aucune maquette d'Explorer n'existe : en proposer une (artifact ou planche) et la faire valider **avant** de coder, comme prévu en 4e. | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | maquette validée, puis panneau |
+| 2 | **Recetter le panneau Explorer intégré** d’après la composition validée le 21 décembre : en-tête court, lieux à plat, cavités en tuiles sombres, action compacte et miniature repliée sur téléphone. [État et tests à lancer](EXPLORER-REFONTE.md). | `Debloquer.cs`, `FicheDeCavite.cs`, `ApercuDuLieu.cs`, `CarteDesProfondeurs.cs` | compilation, tests Unity et captures restantes |
 | 3 | **Commandes de la coupe sur la scène** (« De près / Le lieu / Ensemble », « Remonter voir », « Redescendre », zoom, « On regarde à … brasses ») : elles chevauchent la pastille du lieu et l'expédition (problème 2 de l'audit, `pc-explorer.webp`). Les regrouper dans un seul bloc pixel, à droite, sans recouvrir les pastilles, aux quatre formats. | `Visite.cs`, `CoupeInteractive.cs` | captures `ui-*-explorer` sans chevauchement |
 
 Règles à tenir, vérifiées par les tests de la planche (`PlancheDesComposantsTests`) :
@@ -84,8 +83,8 @@ retour d'absence, ressenti) ; il ne touche pas aux fichiers listés ci-dessus.
 **21 décembre — code préparé pour recette.** La PR #221 est adaptée à la refonte de `main`
 `39a9729` ; les tests récents et les composants sont préservés. Le bloc caméra est regroupé et
 sa disposition calculée sur la scène visible. [État et limites](REFONTE-MARE-EXPLORER.md).
-La [maquette Explorer aux quatre formats](da/travail/2026-12-21-explorer/LISEZMOI.md) est prête
-pour validation avant code du panneau. Compilation Unity, captures `ui-*-explorer` et recette
+La [composition Explorer aux quatre formats](da/travail/2026-12-21-explorer/LISEZMOI.md) est
+validée par l’auteur et intégrée au panneau : [état du lot](EXPLORER-REFONTE.md). Compilation Unity, captures `ui-*-explorer` et recette
 restent à faire : aucun résultat n'est déduit de la maquette HTML ou des projections pures.
 
 ### 2.2 Planches de direction artistique

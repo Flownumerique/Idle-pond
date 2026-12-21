@@ -248,6 +248,16 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 97 | #29, #34, #55 | voyage actif et informations longues ; panneau Explorer ouvert aux quatre formats ; rotation, taille UI maximale | lieu/objectif/voyage se suivent ; bloc caméra sans chevauchement, contenu défilable jusqu'à chaque commande, au-dessus de Creuser/Dédier | expedition-en-route | R |
 | 98 | #29, #41 | défiler le bloc, changer de cadrage, zoomer, visiter puis ouvrir la carte | aucun gain ni achat au glisser ; gestes sur l'eau inchangés ; carte/lieux/cavités et retour de contexte conservés ; clavier et focus visibles | aven-echos | R |
 
+### 3.15 Explorer — composition validée le 21 décembre
+
+[Intégration](EXPLORER-REFONTE.md). Résultats : **non testé** dans Unity et sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 99 | #41, #190 | première cavité découverte, mana suffisant/insuffisant, ouverture, retour et renaissance | lieu à plat ; cavité en tuile avant les détails ; prix/raison lisibles hors du bouton ; un débit exact, aucun second achat ; inconnue jamais montrée | vie1-gour | R |
+| 100 | #41, #55 | ouvrir Explorer sur téléphone, PC et tablette ; déplier/replier, changer de format puis revenir | défaut replié sur téléphone, visible ailleurs ; choix explicite conservé pendant la séance ; liens de carte accessibles ; compact/étendu et gestes de miniature conservés | vie1-gour | R |
+| 101 | #41, #55 | en-tête et sections aux cinq cadres de capture ; carte/liste, retour au fond/héros, liens de lieu | hiérarchie conforme à la composition validée, titres et prix en police pixel, action compacte ; focus visible, retour et sélection identiques ; aucun achat au toucher de carte/décor | aven-echos | R |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

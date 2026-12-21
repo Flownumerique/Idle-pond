@@ -1,6 +1,6 @@
 # Explorer — proposition pour la refonte du 18 décembre
 
-21 décembre 2026 · #41, #55, #190 · **maquette à valider avant code du panneau**.
+21 décembre 2026 · #41, #55, #190 · **composition validée par l’auteur le 21 décembre 2026**.
 [Ouvrir la maquette](maquette.html). Fait suite à `ROADMAP-CODEX.md` §2.1 bis, PR #235.
 
 La maquette HTML compare quatre formats : PC 1200×720, téléphone 390×844, téléphone paysage
@@ -28,16 +28,18 @@ sert de support de composition : il n'ajoute pas de géométrie au monde canoniq
 Les polices et les deux sprites de poisson viennent directement du dépôt. Les commandes de
 jeu sont illustratives. Les interactions de revue (format, état, ouverture de l'aperçu de carte,
 fermeture et Échap) ont été contrôlées dans Chromium headless sans erreur JavaScript.
-Les captures de revue sont livrées dans le workspace, hors Git ; aucune direction visuelle
-nouvelle n'est déclarée retenue.
+Les captures de revue sont livrées dans le workspace, hors Git. La composition est retenue ;
+les captures du rendu Unity intégré restent à produire.
 
-## À faire retenir par l'auteur
+## Choix retenus par l'auteur
 
 1. La hiérarchie section à plat → cavité en tuile et l'action compacte.
 2. Le repli de la miniature sur téléphone, avec la carte toujours accessible.
 3. L'en-tête et le bouton de carte sobres aux quatre formats.
 
-Après validation seulement : appliquer ces choix à `Debloquer`, `FicheDeCavite`, `ApercuDuLieu`
+**Réponse : « Oui, intégrer cette composition ».** Ces choix sont appliqués à `Debloquer`, `FicheDeCavite`, `ApercuDuLieu`
 et `CarteDesProfondeurs` avec les composants/jetons déjà sur main. Puis captures Unity
 `ui-*-explorer` avant/après, compilation, tests et recette tactile/clavier. Le rendu HTML ne
 valide aucun de ces niveaux. Le lot actuel ne code pas cette refonte de panneau.
+
+[Intégration et validation restante](../../../EXPLORER-REFONTE.md).

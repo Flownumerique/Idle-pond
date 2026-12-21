@@ -41,6 +41,8 @@ PR #221 sont confiés à Codex : `ROADMAP-CODEX.md` §2.1 bis.
 **Codex, 21 décembre.** PR #221 adaptée à la refonte ; sélecteur territorial commun et tests
 préservés. Commandes caméra regroupées dans un bloc pixel défilable, placé selon la scène
 visible et les informations en flux. [Détail](../../../REFONTE-MARE-EXPLORER.md).
-[Maquette Explorer](../2026-12-21-explorer/LISEZMOI.md) à valider avant code du panneau.
+[Composition Explorer](../2026-12-21-explorer/LISEZMOI.md) validée par l’auteur le 21 décembre
+et intégrée : sections à plat, tuiles sombres, action compacte et miniature repliée sur téléphone.
+[Validation du panneau intégré restant à faire](../../../EXPLORER-REFONTE.md).
 Captures HTML aux quatre formats produites pour revue ; **captures Unity avant/après et essais
 sur appareils non exécutés**, à réaliser avec `outils/unity.sh captures`.

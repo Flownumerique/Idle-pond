@@ -63,6 +63,6 @@ n'est déclaré ici. Les lignes 96 à 98 de la recette restent « non testé ».
 
 ## Suite d'Explorer
 
-La [maquette des quatre formats](da/travail/2026-12-21-explorer/LISEZMOI.md) est prête pour revue.
-Le panneau ne sera refondu qu'après validation, comme demandé par la roadmap. La maquette ne
-modifie aucune décision de révélation ou de conservation, ni la géométrie canonique des lieux.
+La composition a été validée par l'auteur le 21 décembre (« Oui, intégrer cette composition »).
+Elle est maintenant appliquée au panneau : [intégration et validation restante](EXPLORER-REFONTE.md).
+La maquette reste une composition HTML ; la recette du panneau intégré est distincte.
