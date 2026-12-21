@@ -871,6 +871,8 @@ namespace IdlePond.Noyau.Donnees
             public const string MONTER_UN_CRAN = "1 niveau";
             public const string MONTER_JUSQU_AU_SEUIL = "jusqu’au prochain bonus";
             /// Ticket #57 : ×10 et Max, avec le niveau atteint avant de payer.
+            /// Le panneau Mare refait (2026-12-21) : le titre du sélecteur de quantité.
+            public const string QUANTITE_ACHETER = "Acheter";
             public const string MONTER_X10 = "×10 · niveau {0} → {1}";
             public const string MONTER_MAX = "Max · niveau {0} → {1}";
             public const string FACON_DE_MONTER = "Améliorer de";

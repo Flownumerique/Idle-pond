@@ -281,6 +281,9 @@ namespace IdlePond.Jeu.UI
                 (id, crans) => { if (TribuDuTerritoireGere(id)) p.MonterDe(id, crans); },
                 id => { if (TribuDuTerritoireGere(id)) p.MonterAuMaximum(id); });
             mare.SurObserver = ObserverLaTribu;
+            // La quantité achetée (2026-12-21) : un réglage du joueur, gardé dans son fichier.
+            mare.SurQuantite = q => { if (reglages != null) reglages.Modifier(r => r with { QuantiteDAchat = q }); else mare.Regler(q); };
+            if (reglages != null) mare.Regler(reglages.Courants.QuantiteDAchat);
             mare.SurHistoire = OuvrirLHistoireDeLaTribu;
             // Le gain prévu ne se calcule que tiroir de l'œuf ouvert : voir `Renaissance`.
             renaissance = new Renaissance(racine.Q<VisualElement>("renaissance"), gardees => p.Renaitre(gardees),
@@ -1125,6 +1128,7 @@ namespace IdlePond.Jeu.UI
             var avant = reglagesAppliques;
             reglagesAppliques = r;
             Proteger(() => AffichageDeLApplication.Appliquer(avant, r));
+            Proteger(() => mare?.Regler(r.QuantiteDAchat));
             Proteger(() =>
             {
                 racine.EnableInClassList("mouvement-reduit", r.MouvementReduit);
@@ -1390,7 +1394,6 @@ namespace IdlePond.Jeu.UI
             var tribu = Especes.ParId(espece);
             if (tribu == null || !ContexteDeLaMare.Accessible(partie.Etat, tribu.Assise)) return;
             OuvrirLaMare(PageDeLaMare.Tribus, tribu.Assise);
-            mare?.Filtrer(FiltreDEspeces.Toutes);
             mare?.Rafraichir(partie.Etat);
             var revision = contexteMare.Revision;
             var fiche = racine.Q<VisualElement>("espece-" + espece);

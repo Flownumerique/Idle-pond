@@ -4937,3 +4937,75 @@
 #tiroir-journal .bibliotheque-dernier-carte.etat-survol {
     background-color: var(--couleur-surface);
 }
+
+/* — Le panneau Mare refait (2026-12-21, maquette validée) : le sélecteur de quantité en tête
+   de l'onglet Tribus, une ligne par tribu avec l'icône de son lieu et la jauge du prochain
+   seuil. Les puces reprennent les onglets fins ; le choix est plein, turquoise. — */
+.quantite-achat {
+    flex-direction: row;
+    align-items: center;
+    margin: var(--e-2) 0 var(--e-3) 0;
+    padding: var(--e-2) var(--e-3);
+    background-color: var(--couleur-abysse);
+}
+
+.quantite-achat-titre {
+    margin-right: var(--e-3);
+}
+
+.quantite-achat-puces {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.quantite-achat-puces > .quantite-puce {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 44px;
+    margin: 0 var(--e-1) 0 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.quantite-puce > .pixel {
+    font-size: var(--t-prix);
+    -unity-text-align: middle-center;
+}
+
+.quantite-puce.actif {
+    background-color: var(--couleur-mana);
+}
+
+.quantite-puce.actif > .pixel {
+    color: var(--couleur-abysse);
+}
+
+.rangee-espece-tete {
+    flex-direction: row;
+    align-items: center;
+}
+
+.icone-du-lieu {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    margin-right: var(--e-2);
+}
+
+.rangee-espece-jauge {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--e-1);
+}
+
+.rangee-espece-jauge > .rail-de-seuil {
+    flex-grow: 1;
+    margin: 0 var(--e-2) 0 0;
+}
+
+.rangee-espece-jauge-texte {
+    min-width: 48px;
+    font-size: var(--t-prix);
+    -unity-text-align: middle-right;
+}

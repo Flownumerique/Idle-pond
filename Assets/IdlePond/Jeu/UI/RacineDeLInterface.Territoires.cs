@@ -15,7 +15,6 @@ namespace IdlePond.Jeu.UI
         void ConstruireLesTerritoiresDeLaMare()
         {
             contexteMare.Revalider(partie.Etat, SceneDessinee()?.BandeObservee);
-            mare.TerritoireGere = () => contexteMare.Lieu;
             ameliorationsDuLieu.TerritoireGere = () => contexteMare.Lieu;
             pagesDeLaMare.SurChoix = ChangerLaPageDeLaMare;
             territoiresMare = new TerritoiresDeLaMare(tiroir,
