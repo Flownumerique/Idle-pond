@@ -44,8 +44,12 @@ namespace IdlePond.Jeu.UI
         readonly Label etatPassage;
         VisualElement focusAvantCarte;
         bool enCoupe = true;
+        int imageDeLaDerniereTouche = -1;
         public bool Ouverte { get; private set; }
         public bool EnCoupe => enCoupe;
+        /// Une activation peut fermer la carte avant Update : sa touche ne doit pas alors
+        /// devenir un raccourci de la mare dans la même image (notamment Espace pour creuser).
+        public bool RetientLesRaccourcis => Ouverte || imageDeLaDerniereTouche == UnityEngine.Time.frameCount;
         public Func<string, UnityEngine.Sprite> SpriteDeLEspece { get => coupe.SpriteDeLEspece; set => coupe.SpriteDeLEspece = value; }
 
         /// `surBonus` : ouvre les bonus du lieu de la rangée (ticket #32 ; revue Exploration :
@@ -57,6 +61,8 @@ namespace IdlePond.Jeu.UI
             this.racine = racine;
             this.scene = scene;
             racine.AddToClassList("carte-des-profondeurs");
+            racine.RegisterCallback<KeyDownEvent>(_ => imageDeLaDerniereTouche = UnityEngine.Time.frameCount,
+                TrickleDown.TrickleDown);
             var tete = Elements.Conteneur("carte-des-profondeurs-tete");
             tete.Add(Elements.Texte("titre base carte-titre", E.CARTE_DES_PROFONDEURS));
             var fermer = Elements.Conteneur("carte-des-profondeurs-fermer", "carte-fermer");
@@ -86,6 +92,10 @@ namespace IdlePond.Jeu.UI
             liste.AddToClassList("carte-des-profondeurs-liste");
             liste.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             liste.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            liste.RegisterCallback<FocusInEvent>(evt =>
+            {
+                if (evt.target is VisualElement cible && liste.contentContainer.Contains(cible)) liste.ScrollTo(cible);
+            });
             racine.Add(liste);
             passage = Elements.Conteneur("carte-ligne", "carte-fiche-passage");
             passage.Add(Elements.Texte("sm", E.PASSAGE_DES_LOCHES_NOM));
@@ -118,9 +128,26 @@ namespace IdlePond.Jeu.UI
             Ouverte = ouvrir;
             Elements.Montrer(racine, ouvrir);
             if (ouvrir) racine.schedule.Execute(() => { if (Ouverte) (enCoupe ? modeCoupe : modeListe).Focus(); });
-            else if (focusAvantCarte?.panel != null && focusAvantCarte.resolvedStyle.display != DisplayStyle.None)
-                focusAvantCarte.Focus();
-            else racine.panel?.visualTree.Q<VisualElement>("dock-explorer")?.Focus();
+            else RendreLeFocus();
+        }
+
+        static bool PeutRecevoirLeFocus(VisualElement element)
+        {
+            if (element?.panel == null || !element.focusable || !element.enabledInHierarchy) return false;
+            for (var e = element; e != null; e = e.parent)
+                if (e.resolvedStyle.display == DisplayStyle.None || e.resolvedStyle.visibility == Visibility.Hidden) return false;
+            return true;
+        }
+
+        void RendreLeFocus()
+        {
+            // Le bouton d'ouverture peut appartenir au volet désormais fermé, ou le format
+            // avoir changé. Rendre un accès visible, dans la navigation PC ou dans le dock.
+            var arbre = racine.panel?.visualTree;
+            var navigation = arbre?.Q<VisualElement>("navigation-debloquer")?.Q<VisualElement>(className: "navigation-categorie");
+            var dock = arbre?.Q<VisualElement>("dock-explorer");
+            foreach (var cible in new[] { focusAvantCarte, navigation, dock })
+                if (PeutRecevoirLeFocus(cible)) { cible.Focus(); return; }
         }
 
         public void ChoisirLaVue(bool montrerCoupe)
@@ -178,11 +205,10 @@ namespace IdlePond.Jeu.UI
             {
                 var lien = Elements.Conteneur("lien carte-vers-les-bonus", "carte-vers-les-bonus-" + index);
                 lien.Add(Elements.Texte("xs", E.CARTE_BONUS_DU_LIEU));
-                lien.AddManipulator(new Clickable(evt =>
+                lien.AddManipulator(new Clic(() =>
                 {
                     Ouvrir(false);
                     if (r.LieuId != null) surBonus(r.LieuId);
-                    evt.StopPropagation();
                 }));
                 r.Lieu.Add(lien);
             }

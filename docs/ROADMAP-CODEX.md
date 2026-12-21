@@ -81,11 +81,14 @@ Claude, de son côté, fait L'œuf, puis la phase 5 (accueil sur la vraie mare, 
 retour d'absence, ressenti) ; il ne touche pas aux fichiers listés ci-dessus.
 
 **21 décembre — code préparé pour recette.** La PR #221 est adaptée à la refonte de `main`
-`39a9729` ; les tests récents et les composants sont préservés. Le bloc caméra est regroupé et
+`00a5d19` ; les tests récents et les composants sont préservés. Le bloc caméra est regroupé et
 sa disposition calculée sur la scène visible. [État et limites](REFONTE-MARE-EXPLORER.md).
 La [composition Explorer aux quatre formats](da/travail/2026-12-21-explorer/LISEZMOI.md) est
 validée par l’auteur et intégrée au panneau : [état du lot](EXPLORER-REFONTE.md). Compilation Unity, captures `ui-*-explorer` et recette
 restent à faire : aucun résultat n'est déduit de la maquette HTML ou des projections pures.
+Le complément clavier de la carte corrige l'accès aux améliorations, le conflit avec Espace,
+le défilement au focus et sa restitution vers la navigation visible. Trois scénarios PlayMode
+et les lignes de recette 102 à 104 sont préparés, toujours **non testés dans Unity**.
 
 ### 2.2 Planches de direction artistique
 

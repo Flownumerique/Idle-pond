@@ -4747,6 +4747,19 @@
 .carte-retours { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
 .carte-retours > .lien { margin: var(--e-2); }
 
+/* La liste est l'alternative clavier à la coupe ; son focus reste visible sans changer
+   la taille des lignes. La fermeture garde aussi un repère quand on la prend par Tab. */
+.carte-ligne:focus,
+.carte-ligne.etat-focus {
+    border-left-color: var(--couleur-souffle);
+    background-color: var(--abysse-75);
+}
+.carte-des-profondeurs-fermer:focus,
+.carte-des-profondeurs-fermer.etat-focus {
+    background-color: var(--couleur-souffle);
+    color: var(--couleur-abysse);
+}
+
 /* — Le retour d'absence (refonte, phase 5) : sans maquette, il reprend le menu de l'accueil.
    Le cadre de terre, la durée et le gain sur l'abysse (le gain en police pixel), le détail
    dessous, « Reprendre » en bouton principal. Il ne s'étire plus : centré, 900 px au plus,

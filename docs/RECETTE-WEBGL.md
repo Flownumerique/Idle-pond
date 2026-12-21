@@ -258,6 +258,16 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 100 | #41, #55 | ouvrir Explorer sur téléphone, PC et tablette ; déplier/replier, changer de format puis revenir | défaut replié sur téléphone, visible ailleurs ; choix explicite conservé pendant la séance ; liens de carte accessibles ; compact/étendu et gestes de miniature conservés | vie1-gour | R |
 | 101 | #41, #55 | en-tête et sections aux cinq cadres de capture ; carte/liste, retour au fond/héros, liens de lieu | hiérarchie conforme à la composition validée, titres et prix en police pixel, action compacte ; focus visible, retour et sélection identiques ; aucun achat au toucher de carte/décor | aven-echos | R |
 
+### 3.16 Carte — clavier et restitution du focus (21 décembre)
+
+[Détail du correctif](EXPLORER-REFONTE.md#complément--clavier-de-la-carte). Résultats : **non testé** dans Unity et sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 102 | #41 | carte en liste : Tab jusqu'au lien Améliorations du Gour ; Entrée, pavé Entrée puis Espace sur trois ouvertures | focus visible et lien amené en vue ; Mare › Améliorations vise le Gour ; la rangée ne visite aucun creux ; caméra, héros et partie inchangés | vie1-gour | R |
+| 103 | #41 | carte en coupe puis en liste : Espace, touches 1 à 5 ; fermer par Espace puis par Échap ; maintenir puis relâcher Espace | aucune action globale dans la carte ; sa touche de fermeture ne creuse pas dans la même image ; Échap ferme la carte ; après relâchement, les raccourcis de la mare reprennent | vie1-gour | R |
+| 104 | #41 | ouvrir la carte depuis Explorer au clavier, fermer ; refaire sur PC et téléphone, puis changer de format pendant la carte | focus rendu à un accès visible et actif : origine si disponible, sinon Explorer dans la navigation PC ou le dock ; jamais dans le volet fermé | vie1-gour | R |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

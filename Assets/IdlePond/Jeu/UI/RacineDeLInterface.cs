@@ -1081,7 +1081,11 @@ namespace IdlePond.Jeu.UI
                     preambule.Fermer();
                 return;
             }
+            var carteRetientLeClavier = carteDesProfondeurs != null && carteDesProfondeurs.RetientLesRaccourcis;
             if (Input.GetKeyDown(KeyCode.Escape)) Reculer();
+            // Échap reste disponible. Les autres touches appartiennent à la carte, même si
+            // leur activation vient de la fermer avant cet Update.
+            if (carteRetientLeClavier || (carteDesProfondeurs != null && carteDesProfondeurs.RetientLesRaccourcis)) return;
             if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
                 && Raccourcis.ContinuerPermis(reglages.Courants, accueil.Ouvert, dock.Actif != Tiroir.Aucun))
                 accueil.Continuer();

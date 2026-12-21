@@ -49,7 +49,7 @@ Tests Unity ajoutés/adaptés :
 Contrôles exécutés sur le lot : **617 tests purs .NET réussis**, aucun échec ; **26 contrôles
 du gabarit WebGL réussis** sous Chromium headless avec Playwright 1.49.1. Syntaxe C# 9 des
 414 fichiers analysée sans erreur ; règles jumelles USS vérifiées et numérotation des
-101 scénarios concordante entre le document et la grille. Les mesures `Explicit` ne font pas
+104 scénarios concordante entre le document et la grille. Les mesures `Explicit` ne font pas
 partie du total ordinaire .NET.
 
 **Ces tests Unity ne sont pas exécutés dans le Cloud.** Compilation Unity, EditMode et PlayMode,
@@ -70,3 +70,29 @@ Les autres arbitrages de la Noue et les conditions de J3/J4 restent ceux de la r
 La mise à jour de main arrivée pendant ce lot est intégrée : styles du retour d'absence et
 captures de contrôle correspondantes conservés, sans toucher à son crédit ni à ses commandes.
 La recette doit couvrir leur coexistence avec les informations et les commandes de scène.
+
+## Complément — clavier de la carte
+
+Le lien « Améliorations du lieu » de la liste utilisait encore un `Clickable` sans clavier.
+Il passe par `Clic`, comme les autres accès : Tab puis Entrée, Entrée du pavé ou Espace.
+L'activation s'arrête sur le lien, sans visiter le creux de sa rangée parente. Le focus amène
+le lien dans la fenêtre défilable. Les lignes et la fermeture portent un repère de focus,
+avec les classes jumelles du système, sans changer leurs dimensions.
+
+La carte ouverte retient les raccourcis globaux, sauf Échap qui la ferme en priorité.
+Une touche reçue par la carte reste retenue jusqu'à la fin de l'image, même si son action
+la ferme avant `Update` : Espace ne devient pas aussi un achat de creusement. À la fermeture,
+le focus revient à son origine si elle est encore visible et active ; sinon, à l'accès Explorer
+de la navigation PC ou du dock visible. Les parents masqués sont pris en compte.
+
+Trois scénarios PlayMode sont ajoutés à `VisiteTests` : lien imbriqué aux trois touches sans
+mutation de partie ni mouvement de caméra, touche retenue pendant l'image de fermeture puis
+libérée, retour du focus depuis le volet fermé aux formats PC et téléphone. Ils sont
+**non exécutés ici, faute de Unity**. Le test d'événement synthétique ne remplace pas l'essai
+du clavier physique et du raccourci `Input.GetKeyDown` : dérouler les lignes **102 à 104** de
+la recette, y compris le maintien d'Espace, Échap et une rotation de format pendant la carte.
+
+Le complément passe les **617 tests purs .NET** et les **26 contrôles du gabarit WebGL**.
+La syntaxe C# 9 est vérifiée sur 414 fichiers, sans erreur, ainsi que les règles jumelles USS
+et les 104 numéros de recette. Ces contrôles restent distincts de la validation de ces
+comportements UI dans Unity.
