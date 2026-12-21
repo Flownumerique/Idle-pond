@@ -226,7 +226,8 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("lieu-noue")), Is.True, "la Noue est atteinte au départ");
             Assert.That(explorer.Q("bonus-noue-vase"), Is.Null, "les bonus de lieu sont dans Mare");
             Assert.That(explorer.Q("bonus-technique-pelle"), Is.Null, "les techniques sont chez le héros");
-            Assert.That(explorer.Q(className: "bouton-compact"), Is.Null, "aucun achat");
+            // L'ouverture d'une cavité est le seul geste d'Explorer (composition validée du 2026-12-21).
+            Assert.That(explorer.Query(className: "bouton-compact").Where(b => !b.ClassListContains("bouton-ouvrir")).First(), Is.Null, "aucun achat de bonus");
             Assert.That(explorer.Q("creuser-moins-cher"), Is.Null, "le raccourci de #71 est remplacé par Mare → Améliorations");
         }
 
