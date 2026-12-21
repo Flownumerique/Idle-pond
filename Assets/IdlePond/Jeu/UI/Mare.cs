@@ -265,7 +265,8 @@ namespace IdlePond.Jeu.UI
                 territoireAffiche = lieuGere;
             }
             var tribusAccueillies = cartes.Count(c => NiveauDe(etat, c.Espece.Id) > 0 && (lieuGere == null || c.Espece.Assise == lieuGere));
-            Elements.Montrer(filtres, tribusAccueillies > 0 && (lieuGere != null || lieuxAtteints >= 2));
+            // Ticket #35 : même dans un territoire géré, pas de filtres avant le deuxième lieu atteint.
+            Elements.Montrer(filtres, tribusAccueillies > 0 && lieuxAtteints >= 2);
             Elements.Montrer(pucesDeFiltre[FiltreDEspeces.LieuActuel], lieuGere == null);
             Comparaison.TerritoireGere = lieuGere;
             Elements.Montrer(Comparaison.Racine, tribusAccueillies >= 2);

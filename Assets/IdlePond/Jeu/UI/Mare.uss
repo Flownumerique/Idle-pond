@@ -4838,3 +4838,15 @@
 .portrait .retour {
     top: 220px;
 }
+
+/* Le bloc caméra pose le cadrage choisi sur l'eau vive : son nom passe en abysse, sinon il
+   disparaît, turquoise sur turquoise. */
+.visite .visite-cadrage.actif > .texte,
+.visite .visite-cadrage.actif > Label {
+    color: var(--couleur-abysse);
+}
+
+/* En portrait, la carte du retour passe aussi sous le bloc caméra, plus haut que le lieu. */
+.portrait .retour {
+    top: 250px;
+}
