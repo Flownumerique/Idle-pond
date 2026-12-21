@@ -64,6 +64,11 @@ namespace IdlePond.TestsDeJeu
             yield return null;
             yield return null;
             var lien = arbre.Q<VisualElement>(nom);
+            // Panneau Mare refait (2026-12-21) : la ligne est compacte ; on ouvre son détail.
+            var ligne = lien?.GetFirstAncestorOfType<VisualElement>();
+            while (ligne != null && !ligne.ClassListContains("rangee-espece")) ligne = ligne.parent;
+            if (ligne != null && !Visible(lien)) yield return Doigt.Toucher(ligne.Q(className: "rangee-espece-tete"));
+            yield return null;
             Assert.That(Visible(lien), Is.True, nom + " : visible sur la fiche d'une tribu ralliée");
             // ScrollTo pose le lien au ras du bas de la vue, où le moindre réancrage le sort du
             // cadre : on attend le réancrage différé du volet (120 ms), puis on le centre.

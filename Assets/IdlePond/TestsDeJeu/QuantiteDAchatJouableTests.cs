@@ -137,6 +137,23 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("jauge-vairon")), Is.True, "la jauge se lit sans ouvrir le détail");
         }
 
+        [UnityTest, Description("maquette validée : des lignes compactes ; toucher le nom ouvre le détail, le retoucher le ferme")]
+        public IEnumerator Le_detail_s_ouvre_au_toucher_du_nom()
+        {
+            yield return Poser(4, 1e9);
+            var ligne = arbre.Q("espece-vairon");
+            var detail = ligne.Q(className: "rangee-espece-detail");
+            Assert.That(Visible(detail), Is.False, "fermé par défaut");
+            Assert.That(Visible(arbre.Q("jauge-vairon")), Is.True, "la jauge reste sur la ligne");
+            yield return Doigt.Toucher(ligne.Q(className: "rangee-espece-tete"));
+            yield return null;
+            Assert.That(Visible(detail), Is.True);
+            yield return Doigt.Toucher(ligne.Q(className: "rangee-espece-tete"));
+            yield return null;
+            Assert.That(Visible(detail), Is.False);
+            Assert.That(partie.Etat.Cycle.Especes["vairon"].Niveau, Is.EqualTo(4), "ouvrir n'achète rien");
+        }
+
         [UnityTest]
         public IEnumerator Une_tribu_de_la_Noue_s_achete_au_Gour()
         {

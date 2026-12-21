@@ -4980,8 +4980,8 @@
 }
 
 .icone-du-lieu {
-    width: 24px;
-    height: 24px;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
     margin-right: var(--e-2);
 }
@@ -4994,11 +4994,38 @@
 
 .rangee-espece-jauge > .rail-de-seuil {
     flex-grow: 1;
+    flex-shrink: 1;
+    width: auto;
+    min-width: 0;
     margin: 0 var(--e-2) 0 0;
 }
 
 .rangee-espece-jauge-texte {
+    flex-shrink: 0;
     min-width: 48px;
     font-size: var(--t-prix);
     -unity-text-align: middle-right;
+}
+
+/* Toucher le nom ouvre le détail : la tête se lit comme un lien. */
+.rangee-espece-tete {
+    min-height: 44px;
+}
+
+/* Le bouton d'achat est posé en haut à droite (position absolue) : la tête et la jauge lui
+   laissent sa place, comme les autres lignes de la rangée. */
+.rangee-espece-infos > .rangee-espece-tete,
+.rangee-espece-infos > .rangee-espece-jauge {
+    margin-right: 200px;
+}
+
+.rangee-espece-tete > .titre {
+    font-size: var(--t-lg);
+}
+
+/* Les améliorations compactes : l'effet et « Nom · Lieu · rang » à gauche du bouton ; le
+   détail (jauge, effet réel, la Noue qui s'élargit) s'ouvre d'un toucher. */
+.rangee-espece-infos > .rangee-bonus-tete-compacte {
+    min-height: 44px;
+    margin-right: 200px;
 }

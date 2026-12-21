@@ -31,6 +31,10 @@ namespace IdlePond.Jeu.UI
             public Label Indice;
             public Label Max;
             public BoutonDAchat Achat;
+            /// Panneau Mare refait (2026-12-21) : « Nom · Lieu · rang », et le détail replié.
+            public Label NomEtRang;
+            public VisualElement Detail;
+            public bool DetailOuvert;
         }
 
         readonly List<Rangee> rangees = new List<Rangee>();
@@ -74,8 +78,20 @@ namespace IdlePond.Jeu.UI
                 vignette.Add(iconeDuLieu);
                 var effetCourt = Format.EffetCourt(bonus);
                 var gain = bonus.Genre == GenreDeBonus.Production;
-                infos.Add(Elements.Texte((gain ? "mana" : "souffle") + " base gras bonus-effet-court", effetCourt, "bonus-effet-court-" + bonus.Id));
-                infos.Add(Elements.Texte("doux sm bonus-nom", texte.Nom + " · " + Format.NomDeLAssiseCapitale(bonus.Assise), "bonus-nom-" + bonus.Id));
+                // Toucher l'effet ou le nom ouvre le détail (un conteneur porte le toucher).
+                var tete = Elements.Conteneur("rangee-bonus-tete-compacte");
+                tete.Add(Elements.Texte((gain ? "mana" : "souffle") + " base gras bonus-effet-court", effetCourt, "bonus-effet-court-" + bonus.Id));
+                rangee.NomEtRang = Elements.Texte("doux sm bonus-nom", texte.Nom, "bonus-nom-" + bonus.Id);
+                tete.Add(rangee.NomEtRang);
+                tete.AddManipulator(new Clic(() =>
+                {
+                    rangee.DetailOuvert = !rangee.DetailOuvert;
+                    Elements.Montrer(rangee.Detail, rangee.DetailOuvert);
+                }));
+                infos.Add(tete);
+                rangee.Detail = Elements.Conteneur("rangee-bonus-detail");
+                Elements.Montrer(rangee.Detail, false);
+                infos.Add(rangee.Detail);
             }
             else
             {
@@ -88,17 +104,18 @@ namespace IdlePond.Jeu.UI
                 infos.Add(Elements.Texte("doux sm", Format.Remplir(texte.Effet, Format.Pourcent(bonus.Part))));
             }
             rangee.Racine.Add(vignette);
+            var corps = rangee.Detail ?? infos;
             var rail = Elements.Conteneur("rail-de-seuil");
             rangee.Remplissage = Elements.Conteneur("rail-de-seuil-remplissage");
             rail.Add(rangee.Remplissage);
-            infos.Add(rail);
+            corps.Add(rail);
             rangee.Niveau = Elements.Texte("chiffre doux xs", "", "bonus-niveau-" + bonus.Id);
-            infos.Add(rangee.Niveau);
+            corps.Add(rangee.Niveau);
             rangee.Effet = Elements.Texte("chiffre mana sm bonus-effet", "", "bonus-effet-" + bonus.Id);
-            infos.Add(rangee.Effet);
+            corps.Add(rangee.Effet);
             rangee.DansLeLieu = Elements.Texte("souffle-doux xs bonus-dans-le-lieu", "", "dans-le-lieu-" + bonus.Id);
             Elements.Montrer(rangee.DansLeLieu, false);
-            infos.Add(rangee.DansLeLieu);
+            corps.Add(rangee.DansLeLieu);
             rangee.Indice = Elements.Texte("tu xs");
             infos.Add(rangee.Indice);
             rangee.Racine.Add(infos);
@@ -189,6 +206,8 @@ namespace IdlePond.Jeu.UI
 
                 Elements.Marquer(rangee.Racine, "verrouillee", !ouvert);
                 Elements.Poser(rangee.Niveau, Format.Remplir(E.REDUCTION_NIVEAU, rang, bonus.RangMax));
+                if (rangee.NomEtRang != null)
+                    Elements.Poser(rangee.NomEtRang, Textes.DuBonus(bonus.Id).Nom + " · " + Format.NomDeLAssiseCapitale(bonus.Assise) + " · " + rang + "/" + bonus.RangMax);
                 Elements.RegleLaLargeur(rangee.Remplissage, rang / (double)bonus.RangMax);
                 var effet = ouvert ? EffetEcrit(Reductions.De(etat, bonus)) : null;
                 Elements.Montrer(rangee.Effet, effet != null);

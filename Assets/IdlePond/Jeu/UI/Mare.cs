@@ -53,6 +53,8 @@ namespace IdlePond.Jeu.UI
             /// ligne même, et l'icône du lieu à côté du nom.
             public VisualElement Jauge;
             public Label Palier;
+            /// Maquette validée : la ligne reste compacte ; toucher le nom ouvre le détail.
+            public bool DetailOuvert;
             public Label Indice;
             /// Ce que le prochain achat ferait (ticket #19) : le cran atteint, le débit total
             /// avant/après, ce qu'il manque.
@@ -206,7 +208,7 @@ namespace IdlePond.Jeu.UI
                 // Inatteinte, sa vignette est grise (celle du .uss) : sa couleur la trahirait.
                 carte.Icone.style.color = atteinte ? new StyleColor(carte.Couleur) : new StyleColor(StyleKeyword.Null);
                 Elements.Montrer(carte.Achat.Racine, atteinte);
-                Elements.Montrer(carte.Detail, atteinte && niveau > 0);
+                Elements.Montrer(carte.Detail, atteinte && niveau > 0 && carte.DetailOuvert);
                 Elements.Montrer(carte.Jauge, atteinte && niveau > 0);
                 PoserLePortrait(carte, atteinte && niveau > 0 ? portraitDe?.Invoke(espece.Id) : null);
                 Elements.Montrer(carte.Indice, !(atteinte && niveau > 0));
@@ -295,7 +297,8 @@ namespace IdlePond.Jeu.UI
         /// l'achat (`Apercus`). Caché tant que la confirmation d'un achat est montrée.
         void Apercevoir(Carte carte, EtatJeu etat)
         {
-            var apercu = Apercus.DeLEspece(etat, carte.Espece, false);
+            // L'aperçu dit un niveau de plus : il vit avec le détail, ouvert d'un toucher.
+            var apercu = carte.DetailOuvert ? Apercus.DeLEspece(etat, carte.Espece, false) : null;
             var confirme = carte.Confirmation.style.display == DisplayStyle.Flex;
             Elements.Montrer(carte.Apercu, apercu != null && !confirme);
             if (apercu == null) return;
@@ -354,6 +357,11 @@ namespace IdlePond.Jeu.UI
             tete.Add(iconeDuLieu);
             carte.Nom = Elements.Texte("titre base");
             tete.Add(carte.Nom);
+            tete.AddManipulator(new Clic(() =>
+            {
+                carte.DetailOuvert = !carte.DetailOuvert;
+                if (dernier != null) Rafraichir(dernier);
+            }));
             infos.Add(tete);
             // La jauge du prochain seuil, sur la ligne : « 12/25 » se lit sans rien ouvrir.
             carte.Jauge = Elements.Conteneur("rangee-espece-jauge");

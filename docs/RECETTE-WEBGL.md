@@ -300,6 +300,16 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 114 | #41 | miniature dépliée puis coupe : glisser horizontalement/verticalement, revenir au départ, relâcher ; toucher ensuite sans glisser | aucun choix au glisser, carte ouverte et volet conservé, caméra/héros/partie inchangés ; le toucher suivant visite toujours un creux ouvert | vie1-gour | R |
 | 115 | #41 | deux doigts dans l'image puis un à l'extérieur ; annuler le toucher, défiler, tourner/redimensionner avant relâchement, détacher/rattacher dans le test dédié | aucun choix après pincement ou annulation, aucun clic périmé ; défilement utilisable ; nouvel appui sélectionnable une seule fois après la fin du geste | vie1-gour | R |
 
+### 3.20 Le panneau Mare refait (21 décembre, test de l'auteur)
+
+[Design](superpowers/specs/2026-12-21-panneau-mare-design.md). Suites Unity vertes et captures aux cinq formats ; **non testé** sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 116 | #56, #57 | Onglet Tribus : choisir ×1, ×5, ×10, Max, acheter, recharger la page | un seul bouton par tribu, qui suit le choix (« +N » et le prix du lot entier) ; ×5/×10 impayables : éteints avec le prix du lot ; Max sans mana : « +1 » éteint ; le choix survit au rechargement | vie1-gour | R |
+| 117 | #31 | Onglet Tribus au Gour : la Noue et le Gour dans une seule liste ; toucher le nom d'une tribu | toutes les tribus atteintes à la suite, l'icône du lieu devant le nom, la jauge « niveau / prochain seuil » ; le détail (production, seuil, liens) s'ouvre et se ferme au toucher du nom ; une tribu de la Noue s'achète depuis le Gour | vie1-gour | E |
+| 118 | #32 | Onglet Améliorations au Gour ; lien d'un lieu depuis la carte des profondeurs | les améliorations de la Noue puis du Gour à la suite, l'effet d'abord (« +10 % de mana », « −8 % pour creuser »), « Nom · Lieu · rang » dessous, nouveaux noms ; le détail s'ouvre au toucher ; un lien amène son lieu en vue ; aucune amélioration d'un lieu non atteint | vie1-gour | E |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

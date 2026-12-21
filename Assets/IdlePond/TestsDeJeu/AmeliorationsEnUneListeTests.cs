@@ -89,6 +89,20 @@ namespace IdlePond.TestsDeJeu
             Assert.That(arbre.Q<Label>("bonus-nom-noue-vase").text, Does.StartWith("Vase nourricière"));
         }
 
+        [UnityTest, Description("maquette validée : des rangées compactes, le rang sur la ligne ; toucher l'effet ouvre le détail")]
+        public IEnumerator Le_detail_d_une_amelioration_s_ouvre_au_toucher()
+        {
+            yield return OuvrirAuGour();
+            var rangee = arbre.Q("bonus-noue-vase");
+            Assert.That(arbre.Q<Label>("bonus-nom-noue-vase").text, Does.EndWith("0/5"), "le rang sur la ligne");
+            var detail = rangee.Q(className: "rangee-bonus-detail");
+            Assert.That(Visible(detail), Is.False, "fermé par défaut");
+            yield return Doigt.Toucher(arbre.Q("bonus-effet-court-noue-vase"));
+            yield return null;
+            Assert.That(Visible(detail), Is.True);
+            Assert.That(Visible(arbre.Q("bonus-effet-noue-vase")), Is.True, "l'effet réel se lit dans le détail");
+        }
+
         [UnityTest]
         public IEnumerator Un_lien_de_lieu_amene_ses_ameliorations_en_vue()
         {
