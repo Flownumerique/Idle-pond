@@ -76,10 +76,15 @@ namespace IdlePond.Tests
 
         /* ─── Les prix, au ratio de la mesure ─────────────────────────────────────── */
 
+        /// Le prix du premier rang, comme `Economie.CoutDeBonus` : le sien s'il en a un (pilote de
+        /// la Noue, #162), sinon le coût de base de son palier d'ancrage.
+        static Decimal PremierRang(Bonus bonus) =>
+            bonus.PrixDuPremierRang.HasValue
+                ? new Decimal(bonus.PrixDuPremierRang.Value)
+                : Economie.CoutBaseDuPalier(bonus.PalierDePrix).Mul(Constantes.COUT_DE_BONUS_RELATIF);
+
         static Decimal Prix(EtatJeu etat, Bonus bonus, double ratio) =>
-            Economie.CoutBaseDuPalier(bonus.PalierDePrix)
-                .Mul(Constantes.COUT_DE_BONUS_RELATIF)
-                .Mul(Decimal.Pow(ratio, Economie.RangDeBonus(etat, bonus.Id)));
+            PremierRang(bonus).Mul(Decimal.Pow(ratio, Economie.RangDeBonus(etat, bonus.Id)));
 
         static bool Achetable(EtatJeu etat, Bonus bonus) =>
             Economie.BonusOuvert(etat, bonus) && !Economie.BonusAuMaximum(etat, bonus);
@@ -142,9 +147,7 @@ namespace IdlePond.Tests
             Economie.BonusOuvert(etat, bonus) && course.Rang(etat, bonus.Id) < bonus.RangMax;
 
         static Decimal Prix(Course course, EtatJeu etat, Bonus bonus, double ratio) =>
-            Economie.CoutBaseDuPalier(bonus.PalierDePrix)
-                .Mul(Constantes.COUT_DE_BONUS_RELATIF)
-                .Mul(Decimal.Pow(ratio, course.Rang(etat, bonus.Id)));
+            PremierRang(bonus).Mul(Decimal.Pow(ratio, course.Rang(etat, bonus.Id)));
 
         static Func<EtatJeu, EtatJeu> Acheteur(Course course, Facon facon, double ratio, bool avecLeReste)
         {
@@ -339,7 +342,7 @@ namespace IdlePond.Tests
                     var a = Economie.RangDeBonus(e, bonus.Id);
                     for (var r = de; r < a; r += 1)
                     {
-                        var prix = Economie.CoutBaseDuPalier(bonus.PalierDePrix).Mul(Constantes.COUT_DE_BONUS_RELATIF)
+                        var prix = PremierRang(bonus)
                             .Mul(Decimal.Pow(ratio, r)).ToNumber();
                         var (potentiel, remboursement) = Perspective(avant, bonus, prix);
                         vie.Rangs.Add(new Rang
@@ -455,7 +458,7 @@ namespace IdlePond.Tests
             t.AppendLine();
             t.AppendLine("Pour un rang de +10 % (vase, eau calme) : prix qui se rembourse en 60 s / 5 min = production de la Noue × 0,10 × 60 / 300. " +
                          "Pour l'herbier (+15 %) et les racines (+20 %), ×1,5 et ×2. À comparer au prix du rang 1 du registre : " +
-                         string.Join(", ", BONUS_DE_LA_NOUE.Select(b => $"{b.Id} {E(Economie.CoutBaseDuPalier(b.PalierDePrix).ToNumber() * Constantes.COUT_DE_BONUS_RELATIF)}")) + ".");
+                         string.Join(", ", BONUS_DE_LA_NOUE.Select(b => $"{b.Id} {E(PremierRang(b).ToNumber())}")) + ".");
             t.AppendLine();
             t.AppendLine("| Vie | Moment | À (h) | Production de la Noue (/s) | Production totale (/s) | Part de la Noue | Rang +10 % en 60 s | Rang +10 % en 5 min | Creux suivant |");
             t.AppendLine("|---|---|---|---|---|---|---|---|---|");
@@ -470,7 +473,7 @@ namespace IdlePond.Tests
         {
             var etat = Reducteur.EtatInitial(GRAINE, Constantes.NOMBRE_DE_PALIERS);
             foreach (var bonus in BONUS_DE_LA_NOUE)
-                Assert.That(Prix(etat, bonus, Constantes.RATIO_COUT_DE_BONUS).ToNumber(),
+                Assert.That(Prix(etat, bonus, bonus.RatioDePrix ?? Constantes.RATIO_COUT_DE_BONUS).ToNumber(),
                     Is.EqualTo(Economie.CoutDeBonus(etat, bonus).ToNumber()).Within(1e-9).Percent, bonus.Id);
         }
 
@@ -491,7 +494,7 @@ namespace IdlePond.Tests
             texte.AppendLine("|---|---|---|" + string.Concat(RATIOS.Select(_ => "---|")) + "---|");
             foreach (var b in BONUS_DE_LA_NOUE)
             {
-                var base0 = Economie.CoutBaseDuPalier(b.PalierDePrix).ToNumber() * Constantes.COUT_DE_BONUS_RELATIF;
+                var base0 = PremierRang(b).ToNumber();
                 var somme6 = Enumerable.Range(0, b.RangMax).Sum(r => base0 * Math.Pow(6, r));
                 texte.AppendLine($"| {b.Id} | {b.RangMax} | creux {b.PalierDePrix} | " +
                                  string.Join(" | ", RATIOS.Select(r => $"{E(base0)} → {E(base0 * Math.Pow(r, b.RangMax - 1))}")) +
