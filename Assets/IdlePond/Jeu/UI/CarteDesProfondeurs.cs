@@ -44,12 +44,13 @@ namespace IdlePond.Jeu.UI
         readonly Label etatPassage;
         VisualElement focusAvantCarte;
         bool enCoupe = true;
-        int imageDeLaDerniereTouche = -1;
+        bool toucheRetenue;
         public bool Ouverte { get; private set; }
         public bool EnCoupe => enCoupe;
         /// Une activation peut fermer la carte avant Update : sa touche ne doit pas alors
         /// devenir un raccourci de la mare dans la même image (notamment Espace pour creuser).
-        public bool RetientLesRaccourcis => Ouverte || imageDeLaDerniereTouche == UnityEngine.Time.frameCount;
+        /// Le planificateur d'UI Toolkit la relâche après les Update de l'image, sans lire `Time`.
+        public bool RetientLesRaccourcis => Ouverte || toucheRetenue;
         public Func<string, UnityEngine.Sprite> SpriteDeLEspece { get => coupe.SpriteDeLEspece; set => coupe.SpriteDeLEspece = value; }
 
         /// `surBonus` : ouvre les bonus du lieu de la rangée (ticket #32 ; revue Exploration :
@@ -61,8 +62,11 @@ namespace IdlePond.Jeu.UI
             this.racine = racine;
             this.scene = scene;
             racine.AddToClassList("carte-des-profondeurs");
-            racine.RegisterCallback<KeyDownEvent>(_ => imageDeLaDerniereTouche = UnityEngine.Time.frameCount,
-                TrickleDown.TrickleDown);
+            racine.RegisterCallback<KeyDownEvent>(_ =>
+            {
+                toucheRetenue = true;
+                racine.schedule.Execute(() => toucheRetenue = false);
+            }, TrickleDown.TrickleDown);
             var tete = Elements.Conteneur("carte-des-profondeurs-tete");
             tete.Add(Elements.Texte("titre base carte-titre", E.CARTE_DES_PROFONDEURS));
             var fermer = Elements.Conteneur("carte-des-profondeurs-fermer", "carte-fermer");
