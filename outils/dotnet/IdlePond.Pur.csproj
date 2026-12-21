@@ -110,6 +110,7 @@
     <Compile Remove="$(IdlePond)/Tests/LotsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/MagasinDeReglagesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/QuantitesDAchatTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/IconesDesLieuxTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/MareVivanteTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/MarquesDuHerosTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/MenuDuJeuTests.cs" />
