@@ -33,8 +33,12 @@ améliorations du Souffle en lignes d'achat, bouton compact à droite (`phase4-o
 d'abysse plus dense, titre pixel ombré, un seul menu dans le cadre de terre — la partie sur
 l'abysse (point, lieu, « ta partie · il y a … », mana en police pixel), « Continuer », Réglages et
 Sauvegarde côte à côte ; la pause reprend ce menu, gestes secondaires par paires, réglages rapides
-à côté en paysage au doigt (`phase5-*.webp` ; avant : `pc-accueil.webp`, `pc-pause.webp`). Reste
-(phase 5) : retour d'absence, ressenti (chiffres qui s'envolent à l'achat, transitions courtes). Explorer, la coupe et la
+à côté en paysage au doigt (`phase5-*.webp` ; avant : `pc-accueil.webp`, `pc-pause.webp`). Retour
+d'absence (21 déc.) : sans maquette, il reprend le menu de l'accueil — durée et gain sur l'abysse,
+le gain en police pixel, « Reprendre » en bouton principal ; centré, 900 px au plus, il ne s'étire
+plus sur 1 600 px au PC ni ne passe sous le lieu ; en paysage au doigt, « Creuser plus bas » ne
+passe plus par-dessus « Reprendre » (`phase5-*-retour*.webp` ; avant : `phase5-retour-avant-*`).
+Reste (phase 5) : ressenti (chiffres qui s'envolent à l'achat, transitions courtes). Explorer, la coupe et la
 PR #221 sont confiés à Codex : `ROADMAP-CODEX.md` §2.1 bis.
 
 

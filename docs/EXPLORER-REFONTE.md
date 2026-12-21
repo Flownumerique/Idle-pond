@@ -1,6 +1,7 @@
 # Explorer — composition validée et intégrée
 
 21 décembre 2026 · #41, #55, #190 · prolongement de la PR #221.
+Base actualisée : main `00a5d19`, incluant la refonte du retour d’absence (#238).
 La [maquette](da/travail/2026-12-21-explorer/LISEZMOI.md) a reçu la réponse de l'auteur :
 **« Oui, intégrer cette composition »**. La validation porte sur les sections de lieux à plat,
 les cavités en tuiles sombres, l'action compacte et la miniature repliée sur téléphone.
@@ -65,3 +66,7 @@ focus, absence de toucher traversant et absence de révélation future.
 
 Les coûts, les acquis, la sauvegarde et les parties de référence ne sont pas modifiés.
 Les autres arbitrages de la Noue et les conditions de J3/J4 restent ceux de la roadmap.
+
+La mise à jour de main arrivée pendant ce lot est intégrée : styles du retour d'absence et
+captures de contrôle correspondantes conservés, sans toucher à son crédit ni à ses commandes.
+La recette doit couvrir leur coexistence avec les informations et les commandes de scène.

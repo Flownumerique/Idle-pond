@@ -55,11 +55,14 @@ namespace IdlePond.Jeu.UI
             // opaque, la caméra ne dessinant que dans son rectangle.
             racine.AddToClassList("retour");
             var carte = Elements.Conteneur("retour-ligne");
-            ligne = Elements.Texte("base");
-            carte.Add(ligne);
-            // Le gain effectivement crédité, juste sous la durée.
-            mana = Elements.Texte("chiffre mana lg retour-gain", "", "retour-mana");
-            carte.Add(mana);
+            // Refonte, phase 5 : la durée et le gain sur l'abysse, comme la partie à l'accueil.
+            var resume = Elements.Conteneur("retour-resume", "retour-resume");
+            ligne = Elements.Texte("base retour-duree");
+            resume.Add(ligne);
+            // Le gain effectivement crédité, juste sous la durée, en police pixel.
+            mana = Elements.Texte("chiffre mana pixel retour-gain", "", "retour-mana");
+            resume.Add(mana);
+            carte.Add(resume);
 
             // Ce qui a eu lieu : une ligne par chose, montrée seulement si elle a eu lieu.
             plein = Elements.Texte("souffle-doux sm retour-ligne-detail", "", "retour-plein");
@@ -126,7 +129,7 @@ namespace IdlePond.Jeu.UI
             carte.Add(detail);
 
             var reprendre = Elements.Conteneur("bouton retour-reprendre", "retour-reprendre");
-            reprendre.Add(Elements.Texte("base titre texte", E.RETOUR_REPRENDRE));
+            reprendre.Add(Elements.Texte("base titre texte retour-reprendre-texte", E.RETOUR_REPRENDRE));
             reprendre.AddManipulator(new Clic(Fermer));
             carte.Add(reprendre);
 

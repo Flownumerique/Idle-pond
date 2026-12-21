@@ -160,6 +160,20 @@ namespace IdlePond.TestsDeJeu
                     Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-pause.png"));
                     yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("pause-reprendre"));
                     yield return new WaitForSeconds(0.4f);
+                    // Refonte, phase 5 : le retour d'absence, replié puis déplié, dans chaque format.
+                    horloge.AvancerMs(3 * 3_600_000L);
+                    partie.Reprendre();
+                    yield return new WaitForSeconds(0.6f);
+                    Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-retour.png"));
+                    var voirLeDetail = document.rootVisualElement.Q<VisualElement>("retour-voir-detail");
+                    if (voirLeDetail.resolvedStyle.display == DisplayStyle.Flex)
+                    {
+                        yield return Doigt.Toucher(voirLeDetail);
+                        yield return new WaitForSeconds(0.4f);
+                        Ecrire(rt, Path.Combine(dossier, $"ui-{cadre.Nom}-retour-detail.png"));
+                    }
+                    yield return Doigt.Toucher(document.rootVisualElement.Q<VisualElement>("retour-reprendre"));
+                    yield return new WaitForSeconds(0.4f);
                     // Navigation du 2026-12-08 (#46) : le cadrage de près, tiroir fermé.
                     interfaceDeLaMare.Ouvrir(Tiroir.Aucun);
                     var scene = Object.FindAnyObjectByType<IdlePond.Jeu.Scene.SceneDeLaMare>();

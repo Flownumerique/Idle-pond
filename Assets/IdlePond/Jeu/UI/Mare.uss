@@ -4746,3 +4746,82 @@
 .carte-des-profondeurs-tete { margin-bottom: var(--e-2); }
 .carte-retours { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
 .carte-retours > .lien { margin: var(--e-2); }
+
+/* — Le retour d'absence (refonte, phase 5) : sans maquette, il reprend le menu de l'accueil.
+   Le cadre de terre, la durée et le gain sur l'abysse (le gain en police pixel), le détail
+   dessous, « Reprendre » en bouton principal. Il ne s'étire plus : centré, 900 px au plus,
+   il laisse le lieu en vue au PC et en paysage. — */
+.retour {
+    align-items: center;
+}
+
+.retour-ligne {
+    width: 100%;
+    max-width: 900px;
+    padding: 24px;
+}
+
+.retour-resume {
+    padding: 20px 24px;
+    background-color: var(--couleur-abysse);
+}
+
+.retour-duree {
+    white-space: normal;
+}
+
+.retour-resume > .retour-gain {
+    margin-top: var(--e-2);
+    font-size: var(--t-xxl);
+}
+
+.retour-ligne > .retour-ligne-detail {
+    margin: 12px 4px 0 4px;
+}
+
+.retour-ligne > .retour-voir-detail,
+.retour-ligne > .retour-replie {
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+.retour-ligne > .retour-reprendre {
+    height: 100px;
+    min-height: 0;
+    margin: 16px 0 0 0;
+    border-bottom-width: 8px;
+    border-color: rgb(47, 154, 128);
+}
+
+.retour-reprendre-texte {
+    font-size: var(--t-xl);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.portrait .retour-ligne > .retour-reprendre {
+    height: 144px;
+    margin-top: 28px;
+}
+
+.portrait .retour-resume {
+    padding: 32px 38px;
+}
+
+/* En paysage, la carte monte sous la barre. Au doigt, elle descend encore jusqu'au bas de la
+   mare : « Creuser plus bas » passerait par-dessus « Reprendre ». Il revient, mare dégagée. */
+.paysage .retour {
+    top: var(--e-4);
+}
+
+.paysage.telephone .retour-ouvert > .creuser,
+.paysage.telephone .retour-ouvert > .pierre,
+.paysage.tablette .retour-ouvert > .creuser,
+.paysage.tablette .retour-ouvert > .pierre {
+    visibility: hidden;
+}
+
+/* En portrait, la carte passe sous le lieu entier : elle cachait sa dernière ligne (le héros). */
+.portrait .retour {
+    top: 220px;
+}
