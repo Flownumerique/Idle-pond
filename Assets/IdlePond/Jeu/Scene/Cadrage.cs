@@ -71,6 +71,20 @@ namespace IdlePond.Jeu.Scene
             return new DimensionsDuRendu(k, Math.Max(1, largeurPx / k), Math.Max(1, hauteurPx / k));
         }
 
+        /// Le zoom libre garde le corps et sa bande dans le cadre disponible, y compris
+        /// lorsqu'un volet réduit sa hauteur. Facteur entier, sans agrandir les sprites.
+        public static DimensionsDuRendu DimensionsLibres(int largeurPx, int hauteurPx, double zoom, bool surLeHeros = false)
+        {
+            var lieu = Dimensions(largeurPx, hauteurPx);
+            if (lieu == null) return null;
+            if (double.IsNaN(zoom) || double.IsInfinity(zoom) || zoom <= 0) zoom = 1;
+            var k = Math.Max(1, (int)Math.Round(lieu.Facteur * Math.Min(4, zoom)));
+            var tient = Math.Max(1, Math.Min(largeurPx / LARGEUR_DU_HEROS_DE_PRES,
+                hauteurPx / HAUTEUR_DU_HEROS_DE_PRES));
+            k = Math.Min(k, tient);
+            return new DimensionsDuRendu(k, Math.Max(1, largeurPx / k), Math.Max(1, hauteurPx / k), lieu.Rapproche, surLeHeros);
+        }
+
         /// En portrait (ticket #34) : la largeur vue ne descend pas sous ceci…
         public const int LARGEUR_RAPPROCHEE = 144;
         /// … et la hauteur vue vise ceci : deux bandes, l'eau et le bord à creuser.

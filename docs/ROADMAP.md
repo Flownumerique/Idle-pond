@@ -44,6 +44,13 @@ Ce travail ne clôt aucun ticket de recette et n'ajoute aucun système économiq
 de passage J1 à J5 restent à vérifier, notamment compilation Unity et appareils réels.
 
 
+**18 décembre — suivi Codex.** Correctifs réversibles de cadrage #29/#34 en attente de Unity et
+recette ; [dossier 4d prêt pour arbitrage](etudes/2026-12-18-monde-continu-4d-arbitrages.md),
+avec mesure N-4 réexécutée et limites, [séance groupée](etudes/2026-12-18-seance-arbitrage-codex.md)
+qui distingue décisions déjà rendues et choix restants, propositions documentaires #100/#114.
+Les conditions de J1 à J5 et le gel économique restent ceux ci-dessous.
+
+
 | | État |
 |---|---|
 | Tickets ouverts | **79** : 31 à concevoir · 1 prêt à développer · 11 en développement · 1 en attente d'art · **35 en attente de recette** (étiquettes réalignées le 16 décembre). |

@@ -227,6 +227,17 @@ Provisoire : le stade suit le niveau de la tribu (II au niveau 10, III au 25, IV
 Une grille interactive de ces lignes (OK / KO / non testé, notes, codes à copier, rapport au
 format §5) est générée depuis `outils/recette/grille.html`.
 
+### 3.13 Cadrages et retour de la vue d'ensemble (18 décembre)
+
+Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
+**Résultats de ces lignes : non testé.** Tester le commit de la PR, pas l'ancien build publié.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 93 | #34 | au fond de la Noue, portrait puis paysage, vue Lieu, pan vers le bas | dernière bande d'eau et rive à creuser visibles ; surface sans ciel vide si toute la coupe tient ; tout creusé : pas de marge de roche ajoutée | vie1-gour | R |
+| 94 | #29 | pan et zoom manuel ; Ensemble puis Retour, immédiatement et après plusieurs images ; répéter depuis Héros détaché | mode, zoom et centre voulu restitués, suivi détaché préservé ; un menu et une rotation ne changent pas le souhait | vie1-gour | R |
+| 95 | #34 | zoom maximal puis volet haut / taille UI maximale / paysage court | zoom entier limité par largeur et hauteur disponibles ; corps et bande lisibles si le cadre le permet ; pas de récolte traversante ; contrôler séparément tous les calques d'éveil | fond | R |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

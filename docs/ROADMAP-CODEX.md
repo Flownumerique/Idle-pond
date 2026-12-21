@@ -9,6 +9,16 @@ artistique, et la ligne **monde continu / Explorer** déjà engagée (PR #218, #
 pas aux sprites du jeu ni au pipeline `outils/da/` : il livre des planches retenues, Claude les
 intègre.
 
+**Lot du 18 décembre — à relire / à recetter.** Correctifs de cadrage #29/#34 : rive au fond,
+zoom borné par la hauteur disponible et restitution du regard avant la vue d'ensemble
+([détail](CADRAGES-RETOUR-ENSEMBLE.md)). Le [dossier 4d](etudes/2026-12-18-monde-continu-4d-arbitrages.md)
+est prêt avec la mesure N-4 réexécutée ; [séance groupée](etudes/2026-12-18-seance-arbitrage-codex.md),
+[contrat #100](etudes/2026-12-18-stades-amenagements.md) et
+[catalogue commun Noue #114](etudes/2026-12-18-catalogue-commun-noue.md) proposés.
+Les trois planches de stades manquantes ont des propositions hors Git à examiner ; aucune
+n'est encore retenue. Q1/Q2 et le principe des gestes sont déjà décidés ; Q3 à Q6 restent à rendre.
+Aucun jalon, ticket ou résultat de recette Unity n'est déclaré acquis par ce lot.
+
 ---
 
 ## 1. Les règles du partage
@@ -38,8 +48,7 @@ intègre.
 | 1 | #41, #55 | Finir le lot Explorer de la PR #220 d'après la compilation Unity et la recette de l'auteur ; corriger ce qu'elle remonte. | lignes de recette Explorer à PASS |
 | 2 | #29, #34 | Cadrages et dézoom de la mare, cohérents avec les repères caméra / héros / fond de #220. | en attente de recette |
 | 3 | #190 (4c) | Faire valider les fiches de la Noue (Q1 à Q6) ; reporter les réponses. | fiches 4c validées |
-| 4 | #190 (4d) | Préparer les arbitrages chiffrés : prix des cavités, reliques, matrice de conservation, prédicat d'Explorer (arbitrages 4 à 6 de `ROADMAP.md` §5). Note chiffrée et simulation avant toute modification du noyau. | note 4d prête pour la séance d'arbitrage |
-| 5 | #190 (4e) | Faire valider la maquette d'Explorer à sa première apparition. | maquette validée |
+| 4 | #190 (4e) | Faire valider la maquette d'Explorer à sa première apparition. | maquette validée |
 
 **Après J3 seulement** : 4f, l'intégration de la tranche Noue en monde continu (`ROADMAP.md` J4),
 puis l'onglet Aménagements, les expéditions simultanées (#43, #84) et l'observatoire global
@@ -92,11 +101,10 @@ Contraintes de chaque planche : pixel art, cadres de jeu 39 × 27 (troupe) et 94
 
 | Ordre | Ticket | Document | Pour |
 |---|---|---|---|
-| 1 | — | **Séance d'arbitrage** : rassembler les questions ouvertes de `ROADMAP.md` §5 (1, 2, 4 à 8) en une seule fiche, avec option recommandée pour chacune. | l'auteur, en une séance |
-| 2 | #100 | Stades des aménagements : quel aménagement ouvre le stade III d'un peuple, quel développement ouvre le IV ; vérifier qu'aucun n'exige le stade qu'il ouvre (`LISEZMOI` du 16 décembre). | brancher les stades sur les aménagements (Claude) |
-| 3 | #114 | Catalogue commun des cavités et aménagements, servi par J4. | J4 |
-| 4 | #84, #98 | Découvertes des expéditions ; intentions de vie. | après J3 |
-| 5 | #131 | Textes longs des tribus, lots 2 à 4 (Fosse, Faille, Saumure). | en continu |
+| 1 | #100 | Stades des aménagements : quel aménagement ouvre le stade III d'un peuple, quel développement ouvre le IV ; vérifier qu'aucun n'exige le stade qu'il ouvre (`LISEZMOI` du 16 décembre). | brancher les stades sur les aménagements (Claude) |
+| 2 | #114 | Catalogue commun des cavités et aménagements, servi par J4. | J4 |
+| 3 | #84, #98 | Découvertes des expéditions ; intentions de vie. | après J3 |
+| 4 | #131 | Textes longs des tribus, lots 2 à 4 (Fosse, Faille, Saumure). | en continu |
 
 **Gelé pour Codex comme pour Claude** : nouvelles études hors monde continu, spécialisations
 chiffrées et C8 (attendent J2), royaume P2, monétisation (`ROADMAP.md` §7).
