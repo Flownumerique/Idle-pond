@@ -7,7 +7,7 @@
     "tempsJeuSecondes": "1620",
     "limiteDeContenu": 62,
     "cycle": {
-      "manaCourant": "3.3252945538846e1",
+      "manaCourant": "2.716835458846e0",
       "paliersOuverts": 4,
       "especes": {
         "vairon": {
@@ -32,7 +32,8 @@
       },
       "creuxDemandes": 0,
       "expedition": null,
-      "reliques": []
+      "reliques": [],
+      "dureeAuDernierCreux": "1560"
     },
     "permanent": {
       "densites": [
@@ -104,7 +105,7 @@
       "couches": [],
       "profondeurMaxAtteinte": 4,
       "compteursTechnique": {
-        "creusement": "475.94499071999996",
+        "creusement": "506.48110079999992",
         "amelioration": "855.37706572499974",
         "recrutement": "2",
         "entretien": "0",

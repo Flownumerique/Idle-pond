@@ -130,7 +130,7 @@ namespace IdlePond.Jeu
                 var ligne = Ligne("minute", etat);
                 ligne["manaParSeconde"] = Nombre(Economie.ProductionTotaleParSeconde(etat));
                 ligne["mana"] = Nombre(etat.Cycle.ManaCourant);
-                ligne["contenance"] = Nombre(Economie.Contenance(etat));
+                if (Constantes.CONTENANCE_ACTIVE) ligne["contenance"] = Nombre(Economie.Contenance(etat));
                 ligne["creux"] = etat.Cycle.PaliersOuverts;
                 ligne["touchers"] = touchersDeLaMinute;
                 ligne["achatsAuto"] = achatsAutoDeLaMinute;

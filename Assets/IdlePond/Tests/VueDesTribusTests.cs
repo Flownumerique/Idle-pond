@@ -67,8 +67,10 @@ namespace IdlePond.Tests
         [Test]
         public void Quatre_cartes_puis_les_tribus_par_lieu()
         {
-            Assert.That(Ecran.Principales().Select(a => a.Id), Is.EqualTo(new[]
-                { Registre.GLOBALE_ID, Registre.TOUCHER_ID, Registre.SEJOUR_ID, Registre.RELIQUES_ID }));
+            // Capacité éteinte (2026-12-21) : trois cartes, celle du séjour sort.
+            Assert.That(Ecran.Principales().Select(a => a.Id), Is.EqualTo(Constantes.CONTENANCE_ACTIVE
+                ? new[] { Registre.GLOBALE_ID, Registre.TOUCHER_ID, Registre.SEJOUR_ID, Registre.RELIQUES_ID }
+                : new[] { Registre.GLOBALE_ID, Registre.TOUCHER_ID, Registre.RELIQUES_ID }));
             var parLieu = Ecran.TribusParLieu();
             var ids = parLieu.SelectMany(g => g.Membres).Select(m => m.Amelioration.Id).ToList();
             Assert.That(ids, Is.Unique);

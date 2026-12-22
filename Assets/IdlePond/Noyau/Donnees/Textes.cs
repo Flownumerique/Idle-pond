@@ -470,7 +470,7 @@ namespace IdlePond.Noyau.Donnees
             ["renaissance-heure"] = new("Rentrer à l’heure", "l’eau garde davantage de ce que tu as porté"),
             ["renaissance-lire-l-eau"] = new("Lire l’eau", "tu vois toujours ce que rentrer te vaudrait"),
             ["renaissance-ce-qui-reste"] = new("Ce qui reste", "l’eau se souvient un peu mieux de toi"),
-            ["renaissance-coquille"] = new("Coquille épaisse", "capacité de mana ×2"),
+            ["renaissance-coquille"] = new("Coquille épaisse", Constantes.CONTENANCE_ACTIVE ? "capacité de mana ×2" : "l’œuf garde mieux le souvenir de la profondeur"),
             ["renaissance-chemin-connu"] = new("Le chemin connu", "tout ce que tu avais refait se refait seul"),
         };
 
@@ -1220,7 +1220,7 @@ namespace IdlePond.Noyau.Donnees
             public const string DOCK_OEUF = "L’œuf";
 
             /* — Ce qu'un tiroir dit sous son titre ————————————————————————————————— */
-            public const string SOUS_TITRE_TOI = "Ton mana par seconde, et ce que rester t’a déjà gagné";
+            public static readonly string SOUS_TITRE_TOI = Constantes.CONTENANCE_ACTIVE ? "Ton mana par seconde, et ce que rester t’a déjà gagné" : "Ton mana par seconde, ce que tu sais, d’où viennent tes chiffres";
             public const string SOUS_TITRE_ESPECES = "Ceux qui vivent ici, et ce qui améliore le lieu";
             public const string SOUS_TITRE_OEUF = "Ce que tu emportes, ce que tu laisses";
             public const string SOUS_TITRE_JOURNAL = "Ceux qu’il a rencontrés, ce qu’il sait";

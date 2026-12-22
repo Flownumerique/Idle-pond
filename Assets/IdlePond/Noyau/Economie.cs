@@ -607,7 +607,9 @@ namespace IdlePond.Noyau
             switch (amelioration.Portee)
             {
                 case PorteeDAmelioration.Sejour:
-                    return RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR;
+                    // Capacité éteinte (2026-12-21) : le séjour n'agrandit plus rien, rien à acheter.
+                    return !Constantes.CONTENANCE_ACTIVE
+                        || RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR;
                 case PorteeDAmelioration.Toucher:
                     return RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DU_TOUCHER;
                 case PorteeDAmelioration.Reliques:

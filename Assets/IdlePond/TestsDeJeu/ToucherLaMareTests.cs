@@ -99,6 +99,7 @@ namespace IdlePond.TestsDeJeu
             partie.Remplacer(etat with { Cycle = etat.Cycle with { ManaCourant = Economie.Contenance(etat) } });
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : ni séjour ni mare pleine")]
         [UnityTest]
         public IEnumerator Mare_pleine_le_toucher_dit_ce_qu_on_porte_de_plus()
         {

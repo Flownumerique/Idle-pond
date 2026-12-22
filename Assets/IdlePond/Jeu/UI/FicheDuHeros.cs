@@ -87,6 +87,8 @@ namespace IdlePond.Jeu.UI
             ligne.Add(sejour);
             carte.Add(ligne);
             racine.Add(carte);
+            // Capacité éteinte (2026-12-21) : ni gain du séjour, ni capacité, ni séjour par toucher.
+            Elements.Montrer(carte, Constantes.CONTENANCE_ACTIVE);
 
             var grille = Elements.Conteneur("grille");
             captation = Tuile(grille, E.FICHE_CAPTATION, "mana");
@@ -94,12 +96,16 @@ namespace IdlePond.Jeu.UI
             parToucher = Tuile(grille, E.FICHE_PAR_TOUCHER, "mana");
             sejourParToucher = Elements.Texte("doux xs");
             parToucher.parent.Add(sejourParToucher);
+            Elements.Montrer(contenance.parent, Constantes.CONTENANCE_ACTIVE);
+            Elements.Montrer(sejourParToucher, Constantes.CONTENANCE_ACTIVE);
             retours = Tuile(grille, E.FICHE_RETOURS, "souffle");
             racine.Add(grille);
 
             // Ce que la tuile « Ce que tu peux porter » veut dire (ticket #23) : sans cela, 8 k à
             // côté d'un solde de 35 se lisait comme un second compteur.
-            racine.Add(Elements.Texte("doux sm fiche-contenance-detail", E.FICHE_CONTENANCE_DETAIL, "fiche-contenance-detail"));
+            var detail = Elements.Texte("doux sm fiche-contenance-detail", E.FICHE_CONTENANCE_DETAIL, "fiche-contenance-detail");
+            Elements.Montrer(detail, Constantes.CONTENANCE_ACTIVE);
+            racine.Add(detail);
             bloque = Elements.Texte("doux base contenance-bloque", E.PLUS_DE_QUOI_PORTER);
             racine.Add(bloque);
             // Ticket #47 : le détail du toucher et de la capacité, replié, pour qui sait compter.
@@ -169,7 +175,7 @@ namespace IdlePond.Jeu.UI
             Elements.Poser(sejourParToucher, Format.Remplir(E.SEJOUR_PAR_TOUCHER, Format.Secondes(Economie.SejourDuToucher(etat))));
             Elements.Poser(retours, etat.Permanent.NombreDeRenaissances.ToString(CultureInfo.InvariantCulture));
             Elements.Marquer(racine, "eau-trouble", Economie.EauTroublee(etat));
-            Elements.Montrer(bloque, Economie.EstBloque(etat));
+            Elements.Montrer(bloque, Constantes.CONTENANCE_ACTIVE && Economie.EstBloque(etat));
             explications.Rafraichir(etat);
             historique.Rafraichir(etat);
 

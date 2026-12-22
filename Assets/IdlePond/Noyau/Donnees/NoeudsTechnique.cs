@@ -88,7 +88,10 @@ namespace IdlePond.Noyau.Donnees
                     : Constantes.HERITAGE_PAR_PALIER)),
             Noeud("renaissance-lire-l-eau", BrancheTechnique.Renaissance, 2, Verbe(CapaciteId.LectureEau)),
             Noeud("renaissance-ce-qui-reste", BrancheTechnique.Renaissance, 3, Chiffre(TermeDeFormule.DensiteConservee, Constantes.CONTENANCE_ACTIVE ? 1.10 : Constantes.HERITAGE_PAR_PALIER)),
-            Noeud("renaissance-coquille", BrancheTechnique.Renaissance, 4, Chiffre(TermeDeFormule.ContenanceDeDepart, 2)),
+            // Sans capacité (2026-12-22) : la coquille garde un palier de mémoire de plus.
+            Noeud("renaissance-coquille", BrancheTechnique.Renaissance, 4, Constantes.CONTENANCE_ACTIVE
+                ? Chiffre(TermeDeFormule.ContenanceDeDepart, 2)
+                : Chiffre(TermeDeFormule.DensiteConservee, Constantes.HERITAGE_PAR_PALIER)),
             Noeud("renaissance-chemin-connu", BrancheTechnique.Renaissance, 5, Verbe(CapaciteId.RetourRapide)),
         };
 

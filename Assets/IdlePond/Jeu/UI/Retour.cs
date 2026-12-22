@@ -173,7 +173,9 @@ namespace IdlePond.Jeu.UI
         {
             Ligne(mana, rapport != null && rapport.ManaGagne.Gt(0),
                 () => Format.Remplir(E.RETOUR_MANA, Format.Montant(rapport.ManaGagne)));
-            Ligne(plein, rapport != null && rapport.StockPlein, () => E.RETOUR_STOCK_PLEIN);
+            // Capacité éteinte (2026-12-21) : ni mare pleine, ni séjour, ni capacité gagnée.
+            var capacite = Constantes.CONTENANCE_ACTIVE;
+            Ligne(plein, capacite && rapport != null && rapport.StockPlein, () => E.RETOUR_STOCK_PLEIN);
             Ligne(succes, rapport != null && rapport.Succes.Count > 0,
                 () => rapport.Succes.Count == 1 ? E.RETOUR_UN_SUCCES : Format.Remplir(E.RETOUR_SUCCES, rapport.Succes.Count));
             Ligne(expeditions, rapport != null && rapport.Expeditions.Count > 0,
@@ -184,11 +186,11 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(titreDesMouvements, lignes.Count > 0);
             Ligne(mouvements, lignes.Count > 0, () => string.Join("\n", lignes));
 
-            var aDuSejour = rapport != null && rapport.SecondesDeSejour >= 1;
+            var aDuSejour = capacite && rapport != null && rapport.SecondesDeSejour >= 1;
             Ligne(sejour, aDuSejour, () => Format.Remplir(E.RETOUR_SEJOUR, Format.Duree(rapport.SecondesDeSejour)));
             Elements.Montrer(tranches, aDuSejour);
             if (aDuSejour) Trancher(rapport.Tranches);
-            var aDeLaContenance = rapport != null && rapport.ContenanceGagnee.Gt(0);
+            var aDeLaContenance = capacite && rapport != null && rapport.ContenanceGagnee.Gt(0);
             Ligne(contenance, aDeLaContenance,
                 () => Format.Remplir(E.RETOUR_CONTENANCE, Format.Montant(rapport.ContenanceGagnee)));
             var plafonnee = rapport != null && rapport.Plafonnee;
