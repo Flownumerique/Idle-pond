@@ -69,7 +69,8 @@ namespace IdlePond.Jeu.UI
                     Format.Remplir(E.OBJECTIF_COMPTE, ralliees, peuple), Tiroir.Especes);
             }
 
-            if (Economie.EstBloque(etat))
+            // Sans capacité (2026-12-22) : on piétine au mur (`PreteARenaitre`), ou tout est creusé.
+            if (Economie.EstBloque(etat) || IdlePond.Noyau.Renaissance.PreteARenaitre(etat))
                 return new Objectif(GenreDObjectif.Renaissance, E.OBJECTIF_RENAISSANCE, null, null, Tiroir.Oeuf);
 
             if (Economie.EstUnePercee(cible))

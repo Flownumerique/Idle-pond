@@ -66,6 +66,50 @@ namespace IdlePond.Tests
             Assert.That(relu.Cycle.DureeAuDernierCreux, Is.EqualTo(1234), "la sauvegarde le garde");
         }
 
+        static EtatJeu Pietinant(double vie, double auDernierCreux)
+        {
+            var etat = Partie("vie1-prete-a-renaitre");
+            return etat with { Cycle = etat.Cycle with { DureeSecondes = vie, DureeAuDernierCreux = auDernierCreux } };
+        }
+
+        [Test]
+        public void Prete_a_renaitre_quand_on_pietine_au_mur()
+        {
+            Assume.That(Renaissance.GainDeSoufflePrevu(Pietinant(4000, 1000)).Gt(0), Is.True);
+            Assert.That(Renaissance.PreteARenaitre(Pietinant(4000, 1000)), Is.True, "50 min sur le palier, après 17 min pour l'atteindre");
+            Assert.That(Renaissance.PreteARenaitre(Pietinant(4000, 3500)), Is.False, "le dernier creux date de 8 min");
+            Assert.That(Renaissance.PreteARenaitre(Pietinant(9000, 5000)), Is.True, "67 min sur le palier, plus de 30 % des 83 min mises");
+            Assert.That(Renaissance.PreteARenaitre(Pietinant(9000, 7500)), Is.False, "25 min : moins de 30 % des 125 min mises");
+            Assert.That(Renaissance.PreteARenaitre(Pietinant(2000, 0)), Is.False, "moins de 45 min de vie");
+        }
+
+        [Test]
+        public void Le_jeu_le_signale_par_l_objectif_et_la_troupe()
+        {
+            var pret = Pietinant(4000, 1000);
+            var pas = Pietinant(4000, 3500);
+            Assert.That(IdlePond.Jeu.UI.Objectifs.Choisir(pret, false).Genre, Is.EqualTo(IdlePond.Jeu.UI.GenreDObjectif.Renaissance));
+            Assert.That(IdlePond.Jeu.UI.Objectifs.Choisir(pas, false).Genre, Is.Not.EqualTo(IdlePond.Jeu.UI.GenreDObjectif.Renaissance));
+            Assert.That(IdlePond.Jeu.Scene.Tribus.Lire(pret).LochesAgitees, Is.True);
+            Assert.That(IdlePond.Jeu.Scene.Tribus.Lire(pas).LochesAgitees, Is.False);
+        }
+
+        [Test]
+        public void Sans_Souffle_a_gagner_on_n_est_pas_pret()
+        {
+            var vide = Renaissance.Renaitre(Partie("vie1-prete-a-renaitre"));
+            vide = vide with { Cycle = vide.Cycle with { DureeSecondes = 9000, DureeAuDernierCreux = 0 } };
+            Assert.That(Renaissance.PreteARenaitre(vide), Is.False);
+        }
+
+        [Test]
+        public void Le_joueur_simule_suit_la_meme_regle()
+        {
+            foreach (var (vie, creux) in new[] { (4000.0, 1000.0), (4000.0, 3500.0), (9000.0, 5000.0), (2000.0, 0.0) })
+                Assert.That(IdlePond.Simulateur.Simulateur.DoitRenaitre(Pietinant(vie, creux), IdlePond.Simulateur.Simulateur.POLITIQUE_PAR_DEFAUT),
+                    Is.EqualTo(Renaissance.PreteARenaitre(Pietinant(vie, creux))), $"{vie} / {creux}");
+        }
+
         [Test]
         public void Le_creux_monte_de_4_5_par_palier()
         {

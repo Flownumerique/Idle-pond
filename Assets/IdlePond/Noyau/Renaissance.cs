@@ -42,6 +42,28 @@ namespace IdlePond.Noyau
             return gain.Gt(0) ? gain : new Decimal(0);
         }
 
+        /// <summary>
+        /// Prêt à renaître, sans capacité (spec §3.2, §3.5) : du Souffle à gagner, et l'on piétine
+        /// au mur (`Constantes.PIETINEMENT_AVANT_DE_RENAITRE_SECONDES` et suivantes). Pas au fond :
+        /// tout creusé, c'est la pierre. Capacité active : bloqué, comme avant.
+        /// </summary>
+        public static bool PreteARenaitre(EtatJeu etat) =>
+            Constantes.CONTENANCE_ACTIVE
+                ? Economie.EstBloque(etat) && !Economie.ToutEstCreuse(etat)
+                : Pietine(etat, Constantes.VIE_MINIMALE_AVANT_DE_RENAITRE_SECONDES,
+                    Constantes.PIETINEMENT_AVANT_DE_RENAITRE_SECONDES, Constantes.PART_DE_LA_VIE_AVANT_DE_RENAITRE);
+
+        /// La règle, ses seuils en paramètres : le simulateur les balaie (`Politique`).
+        public static bool Pietine(EtatJeu etat, double vieMinimale, double pietinement, double partDeLaVie)
+        {
+            if (Economie.ToutEstCreuse(etat)) return false;
+            if (etat.Cycle.DureeSecondes < vieMinimale) return false;
+            var auDernierCreux = etat.Cycle.DureeAuDernierCreux;
+            var depuis = etat.Cycle.DureeSecondes - auDernierCreux;
+            if (!(depuis > pietinement && depuis > partDeLaVie * auDernierCreux)) return false;
+            return GainDeSoufflePrevu(etat).Gt(0);
+        }
+
         /// Le barème d'un débit : rien sous la référence, puis `SOUFFLE_BASE · rapport^exposant`.
         static Decimal SouffleDuDebit(Decimal debit)
         {

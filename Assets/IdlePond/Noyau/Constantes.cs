@@ -638,6 +638,16 @@ namespace IdlePond.Noyau
         /// jouer ; indexé sur le pic, il s'emballait ou s'éteignait (mesure du 2026-12-22).
         /// </summary>
         public const double HERITAGE_PAR_PALIER = 1.4;
+
+        /// <summary>
+        /// Prêt à renaître, sans capacité (spec §3.2 et §3.5) : la règle d'un joueur attentif.
+        /// Avec du Souffle à gagner, après `VIE_MINIMALE…` de vie, on piétine sur le palier courant
+        /// depuis plus de `PIETINEMENT…` ET plus de `PART_DE_LA_VIE…` du temps mis à l'atteindre.
+        /// Le jeu le signale (objectif, scène) ; le joueur simulé renaît là.
+        /// </summary>
+        public const double VIE_MINIMALE_AVANT_DE_RENAITRE_SECONDES = 2700;
+        public const double PIETINEMENT_AVANT_DE_RENAITRE_SECONDES = 1200;
+        public const double PART_DE_LA_VIE_AVANT_DE_RENAITRE = 0.3;
         public const int MARGE_D_HERITAGE = 11;
 
         /// <summary>
