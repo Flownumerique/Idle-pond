@@ -95,7 +95,13 @@ namespace IdlePond.Simulateur
         // l'état reçu tel quel (même référence) s'il n'achète rien. Il peut payer un autre prix que
         // le registre, pour balayer le ratio SANS toucher aux constantes. Null, c'est la politique
         // historique, et c'est ce que la parité fige. Pour la MESURE, pas pour le jeu.
-        Func<EtatJeu, EtatJeu> AcheterUnBonusSelon = null);
+        Func<EtatJeu, EtatJeu> AcheterUnBonusSelon = null,
+        // Sans capacité (2026-12-22, spec §3.5) : le joueur attentif renaît, avec du Souffle à
+        // gagner et au moins `VieMinimale…` de vie, quand il piétine sur le palier courant depuis
+        // plus d'`AttenteMax…` ET plus de `PartDeLaVie…` du temps mis à l'atteindre.
+        double VieMinimaleAvantDeRenaitreSecondes = 2700,
+        double AttenteMaxAvantDeRenaitreSecondes = 1200,
+        double PartDeLaVieAvantDeRenaitre = 0.3);
 
     /// Les quatre achats du noyau v1.0, chacun avec son coût et la production qu'il ajoute.
     public enum TypeDAchat { Creuser, Grandir, Debloquer, Niveau }
@@ -472,8 +478,28 @@ namespace IdlePond.Simulateur
         /// </summary>
         public static bool DoitRenaitre(EtatJeu etat, Politique politique)
         {
-            if (!Economie.EstBloque(etat)) return false;
-            return etat.Cycle.AcquisDeSejour >= politique.FractionDeSaturationPourRenaitre * Constantes.ACQUIS_MAX;
+            if (Constantes.CONTENANCE_ACTIVE)
+            {
+                if (!Economie.EstBloque(etat)) return false;
+                return etat.Cycle.AcquisDeSejour >= politique.FractionDeSaturationPourRenaitre * Constantes.ACQUIS_MAX;
+            }
+            // Sans capacité (spec §3.5) : le joueur attentif renaît quand il piétine sur le palier
+            // courant depuis plus d'`AttenteMax…` et plus de `PartDeLaVie…` du temps mis à l'atteindre.
+            if (!PeutRenaitreSansCapacite(etat, politique, out var fini)) return fini;
+            var auDernierCreux = etat.Cycle.DureeAuDernierCreux;
+            var pietine = etat.Cycle.DureeSecondes - auDernierCreux;
+            return pietine > politique.AttenteMaxAvantDeRenaitreSecondes
+                && pietine > politique.PartDeLaVieAvantDeRenaitre * auDernierCreux;
+        }
+
+        /// Sans capacité : tout creusé, on renaît (`fini`) ; sans
+        /// Souffle à gagner ou trop tôt dans la vie, on reste.
+        static bool PeutRenaitreSansCapacite(EtatJeu etat, Politique politique, out bool fini)
+        {
+            fini = Economie.ToutEstCreuse(etat);
+            if (fini) return false;
+            return Renaissance.GainDeSoufflePrevu(etat).Gt(0)
+                && etat.Cycle.DureeSecondes >= politique.VieMinimaleAvantDeRenaitreSecondes;
         }
 
         /// <summary>

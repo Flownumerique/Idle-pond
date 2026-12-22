@@ -156,6 +156,7 @@ namespace IdlePond.Tests
             Assert.That(longue.SecondesActives, Is.LessThanOrEqualTo(court.SecondesActives));
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de saturation")]
         [Test, Description("le joueur rentre dans l’œuf sur la saturation, pas sur un minuteur")]
         public void Le_joueur_rentre_dans_l_oeuf_sur_la_saturation_pas_sur_un_minuteur()
         {
@@ -212,19 +213,24 @@ namespace IdlePond.Tests
         {
             var renaissances = 0;
             double contenance = 0;
-            double souffle = 0;
+            var rangs = 0;
             double compteurs = 0;
             Simuler(Constantes.NOMBRE_DE_RENAISSANCES_VISE, null, 1, etat =>
             {
                 // Un être surévolué conserve ses acquis à vie.
                 Assert.That(etat.Permanent.NombreDeRenaissances, Is.GreaterThanOrEqualTo(renaissances));
                 Assert.That(etat.Permanent.ContenanceMana.ToNumber(), Is.GreaterThanOrEqualTo(contenance));
-                Assert.That(etat.Permanent.Souffle.ToNumber(), Is.GreaterThanOrEqualTo(souffle));
+                // Le Souffle est une monnaie : il se dépense (2026-12-22, sans capacité, l'épargne d'une
+                // vie paie parfois plus que le gain de la suivante). Ce qu'il achète, lui, reste.
+                Assert.That(etat.Permanent.Souffle.ToNumber(), Is.GreaterThanOrEqualTo(0));
+                var rangsActuels = 0;
+                foreach (var rang in etat.Permanent.AmeliorationsDeRenaissance.Values) rangsActuels += rang;
+                Assert.That(rangsActuels, Is.GreaterThanOrEqualTo(rangs), "une amélioration de Souffle a reculé");
+                rangs = rangsActuels;
                 var somme = etat.Permanent.CompteursTechnique.Values.Sum();
                 Assert.That(somme, Is.GreaterThanOrEqualTo(compteurs), "un compteur de technique a reculé : on ne désapprend pas");
                 renaissances = etat.Permanent.NombreDeRenaissances;
                 contenance = etat.Permanent.ContenanceMana.ToNumber();
-                souffle = etat.Permanent.Souffle.ToNumber();
                 compteurs = somme;
             });
             Assert.That(renaissances, Is.EqualTo(Constantes.NOMBRE_DE_RENAISSANCES_VISE));
@@ -443,6 +449,7 @@ namespace IdlePond.Tests
             }
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : le séjour ne fait plus la forme")]
         [Test, Description("la croissance du séjour est le bouton de la FORME de la courbe")]
         public void La_croissance_du_sejour_est_le_bouton_de_la_FORME_de_la_courbe()
         {
@@ -589,6 +596,7 @@ namespace IdlePond.Tests
             Assert.That(sans.ManaTouche.Eq(0), Is.True);
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de blocage avant le fond")]
         [Test, Description("toucher avance le premier blocage de la première vie")]
         public void Toucher_avance_le_premier_blocage()
         {
@@ -623,10 +631,11 @@ namespace IdlePond.Tests
         public void Toucher_raccourcit_la_premiere_vie()
         {
             // Spec du 2026-11-14 : 0,25 s de séjour par toucher, donc ×1,5 à deux par seconde —
-            // une vie d'environ deux tiers. La garde laisse de la marge : moins de 80 %.
+            // une vie d'environ deux tiers (moins de 80 %). Capacité éteinte (2026-12-22) : le
+            // séjour ne fait plus la vie ; le mana du toucher la raccourcit encore.
             var sans = Simuler(1, POLITIQUE_PAR_DEFAUT, 1).Cycles[0].DureeEcouleeSecondes;
             var avec = Simuler(1, POLITIQUE_PAR_DEFAUT with { ToucherParSeconde = 2 }, 1).Cycles[0].DureeEcouleeSecondes;
-            Assert.That(avec, Is.LessThan(sans * 0.8));
+            Assert.That(avec, Is.LessThan(sans * (Constantes.CONTENANCE_ACTIVE ? 0.8 : 1)));
         }
 
         [Test, Description("la cadence de toucher est bornée : ni négative, ni au-delà de ce que le jeu accepte")]

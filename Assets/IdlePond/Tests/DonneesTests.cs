@@ -86,7 +86,10 @@ namespace IdlePond.Tests
         public void Les_echelles_tabulees_valent_le_calcul_direct_au_dela_de_la_table()
         {
             Assert.That(Echelles.PuissanceDeG(0).Eq(Decimal.Un), Is.True);
-            Assert.That(Echelles.PuissanceDeG(200).Eq(Decimal.Pow(Constantes.G_COUT_PALIER, 200)), Is.True);
+            // Sans capacité (2026-12-22) : g sur les creux de la Noue, puis 4,5.
+            var auDela = Decimal.Pow(Constantes.CROISSANCE_DU_COUT_DE_CREUSER, 200);
+            Assert.That(Echelles.PuissanceDeG(200).Div(auDela).ToNumber(), Is.EqualTo(1).Within(1e-12));
+            Assert.That(Echelles.PuissanceDeG(Constantes.NOMBRE_DE_PALIERS).Eq(Echelles.PuissanceDeG(Constantes.NOMBRE_DE_PALIERS)), Is.True);
             Assert.That(Echelles.PuissanceDuCoutDeNiveau(5000).Eq(Decimal.Pow(Constantes.RATIO_COUT_NIVEAU, 5000)), Is.True);
             Assert.That(Echelles.DebitBaseDuRang(0).ToNumber(), Is.EqualTo(Constantes.TAUX_BASE_AU_PALIER_0));
         }

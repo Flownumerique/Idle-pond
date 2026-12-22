@@ -144,6 +144,7 @@ namespace IdlePond.Tests
 
         /* ─── Renaissance ─────────────────────────────────────────────────────── */
 
+        [Ignore("capacité éteinte (2026-12-21) : la coquille double une capacité qui n’existe plus")]
         [Test, Description("la coquille épaisse double ce qu'on peut porter, sans se composer d'une renaissance à l'autre")]
         public void La_coquille_double_la_contenance_sans_se_composer()
         {
@@ -159,6 +160,7 @@ namespace IdlePond.Tests
             Assert.That(deuxFois.Permanent.ContenanceMana.ToString(), Is.EqualTo(temoin.Permanent.ContenanceMana.ToString()));
         }
 
+        [Ignore("capacité éteinte (2026-12-22) : loi de densité sur le pic ; l’héritage de profondeur est gardé par SansContenanceTests")]
         [Test, Description("rentrer à l'heure relève l'exposant du gain de densité, et ce qui reste en garde 10 % de plus")]
         public void Rentrer_a_l_heure_et_ce_qui_reste()
         {
@@ -264,9 +266,11 @@ namespace IdlePond.Tests
             // La main sûre, rang 2 : 5 + 12 = 17 points. Milieu de la première vie.
             Assert.That(Points(5e5), Is.LessThan(17));
             Assert.That(Points(2e6), Is.GreaterThanOrEqualTo(17));
-            // Tout le monde suit, rang 5 : 167 points. L'assise V se joue entre 1e19 et 3e22.
-            Assert.That(Points(3e20), Is.LessThan(167));
-            Assert.That(Points(3e21), Is.GreaterThanOrEqualTo(167));
+            // Tout le monde suit, rang 5 : 167 points, en assise V. Avec la capacité, elle se jouait
+            // entre 1e19 et 3e22 de mana dépensé ; sans (2026-12-22), vers 1e30.
+            var (avant, apres) = Constantes.CONTENANCE_ACTIVE ? (3e20, 3e21) : (3e29, 3e30);
+            Assert.That(Points(avant), Is.LessThan(167));
+            Assert.That(Points(apres), Is.GreaterThanOrEqualTo(167));
         }
 
         [Test, Description("noyau §6.1 : le joueur finit par tout avoir, mais pas avant l'assise V")]

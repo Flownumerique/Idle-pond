@@ -162,6 +162,7 @@ namespace IdlePond.Tests
 
         /* ─── §6.5 — la densité se pose par max, et son gain vaut pointe^α ────── */
 
+        [Ignore("capacité éteinte (2026-12-22) : loi de densité sur le pic ; l’héritage de profondeur est gardé par SansContenanceTests")]
         [Test, Description("chaque palier ouvert porte max(ancienne, pointe^α) ; les paliers fermés ne bougent pas")]
         public void Chaque_palier_ouvert_porte_max_ancienne_pointe_alpha_les_paliers_fermes_ne_bougent_pas()
         {

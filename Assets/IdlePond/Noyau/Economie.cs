@@ -133,7 +133,7 @@ namespace IdlePond.Noyau
         /// </summary>
         public static Decimal MultiplicateursGlobaux(EtatJeu etat) =>
             MultiplicateurDeProfondeur(etat)
-                .Mul(Densite.Multiplicateur(Densite.DuSejour(etat)))
+                .Mul(Densite.Multiplicateur(etat))
                 .Mul(MultiplicateurDuHeros(etat))
                 .Mul(MultiplicateurDesDrapeaux(etat))
                 .Mul(Constantes.ECHELLE_DE_PRODUCTION);
@@ -320,7 +320,7 @@ namespace IdlePond.Noyau
                 new LigneDeCaptation(TermeDeFormule.Niveau, niveau, heros),
                 new LigneDeCaptation(
                     TermeDeFormule.MultiplicateurProfondeur, MultiplicateurDeProfondeur(etat).ToNumber(), new SourceDeTerme(QuoiSource.Profondeur, etat.Cycle.PaliersOuverts)),
-                new LigneDeCaptation(TermeDeFormule.MultiplicateurDensite, Densite.Multiplicateur(densite), new SourceDeTerme(QuoiSource.Densite, densite)),
+                new LigneDeCaptation(TermeDeFormule.MultiplicateurDensite, Densite.Multiplicateur(etat), new SourceDeTerme(QuoiSource.Densite, densite)),
                 new LigneDeCaptation(TermeDeFormule.MultiplicateurHeros, MultiplicateurDuHeros(etat), heros),
                 new LigneDeCaptation(
                     TermeDeFormule.MultiplicateurDrapeau, MultiplicateurDesDrapeaux(etat),
@@ -369,7 +369,7 @@ namespace IdlePond.Noyau
                     new SourceDeTerme(QuoiSource.DrapeauxPermanents, etat.Permanent.EspecesAyantAtteintCent.Count)),
                 new LigneDeCaptation(
                     TermeDeFormule.MultiplicateurProfondeur, MultiplicateurDeProfondeur(etat).ToNumber(), new SourceDeTerme(QuoiSource.Profondeur, etat.Cycle.PaliersOuverts)),
-                new LigneDeCaptation(TermeDeFormule.MultiplicateurDensite, Densite.Multiplicateur(densite), new SourceDeTerme(QuoiSource.Densite, densite)),
+                new LigneDeCaptation(TermeDeFormule.MultiplicateurDensite, Densite.Multiplicateur(etat), new SourceDeTerme(QuoiSource.Densite, densite)),
                 new LigneDeCaptation(TermeDeFormule.MultiplicateurHeros, MultiplicateurDuHeros(etat), new SourceDeTerme(QuoiSource.Heros, etat.Cycle.NiveauDuHeros)),
                 new LigneDeCaptation(
                     TermeDeFormule.MultiplicateurDeLieu, MultiplicateurDeLieu(etat, espece),
@@ -734,7 +734,12 @@ namespace IdlePond.Noyau
 
         /// La contenance limite le stock, pas la production.
         public static Decimal Contenance(EtatJeu etat) =>
-            ContenanceAFixer(etat).Fois(Technique.FacteurDeTechnique(etat, TermeDeFormule.ContenanceDeDepart));
+            // Éteinte (2026-12-21) : sans limite. Le pas, l'absence, les expéditions et `EstBloque`
+            // n'ont alors plus de plafond, sans autre code.
+            !Constantes.CONTENANCE_ACTIVE ? SANS_LIMITE
+            : ContenanceAFixer(etat).Fois(Technique.FacteurDeTechnique(etat, TermeDeFormule.ContenanceDeDepart));
+
+        static readonly Decimal SANS_LIMITE = new Decimal(double.PositiveInfinity);
 
         /// <summary>
         /// Ce que la renaissance fixe : la contenance gardée, relevée par l'acquis de séjour,

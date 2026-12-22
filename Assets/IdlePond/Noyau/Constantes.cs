@@ -608,6 +608,38 @@ namespace IdlePond.Noyau
         /// </summary>
         public static readonly double CONTENANCE_INITIALE = COUT_CREUSER_AU_PALIER_1 * Math.Pow(G_COUT_PALIER, PALIERS_PAR_CYCLE_VISE);
 
+        /* ─── Sans capacité (2026-12-21/22) ─────────────────────────────────────────────
+         * L'auteur l'a retirée (« la mécanique est nulle ») ; son code reste derrière
+         * l'interrupteur, pour un retour. Le rythme qu'elle tenait, le prix des creux et
+         * l'héritage de profondeur le tiennent : spec `2026-12-21-sans-contenance-et-souffle`
+         * §3.6, mesures dans `docs/etudes/2026-12-21-sans-contenance/`. L'attente vient
+         * toujours d'un prix en mana qui la demande.
+         */
+
+        /// La capacité de mana. Éteinte, `Economie.Contenance` est sans limite.
+        public const bool CONTENANCE_ACTIVE = false;
+
+        /// <summary>
+        /// La pente du prix des creux sans capacité : `60 × 4,5^(p−1)`, la production gardant `D`.
+        /// La première vie fait alors une douzaine de paliers en une heure, puis ralentit. Les
+        /// `CREUX_AU_PRIX_DE_G` creux de la Noue, qui enseigne, gardent `60 × g^(p−1)` : le
+        /// plancher de cadence de la première demi-heure en dépend. Le Gour reprend la courbe à
+        /// 4,5 entière (un saut à son entrée) : la Noue moins chère ne décale pas tout le jeu. La pente vaut aussi pour ce qui
+        /// suit le prix du palier : déblocage, croissance du héros, offrande.
+        /// </summary>
+        public const int CREUX_AU_PRIX_DE_G = 5;
+        public const double CROISSANCE_DU_COUT_DE_CREUSER_SANS_CONTENANCE = 4.5;
+        public const double CROISSANCE_DU_COUT_DE_CREUSER = CONTENANCE_ACTIVE ? G_COUT_PALIER : CROISSANCE_DU_COUT_DE_CREUSER_SANS_CONTENANCE;
+
+        /// <summary>
+        /// L'héritage sans capacité : une vie laisse en densité le nombre de paliers qu'elle a
+        /// ouverts, et la vie suivante produit `HERITAGE_PAR_PALIER^(densité − MARGE_D_HERITAGE)`.
+        /// Ancré sur la profondeur, il avance de 4 à 6 paliers par vie quelle que soit la façon de
+        /// jouer ; indexé sur le pic, il s'emballait ou s'éteignait (mesure du 2026-12-22).
+        /// </summary>
+        public const double HERITAGE_PAR_PALIER = 1.4;
+        public const int MARGE_D_HERITAGE = 11;
+
         /// <summary>
         /// `A∞` — plafond de l'acquis de séjour.
         ///

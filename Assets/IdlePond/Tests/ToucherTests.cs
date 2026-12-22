@@ -114,6 +114,7 @@ namespace IdlePond.Tests
             Assert.That(apres.Cycle.ManaCourant.Eq(new Decimal(100).Add(valeur)), Is.True);
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de plafond")]
         [Test, Description("le gain est plafonné par la place qui reste sous la contenance")]
         public void Le_gain_est_plafonne_par_la_contenance()
         {
@@ -159,6 +160,7 @@ namespace IdlePond.Tests
             Assert.That(Economie.SejourDuToucher(AuRangDuToucher(etat, 12)), Is.EqualTo(0.5).Within(1e-12));
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de plafond")]
         [Test, Description("mare pleine, le toucher fait porter plus, et remplit la place neuve")]
         public void Mare_pleine_le_toucher_fait_porter_plus()
         {
@@ -222,6 +224,7 @@ namespace IdlePond.Tests
             Assert.That(enUneFois.Cycle.AcquisDeSejour, Is.EqualTo(unAUn.Cycle.AcquisDeSejour).Within(1e-12));
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de plafond")]
         [Test, Description("n touchers d'un coup restent plafonnés par la contenance")]
         public void N_touchers_d_un_coup_restent_plafonnes()
         {
@@ -303,6 +306,7 @@ namespace IdlePond.Tests
             Assert.That(emis, Is.EqualTo(1));
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de plafond")]
         [Test, Description("mare pleine, Partie.Toucher rend ce qu'on porte de plus, et émet EtatChange")]
         public void Partie_toucher_mare_pleine_rend_ce_qu_on_porte_de_plus()
         {

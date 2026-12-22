@@ -413,6 +413,9 @@ namespace IdlePond.Jeu
             // Le Souffle de la vie (2026-12-21) : le débit de départ, seulement s'il est posé.
             if (c.ProductionDeDepartParSeconde.Gt(0))
                 ((JObject)contenu["cycle"])["productionDeDepart"] = SerialiserDecimal(c.ProductionDeDepartParSeconde);
+            // Sans capacité (2026-12-22) : la durée au dernier creux, seulement si elle est posée.
+            if (c.DureeAuDernierCreux > 0)
+                ((JObject)contenu["cycle"])["dureeAuDernierCreux"] = N(c.DureeAuDernierCreux);
             if (c.CavitesOuvertes.Count > 0)
                 ((JObject)contenu["cycle"])["cavitesOuvertes"] = Textes(RegistreDesCavites.Toutes.Select(x => x.Id).Where(id => c.CavitesOuvertes.Contains(id)));
             return new SaveSerialisee(etat.VersionSave, contenu);
@@ -657,7 +660,8 @@ namespace IdlePond.Jeu
                     // ouverte. Les identifiants que le registre ne connaît plus tombent.
                     CavitesOuvertes: DansLeRegistre(cycle["cavitesOuvertes"], RegistreDesCavites.Toutes.Select(x => x.Id)),
                     // Absent d'une save d'avant le 2026-12-21 : 0, la vie en cours paie comme avant.
-                    ProductionDeDepartParSeconde: DeserialiserDecimal(cycle["productionDeDepart"], Decimal.Zero)),
+                    ProductionDeDepartParSeconde: DeserialiserDecimal(cycle["productionDeDepart"], Decimal.Zero),
+                    DureeAuDernierCreux: Nombre(cycle["dureeAuDernierCreux"], 0)),
                 Permanent: new EtatPermanent(
                     Densites: densites,
                     Souffle: DeserialiserDecimal(permanent["souffle"], permanentRepli.Souffle),

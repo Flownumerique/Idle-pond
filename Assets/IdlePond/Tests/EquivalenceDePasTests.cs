@@ -70,6 +70,7 @@ namespace IdlePond.Tests
             Comparer(parTicks, Reducteur.Tick(depart, duree));
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de plafond")]
         [Test, Description("le plafonnement du stock par la contenance compose lui aussi")]
         public void Le_plafonnement_du_stock_par_la_contenance_compose_lui_aussi()
         {

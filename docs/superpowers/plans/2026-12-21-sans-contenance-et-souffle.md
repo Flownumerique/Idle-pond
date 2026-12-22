@@ -36,11 +36,13 @@
 - [ ] `EtatCycle.ProductionDeDepartParSeconde` (optionnel, en dernier, défaut 0) ; `Renaitre` le pose ; `Persistance` l'écrit (`productionDeDepart`) et le relit ; `GainDeSoufflePrevu` selon la spec §3.3.
 - [ ] Vert ; commit.
 
-### Task 3: La capacité éteinte
-- [ ] Tests : `Sans_capacite_le_mana_ne_plafonne_pas` (Tick 10 h : mana = production × durée, ambiant inchangé) ; `Bloque_seulement_quand_tout_est_creuse`.
-- [ ] `Constantes.CONTENANCE_ACTIVE = false` ; `Economie.Contenance` → `new Decimal(double.PositiveInfinity)` si éteint.
-- [ ] Les tests qui supposent un plafond : `[Ignore]` avec le motif, un par un, après lecture.
-- [ ] Vert ; commit.
+### Task 3: La capacité éteinte et le rééquilibrage (spec §3.1, §3.6)
+- [ ] Tests (`SansContenanceTests`) : `L_interrupteur_est_eteint` ; `Sans_capacite_le_mana_ne_plafonne_pas` ; `Bloque_seulement_quand_tout_est_creuse` ; `Le_creux_monte_de_4_5_par_palier` ; `L_heritage_vaut_les_paliers_ouverts_au_plus_haut` ; `Le_multiplicateur_d_heritage_vaut_1_4_au_dela_de_onze_paliers` ; `Une_technique_d_heritage_vaut_un_palier_de_plus`.
+- [ ] `Constantes.CONTENANCE_ACTIVE = false` ; `Economie.Contenance` → +∞ si éteint ; `CROISSANCE_DU_COUT_DE_CREUSER` (4,5 éteinte, `g` sinon) pour `Echelles.PuissanceDeG`.
+- [ ] `Densite` : `LaisseeParLeCycle(paliersOuverts)` ; `Multiplicateur(etat)` = `HERITAGE_PAR_PALIER^max(0, densité − MARGE_D_HERITAGE)` × facteurs `GainDeDensite` et `DensiteConservee` ; nœuds `renaissance-heure` et `renaissance-ce-qui-reste` → facteur `HERITAGE_PAR_PALIER`. Capacité active : l'ancienne loi, intacte.
+- [ ] Simulateur : règle du joueur attentif (spec §3.5), `Politique.VieMinimaleAvantDeRenaitreSecondes`, `AttenteMaxAvantDeRenaitreSecondes`, `PartDeLaVieAvantDeRenaitre`.
+- [ ] Les tests qui supposent un plafond ou l'ancienne densité : `[Ignore]` avec le motif ou adaptés, un par un, après lecture.
+- [ ] Mesure (`MesureSansContenanceTests`) ≈ `heritage-ancre-joueur-qui-pietine.md` ; vert ; commit.
 
 ### Task 4: La pierre a un prix
 - [ ] Tests : `L_offrande_coute_le_palier_sous_le_fond` ; `Sans_le_prix_rien_ne_se_passe` ; `L_offrande_ne_prend_que_son_prix`.
@@ -49,7 +51,6 @@
 
 ### Task 5: La fin d'une vie et le simulateur
 - [ ] Signaux « prêt à renaître » sur `GainDeSoufflePrevu > 0` : `Revelation`, `Objectifs`, `FicheDuHeros`, `Scene/Tribus` (vérifier chacun).
-- [ ] `Politique.AttenteMaxAvantDeRenaitreSecondes` (défaut 1800) ; `DoitRenaitre` selon la spec §3.5 ; tests du simulateur.
 - [ ] Vert ; commit.
 
 ### Task 6: Les écrans sans capacité

@@ -464,6 +464,7 @@ namespace IdlePond.Noyau
                 {
                     ManaCourant = etat.Cycle.ManaCourant.Sub(cout),
                     PaliersOuverts = cible + 1,
+                    DureeAuDernierCreux = etat.Cycle.DureeSecondes,
                 },
                 Permanent = etat.Permanent with
                 {
