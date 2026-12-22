@@ -410,6 +410,9 @@ namespace IdlePond.Jeu
             if (p.FauneObservee.Count > 0) tablePermanente["fauneObservee"] = Textes(p.FauneObservee);
             // Le monde continu (2026-12-16, #190, fiche N-4) : les cavités ouvertes dans la vie,
             // seulement quand il y en a. Une partie qui n'en ouvre aucune s'écrit comme avant.
+            // Le Souffle de la vie (2026-12-21) : le débit de départ, seulement s'il est posé.
+            if (c.ProductionDeDepartParSeconde.Gt(0))
+                ((JObject)contenu["cycle"])["productionDeDepart"] = SerialiserDecimal(c.ProductionDeDepartParSeconde);
             if (c.CavitesOuvertes.Count > 0)
                 ((JObject)contenu["cycle"])["cavitesOuvertes"] = Textes(RegistreDesCavites.Toutes.Select(x => x.Id).Where(id => c.CavitesOuvertes.Contains(id)));
             return new SaveSerialisee(etat.VersionSave, contenu);
@@ -652,7 +655,9 @@ namespace IdlePond.Jeu
                     Reliques: ListeDeTextes(cycle["reliques"], cycleRepli.Reliques),
                     // Absentes d'une save d'avant le monde continu (2026-12-16) : aucune cavité
                     // ouverte. Les identifiants que le registre ne connaît plus tombent.
-                    CavitesOuvertes: DansLeRegistre(cycle["cavitesOuvertes"], RegistreDesCavites.Toutes.Select(x => x.Id))),
+                    CavitesOuvertes: DansLeRegistre(cycle["cavitesOuvertes"], RegistreDesCavites.Toutes.Select(x => x.Id)),
+                    // Absent d'une save d'avant le 2026-12-21 : 0, la vie en cours paie comme avant.
+                    ProductionDeDepartParSeconde: DeserialiserDecimal(cycle["productionDeDepart"], Decimal.Zero)),
                 Permanent: new EtatPermanent(
                     Densites: densites,
                     Souffle: DeserialiserDecimal(permanent["souffle"], permanentRepli.Souffle),

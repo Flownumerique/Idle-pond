@@ -276,10 +276,12 @@ namespace IdlePond.Tests
             Assert.That(avec.Permanent.NombreDeRenaissances, Is.EqualTo(temoin.Permanent.NombreDeRenaissances));
             Assert.That(avec.Telemetrie.Cycles.Count, Is.EqualTo(temoin.Telemetrie.Cycles.Count));
 
-            // Une seule ligne diffère : les creux ouverts (et la table du refuge, qui reste).
+            // Une seule ligne diffère : les creux ouverts (et la table du refuge, qui reste). Le débit
+            // de départ (Souffle de la vie, 2026-12-21) les suit : c'est la production au réveil.
+            Assert.That(avec.Cycle.ProductionDeDepartParSeconde, Is.EqualTo(Economie.ProductionTotaleParSeconde(avec)));
             var ramene = avec with
             {
-                Cycle = avec.Cycle with { PaliersOuverts = temoin.Cycle.PaliersOuverts },
+                Cycle = avec.Cycle with { PaliersOuverts = temoin.Cycle.PaliersOuverts, ProductionDeDepartParSeconde = temoin.Cycle.ProductionDeDepartParSeconde },
                 Permanent = avec.Permanent with { Amenagements = temoin.Permanent.Amenagements },
             };
             Assert.That(Ecrit(ramene), Is.EqualTo(Ecrit(temoin)), "rien d'autre ne change");

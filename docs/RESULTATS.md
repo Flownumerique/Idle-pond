@@ -755,3 +755,20 @@ actif**. Trois sorties :
    cycle de 12 h est hors format pour une découverte.
 
 La 2 est la seule qui donne la durée voulue sans casser le premier cycle.
+
+## Finding 27 — une vie vide ne rapporte plus de Souffle (2026-12-21)
+
+**Bug trouvé par l'auteur** : après une vraie vie, renaître à la chaîne sans jouer rapportait du Souffle
+à chaque fois (+43 par vie vide de 5 s sur `vie1-prete-a-renaitre`, sans fin). Le gain suivait le pic de
+la vie, et la densité laissée par les vies passées faisait dépasser au débit ambiant seul, dès la
+première seconde, le seuil qui paie.
+
+**Changement voulu (option A de l'auteur)** : `gain = S(pic) − S(débit de départ)`, où le débit de
+départ est la production au premier instant de la vie (`EtatCycle.ProductionDeDepartParSeconde`,
+posé par la renaissance, sauvegardé ; une save d'avant le relit à 0). Une vie vide rapporte 0.
+
+**Mesure** (`docs/etudes/2026-12-21-sans-contenance/avant.md` et `apres-correctif-souffle.md`, joueur
+de référence, 8 vies) : identique au chiffre près — 728, 3,685 M, 2,751·10¹¹… de Souffle par vie,
+mêmes durées, mêmes paliers. Pour un vrai joueur, S(départ) est négligeable devant S(pic) (≈ 47
+contre 3,7 M à la deuxième vie). Références de parité régénérées : seuls `souffleGagne`, `souffle` et
+`gainDeSoufflePrevu` bougent, dans les scénarios de renaissance.

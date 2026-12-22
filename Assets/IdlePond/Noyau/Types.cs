@@ -246,7 +246,11 @@ namespace IdlePond.Noyau
         // Le monde continu (2026-12-16, #190, fiche N-4) : les cavités ouvertes dans cette vie,
         // dans l'ordre du registre. Optionnel, en dernier : null se lit vide, une save d'avant ne
         // le porte pas. Du cycle : la renaissance le vide (la vase revient).
-        IReadOnlyList<string> CavitesOuvertes = null)
+        IReadOnlyList<string> CavitesOuvertes = null,
+        // Le Souffle de la vie (2026-12-21, option A de l'auteur) : le débit total au premier
+        // instant de la vie, posé par la renaissance. Le Souffle ne paie que ce qui est construit
+        // au-delà. Optionnel, en dernier : une save d'avant le relit à 0 (sa vie paie comme avant).
+        Decimal ProductionDeDepartParSeconde = default)
     {
         public IReadOnlyList<string> CavitesOuvertes { get; init; } = CavitesOuvertes ?? AUCUNE_CAVITE;
 
