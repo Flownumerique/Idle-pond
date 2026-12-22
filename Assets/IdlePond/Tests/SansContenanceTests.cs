@@ -69,7 +69,13 @@ namespace IdlePond.Tests
         static EtatJeu Pietinant(double vie, double auDernierCreux)
         {
             var etat = Partie("vie1-prete-a-renaitre");
-            return etat with { Cycle = etat.Cycle with { DureeSecondes = vie, DureeAuDernierCreux = auDernierCreux } };
+            // Un vrai mur en mana, quel que soit l'état de la partie de recette : rien en réserve, et
+            // les tribus ramenées au niveau 1 — le prochain creux demande des heures de débit.
+            var especes = System.Linq.Enumerable.ToDictionary(etat.Cycle.Especes, p => p.Key, p => p.Value with { Niveau = 1 });
+            var mur = etat with { Cycle = etat.Cycle with { DureeSecondes = vie, DureeAuDernierCreux = auDernierCreux, ManaCourant = Decimal.Zero, Especes = especes } };
+            var attente = Economie.CoutDeDescente(mur, mur.Cycle.PaliersOuverts).Div(Economie.ProductionTotaleParSeconde(mur)).ToNumber();
+            Assume.That(attente, Is.GreaterThan(Constantes.PIETINEMENT_AVANT_DE_RENAITRE_SECONDES), "la fixture est un mur");
+            return mur;
         }
 
         [Test]
@@ -94,6 +100,62 @@ namespace IdlePond.Tests
             Assert.That(IdlePond.Jeu.Scene.Tribus.Lire(pas).LochesAgitees, Is.False);
         }
 
+        static EtatJeu Avant(string nom)
+        {
+            var chemin = Path.Combine(UnityEngine.Application.dataPath, "IdlePond", "Tests", "SauvegardesDAvant", nom + "-v3.txt");
+            return Persistance.Importer(File.ReadAllText(chemin).Trim(), new HorlogeFigee(1_700_000_000_000L)).Etat;
+        }
+
+        [Test]
+        public void Une_sauvegarde_d_avant_garde_une_production_finie()
+        {
+            // Revue finale (C1) : les densités d'avant valaient pic^0,6 (jusqu'à 1e132) ; lues comme
+            // des paliers, la production tombait à 0. La migration v3 → v4 les ramène à la profondeur.
+            foreach (var nom in new[] { "fond", "aven-echos" })
+            {
+                var etat = Avant(nom);
+                var debit = Economie.ProductionTotaleParSeconde(etat).ToNumber();
+                Assert.That(double.IsInfinity(debit) || double.IsNaN(debit), Is.False, nom);
+                Assert.That(debit, Is.GreaterThan(0), nom);
+                Assert.That(Densite.DuSejour(etat), Is.LessThanOrEqualTo(Constantes.NOMBRE_DE_PALIERS), nom + " : la densité est une profondeur");
+                Assert.That(Densite.DuSejour(etat), Is.EqualTo(etat.Permanent.ProfondeurMaxAtteinte), nom);
+            }
+        }
+
+        [Test]
+        public void Pas_pret_quand_le_creux_est_payable()
+        {
+            // Revue finale (I1) : après une absence, le mana paie le creux ; l'attente vient d'un prix.
+            var etat = Pietinant(9000, 1000);
+            Assert.That(Renaissance.PreteARenaitre(etat), Is.True, "au mur");
+            var payable = etat with { Cycle = etat.Cycle with { ManaCourant = Economie.CoutDeDescente(etat, etat.Cycle.PaliersOuverts).Mul(2) } };
+            Assert.That(Renaissance.PreteARenaitre(payable), Is.False);
+        }
+
+        [Test]
+        public void Pas_pret_quand_le_creux_est_proche_au_debit_courant()
+        {
+            var etat = Pietinant(9000, 1000);
+            var cout = Economie.CoutDeDescente(etat, etat.Cycle.PaliersOuverts);
+            var debit = Economie.ProductionTotaleParSeconde(etat);
+            // Il manque cinq minutes de débit : pas un mur.
+            var presque = etat with { Cycle = etat.Cycle with { ManaCourant = cout.Sub(debit.Mul(300)) } };
+            Assert.That(Renaissance.PreteARenaitre(presque), Is.False);
+        }
+
+        [Test]
+        public void L_objectif_de_la_pierre_suit_le_prix_de_l_offrande()
+        {
+            var fond = Partie("fond");
+            var prix = Pierre.Prix(fond);
+            var moitie = fond with { Cycle = fond.Cycle with { ManaCourant = prix.Mul(0.5) } };
+            var objectif = IdlePond.Jeu.UI.Objectifs.Choisir(moitie, false);
+            Assert.That(objectif.Genre, Is.EqualTo(IdlePond.Jeu.UI.GenreDObjectif.Pierre));
+            Assert.That(objectif.Part, Is.EqualTo(0.5).Within(1e-6));
+            Assert.That(objectif.Prix?.ToNumber(), Is.EqualTo(prix.ToNumber()).Within(1e-9).Percent);
+            Assert.That(objectif.Texte, Does.Not.Contain("Remplir la mare"));
+        }
+
         [Test]
         public void Sans_Souffle_a_gagner_on_n_est_pas_pret()
         {
@@ -103,8 +165,10 @@ namespace IdlePond.Tests
         }
 
         [Test]
-        public void Le_joueur_simule_suit_la_meme_regle()
+        public void Le_joueur_simule_suit_la_meme_regle_au_mur()
         {
+            // Au mur (rien en réserve, creux loin), le joueur simulé et le signal du jeu s'accordent ;
+            // ils ne diffèrent que quand le creux est proche, que seul le jeu regarde.
             foreach (var (vie, creux) in new[] { (4000.0, 1000.0), (4000.0, 3500.0), (9000.0, 5000.0), (2000.0, 0.0) })
                 Assert.That(IdlePond.Simulateur.Simulateur.DoitRenaitre(Pietinant(vie, creux), IdlePond.Simulateur.Simulateur.POLITIQUE_PAR_DEFAUT),
                     Is.EqualTo(Renaissance.PreteARenaitre(Pietinant(vie, creux))), $"{vie} / {creux}");

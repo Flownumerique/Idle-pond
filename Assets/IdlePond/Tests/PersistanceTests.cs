@@ -223,8 +223,8 @@ namespace IdlePond.Tests
         {
             var save = Persistance.Serialiser(Reducteur.EtatInitial(1));
             Assert.That(save.VersionSave, Is.EqualTo(Constantes.VERSION_SAVE));
-            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(3));
-            Assert.That(Persistance.MIGRATIONS.Keys, Is.EquivalentTo(new[] { 1, 2 }));
+            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(4));
+            Assert.That(Persistance.MIGRATIONS.Keys, Is.EquivalentTo(new[] { 1, 2, 3 }));
             Assert.That(() => { Persistance.Migrer(save); }, Throws.Nothing);
         }
 
@@ -348,7 +348,8 @@ namespace IdlePond.Tests
             contenu["permanent"]["succes"]["succes-qui-n-existe-pas"] = new JObject { ["obtenuAuCycle"] = 0, ["registre"] = "pente" };
             contenu["reglage"] = new JObject { ["croissanceDuSejourParPalier"] = 9 };
 
-            var retour = Persistance.Deserialiser(new SaveSerialisee(1, contenu), Reducteur.EtatInitial(0));
+            // Une save du format courant : les migrations (v3 → v4 réécrit les densités) n'y jouent pas.
+            var retour = Persistance.Deserialiser(new SaveSerialisee(Constantes.VERSION_SAVE, contenu), Reducteur.EtatInitial(0));
             AssertEtatsIdentiques(retour, depart);
             Assert.That(retour.Permanent.Succes.ContainsKey("succes-qui-n-existe-pas"), Is.False);
         }

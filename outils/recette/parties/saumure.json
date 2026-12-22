@@ -1,58 +1,58 @@
 {
-  "versionSave": 3,
+  "versionSave": 4,
   "contenu": {
     "prng": {
-      "graine": 2335519096
+      "graine": 503953283
     },
-    "tempsJeuSecondes": "35040",
+    "tempsJeuSecondes": "30900",
     "limiteDeContenu": 62,
     "cycle": {
-      "manaCourant": "2.19341665520494e30",
+      "manaCourant": "5.4412567406084e29",
       "paliersOuverts": 55,
       "especes": {
         "vairon": {
           "debloquee": true,
-          "niveau": 486
+          "niveau": 487
         },
         "loche": {
           "debloquee": true,
-          "niveau": 485
+          "niveau": 487
         },
         "epinoche": {
           "debloquee": true,
-          "niveau": 488
+          "niveau": 489
         },
         "chabot": {
           "debloquee": true,
-          "niveau": 488
+          "niveau": 486
         },
         "lamproie": {
           "debloquee": true,
-          "niveau": 489
+          "niveau": 487
         },
         "ombre": {
           "debloquee": true,
-          "niveau": 489
+          "niveau": 487
         },
         "neonelle": {
           "debloquee": true,
-          "niveau": 488
+          "niveau": 486
         },
         "archer": {
           "debloquee": true,
-          "niveau": 488
+          "niveau": 487
         },
         "hachette": {
           "debloquee": true,
-          "niveau": 487
+          "niveau": 485
         },
         "torpillon": {
           "debloquee": true,
-          "niveau": 487
+          "niveau": 485
         },
         "givrin": {
           "debloquee": true,
-          "niveau": 486
+          "niveau": 484
         },
         "aveugle": {
           "debloquee": true,
@@ -72,7 +72,7 @@
         },
         "salamandre": {
           "debloquee": true,
-          "niveau": 483
+          "niveau": 482
         },
         "dormeur": {
           "debloquee": true,
@@ -83,9 +83,9 @@
           "niveau": 483
         }
       },
-      "productionPicParSeconde": "4.5659259805574e34",
+      "productionPicParSeconde": "4.54594689599801e34",
       "dureeSecondes": "540",
-      "acquisDeSejour": "6.7427968083215575",
+      "acquisDeSejour": "2.7764408160014185",
       "niveauDuHeros": 54,
       "bonus": {
         "noue-vase": 5,
@@ -118,8 +118,8 @@
         "espece": "vairon",
         "lieu": "noue",
         "secondesRestantes": "1920",
-        "manaPromis": "3.6182731826682968e20",
-        "rendementPourcent": 112,
+        "manaPromis": "4.0059453093827573e20",
+        "rendementPourcent": 124,
         "base": "3.2306010559538363e20"
       },
       "reliques": [
@@ -134,60 +134,60 @@
     },
     "permanent": {
       "densites": [
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
-        "54",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "53",
+        "0",
         "0",
         "0",
         "0",
@@ -197,8 +197,8 @@
         "0",
         "0"
       ],
-      "souffle": "1.36209699790496e15",
-      "contenanceMana": "1.2628375816458013e18",
+      "souffle": "1.7761985520616e14",
+      "contenanceMana": "2.3001092563150545e15",
       "couches": [
         "noue",
         "gour",
@@ -208,12 +208,12 @@
       ],
       "profondeurMaxAtteinte": 55,
       "compteursTechnique": {
-        "creusement": "1.2276682579028163E+36",
-        "amelioration": "2.4871009478428609E+37",
-        "recrutement": "136",
+        "creusement": "1.0965175934591798E+36",
+        "amelioration": "4.6035510922820732E+36",
+        "recrutement": "120",
         "entretien": "0",
         "construction": "0",
-        "renaissance": "10"
+        "renaissance": "9"
       },
       "noeudsTechnique": [
         "creusement-etaiement",
@@ -511,19 +511,19 @@
           "registre": "directives"
         },
         "seuil-aveugle-10": {
-          "obtenuAuCycle": 5,
+          "obtenuAuCycle": 4,
           "registre": "directives"
         },
         "seuil-aveugle-25": {
-          "obtenuAuCycle": 5,
+          "obtenuAuCycle": 4,
           "registre": "directives"
         },
         "seuil-aveugle-50": {
-          "obtenuAuCycle": 5,
+          "obtenuAuCycle": 4,
           "registre": "directives"
         },
         "seuil-aveugle-100": {
-          "obtenuAuCycle": 5,
+          "obtenuAuCycle": 4,
           "registre": "directives"
         },
         "seuil-silure-10": {
@@ -607,19 +607,19 @@
           "registre": "directives"
         },
         "seuil-bichir-10": {
-          "obtenuAuCycle": 9,
+          "obtenuAuCycle": 8,
           "registre": "directives"
         },
         "seuil-bichir-25": {
-          "obtenuAuCycle": 9,
+          "obtenuAuCycle": 8,
           "registre": "directives"
         },
         "seuil-bichir-50": {
-          "obtenuAuCycle": 9,
+          "obtenuAuCycle": 8,
           "registre": "directives"
         },
         "seuil-bichir-100": {
-          "obtenuAuCycle": 9,
+          "obtenuAuCycle": 8,
           "registre": "directives"
         },
         "franchissement-premiere-eclosion": {
@@ -659,7 +659,7 @@
           "registre": "directives"
         }
       },
-      "nombreDeRenaissances": 10,
+      "nombreDeRenaissances": 9,
       "especesAyantAtteintCent": [
         "vairon",
         "loche",
@@ -680,21 +680,21 @@
         "dormeur",
         "bichir"
       ],
-      "manaAmbiant": "7.59389813247775e31",
+      "manaAmbiant": "4.80572468354862e30",
       "heuresHorsLigneCreditees": "0",
       "ameliorations": {
         "amelioration-globale": 26,
         "amelioration-vairon": 26,
         "amelioration-loche": 26,
         "amelioration-epinoche": 26,
-        "amelioration-chabot": 26,
-        "amelioration-lamproie": 26,
-        "amelioration-ombre": 26,
-        "amelioration-neonelle": 26,
-        "amelioration-archer": 26,
-        "amelioration-hachette": 26,
-        "amelioration-torpillon": 26,
-        "amelioration-givrin": 26,
+        "amelioration-chabot": 25,
+        "amelioration-lamproie": 25,
+        "amelioration-ombre": 25,
+        "amelioration-neonelle": 25,
+        "amelioration-archer": 25,
+        "amelioration-hachette": 25,
+        "amelioration-torpillon": 25,
+        "amelioration-givrin": 25,
         "amelioration-aveugle": 25,
         "amelioration-silure": 25,
         "amelioration-esturgeon": 25,
@@ -704,8 +704,7 @@
         "amelioration-bichir": 25,
         "amelioration-myxine": 25,
         "amelioration-chimere": 25,
-        "amelioration-coelacanthe": 25,
-        "amelioration-sejour": 9
+        "amelioration-coelacanthe": 25
       },
       "reliquesTrouvees": [
         "relique-noue-1",
@@ -838,69 +837,62 @@
         },
         {
           "index": 1,
-          "dureeEcouleeSecondes": "5280",
+          "dureeEcouleeSecondes": "5220",
           "paliersOuverts": 18,
-          "productionPicParSeconde": "2.4935953889865e10",
-          "souffleGagne": "1.57911e5"
+          "productionPicParSeconde": "2.64319444581636e10",
+          "souffleGagne": "1.62579e5"
         },
         {
           "index": 2,
-          "dureeEcouleeSecondes": "4380",
+          "dureeEcouleeSecondes": "3540",
           "paliersOuverts": 23,
-          "productionPicParSeconde": "5.42566606446498e13",
-          "souffleGagne": "7.365912e6"
+          "productionPicParSeconde": "5.9051909792661e13",
+          "souffleGagne": "7.684524e6"
         },
         {
           "index": 3,
-          "dureeEcouleeSecondes": "3960",
+          "dureeEcouleeSecondes": "3420",
           "paliersOuverts": 29,
-          "productionPicParSeconde": "2.81747026907372e17",
-          "souffleGagne": "5.30798478e8"
+          "productionPicParSeconde": "4.39959952897608e17",
+          "souffleGagne": "6.63294768e8"
         },
         {
           "index": 4,
           "dureeEcouleeSecondes": "2700",
-          "paliersOuverts": 33,
-          "productionPicParSeconde": "1.21207549931856e20",
-          "souffleGagne": "1.1009430038e10"
+          "paliersOuverts": 34,
+          "productionPicParSeconde": "8.83135071075572e20",
+          "souffleGagne": "2.9717588574e10"
         },
         {
           "index": 5,
-          "dureeEcouleeSecondes": "2820",
-          "paliersOuverts": 38,
-          "productionPicParSeconde": "2.8912192271417e23",
-          "souffleGagne": "5.37700588338e11"
+          "dureeEcouleeSecondes": "2700",
+          "paliersOuverts": 39,
+          "productionPicParSeconde": "1.43024761526797e24",
+          "souffleGagne": "1.195929602956e12"
         },
         {
           "index": 6,
           "dureeEcouleeSecondes": "2700",
-          "paliersOuverts": 43,
-          "productionPicParSeconde": "5.17897512283914e26",
-          "souffleGagne": "2.2757361716131e13"
+          "paliersOuverts": 44,
+          "productionPicParSeconde": "2.89723454333435e27",
+          "souffleGagne": "5.3825965326389e13"
         },
         {
           "index": 7,
-          "dureeEcouleeSecondes": "3060",
-          "paliersOuverts": 47,
-          "productionPicParSeconde": "1.807131449403e29",
-          "souffleGagne": "4.25103687281204e14"
+          "dureeEcouleeSecondes": "2700",
+          "paliersOuverts": 48,
+          "productionPicParSeconde": "8.40085622655122e29",
+          "souffleGagne": "9.16561848788419e14"
         },
         {
           "index": 8,
-          "dureeEcouleeSecondes": "2700",
-          "paliersOuverts": 51,
-          "productionPicParSeconde": "7.65942283255807e31",
-          "souffleGagne": "8.75181285937785e15"
-        },
-        {
-          "index": 9,
-          "dureeEcouleeSecondes": "2700",
-          "paliersOuverts": 54,
-          "productionPicParSeconde": "1.13354177905258e34",
-          "souffleGagne": "1.06467919067321e17"
+          "dureeEcouleeSecondes": "3180",
+          "paliersOuverts": 53,
+          "productionPicParSeconde": "1.29494920601412e33",
+          "souffleGagne": "3.59854026796154e16"
         }
       ],
-      "secondesDepuisDernierSucces": "35040",
+      "secondesDepuisDernierSucces": "30900",
       "intervallesEntreSucces": []
     }
   },

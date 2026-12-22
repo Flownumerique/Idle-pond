@@ -39,7 +39,8 @@ namespace IdlePond.Tests
         public void L_offrande_coute_le_palier_sous_le_fond()
         {
             Assert.That(Pierre.Prix(AuFond(false)).ToNumber(), Is.EqualTo(Economie.CoutBaseDuPalier(Constantes.NOMBRE_DE_PALIERS).ToNumber()).Within(1e-9).Percent);
-            Assert.That(Pierre.Prix(AuFond(false, 3)).ToNumber(), Is.EqualTo(Economie.CoutBaseDuPalier(Constantes.NOMBRE_DE_PALIERS + 3).ToNumber()).Within(1e-9).Percent);
+            // Revue finale (I3) : ×1,5 par offrande, pas la pente des creux (×4,5 rendait la 8e hors d'atteinte).
+            Assert.That(Pierre.Prix(AuFond(false, 3)).ToNumber(), Is.EqualTo(Economie.CoutBaseDuPalier(Constantes.NOMBRE_DE_PALIERS).ToNumber() * System.Math.Pow(1.5, 3)).Within(1e-9).Percent);
         }
 
         [Test, Description("sans capacité (2026-12-22) : l'offrande ne prend que son prix")]

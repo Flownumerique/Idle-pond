@@ -92,7 +92,8 @@ namespace IdlePond.Noyau
         {
             var densite = DuSejour(etat);
             if (Constantes.CONTENANCE_ACTIVE) return Multiplicateur(densite);
-            var paliers = Math.Max(0, densite - Constantes.MARGE_D_HERITAGE);
+            // Une densité est une profondeur : bornée au fond, en défense d'une valeur d'avant.
+            var paliers = Math.Max(0, Math.Min(densite, Constantes.NOMBRE_DE_PALIERS) - Constantes.MARGE_D_HERITAGE);
             return Math.Pow(Constantes.HERITAGE_PAR_PALIER, paliers)
                 * Technique.FacteurDeTechnique(etat, TermeDeFormule.GainDeDensite)
                 * Technique.FacteurDeTechnique(etat, TermeDeFormule.DensiteConservee);

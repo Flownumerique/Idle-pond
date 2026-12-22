@@ -1265,7 +1265,9 @@ namespace IdlePond.Noyau.Donnees
             public const string OBJECTIF_EXPLORER = "Explorer {0} jusqu’au bout";
             public const string OBJECTIF_EXPLORER_DERNIER = "Creuser {0} jusqu’au bout";
             public const string OBJECTIF_RENAISSANCE = "La roche résiste : rentrer dans l’œuf";
-            public const string OBJECTIF_PIERRE = "Remplir la mare pour la dédier à la pierre";
+            public static readonly string OBJECTIF_PIERRE = Constantes.CONTENANCE_ACTIVE
+                ? "Remplir la mare pour la dédier à la pierre"
+                : "Réunir l’offrande pour la pierre";
             public const string OBJECTIF_COMPTE = "{0} / {1}";
             /// Le prix du prochain pas (complément UI/UX V2 de #40), arrondi vers le haut.
             public const string OBJECTIF_PRIX = "{0} mana";

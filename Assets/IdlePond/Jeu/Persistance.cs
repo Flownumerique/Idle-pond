@@ -82,7 +82,27 @@ namespace IdlePond.Jeu
             {
                 [1] = RenommerLesAmeliorations,
                 [2] = EchangerLaFileEtLesGaleries,
+                [3] = DensitesEnProfondeur,
             };
+
+        /// <summary>
+        /// v3 → v4 (2026-12-22, sans capacité) : une densité valait `pic^0,6` (jusqu'à 1e132) ; elle
+        /// vaut désormais la profondeur dont la mare se souvient. Chaque palier déjà ouvert reçoit
+        /// la profondeur maximale atteinte, les autres 0. Lue telle quelle, l'ancienne valeur
+        /// rendait le multiplicateur infini, et la production nulle (revue finale, C1).
+        /// </summary>
+        static JObject DensitesEnProfondeur(JObject contenu)
+        {
+            var sortie = (JObject)contenu.DeepClone();
+            if (Constantes.CONTENANCE_ACTIVE) return sortie;
+            if (sortie["permanent"] is JObject permanent && permanent["densites"] is JArray densites)
+            {
+                var profondeur = permanent["profondeurMaxAtteinte"]?.Type == JTokenType.Integer ? (int)permanent["profondeurMaxAtteinte"] : 0;
+                for (var i = 0; i < densites.Count; i++)
+                    densites[i] = (i < profondeur ? profondeur : 0).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            }
+            return sortie;
+        }
 
         /// Le vocabulaire de la version 1, avant le 2026-10-08. Ces chaînes décrivent un
         /// format qui a existé : elles ne se renomment pas, seule la migration les lit.

@@ -206,7 +206,7 @@ namespace IdlePond.Tests
             Assert.That(Persistance.Serialiser(ferme).Contenu["cycle"]["cavitesOuvertes"], Is.Null, "une partie sans cavité s'écrit comme avant");
             var ouvert = Ouvert();
             var save = Persistance.Serialiser(ouvert);
-            Assert.That(save.VersionSave, Is.EqualTo(3));
+            Assert.That(save.VersionSave, Is.EqualTo(4));
             Assert.That((JArray)save.Contenu["cycle"]["cavitesOuvertes"], Is.EqualTo(new JArray(ID)));
             var relue = Persistance.Deserialiser(save, Depart());
             Assert.That(relue.Cycle.CavitesOuvertes, Is.EqualTo(new[] { ID }));

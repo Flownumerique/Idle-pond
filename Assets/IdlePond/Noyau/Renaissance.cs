@@ -51,16 +51,32 @@ namespace IdlePond.Noyau
             Constantes.CONTENANCE_ACTIVE
                 ? Economie.EstBloque(etat) && !Economie.ToutEstCreuse(etat)
                 : Pietine(etat, Constantes.VIE_MINIMALE_AVANT_DE_RENAITRE_SECONDES,
-                    Constantes.PIETINEMENT_AVANT_DE_RENAITRE_SECONDES, Constantes.PART_DE_LA_VIE_AVANT_DE_RENAITRE);
+                    Constantes.PIETINEMENT_AVANT_DE_RENAITRE_SECONDES, Constantes.PART_DE_LA_VIE_AVANT_DE_RENAITRE, exigerLePrix: true);
 
+        /// <summary>
         /// La règle, ses seuils en paramètres : le simulateur les balaie (`Politique`).
-        public static bool Pietine(EtatJeu etat, double vieMinimale, double pietinement, double partDeLaVie)
+        /// `exigerLePrix` : le signal du jeu ne parle que d'un vrai mur en mana (règle de l'auteur,
+        /// revue finale I1) — le prochain creux demande encore plus de `pietinement` au débit
+        /// courant ; payable ou proche, on creuse. Le joueur simulé, qui dépense tout son mana en
+        /// niveaux et voit donc toujours le creux « proche », juge sur le temps seul : c'est la
+        /// règle avec laquelle le rythme A a été mesuré (Finding 28).
+        /// </summary>
+        public static bool Pietine(EtatJeu etat, double vieMinimale, double pietinement, double partDeLaVie, bool exigerLePrix = false)
         {
             if (Economie.ToutEstCreuse(etat)) return false;
             if (etat.Cycle.DureeSecondes < vieMinimale) return false;
             var auDernierCreux = etat.Cycle.DureeAuDernierCreux;
             var depuis = etat.Cycle.DureeSecondes - auDernierCreux;
             if (!(depuis > pietinement && depuis > partDeLaVie * auDernierCreux)) return false;
+            // L'attente vient d'un prix (règle de l'auteur, revue finale I1) : le prochain creux
+            // demande encore plus de `pietinement` au débit courant. Payable ou proche : on creuse.
+            if (exigerLePrix)
+            {
+                var manque = Economie.CoutDeDescente(etat, etat.Cycle.PaliersOuverts).Sub(etat.Cycle.ManaCourant);
+                if (!manque.Gt(0)) return false;
+                var debit = Economie.ProductionTotaleParSeconde(etat);
+                if (debit.Gt(0) && !(manque.Div(debit).ToNumber() > pietinement)) return false;
+            }
             return GainDeSoufflePrevu(etat).Gt(0);
         }
 

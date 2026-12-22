@@ -639,6 +639,9 @@ namespace IdlePond.Noyau
         /// </summary>
         public const double HERITAGE_PAR_PALIER = 1.4;
 
+        /// Le prix d'une offrande à la pierre monte de ×1,5 à chacune (2026-12-22, `Pierre.Prix`).
+        public const double PROGRESSION_DE_L_OFFRANDE = 1.5;
+
         /// <summary>
         /// Prêt à renaître, sans capacité (spec §3.2 et §3.5) : la règle d'un joueur attentif.
         /// Avec du Souffle à gagner, après `VIE_MINIMALE…` de vie, on piétine sur le palier courant
@@ -901,6 +904,6 @@ namespace IdlePond.Noyau
         /// sont pas reprises. 2 depuis le 2026-10-08 : les insufflations deviennent les
         /// améliorations de renaissance (`Persistance.MIGRATIONS[1]`). 3 depuis le 2026-12-14 :
         /// « Galeries connues » et « La file » échangent leurs rangs (`Persistance.MIGRATIONS[2]`).
-        public const int VERSION_SAVE = 3;
+        public const int VERSION_SAVE = 4;
     }
 }

@@ -72,6 +72,19 @@ namespace IdlePond.Tests
                 if (fond == null && Economie.ToutEstCreuse(etat)) fond = t;
             });
             Clore(derniere);
+            // Les offrandes (revue finale I3) : le joueur simulé ne dédie pas ; temps de chacune au pic
+            // de la dernière vie, sans compter ce que les vies suivantes ajouteraient.
+            var pic = resultat.Cycles[resultat.Cycles.Count - 1].ProductionPicParSeconde.ToNumber();
+            var offrandes = new StringBuilder("Offrandes, minutes au pic de la dernière vie :");
+            var total = 0.0;
+            for (var k = 0; k < 8; k++)
+            {
+                var aLaPierre = derniere with { Permanent = derniere.Permanent with { Offrandes = k } };
+                var minutes = Pierre.Prix(aLaPierre).ToNumber() / pic / 60;
+                total += minutes;
+                offrandes.Append($" {k + 1}:{minutes:0}");
+            }
+            offrandes.Append($" ; les huit : {total / 60:0.0} h");
             var texte = new StringBuilder();
             texte.AppendLine($"# Progression du joueur de référence ({VIES} vies, graine 1)");
             texte.AppendLine();
@@ -99,6 +112,8 @@ namespace IdlePond.Tests
             texte.Append(rythme);
             texte.AppendLine();
             texte.AppendLine(heures.ToString());
+            texte.AppendLine();
+            texte.AppendLine(offrandes.ToString());
             texte.AppendLine();
             texte.AppendLine("Mana dépensé en niveaux (compteur Amélioration), à chaque nouvelle profondeur :" + compteurs);
             var dossier = Path.GetFullPath(Path.Combine("Logs", "mesures"));

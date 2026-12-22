@@ -1,48 +1,48 @@
 {
-  "versionSave": 3,
+  "versionSave": 4,
   "contenu": {
     "prng": {
       "graine": 1199730150
     },
-    "tempsJeuSecondes": "11580",
+    "tempsJeuSecondes": "11520",
     "limiteDeContenu": 62,
     "cycle": {
-      "manaCourant": "1.68592391515766e11",
+      "manaCourant": "7.2535127372978e11",
       "paliersOuverts": 22,
       "especes": {
         "vairon": {
           "debloquee": true,
-          "niveau": 174
+          "niveau": 175
         },
         "loche": {
           "debloquee": true,
-          "niveau": 171
+          "niveau": 174
         },
         "epinoche": {
           "debloquee": true,
-          "niveau": 175
+          "niveau": 177
         },
         "chabot": {
           "debloquee": true,
-          "niveau": 174
+          "niveau": 177
         },
         "lamproie": {
           "debloquee": true,
-          "niveau": 174
+          "niveau": 177
         },
         "ombre": {
           "debloquee": true,
-          "niveau": 173
+          "niveau": 175
         },
         "neonelle": {
           "debloquee": true,
-          "niveau": 136
+          "niveau": 155
         }
       },
-      "productionPicParSeconde": "5.03008982703091e12",
+      "productionPicParSeconde": "8.19433739231311e12",
       "dureeSecondes": "2100",
-      "acquisDeSejour": "22.538217678219109",
-      "niveauDuHeros": 20,
+      "acquisDeSejour": "17.77206566857766",
+      "niveauDuHeros": 21,
       "bonus": {
         "noue-vase": 5,
         "noue-herbier": 5,
@@ -53,6 +53,7 @@
         "gour-abris": 3,
         "gour-vasques": 5,
         "aven-veines": 2,
+        "aven-eclat": 1,
         "technique-pelle": 5,
         "technique-geste": 5,
         "technique-approche": 3,
@@ -139,16 +140,16 @@
         "0",
         "0"
       ],
-      "souffle": "3.6e1",
-      "contenanceMana": "3.7200666396912911e6",
+      "souffle": "6.057e3",
+      "contenanceMana": "3.3710868329328418e6",
       "couches": [
         "noue",
         "gour"
       ],
       "profondeurMaxAtteinte": 22,
       "compteursTechnique": {
-        "creusement": "339909013772957.31",
-        "amelioration": "288102492829183.38",
+        "creusement": "334907163775244.75",
+        "amelioration": "598969654134978.38",
         "recrutement": "17",
         "entretien": "0",
         "construction": "0",
@@ -360,6 +361,22 @@
           "obtenuAuCycle": 0,
           "registre": "pente"
         },
+        "seuil-neonelle-10": {
+          "obtenuAuCycle": 2,
+          "registre": "signes"
+        },
+        "seuil-neonelle-25": {
+          "obtenuAuCycle": 2,
+          "registre": "signes"
+        },
+        "seuil-neonelle-50": {
+          "obtenuAuCycle": 2,
+          "registre": "signes"
+        },
+        "seuil-neonelle-100": {
+          "obtenuAuCycle": 2,
+          "registre": "signes"
+        },
         "franchissement-premiere-eclosion": {
           "obtenuAuCycle": 1,
           "registre": "signes"
@@ -391,15 +408,15 @@
         "ombre",
         "neonelle"
       ],
-      "manaAmbiant": "9.26329210284287e10",
+      "manaAmbiant": "3.37552903853217e10",
       "heuresHorsLigneCreditees": "0",
       "ameliorations": {
         "amelioration-globale": 7,
         "amelioration-vairon": 7,
-        "amelioration-loche": 6,
-        "amelioration-epinoche": 6,
-        "amelioration-chabot": 6,
-        "amelioration-lamproie": 6,
+        "amelioration-loche": 7,
+        "amelioration-epinoche": 7,
+        "amelioration-chabot": 7,
+        "amelioration-lamproie": 7,
         "amelioration-ombre": 6,
         "amelioration-neonelle": 6,
         "amelioration-archer": 6,
@@ -415,8 +432,7 @@
         "amelioration-bichir": 6,
         "amelioration-myxine": 6,
         "amelioration-chimere": 6,
-        "amelioration-coelacanthe": 6,
-        "amelioration-sejour": 3
+        "amelioration-coelacanthe": 6
       },
       "reliquesTrouvees": [
         "relique-noue-1",
@@ -477,6 +493,7 @@
         "gour-abris",
         "gour-vasques",
         "aven-veines",
+        "aven-eclat",
         "technique-pelle",
         "technique-geste",
         "technique-approche",
@@ -494,13 +511,13 @@
         },
         {
           "index": 1,
-          "dureeEcouleeSecondes": "5280",
+          "dureeEcouleeSecondes": "5220",
           "paliersOuverts": 18,
-          "productionPicParSeconde": "2.4935953889865e10",
-          "souffleGagne": "1.57911e5"
+          "productionPicParSeconde": "2.64319444581636e10",
+          "souffleGagne": "1.62579e5"
         }
       ],
-      "secondesDepuisDernierSucces": "11580",
+      "secondesDepuisDernierSucces": "11520",
       "intervallesEntreSucces": []
     }
   },

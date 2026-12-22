@@ -483,8 +483,9 @@ namespace IdlePond.Simulateur
                 if (!Economie.EstBloque(etat)) return false;
                 return etat.Cycle.AcquisDeSejour >= politique.FractionDeSaturationPourRenaitre * Constantes.ACQUIS_MAX;
             }
-            // Sans capacité (spec §3.5) : tout creusé, ou le joueur attentif piétine au mur — la
-            // même règle que le signal du jeu (`Renaissance.PreteARenaitre`), seuils de la politique.
+            // Sans capacité (spec §3.5) : tout creusé, ou le joueur attentif piétine au mur — la règle
+            // du signal du jeu (`Renaissance.Pietine`), seuils de la politique, sans le critère du prix
+            // (ce joueur dépense tout en niveaux : le creux lui paraît toujours proche).
             return Economie.ToutEstCreuse(etat)
                 || Renaissance.Pietine(etat, politique.VieMinimaleAvantDeRenaitreSecondes,
                     politique.AttenteMaxAvantDeRenaitreSecondes, politique.PartDeLaVieAvantDeRenaitre);

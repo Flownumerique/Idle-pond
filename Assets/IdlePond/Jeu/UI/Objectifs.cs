@@ -39,8 +39,9 @@ namespace IdlePond.Jeu.UI
             var mana = etat.Cycle.ManaCourant;
 
             if (Economie.ToutEstCreuse(etat))
+                // Sans capacité (revue finale I2) : l'offrande a un prix, la jauge le suit.
                 return new Objectif(GenreDObjectif.Pierre, E.OBJECTIF_PIERRE,
-                    Progression.Part(mana, Economie.Contenance(etat)), null, Tiroir.Aucun);
+                    Progression.Part(mana, Pierre.Prix(etat)), null, Tiroir.Aucun, Constantes.CONTENANCE_ACTIVE ? null : Pierre.Prix(etat));
 
             if (!etat.Cycle.Especes.Values.Any(e => e.Debloquee))
             {

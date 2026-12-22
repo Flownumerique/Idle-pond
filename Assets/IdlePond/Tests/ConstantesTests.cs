@@ -48,7 +48,7 @@ namespace IdlePond.Tests
         [Test, Description("la sauvegarde Unity est en version 3 depuis l'échange de la file et des galeries (#164)")]
         public void La_sauvegarde_Unity_est_en_version_3()
         {
-            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(3));
+            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(4));
         }
 
         [Test, Description("chaque lieu livré a sa durée d'expédition et sa chance de relique")]

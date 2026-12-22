@@ -51,8 +51,9 @@ l'état initial). Une sauvegarde ancienne, sans ce champ, le relit à 0 : sa vie
 avant, une fois.
 
 ### 3.4 La pierre (approuvé)
-Une offrande coûte un prix fixe : `CoutBaseDuPalier(NOMBRE_DE_PALIERS + offrandes)`, la pente de
-creuser, un cran de plus à chaque offrande. `PeutDedier` : pierre atteinte et mana ≥ prix ;
+Une offrande coûte un prix fixe : `CoutBaseDuPalier(NOMBRE_DE_PALIERS) × 1,5^offrandes` (amendé le
+2026-12-22 : la pente des creux, ×4,5, rendait la huitième hors d'atteinte ; les huit prennent
+environ 7,8 h au débit du fond). `PeutDedier` : pierre atteinte et mana ≥ prix ;
 `Dedier` retire ce prix (plus « tout le mana »).
 
 ### 3.5 Le simulateur et la mesure
