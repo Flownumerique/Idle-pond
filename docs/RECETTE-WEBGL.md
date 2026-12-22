@@ -310,6 +310,16 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 117 | #31 | Onglet Tribus au Gour : la Noue et le Gour dans une seule liste ; toucher le nom d'une tribu | toutes les tribus atteintes à la suite, l'icône du lieu devant le nom, la jauge « niveau / prochain seuil » ; le détail (production, seuil, liens) s'ouvre et se ferme au toucher du nom ; une tribu de la Noue s'achète depuis le Gour | vie1-gour | E |
 | 118 | #32 | Onglet Améliorations au Gour ; lien d'un lieu depuis la carte des profondeurs | les améliorations de la Noue puis du Gour à la suite, l'effet d'abord (« +10 % de mana », « −8 % pour creuser »), « Nom · Lieu · rang » dessous, nouveaux noms ; le détail s'ouvre au toucher ; un lien amène son lieu en vue ; aucune amélioration d'un lieu non atteint | vie1-gour | E |
 
+### 3.21 Sans capacité de mana (22 décembre, décision de l'auteur)
+
+[Design](superpowers/specs/2026-12-21-sans-contenance-et-souffle-design.md) §3.6, [mesure](RESULTATS.md) Finding 28. Suites Unity vertes et captures ; **non testé** sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 119 | — | Partie neuve puis vie 1 au Gour ; laisser tourner 20 min | aucune jauge de capacité dans la barre ; la fiche du héros n'a ni « Rester t'a gagné » ni tuile de capacité ; le mana monte sans plafond ; le premier creux du Gour coûte nettement plus que ceux de la Noue | vie1-gour | R |
+| 120 | — | Vie 1 au mur (rester 20 min sans creuser), puis rentrer dans l'œuf ; jouer la vie 2 | l'objectif devient « La roche résiste : rentrer dans l'œuf » ; la vie 2 rejoint le palier record en quelques minutes puis avance de quelques paliers | vie1-prete-a-renaitre | E |
+| 121 | — | Au fond : dédier deux fois à la pierre | le bouton montre le prix ; l'offrande ne prend que lui, le reste du mana reste ; la suivante coûte plus | fond | E |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3
