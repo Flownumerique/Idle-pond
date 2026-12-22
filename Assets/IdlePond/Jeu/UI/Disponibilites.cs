@@ -61,26 +61,15 @@ namespace IdlePond.Jeu.UI
         }
 
         /// <summary>
-        /// Dédier à la pierre (#56, précision de l'auteur du 2026-12-10) : la vraie condition est
-        /// `Pierre.PeutDedier` — la mare pleine à la contenance DU MOMENT, qui peut encore monter
-        /// avec l'acquis de séjour. L'attente est donc cherchée sur cette condition même, rejouée
-        /// par le réducteur, et non sur la contenance d'aujourd'hui. Hors de portée (pierre non
-        /// atteinte), ou si rien n'y mène dans l'horizon : pas d'estimation.
+        /// Dédier à la pierre : un achat en mana au prix de l'offrande (`Pierre.Prix`, 2026-12-22,
+        /// sans capacité). Hors de portée (pierre non atteinte) : pas d'estimation. Avec la
+        /// capacité, la condition était la mare pleine à la contenance du moment (#56).
         /// </summary>
         public static Disponibilite PourDedier(EtatJeu etat)
         {
-            var contenance = Economie.Contenance(etat);
-            if (!Pierre.Atteinte(etat)) return SousCondition(contenance, null);
-            var mana = etat.Cycle.ManaCourant;
-            var part = Progression.Part(mana, contenance);
-            if (Pierre.PeutDedier(etat)) return new Disponibilite(CauseDeBlocage.Aucune, contenance, Decimal.Zero, 1);
-            var manque = contenance.Sub(mana);
-            if (!Economie.ProductionTotaleParSeconde(etat).Gt(0))
-                return new Disponibilite(CauseDeBlocage.ProductionNulle, contenance, manque, part);
-            var attente = Attente(etat, Pierre.PeutDedier, contenance);
-            return attente == null
-                ? new Disponibilite(CauseDeBlocage.Contenance, contenance, manque, part)
-                : new Disponibilite(CauseDeBlocage.ManqueDeMana, contenance, manque, part, attente);
+            var prix = Pierre.Prix(etat);
+            if (!Pierre.Atteinte(etat)) return SousCondition(prix, null);
+            return EnMana(etat, prix);
         }
 
         /// Un achat en Souffle : il ne s'attend pas, il se gagne en rentrant dans l'œuf.

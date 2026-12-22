@@ -927,7 +927,6 @@ namespace IdlePond.Noyau.Donnees
             public const string PASSAGE_DES_LOCHES_OUVERT = "La vase s’écarte : le passage des loches est ouvert.";
             public const string PASSAGE_DES_LOCHES_TIENT = "La vase est dégagée : les loches vont et viennent dans leur passage.";
             public const string DEDIER = "Dédier à la pierre";
-            public const string DEDIER_QUAND_PLEINE = "Quand la mare est pleine";
             public const string OFFRANDES_UNE = "1 offrande";
             public const string OFFRANDES_PLUSIEURS = "{0} offrandes";
             // Le générique (2026-12-02) : PROVISOIRE, d'après le Codex §4, acte IX et « Ce qui reste devant lui ».

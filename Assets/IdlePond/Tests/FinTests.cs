@@ -15,7 +15,7 @@ namespace IdlePond.Tests
     {
         static EtatJeu Depart() => Reducteur.EtatInitial(1, Assises.PALIERS_LIVRES);
 
-        /// Tout est creusé dans cette vie ; la mare pleine si demandé.
+        /// Tout est creusé dans cette vie ; de quoi payer l'offrande si demandé (`pleine`), la moitié sinon.
         static EtatJeu AuFond(bool pleine, int offrandes = 0)
         {
             var e = Depart();
@@ -24,8 +24,8 @@ namespace IdlePond.Tests
                 Cycle = e.Cycle with { PaliersOuverts = Constantes.NOMBRE_DE_PALIERS },
                 Permanent = e.Permanent with { ProfondeurMaxAtteinte = Constantes.NOMBRE_DE_PALIERS, Offrandes = offrandes },
             };
-            var contenance = Economie.Contenance(e);
-            return e with { Cycle = e.Cycle with { ManaCourant = pleine ? contenance : contenance.Mul(0.5) } };
+            var prix = Pierre.Prix(e);
+            return e with { Cycle = e.Cycle with { ManaCourant = pleine ? prix : prix.Mul(0.5) } };
         }
 
         [Test, Description("la pierre n'est atteinte que quand tout est creusé dans cette vie")]
@@ -35,12 +35,30 @@ namespace IdlePond.Tests
             Assert.That(Pierre.Atteinte(AuFond(pleine: false)), Is.True);
         }
 
-        [Test, Description("une offrande demande la mare pleine, la vide entière, et se compte")]
-        public void Dedier_demande_la_mare_pleine_et_la_vide()
+        [Test, Description("sans capacité (2026-12-22) : l'offrande coûte le palier sous le fond, un cran de plus à chaque fois")]
+        public void L_offrande_coute_le_palier_sous_le_fond()
+        {
+            Assert.That(Pierre.Prix(AuFond(false)).ToNumber(), Is.EqualTo(Economie.CoutBaseDuPalier(Constantes.NOMBRE_DE_PALIERS).ToNumber()).Within(1e-9).Percent);
+            Assert.That(Pierre.Prix(AuFond(false, 3)).ToNumber(), Is.EqualTo(Economie.CoutBaseDuPalier(Constantes.NOMBRE_DE_PALIERS + 3).ToNumber()).Within(1e-9).Percent);
+        }
+
+        [Test, Description("sans capacité (2026-12-22) : l'offrande ne prend que son prix")]
+        public void L_offrande_ne_prend_que_son_prix()
+        {
+            var e = AuFond(pleine: true);
+            var prix = Pierre.Prix(e);
+            e = e with { Cycle = e.Cycle with { ManaCourant = prix.Mul(3) } };
+            var apres = Reducteur.Dedier(e);
+            Assert.That(apres.Cycle.ManaCourant.ToNumber(), Is.EqualTo(prix.Mul(2).ToNumber()).Within(1e-9).Percent);
+            Assert.That(apres.Permanent.Offrandes, Is.EqualTo(1));
+        }
+
+        [Test, Description("une offrande demande son prix, le prend, et se compte")]
+        public void Dedier_demande_son_prix()
         {
             var amoitie = AuFond(pleine: false);
             Assert.That(Pierre.PeutDedier(amoitie), Is.False);
-            Assert.That(Reducteur.Dedier(amoitie), Is.SameAs(amoitie), "à moitié pleine : rien");
+            Assert.That(Reducteur.Dedier(amoitie), Is.SameAs(amoitie), "sans le prix : rien");
             Assert.That(Reducteur.Dedier(Depart()), Is.SameAs(Depart()).Or.Property("Permanent").Property("Offrandes").EqualTo(0));
 
             var pleine = AuFond(pleine: true);
@@ -54,7 +72,7 @@ namespace IdlePond.Tests
         public void Loin_de_la_pierre_dedier_ne_fait_rien()
         {
             var e = Depart();
-            e = e with { Cycle = e.Cycle with { ManaCourant = Economie.Contenance(e) } };
+            e = e with { Cycle = e.Cycle with { ManaCourant = Pierre.Prix(e).Mul(10) } };
             Assert.That(Reducteur.Dedier(e), Is.SameAs(e));
         }
 
