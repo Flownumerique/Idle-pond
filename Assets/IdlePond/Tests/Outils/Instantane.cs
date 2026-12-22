@@ -98,7 +98,9 @@ namespace IdlePond.Tests.Outils
                 racine["derives"] = new JObject
                 {
                     ["production"] = D(Economie.ProductionTotaleParSeconde(etat)),
-                    ["contenance"] = D(Economie.Contenance(etat)),
+                    // Capacité éteinte : « sans limite », pas l'infini, dont l'exposant s'écrit autrement
+                    // sous Unity et sous .NET 8 (CI du 2026-12-22).
+                    ["contenance"] = Constantes.CONTENANCE_ACTIVE ? D(Economie.Contenance(etat)) : "sans limite",
                     ["partDeContenance"] = Economie.PartDeContenance(etat),
                     ["eauTroublee"] = Economie.EauTroublee(etat),
                     ["estBloque"] = Economie.EstBloque(etat),
