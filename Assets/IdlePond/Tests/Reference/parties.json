@@ -3554,7 +3554,7 @@
       "partDeContenance": 1.8562735969158805E-11,
       "eauTroublee": false,
       "estBloque": false,
-      "gainDeSoufflePrevu": "2.7e1"
+      "gainDeSoufflePrevu": "1.7e1"
      }
     },
     {
@@ -3637,7 +3637,7 @@
        7.8000000000000007,
        7.9300000000000006
       ],
-      "souffle": "1.37e2",
+      "souffle": "1.27e2",
       "contenanceMana": "1.0065105326428305e17",
       "couches": [
        "noue",
@@ -3805,7 +3805,7 @@
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
         "productionPicParSeconde": "7.57277419869798e2",
-        "souffleGagne": "2.7e1"
+        "souffleGagne": "1.7e1"
        }
       ],
       "secondesDepuisDernierSucces": 7800.0,
@@ -3905,7 +3905,7 @@
        7.8000000000000007,
        7.9300000000000006
       ],
-      "souffle": "1.17e2",
+      "souffle": "1.07e2",
       "contenanceMana": "1.0065105326428305e17",
       "couches": [
        "noue",
@@ -4077,7 +4077,7 @@
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
         "productionPicParSeconde": "7.57277419869798e2",
-        "souffleGagne": "2.7e1"
+        "souffleGagne": "1.7e1"
        }
       ],
       "secondesDepuisDernierSucces": 8400.0,
@@ -4089,7 +4089,7 @@
       "partDeContenance": 8.3733075184994436E-13,
       "eauTroublee": false,
       "estBloque": false,
-      "gainDeSoufflePrevu": "3.3e1"
+      "gainDeSoufflePrevu": "2.3e1"
      }
     },
     {
@@ -4172,7 +4172,7 @@
        7.8000000000000007,
        7.9300000000000006
       ],
-      "souffle": "1.5e2",
+      "souffle": "1.3e2",
       "contenanceMana": "3.3316947392938459e18",
       "couches": [
        "noue",
@@ -4344,14 +4344,14 @@
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
         "productionPicParSeconde": "7.57277419869798e2",
-        "souffleGagne": "2.7e1"
+        "souffleGagne": "1.7e1"
        },
        {
         "index": 2,
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
         "productionPicParSeconde": "1.13072929816175e3",
-        "souffleGagne": "3.3e1"
+        "souffleGagne": "2.3e1"
        }
       ],
       "secondesDepuisDernierSucces": 12000.0,
@@ -4451,7 +4451,7 @@
        7.8000000000000007,
        7.9300000000000006
       ],
-      "souffle": "7e1",
+      "souffle": "5e1",
       "contenanceMana": "3.3316947392938459e18",
       "couches": [
        "noue",
@@ -4628,14 +4628,14 @@
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
         "productionPicParSeconde": "7.57277419869798e2",
-        "souffleGagne": "2.7e1"
+        "souffleGagne": "1.7e1"
        },
        {
         "index": 2,
         "dureeEcouleeSecondes": 4200.0,
         "paliersOuverts": 1,
         "productionPicParSeconde": "1.13072929816175e3",
-        "souffleGagne": "3.3e1"
+        "souffleGagne": "2.3e1"
        }
       ],
       "secondesDepuisDernierSucces": 12600.0,
@@ -4647,7 +4647,7 @@
       "partDeContenance": 3.8349875275023928E-14,
       "eauTroublee": false,
       "estBloque": false,
-      "gainDeSoufflePrevu": "4.1e1"
+      "gainDeSoufflePrevu": "3.1e1"
      }
     }
    ]
@@ -5314,49 +5314,49 @@
       "dureeEcouleeSecondes": 12540.0,
       "paliersOuverts": 15,
       "productionPicParSeconde": "8.28391000536377e11",
-      "souffleGagne": "9.10159e5"
+      "souffleGagne": "9.10127e5"
      },
      {
       "index": 2,
       "dureeEcouleeSecondes": 13620.0,
       "paliersOuverts": 19,
       "productionPicParSeconde": "8.66558619000888e20",
-      "souffleGagne": "2.9437367732e10"
+      "souffleGagne": "2.943733507e10"
      },
      {
       "index": 3,
       "dureeEcouleeSecondes": 14940.0,
       "paliersOuverts": 24,
       "productionPicParSeconde": "1.40842287384334e32",
-      "souffleGagne": "1.1867699329875778e16"
+      "souffleGagne": "1.18676990498875e16"
      },
      {
       "index": 4,
       "dureeEcouleeSecondes": 16260.0,
       "paliersOuverts": 28,
       "productionPicParSeconde": "2.4519703464313e45",
-      "souffleGagne": "4.95173741875647e22"
+      "souffleGagne": "4.95173741663169e22"
      },
      {
       "index": 5,
       "dureeEcouleeSecondes": 17880.0,
       "paliersOuverts": 33,
       "productionPicParSeconde": "4.01369852876595e60",
-      "souffleGagne": "2.0034217051749112e30"
+      "souffleGagne": "2.00342170516224e30"
      },
      {
       "index": 6,
       "dureeEcouleeSecondes": 19740.0,
       "paliersOuverts": 38,
       "productionPicParSeconde": "1.34176819639641e78",
-      "souffleGagne": "1.1583471830139744e39"
+      "souffleGagne": "1.15834718301392e39"
      },
      {
       "index": 7,
       "dureeEcouleeSecondes": 21480.0,
       "paliersOuverts": 42,
       "productionPicParSeconde": "2.37247956281189e97",
-      "souffleGagne": "4.8708105719806944e48"
+      "souffleGagne": "4.87081057198069e48"
      },
      {
       "index": 8,

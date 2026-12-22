@@ -2015,7 +2015,7 @@
      "partDeContenance": 1.1389572830189098E-11,
      "eauTroublee": false,
      "estBloque": false,
-     "gainDeSoufflePrevu": "1.3e1"
+     "gainDeSoufflePrevu": "0e0"
     }
    }
   },
@@ -2275,7 +2275,7 @@
      "partDeContenance": 2.5194562598203942E-11,
      "eauTroublee": false,
      "estBloque": false,
-     "gainDeSoufflePrevu": "1.3e1"
+     "gainDeSoufflePrevu": "0e0"
     }
    }
   }
