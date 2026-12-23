@@ -114,7 +114,8 @@ namespace IdlePond.Jeu
         static void RembourserLeSejour(JObject contenu)
         {
             if (!(contenu["permanent"] is JObject permanent) || !(permanent["ameliorations"] is JObject ameliorations)) return;
-            var rang = Entier(ameliorations[AmeliorationsDeRenaissance.SEJOUR_ID], 0);
+            // Borné au dernier rang que le jeu a jamais vendu : une save importée ne fait pas tourner la boucle sans fin.
+            var rang = Math.Min(Entier(ameliorations[AmeliorationsDeRenaissance.SEJOUR_ID], 0), Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR);
             if (rang <= 0) return;
             var rendu = Decimal.Zero;
             for (var k = 0; k < rang; k++)

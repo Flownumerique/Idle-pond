@@ -345,6 +345,20 @@ namespace IdlePond.Tests
             Assert.That(encore.Permanent.Souffle.ToNumber(), Is.EqualTo(7 + paye).Within(1e-9));
         }
 
+        [Test, Description("v3 → v4 : un rang de séjour démesuré (save importée) est borné au dernier rang vendu")]
+        public void Le_remboursement_du_sejour_est_borne()
+        {
+            Assume.That(Constantes.CONTENANCE_ACTIVE, Is.False);
+            var contenu = Persistance.Serialiser(Reducteur.EtatInitial(0)).Contenu;
+            contenu["permanent"]["souffle"] = Persistance.SerialiserDecimal(Decimal.Zero);
+            contenu["permanent"]["ameliorations"] = new JObject { [AmeliorationsDeRenaissance.SEJOUR_ID] = int.MaxValue };
+            var relu = Persistance.Deserialiser(new SaveSerialisee(3, contenu), Reducteur.EtatInitial(0));
+            var attendu = Decimal.Zero;
+            for (var k = 0; k < Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR; k++)
+                attendu = attendu.Add(new Decimal(Constantes.SOUFFLE_COUT_D_AMELIORATION_DE_SEJOUR).Mul(Decimal.Pow(Constantes.RATIO_COUT_D_AMELIORATION_DE_SEJOUR, k)));
+            Assert.That(relu.Permanent.Souffle.ToNumber(), Is.EqualTo(attendu.ToNumber()).Within(attendu.ToNumber() * 1e-9));
+        }
+
         [Test, Description("une save d’une version inconnue refuse de se charger en silence")]
         public void Une_save_d_une_version_inconnue_refuse_de_se_charger_en_silence()
         {
