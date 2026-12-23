@@ -68,34 +68,34 @@ namespace IdlePond.Tests
             int? vieDuRefuge = null;
             var moments = new List<Moment>
             {
-                new Moment { Id = "vie1-deux-tribus", Lignes = "21, 39, 63, 89", Titre = "Vie 1 : deux tribus dans la Noue",
+                new Moment { Id = "vie1-deux-tribus", Lignes = "21, 39, 63, 89, 112", Titre = "Vie 1 : deux tribus dans la Noue",
                     Pourquoi = "ligne et fiche d'espèce (#31), deux rythmes de production, achats et attente (#56)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && Debloquees(e) >= 2 },
-                new Moment { Id = "vie1-gour", Lignes = "25, 41, 43, 50, 62, 64, 65, 80, 92", Titre = "Vie 1 : la percée vers le Gour faite",
+                new Moment { Id = "vie1-gour", Lignes = "25, 41, 43, 50, 62, 64, 65, 80, 92, 93, 94, 96, 99, 100, 102, 103, 104, 105, 106, 108, 113, 114, 115, 116, 117, 118, 119, 122, 123, 127, 128", Titre = "Vie 1 : la percée vers le Gour faite",
                     Pourquoi = "carte des profondeurs (#41), revisiter un étage (#28), cadrages (#29, #34)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && e.Cycle.PaliersOuverts > premierDuGour },
-                new Moment { Id = "vie1-prete-a-renaitre", Lignes = "23, 40, 47, 48, 67, 78, 90", Titre = "Vie 1 : bloquée, prête à renaître",
+                new Moment { Id = "vie1-prete-a-renaitre", Lignes = "23, 40, 47, 48, 67, 78, 90, 120, 125, 126", Titre = "Vie 1 : bloquée, prête à renaître",
                     Pourquoi = "l'œuf, rester ou renaître, bilan (#44, #115), historique des vies ensuite (#45)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && DoitRenaitre(e, politique) },
-                new Moment { Id = "expedition-en-route", Lignes = "22, 42, 49, 66, 72, 74", Titre = "Une expédition en route",
+                new Moment { Id = "expedition-en-route", Lignes = "22, 42, 49, 66, 72, 74, 97", Titre = "Une expédition en route",
                     Pourquoi = "widget du voyage, retour et rendement 95–125 % (#43, #65), avertissement de l'œuf",
                     Atteint = e => e.Cycle.Expedition != null },
-                new Moment { Id = "aven-echos", Lignes = "35, 45, 55, 57, 58, 75, 76, 77", Titre = "L'Aven, quatre creux ouverts",
+                new Moment { Id = "aven-echos", Lignes = "35, 45, 55, 57, 58, 75, 76, 77, 98, 101", Titre = "L'Aven, quatre creux ouverts",
                     Pourquoi = "échos du récif (#85), tribus III (#131), éveils (#134), corps de l'alevin (#63)",
                     Atteint = e => e.Cycle.PaliersOuverts >= premierDeLAven + 4 },
                 new Moment { Id = "refuge-propose", Lignes = "59, 60, 82, 83, 84, 85", Titre = "Le refuge proposé, pas encore bâti",
                     Pourquoi = "l'arche affaissée, la fiche du refuge, Lobé (#73, #74, #133)",
                     Atteint = e => Refuges.EstDecouvert(e, refuge.Id) && !Refuges.EstRealise(e, refuge.Id) },
-                new Moment { Id = "refuge-realise", Lignes = "79, 86, 87", Titre = "Le refuge bâti",
+                new Moment { Id = "refuge-realise", Lignes = "79, 86, 87, 124", Titre = "Le refuge bâti",
                     Pourquoi = "l'arche tenue, l'éclair de Sève, Feuille puis Bossu (#74, #133)",
                     Atteint = e => Refuges.EstRealise(e, refuge.Id) },
-                new Moment { Id = "reveil-au-refuge", Lignes = "44, 61, 68, 69, 70, 88", Titre = "Première vie réveillée au refuge",
+                new Moment { Id = "reveil-au-refuge", Lignes = "44, 61, 68, 69, 70, 88, 110", Titre = "Première vie réveillée au refuge",
                     Pourquoi = "premier retour à la Noue (#77), échos des automatismes (#99)",
                     Atteint = e => vieDuRefuge.HasValue && e.Permanent.NombreDeRenaissances > vieDuRefuge.Value },
                 new Moment { Id = "saumure", Lignes = "56", Titre = "La Saumure atteinte",
                     Pourquoi = "tribus VI (#131), fin du récit proche",
                     Atteint = e => e.Cycle.PaliersOuverts > premierDeLaSaumure },
-                new Moment { Id = "fond", Lignes = "24, 91", Titre = "Le fond : tout est creusé",
+                new Moment { Id = "fond", Lignes = "24, 91, 95, 107, 121", Titre = "Le fond : tout est creusé",
                     Pourquoi = "offrandes, générique, retour à la mare (recette §3.4 n° 24)",
                     Atteint = e => Economie.ToutEstCreuse(e) },
             };
@@ -116,7 +116,7 @@ namespace IdlePond.Tests
             // Les parties qui ne sortent pas du joueur simulé : une partie neuve, et le fond avec ses dons.
             var parties = new List<Moment>
             {
-                new Moment { Id = "neuve", Lignes = "9, 10, 11, 12, 13, 14, 15, 19, 46, 81", Titre = "Partie neuve",
+                new Moment { Id = "neuve", Lignes = "9, 10, 11, 12, 13, 14, 15, 19, 46, 81, 109, 111", Titre = "Partie neuve",
                     Pourquoi = "premiers gestes chronométrés (#21, #22), sauvegarde et reprise (#50) ; vider IndexedDB suffit aussi",
                     Etat = Reducteur.EtatInitial(GRAINE, Assises.PALIERS_LIVRES) },
             };
