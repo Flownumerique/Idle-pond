@@ -334,6 +334,18 @@ PR #250 et #251, demandes de l'auteur du 23 décembre. **Ni compilé ni testé**
 | 127 | — | Réglages ▸ Sauvegarde : « Tout effacer », confirmer ; recharger la page | sous « Effacer la partie », la ligne « Tout effacer », confirmation en deux temps ; après : partie neuve, réglages par défaut (son, affichage), la mare vue comme au premier lancement ; après rechargement, rien de l'ancienne partie ne revient (ni partie, ni réglages, ni copie de secours proposée) | vie1-gour | R |
 | 128 | — | « Effacer la partie » (l'ancien bouton) puis recharger | inchangé : partie neuve, réglages gardés, copie de l'ancienne partie à côté de la sauvegarde | vie1-gour | R |
 
+### 3.23 Monde continu : le passage des loches (#190, étape 4f)
+
+Tranche pilote de la Noue ([dossier 4d](etudes/2026-12-18-monde-continu-4d-arbitrages.md)). Prix provisoire 1 991 mana (×1), achat unique, aucun effet de production. Quatre parties dédiées, tirées du joueur simulé puis de la vraie transition du noyau. Résultats : **non testé** sur appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 129 | #190, #55 | ouvrir Explorer ; regarder la paroi droite du creux 3 ; toucher la fente | Explorer présent (il n'existe pas dans une partie neuve) ; tuile « Passage des loches · Découvert », la phrase des loches, prix 1 991 et ce qui manque, « Ouvrir » éteint ; dans la scène, une fente obstruée, sans cadenas ; le toucher n'offre aucun paiement | n4-decouvert | E |
+| 130 | #190, #56 | Explorer ▸ Passage des loches ▸ « Ouvrir » | un débit de 1 991 mana exactement ; la tuile passe à « Ouvert » avec sa phrase, sans bouton ; la poche s'ouvre dans la scène ; production et Souffle inchangés | n4-payable | E |
+| 131 | #190 | double appui rapide sur « Ouvrir » ; refaire au clavier (Entrée puis Espace) | un seul débit, aucun second achat | n4-payable | R |
+| 132 | #190, #50 | recharger la page ; puis rentrer dans l'œuf et renaître | après rechargement, toujours ouvert ; après la renaissance, Explorer reste, la tuile du passage a disparu, la poche est refermée | n4-ouvert | R |
+| 133 | #190 | Explorer, puis creuser jusqu'au creux 3 | Explorer visible, aucune tuile ni poche dessinée tant que le creux 3 est fermé ; Creuser reste possible (aucune impasse) ; au creux 3 rouvert, « Découvert » revient, prix inchangé, à repayer | n4-hors-d-atteinte | E |
+
 ## 4. Après chaque correction
 
 Rejouer EditMode et PlayMode complets, le script gabarit, puis seulement les lignes de §3

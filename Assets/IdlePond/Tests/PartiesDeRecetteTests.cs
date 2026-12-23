@@ -65,6 +65,7 @@ namespace IdlePond.Tests
                 return n;
             }
 
+            var loches = RegistreDesCavites.ParId(RegistreDesCavites.PASSAGE_DES_LOCHES);
             int? vieDuRefuge = null;
             var moments = new List<Moment>
             {
@@ -74,6 +75,20 @@ namespace IdlePond.Tests
                 new Moment { Id = "vie1-gour", Lignes = "25, 41, 43, 50, 62, 64, 65, 80, 92, 93, 94, 96, 99, 100, 102, 103, 104, 105, 106, 108, 113, 114, 115, 116, 117, 118, 119, 122, 123, 127, 128", Titre = "Vie 1 : la percée vers le Gour faite",
                     Pourquoi = "carte des profondeurs (#41), revisiter un étage (#28), cadrages (#29, #34)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && e.Cycle.PaliersOuverts > premierDuGour },
+                // Le passage des loches (N-4, #190 étape 4f) : découvert sans le mana, puis payable, puis
+                // hors d'atteinte après une renaissance (Explorer gardé, creux 3 refermé).
+                new Moment { Id = "n4-decouvert", Lignes = "129", Titre = "Vie 1 : le passage des loches découvert, pas encore payable",
+                    Pourquoi = "première apparition d'Explorer, la cavité soupçonnée, le prix et ce qui manque (#190, #55)",
+                    Atteint = e => e.Permanent.NombreDeRenaissances == 0 && Cavites.EstDecouverte(e, loches)
+                                   && e.Cycle.ManaCourant.Lt(Cavites.Prix(loches)) },
+                new Moment { Id = "n4-payable", Lignes = "130, 131", Titre = "Vie 1 : le passage des loches payable",
+                    Pourquoi = "ouvrir la cavité depuis Explorer, un seul débit, aucun second achat (#190, #56)",
+                    Atteint = e => e.Permanent.NombreDeRenaissances == 0 && Cavites.EstDecouverte(e, loches)
+                                   && !Cavites.EstOuverte(e, loches) && e.Cycle.ManaCourant.Gte(Cavites.Prix(loches)) },
+                new Moment { Id = "n4-hors-d-atteinte", Lignes = "133", Titre = "Vie 2 : le passage connu, son creux refermé",
+                    Pourquoi = "Explorer gardé après la renaissance, la cavité ni dessinée ni achetable tant que le creux 3 est fermé (#190)",
+                    Atteint = e => e.Permanent.NombreDeRenaissances >= 1 && Cavites.ExplorerEstRevele(e)
+                                   && Cavites.AEteDecouverte(e, loches) && !Cavites.EstDecouverte(e, loches) },
                 new Moment { Id = "vie1-prete-a-renaitre", Lignes = "23, 40, 47, 48, 67, 78, 90, 120, 125, 126", Titre = "Vie 1 : bloquée, prête à renaître",
                     Pourquoi = "l'œuf, rester ou renaître, bilan (#44, #115), historique des vies ensuite (#45)",
                     Atteint = e => e.Permanent.NombreDeRenaissances == 0 && DoitRenaitre(e, politique) },
@@ -121,6 +136,22 @@ namespace IdlePond.Tests
                     Etat = Reducteur.EtatInitial(GRAINE, Assises.PALIERS_LIVRES) },
             };
             foreach (var moment in moments) parties.Add(moment);
+
+            // Le passage ouvert : la vraie transition du noyau sur la partie où il est payable.
+            var payable = moments.Find(m => m.Id == "n4-payable")?.Etat;
+            if (payable != null)
+            {
+                var ouverte = Reducteur.OuvrirUneCavite(payable, RegistreDesCavites.PASSAGE_DES_LOCHES);
+                Assert.That(Cavites.EstOuverte(ouverte, loches), Is.True, "n4-ouvert : le passage doit s'ouvrir");
+                Assert.That(Reducteur.OuvrirUneCavite(ouverte, RegistreDesCavites.PASSAGE_DES_LOCHES), Is.SameAs(ouverte),
+                    "n4-ouvert : un second achat ne change rien");
+                parties.Insert(parties.IndexOf(moments.Find(m => m.Id == "n4-payable")) + 1, new Moment
+                {
+                    Id = "n4-ouvert", Lignes = "132", Titre = "Vie 1 : le passage des loches ouvert",
+                    Pourquoi = "la poche ouverte dans la scène, reprise de la partie, puis renaissance qui la referme (#190)",
+                    Etat = ouverte,
+                });
+            }
 
             var fond = moments.Find(m => m.Id == "fond")?.Etat;
             if (fond != null)
