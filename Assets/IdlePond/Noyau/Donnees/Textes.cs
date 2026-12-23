@@ -1148,6 +1148,21 @@ namespace IdlePond.Noyau.Donnees
             public const string TECHNIQUES = "Techniques";
             public const string PORTEE_PARTOUT = "Tous les lieux";
             public const string REDUCTION_NIVEAU = "Niveau {0} / {1}";
+            /// L'en-tête d'une amélioration de lieu (2026-12-23) : le gain réel du prochain rang, puis ce qu'elle touche.
+            public const string GAIN_DE_PRODUCTION = "+{0}\u00A0mana/s (+{1}\u00A0%)";
+            public const string MOINS_D_UN_DIXIEME = "< 0,1";
+            public const string GAIN_CREUSER = "creuser : {0} » {1}";
+            public const string GAIN_AMELIORER = "améliorer {0} : {1} » {2}";
+            public const string GAIN_ACCUEILLIR = "accueillir {0} : {1} » {2}";
+            public const string GAIN_GRANDIR = "grandir : {0} » {1}";
+            public const string PORTEE_TRIBUS_DU_LIEU = "tribus {0} +{1}\u00A0%/rang";
+            public const string PORTEE_TRIBUS_PARTOUT = "toutes les tribus +{0}\u00A0%/rang";
+            public const string PORTEE_GESTE_DANS = "{0} dans {1} −{2}\u00A0%/rang";
+            public const string PORTEE_GESTE_PARTOUT = "{0} −{1}\u00A0%/rang";
+            public const string GESTE_CREUSER = "creuser";
+            public const string GESTE_ACCUEILLIR = "accueillir";
+            public const string GESTE_AMELIORER = "améliorer";
+            public const string GESTE_GRANDIR = "grandir";
             /// L'effet réel d'un rang de plus (`Reductions.De`) : le geste touché, avant » après.
             public const string REDUCTION_CREUSER = "Prochaine descente : {0} » {1}";
             public const string REDUCTION_CREUSER_ACTUEL = "Prochaine descente : {0}";

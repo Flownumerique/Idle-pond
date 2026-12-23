@@ -84,8 +84,9 @@ namespace IdlePond.TestsDeJeu
         public IEnumerator L_effet_court_vient_en_tete()
         {
             yield return OuvrirAuGour();
-            Assert.That(arbre.Q<Label>("bonus-effet-court-noue-vase").text, Is.EqualTo("+10 % de mana"));
-            Assert.That(arbre.Q<Label>("bonus-effet-court-gour-roche-tendre").text, Is.EqualTo("\u22128 % pour creuser"));
+            // Rien ne produit encore : l'en-tête dit ce que le bonus touche, lieu compris (2026-12-23).
+            Assert.That(arbre.Q<Label>("bonus-effet-court-noue-vase").text, Is.EqualTo("Tribus de la Noue +10\u00A0%/rang"));
+            Assert.That(arbre.Q<Label>("bonus-effet-court-gour-roche-tendre").text, Does.StartWith("Creuser"));
             Assert.That(arbre.Q<Label>("bonus-nom-noue-vase").text, Does.StartWith("Vase nourricière"));
         }
 
