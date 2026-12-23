@@ -880,6 +880,8 @@ namespace IdlePond.Jeu.UI
         void ToutEffacer()
         {
             partie.ToutEffacer(Boucle.DossierDeSauvegarde());
+            // Le tampon tient encore des lignes de l'ancienne partie : elles ne se réécrivent pas.
+            Boucle.JournalCourant?.Vider();
             Boucle.JournalCourant?.Coupure("tout-efface", partie.Etat);
             reglages.Modifier(_ => Reglages.ParDefaut);
             regardEcrit = null;
