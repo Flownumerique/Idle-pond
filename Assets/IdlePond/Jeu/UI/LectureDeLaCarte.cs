@@ -61,8 +61,9 @@ namespace IdlePond.Jeu.UI
                 {
                     if (!Economie.BonusAuMaximum(etat, b)) aPrendre++;
                 }
-                else
+                else if (b.Cavite == null)
                 {
+                    // Un bonus de cavité (#190) ne s'ouvre pas à une maîtrise : la carte n'en annonce rien.
                     var requise = Math.Max(1, b.MaitriseRequise);
                     if (!prochaine.HasValue || requise < prochaine.Value) prochaine = requise;
                 }

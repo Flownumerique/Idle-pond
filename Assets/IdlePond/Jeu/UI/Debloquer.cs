@@ -174,8 +174,9 @@ namespace IdlePond.Jeu.UI
             carte.Maitrise.Add(repli);
 
             carte.Details = Elements.Conteneur("explorer-lieu-details");
-            // Ce que la maîtrise ouvre, dans l'ordre où elle l'ouvre.
-            foreach (var bonus in RegistreDesBonus.DuLieu(lieu.Id).OrderBy(b => b.MaitriseRequise))
+            // Ce que la maîtrise ouvre, dans l'ordre où elle l'ouvre. Un bonus de cavité (#190) ne
+            // s'ouvre pas à une maîtrise : sa cavité le dit, pas ces jalons.
+            foreach (var bonus in RegistreDesBonus.DuLieu(lieu.Id).Where(b => b.Cavite == null).OrderBy(b => b.MaitriseRequise))
             {
                 var jalon = new Jalon { Bonus = bonus };
                 jalon.Racine = Elements.Conteneur("carte-de-lieu-jalon");

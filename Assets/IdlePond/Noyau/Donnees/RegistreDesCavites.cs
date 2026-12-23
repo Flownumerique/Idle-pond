@@ -24,7 +24,7 @@ namespace IdlePond.Noyau.Donnees
 
         public static readonly IReadOnlyList<Cavite> Toutes = new[]
         {
-            // Creux 3 : celui des loches. Prix [P] (Q4 ouverte) : 1 × CoutBaseDuPalier(5).
+            // Creux 3 : celui des loches. Prix : 1 × CoutBaseDuPalier(5), Q4 rendue le 23 décembre 2026.
             new Cavite(PASSAGE_DES_LOCHES, "noue", Especes.ParId(LOCHE).Palier, CoteDeCavite.Droite, LOCHE,
                 new PrixDAmenagement(MonnaieDAmenagement.Mana, Constantes.CREUX_D_ANCRAGE_DU_PASSAGE_DES_LOCHES,
                     Constantes.FACTEUR_DE_PRIX_DU_PASSAGE_DES_LOCHES)),

@@ -147,7 +147,7 @@ namespace IdlePond.Tests
                     "n4-ouvert : un second achat ne change rien");
                 parties.Insert(parties.IndexOf(moments.Find(m => m.Id == "n4-payable")) + 1, new Moment
                 {
-                    Id = "n4-ouvert", Lignes = "132", Titre = "Vie 1 : le passage des loches ouvert",
+                    Id = "n4-ouvert", Lignes = "132, 134", Titre = "Vie 1 : le passage des loches ouvert",
                     Pourquoi = "la poche ouverte dans la scène, reprise de la partie, puis renaissance qui la referme (#190)",
                     Etat = ouverte,
                 });

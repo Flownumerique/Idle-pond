@@ -31,9 +31,11 @@ namespace IdlePond.Tests
         [Test, Description("les quatre ids lus par la scène sont les améliorations locales de la Noue, toutes")]
         public void Les_ids_sont_ceux_du_registre()
         {
-            Assert.That(RegistreDesBonus.DuLieu(NoueElargie.LIEU).Select(b => b.Id),
+            // Les galeries des loches (#190) n'élargissent pas la Noue : seules les quatre de la maîtrise.
+            var elargissent = RegistreDesBonus.DuLieu(NoueElargie.LIEU).Where(b => b.Cavite == null).ToList();
+            Assert.That(elargissent.Select(b => b.Id),
                 Is.EquivalentTo(new[] { NoueElargie.VASE, NoueElargie.HERBIER, NoueElargie.RACINES, NoueElargie.EAU_CALME }));
-            Assert.That(RegistreDesBonus.DuLieu(NoueElargie.LIEU).Sum(b => b.RangMax), Is.EqualTo(18));
+            Assert.That(elargissent.Sum(b => b.RangMax), Is.EqualTo(18));
         }
 
         [TestCase(0, 576, AspectDuLieu.Naturel)]

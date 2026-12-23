@@ -657,9 +657,11 @@ namespace IdlePond.Noyau
         public static int MaitrisePourLeBonus(EtatJeu etat, Bonus bonus) =>
             bonus.Assise == null ? etat.Cycle.PaliersOuverts : MaitriseDuLieu(etat, Assises.ParId(bonus.Assise));
 
-        /// Le bonus est proposé : son lieu est atteint, et assez creusé.
+        /// Le bonus est proposé : son lieu est atteint, et assez creusé ; et sa cavité, s'il en
+        /// demande une, ouverte dans cette vie (#190, Q3 du 23 décembre 2026).
         public static bool BonusOuvert(EtatJeu etat, Bonus bonus) =>
-            MaitrisePourLeBonus(etat, bonus) >= Math.Max(1, bonus.MaitriseRequise);
+            MaitrisePourLeBonus(etat, bonus) >= Math.Max(1, bonus.MaitriseRequise)
+            && (bonus.Cavite == null || Cavites.EstOuverte(etat, RegistreDesCavites.ParId(bonus.Cavite)));
 
         public static bool BonusAuMaximum(EtatJeu etat, Bonus bonus) => RangDeBonus(etat, bonus.Id) >= bonus.RangMax;
 

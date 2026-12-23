@@ -499,6 +499,8 @@ namespace IdlePond.Noyau.Donnees
             ["noue-herbier"] = new("Herbier dense", "ce qui vit dans la Noue te donne {0} % de plus, par rang"),
             ["noue-racines"] = new("Racines-abris", "les racines abritent : ce qui vit dans la Noue te donne {0} % de plus, par rang"),
             ["noue-eau-calme"] = new("Eau dormante", "l'eau se pose : ce qui vit dans la Noue te donne {0} % de plus, par rang"),
+            // #190 : ne se propose qu'une fois le passage des loches ouvert. PROVISOIRE, comme son prix.
+            ["noue-galeries"] = new("Galeries des loches", "les loches creusent plus loin : ce qui vit dans la Noue te donne {0} % de plus, par rang"),
             ["gour-roche-tendre"] = new("Roche qui cède", "creuser le Gour coûte {0} % de moins, par rang"),
             ["gour-courant"] = new("Courant nourricier", "ce qui vit dans le Gour te donne {0} % de plus, par rang"),
             ["gour-abris"] = new("Abris d’accueil", "convaincre dans le Gour coûte {0} % de moins, par rang"),
@@ -921,7 +923,7 @@ namespace IdlePond.Noyau.Donnees
                 "Sous leurs terriers, les loches fouillent une fente que la vase a refermée. Derrière, l’eau continue.";
             public const string PASSAGE_DES_LOCHES_EFFET =
                 "Dégage la vase : la poche s’ouvre sur le puits, les loches y entrent et en sortent, et tu peux les y rejoindre. " +
-                "Ton mana n’y gagne rien.";
+                "Dans la Noue, une amélioration de plus se propose : les galeries des loches.";
             public const string PASSAGE_DES_LOCHES_UNE_FOIS = "Se paie une fois, en mana. À la renaissance, la vase revient.";
             public const string OUVRIR = "Ouvrir";
             /// Le creux des loches n'est pas rouvert dans cette vie : le bouton attend.
@@ -1194,6 +1196,8 @@ namespace IdlePond.Noyau.Donnees
             public const string MAITRISE = "Maîtrise";
             public const string MAITRISE_SUR = "{0} / {1}";
             public const string BONUS_S_OUVRE_A = "s’ouvre à la maîtrise {0}";
+            /// #190 : un bonus qui attend sa cavité, nommée seulement quand elle est découverte.
+            public const string BONUS_S_OUVRE_AVEC_LE_PASSAGE = "s’ouvre avec le passage des loches (Explorer)";
             /// #30 : ce que le prochain achat d'une amélioration de la Noue change dans le lieu
             /// (`docs/etudes/2026-12-09-noue-elargie.md`, §3 et §4). Une description, pas un bonus.
             public const string DANS_LA_NOUE_VASE = "Dans la Noue : un terrier de loches de plus.";

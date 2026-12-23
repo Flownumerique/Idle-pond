@@ -38,6 +38,11 @@ namespace IdlePond.Noyau.Donnees
             new Bonus("noue-herbier", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.15, 5, 2, 1, PrixDuPremierRang: 15, RatioDePrix: 3, Additif: true),
             new Bonus("noue-racines", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.20, 3, 3, 1, PrixDuPremierRang: 30, RatioDePrix: 3, Additif: true),
             new Bonus("noue-eau-calme", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.10, 5, 4, 1, PrixDuPremierRang: 50, RatioDePrix: 3, Additif: true),
+            // #190, Q3 de l'auteur (2026-12-23) : le passage des loches ouvert propose une
+            // amélioration de plus, dans la Noue, au même gabarit additif. [P] part, rangs et prix :
+            // mesurés dans `MesureDesGaleriesTests`, à valider par l'auteur avant fusion.
+            new Bonus("noue-galeries", "noue", GenreDeBonus.Production, TermeDeFormule.MultiplicateurDeLieu, 0.25, 3, 4, 4, PrixDuPremierRang: 1000, RatioDePrix: 3, Additif: true,
+                Cavite: RegistreDesCavites.PASSAGE_DES_LOCHES),
 
             // Les autres lieux (2026-12-14, #116 Q2) : le premier rang est ancré sur le creux qui
             // ouvre le bonus (premier palier du lieu + maîtrise − 1), déjà payé, donc sous la
