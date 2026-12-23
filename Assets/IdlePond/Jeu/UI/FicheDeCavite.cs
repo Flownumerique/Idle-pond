@@ -10,7 +10,7 @@ namespace IdlePond.Jeu.UI
     /// La fiche d'une cavité dans Explorer (2026-12-16, #190, fiche N-4 « le passage des loches ») :
     /// une cible achetable posée dans la carte de son lieu, comme la fiche du refuge. Inconnue, elle
     /// ne se montre pas (aucun indice, aucune silhouette). Découverte : son nom, son état, ce que
-    /// les loches montrent (une phrase de narrateur), l'effet en clair, le prix et « Ouvrir » avec
+    /// les loches montrent (une phrase de narrateur), l'effet en clair (l'amélioration qu'il propose, #190 Q3), le prix et « Ouvrir » avec
     /// sa raison d'attente (disponibilité commune, #56). Ouverte : un rappel, sans bouton.
     ///
     /// L'achat d'ouverture vit ici, jamais au toucher du décor (complément Explorer du

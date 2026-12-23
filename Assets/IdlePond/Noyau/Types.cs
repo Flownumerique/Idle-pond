@@ -219,7 +219,9 @@ namespace IdlePond.Noyau
     public sealed record Bonus(
         string Id, string Assise, GenreDeBonus Genre, TermeDeFormule? Terme, double Part,
         int RangMax, int MaitriseRequise, int PalierDePrix, CapaciteId? Capacite = null,
-        double? PrixDuPremierRang = null, double? RatioDePrix = null, bool Additif = false);
+        double? PrixDuPremierRang = null, double? RatioDePrix = null, bool Additif = false,
+        // #190 (2026-12-23, Q3 de l'auteur) : la cavité qu'il faut avoir ouverte dans cette vie ; null = aucune.
+        string Cavite = null);
 
     /* ─── État ────────────────────────────────────────────────────────────── */
 

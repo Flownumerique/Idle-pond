@@ -115,8 +115,11 @@ namespace IdlePond.Tests
         [Test, Description("#162 : la Noue, production seule et additive, ×3,35 au plus ; ses prix sont ceux d'une première vie")]
         public void La_noue_produit_seulement_et_additivement()
         {
-            var noue = RegistreDesBonus.Tous.Where(b => b.Assise == "noue").ToList();
+            // Les galeries (#190) attendent le passage des loches, pas une maîtrise : à part, plus bas.
+            var noue = RegistreDesBonus.Tous.Where(b => b.Assise == "noue" && b.Cavite == null).ToList();
             Assert.That(noue.Select(b => b.Id), Is.EquivalentTo(new[] { "noue-vase", "noue-herbier", "noue-racines", "noue-eau-calme" }));
+            var galeries = RegistreDesBonus.ParId("noue-galeries");
+            Assert.That(galeries.Genre == GenreDeBonus.Production && galeries.Additif && galeries.Terme == TermeDeFormule.MultiplicateurDeLieu, Is.True);
             Assert.That(noue.All(b => b.Genre == GenreDeBonus.Production && b.Additif && b.Terme == TermeDeFormule.MultiplicateurDeLieu), Is.True);
             Assert.That(noue.Sum(b => b.RangMax), Is.EqualTo(18), "les seuils de croissance 3 / 8 / 13 restent sur 18 rangs");
             var etat = EtatDeTravail.Creer();

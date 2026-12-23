@@ -197,6 +197,13 @@ namespace IdlePond.Jeu.UI
             return ajout;
         }
 
+        /// <summary>
+        /// La rangée se montre-t-elle ? Toujours, sauf un bonus de cavité (#190) : seulement quand
+        /// sa cavité est découverte ou ouverte dans cette vie. Inconnue, elle n'a pas de nom à dire.
+        /// </summary>
+        public static bool Visible(EtatJeu etat, Bonus bonus) =>
+            bonus.Cavite == null || Cavites.Lire(etat, bonus.Cavite) != EtatDeCavite.Inconnue;
+
         /// Un rang qu'on peut acheter là, maintenant : ouvert, pas au maximum, payable.
         public static bool Achetable(EtatJeu etat, Bonus bonus) =>
             Economie.BonusOuvert(etat, bonus) && !Economie.BonusAuMaximum(etat, bonus)
@@ -210,6 +217,10 @@ namespace IdlePond.Jeu.UI
                 var rang = Economie.RangDeBonus(etat, bonus.Id);
                 var ouvert = Economie.BonusOuvert(etat, bonus);
                 var auMax = Economie.BonusAuMaximum(etat, bonus);
+                // Un bonus de cavité ne se montre pas tant que sa cavité est inconnue : rien ne la révèle avant.
+                var visible = Visible(etat, bonus);
+                Elements.Montrer(rangee.Racine, visible);
+                if (!visible) continue;
 
                 Elements.Marquer(rangee.Racine, "verrouillee", !ouvert);
                 Elements.Poser(rangee.Niveau, Format.Remplir(E.REDUCTION_NIVEAU, rang, bonus.RangMax));
@@ -236,7 +247,8 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(rangee.Achat.Racine, ouvert && !auMax);
                 if (!ouvert)
                 {
-                    Elements.Poser(rangee.Indice, bonus.Assise == null
+                    Elements.Poser(rangee.Indice, bonus.Cavite != null ? E.BONUS_S_OUVRE_AVEC_LE_PASSAGE
+                        : bonus.Assise == null
                         ? Format.Remplir(E.TECHNIQUE_S_OUVRE_A, bonus.MaitriseRequise)
                         : Format.Remplir(E.BONUS_S_OUVRE_A, bonus.MaitriseRequise));
                     continue;

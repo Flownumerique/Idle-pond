@@ -336,14 +336,15 @@ PR #250 et #251, demandes de l'auteur du 23 décembre. **Ni compilé ni testé**
 
 ### 3.23 Monde continu : le passage des loches (#190, étape 4f)
 
-Tranche pilote de la Noue ([dossier 4d](etudes/2026-12-18-monde-continu-4d-arbitrages.md)). Prix provisoire 1 991 mana (×1), achat unique, aucun effet de production. Quatre parties dédiées, tirées du joueur simulé puis de la vraie transition du noyau. Résultats : **non testé** sur appareils.
+Tranche pilote de la Noue ([dossier 4d](etudes/2026-12-18-monde-continu-4d-arbitrages.md)). Prix 1 991 mana (×1, Q4 rendue le 23 décembre), achat unique ; ouvert, il propose une amélioration de la Noue, « Galeries des loches » (Q3 rendue le 23 décembre, chiffres à valider). Quatre parties dédiées, tirées du joueur simulé puis de la vraie transition du noyau. Résultats : **non testé** sur appareils.
 
 | # | Ticket | Geste / état | Attendu | Partie | Mode |
 |---|---|---|---|---|---|
-| 129 | #190, #55 | ouvrir Explorer ; regarder la paroi droite du creux 3 ; toucher la fente | Explorer présent (il n'existe pas dans une partie neuve) ; tuile « Passage des loches · Découvert », la phrase des loches, prix 1 991 et ce qui manque, « Ouvrir » éteint ; dans la scène, une fente obstruée, sans cadenas ; le toucher n'offre aucun paiement | n4-decouvert | E |
-| 130 | #190, #56 | Explorer ▸ Passage des loches ▸ « Ouvrir » | un débit de 1 991 mana exactement ; la tuile passe à « Ouvert » avec sa phrase, sans bouton ; la poche s'ouvre dans la scène ; production et Souffle inchangés | n4-payable | E |
+| 129 | #190, #55 | ouvrir Explorer ; regarder la paroi droite du creux 3 ; toucher la fente | Explorer présent (il n'existe pas dans une partie neuve) ; tuile « Passage des loches · Découvert », la phrase des loches, prix 1 991 et ce qui manque, « Ouvrir » éteint ; dans la scène, une fente obstruée, sans cadenas ; le toucher n'offre aucun paiement ; Mare ▸ Améliorations : « Galeries des loches » verrouillée, « s'ouvre avec le passage des loches (Explorer) » | n4-decouvert | E |
+| 130 | #190, #56 | Explorer ▸ Passage des loches ▸ « Ouvrir » | un débit de 1 991 mana exactement ; la tuile passe à « Ouvert » avec sa phrase, sans bouton ; la poche s'ouvre dans la scène ; production et Souffle inchangés ; dans Mare ▸ Améliorations, « Galeries des loches » devient achetable | n4-payable | E |
 | 131 | #190 | double appui rapide sur « Ouvrir » ; refaire au clavier (Entrée puis Espace) | un seul débit, aucun second achat | n4-payable | R |
-| 132 | #190, #50 | recharger la page ; puis rentrer dans l'œuf et renaître | après rechargement, toujours ouvert ; après la renaissance, Explorer reste, la tuile du passage a disparu, la poche est refermée | n4-ouvert | R |
+| 132 | #190, #50 | recharger la page ; puis rentrer dans l'œuf et renaître | après rechargement, toujours ouvert ; après la renaissance, Explorer reste, la tuile du passage a disparu, la poche est refermée, « Galeries des loches » absente de Mare ▸ Améliorations et ses rangs perdus | n4-ouvert | R |
+| 134 | #190, #162 | Mare ▸ Améliorations ▸ « Galeries des loches », acheter les trois rangs | en tête « +N mana/s (+x %) », dessous « Galeries des loches · tribus de la Noue +25 %/rang · r/3 » ; la barre monte du chiffre annoncé ; la carte des profondeurs n'en fait pas un jalon de maîtrise | n4-ouvert | E |
 | 133 | #190 | Explorer, puis creuser jusqu'au creux 3 | Explorer visible, aucune tuile ni poche dessinée tant que le creux 3 est fermé ; Creuser reste possible (aucune impasse) ; au creux 3 rouvert, « Découvert » revient, prix inchangé, à repayer | n4-hors-d-atteinte | E |
 
 ## 4. Après chaque correction

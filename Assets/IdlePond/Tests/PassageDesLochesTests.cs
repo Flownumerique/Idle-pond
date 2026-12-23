@@ -18,7 +18,8 @@ namespace IdlePond.Tests
     /// découverte relue sur l'état, l'ouverture payée une fois par vie et sans effet, la
     /// renaissance qui la referme et garde la découverte, la sauvegarde optionnelle, le prédicat
     /// d'Explorer, la fiche d'Explorer, et la parité du simulateur, qui ne l'ouvre jamais.
-    /// Le prix et l'absence d'effet sont PROVISOIRES ([P], Q3 et Q4 ouvertes).
+    /// Q4 rendue le 23 décembre (×1). Q3 : l'ouverture elle-même reste sans effet, mais elle propose
+    /// « Galeries des loches », une amélioration de la Noue (chiffres [P], à valider).
     /// </summary>
     public class PassageDesLochesTests
     {
@@ -363,6 +364,57 @@ namespace IdlePond.Tests
         public void L_ouverture_s_annonce()
         {
             Assert.That(Annonces.TexteDe(Partie.ANNONCE_DE_CAVITE + ID), Is.EqualTo(Textes.Ecran.PASSAGE_DES_LOCHES_OUVERT));
+        }
+
+        /* ─── Les galeries des loches (Q3 du 23 décembre) ──────────────────────────── */
+
+        static Bonus Galeries => RegistreDesBonus.ParId("noue-galeries");
+
+        [Test, Description("Q3 : les galeries ne s'ouvrent qu'avec le passage ouvert dans cette vie, et la renaissance les referme")]
+        public void Les_galeries_attendent_le_passage()
+        {
+            Assert.That(Galeries, Is.Not.Null);
+            Assert.That(Galeries.Assise, Is.EqualTo("noue"));
+            Assert.That(Galeries.Cavite, Is.EqualTo(ID));
+            Assert.That(Economie.BonusOuvert(Vie(6), Galeries), Is.False, "passage découvert, pas ouvert : fermé, même la Noue entière");
+            var ferme = Vie(6);
+            Assert.That(Reducteur.AcheterUnBonus(ferme, Galeries.Id), Is.SameAs(ferme), "le réducteur refuse");
+            var ouvert = Ouvert();
+            Assert.That(Economie.BonusOuvert(ouvert, Galeries), Is.True);
+            var achete = Reducteur.AcheterUnBonus(ouvert, Galeries.Id);
+            Assert.That(Economie.RangDeBonus(achete, Galeries.Id), Is.EqualTo(1));
+            var rene = Renaissance.Renaitre(achete);
+            Assert.That(Economie.RangDeBonus(rene, Galeries.Id), Is.EqualTo(0), "rang de la vie");
+            Assert.That(Economie.BonusOuvert(rene with { Cycle = rene.Cycle with { PaliersOuverts = 4 } }, Galeries), Is.False,
+                "le passage refermé referme les galeries");
+        }
+
+        [Test, Description("Q3 : un rang des galeries monte la production de la Noue, additif comme les autres améliorations du lieu")]
+        public void Un_rang_des_galeries_monte_la_noue()
+        {
+            var ouvert = Ouvert();
+            var loche = Especes.ParId("loche");
+            var avant = Economie.MultiplicateurDeLieu(ouvert, loche);
+            var apres = Economie.MultiplicateurDeLieu(Reducteur.AcheterUnBonus(ouvert, Galeries.Id), loche);
+            Assert.That(apres - avant, Is.EqualTo(Galeries.Part).Within(1e-9));
+            var gour = Especes.Toutes.First(e => e.Assise == "gour");
+            Assert.That(Economie.MultiplicateurDeLieu(Reducteur.AcheterUnBonus(ouvert, Galeries.Id), gour), Is.EqualTo(1).Within(1e-9), "le Gour n'y gagne rien");
+        }
+
+        [Test, Description("Q3 : la rangée des galeries se tait tant que le passage est inconnu, puis nomme sa condition, puis s'achète")]
+        public void La_rangee_des_galeries_suit_le_passage()
+        {
+            Assert.That(ListeDeBonus.Visible(Vie(6, loches: false), Galeries), Is.False, "passage inconnu : rien");
+            Assert.That(ListeDeBonus.Visible(Vie(4), Galeries), Is.True, "passage découvert : la rangée, verrouillée");
+            Assert.That(ListeDeBonus.Visible(Ouvert(), Galeries), Is.True);
+            Assert.That(ListeDeBonus.Visible(Vie(4), RegistreDesBonus.ParId("noue-vase")), Is.True, "les autres toujours");
+
+            var liste = new ListeDeBonus(RegistreDesBonus.DuLieu("noue"), _ => { }, effetEnTete: true);
+            liste.Rafraichir(Vie(6, loches: false));
+            Assert.That(Montre(liste.Racine.Q("bonus-noue-galeries")), Is.False);
+            liste.Rafraichir(Vie(4));
+            Assert.That(Montre(liste.Racine.Q("bonus-noue-galeries")), Is.True);
+            Assert.That(liste.Racine.Q("bonus-noue-galeries").Query<Label>().ToList().Any(l => l.text == Textes.Ecran.BONUS_S_OUVRE_AVEC_LE_PASSAGE));
         }
 
         /* ─── La parité ────────────────────────────────────────────────────────────── */

@@ -76,9 +76,10 @@ namespace IdlePond.Tests
                     Assert.That(d.Maitrise, Is.EqualTo(Economie.MaitriseDuLieu(etat, assise)), lieu);
                     Assert.That(d.Creux, Is.EqualTo(assise.NombreDePaliers), lieu);
                     var tous = RegistreDesBonus.DuLieu(lieu);
-                    var ouverts = tous.Count(b => Economie.BonusOuvert(etat, b));
                     Assert.That(d.BonusAPrendre, Is.EqualTo(tous.Count(b => Economie.BonusOuvert(etat, b) && !Economie.BonusAuMaximum(etat, b))), lieu);
-                    Assert.That(d.ProchaineMaitrise.HasValue, Is.EqualTo(ouverts < tous.Count), lieu);
+                    // Un bonus de cavité (#190) ne s'ouvre pas à une maîtrise : la carte n'en annonce aucune.
+                    var aLaMaitrise = tous.Where(b => b.Cavite == null).ToList();
+                    Assert.That(d.ProchaineMaitrise.HasValue, Is.EqualTo(aLaMaitrise.Count(b => Economie.BonusOuvert(etat, b)) < aLaMaitrise.Count), lieu);
                     if (d.ProchaineMaitrise.HasValue) Assert.That(d.ProchaineMaitrise.Value, Is.GreaterThan(d.Maitrise), lieu);
                 }
             }
