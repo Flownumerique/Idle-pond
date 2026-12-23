@@ -83,7 +83,7 @@ namespace IdlePond.Tests
             var premiere = Lignes(journal).Single();
             Assert.That((int)premiere["touchers"], Is.EqualTo(7));
             Assert.That(premiere["manaParSeconde"], Is.Not.Null);
-            Assert.That(premiere["contenance"], Is.Not.Null);
+            Assert.That(premiere["contenance"] != null, Is.EqualTo(Constantes.CONTENANCE_ACTIVE), "la capacité, seulement quand elle existe");
             Assert.That((int)premiere["niveauHeros"], Is.EqualTo(etat.Cycle.NiveauDuHeros));
             journal.Avancer(60, etat);
             Assert.That((int)Lignes(journal).Single()["touchers"], Is.EqualTo(0));

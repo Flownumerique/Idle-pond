@@ -25,8 +25,23 @@ namespace IdlePond.Noyau.Donnees
             return table;
         }
 
-        /// g^p, pour tous les paliers.
-        static readonly IReadOnlyList<Decimal> PUISSANCES_DE_G = Tabuler(Constantes.G_COUT_PALIER, Constantes.NOMBRE_DE_PALIERS + 1);
+        /// La pente des creux à la puissance p, pour tous les paliers : `g` avec la capacité ; sans,
+        /// `g^p` sur les creux de la Noue (`Constantes.CREUX_AU_PRIX_DE_G`), puis `4,5^p` : le
+        /// Gour reprend la courbe à 4,5 entière, comme si la Noue l'avait suivie.
+        static readonly IReadOnlyList<Decimal> PUISSANCES_DE_G = TabulerLaPente(Constantes.NOMBRE_DE_PALIERS + 1);
+
+        static IReadOnlyList<Decimal> TabulerLaPente(int longueur)
+        {
+            var table = new List<Decimal>(longueur);
+            for (var i = 0; i < longueur; i += 1) table.Add(PenteCalculee(i));
+            return table;
+        }
+
+        static Decimal PenteCalculee(int exposant)
+        {
+            if (Constantes.CONTENANCE_ACTIVE) return Decimal.Pow(Constantes.G_COUT_PALIER, exposant);
+            return Decimal.Pow(exposant < Constantes.CREUX_AU_PRIX_DE_G ? Constantes.G_COUT_PALIER : Constantes.CROISSANCE_DU_COUT_DE_CREUSER, exposant);
+        }
 
         /// <summary>
         /// 1.15^n. Le niveau n'est pas borné par le canon, seulement par ce que le
@@ -36,7 +51,7 @@ namespace IdlePond.Noyau.Donnees
         static readonly IReadOnlyList<Decimal> PUISSANCES_DU_COUT_DE_NIVEAU = Tabuler(Constantes.RATIO_COUT_NIVEAU, NIVEAUX_TABULES);
 
         public static Decimal PuissanceDeG(int exposant) =>
-            exposant >= 0 && exposant < PUISSANCES_DE_G.Count ? PUISSANCES_DE_G[exposant] : Decimal.Pow(Constantes.G_COUT_PALIER, exposant);
+            exposant >= 0 && exposant < PUISSANCES_DE_G.Count ? PUISSANCES_DE_G[exposant] : PenteCalculee(exposant);
 
         public static Decimal PuissanceDuCoutDeNiveau(int exposant) =>
             exposant >= 0 && exposant < PUISSANCES_DU_COUT_DE_NIVEAU.Count ? PUISSANCES_DU_COUT_DE_NIVEAU[exposant] : Decimal.Pow(Constantes.RATIO_COUT_NIVEAU, exposant);

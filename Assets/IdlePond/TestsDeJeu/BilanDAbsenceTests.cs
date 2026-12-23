@@ -92,6 +92,7 @@ namespace IdlePond.TestsDeJeu
             yield break;
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : ni séjour ni mare pleine")]
         [UnityTest]
         public IEnumerator Les_coefficients_et_la_contenance_attendent_dans_le_detail()
         {

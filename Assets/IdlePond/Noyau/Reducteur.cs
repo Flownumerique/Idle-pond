@@ -323,17 +323,17 @@ namespace IdlePond.Noyau
         }
 
         /// <summary>
-        /// Dédier à la pierre (2026-12-02, BACKEND lot 5, D6) : au fond de tout, la mare pleine se
-        /// vide entière dans la pierre, et l'offrande se compte, pour toujours. Rien ne revient :
-        /// ni production, ni Souffle, ni contenance. Rend le MÊME état si la pierre n'est pas là
-        /// ou si la mare n'est pas pleine.
+        /// Dédier à la pierre (2026-12-02, BACKEND lot 5, D6) : au fond de tout, l'offrande prend
+        /// son prix (`Pierre.Prix`, 2026-12-22) et se compte, pour toujours. Rien ne revient : ni
+        /// production, ni Souffle, ni contenance. Rend le MÊME état si la pierre n'est pas là ou si
+        /// le mana ne suffit pas.
         /// </summary>
         public static EtatJeu Dedier(EtatJeu etat)
         {
             if (!Pierre.PeutDedier(etat)) return etat;
             return etat with
             {
-                Cycle = etat.Cycle with { ManaCourant = Decimal.Zero },
+                Cycle = etat.Cycle with { ManaCourant = etat.Cycle.ManaCourant.Sub(Pierre.Prix(etat)) },
                 Permanent = etat.Permanent with { Offrandes = etat.Permanent.Offrandes + 1 },
             };
         }
@@ -464,6 +464,7 @@ namespace IdlePond.Noyau
                 {
                     ManaCourant = etat.Cycle.ManaCourant.Sub(cout),
                     PaliersOuverts = cible + 1,
+                    DureeAuDernierCreux = etat.Cycle.DureeSecondes,
                 },
                 Permanent = etat.Permanent with
                 {

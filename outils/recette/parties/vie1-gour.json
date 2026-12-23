@@ -1,40 +1,41 @@
 {
-  "versionSave": 3,
+  "versionSave": 4,
   "contenu": {
     "prng": {
       "graine": 7
     },
-    "tempsJeuSecondes": "1920",
+    "tempsJeuSecondes": "2100",
     "limiteDeContenu": 62,
     "cycle": {
-      "manaCourant": "1.49181335756604e2",
+      "manaCourant": "9.3124862448528e3",
       "paliersOuverts": 7,
       "especes": {
         "vairon": {
           "debloquee": true,
-          "niveau": 13
+          "niveau": 39
         },
         "loche": {
           "debloquee": true,
-          "niveau": 9
+          "niveau": 39
         }
       },
-      "productionPicParSeconde": "2.56122288460094e2",
-      "dureeSecondes": "1920",
-      "acquisDeSejour": "21.193623824370285",
-      "niveauDuHeros": 5,
+      "productionPicParSeconde": "5.01328935676961e3",
+      "dureeSecondes": "2100",
+      "acquisDeSejour": "22.507407959732351",
+      "niveauDuHeros": 6,
       "bonus": {
         "noue-vase": 5,
         "noue-herbier": 5,
         "noue-racines": 3,
         "noue-eau-calme": 5,
-        "technique-pelle": 2,
-        "technique-geste": 2,
-        "technique-croissance": 2
+        "technique-pelle": 4,
+        "technique-geste": 4,
+        "technique-croissance": 3
       },
       "creuxDemandes": 0,
       "expedition": null,
-      "reliques": []
+      "reliques": [],
+      "dureeAuDernierCreux": "2100"
     },
     "permanent": {
       "densites": [
@@ -106,8 +107,8 @@
       "couches": [],
       "profondeurMaxAtteinte": 7,
       "compteursTechnique": {
-        "creusement": "5810.7121755097287",
-        "amelioration": "6897.8225703541748",
+        "creusement": "65787.507036780764",
+        "amelioration": "232466.73682028698",
         "recrutement": "2",
         "entretien": "0",
         "construction": "0",
@@ -115,7 +116,7 @@
       },
       "noeudsTechnique": [
         "creusement-etaiement",
-        "creusement-drainage"
+        "amelioration-repetition"
       ],
       "succes": {
         "acte-premiere-conviction": {
@@ -139,6 +140,38 @@
           "registre": "pente"
         },
         "acte-deux-bancs": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "acte-dixieme-niveau": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "acte-trois-bancs": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-vairon-10": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-vairon-25": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-loche-10": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-loche-25": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-mare-25": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-mare-45": {
           "obtenuAuCycle": 0,
           "registre": "pente"
         },
@@ -212,7 +245,7 @@
     },
     "telemetrie": {
       "cycles": [],
-      "secondesDepuisDernierSucces": "1920",
+      "secondesDepuisDernierSucces": "2100",
       "intervallesEntreSucces": []
     }
   },

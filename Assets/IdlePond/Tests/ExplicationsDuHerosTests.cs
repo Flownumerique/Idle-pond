@@ -22,6 +22,7 @@ namespace IdlePond.Tests
             Assert.That(LectureDesExplications.LignesDuToucher(etat).Count, Is.EqualTo(Economie.DetailDuToucher(etat).Count));
         }
 
+        [Ignore("capacité éteinte (2026-12-21)")]
         [Test]
         public void Les_facteurs_de_la_capacite_redonnent_la_capacite()
         {

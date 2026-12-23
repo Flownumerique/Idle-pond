@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
 using UnityEngine.UIElements;
@@ -203,13 +204,14 @@ namespace IdlePond.Jeu.UI
         }
 
         /// Les quatre cartes principales, dans l'ordre de la décision du 2026-12-09.
+        /// Capacité éteinte (2026-12-21) : celle du séjour (« Apprendre à porter ») n'agrandit plus rien, elle sort.
         public static IReadOnlyList<AmeliorationDeRenaissance> Principales() => new[]
         {
             Registre.ParId(Registre.GLOBALE_ID),
             Registre.ParId(Registre.TOUCHER_ID),
             Registre.ParId(Registre.SEJOUR_ID),
             Registre.ParId(Registre.RELIQUES_ID),
-        };
+        }.Where(a => Constantes.CONTENANCE_ACTIVE || a.Portee != PorteeDAmelioration.Sejour).ToArray();
 
         /// Les améliorations ciblées, rangées par lieu dans l'ordre des lieux, puis du registre.
         public static IReadOnlyList<(string Assise, IReadOnlyList<(AmeliorationDeRenaissance Amelioration, Espece Espece)> Membres)> TribusParLieu()
@@ -305,6 +307,8 @@ namespace IdlePond.Jeu.UI
             var groupes = new List<(string, IReadOnlyList<AmeliorationDeRenaissance>)>();
             foreach (var (portee, titre) in ordre)
             {
+                // Capacité éteinte (2026-12-21) : le séjour n'agrandit plus rien.
+                if (portee == PorteeDAmelioration.Sejour && !Constantes.CONTENANCE_ACTIVE) continue;
                 var membres = new List<AmeliorationDeRenaissance>();
                 foreach (var a in Registre.Toutes) if (a.Portee == portee) membres.Add(a);
                 if (membres.Count > 0) groupes.Add((titre, membres));

@@ -82,7 +82,48 @@ namespace IdlePond.Jeu
             {
                 [1] = RenommerLesAmeliorations,
                 [2] = EchangerLaFileEtLesGaleries,
+                [3] = DensitesEnProfondeur,
             };
+
+        /// <summary>
+        /// v3 → v4 (2026-12-22, sans capacité) : une densité valait `pic^0,6` (jusqu'à 1e132) ; elle
+        /// vaut désormais la profondeur dont la mare se souvient. Chaque palier déjà ouvert reçoit
+        /// la profondeur maximale atteinte, les autres 0. Lue telle quelle, l'ancienne valeur
+        /// rendait le multiplicateur infini, et la production nulle (revue finale, C1).
+        /// </summary>
+        static JObject DensitesEnProfondeur(JObject contenu)
+        {
+            var sortie = (JObject)contenu.DeepClone();
+            if (Constantes.CONTENANCE_ACTIVE) return sortie;
+            if (sortie["permanent"] is JObject permanent && permanent["densites"] is JArray densites)
+            {
+                var profondeur = permanent["profondeurMaxAtteinte"]?.Type == JTokenType.Integer ? (int)permanent["profondeurMaxAtteinte"] : 0;
+                for (var i = 0; i < densites.Count; i++)
+                    densites[i] = (i < profondeur ? profondeur : 0).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            }
+            RembourserLeSejour(sortie);
+            return sortie;
+        }
+
+        /// <summary>
+        /// v3 → v4, suite (2026-12-23) : « Apprendre à porter » n'agrandit plus rien et ne
+        /// s'achète plus ; le Souffle qu'on y a mis revient au joueur, au prix nominal de chaque
+        /// rang (`base × ratio ^ k`, sans les remises des succès et de la technique : on rend au
+        /// moins ce qui a été payé), et le rang tombe à 0.
+        /// </summary>
+        static void RembourserLeSejour(JObject contenu)
+        {
+            if (!(contenu["permanent"] is JObject permanent) || !(permanent["ameliorations"] is JObject ameliorations)) return;
+            // Borné au dernier rang que le jeu a jamais vendu : une save importée ne fait pas tourner la boucle sans fin.
+            var rang = Math.Min(Entier(ameliorations[AmeliorationsDeRenaissance.SEJOUR_ID], 0), Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR);
+            if (rang <= 0) return;
+            var rendu = Decimal.Zero;
+            for (var k = 0; k < rang; k++)
+                rendu = rendu.Add(new Decimal(Constantes.SOUFFLE_COUT_D_AMELIORATION_DE_SEJOUR)
+                    .Mul(Decimal.Pow(Constantes.RATIO_COUT_D_AMELIORATION_DE_SEJOUR, k)));
+            permanent["souffle"] = SerialiserDecimal(DeserialiserDecimal(permanent["souffle"], Decimal.Zero).Add(rendu));
+            ameliorations.Remove(AmeliorationsDeRenaissance.SEJOUR_ID);
+        }
 
         /// Le vocabulaire de la version 1, avant le 2026-10-08. Ces chaînes décrivent un
         /// format qui a existé : elles ne se renomment pas, seule la migration les lit.
@@ -413,6 +454,9 @@ namespace IdlePond.Jeu
             // Le Souffle de la vie (2026-12-21) : le débit de départ, seulement s'il est posé.
             if (c.ProductionDeDepartParSeconde.Gt(0))
                 ((JObject)contenu["cycle"])["productionDeDepart"] = SerialiserDecimal(c.ProductionDeDepartParSeconde);
+            // Sans capacité (2026-12-22) : la durée au dernier creux, seulement si elle est posée.
+            if (c.DureeAuDernierCreux > 0)
+                ((JObject)contenu["cycle"])["dureeAuDernierCreux"] = N(c.DureeAuDernierCreux);
             if (c.CavitesOuvertes.Count > 0)
                 ((JObject)contenu["cycle"])["cavitesOuvertes"] = Textes(RegistreDesCavites.Toutes.Select(x => x.Id).Where(id => c.CavitesOuvertes.Contains(id)));
             return new SaveSerialisee(etat.VersionSave, contenu);
@@ -657,7 +701,8 @@ namespace IdlePond.Jeu
                     // ouverte. Les identifiants que le registre ne connaît plus tombent.
                     CavitesOuvertes: DansLeRegistre(cycle["cavitesOuvertes"], RegistreDesCavites.Toutes.Select(x => x.Id)),
                     // Absent d'une save d'avant le 2026-12-21 : 0, la vie en cours paie comme avant.
-                    ProductionDeDepartParSeconde: DeserialiserDecimal(cycle["productionDeDepart"], Decimal.Zero)),
+                    ProductionDeDepartParSeconde: DeserialiserDecimal(cycle["productionDeDepart"], Decimal.Zero),
+                    DureeAuDernierCreux: Nombre(cycle["dureeAuDernierCreux"], 0)),
                 Permanent: new EtatPermanent(
                     Densites: densites,
                     Souffle: DeserialiserDecimal(permanent["souffle"], permanentRepli.Souffle),

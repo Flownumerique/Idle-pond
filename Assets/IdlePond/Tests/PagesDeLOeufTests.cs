@@ -29,7 +29,9 @@ namespace IdlePond.Tests
         {
             var rangees = Ecran.Groupes().SelectMany(g => g.Membres).Select(a => a.Id).ToList();
             Assert.That(rangees, Is.Unique);
-            Assert.That(rangees, Is.EquivalentTo(AmeliorationsDeRenaissance.Toutes.Select(a => a.Id)));
+            // Capacité éteinte (2026-12-21) : celle du séjour sort de la boutique.
+            Assert.That(rangees, Is.EquivalentTo(AmeliorationsDeRenaissance.Toutes
+                .Where(a => Constantes.CONTENANCE_ACTIVE || a.Portee != PorteeDAmelioration.Sejour).Select(a => a.Id)));
             Assert.That(Ecran.Groupes().All(g => g.Membres.Count > 0), Is.True, "pas de groupe vide");
         }
 

@@ -73,6 +73,8 @@ namespace IdlePond.Jeu.UI
             libelleDeLaJauge = Elements.Texte("doux xs barre-jauge-libelle", "", "jauge-libelle");
             reserve.Add(libelleDeLaJauge);
             haut.Add(reserve);
+            // Capacité éteinte (2026-12-21) : plus de réserve à montrer.
+            Elements.Montrer(reserve, Constantes.CONTENANCE_ACTIVE);
 
             var droite = Elements.Conteneur("barre-droite");
             // « Lire l'eau » : ce que rentrer vaudrait, à côté du Souffle, toujours sous les yeux
@@ -118,11 +120,12 @@ namespace IdlePond.Jeu.UI
             Elements.Montrer(enRentrant, lisible.HasValue);
             if (lisible.HasValue) Elements.Poser(enRentrant, Format.Remplir(E.SOUFFLE_EN_RENTRANT, Format.Montant(lisible.Value)));
 
-            Elements.RegleLaLargeur(remplissage, Economie.PartDeContenance(etat));
-            Elements.Poser(libelleDeLaJauge, Format.Remplir(E.JAUGE_DE_CONTENANCE, Format.Montant(Economie.Contenance(etat))));
             // Le Souffle, à l'approche d'une renaissance seulement (ticket #23) : un zéro à la
             // surface ne disait que ce qu'on n'a pas.
             Elements.Montrer(pastilleDuSouffle, revelees.SouffleUtile(etat));
+            if (!Constantes.CONTENANCE_ACTIVE) return;
+            Elements.RegleLaLargeur(remplissage, Economie.PartDeContenance(etat));
+            Elements.Poser(libelleDeLaJauge, Format.Remplir(E.JAUGE_DE_CONTENANCE, Format.Montant(Economie.Contenance(etat))));
             Elements.Marquer(remplissage, "eau-trouble", trouble);
             var acquis = etat.Cycle.AcquisDeSejour;
             Elements.RegleLaLargeur(fantome, acquis > 0 ? acquis / (1 + acquis) : 0);

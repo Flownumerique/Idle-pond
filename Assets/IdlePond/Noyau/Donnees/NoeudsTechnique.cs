@@ -82,10 +82,16 @@ namespace IdlePond.Noyau.Donnees
 
             /* — Renaissance : renaissances ———————————————————————————————————————— */
             Noeud("renaissance-heure", BrancheTechnique.Renaissance, 1,
-                Chiffre(TermeDeFormule.GainDeDensite, (Constantes.ALPHA_GAIN_DE_DENSITE + 0.05) / Constantes.ALPHA_GAIN_DE_DENSITE)),
+                // Sans capacité (2026-12-22) : un palier de mémoire de plus, sur l'héritage.
+                Chiffre(TermeDeFormule.GainDeDensite, Constantes.CONTENANCE_ACTIVE
+                    ? (Constantes.ALPHA_GAIN_DE_DENSITE + 0.05) / Constantes.ALPHA_GAIN_DE_DENSITE
+                    : Constantes.HERITAGE_PAR_PALIER)),
             Noeud("renaissance-lire-l-eau", BrancheTechnique.Renaissance, 2, Verbe(CapaciteId.LectureEau)),
-            Noeud("renaissance-ce-qui-reste", BrancheTechnique.Renaissance, 3, Chiffre(TermeDeFormule.DensiteConservee, 1.10)),
-            Noeud("renaissance-coquille", BrancheTechnique.Renaissance, 4, Chiffre(TermeDeFormule.ContenanceDeDepart, 2)),
+            Noeud("renaissance-ce-qui-reste", BrancheTechnique.Renaissance, 3, Chiffre(TermeDeFormule.DensiteConservee, Constantes.CONTENANCE_ACTIVE ? 1.10 : Constantes.HERITAGE_PAR_PALIER)),
+            // Sans capacité (2026-12-22) : la coquille garde un palier de mémoire de plus.
+            Noeud("renaissance-coquille", BrancheTechnique.Renaissance, 4, Constantes.CONTENANCE_ACTIVE
+                ? Chiffre(TermeDeFormule.ContenanceDeDepart, 2)
+                : Chiffre(TermeDeFormule.DensiteConservee, Constantes.HERITAGE_PAR_PALIER)),
             Noeud("renaissance-chemin-connu", BrancheTechnique.Renaissance, 5, Verbe(CapaciteId.RetourRapide)),
         };
 

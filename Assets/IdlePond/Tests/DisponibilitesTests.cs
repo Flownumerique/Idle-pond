@@ -117,7 +117,7 @@ namespace IdlePond.Tests
         public void Dedier_suit_la_condition_de_la_pierre()
         {
             var pleine = ALaPierre(0);
-            pleine = pleine with { Cycle = pleine.Cycle with { ManaCourant = Economie.Contenance(pleine) } };
+            pleine = pleine with { Cycle = pleine.Cycle with { ManaCourant = Pierre.Prix(pleine) } };
             Assert.That(Disponibilites.PourDedier(pleine).Payable, Is.EqualTo(Pierre.PeutDedier(pleine)));
 
             var vide = ALaPierre(0);

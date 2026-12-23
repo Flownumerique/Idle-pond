@@ -113,6 +113,8 @@
     <Compile Remove="$(IdlePond)/Tests/IconesDesLieuxTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/EffetsCourtsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/SouffleDeLaVieTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/SansContenanceTests.cs" />
+    <Compile Remove="$(IdlePond)/Tests/EcransSansContenanceTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/MesureSansContenanceTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/MareVivanteTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/MarquesDuHerosTests.cs" />

@@ -119,6 +119,8 @@ namespace IdlePond.Jeu.Scene
         static bool LochesAgitees(EtatJeu etat, double part, bool trouble)
         {
             if (!trouble && part >= Constantes.SEUIL_D_ALERTE_DE_CONTENANCE - AVANCE_DES_LOCHES_SUR_LE_TROUBLE) return true;
+            // Sans capacité (2026-12-22) : la troupe attend quand on piétine au mur.
+            if (!Constantes.CONTENANCE_ACTIVE) return IdlePond.Noyau.Renaissance.PreteARenaitre(etat);
             if (Economie.ToutEstCreuse(etat) || !Economie.EstBloque(etat)) return false;
             var cout = Economie.CoutDeDescente(etat, etat.Cycle.PaliersOuverts);
             if (cout.Lte(0)) return false;

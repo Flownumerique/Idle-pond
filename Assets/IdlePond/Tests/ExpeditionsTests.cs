@@ -211,6 +211,7 @@ namespace IdlePond.Tests
             Assert.IsTrue(obtenu.Gt(presque.Cycle.ManaCourant.Add(production)));
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de débordement")]
         [Test]
         public void Le_retour_au_dela_de_la_contenance_expire_vers_l_ambiant()
         {
@@ -227,6 +228,7 @@ namespace IdlePond.Tests
             Assert.AreEqual(0, apres.Sub(avant).Abs().Div(avant).ToNumber(), 1e-9);
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : plus de débordement")]
         [Test, Description("revue Expéditions : le retour dit le crédit réel et le débordement, mesurés à l'arrivée")]
         public void Le_retour_dit_ce_qui_est_credite_et_ce_qui_deborde()
         {

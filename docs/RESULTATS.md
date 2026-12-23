@@ -772,3 +772,35 @@ de référence, 8 vies) : identique au chiffre près — 728, 3,685 M, 2,751·10
 mêmes durées, mêmes paliers. Pour un vrai joueur, S(départ) est négligeable devant S(pic) (≈ 47
 contre 3,7 M à la deuxième vie). Références de parité régénérées : seuls `souffleGagne`, `souffle` et
 `gainDeSoufflePrevu` bougent, dans les scénarios de renaissance.
+
+## Finding 28 — sans capacité, le prix des creux et l'héritage de profondeur tiennent le rythme (2026-12-22)
+
+**Décision de l'auteur** : la capacité de mana est retirée (« la mécanique est nulle ») ; rythme A
+(vies d'environ une heure, +4 à +6 paliers par vie) ; « l'attente vient toujours d'un prix en mana
+qui la demande ». Spec `2026-12-21-sans-contenance-et-souffle-design.md` §3.6.
+
+**Ce que la mesure a montré** (`docs/etudes/2026-12-21-sans-contenance/2026-12-22-synthese.md`) :
+la production d'une vie suivait le prix des creux (`D = 2,31` contre `g = 2,4`), la capacité était le
+seul mur ; sans elle le jeu entier se finissait en 0,8 h. L'héritage indexé sur le pic (`pic^θ`)
+s'emballe ou s'éteint selon la façon de jouer ; ancré sur la profondeur record, il est stable.
+
+**Changement voulu** :
+- capacité éteinte derrière `CONTENANCE_ACTIVE` (le code reste) ; écrans de capacité cachés ;
+- creux `60 × 4,5^(p−1)` dès le Gour, les 5 creux de la Noue gardent `g` (plancher de cadence) ;
+- densité = paliers ouverts par la vie, multiplicateur `1,4^(densité − 11)` ; « Rentrer à l'heure »,
+  « Ce qui reste » et « Coquille épaisse » valent chacun un palier de mémoire ;
+- pierre : l'offrande coûte `CoutBaseDuPalier(62) × 1,5^offrandes` (les huit : ~7,8 h au débit du fond) ;
+- « prêt à renaître » : on piétine au mur (20 min et 30 % du temps mis, après 45 min de vie) et le
+  prochain creux demande encore plus de 20 min au débit courant ; le joueur simulé, qui dépense tout
+  en niveaux, juge sur le temps seul ;
+- sauvegardes v3 → v4 : les densités d'avant (`pic^0,6`, jusqu'à 1e132) deviennent la profondeur
+  maximale atteinte — lues telles quelles, elles rendaient la production nulle ;
+- arbre recalé : Creusement (2,35 ; 60), Amélioration (2,7 ; 1840) ;
+- « Apprendre à porter » ne s'achète plus.
+
+**Mesure** (`apres-reequilibrage.md`, joueur attentif, graine 1) : 12 paliers en 1,2 h à la première vie,
+puis +6, +5, +6, +5, +5, +5, +5, +4, +5, +3, +3 ; vies de 0,8 à 1,5 h ; Gour à 0,6 h, Aven à 3,2 h,
+fond à 10,4 h. Avant (avec la capacité) : vies de 3 à 6 h, fond jamais atteint en 36 h. Références
+de parité régénérées : toute la trajectoire bouge (prix des creux, densité, règle de renaissance).
+Revue finale : quatre corrections (sauvegardes d'avant, signal sur le prix, objectif de la pierre,
+prix des offrandes), chacune gardée par un test.

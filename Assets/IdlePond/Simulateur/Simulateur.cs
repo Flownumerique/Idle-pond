@@ -95,7 +95,13 @@ namespace IdlePond.Simulateur
         // l'état reçu tel quel (même référence) s'il n'achète rien. Il peut payer un autre prix que
         // le registre, pour balayer le ratio SANS toucher aux constantes. Null, c'est la politique
         // historique, et c'est ce que la parité fige. Pour la MESURE, pas pour le jeu.
-        Func<EtatJeu, EtatJeu> AcheterUnBonusSelon = null);
+        Func<EtatJeu, EtatJeu> AcheterUnBonusSelon = null,
+        // Sans capacité (2026-12-22, spec §3.5) : le joueur attentif renaît, avec du Souffle à
+        // gagner et au moins `VieMinimale…` de vie, quand il piétine sur le palier courant depuis
+        // plus d'`AttenteMax…` ET plus de `PartDeLaVie…` du temps mis à l'atteindre.
+        double VieMinimaleAvantDeRenaitreSecondes = Constantes.VIE_MINIMALE_AVANT_DE_RENAITRE_SECONDES,
+        double AttenteMaxAvantDeRenaitreSecondes = Constantes.PIETINEMENT_AVANT_DE_RENAITRE_SECONDES,
+        double PartDeLaVieAvantDeRenaitre = Constantes.PART_DE_LA_VIE_AVANT_DE_RENAITRE);
 
     /// Les quatre achats du noyau v1.0, chacun avec son coût et la production qu'il ajoute.
     public enum TypeDAchat { Creuser, Grandir, Debloquer, Niveau }
@@ -472,8 +478,17 @@ namespace IdlePond.Simulateur
         /// </summary>
         public static bool DoitRenaitre(EtatJeu etat, Politique politique)
         {
-            if (!Economie.EstBloque(etat)) return false;
-            return etat.Cycle.AcquisDeSejour >= politique.FractionDeSaturationPourRenaitre * Constantes.ACQUIS_MAX;
+            if (Constantes.CONTENANCE_ACTIVE)
+            {
+                if (!Economie.EstBloque(etat)) return false;
+                return etat.Cycle.AcquisDeSejour >= politique.FractionDeSaturationPourRenaitre * Constantes.ACQUIS_MAX;
+            }
+            // Sans capacité (spec §3.5) : tout creusé, ou le joueur attentif piétine au mur — la règle
+            // du signal du jeu (`Renaissance.Pietine`), seuils de la politique, sans le critère du prix
+            // (ce joueur dépense tout en niveaux : le creux lui paraît toujours proche).
+            return Economie.ToutEstCreuse(etat)
+                || Renaissance.Pietine(etat, politique.VieMinimaleAvantDeRenaitreSecondes,
+                    politique.AttenteMaxAvantDeRenaitreSecondes, politique.PartDeLaVieAvantDeRenaitre);
         }
 
         /// <summary>

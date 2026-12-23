@@ -1,51 +1,60 @@
 {
-  "versionSave": 3,
+  "versionSave": 4,
   "contenu": {
     "prng": {
       "graine": 7
     },
-    "tempsJeuSecondes": "11280",
+    "tempsJeuSecondes": "4200",
     "limiteDeContenu": 62,
     "cycle": {
-      "manaCourant": "1.3059551227852606e5",
-      "paliersOuverts": 11,
+      "manaCourant": "2.27033859926472e8",
+      "paliersOuverts": 12,
       "especes": {
         "vairon": {
           "debloquee": true,
-          "niveau": 58
+          "niveau": 103
         },
         "loche": {
           "debloquee": true,
-          "niveau": 53
+          "niveau": 98
         },
         "epinoche": {
           "debloquee": true,
-          "niveau": 48
+          "niveau": 98
         },
         "chabot": {
           "debloquee": true,
-          "niveau": 43
+          "niveau": 99
         }
       },
-      "productionPicParSeconde": "5.31370110082906e5",
-      "dureeSecondes": "11280",
-      "acquisDeSejour": "45.2218729402704",
-      "niveauDuHeros": 10,
+      "productionPicParSeconde": "3.37078267233902e6",
+      "dureeSecondes": "4200",
+      "acquisDeSejour": "32.96084757861383",
+      "niveauDuHeros": 11,
       "bonus": {
         "noue-vase": 5,
         "noue-herbier": 5,
         "noue-racines": 3,
         "noue-eau-calme": 5,
-        "gour-roche-tendre": 2,
-        "gour-courant": 1,
-        "technique-pelle": 4,
-        "technique-geste": 3,
+        "gour-roche-tendre": 4,
+        "gour-courant": 3,
+        "gour-abris": 2,
+        "technique-pelle": 5,
+        "technique-geste": 5,
         "technique-approche": 3,
-        "technique-croissance": 3
+        "technique-croissance": 5
       },
       "creuxDemandes": 0,
-      "expedition": null,
-      "reliques": []
+      "expedition": {
+        "espece": "vairon",
+        "lieu": "noue",
+        "secondesRestantes": "1140",
+        "manaPromis": "6.1292583467040709e8",
+        "rendementPourcent": 97,
+        "base": "6.3188230378392483e8"
+      },
+      "reliques": [],
+      "dureeAuDernierCreux": "2940"
     },
     "permanent": {
       "densites": [
@@ -115,10 +124,10 @@
       "souffle": "0e0",
       "contenanceMana": "2.82540502950381e3",
       "couches": [],
-      "profondeurMaxAtteinte": 11,
+      "profondeurMaxAtteinte": 12,
       "compteursTechnique": {
-        "creusement": "124967.22192877981",
-        "amelioration": "3998961.0692913891",
+        "creusement": "90076721.594801888",
+        "amelioration": "3431694584.4272375",
         "recrutement": "4",
         "entretien": "0",
         "construction": "0",
@@ -164,6 +173,10 @@
           "obtenuAuCycle": 0,
           "registre": "pente"
         },
+        "acte-premier-palier-sature": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
         "seuil-vairon-10": {
           "obtenuAuCycle": 0,
           "registre": "pente"
@@ -173,6 +186,10 @@
           "registre": "pente"
         },
         "seuil-vairon-50": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-vairon-100": {
           "obtenuAuCycle": 0,
           "registre": "pente"
         },
@@ -196,11 +213,19 @@
           "obtenuAuCycle": 0,
           "registre": "pente"
         },
+        "seuil-epinoche-50": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
         "seuil-chabot-10": {
           "obtenuAuCycle": 0,
           "registre": "pente"
         },
         "seuil-chabot-25": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-chabot-50": {
           "obtenuAuCycle": 0,
           "registre": "pente"
         },
@@ -225,6 +250,10 @@
           "registre": "pente"
         },
         "seuil-mare-200": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-mare-320": {
           "obtenuAuCycle": 0,
           "registre": "pente"
         },
@@ -258,8 +287,10 @@
         }
       },
       "nombreDeRenaissances": 0,
-      "especesAyantAtteintCent": [],
-      "manaAmbiant": "4.14712743139823e9",
+      "especesAyantAtteintCent": [
+        "vairon"
+      ],
+      "manaAmbiant": "0e0",
       "heuresHorsLigneCreditees": "0",
       "ameliorations": {},
       "reliquesTrouvees": [],
@@ -303,6 +334,7 @@
         "noue-eau-calme",
         "gour-roche-tendre",
         "gour-courant",
+        "gour-abris",
         "technique-pelle",
         "technique-geste",
         "technique-approche",
@@ -311,7 +343,7 @@
     },
     "telemetrie": {
       "cycles": [],
-      "secondesDepuisDernierSucces": "11280",
+      "secondesDepuisDernierSucces": "4200",
       "intervallesEntreSucces": []
     }
   },

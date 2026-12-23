@@ -303,7 +303,10 @@ namespace IdlePond.Noyau.Donnees
                     "Un banc qui se détourne juste au bon endroit. Une paroi plus tendre qu’elle ne devrait. " +
                     "Une lumière dans une direction. Rien qui se prouve."),
                 ["chapitre-rentrer"] = ("Rentrer",
-                    "Tu contenais plus que tu ne pouvais porter. Tu es rentré dans ton œuf, et tu as rendu à l’eau " +
+                    (Constantes.CONTENANCE_ACTIVE
+                        ? "Tu contenais plus que tu ne pouvais porter. "
+                        : "Tu étais allé aussi loin que cette vie le pouvait. ") +
+                    "Tu es rentré dans ton œuf, et tu as rendu à l’eau " +
                     "tout ce que tu avais pris. Rien de neuf n’est né : c’est toi qui en es ressorti, plus petit, " +
                     "mais changé. Pendant que tu étais scellé, quelque chose s’est déposé."),
                 ["chapitre-la-roche-oublie"] = ("La roche oublie",
@@ -470,7 +473,7 @@ namespace IdlePond.Noyau.Donnees
             ["renaissance-heure"] = new("Rentrer à l’heure", "l’eau garde davantage de ce que tu as porté"),
             ["renaissance-lire-l-eau"] = new("Lire l’eau", "tu vois toujours ce que rentrer te vaudrait"),
             ["renaissance-ce-qui-reste"] = new("Ce qui reste", "l’eau se souvient un peu mieux de toi"),
-            ["renaissance-coquille"] = new("Coquille épaisse", "capacité de mana ×2"),
+            ["renaissance-coquille"] = new("Coquille épaisse", Constantes.CONTENANCE_ACTIVE ? "capacité de mana ×2" : "l’œuf garde mieux le souvenir de la profondeur"),
             ["renaissance-chemin-connu"] = new("Le chemin connu", "tout ce que tu avais refait se refait seul"),
         };
 
@@ -927,7 +930,6 @@ namespace IdlePond.Noyau.Donnees
             public const string PASSAGE_DES_LOCHES_OUVERT = "La vase s’écarte : le passage des loches est ouvert.";
             public const string PASSAGE_DES_LOCHES_TIENT = "La vase est dégagée : les loches vont et viennent dans leur passage.";
             public const string DEDIER = "Dédier à la pierre";
-            public const string DEDIER_QUAND_PLEINE = "Quand la mare est pleine";
             public const string OFFRANDES_UNE = "1 offrande";
             public const string OFFRANDES_PLUSIEURS = "{0} offrandes";
             // Le générique (2026-12-02) : PROVISOIRE, d'après le Codex §4, acte IX et « Ce qui reste devant lui ».
@@ -1221,7 +1223,7 @@ namespace IdlePond.Noyau.Donnees
             public const string DOCK_OEUF = "L’œuf";
 
             /* — Ce qu'un tiroir dit sous son titre ————————————————————————————————— */
-            public const string SOUS_TITRE_TOI = "Ton mana par seconde, et ce que rester t’a déjà gagné";
+            public static readonly string SOUS_TITRE_TOI = Constantes.CONTENANCE_ACTIVE ? "Ton mana par seconde, et ce que rester t’a déjà gagné" : "Ton mana par seconde, ce que tu sais, d’où viennent tes chiffres";
             public const string SOUS_TITRE_ESPECES = "Ceux qui vivent ici, et ce qui améliore le lieu";
             public const string SOUS_TITRE_OEUF = "Ce que tu emportes, ce que tu laisses";
             public const string SOUS_TITRE_JOURNAL = "Ceux qu’il a rencontrés, ce qu’il sait";
@@ -1265,8 +1267,10 @@ namespace IdlePond.Noyau.Donnees
             public const string OBJECTIF_PERCER = "Percer vers {0}";
             public const string OBJECTIF_EXPLORER = "Explorer {0} jusqu’au bout";
             public const string OBJECTIF_EXPLORER_DERNIER = "Creuser {0} jusqu’au bout";
-            public const string OBJECTIF_RENAISSANCE = "La roche est hors de portée : rentrer dans l’œuf";
-            public const string OBJECTIF_PIERRE = "Remplir la mare pour la dédier à la pierre";
+            public const string OBJECTIF_RENAISSANCE = "La roche résiste : rentrer dans l’œuf";
+            public static readonly string OBJECTIF_PIERRE = Constantes.CONTENANCE_ACTIVE
+                ? "Remplir la mare pour la dédier à la pierre"
+                : "Réunir l’offrande pour la pierre";
             public const string OBJECTIF_COMPTE = "{0} / {1}";
             /// Le prix du prochain pas (complément UI/UX V2 de #40), arrondi vers le haut.
             public const string OBJECTIF_PRIX = "{0} mana";
@@ -1326,7 +1330,7 @@ namespace IdlePond.Noyau.Donnees
             public const string ANNULER = "Annuler";
             /// #138 (Q29) : les rappels hors du jeu, facultatifs, désactivés par défaut. Sans reproche.
             public const string RAPPEL_EXPEDITION = "Une expédition est rentrée à la mare.";
-            public const string RAPPEL_MARE_PLEINE = "La mare devrait avoir atteint sa contenance (estimation).";
+            public const string RAPPEL_CREUX_PAYABLE = "Le prochain creux devrait être payable (estimation).";
             /// #52 : la mesure des performances, à la demande.
             public const string MESURER_LES_PERFORMANCES = "Mesurer les performances";
             public const string MESURER_DETAIL = "Affiche la fluidité et la mémoire en haut de l’écran. Le relevé envoyé ensuite emporte la mesure.";
@@ -1509,9 +1513,10 @@ namespace IdlePond.Noyau.Donnees
             public const string COMPARER_SEUIL = "seuil dans {0} niveaux";
             public const string COMPARER_SEUIL_UN = "seuil au prochain niveau";
             public const string COMPARER_HORS_DE_PORTEE = "pas encore payable";
-            public const string COMPARER_HYPOTHESES =
+            public static readonly string COMPARER_HYPOTHESES =
                 "Un niveau à la fois, mesuré sur la mare d’à présent. L’amortissement est brut : prix divisé par le gain, " +
-                "sans la contenance qui déborde, sans le toucher, ni les creux et les bonus qui changeront la donne. " +
+                (Constantes.CONTENANCE_ACTIVE ? "sans la contenance qui déborde, " : "") +
+                "sans le toucher, ni les creux et les bonus qui changeront la donne. " +
                 "Aucune réponse n’est la bonne pour tous : c’est un regard, pas un conseil.";
             /// Les aperçus d'achat (ticket #19, 2026-12-07) : ce qu'un achat ferait, avant de payer.
             /// Le débit est le total, celui de la barre.

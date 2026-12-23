@@ -244,6 +244,7 @@ namespace IdlePond.Tests
             Assert.That(Economie.FacteurDuSejour(plein), Is.GreaterThan(0.1));
         }
 
+        [Ignore("capacité éteinte (2026-12-21) : le séjour n'agrandit plus rien, il ne s'achète plus")]
         [Test, Description("le séjour se paie en Souffle, à son propre prix et à son propre ratio")]
         public void Le_sejour_se_paie_en_Souffle_a_son_propre_ratio()
         {
@@ -257,6 +258,14 @@ namespace IdlePond.Tests
             // Trop pauvre : refusé.
             var pauvre = AvecDuSouffle(EtatDeTravail.Creer(), "1");
             Assert.That(Reducteur.AcheterUneAmelioration(pauvre, Sejour.Id), Is.SameAs(pauvre));
+        }
+
+        [Test, Description("capacité éteinte (2026-12-21) : le séjour ne s'achète plus, même riche")]
+        public void Sans_capacite_le_sejour_ne_s_achete_plus()
+        {
+            var riche = AvecDuSouffle(EtatDeTravail.Creer(), "1e9");
+            Assert.That(Economie.AmeliorationAuMaximum(riche, Sejour), Is.True);
+            Assert.That(Reducteur.AcheterUneAmelioration(riche, Sejour.Id), Is.SameAs(riche));
         }
 
         [Test, Description("avec des rangs de séjour, 480 pas de 60 s valent toujours un pas de 8 h")]

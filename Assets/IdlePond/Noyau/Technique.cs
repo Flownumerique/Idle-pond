@@ -73,8 +73,13 @@ namespace IdlePond.Noyau
         public static readonly IReadOnlyDictionary<BrancheTechnique, (double A, double B)> COUPLES_A_B =
             new Dictionary<BrancheTechnique, (double A, double B)>
             {
-                [BrancheTechnique.Creusement] = (3.8, 60),
-                [BrancheTechnique.Amelioration] = (4.3, 20000),
+                // Sans capacité (2026-12-22) : creux ×4,5 dès le Gour, `ln ≈ 3,5 + 1,5 (p − 5)` ;
+                // `A = 2,35` remet le dernier nœud vers le palier 50, les autres vers 3, 8, 15, 27.
+                [BrancheTechnique.Creusement] = (Constantes.CONTENANCE_ACTIVE ? 3.8 : 2.35, 60),
+                // Sans capacité (2026-12-22, mesure `MesureSansContenanceTests`) : le mana dépensé en
+                // niveaux vaut ~1e6 au palier 10, ~3e30 au palier 48 ; (2,7 ; 1840) y met la main sûre
+                // (17 points, milieu de la première vie) et « Tout le monde suit » (167, assise V).
+                [BrancheTechnique.Amelioration] = Constantes.CONTENANCE_ACTIVE ? (4.3, 20000) : (2.7, 1840),
                 [BrancheTechnique.Entretien] = (1000, 1250),
             };
 

@@ -115,11 +115,15 @@ namespace IdlePond.Jeu.UI
             corps.Add(tableDuToucher);
             totalDuToucher = Elements.Texte("chiffre mana base explications-total");
             corps.Add(totalDuToucher);
-            corps.Add(Elements.Texte("doux sm", E.FICHE_CONTENANCE));
+            // Capacité éteinte (2026-12-21) : le bloc de la capacité reste construit, caché.
+            var blocDeLaContenance = Elements.Conteneur("explications-contenance", "explications-contenance");
+            blocDeLaContenance.Add(Elements.Texte("doux sm", E.FICHE_CONTENANCE));
             tableDeLaContenance = Elements.Conteneur("table");
-            corps.Add(tableDeLaContenance);
+            blocDeLaContenance.Add(tableDeLaContenance);
             totalDeLaContenance = Elements.Texte("chiffre mana base explications-total");
-            corps.Add(totalDeLaContenance);
+            blocDeLaContenance.Add(totalDeLaContenance);
+            Elements.Montrer(blocDeLaContenance, Constantes.CONTENANCE_ACTIVE);
+            corps.Add(blocDeLaContenance);
             corps.Add(Elements.Texte("doux sm", E.FICHE_CAPTATION));
             corps.Add(Elements.Texte("tu sm", E.EXPLICATIONS_HEROS_MULTIPLIE));
             tableDuHeros = Elements.Conteneur("table");
@@ -140,8 +144,11 @@ namespace IdlePond.Jeu.UI
             if (!lisible || !ouverte) return;
             Remplir(tableDuToucher, LectureDesExplications.LignesDuToucher(etat));
             Elements.Poser(totalDuToucher, Format.Remplir(E.EXPLICATIONS_TOTAL, Format.Montant(Economie.ValeurDuToucher(etat))));
-            Remplir(tableDeLaContenance, LectureDesExplications.LignesDeLaContenance(etat));
-            Elements.Poser(totalDeLaContenance, Format.Remplir(E.EXPLICATIONS_TOTAL, Format.Montant(Economie.Contenance(etat))));
+            if (Constantes.CONTENANCE_ACTIVE)
+            {
+                Remplir(tableDeLaContenance, LectureDesExplications.LignesDeLaContenance(etat));
+                Elements.Poser(totalDeLaContenance, Format.Remplir(E.EXPLICATIONS_TOTAL, Format.Montant(Economie.Contenance(etat))));
+            }
             Remplir(tableDuHeros, LectureDesExplications.LignesDuHeros(etat));
             Elements.Poser(totalDeLaCaptation, Format.Remplir(E.EXPLICATIONS_TOTAL_PAR_SECONDE,
                 Format.Montant(Economie.ProductionTotaleParSeconde(etat))));

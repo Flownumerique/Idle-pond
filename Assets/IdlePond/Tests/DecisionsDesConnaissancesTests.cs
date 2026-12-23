@@ -81,7 +81,7 @@ namespace IdlePond.Tests
             var etat = Riche("creusement-etaiement", "creusement-drainage", "creusement-galeries", "creusement-percement");
             etat = etat with { Permanent = etat.Permanent with { NoeudsHerites = new[] { "creusement-file" } } };
             Assert.That(Technique.CapacitesDeLArbre(etat), Does.Contain(CapaciteId.FileDeDescente));
-            var compteurs = Technique.CreditCompteur(etat.Permanent.CompteursTechnique, BrancheTechnique.Creusement, 1e30);
+            var compteurs = Technique.CreditCompteur(etat.Permanent.CompteursTechnique, BrancheTechnique.Creusement, 1e60);
             var appris = Technique.Apprendre(etat with { Permanent = etat.Permanent with { CompteursTechnique = compteurs } }, BrancheTechnique.Creusement);
             Assert.That(appris.Permanent.NoeudsTechnique, Does.Contain("creusement-file"));
             Assert.That(appris.Permanent.NoeudsHerites, Is.Empty);

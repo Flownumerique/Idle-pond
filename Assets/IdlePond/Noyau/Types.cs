@@ -250,7 +250,10 @@ namespace IdlePond.Noyau
         // Le Souffle de la vie (2026-12-21, option A de l'auteur) : le débit total au premier
         // instant de la vie, posé par la renaissance. Le Souffle ne paie que ce qui est construit
         // au-delà. Optionnel, en dernier : une save d'avant le relit à 0 (sa vie paie comme avant).
-        Decimal ProductionDeDepartParSeconde = default)
+        Decimal ProductionDeDepartParSeconde = default,
+        // Sans capacité (2026-12-22) : la durée de vie au dernier creux, posée par `Creuser`. Le
+        // joueur simulé juge s'il piétine. Optionnel, en dernier : une save d'avant le relit à 0.
+        double DureeAuDernierCreux = 0)
     {
         public IReadOnlyList<string> CavitesOuvertes { get; init; } = CavitesOuvertes ?? AUCUNE_CAVITE;
 

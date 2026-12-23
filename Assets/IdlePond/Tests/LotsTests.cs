@@ -123,11 +123,12 @@ namespace IdlePond.Tests
                 if (Economie.AmeliorationAuMaximum(apres, amelioration)) continue;
                 Assert.That(Economie.CoutDAmelioration(apres, amelioration).Gt(apres.Permanent.Souffle), Is.True, amelioration.Id);
             }
-            // Le séjour en fait partie, et ne dépasse jamais son dernier rang.
+            // Le séjour en fait partie, et ne dépasse jamais son dernier rang. Capacité éteinte
+            // (2026-12-21) : il n'en fait plus partie.
             var tresRiche = depart with { Permanent = depart.Permanent with { Souffle = Decimal.Parse("1e80") } };
             var comble = Reducteur.AcheterToutesLesAmeliorations(tresRiche);
             Assert.That(Economie.RangDAmelioration(comble, IdlePond.Noyau.Donnees.AmeliorationsDeRenaissance.SEJOUR_ID),
-                Is.EqualTo(Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR));
+                Is.EqualTo(Constantes.CONTENANCE_ACTIVE ? Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR : 0));
         }
 
         [Test, Description("tout améliorer sans Souffle ne change rien")]

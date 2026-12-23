@@ -32,26 +32,38 @@ namespace IdlePond.Tests
             Assert.That(Rappels.Prevoir(etat).Any(r => r.Genre == GenreDeRappel.ExpeditionRentree), Is.False);
         }
 
-        [Test, Description("la mare pleine est une estimation, vérifiée sur le noyau")]
-        public void La_mare_pleine_est_une_estimation_verifiee()
+        [Test, Description("2026-12-23 : le creux payable est une estimation, vérifiée sur le noyau")]
+        public void Le_creux_payable_est_une_estimation_verifiee()
         {
             var etat = Vide(EtatDeTravail.Creer());
-            var attente = Rappels.AttenteDeLaMarePleine(etat);
-            Assume.That(attente, Is.Not.Null);
-            var contenance = Economie.Contenance(etat);
-            Assert.That(Reducteur.Tick(etat, attente.Value * 1.01 + 1).Cycle.ManaCourant.Gte(contenance), Is.True);
-            if (attente.Value > 10) Assert.That(Reducteur.Tick(etat, attente.Value * 0.9).Cycle.ManaCourant.Gte(contenance), Is.False);
-            var rappels = Rappels.Prevoir(etat).Where(r => r.Genre == GenreDeRappel.MarePleine).ToList();
-            if (Rappels.DELAI_MIN_S <= attente.Value) Assert.That(rappels.Single().Estime, Is.True);
+            var attente = Rappels.AttenteDuCreuxPayable(etat);
+            Assert.That(attente, Is.Not.Null);
+            var cout = Economie.CoutDeDescente(etat, etat.Cycle.PaliersOuverts);
+            Assert.That(Reducteur.Tick(etat, attente.Value * 1.01 + 1).Cycle.ManaCourant.Gte(cout), Is.True);
+            if (attente.Value > 10) Assert.That(Reducteur.Tick(etat, attente.Value * 0.9).Cycle.ManaCourant.Gte(cout), Is.False);
+            var rappels = Rappels.Prevoir(etat).Where(r => r.Genre == GenreDeRappel.CreuxPayable).ToList();
+            if (Rappels.DELAI_MIN_S <= attente.Value)
+            {
+                Assert.That(rappels.Single().Estime, Is.True);
+                Assert.That(rappels.Single().Texte, Is.EqualTo(Textes.Ecran.RAPPEL_CREUX_PAYABLE));
+            }
+            else Assert.That(rappels, Is.Empty);
         }
 
-        [Test, Description("une mare déjà pleine ne rappelle rien")]
-        public void Une_mare_pleine_ne_rappelle_rien()
+        [Test, Description("un creux déjà payable ne rappelle rien")]
+        public void Un_creux_deja_payable_ne_rappelle_rien()
         {
             var etat = EtatDeTravail.Creer();
-            var pleine = etat with { Cycle = etat.Cycle with { ManaCourant = Economie.Contenance(etat) } };
-            Assert.That(Rappels.AttenteDeLaMarePleine(pleine), Is.Null);
-            Assert.That(Rappels.Prevoir(pleine).Any(r => r.Genre == GenreDeRappel.MarePleine), Is.False);
+            var riche = etat with { Cycle = etat.Cycle with { ManaCourant = Economie.CoutDeDescente(etat, etat.Cycle.PaliersOuverts) } };
+            Assert.That(Rappels.AttenteDuCreuxPayable(riche), Is.Null);
+            Assert.That(Rappels.Prevoir(riche).Any(r => r.Genre == GenreDeRappel.CreuxPayable), Is.False);
+        }
+
+        [Test, Description("capacité éteinte : la mare n'est jamais pleine, rien ne l'annonce")]
+        public void Sans_capacite_la_mare_pleine_n_arrive_pas()
+        {
+            Assume.That(Constantes.CONTENANCE_ACTIVE, Is.False);
+            Assert.That(Rappels.AttenteDeLaMarePleine(Vide(EtatDeTravail.Creer())), Is.Null);
         }
     
         [Test, Description("2026-12-10 : une renaissance qui rappelle l'expédition annule son rappel")]

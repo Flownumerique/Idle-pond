@@ -39,8 +39,9 @@ namespace IdlePond.Jeu.UI
             var mana = etat.Cycle.ManaCourant;
 
             if (Economie.ToutEstCreuse(etat))
+                // Sans capacité (revue finale I2) : l'offrande a un prix, la jauge le suit.
                 return new Objectif(GenreDObjectif.Pierre, E.OBJECTIF_PIERRE,
-                    Progression.Part(mana, Economie.Contenance(etat)), null, Tiroir.Aucun);
+                    Progression.Part(mana, Pierre.Prix(etat)), null, Tiroir.Aucun, Constantes.CONTENANCE_ACTIVE ? null : Pierre.Prix(etat));
 
             if (!etat.Cycle.Especes.Values.Any(e => e.Debloquee))
             {
@@ -69,7 +70,8 @@ namespace IdlePond.Jeu.UI
                     Format.Remplir(E.OBJECTIF_COMPTE, ralliees, peuple), Tiroir.Especes);
             }
 
-            if (Economie.EstBloque(etat))
+            // Sans capacité (2026-12-22) : on piétine au mur (`PreteARenaitre`), ou tout est creusé.
+            if (Economie.EstBloque(etat) || IdlePond.Noyau.Renaissance.PreteARenaitre(etat))
                 return new Objectif(GenreDObjectif.Renaissance, E.OBJECTIF_RENAISSANCE, null, null, Tiroir.Oeuf);
 
             if (Economie.EstUnePercee(cible))

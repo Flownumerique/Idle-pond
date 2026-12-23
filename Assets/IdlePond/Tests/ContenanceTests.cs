@@ -137,6 +137,7 @@ namespace IdlePond.Tests
             Assert.That(rapport, Is.LessThan(0.7));
         }
 
+        [Ignore("capacité éteinte (2026-12-21)")]
         [Test, Description("la contenance monte PENDANT le cycle, et la renaissance ne fait que la fixer")]
         public void La_contenance_monte_PENDANT_le_cycle_et_la_renaissance_ne_fait_que_la_fixer()
         {

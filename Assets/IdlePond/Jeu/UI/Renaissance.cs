@@ -118,6 +118,8 @@ namespace IdlePond.Jeu.UI
             sejourPresquePlein = Elements.Texte("doux xs", E.SEJOUR_PRESQUE_PLEIN, "sejour-presque-plein");
             tuileDeContenance.Add(sejourPresquePlein);
             grille.Add(tuileDeContenance);
+            // Capacité éteinte (2026-12-21) : la renaissance ne fixe plus de capacité.
+            Elements.Montrer(tuileDeContenance, Constantes.CONTENANCE_ACTIVE);
             racine.Add(grille);
             // Un gain nul s'explique ; il ne bloque rien.
             gainNul = Elements.Texte("doux sm renaissance-gain-nul", E.GAIN_NUL, "gain-nul");
@@ -269,6 +271,7 @@ namespace IdlePond.Jeu.UI
                 Format.Montant(etat.Permanent.Souffle.Sub(avant.Permanent.Souffle)), Format.Montant(etat.Permanent.Souffle)));
             Elements.Poser(bilanCapacite, Format.Remplir(E.CAPACITE_AVANT_APRES,
                 Format.Montant(avant.Permanent.ContenanceMana), Format.Montant(etat.Permanent.ContenanceMana)));
+            Elements.Montrer(bilanCapacite, Constantes.CONTENANCE_ACTIVE);
             var plusDense = false;
             for (var i = 0; i < etat.Permanent.Densites.Count && i < avant.Permanent.Densites.Count; i++)
                 if (etat.Permanent.Densites[i] > avant.Permanent.Densites[i]) plusDense = true;

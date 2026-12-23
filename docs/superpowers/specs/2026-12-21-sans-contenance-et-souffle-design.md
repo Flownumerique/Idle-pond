@@ -1,6 +1,6 @@
 # Sans capacité de mana, et un Souffle qui récompense la vie — design
 
-**Date** : 2026-12-21. **Statut** : approuvé par l'auteur (« ça me va, fais les deux »).
+**Date** : 2026-12-21, amendé le 2026-12-22 (§3.5, §3.6). **Statut** : approuvé par l'auteur (« ça me va, fais les deux » ; rééquilibrage : « A »).
 **Origine** : test du build `7026325` par l'auteur.
 
 ## 1. Intention
@@ -23,7 +23,7 @@
 - Une vie vide (renaître sans rien construire) rapporte **0 Souffle**.
 - Une vraie vie rapporte presque autant qu'aujourd'hui.
 
-**Non-objectifs** : les autres points de gameplay de l'auteur ; le rééquilibrage des prix.
+**Non-objectifs** : les autres points de gameplay de l'auteur.
 **Anti-objectifs** : un autre moyen de tirer du Souffle sans jouer ; une partie existante qui ne se
 recharge plus ; une parité régénérée sans que le changement soit nommé.
 
@@ -51,20 +51,40 @@ l'état initial). Une sauvegarde ancienne, sans ce champ, le relit à 0 : sa vie
 avant, une fois.
 
 ### 3.4 La pierre (approuvé)
-Une offrande coûte un prix fixe : `CoutBaseDuPalier(NOMBRE_DE_PALIERS + offrandes)`, la pente de
-creuser, un cran de plus à chaque offrande. `PeutDedier` : pierre atteinte et mana ≥ prix ;
+Une offrande coûte un prix fixe : `CoutBaseDuPalier(NOMBRE_DE_PALIERS) × 1,5^offrandes` (amendé le
+2026-12-22 : la pente des creux, ×4,5, rendait la huitième hors d'atteinte ; les huit prennent
+environ 7,8 h au débit du fond). `PeutDedier` : pierre atteinte et mana ≥ prix ;
 `Dedier` retire ce prix (plus « tout le mana »).
 
 ### 3.5 Le simulateur et la mesure
-`DoitRenaitre` : tout est creusé, ou Souffle à gagner > 0 et le prochain creux demande plus de
-`Politique.AttenteMaxAvantDeRenaitreSecondes` (30 min par défaut) d'attente au débit courant.
+Sans capacité, le joueur simulé renaît comme un joueur attentif (mesure du 2026-12-22) : tout est
+creusé ; ou, avec du Souffle à gagner et au moins 45 min de vie, il piétine sur le palier courant
+depuis plus de 20 min et plus de 30 % du temps mis à l'atteindre.
 Mesure avant/après (même politique, même graine) : durée des vies, Souffle par vie, temps pour
 atteindre le Gour, l'Aven, le fond ; consignée dans `docs/etudes/` et `docs/RESULTATS.md` ;
 références de parité régénérées dans le même commit, nommé.
 
+### 3.6 Le rééquilibrage sans capacité (2026-12-22, option A de l'auteur)
+Mesures : `docs/etudes/2026-12-21-sans-contenance/2026-12-22-synthese.md`. Règle de l'auteur :
+**l'attente vient toujours d'un prix en mana qui la demande**.
+- **Le creux** coûte `60 × 4,5^(p−1)` (`CROISSANCE_DU_COUT_DE_CREUSER_SANS_CONTENANCE = 4,5`) ; la
+  production par palier garde `D`. Le déblocage et la croissance du héros, qui suivent le prix du
+  palier, suivent aussi ; l'offrande de la pierre (§3.4) aussi.
+- **L'héritage** : la densité qu'une vie laisse n'est plus `pic^α` mais **le nombre de paliers
+  ouverts** (« la mare se souvient de la profondeur atteinte »), toujours au plus haut, jamais en
+  baisse. Le multiplicateur vaut `1,4^max(0, densité − 11)` (`HERITAGE_PAR_PALIER`, `MARGE_D_HERITAGE`).
+  L'indexation sur le pic s'emballait ou s'éteignait selon la façon de jouer ; celle-ci est stable.
+- **Les deux techniques de densité** (« Pondre à l'heure », « Ce qui reste ») valent chacune un
+  palier de mémoire de plus : facteur `HERITAGE_PAR_PALIER` sur le multiplicateur.
+- Cible mesurée : environ 12 paliers en 1 h à la première vie, puis +4 à +6 paliers par vie de
+  45 min à 1 h, le fond vers 12 h (marge 11 : les deux techniques d'héritage, apprises tôt, valent deux paliers).
+
 ## 4. Approches écartées
 - Arracher la capacité du code : l'auteur dit « pour le moment » ; l'interrupteur garde le retour possible.
 - Souffle sur record (B) ou condition pour renaître (C) : écartées par l'auteur.
+- Rééquilibrage : mur de prix au-delà du record, densité sur le prix, production ralentie partout,
+  marge plus grande, densité `pic^θ` à θ réduit (mesures dans `docs/etudes/2026-12-21-sans-contenance/`).
+  Vies plus longues par une raison de rester au mur (option B) : non retenue pour l'instant.
 - Débit de départ recalculé à la volée : des multiplicateurs cachés (reliques gardées, refuge) le
   faussent ; retenu dans l'état, il est exact.
 

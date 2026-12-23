@@ -223,8 +223,8 @@ namespace IdlePond.Tests
         {
             var save = Persistance.Serialiser(Reducteur.EtatInitial(1));
             Assert.That(save.VersionSave, Is.EqualTo(Constantes.VERSION_SAVE));
-            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(3));
-            Assert.That(Persistance.MIGRATIONS.Keys, Is.EquivalentTo(new[] { 1, 2 }));
+            Assert.That(Constantes.VERSION_SAVE, Is.EqualTo(4));
+            Assert.That(Persistance.MIGRATIONS.Keys, Is.EquivalentTo(new[] { 1, 2, 3 }));
             Assert.That(() => { Persistance.Migrer(save); }, Throws.Nothing);
         }
 
@@ -318,6 +318,47 @@ namespace IdlePond.Tests
             Assert.That(retour.Permanent.AutomatismesEnPause, Is.True);
         }
 
+        [Test, Description("2026-12-23 : v3 → v4, le Souffle mis dans « Apprendre à porter » revient, le rang tombe à 0")]
+        public void La_migration_rembourse_le_sejour()
+        {
+            Assume.That(Constantes.CONTENANCE_ACTIVE, Is.False);
+            var etat = Reducteur.EtatInitial(0);
+            etat = etat with
+            {
+                Permanent = etat.Permanent with
+                {
+                    Souffle = new Decimal(7),
+                    AmeliorationsDeRenaissance = new Dictionary<string, int>
+                    {
+                        [AmeliorationsDeRenaissance.SEJOUR_ID] = 2,
+                        [AmeliorationsDeRenaissance.GLOBALE_ID] = 3,
+                    },
+                },
+            };
+            var relu = Persistance.Deserialiser(new SaveSerialisee(3, Persistance.Serialiser(etat).Contenu), Reducteur.EtatInitial(0));
+            var paye = Constantes.SOUFFLE_COUT_D_AMELIORATION_DE_SEJOUR * (1 + Constantes.RATIO_COUT_D_AMELIORATION_DE_SEJOUR);
+            Assert.That(relu.Permanent.Souffle.ToNumber(), Is.EqualTo(7 + paye).Within(1e-9));
+            Assert.That(relu.Permanent.AmeliorationsDeRenaissance.ContainsKey(AmeliorationsDeRenaissance.SEJOUR_ID), Is.False);
+            Assert.That(relu.Permanent.AmeliorationsDeRenaissance[AmeliorationsDeRenaissance.GLOBALE_ID], Is.EqualTo(3), "les autres rangs ne bougent pas");
+            // Une save déjà en v4 ne rembourse pas deux fois.
+            var encore = Persistance.Deserialiser(Persistance.Serialiser(relu), Reducteur.EtatInitial(0));
+            Assert.That(encore.Permanent.Souffle.ToNumber(), Is.EqualTo(7 + paye).Within(1e-9));
+        }
+
+        [Test, Description("v3 → v4 : un rang de séjour démesuré (save importée) est borné au dernier rang vendu")]
+        public void Le_remboursement_du_sejour_est_borne()
+        {
+            Assume.That(Constantes.CONTENANCE_ACTIVE, Is.False);
+            var contenu = Persistance.Serialiser(Reducteur.EtatInitial(0)).Contenu;
+            contenu["permanent"]["souffle"] = Persistance.SerialiserDecimal(Decimal.Zero);
+            contenu["permanent"]["ameliorations"] = new JObject { [AmeliorationsDeRenaissance.SEJOUR_ID] = int.MaxValue };
+            var relu = Persistance.Deserialiser(new SaveSerialisee(3, contenu), Reducteur.EtatInitial(0));
+            var attendu = Decimal.Zero;
+            for (var k = 0; k < Constantes.RANG_MAX_DE_L_AMELIORATION_DE_SEJOUR; k++)
+                attendu = attendu.Add(new Decimal(Constantes.SOUFFLE_COUT_D_AMELIORATION_DE_SEJOUR).Mul(Decimal.Pow(Constantes.RATIO_COUT_D_AMELIORATION_DE_SEJOUR, k)));
+            Assert.That(relu.Permanent.Souffle.ToNumber(), Is.EqualTo(attendu.ToNumber()).Within(attendu.ToNumber() * 1e-9));
+        }
+
         [Test, Description("une save d’une version inconnue refuse de se charger en silence")]
         public void Une_save_d_une_version_inconnue_refuse_de_se_charger_en_silence()
         {
@@ -348,7 +389,8 @@ namespace IdlePond.Tests
             contenu["permanent"]["succes"]["succes-qui-n-existe-pas"] = new JObject { ["obtenuAuCycle"] = 0, ["registre"] = "pente" };
             contenu["reglage"] = new JObject { ["croissanceDuSejourParPalier"] = 9 };
 
-            var retour = Persistance.Deserialiser(new SaveSerialisee(1, contenu), Reducteur.EtatInitial(0));
+            // Une save du format courant : les migrations (v3 → v4 réécrit les densités) n'y jouent pas.
+            var retour = Persistance.Deserialiser(new SaveSerialisee(Constantes.VERSION_SAVE, contenu), Reducteur.EtatInitial(0));
             AssertEtatsIdentiques(retour, depart);
             Assert.That(retour.Permanent.Succes.ContainsKey("succes-qui-n-existe-pas"), Is.False);
         }

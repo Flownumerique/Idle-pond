@@ -53,8 +53,8 @@ namespace IdlePond.Jeu.UI
 
     /// <summary>
     /// La pierre (2026-12-02, spec « la fin ») : quand tout est creusé, « Dédier à la pierre »
-    /// prend la place de « Creuser plus bas ». Sa jauge se remplit avec la mare ; il s'allume
-    /// quand elle est pleine. En dessous, le compte des offrandes, qui ne redescend jamais.
+    /// prend la place de « Creuser plus bas ». Il montre le prix de l'offrande et s'allume quand
+    /// on peut le payer (2026-12-22). En dessous, le compte des offrandes, qui ne redescend jamais.
     /// </summary>
     public sealed class OffrandeALaPierre
     {
@@ -77,10 +77,9 @@ namespace IdlePond.Jeu.UI
             var atteinte = Pierre.Atteinte(etat);
             Elements.Montrer(racine, atteinte);
             if (!atteinte) return;
-            Elements.Poser(bouton.Cout, E.DEDIER_QUAND_PLEINE);
-            // Ticket #56 : comme les autres achats, la pierre dit ce qui manque et l'attente
-            // estimée — sur sa vraie condition (`Pierre.PeutDedier`, la contenance du moment),
-            // jamais une estimation qui ne mènerait pas à l'offrande (2026-12-10).
+            // Sans capacité (2026-12-22) : l'offrande a un prix, montré comme les autres achats ;
+            // ticket #56 : elle dit ce qui manque et l'attente estimée.
+            Elements.Poser(bouton.Cout, Format.Cout(Pierre.Prix(etat)));
             bouton.Expliquer(Disponibilites.PourDedier(etat));
             var offrandes = etat.Permanent.Offrandes;
             Elements.Montrer(compte, offrandes > 0);
