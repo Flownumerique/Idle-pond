@@ -172,7 +172,8 @@ namespace IdlePond.Jeu.UI
             if (d.Cause == CauseDeBlocage.Maximum || d.Cause == CauseDeBlocage.Condition) Elements.RegleLaLargeur(remplissage, d.Part);
             Regler(d.Payable);
             var manque = d.Cause == CauseDeBlocage.ManqueDeMana || d.Cause == CauseDeBlocage.ProductionNulle;
-            var raison = TaireLeManque && manque ? null : Format.RaisonDeBlocage(d);
+            // #71 tait le manque sous Creuser ; l'impasse (le mur où l'on piétine) se dit quand même.
+            var raison = TaireLeManque && manque ? Format.RenaitreSeul(d) : Format.RaisonDeBlocage(d);
             if (raison != null && Raison.parent == null && Racine.parent != null)
                 Racine.parent.Insert(Racine.parent.IndexOf(Racine) + 1, Raison);
             Elements.Montrer(Raison, raison != null);

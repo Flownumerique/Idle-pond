@@ -987,6 +987,36 @@ namespace IdlePond.Jeu
         }
 
         /// <summary>
+        /// <summary>
+        /// Tout effacer (2026-12-23, l'auteur) : la sauvegarde, ses secours, les copies d'avant
+        /// une réinitialisation ou un import, les fichiers temporaires, les réglages, le dernier
+        /// regard, le journal, l'ancienne télémétrie et les relevés écrits ici. Seulement ce que le jeu écrit dans son dossier : les fichiers
+        /// exportés par le joueur (`FichierDePartie`, ses documents) restent à lui. Rend le
+        /// nombre de fichiers effacés ; un fichier qui résiste ne bloque pas les autres.
+        /// </summary>
+        /// Le fichier des réglages : nommé ici, que `MagasinDeReglages` (hors du code testé sans Unity) le relise.
+        public const string NOM_DU_FICHIER_DES_REGLAGES = "reglages.json";
+
+        public static int ToutEffacer(string dossier)
+        {
+            if (!Directory.Exists(dossier)) return 0;
+            var effaces = 0;
+            foreach (var chemin in Directory.GetFiles(dossier))
+            {
+                var nom = Path.GetFileName(chemin);
+                var sansTemporaire = nom.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) ? nom.Substring(0, nom.Length - 4) : nom;
+                var duJeu = nom.StartsWith("idlepond.", StringComparison.OrdinalIgnoreCase)
+                    || nom.StartsWith("idlepond-releve-", StringComparison.OrdinalIgnoreCase)
+                    || sansTemporaire == NOM_DU_FICHIER_DES_REGLAGES || sansTemporaire == DernierRegard.NOM_DU_FICHIER
+                    || sansTemporaire == JournalSurDisque.NOM_DU_FICHIER || sansTemporaire == PaquetDeReleve.ANCIENNE_TELEMETRIE;
+                if (!duJeu) continue;
+                try { File.Delete(chemin); effaces++; }
+                // Un fichier verrouillé reste : la partie neuve s'écrit quand même par-dessus la sauvegarde.
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { }
+            }
+            return effaces;
+        }
+
         /// Copie la sauvegarde du dossier en `idlepond.avant-reinitialisation-&lt;horodatage&gt;.json`
         /// avant qu'une réinitialisation ne la remplace : effacer sa partie se regrette, et
         /// la copie se relit en la renommant `idlepond.json`. Rend son chemin, ou null s'il

@@ -78,6 +78,38 @@ namespace IdlePond.Tests
             return mur;
         }
 
+        [Test, Description("#56 sans capacité (2026-12-23) : au mur, une longue attente nomme l'œuf ; Creuser ne dit que lui")]
+        public void Au_mur_une_longue_attente_nomme_l_oeuf()
+        {
+            var mur = Pietinant(4000, 1000);
+            Assume.That(Renaissance.PreteARenaitre(mur), Is.True);
+            var d = IdlePond.Jeu.UI.Disponibilites.EnMana(mur, Economie.CoutDeDescente(mur, mur.Cycle.PaliersOuverts));
+            Assert.That(d.Cause, Is.EqualTo(IdlePond.Jeu.UI.CauseDeBlocage.ManqueDeMana));
+            Assert.That(d.RenaitreOuvert, Is.True);
+            Assert.That(IdlePond.Jeu.UI.Format.RaisonDeBlocage(d), Does.EndWith(IdlePond.Noyau.Donnees.Textes.Ecran.RAISON_OU_RENAITRE));
+            Assert.That(IdlePond.Jeu.UI.Format.RenaitreSeul(d), Is.EqualTo(IdlePond.Noyau.Donnees.Textes.Ecran.RAISON_RENAITRE_SEULE));
+        }
+
+        [Test, Description("une attente courte, ou une partie qui ne piétine pas, ne parle pas de l'œuf")]
+        public void Une_attente_courte_ne_nomme_pas_l_oeuf()
+        {
+            var mur = Pietinant(4000, 1000);
+            var proche = mur.Cycle.ManaCourant.Add(Economie.ProductionTotaleParSeconde(mur).Mul(60));
+            var court = IdlePond.Jeu.UI.Disponibilites.EnMana(mur, proche);
+            Assert.That(court.RenaitreOuvert, Is.False, "une minute d'attente");
+            Assert.That(IdlePond.Jeu.UI.Format.RenaitreSeul(court), Is.Null);
+            var enRoute = Pietinant(4000, 3500);
+            Assert.That(IdlePond.Jeu.UI.Disponibilites.EnMana(enRoute, Economie.CoutDeDescente(enRoute, enRoute.Cycle.PaliersOuverts)).RenaitreOuvert, Is.False, "le dernier creux date de 8 min");
+        }
+
+        [Test, Description("sans capacité, aucun prix n'est « trop cher pour cette vie »")]
+        public void Aucun_prix_n_est_trop_cher_pour_une_vie()
+        {
+            var mur = Pietinant(4000, 1000);
+            var d = IdlePond.Jeu.UI.Disponibilites.EnMana(mur, Decimal.Parse("1e300"));
+            Assert.That(d.Cause, Is.Not.EqualTo(IdlePond.Jeu.UI.CauseDeBlocage.Contenance));
+        }
+
         [Test]
         public void Prete_a_renaitre_quand_on_pietine_au_mur()
         {

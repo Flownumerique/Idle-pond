@@ -239,7 +239,7 @@ namespace IdlePond.TestsDeJeu
                     {
                         partie.Remplacer(partie.Etat with
                         {
-                            Cycle = partie.Etat.Cycle with { ManaCourant = IdlePond.Noyau.Economie.Contenance(partie.Etat) },
+                            Cycle = partie.Etat.Cycle with { ManaCourant = IdlePond.Noyau.Decimal.Parse("1e12") },
                         });
                         yield return Doigt.ToucherEn(couche, new Vector2(bord.x + bord.width * x, bord.y + bord.height * y));
                     }
@@ -318,13 +318,13 @@ namespace IdlePond.TestsDeJeu
                     };
                     partie.Remplacer(auBord with
                     {
-                        Cycle = auBord.Cycle with { Especes = sansLaLoche, CreuxDemandes = 0, ManaCourant = IdlePond.Noyau.Economie.Contenance(auBord) },
+                        Cycle = auBord.Cycle with { Especes = sansLaLoche, CreuxDemandes = 0, ManaCourant = IdlePond.Noyau.Decimal.Parse("1e12") },
                     });
                     yield return new WaitForSeconds(0.6f);
                     Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-percee-fermee.png"));
                     partie.Remplacer(auBord with
                     {
-                        Cycle = auBord.Cycle with { CreuxDemandes = 0, ManaCourant = IdlePond.Noyau.Economie.Contenance(auBord) },
+                        Cycle = auBord.Cycle with { CreuxDemandes = 0, ManaCourant = IdlePond.Noyau.Decimal.Parse("1e12") },
                     });
                     yield return new WaitForSeconds(0.6f);
                     Ecrire(rt, Path.Combine(dossier, $"ui-{CADRES[0].Nom}-percee-ouverte.png"));
@@ -334,7 +334,7 @@ namespace IdlePond.TestsDeJeu
                     var bonusDeLaNoue = new System.Collections.Generic.Dictionary<string, int> { [IdlePond.Jeu.Scene.NoueElargie.VASE] = 2 };
                     partie.Remplacer(auBord with
                     {
-                        Cycle = auBord.Cycle with { Bonus = bonusDeLaNoue, CreuxDemandes = 0, ManaCourant = IdlePond.Noyau.Economie.Contenance(auBord) },
+                        Cycle = auBord.Cycle with { Bonus = bonusDeLaNoue, CreuxDemandes = 0, ManaCourant = IdlePond.Noyau.Decimal.Parse("1e12") },
                     });
                     interfaceDeLaMare.OuvrirLesAmeliorations(IdlePond.Jeu.Scene.NoueElargie.LIEU);
                     yield return new WaitForSeconds(0.6f);
@@ -346,7 +346,7 @@ namespace IdlePond.TestsDeJeu
                     var auGour = ExpeditionsJouablesTests.EtatAuGour();
                     partie.Remplacer(auGour with
                     {
-                        Cycle = auGour.Cycle with { Reliques = new[] { "relique-noue-2" }, ManaCourant = IdlePond.Noyau.Economie.Contenance(auGour) },
+                        Cycle = auGour.Cycle with { Reliques = new[] { "relique-noue-2" }, ManaCourant = IdlePond.Noyau.Decimal.Parse("1e12") },
                     });
                     interfaceDeLaMare.Ouvrir(Tiroir.Especes);
                     yield return new WaitForSeconds(0.6f);

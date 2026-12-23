@@ -32,6 +32,8 @@ namespace IdlePond.Jeu.UI
             public Label Max;
             public BoutonDAchat Achat;
             /// Panneau Mare refait (2026-12-21) : « Nom · Lieu · rang », et le détail replié.
+            /// 2026-12-23 : en tête, le gain réel du prochain rang ; dessous, « Nom · portée · rang ».
+            public Label EnTete;
             public Label NomEtRang;
             public VisualElement Detail;
             public bool DetailOuvert;
@@ -44,7 +46,7 @@ namespace IdlePond.Jeu.UI
         readonly bool effetEnTete;
 
         /// `effetEnTete` (panneau Mare refait, 2026-12-21) : l'effet en court d'abord, l'icône du
-        /// lieu, le nom et le lieu dessous. Les techniques du héros gardent leur rangée.
+        /// lieu, le nom et le lieu dessous. Les techniques du héros aussi depuis le 2026-12-23.
         public ListeDeBonus(IEnumerable<Bonus> bonus, Action<string> surAchat, bool effetEnTete = false)
         {
             this.effetEnTete = effetEnTete;
@@ -71,16 +73,21 @@ namespace IdlePond.Jeu.UI
 
             var vignette = Elements.Conteneur("vignette vignette-bonus");
             var infos = Elements.Conteneur("rangee-espece-infos");
-            if (effetEnTete && bonus.Assise != null)
+            if (effetEnTete)
             {
-                var iconeDuLieu = new Icone(Icones.DuLieu(bonus.Assise));
-                iconeDuLieu.style.color = Icones.CouleurDuLieu(bonus.Assise);
-                vignette.Add(iconeDuLieu);
-                var effetCourt = Format.EffetCourt(bonus);
+                // Un bonus de lieu porte l'icône de son lieu ; une technique, celle de son genre.
+                if (bonus.Assise != null)
+                {
+                    var iconeDuLieu = new Icone(Icones.DuLieu(bonus.Assise));
+                    iconeDuLieu.style.color = Icones.CouleurDuLieu(bonus.Assise);
+                    vignette.Add(iconeDuLieu);
+                }
+                else vignette.Add(new Icone(IconeDu(bonus.Genre)));
                 var gain = bonus.Genre == GenreDeBonus.Production;
                 // Toucher l'effet ou le nom ouvre le détail (un conteneur porte le toucher).
                 var tete = Elements.Conteneur("rangee-bonus-tete-compacte");
-                tete.Add(Elements.Texte((gain ? "mana" : "souffle") + " base gras bonus-effet-court", effetCourt, "bonus-effet-court-" + bonus.Id));
+                rangee.EnTete = Elements.Texte((gain ? "mana" : "souffle") + " base gras bonus-effet-court", Format.Capitale(Format.PorteeDuBonus(bonus)), "bonus-effet-court-" + bonus.Id);
+                tete.Add(rangee.EnTete);
                 rangee.NomEtRang = Elements.Texte("doux sm bonus-nom", texte.Nom, "bonus-nom-" + bonus.Id);
                 tete.Add(rangee.NomEtRang);
                 tete.AddManipulator(new Clic(() =>
@@ -206,10 +213,19 @@ namespace IdlePond.Jeu.UI
 
                 Elements.Marquer(rangee.Racine, "verrouillee", !ouvert);
                 Elements.Poser(rangee.Niveau, Format.Remplir(E.REDUCTION_NIVEAU, rang, bonus.RangMax));
-                if (rangee.NomEtRang != null)
-                    Elements.Poser(rangee.NomEtRang, Textes.DuBonus(bonus.Id).Nom + " · " + Format.NomDeLAssiseCapitale(bonus.Assise) + " · " + rang + "/" + bonus.RangMax);
                 Elements.RegleLaLargeur(rangee.Remplissage, rang / (double)bonus.RangMax);
-                var effet = ouvert ? EffetEcrit(Reductions.De(etat, bonus)) : null;
+                var reduction = ouvert ? Reductions.De(etat, bonus) : null;
+                var effet = EffetEcrit(reduction);
+                if (rangee.EnTete != null)
+                {
+                    // Le gain réel en tête ; sans gain chiffrable, ce que le bonus touche, et le nom dessous.
+                    var gainReel = Format.GainDuProchainRang(reduction);
+                    var portee = Format.PorteeDuBonus(bonus);
+                    Elements.Poser(rangee.EnTete, Format.Capitale(gainReel ?? portee));
+                    Elements.Poser(rangee.NomEtRang, Textes.DuBonus(bonus.Id).Nom + (gainReel != null ? "\u00A0· " + portee : "") + "\u00A0· " + rang + "/" + bonus.RangMax);
+                    // Une réduction se lit déjà en tête : le détail ne la répète pas.
+                    if (gainReel != null && bonus.Terme != TermeDeFormule.MultiplicateurDeLieu) effet = null;
+                }
                 Elements.Montrer(rangee.Effet, effet != null);
                 if (effet != null) Elements.Poser(rangee.Effet, effet);
                 Elements.Montrer(rangee.Indice, !ouvert);
@@ -382,7 +398,8 @@ namespace IdlePond.Jeu.UI
             racine.AddToClassList("panneau");
             racine.Add(Elements.Texte("titre base techniques-titre", E.TECHNIQUES));
             racine.Add(Elements.Texte("doux sm debloquer-explique", E.TECHNIQUES_EXPLIQUE));
-            liste = new ListeDeBonus(RegistreDesBonus.Techniques(), surAchat);
+            // 2026-12-23 : comme les bonus de lieu, le gain réel du prochain rang en tête.
+            liste = new ListeDeBonus(RegistreDesBonus.Techniques(), surAchat, effetEnTete: true);
             racine.Add(liste.Racine);
             Elements.Montrer(racine, false);
         }

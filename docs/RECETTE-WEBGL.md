@@ -308,7 +308,7 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 |---|---|---|---|---|---|
 | 116 | #56, #57 | Onglet Tribus : choisir ×1, ×5, ×10, Max, acheter, recharger la page | un seul bouton par tribu, qui suit le choix (« +N » et le prix du lot entier) ; ×5/×10 impayables : éteints avec le prix du lot ; Max sans mana : « +1 » éteint ; le choix survit au rechargement | vie1-gour | R |
 | 117 | #31 | Onglet Tribus au Gour : la Noue et le Gour dans une seule liste ; toucher le nom d'une tribu | toutes les tribus atteintes à la suite, l'icône du lieu devant le nom, la jauge « niveau / prochain seuil » ; le détail (production, seuil, liens) s'ouvre et se ferme au toucher du nom ; une tribu de la Noue s'achète depuis le Gour | vie1-gour | E |
-| 118 | #32 | Onglet Améliorations au Gour ; lien d'un lieu depuis la carte des profondeurs | les améliorations de la Noue puis du Gour à la suite, l'effet d'abord (« +10 % de mana », « −8 % pour creuser »), « Nom · Lieu · rang » dessous, nouveaux noms ; le détail s'ouvre au toucher ; un lien amène son lieu en vue ; aucune amélioration d'un lieu non atteint | vie1-gour | E |
+| 118 | #32 | Onglet Améliorations au Gour ; lien d'un lieu depuis la carte des profondeurs | les améliorations de la Noue puis du Gour à la suite, l'effet d'abord, « Nom · Lieu · rang » dessous (remplacé le 23 décembre : voir 122), nouveaux noms ; le détail s'ouvre au toucher ; un lien amène son lieu en vue ; aucune amélioration d'un lieu non atteint | vie1-gour | E |
 
 ### 3.21 Sans capacité de mana (22 décembre, décision de l'auteur)
 
@@ -319,6 +319,20 @@ Correctifs #29/#34 : [détail et limites](CADRAGES-RETOUR-ENSEMBLE.md).
 | 119 | — | Partie neuve puis vie 1 au Gour ; laisser tourner 20 min | aucune jauge de capacité dans la barre ; la fiche du héros n'a ni « Rester t'a gagné » ni tuile de capacité ; le mana monte sans plafond ; le premier creux du Gour coûte nettement plus que ceux de la Noue | vie1-gour | R |
 | 120 | — | Vie 1 au mur (rester 20 min sans creuser), puis rentrer dans l'œuf ; jouer la vie 2 | l'objectif devient « La roche résiste : rentrer dans l'œuf » ; la vie 2 rejoint le palier record en quelques minutes puis avance de quelques paliers | vie1-prete-a-renaitre | E |
 | 121 | — | Au fond : dédier deux fois à la pierre | le bouton montre le prix ; l'offrande ne prend que lui, le reste du mana reste ; la suivante coûte plus | fond | E |
+
+### 3.22 Améliorations lisibles, Tout effacer, attente au mur (23 décembre)
+
+PR #250 et #251, demandes de l'auteur du 23 décembre. **Ni compilé ni testé** à l'écriture de ces lignes : suites Unity, captures, puis appareils.
+
+| # | Ticket | Geste / état | Attendu | Partie | Mode |
+|---|---|---|---|---|---|
+| 122 | #32 | Mare ▸ Améliorations au Gour ; acheter un rang de « Vase nourricière » | en tête, le gain réel du prochain rang : « +N mana/s (+x %) » pour un bonus de production, « Creuser : a » b » pour une réduction ; dessous « Vase nourricière · tribus de la Noue +10 %/rang · r/5 », le lieu toujours dit ; après l'achat, le mana/s de la barre a monté du chiffre annoncé ; « (+x %) » ne se coupe pas en fin de ligne, sur téléphone comme sur PC | vie1-gour | E |
+| 123 | #163 | Héros ▸ Techniques | même rangée que les améliorations de lieu : « Creuser : a » b » (ou améliorer, accueillir, grandir) en tête, « Pelle de nacre · creuser −8 %/rang · r/5 » dessous ; au maximum, la portée en tête | vie1-gour | E |
+| 124 | #165 | L'œuf ▸ boutique du Souffle | chaque carte dit ses chiffres : « Toutes les tribus +5 % par rang, additionné · en tout +x % », « Un toucher rapporte ×1,5 par rang, multiplié · en tout ×y » ; une carte de tribu « Cette tribu ×1,5 par rang, multiplié · en tout ×z » ; « Apprendre à porter » absente ; le chiffre « en tout » suit l'achat | refuge-realise | E |
+| 125 | — | Première renaissance d'une partie neuve | le chapitre « Rentrer » commence par « Tu étais allé aussi loin que cette vie le pouvait. » (plus « Tu contenais plus que tu ne pouvais porter ») | vie1-prete-a-renaitre | E |
+| 126 | #56 | Vie 1 au mur (rester 20 min sans creuser) ; ouvrir Tribus et Améliorations | sous un achat dont l'attente dépasse 20 min : « Manque … · environ … · l'œuf peut aussi t'accueillir » ; sous Creuser : « Long à réunir · l'œuf peut t'accueillir » ; un achat proche n'en dit rien ; aucune cause « plus que la mare ne peut contenir » nulle part | vie1-prete-a-renaitre | E |
+| 127 | — | Réglages ▸ Sauvegarde : « Tout effacer », confirmer ; recharger la page | sous « Effacer la partie », la ligne « Tout effacer », confirmation en deux temps ; après : partie neuve, réglages par défaut (son, affichage), la mare vue comme au premier lancement ; après rechargement, rien de l'ancienne partie ne revient (ni partie, ni réglages, ni copie de secours proposée) | vie1-gour | R |
+| 128 | — | « Effacer la partie » (l'ancien bouton) puis recharger | inchangé : partie neuve, réglages gardés, copie de l'ancienne partie à côté de la sauvegarde | vie1-gour | R |
 
 ## 4. Après chaque correction
 

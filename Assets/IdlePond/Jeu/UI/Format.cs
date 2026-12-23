@@ -29,23 +29,56 @@ namespace IdlePond.Jeu.UI
     public static class Format
     {
         /// <summary>
-        /// Le panneau Mare refait (2026-12-21) : ce qu'une amélioration fait, en court, en tête de
-        /// sa rangée — « +10 % de mana », « −8 % pour creuser », « −20 % pour accueillir »,
-        /// « −10 % pour améliorer ». Un autre effet garde sa phrase, sans « par rang ».
+        /// Ce qu'une amélioration de lieu touche, et de combien par rang (2026-12-23, l'auteur :
+        /// « +10 % de mana » n'avait pas de sens) : « tribus de la Noue +10 %/rang »,
+        /// « creuser dans le Gour −8 %/rang ». Le lieu est toujours dit : le bonus ne vaut que là.
         /// </summary>
-        public static string EffetCourt(Bonus bonus)
+        public static string PorteeDuBonus(Bonus bonus)
         {
             var part = Math.Round(bonus.Part * 100).ToString("0", CultureInfo.InvariantCulture);
-            if (bonus.Genre == GenreDeBonus.Production) return "+" + part + " % de mana";
+            var lieu = bonus.Assise != null ? NomDeLAssise(bonus.Assise) : null;
+            string Dans(string geste) => lieu != null ? Remplir(E.PORTEE_GESTE_DANS, geste, lieu, part) : Remplir(E.PORTEE_GESTE_PARTOUT, geste, part);
+            if (bonus.Genre == GenreDeBonus.Production)
+                return lieu != null ? Remplir(E.PORTEE_TRIBUS_DU_LIEU, DeLieu(lieu), part) : Remplir(E.PORTEE_TRIBUS_PARTOUT, part);
             if (bonus.Genre == GenreDeBonus.ReductionDeCout)
                 switch (bonus.Terme)
                 {
-                    case TermeDeFormule.CoutCreuser: return "\u2212" + part + " % pour creuser";
-                    case TermeDeFormule.CoutDeblocage: return "\u2212" + part + " % pour accueillir";
-                    case TermeDeFormule.CoutNiveau: return "\u2212" + part + " % pour améliorer";
+                    case TermeDeFormule.CoutCreuser: return Dans(E.GESTE_CREUSER);
+                    case TermeDeFormule.CoutDeblocage: return Dans(E.GESTE_ACCUEILLIR);
+                    case TermeDeFormule.CoutNiveau: return Dans(E.GESTE_AMELIORER);
+                    case TermeDeFormule.CoutCroissance: return Dans(E.GESTE_GRANDIR);
                 }
-            var phrase = Remplir(Textes.DuBonus(bonus.Id).Effet, part);
-            return phrase.Replace(", par rang", "");
+            return Remplir(Textes.DuBonus(bonus.Id).Effet, part).Replace(", par rang", "");
+        }
+
+        /// « de » devant un nom de lieu : « de la Noue », « de l’Aven », mais « du Gour ».
+        static string DeLieu(string lieu) => lieu.StartsWith("le ", StringComparison.Ordinal) ? "du " + lieu.Substring(3) : "de " + lieu;
+
+        /// <summary>
+        /// Ce que le prochain rang rapporte VRAIMENT, en tête de sa rangée (2026-12-23) : pour un
+        /// bonus de production, le mana par seconde en plus et sa part du total (« +0,8 mana/s ·
+        /// +3 % au total ») ; pour une réduction, le geste avant » après (« creuser : 1,2 M » 1,1 M »).
+        /// Null quand rien ne change (fermé, au maximum, rien qui produise dans le lieu).
+        /// </summary>
+        public static string GainDuProchainRang(Reductions.Reduction r)
+        {
+            if (r == null || !r.Ouvert || r.AuMaximum || !(r.Apres.Lt(r.Avant) || r.Apres.Gt(r.Avant))) return null;
+            var nom = r.Espece != null ? NomDeLEspece(r.Espece.Id) : null;
+            switch (r.Bonus.Terme)
+            {
+                case TermeDeFormule.MultiplicateurDeLieu:
+                {
+                    var gain = r.Apres.Sub(r.Avant);
+                    var part = gain.Div(r.Avant).ToNumber();
+                    var ecrite = part < 0.001 ? E.MOINS_D_UN_DIXIEME : Pourcent(part);
+                    return Remplir(E.GAIN_DE_PRODUCTION, Montant(gain), ecrite);
+                }
+                case TermeDeFormule.CoutCreuser: return Remplir(E.GAIN_CREUSER, Cout(r.Avant), Cout(r.Apres));
+                case TermeDeFormule.CoutNiveau: return Remplir(E.GAIN_AMELIORER, nom, Cout(r.Avant), Cout(r.Apres));
+                case TermeDeFormule.CoutDeblocage: return Remplir(E.GAIN_ACCUEILLIR, nom, Cout(r.Avant), Cout(r.Apres));
+                case TermeDeFormule.CoutCroissance: return Remplir(E.GAIN_GRANDIR, Cout(r.Avant), Cout(r.Apres));
+                default: return null;
+            }
         }
 
         /// Refonte du 18 décembre : jusqu'à Q (10³⁰), pour qu'un gain du milieu de partie se lise
@@ -414,6 +447,16 @@ namespace IdlePond.Jeu.UI
         public static string RaisonDeBlocage(Disponibilite d)
         {
             if (d == null || d.Payable) return null;
+            var raison = RaisonSeule(d);
+            return d.RenaitreOuvert && raison != null ? raison + E.RAISON_OU_RENAITRE : raison;
+        }
+
+        /// La renaissance seule, pour un bouton qui tait le manque (#71, Creuser) : null sinon.
+        public static string RenaitreSeul(Disponibilite d) =>
+            d != null && !d.Payable && d.RenaitreOuvert ? E.RAISON_RENAITRE_SEULE : null;
+
+        static string RaisonSeule(Disponibilite d)
+        {
             switch (d.Cause)
             {
                 case CauseDeBlocage.ManqueDeMana:

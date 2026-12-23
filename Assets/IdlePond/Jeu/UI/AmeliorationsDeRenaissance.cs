@@ -39,6 +39,8 @@ namespace IdlePond.Jeu.UI
             public Label Rang;
             public Label Etat;
             public Label Effet;
+            /// 2026-12-23 : ce qu'elle fait, en chiffres — par rang, et en tout au rang atteint.
+            public Label Chiffre;
             public BoutonDAchat Achat;
         }
 
@@ -162,7 +164,9 @@ namespace IdlePond.Jeu.UI
             infos.Add(entete);
             infos.Add(Elements.Texte("doux xs portee-d-amelioration", Format.Remplir(E.PORTEE, PorteeDe(amelioration)),
                 "portee-" + amelioration.Id));
-            if (espece == null) infos.Add(Elements.Texte("tu xs", EffetDe(amelioration)));
+            // 2026-12-23 : en chiffres, plus « un peu plus » ; la phrase reste pour ce qui ne se compte pas.
+            carte.Chiffre = Elements.Texte("tu xs effet-en-chiffres", espece == null ? EffetDe(amelioration) : "", "chiffre-" + amelioration.Id);
+            infos.Add(carte.Chiffre);
             // Une tribu : ralliée, connue mais pas ralliée, ou aperçue — dit clairement.
             carte.Etat = Elements.Texte("doux xs etat-de-tribu", "", "etat-" + amelioration.Id);
             infos.Add(carte.Etat);
@@ -274,6 +278,30 @@ namespace IdlePond.Jeu.UI
                 case PorteeDAmelioration.Toucher: return Textes.AMELIORATION_DU_TOUCHER.Nom;
                 case PorteeDAmelioration.Reliques: return Textes.AMELIORATION_DES_RELIQUES.Nom;
                 default: return Format.Remplir(E.AMELIORER_UNE_ESPECE, Format.NomDeLEspece(amelioration.Espece));
+            }
+        }
+
+        /// <summary>
+        /// Ce que fait une amélioration, en chiffres (2026-12-23, l'auteur ne comprenait pas « capte
+        /// un peu plus ») : par rang, puis en tout au rang atteint. Les formules sont celles
+        /// d'`Economie` : l'eau ajoute (`1 + 5 % × rang`), une tribu et le toucher multiplient
+        /// (`1,5 ^ rang`). Les reliques gardent leur phrase, qui compte déjà.
+        /// </summary>
+        public static string EffetEnChiffres(AmeliorationDeRenaissance amelioration, int rang)
+        {
+            switch (amelioration.Portee)
+            {
+                case PorteeDAmelioration.Globale:
+                    return Format.Remplir(rang == 0 ? E.CHIFFRES_DE_L_EAU_RANG_ZERO : E.CHIFFRES_DE_L_EAU, Format.Pourcent(Constantes.AMELIORATION_GLOBALE_PAR_RANG),
+                        Format.Pourcent(Constantes.AMELIORATION_GLOBALE_PAR_RANG * rang));
+                case PorteeDAmelioration.Ciblee:
+                    return Format.Remplir(rang == 0 ? E.CHIFFRES_D_UNE_TRIBU_RANG_ZERO : E.CHIFFRES_D_UNE_TRIBU, Multiplicateur(1 + Constantes.AMELIORATION_CIBLEE_PAR_RANG),
+                        Multiplicateur(Math.Pow(1 + Constantes.AMELIORATION_CIBLEE_PAR_RANG, rang)));
+                case PorteeDAmelioration.Toucher:
+                    return Format.Remplir(rang == 0 ? E.CHIFFRES_DU_TOUCHER_RANG_ZERO : E.CHIFFRES_DU_TOUCHER, Multiplicateur(1 + Constantes.PART_PAR_RANG_DU_TOUCHER),
+                        Multiplicateur(Math.Pow(1 + Constantes.PART_PAR_RANG_DU_TOUCHER, rang)));
+                default:
+                    return Format.Capitale(EffetDe(amelioration));
             }
         }
 
@@ -475,6 +503,7 @@ namespace IdlePond.Jeu.UI
             var rang = Economie.RangDAmelioration(etat, amelioration.Id);
             var prix = Economie.CoutDAmelioration(etat, amelioration);
             Elements.Poser(carte.Rang, TexteDuRang(amelioration, rang));
+            Elements.Poser(carte.Chiffre, EffetEnChiffres(amelioration, rang));
             // Le séjour, le toucher et les reliques ont un dernier rang : le prix cède alors la place à « max ».
             if (Economie.AmeliorationAuMaximum(etat, amelioration))
             {

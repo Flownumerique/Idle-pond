@@ -18,7 +18,7 @@ namespace IdlePond.Jeu
     /// </summary>
     public sealed class MagasinDeReglages
     {
-        public const string NOM_DU_FICHIER = "reglages.json";
+        public const string NOM_DU_FICHIER = Persistance.NOM_DU_FICHIER_DES_REGLAGES;
         public const double DELAI_D_ENREGISTREMENT_S = 0.5;
         const string SUFFIXE_TEMPORAIRE = ".tmp";
 
