@@ -29,8 +29,11 @@ namespace IdlePond.Jeu.UI
     /// nouvelle, aucune dépense, aucun compte à rebours inventé : au-delà de l'horizon, ou quand
     /// attendre ne mène à rien, on le dit.
     /// </summary>
+    /// `RenaitreOuvert` (2026-12-23, sans capacité) : le mana manque, l'attente est longue, et la
+    /// partie piétine au mur (`Renaissance.PreteARenaitre`) — rentrer dans l'œuf est l'autre
+    /// geste réel. Dit, jamais prescrit : la ligne de cause l'ajoute, rien d'autre ne change.
     public sealed record Disponibilite(CauseDeBlocage Cause, Decimal Prix, Decimal Manque, double Part,
-        double? AttenteSecondes = null, string Condition = null)
+        double? AttenteSecondes = null, string Condition = null, bool RenaitreOuvert = false)
     {
         public bool Payable => Cause == CauseDeBlocage.Aucune;
     }
@@ -48,17 +51,29 @@ namespace IdlePond.Jeu.UI
             if (mana.Gte(prix))
             {
                 // Payable… si la mare peut le porter (un prix au-dessus de la contenance ne se paie pas).
-                return prix.Lte(Economie.Contenance(etat))
+                return !Constantes.CONTENANCE_ACTIVE || prix.Lte(Economie.Contenance(etat))
                     ? new Disponibilite(CauseDeBlocage.Aucune, prix, Decimal.Zero, 1)
                     : new Disponibilite(CauseDeBlocage.Contenance, prix, Decimal.Zero, part);
             }
             var manque = prix.Sub(mana);
-            if (prix.Gt(ContenanceAtteignable(etat)))
+            if (Constantes.CONTENANCE_ACTIVE && prix.Gt(ContenanceAtteignable(etat)))
                 return new Disponibilite(CauseDeBlocage.Contenance, prix, manque, part);
             if (!Economie.ProductionTotaleParSeconde(etat).Gt(0))
                 return new Disponibilite(CauseDeBlocage.ProductionNulle, prix, manque, part);
-            return new Disponibilite(CauseDeBlocage.ManqueDeMana, prix, manque, part, AttenteEnMana(etat, prix));
+            var attente = AttenteEnMana(etat, prix);
+            return new Disponibilite(CauseDeBlocage.ManqueDeMana, prix, manque, part, attente,
+                RenaitreOuvert: RenaitreOuvert(etat, attente));
         }
+
+        /// <summary>
+        /// Sans capacité, rien n'est « trop cher pour cette vie » : tout s'attend. Mais une attente
+        /// plus longue que le piétinement qui fait dire « prêt à renaître », quand la partie en est
+        /// là, mérite de nommer l'autre geste — le même seuil que l'objectif et la troupe.
+        /// </summary>
+        static bool RenaitreOuvert(EtatJeu etat, double? attente) =>
+            !Constantes.CONTENANCE_ACTIVE
+            && (attente == null || attente.Value > Constantes.PIETINEMENT_AVANT_DE_RENAITRE_SECONDES)
+            && IdlePond.Noyau.Renaissance.PreteARenaitre(etat);
 
         /// <summary>
         /// Dédier à la pierre : un achat en mana au prix de l'offrande (`Pierre.Prix`, 2026-12-22,

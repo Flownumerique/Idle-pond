@@ -447,6 +447,16 @@ namespace IdlePond.Jeu.UI
         public static string RaisonDeBlocage(Disponibilite d)
         {
             if (d == null || d.Payable) return null;
+            var raison = RaisonSeule(d);
+            return d.RenaitreOuvert && raison != null ? raison + E.RAISON_OU_RENAITRE : raison;
+        }
+
+        /// La renaissance seule, pour un bouton qui tait le manque (#71, Creuser) : null sinon.
+        public static string RenaitreSeul(Disponibilite d) =>
+            d != null && !d.Payable && d.RenaitreOuvert ? E.RAISON_RENAITRE_SEULE : null;
+
+        static string RaisonSeule(Disponibilite d)
+        {
             switch (d.Cause)
             {
                 case CauseDeBlocage.ManqueDeMana:

@@ -1266,6 +1266,9 @@ namespace IdlePond.Noyau.Donnees
             public const string RAISON_CONTENANCE = "Plus que la mare ne peut contenir dans cette vie : la renaissance l’agrandit";
             public const string RAISON_SOUFFLE = "Manque {0} · le Souffle se gagne en rentrant dans l’œuf";
             public const string RAISON_MAXIMUM = "Au maximum";
+            /// 2026-12-23, sans capacité : la partie piétine au mur et l'attente est longue.
+            public const string RAISON_OU_RENAITRE = " · l’œuf peut aussi t’accueillir";
+            public const string RAISON_RENAITRE_SEULE = "Long à réunir · l’œuf peut t’accueillir";
             /* Ticket #50 : ce qu’on sait de la dernière sauvegarde, et rien de plus. */
             public const string SAUVEGARDE = "Sauvegarde";
             public const string SAUVEGARDE_DETAIL = "La partie s’enregistre d’elle-même, souvent, et quand tu quittes l’écran.";
