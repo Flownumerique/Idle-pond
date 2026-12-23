@@ -12,13 +12,13 @@ namespace IdlePond.Tests
     /// qu'elle touche dit toujours son lieu, et le gain réel du prochain rang passe en tête.
     public class EffetsCourtsTests
     {
-        [TestCase("noue-vase", "tribus de la Noue +10\u00A0%/rang")]
-        [TestCase("noue-racines", "tribus de la Noue +20\u00A0%/rang")]
-        [TestCase("gour-roche-tendre", "creuser dans le Gour −8\u00A0%/rang")]
-        [TestCase("gour-courant", "tribus du Gour +25\u00A0%/rang")]
-        [TestCase("aven-eclat", "tribus de l’Aven +25\u00A0%/rang")]
-        [TestCase("gour-abris", "accueillir dans le Gour −20\u00A0%/rang")]
-        [TestCase("gour-vasques", "améliorer dans le Gour −10\u00A0%/rang")]
+        [TestCase("noue-vase", "tribus de la Noue +10\u00A0%/\u2060rang")]
+        [TestCase("noue-racines", "tribus de la Noue +20\u00A0%/\u2060rang")]
+        [TestCase("gour-roche-tendre", "creuser dans le Gour −8\u00A0%/\u2060rang")]
+        [TestCase("gour-courant", "tribus du Gour +25\u00A0%/\u2060rang")]
+        [TestCase("aven-eclat", "tribus de l’Aven +25\u00A0%/\u2060rang")]
+        [TestCase("gour-abris", "accueillir dans le Gour −20\u00A0%/\u2060rang")]
+        [TestCase("gour-vasques", "améliorer dans le Gour −10\u00A0%/\u2060rang")]
         public void Effets_courts(string id, string attendu) =>
             Assert.That(Format.PorteeDuBonus(RegistreDesBonus.ParId(id)), Is.EqualTo(attendu));
 

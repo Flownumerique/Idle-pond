@@ -347,7 +347,8 @@ namespace IdlePond.TestsDeJeu
             var pelle = arbre.Q("tiroir-toi").Q("bonus-technique-pelle");
             Assert.That(pelle, Is.Not.Null);
             Assert.That(Visible(pelle), Is.True);
-            Assert.That(pelle.Q<Label>(className: "etiquette-de-genre").text, Is.EqualTo(Textes.Ecran.PORTEE_PARTOUT));
+            // 2026-12-23 : la rangée des bonus de lieu ; « partout » est dans la portée, sous le gain.
+            Assert.That(pelle.Q<Label>("bonus-nom-technique-pelle").text, Does.StartWith("Pelle de nacre").And.Contain("partout"));
             var prix = Economie.CoutDeDescente(partie.Etat, 2);
             // Les techniques sont sous la carte du héros : on y descend, comme le doigt.
             arbre.Q<ScrollView>("defilement").ScrollTo(pelle);

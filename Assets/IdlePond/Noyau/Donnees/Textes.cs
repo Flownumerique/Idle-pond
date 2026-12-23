@@ -1155,10 +1155,10 @@ namespace IdlePond.Noyau.Donnees
             public const string GAIN_AMELIORER = "améliorer {0} : {1} » {2}";
             public const string GAIN_ACCUEILLIR = "accueillir {0} : {1} » {2}";
             public const string GAIN_GRANDIR = "grandir : {0} » {1}";
-            public const string PORTEE_TRIBUS_DU_LIEU = "tribus {0} +{1}\u00A0%/rang";
-            public const string PORTEE_TRIBUS_PARTOUT = "toutes les tribus +{0}\u00A0%/rang";
-            public const string PORTEE_GESTE_DANS = "{0} dans {1} −{2}\u00A0%/rang";
-            public const string PORTEE_GESTE_PARTOUT = "{0} −{1}\u00A0%/rang";
+            public const string PORTEE_TRIBUS_DU_LIEU = "tribus {0} +{1}\u00A0%/\u2060rang";
+            public const string PORTEE_TRIBUS_PARTOUT = "toutes les tribus +{0}\u00A0%/\u2060rang";
+            public const string PORTEE_GESTE_DANS = "{0} dans {1} −{2}\u00A0%/\u2060rang";
+            public const string PORTEE_GESTE_PARTOUT = "{0} partout −{1}\u00A0%/\u2060rang";
             public const string GESTE_CREUSER = "creuser";
             public const string GESTE_ACCUEILLIR = "accueillir";
             public const string GESTE_AMELIORER = "améliorer";
@@ -1413,8 +1413,11 @@ namespace IdlePond.Noyau.Donnees
             public const string RECOMMENCER = "Recommencer";
             /// Les améliorations au Souffle en chiffres (2026-12-23) : par rang, puis en tout.
             public const string CHIFFRES_DE_L_EAU = "Toutes les tribus +{0}\u00A0% par rang, additionné · en tout +{1}\u00A0%";
+            public const string CHIFFRES_DE_L_EAU_RANG_ZERO = "Toutes les tribus +{0}\u00A0% par rang, additionné";
             public const string CHIFFRES_D_UNE_TRIBU = "Cette tribu ×{0} par rang, multiplié · en tout ×{1}";
+            public const string CHIFFRES_D_UNE_TRIBU_RANG_ZERO = "Cette tribu ×{0} par rang, multiplié";
             public const string CHIFFRES_DU_TOUCHER = "Un toucher rapporte ×{0} par rang, multiplié · en tout ×{1}";
+            public const string CHIFFRES_DU_TOUCHER_RANG_ZERO = "Un toucher rapporte ×{0} par rang, multiplié";
             public const string TOUT_EFFACER = "Tout effacer";
             public const string TOUT_EFFACER_DETAIL = "La partie, ses copies de secours, tes réglages et le dernier regard sur la mare : l’appareil revient comme au premier lancement. Rien n’est gardé ; seuls les fichiers que tu as exportés restent.";
             public const string EFFACER_AVANT = "Avant d’effacer, copie le code de ta partie si tu veux pouvoir la reprendre : la copie gardée à côté reste sur cet appareil.";

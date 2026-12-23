@@ -359,6 +359,30 @@ namespace IdlePond.Tests
             Assert.That(relu.Permanent.Souffle.ToNumber(), Is.EqualTo(attendu.ToNumber()).Within(attendu.ToNumber() * 1e-9));
         }
 
+        [Test, Description("2026-12-23 : Tout effacer prend tout ce que le jeu écrit, et laisse les exports du joueur")]
+        public void Tout_effacer_ne_laisse_que_les_exports()
+        {
+            var dossier = Path.Combine(Path.GetTempPath(), "idlepond-tout-effacer-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dossier);
+            try
+            {
+                var duJeu = new[]
+                {
+                    "idlepond.json", "idlepond.json.tmp", "idlepond.secours-1.json", "idlepond.avant-import-20261223-120000.json",
+                    "idlepond.avant-reinitialisation-20261223-120000.json", "reglages.json", "reglages.json.tmp",
+                    "regard.json", "regard.json.tmp", "journal.jsonl", "telemetrie.jsonl", "idlepond-releve-20261223-1200.json",
+                };
+                var export = Persistance.NomDuFichierExporte(1_800_000_000_000);
+                var aGarder = new[] { export, "notes.txt" };
+                foreach (var nom in duJeu) File.WriteAllText(Path.Combine(dossier, nom), "x");
+                foreach (var nom in aGarder) File.WriteAllText(Path.Combine(dossier, nom), "x");
+
+                Assert.That(Persistance.ToutEffacer(dossier), Is.EqualTo(duJeu.Length));
+                Assert.That(Directory.GetFiles(dossier).Select(Path.GetFileName).OrderBy(n => n), Is.EqualTo(aGarder.OrderBy(n => n)));
+            }
+            finally { Directory.Delete(dossier, true); }
+        }
+
         [Test, Description("une save d’une version inconnue refuse de se charger en silence")]
         public void Une_save_d_une_version_inconnue_refuse_de_se_charger_en_silence()
         {

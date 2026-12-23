@@ -292,13 +292,13 @@ namespace IdlePond.Jeu.UI
             switch (amelioration.Portee)
             {
                 case PorteeDAmelioration.Globale:
-                    return Format.Remplir(E.CHIFFRES_DE_L_EAU, Format.Pourcent(Constantes.AMELIORATION_GLOBALE_PAR_RANG),
+                    return Format.Remplir(rang == 0 ? E.CHIFFRES_DE_L_EAU_RANG_ZERO : E.CHIFFRES_DE_L_EAU, Format.Pourcent(Constantes.AMELIORATION_GLOBALE_PAR_RANG),
                         Format.Pourcent(Constantes.AMELIORATION_GLOBALE_PAR_RANG * rang));
                 case PorteeDAmelioration.Ciblee:
-                    return Format.Remplir(E.CHIFFRES_D_UNE_TRIBU, Multiplicateur(1 + Constantes.AMELIORATION_CIBLEE_PAR_RANG),
+                    return Format.Remplir(rang == 0 ? E.CHIFFRES_D_UNE_TRIBU_RANG_ZERO : E.CHIFFRES_D_UNE_TRIBU, Multiplicateur(1 + Constantes.AMELIORATION_CIBLEE_PAR_RANG),
                         Multiplicateur(Math.Pow(1 + Constantes.AMELIORATION_CIBLEE_PAR_RANG, rang)));
                 case PorteeDAmelioration.Toucher:
-                    return Format.Remplir(E.CHIFFRES_DU_TOUCHER, Multiplicateur(1 + Constantes.PART_PAR_RANG_DU_TOUCHER),
+                    return Format.Remplir(rang == 0 ? E.CHIFFRES_DU_TOUCHER_RANG_ZERO : E.CHIFFRES_DU_TOUCHER, Multiplicateur(1 + Constantes.PART_PAR_RANG_DU_TOUCHER),
                         Multiplicateur(Math.Pow(1 + Constantes.PART_PAR_RANG_DU_TOUCHER, rang)));
                 default:
                     return Format.Capitale(EffetDe(amelioration));

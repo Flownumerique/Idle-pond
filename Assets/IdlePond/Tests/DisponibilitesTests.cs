@@ -69,6 +69,7 @@ namespace IdlePond.Tests
         [Test]
         public void Au_dela_de_ce_que_la_mare_peut_contenir_l_attente_n_y_mene_pas()
         {
+            Assume.That(Constantes.CONTENANCE_ACTIVE, Is.True, "capacité éteinte (2026-12-21) : rien n'est trop cher pour une vie");
             var etat = Productif(0, 100);
             var prix = Disponibilites.ContenanceAtteignable(etat).Mul(10);
             var d = Disponibilites.EnMana(etat, prix);
