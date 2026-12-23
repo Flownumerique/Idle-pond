@@ -101,7 +101,27 @@ namespace IdlePond.Jeu
                 for (var i = 0; i < densites.Count; i++)
                     densites[i] = (i < profondeur ? profondeur : 0).ToString(System.Globalization.CultureInfo.InvariantCulture);
             }
+            RembourserLeSejour(sortie);
             return sortie;
+        }
+
+        /// <summary>
+        /// v3 → v4, suite (2026-12-23) : « Apprendre à porter » n'agrandit plus rien et ne
+        /// s'achète plus ; le Souffle qu'on y a mis revient au joueur, au prix nominal de chaque
+        /// rang (`base × ratio ^ k`, sans les remises des succès et de la technique : on rend au
+        /// moins ce qui a été payé), et le rang tombe à 0.
+        /// </summary>
+        static void RembourserLeSejour(JObject contenu)
+        {
+            if (!(contenu["permanent"] is JObject permanent) || !(permanent["ameliorations"] is JObject ameliorations)) return;
+            var rang = Entier(ameliorations[AmeliorationsDeRenaissance.SEJOUR_ID], 0);
+            if (rang <= 0) return;
+            var rendu = Decimal.Zero;
+            for (var k = 0; k < rang; k++)
+                rendu = rendu.Add(new Decimal(Constantes.SOUFFLE_COUT_D_AMELIORATION_DE_SEJOUR)
+                    .Mul(Decimal.Pow(Constantes.RATIO_COUT_D_AMELIORATION_DE_SEJOUR, k)));
+            permanent["souffle"] = SerialiserDecimal(DeserialiserDecimal(permanent["souffle"], Decimal.Zero).Add(rendu));
+            ameliorations.Remove(AmeliorationsDeRenaissance.SEJOUR_ID);
         }
 
         /// Le vocabulaire de la version 1, avant le 2026-10-08. Ces chaînes décrivent un

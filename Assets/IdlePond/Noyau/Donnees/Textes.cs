@@ -303,7 +303,10 @@ namespace IdlePond.Noyau.Donnees
                     "Un banc qui se détourne juste au bon endroit. Une paroi plus tendre qu’elle ne devrait. " +
                     "Une lumière dans une direction. Rien qui se prouve."),
                 ["chapitre-rentrer"] = ("Rentrer",
-                    "Tu contenais plus que tu ne pouvais porter. Tu es rentré dans ton œuf, et tu as rendu à l’eau " +
+                    (Constantes.CONTENANCE_ACTIVE
+                        ? "Tu contenais plus que tu ne pouvais porter. "
+                        : "Tu étais allé aussi loin que cette vie le pouvait. ") +
+                    "Tu es rentré dans ton œuf, et tu as rendu à l’eau " +
                     "tout ce que tu avais pris. Rien de neuf n’est né : c’est toi qui en es ressorti, plus petit, " +
                     "mais changé. Pendant que tu étais scellé, quelque chose s’est déposé."),
                 ["chapitre-la-roche-oublie"] = ("La roche oublie",
@@ -1327,7 +1330,7 @@ namespace IdlePond.Noyau.Donnees
             public const string ANNULER = "Annuler";
             /// #138 (Q29) : les rappels hors du jeu, facultatifs, désactivés par défaut. Sans reproche.
             public const string RAPPEL_EXPEDITION = "Une expédition est rentrée à la mare.";
-            public const string RAPPEL_MARE_PLEINE = "La mare devrait avoir atteint sa contenance (estimation).";
+            public const string RAPPEL_CREUX_PAYABLE = "Le prochain creux devrait être payable (estimation).";
             /// #52 : la mesure des performances, à la demande.
             public const string MESURER_LES_PERFORMANCES = "Mesurer les performances";
             public const string MESURER_DETAIL = "Affiche la fluidité et la mémoire en haut de l’écran. Le relevé envoyé ensuite emporte la mesure.";
@@ -1510,9 +1513,10 @@ namespace IdlePond.Noyau.Donnees
             public const string COMPARER_SEUIL = "seuil dans {0} niveaux";
             public const string COMPARER_SEUIL_UN = "seuil au prochain niveau";
             public const string COMPARER_HORS_DE_PORTEE = "pas encore payable";
-            public const string COMPARER_HYPOTHESES =
+            public static readonly string COMPARER_HYPOTHESES =
                 "Un niveau à la fois, mesuré sur la mare d’à présent. L’amortissement est brut : prix divisé par le gain, " +
-                "sans la contenance qui déborde, sans le toucher, ni les creux et les bonus qui changeront la donne. " +
+                (Constantes.CONTENANCE_ACTIVE ? "sans la contenance qui déborde, " : "") +
+                "sans le toucher, ni les creux et les bonus qui changeront la donne. " +
                 "Aucune réponse n’est la bonne pour tous : c’est un regard, pas un conseil.";
             /// Les aperçus d'achat (ticket #19, 2026-12-07) : ce qu'un achat ferait, avant de payer.
             /// Le débit est le total, celui de la barre.

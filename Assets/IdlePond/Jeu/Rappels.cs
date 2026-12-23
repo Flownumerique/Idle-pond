@@ -8,11 +8,11 @@ using Decimal = IdlePond.Noyau.Decimal;
 namespace IdlePond.Jeu
 {
     /// Ce qu'un rappel annonce (#138).
-    public enum GenreDeRappel { ExpeditionRentree, MarePleine }
+    public enum GenreDeRappel { ExpeditionRentree, CreuxPayable }
 
     /// <summary>
     /// Un rappel à programmer : dans combien de secondes, le texte, et s'il s'agit d'une
-    /// estimation (la mare pleine dépend du crédit d'absence) ou d'un instant exact (le retour
+    /// estimation (le creux payable dépend du crédit d'absence) ou d'un instant exact (le retour
     /// d'une expédition, fixé au départ).
     /// </summary>
     public sealed record Rappel(GenreDeRappel Genre, double DansSecondes, string Texte, bool Estime);
@@ -51,9 +51,9 @@ namespace IdlePond.Jeu
             var expedition = etat.Cycle.Expedition;
             if (expedition != null && Utile(expedition.SecondesRestantes))
                 rappels.Add(new Rappel(GenreDeRappel.ExpeditionRentree, expedition.SecondesRestantes, E.RAPPEL_EXPEDITION, false));
-            var pleine = AttenteDeLaMarePleine(etat);
-            if (pleine != null && Utile(pleine.Value))
-                rappels.Add(new Rappel(GenreDeRappel.MarePleine, pleine.Value, E.RAPPEL_MARE_PLEINE, true));
+            var creux = AttenteDuCreuxPayable(etat);
+            if (creux != null && Utile(creux.Value))
+                rappels.Add(new Rappel(GenreDeRappel.CreuxPayable, creux.Value, E.RAPPEL_CREUX_PAYABLE, true));
             rappels.Sort((a, b) => a.DansSecondes.CompareTo(b.DansSecondes));
             return rappels;
         }
@@ -95,18 +95,39 @@ namespace IdlePond.Jeu
         static bool Utile(double secondes) => secondes >= DELAI_MIN_S && secondes <= HORIZON_S;
 
         /// <summary>
-        /// Le temps avant que le mana atteigne la contenance, si rien n'est acheté : d'abord le
+        /// Le temps avant que le prochain creux soit payable, si rien n'est acheté (capacité
+        /// éteinte, 2026-12-23 : il remplace « la mare pleine », qui n'arrive plus). D'abord le
         /// quotient direct, puis vérifié et affiné sur le noyau (`Reducteur.Tick`), qui sait ce
-        /// que le quotient ignore. Null si la mare n'y arrive pas dans l'horizon, ou ne produit rien.
+        /// que le quotient ignore. Null s'il n'y a plus rien à creuser, si la percée attend un
+        /// peuple (le mana n'y suffirait pas), si le creux est déjà payable, ou hors de l'horizon.
         /// </summary>
-        public static double? AttenteDeLaMarePleine(EtatJeu etat)
+        public static double? AttenteDuCreuxPayable(EtatJeu etat)
         {
-            var contenance = Economie.Contenance(etat);
-            if (etat.Cycle.ManaCourant.Gte(contenance)) return null;
+            if (Economie.ToutEstCreuse(etat) || !Economie.PerceeOuverte(etat)) return null;
+            var palier = etat.Cycle.PaliersOuverts;
+            var cout = Economie.CoutDeDescente(etat, palier);
+            // Un creux creusé pendant l'attente (demandé d'avance) compte comme atteint.
+            return Attente(etat, cout, e => e.Cycle.PaliersOuverts > palier);
+        }
+
+        /// <summary>
+        /// Le temps avant que le mana atteigne la contenance, si rien n'est acheté. Sans
+        /// capacité (`Constantes.CONTENANCE_ACTIVE`), la contenance est sans limite : null.
+        /// </summary>
+        public static double? AttenteDeLaMarePleine(EtatJeu etat) => Attente(etat, Economie.Contenance(etat), _ => false);
+
+        /// Le temps avant que le mana atteigne `seuil` (ou que `deja` soit vrai), vérifié sur le noyau.
+        static double? Attente(EtatJeu etat, Decimal seuil, Func<EtatJeu, bool> deja)
+        {
+            if (etat.Cycle.ManaCourant.Gte(seuil)) return null;
             var production = Economie.ProductionTotaleParSeconde(etat);
             if (!production.Gt(0)) return null;
-            bool Atteint(double t) => Reducteur.Tick(etat, t).Cycle.ManaCourant.Gte(contenance);
-            var direct = contenance.Sub(etat.Cycle.ManaCourant).Div(production).ToNumber();
+            bool Atteint(double t)
+            {
+                var apres = Reducteur.Tick(etat, t);
+                return deja(apres) || apres.Cycle.ManaCourant.Gte(seuil);
+            }
+            var direct = seuil.Sub(etat.Cycle.ManaCourant).Div(production).ToNumber();
             if (double.IsNaN(direct) || direct > HORIZON_S) return null;
             var essai = Math.Max(direct * 1.001, direct + 1e-3);
             if (Atteint(essai)) return direct;

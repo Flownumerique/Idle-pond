@@ -318,6 +318,33 @@ namespace IdlePond.Tests
             Assert.That(retour.Permanent.AutomatismesEnPause, Is.True);
         }
 
+        [Test, Description("2026-12-23 : v3 → v4, le Souffle mis dans « Apprendre à porter » revient, le rang tombe à 0")]
+        public void La_migration_rembourse_le_sejour()
+        {
+            Assume.That(Constantes.CONTENANCE_ACTIVE, Is.False);
+            var etat = Reducteur.EtatInitial(0);
+            etat = etat with
+            {
+                Permanent = etat.Permanent with
+                {
+                    Souffle = new Decimal(7),
+                    AmeliorationsDeRenaissance = new Dictionary<string, int>
+                    {
+                        [AmeliorationsDeRenaissance.SEJOUR_ID] = 2,
+                        [AmeliorationsDeRenaissance.GLOBALE_ID] = 3,
+                    },
+                },
+            };
+            var relu = Persistance.Deserialiser(new SaveSerialisee(3, Persistance.Serialiser(etat).Contenu), Reducteur.EtatInitial(0));
+            var paye = Constantes.SOUFFLE_COUT_D_AMELIORATION_DE_SEJOUR * (1 + Constantes.RATIO_COUT_D_AMELIORATION_DE_SEJOUR);
+            Assert.That(relu.Permanent.Souffle.ToNumber(), Is.EqualTo(7 + paye).Within(1e-9));
+            Assert.That(relu.Permanent.AmeliorationsDeRenaissance.ContainsKey(AmeliorationsDeRenaissance.SEJOUR_ID), Is.False);
+            Assert.That(relu.Permanent.AmeliorationsDeRenaissance[AmeliorationsDeRenaissance.GLOBALE_ID], Is.EqualTo(3), "les autres rangs ne bougent pas");
+            // Une save déjà en v4 ne rembourse pas deux fois.
+            var encore = Persistance.Deserialiser(Persistance.Serialiser(relu), Reducteur.EtatInitial(0));
+            Assert.That(encore.Permanent.Souffle.ToNumber(), Is.EqualTo(7 + paye).Within(1e-9));
+        }
+
         [Test, Description("une save d’une version inconnue refuse de se charger en silence")]
         public void Une_save_d_une_version_inconnue_refuse_de_se_charger_en_silence()
         {
