@@ -1,0 +1,201 @@
+{
+  "versionSave": 4,
+  "contenu": {
+    "prng": {
+      "graine": 7
+    },
+    "tempsJeuSecondes": "1740",
+    "limiteDeContenu": 62,
+    "cycle": {
+      "manaCourant": "2.633799943313e1",
+      "paliersOuverts": 4,
+      "especes": {
+        "vairon": {
+          "debloquee": true,
+          "niveau": 5
+        },
+        "loche": {
+          "debloquee": true,
+          "niveau": 3
+        }
+      },
+      "productionPicParSeconde": "3.15698672471598e1",
+      "dureeSecondes": "1740",
+      "acquisDeSejour": "19.801597367816022",
+      "niveauDuHeros": 3,
+      "bonus": {
+        "noue-vase": 4,
+        "noue-herbier": 3,
+        "noue-racines": 3,
+        "noue-eau-calme": 2,
+        "technique-pelle": 1,
+        "technique-geste": 1
+      },
+      "creuxDemandes": 0,
+      "expedition": null,
+      "reliques": [],
+      "dureeAuDernierCreux": "1560",
+      "cavitesOuvertes": [
+        "noue-passage-des-loches"
+      ]
+    },
+    "permanent": {
+      "densites": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "souffle": "0e0",
+      "contenanceMana": "2.82540502950381e3",
+      "couches": [],
+      "profondeurMaxAtteinte": 4,
+      "compteursTechnique": {
+        "creusement": "506.48110079999992",
+        "amelioration": "1240.7443653569997",
+        "recrutement": "2",
+        "entretien": "0",
+        "construction": "0",
+        "renaissance": "0"
+      },
+      "noeudsTechnique": [
+        "creusement-etaiement"
+      ],
+      "succes": {
+        "acte-premiere-conviction": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "acte-deuxieme-niveau": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "acte-cinquieme-niveau": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "acte-premier-banc-de-cinq": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "acte-premier-creusement": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "acte-deux-bancs": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-profondeur-3": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-palier-sature-1": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "seuil-palier-sature-2": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        }
+      },
+      "nombreDeRenaissances": 0,
+      "especesAyantAtteintCent": [],
+      "manaAmbiant": "0e0",
+      "heuresHorsLigneCreditees": "0",
+      "ameliorations": {},
+      "reliquesTrouvees": [],
+      "chapitres": {
+        "chapitre-la-premiere-heure": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "chapitre-ceux-qu-on-chasse": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        },
+        "chapitre-la-pente": {
+          "obtenuAuCycle": 0,
+          "registre": "pente"
+        }
+      },
+      "offrandes": 0,
+      "tribusAccueillies": [
+        "vairon",
+        "loche"
+      ],
+      "bonusAchetes": [
+        "noue-vase",
+        "noue-herbier",
+        "noue-racines",
+        "noue-eau-calme",
+        "technique-pelle",
+        "technique-geste"
+      ]
+    },
+    "telemetrie": {
+      "cycles": [],
+      "secondesDepuisDernierSucces": "1740",
+      "intervallesEntreSucces": []
+    }
+  },
+  "dernierInstantMs": 1800000000000
+}
