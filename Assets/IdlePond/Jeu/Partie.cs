@@ -597,6 +597,21 @@ namespace IdlePond.Jeu
             return copie;
         }
 
+        /// <summary>
+        /// Tout effacer (2026-12-23) : comme `Reinitialiser`, mais sans copie gardée — tout ce que
+        /// le jeu a écrit part (`Persistance.ToutEffacer`), puis la partie neuve s'écrit aussitôt.
+        /// Les réglages et le regard, tenus par l'interface, sont remis par elle.
+        /// </summary>
+        public void ToutEffacer(string dossier)
+        {
+            Persistance.ToutEffacer(dossier);
+            aAnnoncer.Clear();
+            Retour = null;
+            Rapport = null;
+            Remplacer(NouvelEtat(horloge));
+            Sauvegarder(dossier);
+        }
+
         /// La partie en un code à copier (`Persistance.Exporter`).
         public string Exporter() => Persistance.Exporter(Etat, horloge.MaintenantMs());
 

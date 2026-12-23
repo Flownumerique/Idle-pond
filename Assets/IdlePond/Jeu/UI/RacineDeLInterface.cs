@@ -392,6 +392,16 @@ namespace IdlePond.Jeu.UI
                     }),
                     MesureEnCours = () => MesureDePerformance.EnCours,
                     SauvegarderMaintenant = Boucle.SauvegarderMaintenant,
+                    ToutEffacer = () =>
+                    {
+                        ToutEffacer();
+                        if (accueil.Ouvert)
+                        {
+                            preambuleAttendu = true;
+                            accueil.Ouvrir(ResumeDeLaPartie.De(partie.Etat, null, premiereFois: true));
+                        }
+                        dock.Fermer();
+                    },
                 });
             // Une autre catégorie se lit depuis son début.
             menu.SurCategorie = _ => { if (defilement != null) defilement.scrollOffset = Vector2.zero; };
@@ -860,6 +870,30 @@ namespace IdlePond.Jeu.UI
             Boucle.JournalCourant?.Coupure("effacee", partie.Etat);
             retour.Afficher(partie.Retour, partie.Rapport);
             AfficherLesAnnonces();
+        }
+
+        /// <summary>
+        /// Tout effacer (2026-12-23) : la partie et tout ce que le jeu a écrit, puis les réglages
+        /// par défaut et le regard du premier lancement. Une sauvegarde est demandée tout de
+        /// suite : dans un navigateur, c'est elle qui retire les fichiers effacés d'IndexedDB.
+        /// </summary>
+        void ToutEffacer()
+        {
+            partie.ToutEffacer(Boucle.DossierDeSauvegarde());
+            Boucle.JournalCourant?.Coupure("tout-efface", partie.Etat);
+            reglages.Modifier(_ => Reglages.ParDefaut);
+            regardEcrit = null;
+            var scene = SceneDessinee();
+            if (scene != null)
+            {
+                var cadre = DernierRegard.PAR_DEFAUT;
+                scene.Choisir(cadre.Mode);
+                scene.Observer(cadre.Bande);
+                scene.PoserLeDecalage(cadre.Decalage);
+            }
+            retour.Afficher(partie.Retour, partie.Rapport);
+            AfficherLesAnnonces();
+            Boucle.SauvegarderMaintenant();
         }
 
         /// <summary>

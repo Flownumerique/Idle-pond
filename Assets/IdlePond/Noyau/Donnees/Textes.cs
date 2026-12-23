@@ -1408,6 +1408,8 @@ namespace IdlePond.Noyau.Donnees
             public const string SAUVEGARDE_EN_COURS_BOUTON = "Sauvegarde…";
             public const string SAUVEGARDE_STOCKAGE = "Ta partie est gardée sur cet appareil, dans ce jeu ou ce navigateur. Effacer les données du site ou de l’application l’efface aussi : emporte son code pour la garder ailleurs.";
             public const string RECOMMENCER = "Recommencer";
+            public const string TOUT_EFFACER = "Tout effacer";
+            public const string TOUT_EFFACER_DETAIL = "La partie, ses copies de secours, tes réglages et le dernier regard sur la mare : l’appareil revient comme au premier lancement. Rien n’est gardé ; seuls les fichiers que tu as exportés restent.";
             public const string EFFACER_AVANT = "Avant d’effacer, copie le code de ta partie si tu veux pouvoir la reprendre : la copie gardée à côté reste sur cet appareil.";
             public const string ENVOYER_CONTENU = "Le relevé contient ta partie et ce que le jeu a noté pendant tes séances. Il ne part que quand tu touches ce bouton.";
             /// L'accueil (#66) : la gestion de la partie, à l'écart du bouton principal.

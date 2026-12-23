@@ -88,6 +88,8 @@ namespace IdlePond.Jeu.UI
             /// #52 : lance ou arrête la mesure des performances ; rend vrai si elle tourne.
             public Func<bool> BasculerLaMesure;
             public Func<bool> MesureEnCours;
+            /// 2026-12-23 : tout effacer, partie, secours, réglages et regard ; rien n'est gardé.
+            public Action ToutEffacer;
         }
 
         /// Le temps où « Copié. » remplace le libellé du bouton.
@@ -311,6 +313,12 @@ namespace IdlePond.Jeu.UI
             var ligne = Ligne(danger, E.EFFACER_LA_PARTIE, E.EFFACER_DETAIL);
             ligne.Add(Elements.Texte("doux sm reglages-detail", E.EFFACER_AVANT));
             ligne.Add(BoutonAConfirmer(E.EFFACER_LA_PARTIE, "reinitialiser", "bouton-danger", effacerLaPartie));
+            if (transfert?.ToutEffacer != null)
+            {
+                var tout = Ligne(danger, E.TOUT_EFFACER, E.TOUT_EFFACER_DETAIL);
+                tout.Add(Elements.Texte("doux sm reglages-detail", E.EFFACER_AVANT));
+                tout.Add(BoutonAConfirmer(E.TOUT_EFFACER, "tout-effacer", "bouton-danger", transfert.ToutEffacer));
+            }
         }
 
         /// À propos : quel build tourne (#48), et le relevé, envoyé seulement sur demande.
