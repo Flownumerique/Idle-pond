@@ -1408,6 +1408,10 @@ namespace IdlePond.Noyau.Donnees
             public const string SAUVEGARDE_EN_COURS_BOUTON = "Sauvegarde…";
             public const string SAUVEGARDE_STOCKAGE = "Ta partie est gardée sur cet appareil, dans ce jeu ou ce navigateur. Effacer les données du site ou de l’application l’efface aussi : emporte son code pour la garder ailleurs.";
             public const string RECOMMENCER = "Recommencer";
+            /// Les améliorations au Souffle en chiffres (2026-12-23) : par rang, puis en tout.
+            public const string CHIFFRES_DE_L_EAU = "Toutes les tribus +{0}\u00A0% par rang, additionné · en tout +{1}\u00A0%";
+            public const string CHIFFRES_D_UNE_TRIBU = "Cette tribu ×{0} par rang, multiplié · en tout ×{1}";
+            public const string CHIFFRES_DU_TOUCHER = "Un toucher rapporte ×{0} par rang, multiplié · en tout ×{1}";
             public const string TOUT_EFFACER = "Tout effacer";
             public const string TOUT_EFFACER_DETAIL = "La partie, ses copies de secours, tes réglages et le dernier regard sur la mare : l’appareil revient comme au premier lancement. Rien n’est gardé ; seuls les fichiers que tu as exportés restent.";
             public const string EFFACER_AVANT = "Avant d’effacer, copie le code de ta partie si tu veux pouvoir la reprendre : la copie gardée à côté reste sur cet appareil.";

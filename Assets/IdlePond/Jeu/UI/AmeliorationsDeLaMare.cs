@@ -46,7 +46,7 @@ namespace IdlePond.Jeu.UI
         readonly bool effetEnTete;
 
         /// `effetEnTete` (panneau Mare refait, 2026-12-21) : l'effet en court d'abord, l'icône du
-        /// lieu, le nom et le lieu dessous. Les techniques du héros gardent leur rangée.
+        /// lieu, le nom et le lieu dessous. Les techniques du héros aussi depuis le 2026-12-23.
         public ListeDeBonus(IEnumerable<Bonus> bonus, Action<string> surAchat, bool effetEnTete = false)
         {
             this.effetEnTete = effetEnTete;
@@ -73,11 +73,16 @@ namespace IdlePond.Jeu.UI
 
             var vignette = Elements.Conteneur("vignette vignette-bonus");
             var infos = Elements.Conteneur("rangee-espece-infos");
-            if (effetEnTete && bonus.Assise != null)
+            if (effetEnTete)
             {
-                var iconeDuLieu = new Icone(Icones.DuLieu(bonus.Assise));
-                iconeDuLieu.style.color = Icones.CouleurDuLieu(bonus.Assise);
-                vignette.Add(iconeDuLieu);
+                // Un bonus de lieu porte l'icône de son lieu ; une technique, celle de son genre.
+                if (bonus.Assise != null)
+                {
+                    var iconeDuLieu = new Icone(Icones.DuLieu(bonus.Assise));
+                    iconeDuLieu.style.color = Icones.CouleurDuLieu(bonus.Assise);
+                    vignette.Add(iconeDuLieu);
+                }
+                else vignette.Add(new Icone(IconeDu(bonus.Genre)));
                 var gain = bonus.Genre == GenreDeBonus.Production;
                 // Toucher l'effet ou le nom ouvre le détail (un conteneur porte le toucher).
                 var tete = Elements.Conteneur("rangee-bonus-tete-compacte");
@@ -393,7 +398,8 @@ namespace IdlePond.Jeu.UI
             racine.AddToClassList("panneau");
             racine.Add(Elements.Texte("titre base techniques-titre", E.TECHNIQUES));
             racine.Add(Elements.Texte("doux sm debloquer-explique", E.TECHNIQUES_EXPLIQUE));
-            liste = new ListeDeBonus(RegistreDesBonus.Techniques(), surAchat);
+            // 2026-12-23 : comme les bonus de lieu, le gain réel du prochain rang en tête.
+            liste = new ListeDeBonus(RegistreDesBonus.Techniques(), surAchat, effetEnTete: true);
             racine.Add(liste.Racine);
             Elements.Montrer(racine, false);
         }
