@@ -4,8 +4,8 @@
 **Rejouer** : `outils/simulation-segments/lancer.sh` (tous les scénarios, une demi-minute environ). L'outil travaille sur
 une copie du noyau ; le jeu n'est pas modifié.
 
-> **Sept simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
-> quatrième sur l'étape 2 seule (six cavités), la cinquième y ajoute les expéditions, la sixième le savoir, la septième tout le contenu : **c'est elle qui fixe l'étape 2**. Les scénarios
+> **Huit simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
+> quatrième sur l'étape 2 seule (six cavités), la cinquième y ajoute les expéditions, la sixième le savoir, la septième tout le contenu, la huitième six savoirs qui changent une règle : **c'est elle qui fixe l'étape 2**. Les scénarios
 > de la première portent le préfixe `1-`, ceux de la seconde `2-`.
 
 ## Ce qui est simulé
@@ -254,3 +254,25 @@ corail, et chaque percée demande deux cavités du lieu d'avant. Aucune fouille 
    que cela vaut le coup.
 4. **Pas simulé** : les six reliques qui changent une règle, les trois connaissances modifiées, les fragments des exploits. Tous
    accélèrent un peu.
+
+# Huitième simulation : un savoir par lieu change une règle
+
+Les six règles validées par l'auteur, sur le réglage de la septième.
+
+| Scénario | Creux 62 | Vies | Vies vides |
+|---|---|---|---|
+| Septième simulation, voyages relancés aussitôt | 18,9 h | 20 | 1 |
+| **Les six règles** | **16,7 h** | 14 | 0 |
+| … Noue seule (une seule tribu fouille) | 17,6 h | 17 | 0 |
+| … Gour seul (traverser deux lieux) | 17,3 h | 17 | 0 |
+| … Aven seul (recreuser) | 18,7 h | 17 | 0 |
+| … Fosse seule (la glace) | 17,4 h | 19 | 1 |
+| … Faille seule (fondre) | 19,4 h | 21 | 1 |
+| … Saumure seule (deux voyages) | 18,7 h | 20 | 1 |
+| Les six, savoirs de ×1,4 | 19,4 h | 17 | 0 |
+| Les six, prix du savoir +30 % | 21,4 h | 17 | 0 |
+| Les six, forces hautes / basses | 16,3 / 16,6 h | 14 / 14 | 0 / 0 |
+| Les six, travail −20 % | 15,9 h | 11 | 0 |
+
+1. **La partie raccourcit un peu et reste plus longue que le jeu actuel** (12,5 h) dans tous les essais. Plus aucune vie vide.
+2. **Recreuser est la règle la plus jouée** : une vingtaine de fois. Fondre une relique n'arrive qu'une à trois fois.

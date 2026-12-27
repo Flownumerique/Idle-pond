@@ -6,7 +6,7 @@
 et nourrit le corail avec les autres. À la fin de l'étape, on sait si cette boucle est amusante.
 
 **Design** : `docs/superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`, §5 et §11.
-**Mesures** : `docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`, septième simulation (scénario `7-retenu`).
+**Mesures** : `docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`, huitième simulation (scénario `8-les-six`).
 **Avant de commencer** : les suites Unity de l'étape 1 sont passées.
 
 ## Ce que le joueur vivra
@@ -51,11 +51,22 @@ nouvelles améliorations et il est nécessaire pour vraiment progresser).
 | Gour | le Courant partagé, l'art des grimpeurs, la pierre lue, le fil de l'eau | |
 | Aven | l'Éclat partagé, **tenir à la chaleur**, l'art des veilleurs, la voûte écoutée | le 10e ouvre la percée vers la Faille |
 | Fosse | le Gel partagé, l'art des tailleurs, la glace comprise, **tenir au sel** | le 16e ouvre la percée vers la Saumure |
-| Faille | la Braise partagée, l'art des dormeurs, la roche ouverte, le souffle chaud | |
-| Saumure | le Sel partagé, l'art des anciens, la nuit traversée, la mer entendue | |
+| Faille | la roche ouverte, la Braise partagée, l'art des dormeurs, le souffle chaud | |
+| Saumure | la nuit traversée, le Sel partagé, l'art des anciens, la mer entendue | |
 
-**Faiblesse connue** : vingt et un savoirs sur vingt-quatre ne font que multiplier. Un savoir par lieu devra changer une règle, pas
-seulement un chiffre. À dessiner avec l'auteur ; la simulation ne le compte pas.
+**Un savoir par lieu change une règle** (validé par l'auteur, 2026-12-27), en plus de son ×1,5 :
+
+| Savoir | Rang | Ce qu'il permet |
+|---|---|---|
+| Noue · l'art des fouilleurs | 2 | confier une fouille à une seule tribu : elle seule cesse de donner du mana, la fouille va deux fois moins vite |
+| Gour · le fil de l'eau | 8 | un voyage traverse aussi le lieu juste au-dessus et rapporte le savoir des deux ; il dure 60 % de plus |
+| Aven · la voûte écoutée | 12 | recreuser une cavité dont on tient la relique : 2 fragments, une fois par vie et par cavité |
+| Fosse · la glace comprise | 15 | en renaissant, mettre une relique dans la glace : elle n'agit pas pendant une vie, puis revient avec son éveil, sans prendre de place |
+| Faille · la roche ouverte | 17 | en renaissant, fondre une relique dans une relique gardée : pas de fragments, un éveil de plus, deux au plus par relique |
+| Saumure · la nuit traversée | 21 | deux expéditions à la fois, depuis deux lieux différents |
+
+La « moitié de l'eau » du corail reste : le remplacement proposé (changer de fouille sans perdre l'avancée) est déjà une règle du jeu. Le
+choix demeure : fouiller vite avec un lieu à moitié muet, ou lentement avec une seule tribu en moins.
 
 **3. Un axe nouveau ajoute du contenu, il n'en retire pas** (décision de l'auteur, 2026-12-27). Une version précédente de ce plan
 raccourcissait la partie (10,7 h) et mettait des reliques au rebut. Désormais :
@@ -76,10 +87,11 @@ l'amélioration au Souffle qui permet d'en garder plusieurs, reprise par le cora
 |---|---|---|---|
 | Jeu actuel | 12,5 h | 15 | 0 |
 | Version précédente de ce plan | 10,7 h | 10 | 0 |
-| **Ce plan** | **18,4 h** | 19 | 1 |
+| Ce plan, sans les six règles du savoir | 18,4 h | 19 | 1 |
+| **Ce plan** | **16,7 h** | 14 | 0 |
 | … sans jamais envoyer de tribu | jamais (creux 30) | 79 | 68 |
 | … sans nourrir le corail | jamais (creux 30) | 66 | 46 |
-| … tous les réglages essayés | 16,0 à 28,8 h | 15 à 25 | 0 à 2 |
+| … tous les réglages essayés | 15,9 à 28,8 h | 11 à 25 | 0 à 2 |
 
 **Chaque percée demande deux cavités du lieu d'avant**, à partir de l'Aven. En demander trois bloquait la partie jusqu'à trente heures :
 c'était de l'attente, pas du contenu.
@@ -267,7 +279,7 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
   important quand aucun creux ne s'est ouvert depuis dix minutes ; toujours avoir une tribu en voyage dès que possible, vers
   un lieu profond jamais vu, sinon vers le plus profond ; apprendre dès qu'un savoir est payable ; payer les travaux avec 30 % du débit ; garder la garde proposée ; nourrir
   le corail dans l'ordre.
-- [ ] Comparer avec `7-retenu` de l'outil. Le vrai noyau doit donner entre **16 et 24 h**, zéro à deux vies vides, sans compter
+- [ ] Comparer avec `8-les-six` de l'outil. Le vrai noyau doit donner entre **14 et 24 h**, zéro à deux vies vides, sans compter
   l'effet de la plume et de la dent, que l'outil ne simule pas. Hors de cette plage : comprendre avant de continuer.
 - [ ] Test de non-impasse : un joueur qui brise tout pendant vingt vies, puis suit la garde proposée, finit le jeu.
 
@@ -346,7 +358,7 @@ L'auteur joue, puis répond. Deux mauvaises réponses ou plus : on corrige la bo
 6. Attendais-je le retour d'une expédition pour ce qu'elle rapportait ?
 7. Ai-je su, à tout moment, à quoi sert chacune des quatre monnaies ?
 
-**L'étape est finie quand** : suite pure et suites Unity vertes, partie simulée entre 16 et 24 h, **jamais plus courte que le jeu actuel** avec deux vies vides au plus, aucune
+**L'étape est finie quand** : suite pure et suites Unity vertes, partie simulée entre 14 et 24 h, **jamais plus courte que le jeu actuel** avec deux vies vides au plus, aucune
 impasse, et l'auteur a répondu à la grille.
 
 ## Ce que cette étape ne fait pas
