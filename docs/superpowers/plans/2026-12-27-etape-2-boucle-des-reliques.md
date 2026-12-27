@@ -88,7 +88,7 @@ l'amélioration au Souffle qui permet d'en garder plusieurs, reprise par le cora
 | Jeu actuel | 12,5 h | 15 | 0 |
 | Version précédente de ce plan | 10,7 h | 10 | 0 |
 | Ce plan, sans les six règles du savoir | 18,4 h | 19 | 1 |
-| **Ce plan** | **16,7 h** | 14 | 0 |
+| **Ce plan** (outil de simulation ; vrai noyau : 23,2 h, voir « Où on en est ») | **16,7 h** | 14 | 0 |
 | … sans jamais envoyer de tribu | jamais (creux 30) | 79 | 68 |
 | … sans nourrir le corail | jamais (creux 30) | 66 | 46 |
 | … tous les réglages essayés | 15,9 à 28,8 h | 11 à 25 | 0 à 2 |
@@ -201,113 +201,135 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 
 ---
 
+## Où on en est (2026-12-27)
+
+Tâches 1 à 6 codées, **boucle éteinte**. Suite pure : 708 réussis, 0 échec, 16 ignorés. **Aucun écran n'a été vu** : Unity n'était pas
+disponible, l'interface a seulement été compilée contre des références d'Unity 2021.3.
+
+| Joueur simulé, vrai noyau | Temps | Vies | Vies vides |
+|---|---|---|---|
+| Attentif | **23,2 h** | 16 | 1 |
+| Brise tout pendant huit vies, puis garde | 25,0 h | | |
+| Prudent : ne sacrifie jamais un lieu important | 26,5 h | | |
+| Sans voyage | jamais (creux 30) | | |
+
+**Écarts avec ce plan** :
+- L'interrupteur est `Reglage.BoucleDesReliques`, par partie, et non une constante : les tests jouent les deux jeux.
+- Les cavités à fouiller ont leur registre (`RegistreDesFouilles`) ; celui du passage des loches ne bouge pas.
+- Savoirs et corail sont deux pages du tiroir de l'œuf, en listes, et non une branche dessinée sur l'organisme.
+- Un lieu fouillé ne se visite pas : le joueur doit visiter un lieu avant d'y ouvrir une longue fouille. Le bouton de départ le dit.
+- Le test de non-impasse brise tout pendant huit vies, et non vingt.
+
+**Reste avant la bascule** : les six pages du Carnet, « Connaissances » → « Habitudes », les textes de la boucle dans
+`TextesVraisTests`, une icône pour chacune des six reliques de voyage (une étincelle en attendant).
+
 ## Tâche 1 — Données et état, sans effet
 
-- [ ] `RegistreDesCavites` : dix-sept entrées en queue, un champ `Rang` (1 à 3) et `Relique`. `Cavites.Ouvrir` et son prix ne
+- [x] `RegistreDesCavites` : dix-sept entrées en queue, un champ `Rang` (1 à 3) et `Relique`. `Cavites.Ouvrir` et son prix ne
   concernent plus que le passage des loches. Les listes « les cavités d'un lieu » ne montrent les nouvelles que boucle active.
-- [ ] `Reliques` : les dix-huit identifiants restent, source `Fouille`, champ `Regle` pour les six qui changent une règle.
-- [ ] Six entrées nouvelles en queue, `relique-<lieu>-voyage`, source `Expedition`.
-- [ ] `EtatExpedition` : le but (`Apprendre`, `Relique`) et le numéro de la vie du départ.
-- [ ] `Donnees/Corail.cs` : les sept nœuds, dans l'ordre, avec leur prix.
-- [ ] `EtatCycle` : `Fouilles` (cavités en cours), `FouilleSuivante`, `Travaux` (rang par cavité), `AvanceesDeReprise`.
-- [ ] `EtatPermanent` : `CreuxDeDecouverte` (par cavité, fixe son prix), `AvanceesDeFouille`, `Fragments`, `ReliquesBrisees`,
+- [x] `Reliques` : les dix-huit identifiants restent, source `Fouille`, champ `Regle` pour les six qui changent une règle.
+- [x] Six entrées nouvelles en queue, `relique-<lieu>-voyage`, source `Expedition`.
+- [x] `EtatExpedition` : le but (`Apprendre`, `Relique`) et le numéro de la vie du départ.
+- [x] `Donnees/Corail.cs` : les sept nœuds, dans l'ordre, avec leur prix.
+- [x] `EtatCycle` : `Fouilles` (cavités en cours), `FouilleSuivante`, `Travaux` (rang par cavité), `AvanceesDeReprise`.
+- [x] `EtatPermanent` : `CreuxDeDecouverte` (par cavité, fixe son prix), `AvanceesDeFouille`, `Fragments`, `ReliquesBrisees`,
   `Eveils`, `Corail`. « Cavité connue » ne se stocke pas : c'est `ReliquesTrouvees` qui le dit.
-- [ ] `Persistance` : champs optionnels, absents = vides, `VERSION_SAVE` reste à 4. Valeurs hors bornes ramenées dans les
+- [x] `Persistance` : champs optionnels, absents = vides, `VERSION_SAVE` reste à 4. Valeurs hors bornes ramenées dans les
   bornes, identifiants inconnus ignorés. Tests d'aller-retour et d'ancienne sauvegarde.
-- [ ] `Constantes.BOUCLE_DES_RELIQUES = false`, sur le modèle de `CONTENANCE_ACTIVE`. Le jeu ne change pas tant qu'elle est
+- [x] `Constantes.BOUCLE_DES_RELIQUES = false`, sur le modèle de `CONTENANCE_ACTIVE`. Le jeu ne change pas tant qu'elle est
   fausse : les références de parité ne bougent que par les champs nouveaux.
 
 **Fini quand** : suite pure verte, références régénérées, différence limitée aux champs et données ajoutés.
 
 ## Tâche 2 — La fouille dans le noyau
 
-- [ ] `Noyau/Fouilles.cs` : `Visibles`, `Decouvrir`, `PrixDuRang`, `Restant`, `Commencer`, `Arreter`, `Travailler`, `Terminer`. Chaque
+- [x] `Noyau/Fouilles.cs` : `Visibles`, `Decouvrir`, `PrixDuRang`, `Restant`, `Commencer`, `Arreter`, `Travailler`, `Terminer`. Chaque
   geste refusé rend la **même référence**.
-- [ ] `Reducteur.TickDetaille` : couper le pas à l'instant exact où une fouille se termine, comme pour l'arrivée d'une
+- [x] `Reducteur.TickDetaille` : couper le pas à l'instant exact où une fouille se termine, comme pour l'arrivée d'une
   expédition ; le premier des deux événements passe d'abord. La relique vaut dès cet instant.
-- [ ] La découverte se vérifie avant et après chaque pas, comme les exploits aujourd'hui.
-- [ ] `Economie.ProductionDeLEspece` : zéro dans un lieu fouillé, et le détail de captation dit pourquoi (nouveau
+- [x] La découverte se vérifie avant et après chaque pas, comme les exploits aujourd'hui.
+- [x] `Economie.ProductionDeLEspece` : zéro dans un lieu fouillé, et le détail de captation dit pourquoi (nouveau
   `TermeDeFormule` en queue, partition mise à jour dans `Termes.cs`).
-- [ ] Refus croisés entre fouille et expédition, dans les deux sens.
-- [ ] La plume : chaque toucher ajoute 0,1 seconde de fouille **[P]**, soit au plus deux fois plus vite à dix touchers par
+- [x] Refus croisés entre fouille et expédition, dans les deux sens.
+- [x] La plume : chaque toucher ajoute 0,1 seconde de fouille **[P]**, soit au plus deux fois plus vite à dix touchers par
   seconde. La dent : les rangs du Gour s'ajoutent à ceux de la Noue.
 
 **Tests** (`FouillesTests`, `EquivalenceDePasTests`) :
-- [ ] 8 h en un pas = 480 pas d'une minute, présent et absent, avec une fouille qui finit au milieu.
-- [ ] Même égalité quand une expédition rentre pendant une fouille, avant, après et au même instant.
-- [ ] Sans travaux, rien n'avance. Au-delà de cinq rangs, refus. Arrêter puis reprendre ne perd rien.
-- [ ] La première avancée passe la renaissance, celle d'une reprise non.
-- [ ] Le graphe des découvertes n'a ni cycle ni impasse : depuis une partie neuve, les dix-huit cavités sont atteignables.
+- [x] 8 h en un pas = 480 pas d'une minute, présent et absent, avec une fouille qui finit au milieu.
+- [x] Même égalité quand une expédition rentre pendant une fouille, avant, après et au même instant.
+- [x] Sans travaux, rien n'avance. Au-delà de cinq rangs, refus. Arrêter puis reprendre ne perd rien.
+- [x] La première avancée passe la renaissance, celle d'une reprise non.
+- [x] Le graphe des découvertes n'a ni cycle ni impasse : depuis une partie neuve, les dix-huit cavités sont atteignables.
 
 ## Tâche 3 — Les expéditions et le savoir
 
-- [ ] `Donnees/Savoirs.cs` : les vingt-quatre savoirs, leur prix écrit dans la donnée, le lieu qui les montre, la percée qu'ils ouvrent.
-- [ ] `EtatPermanent` : `Savoir` (réserve), `SavoirsAcquis`, `LieuxVisites`. Optionnels, `VERSION_SAVE` inchangé.
-- [ ] `Noyau/Savoirs.cs` : `Montres`, `PeutApprendre`, `Apprendre`, `Facteur`, `OuvreLaPercee`. Un geste refusé rend la même référence.
-- [ ] `Economie` : le facteur du savoir entre dans `MultiplicateursGlobaux`, avec sa ligne au détail de captation.
-- [ ] `Expeditions.ButsPossibles` et `Arriver` : applique le but, sans tirage. L'arrivée coupe déjà le pas à l'instant exact.
-- [ ] `Renaissance` : le voyage passe la renaissance, sa promesse de mana tombe à zéro.
-- [ ] Un voyage parti avec les anciennes règles garde son mana, rentre au plus tard après la nouvelle durée, et rapporte du savoir.
+- [x] `Donnees/Savoirs.cs` : les vingt-quatre savoirs, leur prix écrit dans la donnée, le lieu qui les montre, la percée qu'ils ouvrent.
+- [x] `EtatPermanent` : `Savoir` (réserve), `SavoirsAcquis`, `LieuxVisites`. Optionnels, `VERSION_SAVE` inchangé.
+- [x] `Noyau/Savoirs.cs` : `Montres`, `PeutApprendre`, `Apprendre`, `Facteur`, `OuvreLaPercee`. Un geste refusé rend la même référence.
+- [x] `Economie` : le facteur du savoir entre dans `MultiplicateursGlobaux`, avec sa ligne au détail de captation.
+- [x] `Expeditions.ButsPossibles` et `Arriver` : applique le but, sans tirage. L'arrivée coupe déjà le pas à l'instant exact.
+- [x] `Renaissance` : le voyage passe la renaissance, sa promesse de mana tombe à zéro.
+- [x] Un voyage parti avec les anciennes règles garde son mana, rentre au plus tard après la nouvelle durée, et rapporte du savoir.
 - [ ] Le Carnet : une page par lieu au premier retour, six textes courts.
 
 **Tests** :
-- [ ] Partir juste avant de renaître ne donne aucun mana à la vie suivante, et livre bien le savoir ou la relique.
-- [ ] Arrivée au milieu d'un pas de 8 h : même résultat qu'en pas d'une minute, présent et absent.
-- [ ] Chaque percée fermée par un savoir peut toujours s'ouvrir : ce savoir se gagne avec les lieux déjà ouverts.
-- [ ] Une vie vide ne rapporte pas de Souffle, même avec tous les savoirs.
-- [ ] Le savoir ne se perd jamais et ne se dépense jamais deux fois.
+- [x] Partir juste avant de renaître ne donne aucun mana à la vie suivante, et livre bien le savoir ou la relique.
+- [x] Arrivée au milieu d'un pas de 8 h : même résultat qu'en pas d'une minute, présent et absent.
+- [x] Chaque percée fermée par un savoir peut toujours s'ouvrir : ce savoir se gagne avec les lieux déjà ouverts.
+- [x] Une vie vide ne rapporte pas de Souffle, même avec tous les savoirs.
+- [x] Le savoir ne se perd jamais et ne se dépense jamais deux fois.
 
 ## Tâche 4 — Garder, briser, le corail
 
-- [ ] `Renaissance.Renaitre` : garder, éveiller, briser, créditer les fragments, vider la vie. `ReliquesGardables` lit le corail :
+- [x] `Renaissance.Renaitre` : garder, éveiller, briser, créditer les fragments, vider la vie. `ReliquesGardables` lit le corail :
   une place, puis deux et trois.
-- [ ] `Renaissance.GardeProposee(etat)` : les plus fortes, éveil compris ; à force égale, la fouille la plus longue. Sert à
+- [x] `Renaissance.GardeProposee(etat)` : les plus fortes, éveil compris ; à force égale, la fouille la plus longue. Sert à
   l'écran, au simulateur et au cas où aucun choix n'est transmis.
-- [ ] `Economie` : le facteur des reliques porte sur toute la mare, éveil compris ; il entre dans `MultiplicateursGlobaux`.
-- [ ] `Noyau/CorailNourri.cs` : `PeutNourrir`, `Nourrir`.
-- [ ] Effets des trois connaissances (tableau plus haut), derrière le drapeau.
+- [x] `Economie` : le facteur des reliques porte sur toute la mare, éveil compris ; il entre dans `MultiplicateursGlobaux`.
+- [x] `Noyau/CorailNourri.cs` : `PeutNourrir`, `Nourrir`.
+- [x] Effets des trois connaissances (tableau plus haut), derrière le drapeau.
 
 **Tests** :
-- [ ] Prime ×3 une seule fois par relique. Une vie sans fouille ni voyage ne crédite rien, même répétée vingt fois.
-- [ ] Une relique gardée trois vies ne dépasse pas deux éveils.
-- [ ] Le Souffle ne paie pas la force d'une relique gardée : une vie vide avec trois reliques rapporte zéro.
-- [ ] Une relique n'est jamais à la fois gardée et brisée ; un identifiant inconnu ou non tenu est ignoré.
+- [x] Prime ×3 une seule fois par relique. Une vie sans fouille ni voyage ne crédite rien, même répétée vingt fois.
+- [x] Une relique gardée trois vies ne dépasse pas deux éveils.
+- [x] Le Souffle ne paie pas la force d'une relique gardée : une vie vide avec trois reliques rapporte zéro.
+- [x] Une relique n'est jamais à la fois gardée et brisée ; un identifiant inconnu ou non tenu est ignoré.
 
 ## Tâche 5 — Le joueur simulé
 
-- [ ] `Simulateur.Politique` : fouiller ce qui n'a jamais été trouvé d'abord, puis les reprises ; accepter de fouiller un lieu
+- [x] `Simulateur.Politique` : fouiller ce qui n'a jamais été trouvé d'abord, puis les reprises ; accepter de fouiller un lieu
   important quand aucun creux ne s'est ouvert depuis dix minutes ; toujours avoir une tribu en voyage dès que possible, vers
   un lieu profond jamais vu, sinon vers le plus profond ; apprendre dès qu'un savoir est payable ; payer les travaux avec 30 % du débit ; garder la garde proposée ; nourrir
   le corail dans l'ordre.
-- [ ] Comparer avec `8-les-six` de l'outil. Le vrai noyau doit donner entre **14 et 24 h**, zéro à deux vies vides, sans compter
+- [x] Comparer avec `8-les-six` de l'outil. Le vrai noyau doit donner entre **14 et 24 h**, zéro à deux vies vides, sans compter
   l'effet de la plume et de la dent, que l'outil ne simule pas. Hors de cette plage : comprendre avant de continuer.
-- [ ] Test de non-impasse : un joueur qui brise tout pendant vingt vies, puis suit la garde proposée, finit le jeu.
+- [x] Test de non-impasse : un joueur qui brise tout pendant vingt vies, puis suit la garde proposée, finit le jeu.
 
 ## Tâche 6 — Les écrans
 
 Construits derrière le drapeau, visibles seulement boucle active. Les textes suivent les règles de l'étape 1 : un verbe, un vrai
 chiffre, et « pour cette vie » ou « pour toujours ».
 
-- [ ] **Fiche d'une cavité**, dans la fiche du lieu (`FicheDeCavite`, aujourd'hui écrite pour le seul passage des loches) : où en est la
+- [x] **Fiche d'une cavité**, dans la fiche du lieu (`FicheDeCavite`, aujourd'hui écrite pour le seul passage des loches) : où en est la
   fouille, le temps restant, les cinq rangs, et **ce qu'elle coûte** : « Pendant la fouille, la Noue ne donne plus de mana : 18 %
   de ce que tu captes. » Si elle n'avance pas : « Sans travaux, la fouille n'avance pas. »
-- [ ] **Les murs des cavités**, sous le bouton de percée et dans l'objectif : « La roche ne cède pas encore. Trouve deux cavités du
+- [x] **Les murs des cavités**, sous le bouton de percée et dans l'objectif : « La roche ne cède pas encore. Trouve deux cavités du
   Gour : il t'en reste une. » Un toucher mène à la cavité. Cet objectif passe **avant** celui de renaître : le
   joueur ne doit jamais lire « rentre dans l'œuf » alors que seule une cavité manque.
-- [ ] **L'œuf** : les reliques tenues, les plus fortes cochées, et pour chacune les deux issues : « Gardée : ×2,25 à la prochaine
+- [x] **L'œuf** : les reliques tenues, les plus fortes cochées, et pour chacune les deux issues : « Gardée : ×2,25 à la prochaine
   vie. Brisée : 3 fragments. » Le total de fragments suit les cases. Une place laissée vide se dit, sans l'interdire.
 - [ ] **Le corail**, sur l'organisme des Connaissances : une branche nourrie, d'une autre couleur, cachée jusqu'à la première
   relique brisée. Les fragments n'apparaissent nulle part avant ce moment.
-- [ ] **Vitrine** : d'où vient chaque relique, sa force, son éveil. Une relique qui dort dit : « Elle dort encore. »
-- [ ] **Annonces et retour d'absence** : cavité découverte, relique trouvée, fouille finie pendant l'absence.
-- [ ] **L'expédition** : pour chaque lieu, ce que la tribu rapportera, avant le départ : « Elle rapportera 3 de savoir et la lampe de
+- [x] **Vitrine** : d'où vient chaque relique, sa force, son éveil. Une relique qui dort dit : « Elle dort encore. »
+- [x] **Annonces et retour d'absence** : cavité découverte, relique trouvée, fouille finie pendant l'absence.
+- [x] **L'expédition** : pour chaque lieu, ce que la tribu rapportera, avant le départ : « Elle rapportera 3 de savoir et la lampe de
   nacre : ×1,3 sur toute la mare. » Puis la durée, et : « Si tu renais, elle rentre quand même, sans mana. »
-- [ ] **Les savoirs** : une liste à côté des Habitudes. Chacun dit son prix, son effet et ce qui manque : « Encore 2 de savoir : envoie
+- [x] **Les savoirs** : une liste à côté des Habitudes. Chacun dit son prix, son effet et ce qui manque : « Encore 2 de savoir : envoie
   une tribu. » Rien ne s'affiche avant le premier retour de voyage.
-- [ ] **Les trois murs du savoir**, sous le bouton de percée et dans l'objectif : « Plus bas, l'eau gèle. Il faut savoir tenir au froid. »
+- [x] **Les trois murs du savoir**, sous le bouton de percée et dans l'objectif : « Plus bas, l'eau gèle. Il faut savoir tenir au froid. »
   Un toucher mène aux savoirs, ou à l'expédition s'il en manque.
 - [ ] « Connaissances » devient « Habitudes » à l'écran ; aucun identifiant ne change.
-- [ ] Lexique : « corail » et « fragment » entrent au Codex §5 et sortent des mots morts (`LexiqueTests`). « Prestige » y reste.
+- [x] Lexique : « corail » et « fragment » entrent au Codex §5 et sortent des mots morts (`LexiqueTests`). « Prestige » y reste.
 - [ ] `TextesVraisTests` couvre les reliques, les nœuds du corail et les trois connaissances.
 
 Pas de nouveau dessin : les dix-sept cavités neuves n'existent que dans leur fiche. Seul le passage des loches se voit dans la
@@ -318,10 +340,13 @@ scène. Liste des dessins à prévoir pour l'étape 3.
 Un seul commit, parce que ces règles ne tiennent qu'ensemble. **Pas de bascule tant que les six lieux ne sont pas remplis** : à
 moitié faite, l'étape raccourcirait le jeu. L'auteur peut en revanche essayer la Noue et le Gour plus tôt, drapeau levé sur une copie.
 
+**Essai du 2026-12-27, sur une copie** : boucle allumée, 28 tests échouent. Tous vérifient les anciennes règles : tirage des expéditions,
+reliques par lieu ou par tribu, exploit qui rend une relique, amélioration des reliques, références de l'ancien jeu et son joueur simulé.
+
 - [ ] Le drapeau passe à vrai, puis disparaît avec le code qu'il gardait.
 - [ ] `Densite.Multiplicateur` rend 1 ; `HERITAGE_PAR_PALIER` et `MARGE_D_HERITAGE` disparaissent. Les densités restent enregistrées :
   un succès et les automatismes de retour les lisent.
-- [ ] Une percée vers un lieu déjà atteint ne demande ni cavité ni savoir : personne ne perd un accès.
+- [x] Une percée vers un lieu déjà atteint ne demande ni cavité ni savoir : personne ne perd un accès.
 - [ ] `Exploits.cs` reste et donne 4 fragments, une seule fois par lieu. Le tirage de relique au retour d'expédition part.
 - [ ] L'amélioration des reliques, payée au Souffle, est retirée. Au chargement, son prix est **rendu en Souffle**, une seule fois
   (l'entrée est effacée dans la même opération).
@@ -338,7 +363,7 @@ moitié faite, l'étape raccourcirait le jeu. L'auteur peut en revanche essayer 
 
 ## Tâche 8 — Mesurer et mettre les documents d'accord
 
-- [ ] Finding 30 dans `docs/RESULTATS.md` : règles changées, temps, vies, vies vides, joueur qui brise tout.
+- [x] Finding 30 dans `docs/RESULTATS.md` : règles changées, temps, vies, vies vides, joueur qui brise tout.
 - [ ] Codex, GDD, noyau, BACKEND, ROADMAP, README : amendements datés. Retirer « décidé, pas encore codé » là où c'est codé.
 - [ ] **[Unity]** suites EditMode et PlayMode ; captures : cavité avant, pendant et après, murs des percées, œuf, corail.
 - [ ] **[Auteur]** jouer une partie neuve jusqu'à la vie 5, avec la grille ci-dessous.

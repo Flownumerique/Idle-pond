@@ -829,3 +829,28 @@ Références de parité régénérées. Elles le sont désormais sans Unity
 (`REGENERER=1 dotnet test outils/dotnet/IdlePond.Pur.csproj --filter Name=Regenerer_les_references`) ; .NET et Mono
 n'écrivent pas les nombres pareil, un diff peut donc être purement typographique. Avant le changement, le générateur
 rendait les mêmes valeurs que les fichiers en place (écart relatif maximal 2e-16).
+
+## Finding 30 — la boucle des reliques tient, et allonge le jeu (2026-12-27)
+
+**Rien ne change pour le joueur** : `Reglage.BoucleDesReliques` est éteint. Ces chiffres sont ceux du vrai noyau, boucle allumée
+(`MesureDeLaBoucleTests`), jusqu'au dernier creux.
+
+**Changement voulu** : le bonus de production hérité de la profondeur disparaît. À sa place, dix-huit cavités à fouiller, des reliques
+à garder ou à briser, un corail nourri de fragments, vingt-quatre savoirs rapportés par les voyages, et des percées qui
+demandent deux cavités du lieu d'avant, et un savoir pour trois d'entre elles.
+
+| Joueur | Temps | Vies |
+|---|---|---|
+| Jeu actuel | 12,5 h | 15 |
+| Boucle, attentif | **23,2 h** | 16, dont 1 vide ; 21 reliques sur 24, 22 savoirs sur 24 |
+| … brise tout pendant huit vies, puis garde | 25,0 h | |
+| … ne sacrifie jamais un lieu important | 26,5 h | |
+| … n'envoie jamais de tribu | jamais, arrêté au creux 30 | |
+
+Les variantes essayées vont de 22,6 à 29,3 h et finissent toutes. L'outil de simulation donnait 17,5 h : il pose les règles sur
+l'ancien noyau et reste une approximation ; le noyau fait foi.
+
+**Anciennes parties** : `fond` retrouve son record (creux 62) en 2 vies, `saumure` (creux 55) en 3.
+
+**Piège trouvé en route** : un lieu fouillé ne se visite pas. Le joueur simulé fouillait la Saumure sans fin et n'y voyageait jamais :
+50 h, 10 vies vides. Il visite maintenant avant de fouiller. Un vrai joueur peut tomber dans le même piège : à surveiller.

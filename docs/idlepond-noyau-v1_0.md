@@ -279,7 +279,7 @@ Le nœud 5 est le capstone du jeu. C'est le classique « re-achat de fin de part
 > **Amendé le 2026-12-27.** Les réductions de coût ne viennent plus que de l'arbre. Un bonus de lieu produit et ne
 > baisse aucun prix ; un succès ne porte aucun chiffre ; les techniques payées en mana sont retirées (Finding 29).
 >
-> **Décidé, pas encore codé** : un corail de prestige où l'on achète avec des fragments de relique, et la fin du bonus
+> **Codé le 2026-12-27, éteint** (`Reglage.BoucleDesReliques`) : un corail de prestige où l'on achète avec des fragments de relique, et la fin du bonus
 > de production hérité de la profondeur (`superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`, étape 2).
 
 ---

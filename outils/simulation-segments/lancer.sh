@@ -2,7 +2,7 @@
 # Simule la boucle « fouiller, garder ou briser, nourrir le corail » (spec du 2026-12-27, §5).
 # Travaille sur une COPIE du noyau et du simulateur : le jeu n'est jamais modifié.
 #   outils/simulation-segments/lancer.sh            tous les scénarios
-#                                                  (scenarios.txt, quatre à la fois, environ une demi-minute)
+#                                                  (scenarios.txt, quatre à la fois : 120 scénarios, plusieurs minutes)
 #   outils/simulation-segments/lancer.sh NOM k=v …  un seul, réglages remplacés (detail=1 : vie par vie)
 #   NETTOYE=1 outils/simulation-segments/lancer.sh …  sans les réductions de prix que l'étape 1 retire
 #                                                  (sans effet une fois l'étape 1 faite)
@@ -20,8 +20,8 @@ def poser(f, avant, apres, fois=1):
     if s.count(avant)!=fois: sys.exit(f"{f} : {s.count(avant)} fois « {avant} », le noyau a changé")
     open(p,"w",encoding="utf-8").write(s.replace(avant,apres))
 E="IdlePond.Experience."
-poser("Noyau/Economie.cs",".Mul(Constantes.ECHELLE_DE_PRODUCTION);\n\n",f".Mul(Constantes.ECHELLE_DE_PRODUCTION).Mul({E}Force);\n\n")
-poser("Noyau/Economie.cs","if (Expeditions.EnVoyage(etat, espece.Id)) return new Decimal(0);",f"if (Expeditions.EnVoyage(etat, espece.Id) || {E}Fouille(espece.Assise)) return new Decimal(0);")
+poser("Noyau/Economie.cs",".Fois(BoucleDesReliques.ForceDuSavoir(etat));",f".Fois(BoucleDesReliques.ForceDuSavoir(etat)).Mul({E}Force);")
+poser("Noyau/Economie.cs","if (Expeditions.Manque(etat, espece.Id)) return new Decimal(0);",f"if (Expeditions.Manque(etat, espece.Id) || {E}Fouille(espece.Assise)) return new Decimal(0);")
 poser("Noyau/Economie.cs","PerceeOuverte(EtatJeu etat) => ",f"PerceeOuverte(EtatJeu etat) => {E}RocheOuverte(etat.Cycle.PaliersOuverts) && ")
 poser("Noyau/Constantes.cs","const double HERITAGE_PAR_PALIER = 1.4",f"static double HERITAGE_PAR_PALIER => {E}Memoire")
 poser("Noyau/Densite.cs","- Constantes.MARGE_D_HERITAGE);",f"- {E}Marge(Constantes.MARGE_D_HERITAGE));")
