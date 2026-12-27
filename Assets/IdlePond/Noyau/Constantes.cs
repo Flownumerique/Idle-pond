@@ -775,16 +775,7 @@ namespace IdlePond.Noyau
         public const double CADENCE_MAX_ENTRE_SUCCES_SECONDES = 5 * 60;
         public const double FENETRE_DU_PLANCHER_DE_CADENCE_SECONDES = 30 * 60;
 
-        /// <summary>
-        /// [P] graine — PART retirée d'un coût par un succès de la Noue.
-        ///
-        /// Petite, et volontairement : le §7.2 rappelle qu'une réduction de coût vaut
-        /// `log_g(1/c)` paliers d'avance, soit un décalage additif qui ne compose pas.
-        /// Le registre entier de la Noue pèse moins d'un palier. À mesurer en v0.3.
-        /// </summary>
-        public const double PART_REMISE_D_UN_SUCCES = 0.02;
-
-        /* ─── Bonus de lieu et techniques — spec du 2026-10-10 ─────────────────────*/
+        /* ─── Bonus de lieu — spec du 2026-10-10 ─────────────────────*/
 
         /// <summary>
         /// [P] graine — prix du premier rang d'un bonus, en fraction du coût de creuser son
@@ -870,6 +861,63 @@ namespace IdlePond.Noyau
         /// Le sel du rendement : R se lit sur la graine courante XOR ce sel, sans faire avancer le
         /// flux du noyau. Les tirages des reliques, à l'arrivée, restent exactement les mêmes.
         public const uint SEL_DU_RENDEMENT = 0x52454E44;
+
+        /* ─── La boucle des reliques (étape 2, 2026-12-27) ──────────────────────────
+         * [P] partout : réglé au simulateur (`docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`,
+         * huitième simulation), jamais encore joué. */
+
+        /// Ce que demande la première cavité de la Noue : à un rang de travaux, une heure.
+        public const double TRAVAIL_DE_LA_PREMIERE_CAVITE = 360000;
+        /// Ce que demandent la deuxième et la troisième cavité d'un lieu, puis chaque lieu plus bas.
+        public static readonly IReadOnlyList<double> TRAVAIL_PAR_RANG_DE_CAVITE = new[] { 1.0, 2.0, 4.0 };
+        public const double TRAVAIL_PAR_LIEU = 1.2;
+        /// Ce qu'un rang de travaux fait avancer par seconde.
+        public const double FOUILLE_PAR_RANG = 100;
+        public const int RANGS_DE_TRAVAUX = 5;
+        /// Le premier rang, en part du prix du creux où en était la vie à la découverte ; puis ce ratio.
+        public const double PART_DU_CREUX_POUR_LES_TRAVAUX = 0.25;
+        public const double RATIO_DES_TRAVAUX = 4.5;
+        /// Une cavité connue se refouille tant de fois plus vite.
+        public const double VITESSE_DE_REPRISE = 2;
+        /// La cavité 2 d'un lieu se découvre quand tout son peuple atteint ce niveau.
+        public const int NIVEAU_DE_LA_DEUXIEME_CAVITE = 50;
+        /// Une seule tribu fouille : tant de fois la vitesse du lieu entier.
+        public const double VITESSE_D_UNE_SEULE_TRIBU = 0.5;
+        /// Une reprise ne part seule que si son lieu ne donne pas plus que cette part du mana.
+        public const double PART_POUR_REPRENDRE_SEUL = 0.15;
+        /// Un toucher, la plume de héron tenue : tant de secondes de fouille.
+        public const double FOUILLE_PAR_TOUCHER_SECONDES = 0.1;
+        /// Le verre de foudre : la part de la fouille suivante déjà faite.
+        public const double ELAN_DE_FOUILLE = 0.10;
+        /// L'écaille de quartz : la part d'une reprise que la renaissance garde.
+        public const double REPRISE_GARDEE = 0.5;
+        public const int FRAGMENTS_EN_RECREUSANT = 2;
+
+        public const double FORCE_DE_LA_PREMIERE_RELIQUE = 1.5;
+        public const double FORCE_DE_LA_TROISIEME_RELIQUE = 1.6;
+        public const double FORCE_D_UNE_RELIQUE_DE_VOYAGE = 1.3;
+        public const int FRAGMENTS_D_UNE_RELIQUE_DE_VOYAGE = 2;
+        /// Une relique qui se brise pour la première fois donne tant de fois ses fragments.
+        public const int PRIME_DE_PREMIERE_BRISURE = 3;
+        /// Ce qu'une vie gardée ajoute à une relique, et combien de fois au plus.
+        public const double EVEIL_PAR_VIE = 0.5;
+        public const int EVEILS_AU_PLUS = 2;
+        /// Combien de reliques se fondent au plus dans une même relique ; chacune vaut un éveil.
+        public const int FONTES_AU_PLUS = 2;
+        /// Deux reliques tenues d'un même lieu, corail nourri.
+        public const double FORCE_D_UNE_PAIRE = 1.5;
+        public const int FRAGMENTS_D_UN_EXPLOIT = 4;
+
+        public const double FORCE_D_UN_SAVOIR = 1.5;
+        /// Combien de cavités connues du lieu d'avant demande une percée, à partir de l'Aven.
+        public const int CAVITES_POUR_PERCER = 2;
+
+        /// Un voyage vers la Noue, puis un quart de plus par lieu plus bas.
+        public const double DUREE_DU_PREMIER_VOYAGE_SECONDES = 1200;
+        public const double DUREE_DE_VOYAGE_PAR_LIEU = 0.25;
+        /// Traverser deux lieux ; et l'écaille de cœlacanthe.
+        public const double DUREE_D_UNE_TRAVERSEE = 1.6;
+        public const double DUREE_AVEC_L_ECAILLE = 0.75;
 
         /* ─── Le refuge (2026-12-09, spec du premier refuge permanent, D3) ──────────*/
 

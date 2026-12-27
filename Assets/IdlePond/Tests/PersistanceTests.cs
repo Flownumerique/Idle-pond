@@ -74,25 +74,41 @@ namespace IdlePond.Tests
             Assert.That(retour.Permanent.ReliquesTrouvees, Is.EqualTo(new[] { "relique-gour-1", "relique-noue-1" }));
         }
 
-        [Test, Description("ticket #32 : les rangs des bonus de lieu et des techniques font l’aller-retour de la save")]
-        public void Les_bonus_de_lieu_et_les_techniques_font_l_aller_retour()
+        [Test, Description("ticket #32 : les rangs des bonus de lieu font l’aller-retour de la save")]
+        public void Les_bonus_de_lieu_font_l_aller_retour()
         {
             var etat = Reducteur.EtatInitial(1);
             etat = etat with
             {
                 Cycle = etat.Cycle with
                 {
-                    PaliersOuverts = 8,
-                    Bonus = new Dictionary<string, int> { ["noue-vase"] = 3, ["gour-roche-tendre"] = 1, ["technique-pelle"] = 2 },
+                    PaliersOuverts = 9,
+                    Bonus = new Dictionary<string, int> { ["noue-vase"] = 3, ["gour-courant"] = 1 },
                 },
             };
 
             var retour = Persistance.Deserialiser(Persistance.Serialiser(etat), Reducteur.EtatInitial(0));
 
             Assert.That(Economie.RangDeBonus(retour, "noue-vase"), Is.EqualTo(3));
-            Assert.That(Economie.RangDeBonus(retour, "gour-roche-tendre"), Is.EqualTo(1));
-            Assert.That(Economie.RangDeBonus(retour, "technique-pelle"), Is.EqualTo(2));
-            Assert.That(Economie.CoutDeDescente(retour, 8).Eq(Economie.CoutDeDescente(etat, 8)), Is.True, "le prix de creuser les compte");
+            Assert.That(Economie.RangDeBonus(retour, "gour-courant"), Is.EqualTo(1));
+        }
+
+        [Test, Description("2026-12-27 : une vieille save perd ses réductions de prix et ses techniques sans bruit, et garde le reste")]
+        public void Une_vieille_save_perd_ses_reductions_sans_bruit()
+        {
+            var save = Persistance.Serialiser(Reducteur.EtatInitial(1));
+            ((JObject)save.Contenu["cycle"])["bonus"] = new JObject { ["noue-vase"] = 3, ["gour-roche-tendre"] = 1, ["technique-pelle"] = 2 };
+            ((JObject)save.Contenu["permanent"])["bonusAchetes"] = new JArray("technique-pelle", "noue-vase", "gour-roche-tendre");
+            ((JObject)save.Contenu["permanent"])["noeudsTechnique"] = new JArray("renaissance-chemin-connu");
+
+            var retour = Persistance.Deserialiser(save, Reducteur.EtatInitial(0));
+
+            Assert.That(retour.Cycle.Bonus, Is.EqualTo(new Dictionary<string, int> { ["noue-vase"] = 3 }));
+            Assert.That(retour.Permanent.BonusAchetes, Is.EqualTo(new[] { "noue-vase" }));
+            Assert.That(retour.Permanent.NoeudsTechnique, Has.Member("renaissance-chemin-connu"));
+            // « Le chemin connu » rachète la vie passée : il ne bute pas sur un bonus retiré.
+            var riche = retour with { Cycle = retour.Cycle with { ManaCourant = Decimal.Parse("1e9") } };
+            Assert.DoesNotThrow(() => Automatismes.Appliquer(riche));
         }
 
         [Test, Description("une expédition vers une espèce ou un lieu inconnus est une expédition absente")]

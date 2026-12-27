@@ -77,7 +77,8 @@ namespace IdlePond.Jeu.UI
 
         public void Rafraichir(EtatJeu etat)
         {
-            var lu = Cavites.Lire(etat, Id);
+            // La boucle des reliques : cette cavité se fouille, elle ne s'achète plus (`FicheDeFouille`).
+            var lu = BoucleDesReliques.Active(etat) ? EtatDeCavite.Inconnue : Cavites.Lire(etat, Id);
             Elements.Montrer(Racine, lu != EtatDeCavite.Inconnue);
             if (lu == EtatDeCavite.Inconnue) return;
             var decouverte = lu == EtatDeCavite.Decouverte;

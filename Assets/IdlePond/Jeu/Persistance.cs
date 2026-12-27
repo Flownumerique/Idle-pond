@@ -324,7 +324,110 @@ namespace IdlePond.Jeu
                 }
             }
             return new EtatExpedition((string)o["espece"], (string)o["lieu"], secondes,
-                DeserialiserDecimal(o["manaPromis"], Decimal.Zero), rendement, b);
+                DeserialiserDecimal(o["manaPromis"], Decimal.Zero), rendement, b,
+                Enum.TryParse<ButDeVoyage>((string)(o["but"] as JValue), out var but) ? but : ButDeVoyage.Mana,
+                Math.Max(0, Entier(o["vie"], 0)), Booleen(o["traverse"], false));
+        }
+
+        /* ─── La boucle des reliques (étape 2, 2026-12-27) ──────────────────────────
+         * Deux objets optionnels, `cycle.boucle` et `permanent.boucle`, écrits seulement quand la partie
+         * est entrée dans la boucle. Une save d'avant les relit absents, et y entre au chargement
+         * (`BoucleDesReliques.Entrer`). `VERSION_SAVE` ne bouge pas. Un identifiant inconnu tombe,
+         * une valeur hors bornes y est ramenée. */
+
+        static JObject Table<T>(IReadOnlyDictionary<string, T> table, Func<T, JToken> ecrire)
+        {
+            var o = new JObject();
+            foreach (var p in table) o[p.Key] = ecrire(p.Value);
+            return o;
+        }
+
+        static IReadOnlyDictionary<string, T> LireTable<T>(JToken jeton, IEnumerable<string> registre, Func<JToken, T> lire, Func<T, bool> garder)
+        {
+            var lue = new Dictionary<string, T>();
+            if (jeton is JObject o)
+                foreach (var id in registre.OrderBy(x => x, StringComparer.Ordinal))
+                    if (o[id] != null) { var v = lire(o[id]); if (garder(v)) lue[id] = v; }
+            return lue;
+        }
+
+        static JObject EcrireLaBoucle(BoucleDeVie b)
+        {
+            var o = new JObject
+            {
+                ["fouilles"] = new JArray(b.Fouilles.Select(f => f.Tribu == null
+                    ? new JObject { ["cavite"] = f.Cavite }
+                    : new JObject { ["cavite"] = f.Cavite, ["tribu"] = f.Tribu })),
+                ["travaux"] = Table(b.Travaux, v => new JValue(v)),
+                ["reprises"] = Table(b.Reprises, v => N(v)),
+                ["recreusees"] = Textes(b.Recreusees),
+                ["retenues"] = Textes(b.Retenues),
+            };
+            if (b.Suivante != null) o["suivante"] = b.Suivante;
+            if (b.Elan) o["elan"] = true;
+            if (b.SecondVoyage != null) o["secondVoyage"] = SerialiserExpedition(b.SecondVoyage);
+            return o;
+        }
+
+        static BoucleDeVie LireLaBoucleDeVie(JToken jeton)
+        {
+            if (!(jeton is JObject o)) return null;
+            var cavites = RegistreDesFouilles.Toutes.Select(c => c.Id).ToList();
+            var fouilles = new List<EtatFouille>();
+            foreach (var f in (o["fouilles"] as JArray ?? new JArray()).OfType<JObject>())
+            {
+                var cavite = RegistreDesFouilles.ParId((string)(f["cavite"] as JValue));
+                // Une fouille par lieu : une seconde, illisible ou inventée, est ignorée.
+                if (cavite == null || fouilles.Any(x => RegistreDesFouilles.ParId(x.Cavite).Lieu == cavite.Lieu)) continue;
+                var tribu = Especes.ParId((string)(f["tribu"] as JValue));
+                fouilles.Add(new EtatFouille(cavite.Id, tribu != null && tribu.Assise == cavite.Lieu ? tribu.Id : null));
+            }
+            return new BoucleDeVie(fouilles,
+                LireTable(o["travaux"], cavites, v => Math.Min(Entier(v, 0), Constantes.RANGS_DE_TRAVAUX), v => v > 0),
+                LireTable(o["reprises"], cavites, v => Nombre(v, 0), v => v > 0),
+                DansLeRegistre(o["recreusees"], cavites), DansLeRegistre(o["retenues"], cavites),
+                RegistreDesFouilles.ParId((string)(o["suivante"] as JValue))?.Id, Booleen(o["elan"], false), LireExpedition(o["secondVoyage"]));
+        }
+
+        static JObject EcrireLaBoucle(BouclePermanente b)
+        {
+            var o = new JObject
+            {
+                ["creuxDeDecouverte"] = Table(b.CreuxDeDecouverte, v => new JValue(v)),
+                ["avancees"] = Table(b.Avancees, v => N(v)),
+                ["fragments"] = b.Fragments,
+                ["brisees"] = Textes(b.Brisees),
+                ["eveils"] = Table(b.Eveils, v => new JValue(v)),
+                ["fondues"] = Table(b.Fondues, v => new JValue(v)),
+                ["corail"] = Textes(b.Corail),
+                ["savoir"] = b.Savoir,
+                ["savoirs"] = Textes(b.Savoirs),
+                ["lieuxVisites"] = Textes(b.LieuxVisites),
+                ["exploitsPayes"] = Textes(b.ExploitsPayes),
+            };
+            if (b.DansLaGlace != null) o["dansLaGlace"] = b.DansLaGlace;
+            return o;
+        }
+
+        static BouclePermanente LireLaBouclePermanente(JToken jeton)
+        {
+            if (!(jeton is JObject o)) return null;
+            var cavites = RegistreDesFouilles.Toutes.Select(c => c.Id).ToList();
+            var reliques = Reliques.Toutes.Concat(Reliques.DeVoyage).Select(r => r.Id).ToList();
+            var lieux = Assises.Toutes.Select(a => a.Id).ToList();
+            var glace = (string)(o["dansLaGlace"] as JValue);
+            return new BouclePermanente(
+                LireTable(o["creuxDeDecouverte"], cavites, v => Math.Min(Entier(v, 0), Constantes.NOMBRE_DE_PALIERS), v => v > 0),
+                LireTable(o["avancees"], cavites, v => Nombre(v, 0), v => v > 0),
+                Math.Max(0, Entier(o["fragments"], 0)),
+                ListeDeTextes(o["brisees"], new string[0]).Where(reliques.Contains).Distinct().ToArray(),
+                LireTable(o["eveils"], reliques, v => Math.Min(Entier(v, 0), Constantes.EVEILS_AU_PLUS), v => v > 0),
+                LireTable(o["fondues"], reliques, v => Math.Min(Entier(v, 0), Constantes.FONTES_AU_PLUS), v => v > 0),
+                DansLeRegistre(o["corail"], RegistreDuCorail.Tous.Select(n => n.Id)),
+                Math.Max(0, Entier(o["savoir"], 0)),
+                DansLeRegistre(o["savoirs"], RegistreDesSavoirs.Tous.Select(s => s.Id)),
+                DansLeRegistre(o["lieuxVisites"], lieux), DansLeRegistre(o["exploitsPayes"], lieux),
+                reliques.Contains(glace) ? glace : null);
         }
 
         /// Null quand aucune expédition n'est en route. Le rendement et la base ne s'écrivent que
@@ -343,6 +446,12 @@ namespace IdlePond.Jeu
             {
                 o["rendementPourcent"] = e.RendementPourcent.Value;
                 o["base"] = SerialiserDecimal(e.Base.Value);
+            }
+            if (e.But != ButDeVoyage.Mana)
+            {
+                o["but"] = e.But.ToString();
+                o["vie"] = e.Vie;
+                if (e.Traverse) o["traverse"] = true;
             }
             return o;
         }
@@ -459,6 +568,8 @@ namespace IdlePond.Jeu
                 ((JObject)contenu["cycle"])["dureeAuDernierCreux"] = N(c.DureeAuDernierCreux);
             if (c.CavitesOuvertes.Count > 0)
                 ((JObject)contenu["cycle"])["cavitesOuvertes"] = Textes(RegistreDesCavites.Toutes.Select(x => x.Id).Where(id => c.CavitesOuvertes.Contains(id)));
+            if (c.Boucle != null) ((JObject)contenu["cycle"])["boucle"] = EcrireLaBoucle(c.Boucle);
+            if (p.Boucle != null) tablePermanente["boucle"] = EcrireLaBoucle(p.Boucle);
             return new SaveSerialisee(etat.VersionSave, contenu);
         }
 
@@ -672,7 +783,8 @@ namespace IdlePond.Jeu
                 ? new EtatPrng((uint)g)
                 : repli.Prng;
 
-            return new EtatJeu(
+            // Une partie d'avant la boucle des reliques y entre ici ; hors de la boucle, rien ne bouge.
+            return BoucleDesReliques.Entrer(new EtatJeu(
                 VersionSave: Constantes.VERSION_SAVE,
                 Prng: graine,
                 TempsJeuSecondes: Nombre(brut["tempsJeuSecondes"], repli.TempsJeuSecondes),
@@ -702,7 +814,8 @@ namespace IdlePond.Jeu
                     CavitesOuvertes: DansLeRegistre(cycle["cavitesOuvertes"], RegistreDesCavites.Toutes.Select(x => x.Id)),
                     // Absent d'une save d'avant le 2026-12-21 : 0, la vie en cours paie comme avant.
                     ProductionDeDepartParSeconde: DeserialiserDecimal(cycle["productionDeDepart"], Decimal.Zero),
-                    DureeAuDernierCreux: Nombre(cycle["dureeAuDernierCreux"], 0)),
+                    DureeAuDernierCreux: Nombre(cycle["dureeAuDernierCreux"], 0),
+                    Boucle: LireLaBoucleDeVie(cycle["boucle"])),
                 Permanent: new EtatPermanent(
                     Densites: densites,
                     Souffle: DeserialiserDecimal(permanent["souffle"], permanentRepli.Souffle),
@@ -730,11 +843,12 @@ namespace IdlePond.Jeu
                     BonusAchetes: DansLeRegistre(permanent["bonusAchetes"], RegistreDesBonus.Tous.Select(b => b.Id)),
                     NoeudsHerites: DansLeRegistre(permanent["noeudsHerites"], NoeudsTechnique.Tous.Select(n => n.Id)),
                     AutomatismesEnPause: permanent["automatismesEnPause"]?.Type == JTokenType.Boolean && (bool)permanent["automatismesEnPause"],
-                    FauneObservee: DansLeRegistre(permanent["fauneObservee"], Observations.Faune)),
+                    FauneObservee: DansLeRegistre(permanent["fauneObservee"], Observations.Faune),
+                    Boucle: LireLaBouclePermanente(permanent["boucle"])),
                 Telemetrie: new EtatTelemetrie(
                     Cycles: cycles,
                     SecondesDepuisDernierSucces: Nombre(telemetrie["secondesDepuisDernierSucces"], telemetrieRepli.SecondesDepuisDernierSucces),
-                    IntervallesEntreSucces: intervalles));
+                    IntervallesEntreSucces: intervalles)));
         }
 
         /* ─── Le fichier ────────────────────────────────────────────────────────────*/

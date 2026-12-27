@@ -39,7 +39,12 @@ namespace IdlePond.Noyau
 
         /// Ouverte dans cette vie.
         public static bool EstOuverte(EtatJeu etat, Cavite cavite) =>
-            cavite != null && etat.Cycle.CavitesOuvertes.Contains(cavite.Id);
+            cavite != null && (etat.Cycle.CavitesOuvertes.Contains(cavite.Id) || OuverteParLaFouille(etat, cavite));
+
+        /// La boucle des reliques (2026-12-27) : le passage des loches est la première cavité de la Noue.
+        /// Fouillé une fois, il reste ouvert pour toujours.
+        static bool OuverteParLaFouille(EtatJeu etat, Cavite cavite) =>
+            BoucleDesReliques.Active(etat) && Fouilles.Connue(etat, RegistreDesFouilles.DuLieu(cavite.Lieu)[0]);
 
         /// <summary>
         /// L'état d'une cavité, pour la scène et l'écran : inconnue, découverte ou ouverte. Un
@@ -94,6 +99,8 @@ namespace IdlePond.Noyau
         public static EtatJeu Ouvrir(EtatJeu etat, Cavite cavite)
         {
             if (cavite == null || RegistreDesCavites.ParId(cavite.Id) == null) return etat;
+            // Dans la boucle, une cavité ne s'achète plus : elle se fouille.
+            if (BoucleDesReliques.Active(etat)) return etat;
             if (!EstDecouverte(etat, cavite) || EstOuverte(etat, cavite)) return etat;
             var prix = Prix(cavite);
             if (etat.Cycle.ManaCourant.Lt(prix)) return etat;

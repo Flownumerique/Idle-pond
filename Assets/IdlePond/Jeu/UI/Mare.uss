@@ -2573,11 +2573,6 @@
     margin-bottom: 16px;
 }
 
-/* Les techniques, chez le heros. */
-.techniques-titre {
-    margin-bottom: 8px;
-}
-
 /* ─── Ticket #40 : l objectif de la mare, sous le nom du lieu ───────────────────── */
 
 /* Ticket #43 : l'objectif et le voyage en cours partagent la colonne sous le lieu. */

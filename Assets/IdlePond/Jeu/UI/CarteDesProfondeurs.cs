@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IdlePond.Noyau;
 using IdlePond.Jeu.Scene;
 using IdlePond.Noyau.Donnees;
@@ -270,8 +271,8 @@ namespace IdlePond.Jeu.UI
                     if (bonus != null) Elements.Poser(r.Bonus, bonus);
                     // #41 (revue Expéditions) : le voyage en cours, symboliquement, sur son lieu de
                     // destination — sans position simulée, sans lien : la carte ne fait que le dire.
-                    var voyage = etat.Cycle.Expedition;
-                    var ici = voyage != null && voyage.Assise == l.Lieu;
+                    var voyage = Voyages.EnCours(etat).FirstOrDefault(v => v.Assise == l.Lieu);
+                    var ici = voyage != null;
                     Elements.Montrer(r.Voyage, ici);
                     if (ici) Elements.Poser(r.Voyage, Format.Remplir(E.CARTE_EN_VOYAGE,
                         Format.Capitale(Format.NomDeLEspece(voyage.Espece)), Format.Duree(voyage.SecondesRestantes)));

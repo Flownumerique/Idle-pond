@@ -7,8 +7,12 @@ namespace IdlePond.Noyau
 {
     /// `Retours` : les expéditions arrivées pendant le pas, dans l'ordre. Jamais null : les
     /// appelants d'avant les expéditions construisent sans et lisent une liste vide.
-    public sealed record ResultatDeTick(EtatJeu Etat, IReadOnlyList<string> Declenches, IReadOnlyList<RetourDExpedition> Retours = null, IReadOnlyList<string> Exploits = null)
+    public sealed record ResultatDeTick(EtatJeu Etat, IReadOnlyList<string> Declenches, IReadOnlyList<RetourDExpedition> Retours = null, IReadOnlyList<string> Exploits = null,
+        IReadOnlyList<string> Fouillees = null)
     {
+        /// Les cavités dont la fouille s'est terminée pendant le pas (boucle des reliques). Jamais null.
+        public IReadOnlyList<string> Fouillees { get; init; } = Fouillees ?? Array.Empty<string>();
+
         public IReadOnlyList<RetourDExpedition> Retours { get; init; } = Retours ?? Array.Empty<RetourDExpedition>();
         /// Les reliques d'exploit tombées pendant le pas. Jamais null, comme `Retours`.
         public IReadOnlyList<string> Exploits { get; init; } = Exploits ?? Array.Empty<string>();
@@ -26,7 +30,9 @@ namespace IdlePond.Noyau
     /// voyage parti avant le rendement variable.
     public sealed record RetourDExpedition(string Espece, string Assise, Decimal Mana, string Relique,
         Decimal Credite = default, Decimal Expire = default, bool PremiereDecouverte = false,
-        int? RendementPourcent = null);
+        int? RendementPourcent = null,
+        // La boucle des reliques : le savoir rapporté.
+        int Savoir = 0);
 
     /// <summary>
     /// IdlePond — le noyau. Tick(state, dt) -> state.
@@ -71,8 +77,9 @@ namespace IdlePond.Noyau
                 TempsJeuSecondes: 0,
                 LimiteDeContenu: limiteDeContenu,
                 Reglage: reglage ?? Constantes.REGLAGE_CANONIQUE,
-                Cycle: Renaissance.CycleInitial(),
+                Cycle: Renaissance.CycleInitial() with { Boucle = reglage != null && reglage.BoucleDesReliques || reglage == null && Constantes.REGLAGE_CANONIQUE.BoucleDesReliques ? BoucleDeVie.VIDE : null },
                 Permanent: new EtatPermanent(
+                    Boucle: (reglage ?? Constantes.REGLAGE_CANONIQUE).BoucleDesReliques ? BouclePermanente.VIDE : null,
                     Densites: new double[Constantes.NOMBRE_DE_PALIERS],
                     Souffle: new Decimal(0),
                     ContenanceMana: new Decimal(Constantes.CONTENANCE_INITIALE),
@@ -170,6 +177,8 @@ namespace IdlePond.Noyau
             // Écrit tel quel, et non `dt <= 0` : c'est ce qui rejette aussi NaN.
             if (!(dt > 0)) return new ResultatDeTick(etat, Array.Empty<string>());
 
+            if (BoucleDesReliques.Active(etat)) return TickDeLaBoucle(etat, dt, absent, dejaAbsentSecondes);
+
             var expedition = etat.Cycle.Expedition;
             if (expedition == null) return TickContinu(etat, dt, absent, dejaAbsentSecondes);
 
@@ -194,6 +203,55 @@ namespace IdlePond.Noyau
                 avant.Declenches.Concat(apres.Declenches).ToList(),
                 new[] { retour }.Concat(apres.Retours).ToList(),
                 avant.Exploits.Concat(apres.Exploits).ToList());
+        }
+
+        /// <summary>
+        /// Le pas de la boucle des reliques : un voyage qui rentre et une fouille qui finit changent la
+        /// production. Le pas se coupe à l'instant exact de chacun, dans l'ordre du temps ; au même
+        /// instant, les voyages d'abord.
+        /// </summary>
+        static ResultatDeTick TickDeLaBoucle(EtatJeu etat, double dt, bool absent, double dejaAbsentSecondes)
+        {
+            var declenches = new List<string>(); var retours = new List<RetourDExpedition>(); var fouillees = new List<string>();
+            var ecoule = 0.0;
+            etat = BoucleDesReliques.Entrer(etat);
+            while (true)
+            {
+                etat = Fouilles.Preparer(etat);
+                var reste = dt - ecoule;
+                var premier = etat.Cycle.Expedition?.SecondesRestantes ?? double.PositiveInfinity;
+                var second = BoucleDesReliques.DeLaVie(etat).SecondVoyage?.SecondesRestantes ?? double.PositiveInfinity;
+                var enCours = BoucleDesReliques.DeLaVie(etat).Fouilles.Select(f => (f.Cavite, Fin: Fouilles.SecondesRestantes(etat, f))).ToList();
+                var morceau = Math.Min(Math.Min(reste, Math.Min(premier, second)), enCours.Count == 0 ? reste : enCours.Min(f => f.Fin));
+                if (morceau > 0)
+                {
+                    // La production du morceau se lit avant tout événement : on avance d'abord la mare.
+                    var pas = TickContinu(etat, morceau, absent, dejaAbsentSecondes + ecoule);
+                    declenches.AddRange(pas.Declenches);
+                    etat = Voyages.Avancer(Fouilles.Avancer(pas.Etat, morceau), morceau);
+                    ecoule += morceau;
+                }
+                var evenement = false;
+                foreach (var (fin, estSecond) in new[] { (premier, false), (second, true) })
+                {
+                    if (fin > morceau) continue;
+                    var (rentree, retour) = Voyages.Arriver(etat, estSecond);
+                    etat = rentree; retours.Add(retour); evenement = true;
+                }
+                foreach (var (cavite, fin) in enCours)
+                {
+                    if (fin > morceau) continue;
+                    etat = Fouilles.Terminer(etat, cavite); fouillees.Add(cavite); evenement = true;
+                }
+                if (morceau < reste) continue;
+                if (evenement)
+                {
+                    var apres = Verifier(Fouilles.Preparer(etat));
+                    declenches.AddRange(apres.Declenches);
+                    etat = apres.Etat;
+                }
+                return new ResultatDeTick(etat, declenches, retours, null, fouillees);
+            }
         }
 
         /// Les vérifications de fin de pas : succès, puis exploits. L'arrivée pile à la fin du
@@ -383,6 +441,9 @@ namespace IdlePond.Noyau
         public static (EtatJeu Etat, Decimal Gain) Toucher(EtatJeu etat, int fois = 1)
         {
             if (fois <= 0) return (etat, Decimal.Zero);
+            // La plume de héron : toucher fait avancer les fouilles en cours, qui finiront au pas suivant.
+            if (BoucleDesReliques.Joue(etat, RegleDeRelique.ToucherFaitFouiller))
+                etat = Fouilles.Avancer(etat, fois * Constantes.FOUILLE_PAR_TOUCHER_SECONDES);
             var acquis = Constantes.ACQUIS_MAX
                 + (etat.Cycle.AcquisDeSejour - Constantes.ACQUIS_MAX) * Math.Exp(-fois * Economie.SejourDuToucher(etat) / TauDuSejourSecondes(etat));
             var avance = acquis == etat.Cycle.AcquisDeSejour ? etat : etat with { Cycle = etat.Cycle with { AcquisDeSejour = acquis } };
@@ -428,6 +489,7 @@ namespace IdlePond.Noyau
         /// </summary>
         public static EtatJeu PartirEnExpedition(EtatJeu etat, string especeId, string assiseId)
         {
+            if (BoucleDesReliques.Active(etat)) return Voyages.Partir(etat, especeId, assiseId);
             if (!Expeditions.Debloquees(etat)) return etat;
             if (etat.Cycle.Expedition != null) return etat;
             var espece = Especes.ParId(especeId);

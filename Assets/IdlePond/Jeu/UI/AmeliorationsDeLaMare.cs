@@ -248,8 +248,6 @@ namespace IdlePond.Jeu.UI
                 if (!ouvert)
                 {
                     Elements.Poser(rangee.Indice, bonus.Cavite != null ? E.BONUS_S_OUVRE_AVEC_LE_PASSAGE
-                        : bonus.Assise == null
-                        ? Format.Remplir(E.TECHNIQUE_S_OUVRE_A, bonus.MaitriseRequise)
                         : Format.Remplir(E.BONUS_S_OUVRE_A, bonus.MaitriseRequise));
                     continue;
                 }
@@ -390,41 +388,6 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             if (point != null) Elements.Montrer(point, achetable != null && achetable(etat));
-        }
-    }
-
-    /// <summary>
-    /// Les techniques, chez le héros (ticket #32, arbitrage du 2026-12-09) : elles valent pour
-    /// tous les lieux, c'est un savoir-faire de l'alevin. Le panneau paraît dès la première
-    /// technique ouverte (ou dès qu'un rang en est acquis) et les montre toutes, celles au
-    /// maximum comprises, pour comparer et retrouver.
-    /// </summary>
-    public sealed class TechniquesDuHeros
-    {
-        readonly VisualElement racine;
-        readonly ListeDeBonus liste;
-
-        public TechniquesDuHeros(VisualElement racine, Action<string> surAchat)
-        {
-            this.racine = racine;
-            racine.AddToClassList("panneau");
-            racine.Add(Elements.Texte("titre base techniques-titre", E.TECHNIQUES));
-            racine.Add(Elements.Texte("doux sm debloquer-explique", E.TECHNIQUES_EXPLIQUE));
-            // 2026-12-23 : comme les bonus de lieu, le gain réel du prochain rang en tête.
-            liste = new ListeDeBonus(RegistreDesBonus.Techniques(), surAchat, effetEnTete: true);
-            racine.Add(liste.Racine);
-            Elements.Montrer(racine, false);
-        }
-
-        /// Une technique est-elle ouverte, ou déjà acquise ?
-        public static bool Montrees(EtatJeu etat) =>
-            RegistreDesBonus.Techniques().Any(b => Economie.BonusOuvert(etat, b) || Economie.RangDeBonus(etat, b.Id) > 0);
-
-        public void Rafraichir(EtatJeu etat)
-        {
-            var montrees = Montrees(etat);
-            Elements.Montrer(racine, montrees);
-            if (montrees) liste.Rafraichir(etat);
         }
     }
 }

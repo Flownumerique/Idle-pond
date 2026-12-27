@@ -65,8 +65,12 @@ namespace IdlePond.Jeu
         double PlafondSecondes = 0,
         IReadOnlyList<RetourDExpedition> Expeditions = null,
         IReadOnlyList<string> Exploits = null,
-        MouvementsDeLAbsence Mouvements = null)
+        MouvementsDeLAbsence Mouvements = null,
+        IReadOnlyList<string> Fouillees = null)
     {
+        /// Les cavités dont la fouille s'est terminée pendant l'absence (boucle des reliques). Jamais null.
+        public IReadOnlyList<string> Fouillees { get; init; } = Fouillees ?? new string[0];
+
         /// Les tribus rentrées d'expédition pendant l'absence. Jamais null.
         public IReadOnlyList<RetourDExpedition> Expeditions { get; init; } = Expeditions ?? new RetourDExpedition[0];
 
@@ -79,8 +83,13 @@ namespace IdlePond.Jeu
         /// Les tranches de l'absence jusqu'au plafond, et ce que celle-ci en a rempli.
         public IReadOnlyList<TrancheDAbsence> Tranches => TrancheDAbsence.Jusqua(PlafondSecondes, SecondesCreditees);
 
+        /// Une cavité dont on tenait déjà la relique a été recreusée : elle se dit autrement.
+        public static IReadOnlyList<string> Recreusees(EtatJeu avant, IReadOnlyList<string> fouillees) =>
+            fouillees?.Select(id => avant.Cycle.Reliques.Contains(RegistreDesFouilles.ParId(id).Relique) ? id + "|recreusee" : id).ToList();
+
         public static RapportDeRetour Entre(EtatJeu avant, EtatJeu apres, double secondesAbsentes, double secondesCreditees,
-            IReadOnlyList<string> succes, IReadOnlyList<RetourDExpedition> expeditions = null, IReadOnlyList<string> exploits = null)
+            IReadOnlyList<string> succes, IReadOnlyList<RetourDExpedition> expeditions = null, IReadOnlyList<string> exploits = null,
+            IReadOnlyList<string> fouillees = null)
         {
             var gagne = apres.Cycle.ManaCourant.Sub(avant.Cycle.ManaCourant);
             var contenance = Economie.Contenance(apres).Sub(Economie.Contenance(avant));
@@ -99,6 +108,7 @@ namespace IdlePond.Jeu
                 PlafondSecondes: HorsLigne.CapHorsLigneCourantHeures(avant) * 3600,
                 Expeditions: expeditions,
                 Exploits: exploits,
+                Fouillees: Recreusees(avant, fouillees),
                 // Le nœud appris pendant cette absence compte déjà : on sait ce qu'on a appris.
                 Mouvements: Automatismes.Capacites(apres).Contains(CapaciteId.RapportDeRetour)
                     ? MouvementsDeLAbsence.Entre(avant, apres)
@@ -251,10 +261,17 @@ namespace IdlePond.Jeu
         /// Une mise en scène unique vient de commencer (2026-12-09, D7, #77) : son identifiant.
         public const string ANNONCE_DE_SCENE = "scene:";
 
+        /// La boucle des reliques (2026-12-27) : une fouille finie, une cavité découverte, l'exploit d'un lieu.
+        public const string ANNONCE_DE_FOUILLE = "fouille:";
+        public const string ANNONCE_DE_DECOUVERTE = "cavite-decouverte:";
+        public const string ANNONCE_DE_PEUPLE = "peuple-au-complet:";
+
         static string AnnonceDeRetour(RetourDExpedition retour) =>
             ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique
             + "|" + retour.Credite + "|" + retour.Expire + "|" + (retour.PremiereDecouverte ? "1" : "0")
-            + "|" + (retour.RendementPourcent?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "");
+            + "|" + (retour.RendementPourcent?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "")
+            // Un huitième morceau, le savoir rapporté, seulement s'il y en a.
+            + (retour.Savoir > 0 ? "|" + retour.Savoir.ToString(System.Globalization.CultureInfo.InvariantCulture) : "");
 
         /// Les moments d'ouverture : un nouveau lieu atteint par la percée, les expéditions qui
         /// s'ouvrent. Au présent (`Signaler`) comme au retour d'une absence (`Reprendre`), où la
@@ -294,6 +311,16 @@ namespace IdlePond.Jeu
             if (!ReferenceEquals(avant.Cycle.CavitesOuvertes, apres.Cycle.CavitesOuvertes))
                 foreach (var id in apres.Cycle.CavitesOuvertes)
                     if (!avant.Cycle.CavitesOuvertes.Contains(id)) aAnnoncer.Add(ANNONCE_DE_CAVITE + id);
+            var bouclesAvant = BoucleDesReliques.Acquis(avant);
+            var bouclesApres = BoucleDesReliques.Acquis(apres);
+            if (!ReferenceEquals(bouclesAvant, bouclesApres))
+            {
+                // Une ancienne partie en découvre d'un coup bien davantage : Explorer les montre, on ne les récite pas.
+                var decouvertes = bouclesApres.CreuxDeDecouverte.Keys.Where(id => !bouclesAvant.CreuxDeDecouverte.ContainsKey(id)).ToList();
+                if (decouvertes.Count <= 2) foreach (var id in decouvertes) aAnnoncer.Add(ANNONCE_DE_DECOUVERTE + id);
+                var payes = bouclesApres.ExploitsPayes.Except(bouclesAvant.ExploitsPayes).ToList();
+                if (payes.Count <= 2) foreach (var id in payes) aAnnoncer.Add(ANNONCE_DE_PEUPLE + id);
+            }
             // #88 : la première observation d'une bête se dit une fois ; sa fiche est au Carnet.
             if (!ReferenceEquals(avant.Permanent.FauneObservee, apres.Permanent.FauneObservee))
                 foreach (var id in apres.Permanent.FauneObservee)
@@ -443,6 +470,17 @@ namespace IdlePond.Jeu
         /// Consigner une mise en scène unique dès qu'elle commence (D7) : idempotent.
         public void ConsignerUneScene(string id) => Appliquer(e => Reducteur.ConsignerUneScene(e, id));
 
+        /* La boucle des reliques (étape 2, 2026-12-27) : chaque geste est au noyau, qui refuse seul. */
+        public void Renaitre(ChoixDansLOeuf choix) => Appliquer(e => Renaissance.Renaitre(e, choix));
+        public void Travailler(string cavite) => Appliquer(e => Fouilles.Travailler(e, cavite));
+        public void Fouiller(string cavite, string tribu = null) => Appliquer(e => Fouilles.Commencer(e, cavite, tribu));
+        public void ArreterLaFouille(string cavite) => Appliquer(e => Fouilles.Arreter(e, cavite));
+        public void ChoisirLaFouilleSuivante(string cavite) =>
+            Appliquer(e => Fouilles.ChoisirLaSuivante(e, BoucleDesReliques.DeLaVie(e).Suivante == cavite ? null : cavite));
+        public void PartirEnVoyage(string espece, string lieu, ButDeVoyage but, bool traverse) => Appliquer(e => Voyages.Partir(e, espece, lieu, but, traverse));
+        public void ApprendreUnSavoir(string id) => Appliquer(e => Voyages.Apprendre(e, id));
+        public void NourrirLeCorail(string id) => Appliquer(e => Oeuf.Nourrir(e, id));
+
         public void PartirEnExpedition(string especeId, string assiseId) =>
             Appliquer(e => Reducteur.PartirEnExpedition(e, especeId, assiseId));
 
@@ -521,6 +559,7 @@ namespace IdlePond.Jeu
             // Une tribu qui rentre, une relique rendue : on le dit, succès ou non.
             foreach (var retour in resultat.Retours) aAnnoncer.Add(AnnonceDeRetour(retour));
             foreach (var relique in resultat.Exploits) aAnnoncer.Add(ANNONCE_D_EXPLOIT + relique);
+            foreach (var cavite in RapportDeRetour.Recreusees(avant, resultat.Fouillees)) aAnnoncer.Add(ANNONCE_DE_FOUILLE + cavite);
             if (resultat.Declenches.Count == 0) return;
             aAnnoncer.AddRange(resultat.Declenches);
             SuccesDeclenches?.Invoke(resultat.Declenches);
@@ -546,7 +585,7 @@ namespace IdlePond.Jeu
             Rapport = Retour == null
                 ? null
                 : RapportDeRetour.Entre(avant, Etat, secondesAbsentes, credit.SecondesCreditees, credit.Declenches,
-                    credit.Retours, credit.Exploits);
+                    credit.Retours, credit.Exploits, credit.Fouillees);
             // Les retours d'expédition et les reliques d'exploit de l'absence se racontent sur la
             // carte de retour. Une absence trop brève pour la carte n'en a pas : ils s'annoncent
             // alors comme au présent, plutôt que de se perdre.
@@ -556,6 +595,8 @@ namespace IdlePond.Jeu
                     foreach (var retour in credit.Retours) aAnnoncer.Add(AnnonceDeRetour(retour));
                 if (credit.Exploits != null)
                     foreach (var relique in credit.Exploits) aAnnoncer.Add(ANNONCE_D_EXPLOIT + relique);
+                if (credit.Fouillees != null)
+                    foreach (var cavite in RapportDeRetour.Recreusees(avant, credit.Fouillees)) aAnnoncer.Add(ANNONCE_DE_FOUILLE + cavite);
             }
             // Un succès tombé pendant l'absence s'annonce au retour, comme les autres.
             if (credit.Declenches != null && credit.Declenches.Count > 0)

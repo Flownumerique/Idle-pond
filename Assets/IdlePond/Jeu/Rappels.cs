@@ -48,7 +48,7 @@ namespace IdlePond.Jeu
         public static IReadOnlyList<Rappel> Prevoir(EtatJeu etat)
         {
             var rappels = new List<Rappel>();
-            var expedition = etat.Cycle.Expedition;
+            var expedition = Voyages.EnCours(etat).OrderBy(v => v.SecondesRestantes).FirstOrDefault();
             if (expedition != null && Utile(expedition.SecondesRestantes))
                 rappels.Add(new Rappel(GenreDeRappel.ExpeditionRentree, expedition.SecondesRestantes, E.RAPPEL_EXPEDITION, false));
             var creux = AttenteDuCreuxPayable(etat);

@@ -65,7 +65,7 @@ namespace IdlePond.Tests
             Assert.That(lignes, Is.EqualTo(new[]
             {
                 "Le peuple a creusé 3 creux de plus.",
-                "Ralliés sans toi : la loche.",
+                "Accueillies sans toi : la loche.",
                 "Le vairon : +12 niveaux",
                 "La loche : +1 niveau",
                 "Tu as grandi 2 fois.",

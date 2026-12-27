@@ -110,8 +110,6 @@ namespace IdlePond.Tests
                 Assert.That(Revelation.Montre(payable, Tiroir.Especes), Is.True, "une amélioration du lieu payable");
             var achete = etat with { Cycle = etat.Cycle with { Bonus = new Dictionary<string, int> { ["noue-vase"] = 1 } } };
             Assert.That(Revelation.Montre(achete, Tiroir.Especes), Is.True, "une amélioration déjà achetée");
-            var technique = etat with { Cycle = etat.Cycle with { Bonus = new Dictionary<string, int> { ["technique-pelle"] = 1 } } };
-            Assert.That(Revelation.Montre(technique, Tiroir.Especes), Is.False, "une technique est chez le héros");
         }
 
         [Test, Description("l'œuf et le Souffle à l'approche d'une renaissance, et pour toujours après la première")]

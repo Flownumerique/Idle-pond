@@ -10,6 +10,8 @@ Genre : idle narratif. Plateforme : Web (React 19 + Phaser 3), PWA mobile. Aucun
 
 Journal
 
+Amendement du 2026-12-27 (sans changement de version) — Refonte des mécaniques, décidée par l'auteur : trois segments (creuser, explorer, relier) puis une phase finale (fonder) ; voir `superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`. Déjà dans le jeu : un succès ne porte plus d'effet chiffré (§6.4, §14.3) et un bonus de lieu ne baisse aucun prix. Codé mais éteint (`Reglage.BoucleDesReliques`, Finding 30) : les fragments de relique et le savoir, nouvelles monnaies (§4) ; un corail de prestige unique (§11, Annexe B) ; la fin du bonus de production lié à la profondeur. Décidé, pas encore codé : des représentants des eaux voisines, qui restent après la renaissance (§8.3) ; une dernière amélioration qui finit le jeu. Tant que l'étape correspondante n'est pas dans le jeu, les sections citées décrivent le jeu actuel.
+
 Amendement du 2026-12-09 bis (sans changement de version) — Décisions de l'auteur sur la roadmap (voir `QUESTIONS-AUTEUR-2026-12-09.md`). Règle d'engagement (§6.2, §16) étendue aux systèmes du royaume : le premier refuge est développé, intégré, testé et vécu dans une partie avant tout aménagement permanent suivant ; conception et prototypes graphiques peuvent avancer. Frontière salée : la Saumure est le territoire de référence (Codex, chapitre `la-frontiere`), ce qui remplace la Faille du §6.5 ; la Faille peut seulement en porter des indices environnementaux. L'abri des départs (#75) est permanent mais n'est pas un point de réveil ; une expédition en cours reste annulée par la renaissance. Bonus de lieu (§16) : fonctionnement actuel gardé, aucune hausse de prix pour ralentir ; rangs, coûts et effets ne bougent qu'après un problème observé en partie. Après le générique : le jeu continue librement, avec des objectifs facultatifs (collections, territoires, aménagements, évolution du monde, accomplissements) ; la fin reste une vraie fin, sans menace nouvelle, progression infinie obligatoire ni prestige supplémentaire. Monétisation (§17) : décision reportée ; ni publicité, ni accélération payante, ni boutique, ni monnaie premium, et jamais de frein volontaire à la progression. Notifications locales : à terme, facultatives, désactivées par défaut, jamais culpabilisantes, sur un événement réel ou une estimation dite comme telle.
 
 Amendement du 2026-12-09 (sans changement de version) — Le refuge permanent (#73, décisions de l'auteur D1–D14) : exception volontaire et écrite à la régression de la roche (§1.3, §11.1, Annexe B). Le verbe Aménager change de sens (§4.1, glossaire). Les égarés paraissent au refuge comme habitants d'ambiance (§7.4). Ouverture de [P30] (Annexe D). Le Codex v1.7 fait foi sur la fiction et le lexique ; la spécification docs/superpowers/specs/2026-12-09-premier-refuge-permanent-design.md porte la mécanique.
@@ -325,7 +327,7 @@ Le puits de la redescente est aménager : rendre un palier de nouveau habitable 
 
 coût_aménagement(palier) = coût_base(palier) × f × réduction_technique
 f — fraction fixe du coût d'origine. Paramètre global unique, réglé pour viser les 20–25 %. [P5]
-réduction_technique — décroissance gagnée, portée par les acquis de §11.2 (étaiement, plomberie sous contrainte, conviction) et par les succès à effet chiffré (§14.3). Elle ne s'achète pas : elle s'apprend.
+réduction_technique — décroissance gagnée, portée par les acquis de §11.2 (étaiement, plomberie sous contrainte, conviction) (jusqu'au 2026-12-27, aussi par les succès à effet chiffré, §14.3). Elle ne s'achète pas : elle s'apprend.
 
 Un puits, un levier. L'aménagement est payé par la technique ; la reconviction garde sa formule et reste payée par la densité (§7.1). Aucun coût n'a deux leviers — c'est ce qui rend l'ensemble équilibrable.
 
@@ -773,7 +775,7 @@ Seuil	La masse	Générés par gabarit, sinon le poste devient inatteignable pour
 Deux natures d'effet. Le choix se fait au cas par cas, avec un défaut orientatif par famille — sans défaut, la tendance de production est de tout chiffrer, parce que c'est moins cher.
 
 Nature	Ce que c'est	Défaut
-Chiffre	Un terme dans une formule : rendement, coût, réduction_technique (§6.4)	Défaut des seuils
+Chiffre	Un terme dans une formule : rendement, coût, réduction_technique (§6.4). Abandonné le 2026-12-27 : un succès marque un moment, sans chiffre	Défaut des seuils
 Verbe	Le jeu fait désormais quelque chose tout seul, ou quelque chose devient possible	Défaut des franchissements
 
 Les verbes sont le canal d'automatisation du jeu. C'est par eux que la reconviction, l'élargissement et la redescente cessent d'être manuels au fil des cycles. Cadence cible : environ un verbe par ponte, des chiffres entre.

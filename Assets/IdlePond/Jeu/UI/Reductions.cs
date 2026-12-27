@@ -7,12 +7,8 @@ using Decimal = IdlePond.Noyau.Decimal;
 namespace IdlePond.Jeu.UI
 {
     /// <summary>
-    /// Ce qui rend un geste de la mare moins cher, prêt à comparer (ticket #32) : pour Creuser,
-    /// le bonus du lieu où l'on creuse (Vase meuble à la Noue) et la technique qui vaut partout
-    /// (Pelle de nacre) ; pour Améliorer, Geste sûr et ses pareils.
-    ///
-    /// Chaque ligne dit sa portée, son niveau, son prix, et l'effet RÉEL : le coût du geste
-    /// avant et après un rang de plus, toutes les autres réductions actives comprises. L'après
+    /// L'effet réel d'un rang de plus d'une amélioration de lieu (ticket #32) : ce que les tribus
+    /// captent, ou ce que coûte le geste, avant et après, tout le reste compris. L'après
     /// passe par le réducteur même de l'achat (`AcheterUnBonus`) sur une copie de l'état, comme
     /// les aperçus (`Apercus`) : l'écran ne recopie aucune règle et ne touche pas la partie.
     /// </summary>
@@ -23,38 +19,6 @@ namespace IdlePond.Jeu.UI
         /// fermé, `Apres` vaut `Avant`.
         public sealed record Reduction(Bonus Bonus, bool Ouvert, bool AuMaximum, int Rang, Decimal Cout,
             Decimal Avant, Decimal Apres, Espece Espece = null);
-
-        /// Les réductions du coût de creuser qui jouent sur la prochaine descente : la technique,
-        /// et le bonus du lieu où elle creuse. Vide quand tout est creusé.
-        public static IReadOnlyList<Reduction> PourCreuser(EtatJeu etat)
-        {
-            var resultat = new List<Reduction>();
-            if (Economie.ToutEstCreuse(etat)) return resultat;
-            var cible = etat.Cycle.PaliersOuverts;
-            var lieu = Assises.DuPalier(cible).Id;
-            foreach (var bonus in RegistreDesBonus.Tous)
-            {
-                if (bonus.Terme != TermeDeFormule.CoutCreuser) continue;
-                if (bonus.Assise != null && bonus.Assise != lieu) continue;
-                resultat.Add(Comparer(etat, bonus, e => Economie.CoutDeDescente(e, cible), null));
-            }
-            return resultat;
-        }
-
-        /// Les réductions du coût d'un niveau, chacune montrée sur l'espèce accueillie la moins
-        /// chère à améliorer dans sa portée. Vide tant qu'aucune espèce n'est accueillie.
-        public static IReadOnlyList<Reduction> PourAmeliorer(EtatJeu etat)
-        {
-            var resultat = new List<Reduction>();
-            foreach (var bonus in RegistreDesBonus.Tous)
-            {
-                if (bonus.Terme != TermeDeFormule.CoutNiveau) continue;
-                var espece = LaMoinsChere(etat, bonus.Assise);
-                if (espece == null) continue;
-                resultat.Add(Comparer(etat, bonus, e => Economie.CoutDeNiveau(e, espece, NiveauDe(e, espece)), espece));
-            }
-            return resultat;
-        }
 
         /// <summary>
         /// L'effet réel d'un rang de plus d'un bonus (ticket #32, arbitrage du 2026-12-09) : ce
@@ -96,10 +60,6 @@ namespace IdlePond.Jeu.UI
                     return null;
             }
         }
-
-        /// Une réduction qu'on peut acheter là, maintenant : ouverte, pas au maximum, payable.
-        public static bool UneAchetable(IEnumerable<Reduction> reductions, EtatJeu etat) =>
-            reductions.Any(r => r.Ouvert && !r.AuMaximum && etat.Cycle.ManaCourant.Gte(r.Cout));
 
         static Reduction Comparer(EtatJeu etat, Bonus bonus, System.Func<EtatJeu, Decimal> coutDuGeste, Espece espece)
         {

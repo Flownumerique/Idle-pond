@@ -39,7 +39,7 @@ namespace IdlePond.Noyau.Donnees
             new Succes(
                 "acte-cinquieme-niveau", FamilleDeSucces.Acte, VisibiliteDeSucces.Ouvert, ASSISE,
                 new DeclencheurDeSucces(QuoiDeclencheur.NiveauDEspece, 5, "vairon"),
-                EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, Constantes.PART_REMISE_D_UN_SUCCES)),
+                null),
 
             new Succes(
                 "acte-premier-banc-de-cinq", FamilleDeSucces.Acte, VisibiliteDeSucces.Ferme, ASSISE,
@@ -49,17 +49,23 @@ namespace IdlePond.Noyau.Donnees
             new Succes(
                 "acte-premier-creusement", FamilleDeSucces.Acte, VisibiliteDeSucces.Ouvert, ASSISE,
                 new DeclencheurDeSucces(QuoiDeclencheur.PaliersOuverts, 2),
-                EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, Constantes.PART_REMISE_D_UN_SUCCES)),
+                null),
 
             new Succes(
                 "acte-deux-bancs", FamilleDeSucces.Acte, VisibiliteDeSucces.Ouvert, ASSISE,
                 new DeclencheurDeSucces(QuoiDeclencheur.EspecesDebloquees, 2),
-                EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, Constantes.PART_REMISE_D_UN_SUCCES)),
+                null),
+
+            // 2026-12-27 : sans les remises des succès, cinq minutes passaient ici en silence (§8.4).
+            new Succes(
+                "acte-septieme-niveau", FamilleDeSucces.Acte, VisibiliteDeSucces.Ferme, ASSISE,
+                new DeclencheurDeSucces(QuoiDeclencheur.NiveauDEspece, 7, "vairon"),
+                null),
 
             new Succes(
                 "acte-dixieme-niveau", FamilleDeSucces.Acte, VisibiliteDeSucces.Ferme, ASSISE,
                 new DeclencheurDeSucces(QuoiDeclencheur.NiveauDEspece, 10, "vairon"),
-                EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, Constantes.PART_REMISE_D_UN_SUCCES)),
+                null),
 
             // La Noue ne porte plus que deux espèces : « trois bancs » n'y existe plus.
             // Le geste qu'il marquait — avoir deux bancs et les tenir tous les deux —
@@ -67,7 +73,7 @@ namespace IdlePond.Noyau.Donnees
             new Succes(
                 "acte-trois-bancs", FamilleDeSucces.Acte, VisibiliteDeSucces.Ferme, ASSISE,
                 new DeclencheurDeSucces(QuoiDeclencheur.NiveauDEspece, 10, "loche"),
-                EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, Constantes.PART_REMISE_D_UN_SUCCES)),
+                null),
 
             new Succes(
                 "acte-premier-palier-sature", FamilleDeSucces.Acte,
@@ -75,7 +81,7 @@ namespace IdlePond.Noyau.Donnees
                 // creux peut être plein en le remplissant, pas en lisant une consigne.
                 VisibiliteDeSucces.Secret, ASSISE,
                 new DeclencheurDeSucces(QuoiDeclencheur.PalierAuComplet, Palier: 0),
-                EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, Constantes.PART_REMISE_D_UN_SUCCES)),
+                null),
         };
     }
 }

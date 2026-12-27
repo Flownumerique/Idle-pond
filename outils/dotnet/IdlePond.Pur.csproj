@@ -25,11 +25,22 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Racine.cs" />
+    <Compile Include="RegenererLesReferences.cs" />
     <Compile Include="$(IdlePond)/Noyau/**/*.cs" />
     <Compile Include="$(IdlePond)/Jeu/*.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Gabarits.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Cadrage.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/NavigationLibre.cs" />
+    <Compile Include="InterfaceSansUnity.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/Format.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/QuantitesDAchat.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/Progression.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/Apercus.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/Disponibilites.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/Reductions.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/Objectifs.cs" />
+    <Compile Include="$(IdlePond)/Jeu/Reglages/Reglages.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/PhrasesDeLaBoucle.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/LectureDeLaCarte.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/ContexteDeLaMare.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/DispositionDeLaVisite.cs" />
@@ -82,7 +93,6 @@
     <Compile Remove="$(IdlePond)/Tests/CatalogueDeSonsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ComparaisonDesEspecesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ConfirmationTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/DisponibilitesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/EauTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/EvenementsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ExplicationsDuHerosTests.cs" />
@@ -109,7 +119,6 @@
     <Compile Remove="$(IdlePond)/Tests/LecteurDuRecitTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/LotsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/MagasinDeReglagesTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/QuantitesDAchatTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/IconesDesLieuxTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/EffetsCourtsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/SouffleDeLaVieTests.cs" />
@@ -123,8 +132,6 @@
     <Compile Remove="$(IdlePond)/Tests/MouvementsDeLAbsenceTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/NageTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/NoueElargieTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/ObjectifsTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/Outils/GenerateurDeReferences.cs" />
     <Compile Remove="$(IdlePond)/Tests/PagesDeLOeufTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PartieTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PassageDesLochesDeSceneTests.cs" />
@@ -139,7 +146,6 @@
     <Compile Remove="$(IdlePond)/Tests/ProgressionTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PuitsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/RecitTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/ReductionsTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/RefugeALEcranTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ReglagesTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ReleveTests.cs" />

@@ -54,4 +54,8 @@ La justification longue est dans
 `docs/superpowers/specs/2026-09-08-roadmap-noyau-v1-design.md`.
 
 
+**Ajouté le 2026-12-27 — la refonte en trois segments.** `superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md` fixe la direction des
+mécaniques à venir et l'emporte, sur ce que liste son §10, contre le GDD, le Codex et le noyau. Pour décrire le jeu tel
+qu'il est aujourd'hui, ces documents gardent la main tant que l'étape concernée n'est pas codée.
+
 **Ajouté le 2026-12-08 — UI/UX V2.** [UI-UX-V2.md](UI-UX-V2.md) fixe la direction de refonte de l'interface et de la mare vivante, en complément des anciennes spécifications UI. Il ne prévaut ni sur le noyau et ses amendements, ni sur le Codex et la Bible du monde. Les propositions de noms, valeurs, familles et visuels ne constituent pas une modification mécanique ou canonique. Les références et maquettes sont conservées dans [da/inspirations/ui-ux-v2](da/inspirations/ui-ux-v2/README.md).

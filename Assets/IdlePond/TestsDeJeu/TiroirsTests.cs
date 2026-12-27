@@ -256,7 +256,6 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("debloquer-lieux")), Is.True, "on ouvre sur les lieux");
             Assert.That(Visible(arbre.Q("lieu-noue")), Is.True, "la Noue est atteinte au départ");
             Assert.That(explorer.Q("bonus-noue-vase"), Is.Null, "les bonus de lieu sont dans Mare");
-            Assert.That(explorer.Q("bonus-technique-pelle"), Is.Null, "les techniques sont chez le héros");
             // L'ouverture d'une cavité est le seul geste d'Explorer (composition validée du 2026-12-21).
             Assert.That(explorer.Query(className: "bouton-compact").Where(b => !b.ClassListContains("bouton-ouvrir")).First(), Is.Null, "aucun achat de bonus");
             Assert.That(explorer.Q("creuser-moins-cher"), Is.Null, "le raccourci de #71 est remplacé par Mare → Améliorations");
@@ -288,7 +287,6 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("ameliorations-du-lieu")), Is.True);
             Assert.That(Visible(arbre.Q("page-tribus")), Is.False);
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("noue"), "le lieu actuel");
-            Assert.That(arbre.Q("tiroir-especes").Q("bonus-technique-pelle"), Is.Null, "les techniques sont chez le héros");
             var rangee = arbre.Q("bonus-noue-vase");
             Assert.That(Visible(rangee), Is.True);
             var vase = RegistreDesBonus.ParId("noue-vase");
@@ -326,40 +324,7 @@ namespace IdlePond.TestsDeJeu
             Assert.That(Visible(arbre.Q("page-tribus")), Is.True);
         }
 
-        [UnityTest, Description("arbitrage du 2026-12-09 : les techniques paraissent chez le héros dès la première ouverte, et s'y achètent")]
-        public IEnumerator Les_techniques_sont_chez_le_heros_des_la_premiere()
-        {
-            var partie = ServicesDePartie.Partie;
-            var e = Reducteur.EtatInitial(1);
-            partie.Remplacer(e with { Cycle = e.Cycle with { PaliersOuverts = 1 } });
-            racine.Ouvrir(Tiroir.Toi);
-            yield return new WaitForSecondsRealtime(0.5f);
-            Assert.That(Visible(arbre.Q("techniques")), Is.False, "aucune technique ouverte");
-
-            partie.Remplacer(e with
-            {
-                Cycle = e.Cycle with { PaliersOuverts = 2, ManaCourant = new Decimal(1e9) },
-                Permanent = e.Permanent with { ContenanceMana = new Decimal(1e12) },
-            });
-            yield return null;
-            yield return null;
-            Assert.That(Visible(arbre.Q("techniques")), Is.True, "la Pelle de nacre s'ouvre à deux creux");
-            var pelle = arbre.Q("tiroir-toi").Q("bonus-technique-pelle");
-            Assert.That(pelle, Is.Not.Null);
-            Assert.That(Visible(pelle), Is.True);
-            // 2026-12-23 : la rangée des bonus de lieu ; « partout » est dans la portée, sous le gain.
-            Assert.That(pelle.Q<Label>("bonus-nom-technique-pelle").text, Does.StartWith("Pelle de nacre").And.Contain("partout"));
-            var prix = Economie.CoutDeDescente(partie.Etat, 2);
-            // Les techniques sont sous la carte du héros : on y descend, comme le doigt.
-            arbre.Q<ScrollView>("defilement").ScrollTo(pelle);
-            yield return null;
-            yield return Doigt.Toucher(pelle.Q(className: "bouton-compact"));
-            yield return null;
-            Assert.That(Economie.RangDeBonus(partie.Etat, "technique-pelle"), Is.EqualTo(1));
-            Assert.That(Economie.CoutDeDescente(partie.Etat, 2).Lt(prix), Is.True);
-        }
-
-        [UnityTest, Description("ticket #32 : une sauvegarde avancée retrouve ses rangs locaux dans Mare et ses techniques chez le héros")]
+        [UnityTest, Description("ticket #32 : une sauvegarde avancée retrouve ses rangs locaux dans Mare")]
         public IEnumerator Une_partie_avancee_retrouve_ses_rangs()
         {
             var partie = ServicesDePartie.Partie;
@@ -369,8 +334,8 @@ namespace IdlePond.TestsDeJeu
             {
                 Cycle = e.Cycle with
                 {
-                    PaliersOuverts = gour.IndexPremierPalier + 2,
-                    Bonus = new System.Collections.Generic.Dictionary<string, int> { ["noue-vase"] = 3, ["gour-roche-tendre"] = 1, ["technique-pelle"] = 2 },
+                    PaliersOuverts = gour.IndexPremierPalier + 3,
+                    Bonus = new System.Collections.Generic.Dictionary<string, int> { ["noue-vase"] = 3, ["gour-courant"] = 1 },
                 },
             };
             // Le rechargement : l'état passe par la sauvegarde, comme au lancement.
@@ -379,7 +344,7 @@ namespace IdlePond.TestsDeJeu
             yield return new WaitForSecondsRealtime(0.5f);
             Assert.That(racine.TiroirOuvert, Is.EqualTo(Tiroir.Especes));
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("gour"), "le lieu actuel est le Gour");
-            Assert.That(arbre.Q<Label>("bonus-niveau-gour-roche-tendre").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 1, 5)));
+            Assert.That(arbre.Q<Label>("bonus-niveau-gour-courant").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 1, 5)));
             racine.OuvrirLesAmeliorations("noue");
             yield return null;
             Assert.That(racine.LieuDesAmeliorations, Is.EqualTo("noue"));
@@ -387,8 +352,6 @@ namespace IdlePond.TestsDeJeu
 
             racine.Ouvrir(Tiroir.Toi);
             yield return null;
-            yield return null;
-            Assert.That(arbre.Q<Label>("bonus-niveau-technique-pelle").text, Is.EqualTo(Format.Remplir(Textes.Ecran.REDUCTION_NIVEAU, 2, 5)));
             // Mare refermée, ses améliorations reviennent au lieu actuel.
             racine.Ouvrir(Tiroir.Especes);
             yield return null;

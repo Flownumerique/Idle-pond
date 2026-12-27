@@ -66,20 +66,6 @@ namespace IdlePond.Jeu.UI
     }
 
     /// <summary>
-    /// La part d'un prix déjà réunie, de 0 à 1. Le rapport se calcule en `Decimal` : une
-    /// réserve et un prix de 10⁴⁰⁰ ne tiennent pas dans un double, leur rapport si.
-    /// </summary>
-    public static class Progression
-    {
-        public static double Part(Decimal reserve, Decimal prix)
-        {
-            if (prix.Lte(0)) return 1;
-            var part = reserve.Div(prix).ToNumber();
-            return double.IsNaN(part) ? 0 : Math.Max(0, Math.Min(1, part));
-        }
-    }
-
-    /// <summary>
     /// Un bouton d'achat : un libellé et, à droite, ce qu'il coûte. C'est un simple
     /// `VisualElement` à `Clickable`, pas un `Button` : le `Button` d'Unity arrive avec le
     /// style du thème par défaut (fond gris, survol, marges), qu'il faudrait défaire

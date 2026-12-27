@@ -46,7 +46,7 @@ namespace IdlePond.Tests
                     foreach (var seuil in new[] { 10, 25, 50, 100 })
                         Assert.That(Textes.DuSucces($"seuil-{e}-{seuil}"), Is.Not.SameAs(Textes.SUCCES_INCONNU), $"seuil-{e}-{seuil}");
                 }
-                Assert.That(RegistreDesBonus.DuLieu(lieu).Count, Is.EqualTo(4), lieu);
+                Assert.That(RegistreDesBonus.DuLieu(lieu).Count, Is.EqualTo(1), lieu);
                 foreach (var b in RegistreDesBonus.DuLieu(lieu))
                     Assert.That(Textes.DuBonus(b.Id), Is.Not.SameAs(Textes.BONUS_INCONNU), b.Id);
                 Assert.That(Reliques.DuLieu(lieu).Count, Is.EqualTo(3), lieu);

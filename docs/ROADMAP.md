@@ -1,6 +1,6 @@
 # IdlePond — la roadmap
 
-**Tenue à jour le** : 2026-12-16. Réécrite pour reprendre en un seul endroit tout ce qui reste à
+**Tenue à jour le** : 2026-12-27. Réécrite pour reprendre en un seul endroit tout ce qui reste à
 faire : la roadmap du 2026-12-09 (archivée : [`archive/ROADMAP-2026-12-09.md`](archive/ROADMAP-2026-12-09.md)),
 l'ordre A → D validé le 2026-12-14 ([`etudes/2026-12-14-roadmap-proposee.md`](etudes/2026-12-14-roadmap-proposee.md)),
 la [consolidation des 25 sujets](etudes/2026-12-14-consolidation-des-decisions.md), le travail
@@ -14,6 +14,27 @@ Elle se décline par agent, sans recoupement de tickets : [`ROADMAP-CODEX.md`](R
 tenu avec les étiquettes GitHub, qui font foi). Ne jamais écrire ici de définition (→ `CODEX.md`) ni
 de mesure (→ `RESULTATS.md` ou le commentaire de la constante). Un chantier fini est **retiré**,
 pas coché.
+
+---
+
+## 0. La refonte des mécaniques passe d'abord (2026-12-27)
+
+Décision de l'auteur, après les premiers tests : progression trop rapide, textes et bonus sans sens. **La refonte
+passe avant la recette (J1) et la vraie partie (J2)** : inutile de mesurer un jeu qui va changer. Les jalons J1 à J5
+ci-dessous restent valables ensuite. Là où le §1 et le §7 gèlent les nouveaux systèmes, cette section prévaut.
+
+Design : [`trois segments de jeu`](superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md) (creuser, explorer,
+relier, puis fonder). La durée n'est pas un objectif : chaque étape doit être bonne à jouer.
+
+| Étape | État |
+|---|---|
+| 1. Nettoyer les bonus et les textes ([plan](superpowers/plans/2026-12-27-etape-1-nettoyer.md)) | **Codée** le 27 décembre. Restent les suites Unity, les captures et la relecture des textes par l'auteur. |
+| 2. La boucle des reliques, dans les six lieux : fouiller, garder ou briser, le corail, les murs, le savoir des expéditions ; le bonus de profondeur disparaît ([plan](superpowers/plans/2026-12-27-etape-2-boucle-des-reliques.md)) | **Codée, éteinte** (`Reglage.BoucleDesReliques`). Restent à voir les écrans dans Unity, à finir la liste du plan (« Où on en est »), puis à allumer. |
+| 3. Le segment II complet | à venir |
+| 4. Un premier représentant | à venir |
+| 5. Les quatre autres, et les éveils | à venir |
+| 6. La phase IV, jusqu'à la dernière amélioration | à venir |
+| 7. Le choix de vie | à venir |
 
 ---
 

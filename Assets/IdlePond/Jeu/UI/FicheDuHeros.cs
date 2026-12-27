@@ -39,12 +39,13 @@ namespace IdlePond.Jeu.UI
         readonly Label retours;
         readonly Label bloque;
 
-        // « Ce que tu sais » : une ligne par nœud de l'arbre de technique, créée une fois et
+        // « Tes habitudes » : une ligne par nœud de l'arbre de technique, créée une fois et
         // montrée quand le nœud est appris ; puis ce qu'il reste à faire pour le suivant.
         readonly List<(NoeudTechnique Noeud, VisualElement Ligne)> savoirs = new List<(NoeudTechnique, VisualElement)>();
         readonly Label savoirProchain;
         // E (#164) : l'organisme qui pousse, au-dessus de la liste.
         readonly ConnaissancesQuiPoussent organisme;
+        readonly Dictionary<string, Label> effetsDesSavoirs = new Dictionary<string, Label>();
         // D (#164) : la pause générale, montrée dès qu'un verbe agit seul.
         readonly VisualElement pause;
         readonly Label libelleDeLaPause;
@@ -121,7 +122,9 @@ namespace IdlePond.Jeu.UI
                 var texte = Textes.DuNoeud(noeud.Id);
                 var ligneDeSavoir = Elements.Conteneur("savoir-ligne", "savoir-" + noeud.Id);
                 ligneDeSavoir.Add(Elements.Texte("base", texte.Nom));
-                ligneDeSavoir.Add(Elements.Texte("tu xs", texte.Effet));
+                var effet = Elements.Texte("tu xs", texte.Effet);
+                effetsDesSavoirs[noeud.Id] = effet;
+                ligneDeSavoir.Add(effet);
                 Elements.Montrer(ligneDeSavoir, false);
                 savoir.Add(ligneDeSavoir);
                 savoirs.Add((noeud, ligneDeSavoir));
@@ -185,6 +188,8 @@ namespace IdlePond.Jeu.UI
             {
                 var su = etat.Permanent.NoeudsTechnique.Contains(noeud.Id);
                 Elements.Montrer(ligneDeSavoir, su);
+                // La boucle des reliques change l'effet de trois d'entre eux.
+                Elements.Poser(effetsDesSavoirs[noeud.Id], (BoucleDesReliques.Active(etat) ? TextesDeLaBoucle.EffetDeLHabitude(noeud.Id) : null) ?? Textes.DuNoeud(noeud.Id).Effet);
                 if (su) appris += 1;
             }
             var reste = Technique.ResteAvantLeProchainNoeud(etat, BrancheTechnique.Recrutement);

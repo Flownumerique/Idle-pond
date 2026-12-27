@@ -85,7 +85,14 @@ namespace IdlePond.Noyau
         }
 
         public static bool EnVoyage(EtatJeu etat, string especeId) =>
-            etat.Cycle.Expedition != null && etat.Cycle.Expedition.Espece == especeId;
+            BoucleDesReliques.Active(etat)
+                // Un voyage passe la renaissance : dans la vie suivante, la tribu est à accueillir comme les autres.
+                ? Voyages.EnCours(etat).Any(v => v.Espece == especeId && v.Vie == etat.Permanent.NombreDeRenaissances)
+                : etat.Cycle.Expedition != null && etat.Cycle.Expedition.Espece == especeId;
+
+        /// Son mana manque à la mare. La coque de boue cuite, tenue, garde une tribu en voyage présente.
+        public static bool Manque(EtatJeu etat, string especeId) =>
+            EnVoyage(etat, especeId) && !BoucleDesReliques.Joue(etat, RegleDeRelique.TribuEnVoyagePresente);
 
         /// <summary>
         /// La tribu rentre. Appelé par `Reducteur.TickDetaille` à l'instant exact de l'arrivée,

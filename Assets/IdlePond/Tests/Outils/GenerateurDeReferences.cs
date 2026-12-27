@@ -6,8 +6,10 @@ using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
+#endif
 using static IdlePond.Simulateur.Simulateur;
 
 namespace IdlePond.Tests.Outils
@@ -30,14 +32,18 @@ namespace IdlePond.Tests.Outils
     {
         static string Dossier => Path.GetFullPath(Path.Combine("Assets", "IdlePond", "Tests", "Reference"));
 
+#if UNITY_EDITOR
         [MenuItem("IdlePond/Parité/Régénérer les références (changement voulu seulement)")]
+#endif
         public static void Regenerer()
         {
             Ecrire("donnees", Donnees());
             Ecrire("parties", Parties());
             Ecrire("hors-ligne", HorsLigneJson());
+#if UNITY_EDITOR
             AssetDatabase.Refresh();
             Debug.Log("IdlePond : références de parité régénérées depuis le C#.");
+#endif
         }
 
         static void Ecrire(string nom, JObject contenu)

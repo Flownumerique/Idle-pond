@@ -36,8 +36,10 @@ namespace IdlePond.Tests
          * AMENDÉ le 2026-10-10, à la demande de l'auteur (spec « Débloquer : bonus de lieu
          * et techniques ») : un BONUS DE LIEU, payé en mana et perdu à la renaissance, monte
          * aussi une production — celle des espèces de SON lieu, et elle seule, par un terme
-         * nommé (`MultiplicateurDeLieu`). Les techniques de l'onglet restent du côté des
-         * coûts, des plafonds et des verbes. */
+         * nommé (`MultiplicateurDeLieu`).
+         *
+         * AMENDÉ le 2026-12-27 (« Trois segments de jeu », §8) : un bonus de lieu ne fait plus
+         * que produire, et les techniques au mana n'existent plus. */
 
         [Test, Description("seul un bonus de lieu monte une production, et seulement celle de son lieu")]
         public void Seul_un_bonus_de_lieu_monte_une_production()
@@ -51,6 +53,23 @@ namespace IdlePond.Tests
                 Assert.That(bonus.Genre, Is.EqualTo(GenreDeBonus.Production), bonus.Id);
                 Assert.That(bonus.Terme, Is.EqualTo(TermeDeFormule.MultiplicateurDeLieu), bonus.Id);
             }
+        }
+
+        [Test, Description("§8 du 2026-12-27 : une amélioration de lieu produit, elle ne baisse jamais un prix")]
+        public void Une_amelioration_de_lieu_ne_fait_que_produire()
+        {
+            foreach (var bonus in RegistreDesBonus.Tous)
+            {
+                Assert.That(bonus.Genre, Is.EqualTo(GenreDeBonus.Production), bonus.Id);
+                Assert.That(bonus.Assise, Is.Not.Null, $"{bonus.Id} : plus de technique au mana");
+            }
+        }
+
+        [Test, Description("§8 du 2026-12-27 : un succès marque un moment ; seul un verbe peut s'y attacher")]
+        public void Un_succes_ne_porte_aucun_chiffre()
+        {
+            foreach (var succes in RegistreDesSucces.Tous.Where(s => s.Effet != null))
+                Assert.That(succes.Effet.Genre, Is.EqualTo(GenreDEffetDeSucces.Verbe), succes.Id);
         }
 
         [Test, Description("le genre d'un bonus et son terme vont ensemble")]

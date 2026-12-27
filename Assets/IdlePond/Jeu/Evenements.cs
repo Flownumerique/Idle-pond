@@ -98,15 +98,12 @@ namespace IdlePond.Jeu
                         Noter(GenreDEvenement.AmenagementRealise, amenagement.Id);
 
             // #141 : le départ et le retour d'une tribu, pour que la mare montre son absence.
-            var voyageAvant = avant.Cycle.Expedition;
-            var voyageApres = apres.Cycle.Expedition;
-            if (voyageAvant?.Espece != voyageApres?.Espece)
-            {
-                if (voyageAvant != null)
-                    Noter(GenreDEvenement.ExpeditionRevenue, voyageAvant.Espece,
-                        apres.Cycle.Reliques.Count > avant.Cycle.Reliques.Count ? 1 : 0);
-                if (voyageApres != null) Noter(GenreDEvenement.ExpeditionPartie, voyageApres.Espece);
-            }
+            // Deux voyages possibles dans la boucle des reliques (2026-12-27).
+            var voyagesAvant = Voyages.EnCours(avant).Select(v => v.Espece).ToList();
+            var voyagesApres = Voyages.EnCours(apres).Select(v => v.Espece).ToList();
+            foreach (var espece in voyagesAvant.Except(voyagesApres))
+                Noter(GenreDEvenement.ExpeditionRevenue, espece, apres.Cycle.Reliques.Count > avant.Cycle.Reliques.Count ? 1 : 0);
+            foreach (var espece in voyagesApres.Except(voyagesAvant)) Noter(GenreDEvenement.ExpeditionPartie, espece);
 
             for (var palier = avant.Cycle.PaliersOuverts; palier < apres.Cycle.PaliersOuverts; palier += 1)
                 Noter(GenreDEvenement.CreuxOuvert, null, palier);

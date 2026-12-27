@@ -1,0 +1,73 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using IdlePond.Jeu;
+using IdlePond.Noyau;
+using IdlePond.Simulateur;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
+
+namespace IdlePond.Tests
+{
+    /// <summary>La partie simulée de la boucle des reliques (étape 2, 2026-12-27), sur le vrai noyau.</summary>
+    [Parallelizable(ParallelScope.Children)]
+    public class MesureDeLaBoucleTests
+    {
+        /// Ce que dure le jeu d'avant la boucle, jusqu'au dernier creux (`docs/etudes`, scénario actuel).
+        const double HEURES_DU_JEU_D_AVANT = 12.5;
+
+        static PartieDeLaBoucle Jouer(string nom, JoueurDeLaBoucle joueur)
+        {
+            var p = PartieSimulee.Jouer(joueur);
+            FormattableString ligne = $"{nom} | {(p.AuFond ? "au fond" : "creux " + p.Etat.Permanent.ProfondeurMaxAtteinte)} à {p.Heures:0.0} h | {p.Vies.Count} vies, max {p.Vies.Max(v => v.Secondes) / 60:0} min | vides {p.ViesVides} | reliques {p.Etat.Permanent.ReliquesTrouvees.Count}/24 | savoirs {BoucleDesReliques.Acquis(p.Etat).Savoirs.Count}/24 | corail {BoucleDesReliques.Acquis(p.Etat).Corail.Count}/7 | {string.Join(" · ", p.LieuxAtteints.Select(l => l.Key + " " + l.Value.ToString("0.0", CultureInfo.InvariantCulture)))}";
+            TestContext.WriteLine(ligne.ToString(CultureInfo.InvariantCulture));
+            return p;
+        }
+
+        [Test]
+        public void Un_joueur_attentif_finit_sans_vie_vide_et_pas_plus_vite_qu_avant()
+        {
+            var p = Jouer("attentif", new JoueurDeLaBoucle());
+            Assert.That(p.AuFond);
+            Assert.That(p.Heures, Is.InRange(HEURES_DU_JEU_D_AVANT, 26));
+            Assert.That(p.ViesVides, Is.LessThanOrEqualTo(2));
+        }
+
+        [Test]
+        public void Sans_voyage_la_partie_s_arrete_avant_la_Fosse()
+        {
+            var p = Jouer("sans voyage", new JoueurDeLaBoucle(Voyage: false, HeuresMax: 20));
+            Assert.That(p.Etat.Permanent.ProfondeurMaxAtteinte, Is.LessThanOrEqualTo(Noyau.Donnees.Assises.ParId("fosse").IndexPremierPalier));
+        }
+
+        [Test]
+        public void Qui_brise_tout_pendant_huit_vies_finit_quand_meme()
+        {
+            var p = Jouer("brise d'abord", new JoueurDeLaBoucle(ViesOuIlBrise: 8));
+            Assert.That(p.AuFond);
+        }
+
+        [Test]
+        public void Qui_ne_sacrifie_jamais_un_lieu_important_finit_quand_meme()
+        {
+            var p = Jouer("prudent", new JoueurDeLaBoucle(PartPerdueAuMur: 0.6));
+            Assert.That(p.AuFond);
+        }
+
+        /// Une partie d'avant la boucle y entre, renaît, et retrouve son record. Les voyages, les reliques
+        /// et les savoirs qu'elle n'avait pas doivent l'y ramener, pas la punir.
+        [TestCase("saumure"), TestCase("fond")]
+        public void Une_partie_avancee_retrouve_son_record_en_trois_vies(string nom)
+        {
+            var fichier = JObject.Parse(File.ReadAllText(Path.GetFullPath($"outils/recette/parties/{nom}.json")));
+            var depart = Persistance.Deserialiser(new SaveSerialisee((int)fichier["versionSave"], (JObject)fichier["contenu"]),
+                Reducteur.EtatInitial(1, Noyau.Constantes.NOMBRE_DE_PALIERS, Constantes.REGLAGE_CANONIQUE with { BoucleDesReliques = true }));
+            var record = depart.Permanent.ProfondeurMaxAtteinte;
+            var p = PartieSimulee.Jouer(new JoueurDeLaBoucle(ViesMax: 3), Renaissance.Renaitre(depart));
+            TestContext.WriteLine($"{nom} : record {record} ; {BoucleDesReliques.Acquis(depart).Savoirs.Count} savoirs en entrant ; vies : "
+                + string.Join(" · ", p.Vies.Select(v => FormattableString.Invariant($"creux {v.Creux} en {v.Secondes / 60:0} min"))));
+            Assert.That(p.Vies.Take(3).Max(v => v.Creux), Is.GreaterThanOrEqualTo(record));
+        }
+    }
+}

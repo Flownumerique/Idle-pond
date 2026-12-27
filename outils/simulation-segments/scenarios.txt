@@ -1,0 +1,135 @@
+# nom  réglages remplacés (les autres : Experience.cs, le réglage retenu)
+jeu-actuel fouille=0 memoire=1.4 expeditions=1
+jeu-actuel-memoire-1.2 fouille=0 memoire=1.2
+# ── Première simulation : les niveaux portent la vitalité, la Faille n'exige rien ──
+1-spec-v2 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=120000 reprise=5 eveil=0
+1-spec-v2-sans-corail travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=120000 reprise=5 eveil=0 corail=0
+1-spec-v2-briser travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=120000 reprise=5 eveil=0 garder=0
+1-retenu travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000
+1-sans-eveil travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 eveil=0
+1-briser-tout travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 garder=0
+1-briser-tout-sans-corail travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 garder=0 corail=0
+1-sans-corail travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 corail=0
+1-memoire-1.15 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.15 travail=720000
+1-memoire-1.4 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.4 travail=720000
+1-travail-20 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=576000
+1-travail+20 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=864000
+1-travail+50 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=1080000
+1-reprise-3 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 reprise=3
+1-force-basse travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 force1=1.6 force3=2
+1-force-haute travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 force1=2.5 force3=3
+1-sans-mur travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 mur=0
+1-refuse-de-perdre travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 perte=0.05
+1-trois-reliques-de-voyage travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 voyage=1
+# ── Deuxième simulation : des travaux dans les anciens lieux ──
+2-retenu detail=1
+2-travaux-sans-limite rangs=1000 ratio=2.5 poids=0.1 memoire=1.2 parLieu=1.5 eveilMax=1000
+2-travaux-3-rangs rangs=3
+2-travaux-8-rangs rangs=8
+2-prix-x4 prix=1
+2-epargne-15 epargne=0.15
+2-epargne-50 epargne=0.5
+2-memoire-1.1 memoire=1.1
+2-memoire-1.2 memoire=1.2
+2-travail-20 travail=288000
+2-travail+20 travail=432000
+2-force-basse force1=1.8 force3=2.2
+2-force-haute force1=2.2 force3=2.8
+2-eveil-sans-plafond eveilMax=1000
+2-sans-eveil eveil=0
+2-briser-tout garder=0
+2-sans-corail corail=0
+2-sans-reliques force1=1 force3=1
+# ── Troisième simulation : le joueur accepte de fouiller son meilleur lieu quand il est bloqué. Lancer aussi avec NETTOYE=1 ──
+3-retenu perteAuMur=0.6
+3-obstine perteAuMur=0.15
+3-travail-20 perteAuMur=0.6 travail=288000
+3-travail+20 perteAuMur=0.6 travail=432000
+3-force-basse perteAuMur=0.6 force1=1.8 force3=2.2
+3-force-haute perteAuMur=0.6 force1=2.2 force3=2.8
+3-briser-tout perteAuMur=0.6 garder=0
+3-sans-corail perteAuMur=0.6 corail=0
+3-sans-bonus-ni-reliques fouille=0 memoire=1 expeditions=1
+# ── Quatrième simulation : l'étape 2 seule, six cavités (Noue, Gour), jusqu'au creux 62 ──
+4-jeu-actuel fouille=0 memoire=1.4 expeditions=1 but=62
+4-sans-bonus perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1
+4-retenu perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 detail=1
+4-bonus-1.3 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62
+4-bonus-1.4 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.4 memoireDepuis=18 but=62
+4-bonus-1.4-des-24 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.4 memoireDepuis=24 but=62
+4-obstine perteAuMur=0.15 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62
+4-travail-20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 travail=288000
+4-travail+20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 travail=432000
+4-force-basse perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 force1=1.8 force3=2.2
+4-force-haute perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 force1=2.2 force3=2.8
+4-sans-corail perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 corail=0
+4-briser-tout perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 garder=0
+4-briser-puis-garder perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 garder=0 raison=20
+4-douze-briser-puis-garder perteAuMur=0.6 garder=0 raison=20
+4-douze-garde-la-plus-faible perteAuMur=0.6 garder=0 auMoinsUne=1
+# ── Cinquième simulation : les expéditions rapportent un relevé ou une relique ──
+5-retenu perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2
+5-bonus-1.25 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 memoire=1.25
+5-bonus-1.35 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 memoire=1.35
+5-force-profonde-1.5 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 forceProfonde=1.5
+5-force-basse perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 force1=1.8 force3=2.2 forceProfonde=1.8
+5-force-haute perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 force1=2.2 force3=2.8 forceProfonde=2.2
+5-obstine perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 perteAuMur=0.15
+5-travail-20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 travail=288000
+5-travail+20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 travail=432000
+5-voyages-10-min perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 retourMin=10
+5-voyages-40-min perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 retourMin=40
+5-annule-a-la-renaissance perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 traverse=0
+5-sans-relique-profonde perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 forceProfonde=0
+5-sans-releve perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 releve=0
+5-briser-puis-garder perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 garder=0 raison=20
+5-sans-voyage perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=0 forceProfonde=2
+# ── Sixième simulation : les voyages rapportent du savoir, qui remplace le bonus de profondeur ──
+6-retenu perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60
+6-sans-voyage perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 retours=0
+6-savoir-sans-effet perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savForce=1
+6-sans-murs perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savMurs=0
+6-sans-relique-profonde perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 forceProfonde=0
+6-prix+25 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savPrix=3.75
+6-prix-raide perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savRatio=1.3
+6-force-basse perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 force1=1.8 force3=2.2 forceProfonde=1.8 savForce=2.7
+6-force-haute perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 force1=2.2 force3=2.8 forceProfonde=2.2 savForce=3.3
+6-obstine perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 perteAuMur=0.15
+6-travail-20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 travail=288000
+6-travail+20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 travail=432000
+6-annule-a-la-renaissance perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 traverse=0
+6-voyages-15-min perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 retourMin=15
+6-voyages-25-min perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 retourMin=25
+6-briser-puis-garder perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 garder=0 raison=20
+6-sans-corail perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 corail=0
+6-relique-sans-savoir perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savAvecRelique=0
+# ── Septième simulation : tout le contenu, dix-huit cavités, vingt-quatre savoirs, six reliques de voyage ──
+7-retenu perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6
+7-savoir-1.4 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 savForce=1.4
+7-savoir-1.6 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 savForce=1.6
+7-force-basse perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 force1=1.4 force3=1.5 forceProfonde=1.25 savForce=1.45
+7-force-haute perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 force1=1.65 force3=1.75 forceProfonde=1.4 savForce=1.55
+7-travail-20 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 travail=288000
+7-travail+20 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 travail=432000
+7-travail+50 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 travail=540000
+7-une-cavite-par-percee perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 cles=1
+7-prudent perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 perteAuMur=0.6
+7-sans-voyage perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 retours=0
+7-sans-corail perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 corail=0
+7-briser-puis-garder perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 garder=0 raison=20
+7-eveil-fort perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 eveil=0.9
+7-prix-du-savoir+30 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 savPrix=4
+
+# ── Huitième simulation : un savoir par lieu change une règle ──
+8-les-six perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 douce=2 traversee=8 profond=12 glace=15 fondre=17 deuxVoyages=21
+8-noue-seule perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 douce=2
+8-gour-seule perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 traversee=8
+8-aven-seule perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 profond=12
+8-fosse-seule perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 glace=15
+8-faille-seule perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 fondre=17
+8-saumure-seule perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 deuxVoyages=21
+8-les-six-savoir-1.4 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 douce=2 traversee=8 profond=12 glace=15 fondre=17 deuxVoyages=21 savForce=1.4
+8-les-six-prix+30 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 douce=2 traversee=8 profond=12 glace=15 fondre=17 deuxVoyages=21 savPrix=4
+8-les-six-force-haute perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 douce=2 traversee=8 profond=12 glace=15 fondre=17 deuxVoyages=21 force1=1.65 force3=1.75 forceProfonde=1.4 savForce=1.55
+8-les-six-force-basse perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 douce=2 traversee=8 profond=12 glace=15 fondre=17 deuxVoyages=21 force1=1.4 force3=1.5 forceProfonde=1.25 savForce=1.45
+8-les-six-travail-20 perteAuMur=1 apresGour=1 lieux=6 voyage=0 noeuds=0 ancrageVie=1 memoire=1 but=62 retours=1 releve=0 savoir=1 cles=2 profondesDes=1 max=60 vies=90 savNb=24 savPrix=3 savRatio=1.03 savForce=1.5 forceProfonde=1.3 force1=1.5 force3=1.6 douce=2 traversee=8 profond=12 glace=15 fondre=17 deuxVoyages=21 travail=288000

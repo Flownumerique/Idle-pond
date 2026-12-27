@@ -193,7 +193,7 @@ indiquée est un code de `Logs/recette/`.
 | 72 | #141 | tribu en voyage | absente de la mare, son creux vide ; fiche d'espèce « en expédition » ; elle ne réagit à rien | expedition-en-route | E |
 | 73 | #141 | départ | la troupe quitte sa bande par la gauche (~1 s) ; mouvement réduit : elle disparaît | — | R |
 | 74 | #141 | retour | la troupe rentre en ralentissant, étincelles d'or pâle ; breloque et éclat en croix seulement avec une relique ; une seule fois ; mouvement réduit immobile | expedition-en-route | R |
-| 75 | #164 | organisme des Connaissances | en tête de Héros ▸ Ce que tu sais, liste dessous ; cadrage rapproché au début ; Construction en bourgeon gris | aven-echos | E |
+| 75 | #164 | organisme des Connaissances | en tête de Héros ▸ Tes habitudes, liste dessous ; cadrage rapproché au début ; Construction en bourgeon gris | aven-echos | E |
 | 76 | #164 | toucher une ramification | sa prochaine pousse en pointillé ; retoucher la cache ; rien sur une branche finie ni sur Construction | aven-echos | R |
 | 77 | #164 | apprendre une connaissance | elle pousse une fois (à l'ouverture de la fiche si apprise ailleurs) ; rien au rechargement ; mouvement réduit sans sortie | aven-echos | E |
 | 78 | #140 | sortie de l'œuf | 4,4 s : tremblement, fêlure en trois temps, calotte, larve, silhouette de lumière brève, alevin ; un toucher la passe ; mouvement réduit : quatre images | vie1-prete-a-renaitre | R |

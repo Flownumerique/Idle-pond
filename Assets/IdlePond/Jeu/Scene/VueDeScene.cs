@@ -123,7 +123,6 @@ namespace IdlePond.Jeu.Scene
         public static VueDeScene Depuis(EtatJeu etat)
         {
             var paliers = new List<VueDePalier>();
-            var voyageuse = etat.Cycle.Expedition?.Espece;
             for (var index = 0; index < etat.Cycle.PaliersOuverts; index += 1)
             {
                 var palier = DuPalier(index);
@@ -135,7 +134,7 @@ namespace IdlePond.Jeu.Scene
                     if (etat.Cycle.Especes.TryGetValue(palier.Espece, out var vivante) && vivante.Debloquee && definition != null)
                         espece = new VueDEspece(definition.Id, definition.Rang, vivante.Niveau);
                 }
-                paliers.Add(new VueDePalier(index, assise.Id, assise.Rang, espece, espece != null && espece.Id == voyageuse));
+                paliers.Add(new VueDePalier(index, assise.Id, assise.Rang, espece, espece != null && Expeditions.EnVoyage(etat, espece.Id)));
             }
             return new VueDeScene(
                 paliers,

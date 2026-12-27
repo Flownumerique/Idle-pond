@@ -41,7 +41,9 @@ namespace IdlePond.Jeu.UI
                 case Tiroir.Especes: return EspecesUtiles(etat) || AmeliorationsUtiles(etat);
                 case Tiroir.Journal: return etat.Permanent.Succes.Count > 0 || etat.Permanent.Chapitres.Count > 0;
                 case Tiroir.Debloquer: return ExplorerUtile(etat);
-                case Tiroir.Oeuf: return SouffleUtile(etat);
+                case Tiroir.Oeuf: return SouffleUtile(etat)
+                    // Les savoirs et le corail s'y prennent aussi (boucle des reliques, 2026-12-27), dès la première vie.
+                    || PhrasesDeLaBoucle.SavoirsVisibles(etat) || PhrasesDeLaBoucle.CorailVisible(etat);
                 default: return true;
             }
         }
@@ -61,7 +63,9 @@ namespace IdlePond.Jeu.UI
         /// percée sont accueillies, le creux 3 est ouvert) : il ne reste que pour un état bâti à
         /// la main, et pour qu'aucune partie ne perde l'entrée.
         /// </summary>
-        public static bool ExplorerUtile(EtatJeu etat) => Cavites.ExplorerEstRevele(etat) || PassageAuGour(etat);
+        public static bool ExplorerUtile(EtatJeu etat) => Cavites.ExplorerEstRevele(etat) || PassageAuGour(etat)
+            // Une cavité à fouiller se montre (boucle des reliques, 2026-12-27) : sa fiche est dans Explorer.
+            || BoucleDesReliques.Active(etat) && BoucleDesReliques.Acquis(etat).CreuxDeDecouverte.Count > 0;
 
         /// <summary>
         /// L'ancien seuil (#55, 2026-12-09) : le passage au Gour (le deuxième lieu) est franchi, ou peut l'être à

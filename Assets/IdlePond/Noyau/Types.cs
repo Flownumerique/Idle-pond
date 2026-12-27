@@ -33,6 +33,9 @@ namespace IdlePond.Noyau
         // production, ajouté le 2026-12-18 : l'échelle globale de production (cadran de calibrage,
         // neutre à 1). Comme `EnExpedition`, elle n'apparaît au détail que lorsqu'elle n'est pas neutre.
         EchelleDeProduction,
+        // production, ajoutés le 2026-12-27 : la boucle des reliques. Les savoirs acquis multiplient toute
+        // la mare ; un lieu fouillé se tait. Visibles au détail seulement quand la boucle est active.
+        MultiplicateurDuSavoir, EnFouille,
     }
 
     public enum CapaciteId
@@ -177,7 +180,8 @@ namespace IdlePond.Noyau
 
     /* ─── Reliques (spec du 2026-11-27) ───────────────────────────────────── */
 
-    public enum SourceDeRelique { Expedition, Exploit }
+    /// `Voyage` (2026-12-27) : les six reliques que rapportent les voyages de la boucle des reliques.
+    public enum SourceDeRelique { Expedition, Exploit, Voyage }
     public enum PorteeDeRelique { Tribu, Lieu, Tout }
 
     /// <summary>
@@ -187,6 +191,80 @@ namespace IdlePond.Noyau
     /// </summary>
     public sealed record Relique(string Id, string Assise, SourceDeRelique Source, IReadOnlyList<string> Tribus,
         PorteeDeRelique Portee, string Cible, double Multiplicateur);
+
+    /* ─── La boucle des reliques (étape 2, 2026-12-27) ────────────────────── */
+
+    /// Ce que change une relique qui ne multiplie rien.
+    public enum RegleDeRelique
+    {
+        Aucune, ToucherFaitFouiller, TravauxDuGourPourLaNoue, ElanDeLaFouilleSuivante, RepriseAMoitieGardee, TribuEnVoyagePresente, VoyagesPlusCourts,
+    }
+
+    /// Une cavité à fouiller, trois par lieu : `Relique` est ce qu'elle rend, `Force` ce qu'elle fait à
+    /// toute la mare (1 pour une relique de règle), `Travail` ce que demande la première fouille.
+    public sealed record CaviteAFouiller(string Id, string Lieu, int Rang, string Relique, double Force, RegleDeRelique Regle, double Travail, int Fragments);
+
+    /// Ce que change un savoir, en plus de multiplier.
+    public enum RegleDeSavoir { Aucune, UneSeuleTribuFouille, TraverserDeuxLieux, Recreuser, MettreDansLaGlace, Fondre, DeuxVoyages }
+
+    /// Un savoir, acquis pour toujours. `OuvreVers` : le lieu dont la percée le demande, ou null.
+    public sealed record Savoir(string Id, string Lieu, int Prix, RegleDeSavoir Regle, string OuvreVers);
+
+    public enum EffetDeCorail { UneGardeDePlus, DeuxFouilles, ReprisesSeules, MoitieDeLEau, Paires }
+
+    /// Un nœud du corail nourri, payé en fragments, dans l'ordre, pour toujours.
+    public sealed record NoeudDeCorail(string Id, int Prix, EffetDeCorail Effet);
+
+    /// Une fouille en cours. `Tribu` null : tout le lieu fouille et se tait ; sinon cette tribu seule.
+    public sealed record EtatFouille(string Cavite, string Tribu = null);
+
+    /// `Mana` : un voyage d'avant la boucle. Les deux autres se choisissent au départ.
+    public enum ButDeVoyage { Mana, Apprendre, Relique }
+
+    /// <summary>
+    /// Ce qu'une vie porte de la boucle. `Travaux` : les rangs payés par cavité ; `Reprises` : l'avancée
+    /// des cavités déjà connues ; `Recreusees` : celles creusées plus profond ; `Retenues` : celles que le
+    /// joueur a arrêtées, et qu'aucun automatisme ne relance ; `Elan` : la prochaine fouille part avancée.
+    /// </summary>
+    public sealed record BoucleDeVie(
+        IReadOnlyList<EtatFouille> Fouilles,
+        IReadOnlyDictionary<string, int> Travaux,
+        IReadOnlyDictionary<string, double> Reprises,
+        IReadOnlyList<string> Recreusees,
+        IReadOnlyList<string> Retenues,
+        string Suivante = null,
+        bool Elan = false,
+        EtatExpedition SecondVoyage = null)
+    {
+        public static readonly BoucleDeVie VIDE = new BoucleDeVie(
+            new EtatFouille[0], new Dictionary<string, int>(), new Dictionary<string, double>(), new string[0], new string[0]);
+    }
+
+    /// <summary>
+    /// Ce que la boucle garde pour toujours. `CreuxDeDecouverte` : la cavité est découverte, et le creux
+    /// où en était la vie fixe le prix de ses travaux. « Cavité connue » se lit sur `ReliquesTrouvees`.
+    /// </summary>
+    public sealed record BouclePermanente(
+        IReadOnlyDictionary<string, int> CreuxDeDecouverte,
+        IReadOnlyDictionary<string, double> Avancees,
+        int Fragments,
+        IReadOnlyList<string> Brisees,
+        IReadOnlyDictionary<string, int> Eveils,
+        IReadOnlyDictionary<string, int> Fondues,
+        IReadOnlyList<string> Corail,
+        int Savoir,
+        IReadOnlyList<string> Savoirs,
+        IReadOnlyList<string> LieuxVisites,
+        IReadOnlyList<string> ExploitsPayes,
+        string DansLaGlace = null)
+    {
+        public static readonly BouclePermanente VIDE = new BouclePermanente(
+            new Dictionary<string, int>(), new Dictionary<string, double>(), 0, new string[0], new Dictionary<string, int>(),
+            new Dictionary<string, int>(), new string[0], 0, new string[0], new string[0], new string[0]);
+    }
+
+    /// Ce que le joueur décide dans l'œuf. `Fondue` disparaît dans `Forge`, qui doit être gardée.
+    public sealed record ChoixDansLOeuf(IReadOnlyList<string> Gardees, string DansLaGlace = null, string Fondue = null, string Forge = null);
 
     /* ─── Bonus de lieu et techniques (spec du 2026-10-10) ────────────────── */
 
@@ -255,7 +333,9 @@ namespace IdlePond.Noyau
         Decimal ProductionDeDepartParSeconde = default,
         // Sans capacité (2026-12-22) : la durée de vie au dernier creux, posée par `Creuser`. Le
         // joueur simulé juge s'il piétine. Optionnel, en dernier : une save d'avant le relit à 0.
-        double DureeAuDernierCreux = 0)
+        double DureeAuDernierCreux = 0,
+        // La boucle des reliques (2026-12-27) : ce que la vie en porte. Null hors de la boucle.
+        BoucleDeVie Boucle = null)
     {
         public IReadOnlyList<string> CavitesOuvertes { get; init; } = CavitesOuvertes ?? AUCUNE_CAVITE;
 
@@ -269,7 +349,10 @@ namespace IdlePond.Noyau
     /// `ManaPromis = B × R / 100`. Absents (null) pour un voyage parti avant : sa promesse figée
     /// (1,20 B) est honorée telle quelle, sans rendement inventé.
     public sealed record EtatExpedition(string Espece, string Assise, double SecondesRestantes, Decimal ManaPromis,
-        int? RendementPourcent = null, Decimal? Base = null);
+        int? RendementPourcent = null, Decimal? Base = null,
+        // La boucle des reliques (2026-12-27) : le but choisi au départ, la vie du départ (le voyage
+        // passe la renaissance, son mana non), et s'il traverse aussi le lieu juste au-dessus.
+        ButDeVoyage But = ButDeVoyage.Mana, int Vie = 0, bool Traverse = false);
 
     public sealed record EtatPermanent(
         IReadOnlyList<double> Densites,
@@ -309,7 +392,9 @@ namespace IdlePond.Noyau
         IReadOnlyList<string> NoeudsHerites = null,
         bool AutomatismesEnPause = false,
         // #88 (pilote du 2026-12-14) : la faune observée au moins une fois, toutes vies confondues.
-        IReadOnlyList<string> FauneObservee = null)
+        IReadOnlyList<string> FauneObservee = null,
+        // La boucle des reliques (2026-12-27). Null tant que la partie n'y est pas entrée.
+        BouclePermanente Boucle = null)
     {
         public IReadOnlyDictionary<string, EntreeDAmenagement> Amenagements { get; init; } = Amenagements ?? AUCUN_AMENAGEMENT;
         public IReadOnlyList<string> ScenesJouees { get; init; } = ScenesJouees ?? AUCUNE_SCENE;
@@ -330,7 +415,9 @@ namespace IdlePond.Noyau
 
     /// Les boutons de la courbe. Jamais persistés (R41) : une propriété de la
     /// VERSION du jeu, pas de la partie.
-    public sealed record Reglage(double CroissanceDuSejourParPalier);
+    /// `BoucleDesReliques` (2026-12-27) : la partie suit les règles de l'étape 2 (fouiller, voyager pour
+    /// apprendre, garder ou briser). Une propriété de la version, elle aussi : jamais persistée.
+    public sealed record Reglage(double CroissanceDuSejourParPalier, bool BoucleDesReliques = false);
 
     public sealed record EtatJeu(
         int VersionSave,
@@ -344,7 +431,9 @@ namespace IdlePond.Noyau
 
     /* ─── Détail de captation (§8.2) ──────────────────────────────────────── */
 
-    public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu, Reliques, Expedition, Echelle }
+    public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu, Reliques, Expedition, Echelle,
+        // 2026-12-27, la boucle des reliques : elles valent alors pour toute la mare.
+        ReliquesDeLaMare, Savoir, Fouille }
 
     /// Une structure, jamais une phrase : le noyau ne fabrique aucun texte d'écran.
     /// `Valeur` est le niveau, le palier, le nombre d'espèces, les paliers ouverts,
