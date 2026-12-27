@@ -53,11 +53,11 @@ Trois contraintes d'architecture tiennent tout le reste :
 
 | Écran | Code | Monnaie | Prix | Effet |
 |---|---|---|---|---|
-| Creuser | `Creuser` | mana | `60 × 2,4^creux`, moins les remises | Ouvre le creux suivant ; refusé au-delà de la contenance ou du contenu livré |
+| Creuser | `Creuser` | mana | `60 × 2,4^creux` (×4,5 par creux dès le Gour), moins l'arbre | Ouvre le creux suivant ; refusé au-delà de la contenance ou du contenu livré |
 | Convaincre | `Debloquer` | mana | 0,6 × le coût du creux de l'espèce | Une fois par espèce et par vie |
 | Monter | `Ameliorer` | mana | ×1,15 par cran | +1 cran ; paliers ×2 / ×4 / ×8 / ×16 aux crans 10 / 25 / 50 / 100 ; à 100, +3 % global définitif |
 | Grandir | `Grandir` | mana | `60 × 1,75 × 2,4^(n−1)` | Niveau du héros : ×1,15 par niveau sur toute la production, et ce que rapporte un toucher |
-| Bonus de lieu / technique | `AcheterUnBonus` | mana | coût du creux d'ancrage × `2^rang` | Voir 2.5 |
+| Bonus de lieu | `AcheterUnBonus` | mana | coût du creux d'ancrage × `2^rang` | Voir 2.5 |
 | Améliorer | `AcheterUneAmelioration` | **Souffle** | `3 × 4^rang` (ciblée), `2 × 4^rang` (globale) | Voir 2.4 |
 | Renaître | `Renaissance.Renaitre` | — | — | Voir 2.3 |
 
@@ -98,8 +98,8 @@ dès que possible).
 
 54 succès en trois familles (franchissements, seuils, actes), trois visibilités (ouvert, fermé,
 secret), listés seulement quand leur lieu est atteint. Constatés à la fin du pas, jamais
-réclamés, acquis pour toujours. Effets : remise de coût (2 % chacun), plafond, verbe — **jamais
-de production**. Le registre de voix (pente, signes, directives) est figé à l'obtention.
+réclamés, acquis pour toujours. Aucun effet chiffré depuis le 2026-12-27 : un succès marque un
+moment ; seul un verbe pourrait s'y attacher. Le registre de voix (pente, signes, directives) est figé à l'obtention.
 Progression vers un succès ouvert : `ProgressionVersLeSucces`.
 
 ### 2.7 La voix (`Voix.cs`)
@@ -180,7 +180,7 @@ l'écran), contenance (le ×47,1 émerge, il n'est écrit nulle part).
 | # | Question | Recommandation | Ce que ça débloque |
 |---|---|---|---|
 | D1 | Que fait gagner le Souffle **en temps** ? | Une petite famille d'améliorations « de séjour », à rangs finis, qui raccourcit `τ` (l'acquis monte plus vite) ; le calcul reste en un pas, puisque `τ` ne change que sur un achat. Demande d'amender la règle n° 3 (« l'amélioration ne monte que la production ») | Le rythme, donc tout calibrage |
-| D2 | Les deux techniques : fusion, ou deux étages ? | Deux étages nommés différemment. Au mana : des *gestes* de la vie courante (remises, patience). Permanent : l'arbre, qui porte **tous** les verbes. La main sûre et la sonde passent dans l'arbre ; en attendant, leurs versions au mana restent, et on note l'exception | L'arbre, la règle « une source par capacité » |
+| D2 | Les deux techniques : fusion, ou deux étages ? | **Tranché le 2026-12-27 : l'arbre seul**, les techniques au mana sont retirées. Recommandation d'alors : deux étages nommés différemment. Au mana : des *gestes* de la vie courante (remises, patience). Permanent : l'arbre, qui porte **tous** les verbes. La main sûre et la sonde passent dans l'arbre ; en attendant, leurs versions au mana restent, et on note l'exception | L'arbre, la règle « une source par capacité » |
 | D3 | Qu'est-ce qui porte la partie après le fond ? | L'arbre d'abord (il rend les vies tardives indolores), puis la pierre comme puits de fin : dédier du mana, par paliers de contenance (voir D6) | La fin de partie |
 | D4 | Durée visée : accepter ≈ 85 h, ou découpler chapitres et renaissances ? | Accepter la durée mesurée ; découpler seulement si le récit a plus de chapitres que de cycles | Le système de récit |
 | D5 | La réserve du GDD (portails, temples et alliés, miracles, égarés) : dedans ou dehors pour une première version complète ? | Dehors, sauf les égarés comme contenu des lieux IV et V. Le noyau v1.0 a fermé le monde à « une espèce est un générateur » ; portails et temples rouvrent placement et population | Le périmètre |

@@ -1,6 +1,6 @@
 # IdlePond — le Codex
 
-**Version** : 1.8 — 2026-12-10
+**Version** : 1.9 — 2026-12-27
 **Objet** : la fiction et le lexique. Ce que le monde est, ce que le héros devient, et
 comment chaque chose s'appelle — à l'écran comme dans le code.
 **Remplace** : `idlepond-histoire-v0.1.md`, absorbé et archivé.
@@ -119,6 +119,10 @@ que fait chaque petit dieu à son temple.
 jusqu'au merveilleux. L'étrangeté croît vers le bas. L'arc garde ses secrets : l'extérieur se
 devine, il ne se rencontre qu'à l'acte VIII. La mécanique ne bouge pas : une espèce est un
 générateur, aucune monnaie nouvelle.
+
+**Amendé le 2026-12-27.** L'auteur admet une monnaie nouvelle, les **fragments** de relique, et un **corail** de
+prestige unique. Rien de cela n'est encore dans le jeu : les mots entrent au lexique avec l'étape 2 de la refonte
+(`superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`). D'ici là, « corail » reste un mot mort, et le test le garde.
 
 ### Les six magies
 
@@ -811,7 +815,7 @@ une fois, ne se perd pas et ne se rachète pas.
 |---|---|---|
 | Les **aménagements** | le refuge, son architecture, les creux qu'il tient | **restent** |
 | Les **habitants d'ambiance** | les égarés qui vivent au refuge, sans production | **restent** |
-| Les **tribus ralliées et les achats économiques de la vie** | tribus, crans, bonus de lieu, techniques payées en mana | régressent : il faut reconvaincre |
+| Les **tribus ralliées et les achats économiques de la vie** | tribus, crans, bonus de lieu | régressent : il faut accueillir de nouveau |
 | Les **profondeurs instables** | tout ce qui est plus bas que le refuge | se referment comme avant |
 
 **Ce que montre la Noue après une renaissance** (décision de l'auteur, 2026-12-09, soir) : la
@@ -849,14 +853,20 @@ chacun l'objet d'un arbitrage séparé.
 | Fiction | Écran | Code |
 |---|---|---|
 | Ce qu'un lieu offre à qui l'a assez creusé | **un bonus de lieu** | `Bonus` (avec `Assise`), `AcheterUnBonus()` |
-| Ce qui vaut partout, payé en mana pour une vie | **une technique** | `Bonus` (sans `Assise`) |
 | Les creux ouverts d'un lieu dans la vie courante | **la maîtrise** | `MaitriseDuLieu` |
 
-Les deux se paient en mana et se perdent à la renaissance, comme les quatre premiers achats.
+Il se paie en mana et se perd à la renaissance, comme les quatre premiers achats.
 L'écran ne dit jamais « zone » : il dit le nom du lieu.
 
 **Amendé le 2026-11-13.** Les techniques de l'onglet ne portent plus de verbe : la main sûre et
 la sonde sont passées dans l'arbre de technique, où un verbe s'apprend pour toujours.
+
+**Amendé le 2026-12-27.** Les techniques payées en mana n'existent plus. Un bonus de lieu **produit**, et ne
+baisse aucun prix ; un succès **marque un moment**, et ne baisse aucun prix non plus.
+
+**Un seul verbe à l'écran : accueillir** (2026-12-27). L'interface ne dit plus *convaincre* ni *rallier* ; le récit et
+les descriptions de tribus gardent ces mots. Un texte qui chiffre un effet donne le vrai gain de ce rang et dit s'il
+vaut pour cette vie ou pour toujours (`TextesVraisTests`).
 
 ### L'arbre de technique (2026-11-13)
 

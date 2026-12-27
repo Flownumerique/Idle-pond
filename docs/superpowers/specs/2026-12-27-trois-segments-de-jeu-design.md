@@ -425,6 +425,7 @@ aidera les fouilles. Les chapitres liés à la profondeur se décaleront en temp
 Chaque étape se joue seule et se juge sur les critères du §3 avant la suivante.
 
 1. **Nettoyer** : doublons et réductions de prix retirés, textes réécrits.
+   **Codé le 2026-12-27** (reste la vérification dans Unity).
    Plan : `docs/superpowers/plans/2026-12-27-etape-1-nettoyer.md`.
 2. **La boucle entière en petit** : six cavités (Noue, Gour), garder ou briser, les premiers nœuds du
    corail, le mur de l'Aven. **Le bonus de profondeur disparaît ici**, pas avant : seul, son retrait

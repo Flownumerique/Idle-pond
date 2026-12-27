@@ -26,8 +26,8 @@ jauge), la mare au centre — on la touche, et le héros prend : le gain s'envol
 doigt —, « Creuser plus bas » posé dessus, un dock de cinq boutons
 (Toi, Espèces, Débloquer, L'œuf, Bibliothèque) qui ouvrent des tiroirs. La Bibliothèque montre
 ceux qu'il a rencontrés — les tribus, leur représentant et leur texte —, ce qui vit autour — la
-faune d'ambiance — et ce qu'il sait — les succès, avec leur effet chiffré au toucher. Débloquer montre les
-lieux et leur maîtrise, les bonus de lieu et les techniques, achetés au mana. Le tiroir Toi
+faune d'ambiance — et ce qu'il sait — les succès, chacun avec son moment. Débloquer montre les
+lieux et leur maîtrise ; les bonus de lieu, achetés au mana, sont dans Mare. Le tiroir Toi
 liste ce que le héros a appris pour toujours (l'arbre de technique : trente nœuds, appris par
 l'usage, dont les verbes qui automatisent la redescente). En paysage, le tiroir s'ouvre
 à droite. Police : Nunito. Specs : `docs/superpowers/specs/2026-10-07-*.md`.
@@ -147,7 +147,8 @@ vérifient par des tests :
    **production**, et c'est la seule chose qu'elle fait. Aucun nœud, **aucun
    succès** ne franchit cette ligne (`CanonTests`). Une exception, voulue le 2026-10-10 :
    un **bonus de lieu** (payé en mana, perdu à la renaissance) monte la production des
-   espèces de *son* lieu, et d'aucune autre. Une seconde, voulue le 2026-11-13 :
+   espèces de *son* lieu, et d'aucune autre ; depuis le 2026-12-27, il ne fait que cela, et un
+   succès ne porte plus aucun chiffre. Une seconde, voulue le 2026-11-13 :
    l'amélioration **de séjour** ne monte pas la production, elle raccourcit le temps que met
    la contenance à monter, sur dix rangs au plus.
 4. Cent individus d'une espèce valent **×16**, jamais ×1024 — `D = 2.31` est

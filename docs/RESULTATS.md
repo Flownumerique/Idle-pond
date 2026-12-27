@@ -804,3 +804,28 @@ fond à 10,4 h. Avant (avec la capacité) : vies de 3 à 6 h, fond jamais attein
 de parité régénérées : toute la trajectoire bouge (prix des creux, densité, règle de renaissance).
 Revue finale : quatre corrections (sauvegardes d'avant, signal sur le prix, objectif de la pierre,
 prix des offrandes), chacune gardée par un test.
+
+## Finding 29 — un rôle par bonus : les réductions de prix partent, le rythme tient (2026-12-27)
+
+**Décision de l'auteur** : les textes, les bonus et leurs explications n'avaient pas de sens ; on nettoie avant de
+construire la boucle des reliques. Design `2026-12-27-trois-segments-de-jeu-design.md`, §8 et §11, étape 1.
+
+**Changement voulu** :
+- les quinze réductions de prix des lieux et les quatre techniques au mana sont retirées ; un bonus de lieu ne fait
+  que produire. Les sauvegardes qui en portaient les perdent sans bruit (`VERSION_SAVE` ne bouge pas) ;
+- les succès ne remettent plus 2 % : ils marquent un moment. Le centième niveau d'une tribu garde son +3 % permanent ;
+- un succès s'ajoute, les vairons au niveau 7 : sans les remises, cinq minutes passaient en silence avant le niveau 10
+  (`PlancherDeCadenceTests`, limite inchangée) ;
+- les textes des Connaissances donnent la vraie baisse du rang (« Le percement guidé » disait presque un tiers, il
+  vaut 12,5 %), gardés par `TextesVraisTests`.
+
+**Mesure** (`outils/simulation-segments/lancer.sh jeu-actuel fouille=0 memoire=1.4 expeditions=1`) : fond de la Fosse à
+**6,8 h** en 8 vies, contre 6,2 h en 7 vies avant ; aucune vie vide. Cette étape ne règle pas la vitesse du jeu.
+
+**Mesuré aussi, non appliqué** : retirer l'héritage de profondeur seul bloque le jeu au creux 22. Il partira avec la
+boucle des reliques (étape 2).
+
+Références de parité régénérées. Elles le sont désormais sans Unity
+(`REGENERER=1 dotnet test outils/dotnet/IdlePond.Pur.csproj --filter Name=Regenerer_les_references`) ; .NET et Mono
+n'écrivent pas les nombres pareil, un diff peut donc être purement typographique. Avant le changement, le générateur
+rendait les mêmes valeurs que les fichiers en place (écart relatif maximal 2e-16).
