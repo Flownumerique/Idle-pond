@@ -96,7 +96,7 @@ Sans cible de durée, le jeu se juge sur ces critères, vérifiables au simulate
 
 C'est le jeu actuel, allégé et ralenti au bon endroit.
 
-- **Démarrage vif, suite plus longue** : premier creux en 2 à 3 minutes en touchant l'eau ; première
+- **Démarrage vif, suite plus longue** : premier creux en 2 à 3 minutes en touchant l'eau (déjà le cas) ; première
   renaissance vers 2 h.
 - **Un seul système par rôle** (§8) : au début, le joueur ne voit que accueillir, améliorer, creuser.
 - **Avant-goût de l'exploration** : le passage des loches, au creux 3, déjà dans le jeu.
@@ -424,9 +424,11 @@ aidera les fouilles. Les chapitres liés à la profondeur se décaleront en temp
 
 Chaque étape se joue seule et se juge sur les critères du §3 avant la suivante.
 
-1. **Nettoyer** : un rôle par système, textes réécrits, doublons retirés, rythme du segment I.
+1. **Nettoyer** : doublons et réductions de prix retirés, textes réécrits.
+   Plan : `docs/superpowers/plans/2026-12-27-etape-1-nettoyer.md`.
 2. **La boucle entière en petit** : six cavités (Noue, Gour), garder ou briser, les premiers nœuds du
-   corail, le mur de l'Aven. C'est ici qu'on saura si le segment II est amusant.
+   corail, le mur de l'Aven. **Le bonus de profondeur disparaît ici**, pas avant : seul, son retrait
+   bloque le jeu. C'est ici qu'on saura si le segment II est amusant.
 3. **Le segment II complet** : Aven, Fosse, budget de puissance.
 4. **Un seul représentant**, celui de l'eau basse, du voyage jusqu'à l'accueil.
 5. **Les quatre autres**, et les éveils du héros.
@@ -459,5 +461,6 @@ creux) et de redéfinir les trois nœuds de Connaissances qui en dépendent.
 5. **Eaux voisines** : pas de nouveaux mondes dessinés, des représentants.
 6. **Fin** : une phase de civilisation et d'accumulation de mana, close par une dernière amélioration. Elle se joue
    sans renaissance, mais renaître reste permis pour cumuler des bonus de prestige.
+7. **Bonus de profondeur** : supprimé, dans la même livraison que la boucle des reliques.
 
 **Reste ouvert** : les tâches de la phase IV (§6 bis) ; les cinq demandes et leurs personnages (§6).

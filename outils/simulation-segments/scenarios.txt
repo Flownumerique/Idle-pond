@@ -40,3 +40,13 @@ jeu-actuel-memoire-1.2 fouille=0 memoire=1.2
 2-briser-tout garder=0
 2-sans-corail corail=0
 2-sans-reliques force1=1 force3=1
+# ── Troisième simulation : le joueur accepte de fouiller son meilleur lieu quand il est bloqué. Lancer aussi avec NETTOYE=1 ──
+3-retenu perteAuMur=0.6
+3-obstine perteAuMur=0.15
+3-travail-20 perteAuMur=0.6 travail=288000
+3-travail+20 perteAuMur=0.6 travail=432000
+3-force-basse perteAuMur=0.6 force1=1.8 force3=2.2
+3-force-haute perteAuMur=0.6 force1=2.2 force3=2.8
+3-briser-tout perteAuMur=0.6 garder=0
+3-sans-corail perteAuMur=0.6 corail=0
+3-sans-bonus-ni-reliques fouille=0 memoire=1 expeditions=1

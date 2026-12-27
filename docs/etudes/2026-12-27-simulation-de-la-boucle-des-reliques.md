@@ -4,7 +4,7 @@
 **Rejouer** : `outils/simulation-segments/lancer.sh` (tous les scénarios, une demi-minute environ). L'outil travaille sur
 une copie du noyau ; le jeu n'est pas modifié.
 
-> **Deux simulations.** Le réglage à retenir est celui de la **seconde**, en fin de document. Les scénarios
+> **Trois simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé. Les scénarios
 > de la première portent le préfixe `1-`, ceux de la seconde `2-`.
 
 ## Ce qui est simulé
@@ -105,3 +105,28 @@ ou deux vies vides. À trois rangs, 16,5 h.
   (nœud « les cavités connues se fouillent seules », ici à la vie 7).
 - Supprimer la mémoire de profondeur vide de leur effet trois nœuds de Connaissances qui en dépendent : à redéfinir.
 - Les représentants et la phase finale ne sont pas simulés.
+
+# Troisième simulation : le jeu nettoyé, sans bonus de profondeur
+
+L'étape 1 retire toutes les réductions de prix des lieux, des techniques et des succès. `NETTOYE=1` les retire aussi de la
+copie simulée.
+
+| Scénario (jeu nettoyé) | Sortie de la Fosse | Vies | Vies vides |
+|---|---|---|---|
+| Jeu actuel, bonus de profondeur gardé | 6,8 h (fond) | 8 | 0 |
+| Boucle des reliques, joueur qui refuse de fouiller son meilleur lieu | 27,4 h | 31 | 17 |
+| **Boucle des reliques, joueur qui l'accepte quand il est bloqué** | **14,5 h** | 16 | 2 |
+| … travail ±20 %, forces ±10 % | 13,3 à 15,7 h | 14 à 18 | 0 à 3 |
+| … en brisant tout | jamais (creux 41 à 60 h) | 34 | 21 |
+| … sans corail | jamais (creux 30 à 60 h) | 58 | 47 |
+
+1. **Le bonus de profondeur ne peut pas partir seul.** Dans le jeu d'aujourd'hui, sans lui et sans les nouvelles reliques,
+   le joueur reste au creux 22 à 60 h de jeu. Il part donc dans la même livraison que la boucle des reliques.
+2. **Le nettoyage peut partir seul** : le fond de la Fosse passe de 6,2 à 6,8 h.
+3. **Le mur doit parler.** Une fois le jeu nettoyé, le Gour donne une grande part du mana au moment où il faut le fouiller. Un
+   joueur qui n'ose pas tourne en rond une vingtaine de vies vers le creux 23. L'écran doit dire que rien d'autre n'ouvrira la
+   suite.
+4. **Tout briser mène à une impasse** dans le jeu nettoyé. À corriger à l'étape 2, par exemple avec une place de garde
+   qu'on ne peut pas laisser vide.
+5. **Le début est déjà vif** : avec trois touchers par seconde, le premier creux s'ouvre à 2,7 min (4,8 min avec un toucher par
+   seconde, 10,2 min sans toucher). Rien à accélérer.

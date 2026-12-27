@@ -37,6 +37,7 @@ namespace IdlePond
             ["travail2"] = 2, ["travail3"] = 4, ["parLieu"] = 1.2,
             ["reprise"] = 2,        // une cavité connue se refouille tant de fois plus vite
             ["perte"] = 0.15,       // il fouille un lieu qui donne au plus cette part de son mana
+            ["perteAuMur"] = 0.15,  // la même part, quand aucun creux ne s'est ouvert depuis dix minutes
             ["part"] = 0.2,         // part du mana investie dans le lieu fouillé
             // Les travaux : améliorations nouvelles des anciens lieux, au prix du moment de la découverte.
             ["travaux"] = 1,        // 1 : ils portent la vitalité ; 0 : les niveaux seuls (première simulation)
@@ -160,7 +161,7 @@ namespace IdlePond
                 {
                     if (prets.Any(p => p.Lieu == c.Lieu)) continue;
                     // Commencée, une fouille se termine ; sinon il attend que le lieu devienne mineur.
-                    if (!enFouille.Contains(c.Lieu) && !demiMana && PartDuLieu(e, c.Lieu) > R["perte"]) continue;
+                    if (!enFouille.Contains(c.Lieu) && !demiMana && PartDuLieu(e, c.Lieu) > (e.Cycle.DureeSecondes - e.Cycle.DureeAuDernierCreux > 600 ? Math.Max(R["perte"], R["perteAuMur"]) : R["perte"])) continue;
                     var gratuite = c.Connue && corail.Contains("seules");
                     if (!gratuite && pris >= places) continue;
                     prets.Add(c); if (!gratuite) pris++;
