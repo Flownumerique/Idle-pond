@@ -59,6 +59,12 @@ namespace IdlePond
             ["auMoinsUne"] = 0,     // 1 : une place de garde ne reste jamais vide ; il garde alors la plus faible
             ["ancrageVie"] = 0,     // 1 : le prix des travaux part du creux de la vie en cours, pas du record
             ["noeudsDeCorail"] = 7, // combien de nœuds de corail existent
+            // Expéditions de l'étape 2 : une à la fois, dès le creux 12.
+            ["retours"] = 0,        // 1 : elles rapportent un relevé ou une relique
+            ["retourMin"] = 20,     // minutes pour la Noue ; un quart de plus par lieu plus bas
+            ["traverse"] = 1,       // 1 : le voyage continue après une renaissance ; 0 : elle l'annule
+            ["releve"] = 0.25,      // part de la première fouille qu'un relevé fait avancer (0 : sans relevé)
+            ["forceProfonde"] = 1.5, // la relique d'un lieu profond (Aven et plus bas ; 0 : aucune)
             ["vies"] = 60, ["detail"] = 0, ["expeditions"] = 0, ["max"] = 60,
         };
 
@@ -150,7 +156,26 @@ namespace IdlePond
                 derniereNouvelle = t; neuf.Add(quoi);
             }
             var prets = new List<Cavite>(); var cagnotte = Noyau.Decimal.Zero; int minutes = 0, minutesAvec = 0, rangs = 0, rangsNoue = 0, rangMax = 0;
-            var auFond = 0;
+            var auFond = 0; double reste = 0; Action retour = null; int nReleves = 0, nPerdues = 0, nProfondes = 0;
+            var profondes = R["retours"] > 0 && R["forceProfonde"] > 0
+                ? Assises.Toutes.Where(l => l.Rang >= 3).Select(l => new Cavite { Lieu = l.Id, Rang = 0, Force = R["forceProfonde"], Fragments = 2, Travail = 1 }).ToList() : new List<Cavite>();
+            void Partir()
+            {
+                bool Ouvert(string l) => Assises.ParId(l).IndexPremierPalier < e.Cycle.PaliersOuverts && !enFouille.Contains(l);
+                void Vers(string l, Action f) { reste = R["retourMin"] * 60 * (1 + 0.25 * (Assises.ParId(l).Rang - 1)); retour = f; }
+                // Une relique jamais vue, puis un relevé, puis une relique à reprendre.
+                var neuve = profondes.FirstOrDefault(c => !c.Connue && Ouvert(c.Lieu));
+                if (neuve != null) { Vers(neuve.Lieu, () => { neuve.Connue = true; tenues.Add(neuve); nProfondes++; Nouvelle("relique " + neuve.Lieu); Peser(); }); return; }
+                var aRelever = R["releve"] > 0 ? cavites.FirstOrDefault(c => c.Decouverte && !c.Connue && Ouvert(c.Lieu)) : null;
+                if (aRelever != null) { Vers(aRelever.Lieu, () => { nReleves++; if (!aRelever.Connue) aRelever.Avance += R["releve"] * aRelever.Travail; }); return; }
+                var perdue = profondes.Concat(cavites.Where(c => c.Connue && !prets.Contains(c))).Where(c => c.Connue && !tenues.Contains(c) && Ouvert(c.Lieu)).OrderByDescending(c => c.Force).ThenByDescending(c => c.Travail).FirstOrDefault();
+                if (perdue != null) Vers(perdue.Lieu, () => { if (tenues.Add(perdue)) { nPerdues++; Peser(); } });
+            }
+            void Decouvrir(Cavite c)
+            {
+                c.Decouverte = true; c.RecordDecouverte = record;
+                c.Prix = Economie.CoutDeDescente(e, Math.Max(1, Math.Min(R["ancrageVie"] > 0 ? e.Cycle.PaliersOuverts : record, 61))).Mul(R["prix"]);
+            }
             faille = !(fouilleActive && R["voyage"] > 0);
             void Affecter()
             {
@@ -163,7 +188,7 @@ namespace IdlePond
                         2 => ouvert && Especes.DeLAssise(c.Lieu).All(t => e.Cycle.Especes.TryGetValue(t.Id, out var v) && v.Niveau >= 50),
                         _ => ouvert && tenues.Any(t => t.Lieu != c.Lieu),
                     };
-                    if (c.Decouverte) { c.RecordDecouverte = record; c.Prix = Economie.CoutDeDescente(e, Math.Max(1, Math.Min(R["ancrageVie"] > 0 ? e.Cycle.PaliersOuverts : record, 61))).Mul(R["prix"]); }
+                    if (c.Decouverte) Decouvrir(c);
                 }
                 // Un lieu à la fois par cavité ; d'abord ce qui n'a jamais été trouvé, puis les reprises utiles.
                 prets.Clear(); var places = corail.Contains("deux-fouilles") ? 2 : 1;
@@ -200,6 +225,11 @@ namespace IdlePond
                     var bientot = prets.Any(c => (c.Travail / (c.Connue ? R["reprise"] : 1) - c.Avance) / Math.Max(1, Allant(e, c)) < 900);
                     if (!bientot && Simulateur.Simulateur.DoitRenaitre(e, politique)) break;
                     if (prets.Any(c => !c.Connue)) { tempsFouille += 60; fouilleVie += 60; } else if (prets.Count > 0) { tempsReprise += 60; repriseVie += 60; }
+                    if (R["retours"] > 0 && record >= Constantes.PROFONDEUR_DES_EXPEDITIONS)
+                    {
+                        if (retour == null) Partir();
+                        else if ((reste -= 60) <= 0) { var f = retour; retour = null; f(); }
+                    }
                     e = Reducteur.Tick(e, 60);
                     var debit = Economie.ProductionTotaleParSeconde(e).Mul(60); if (prets.Count > 0) minutesAvec++; minutes++; if (record >= FIN_FOSSE) auFond++;
                     if (R["travaux"] > 0 && prets.Any(c => c.Travaux < R["rangs"]))
@@ -244,12 +274,12 @@ namespace IdlePond
                     Peser(); enFouille.Clear();
                 }
                 lignes.Add($"| {vie} | {F(duree / 60, "0")} | {recordAvant}→{maxCreuxVie} | {F(fouilleVie / 60, "0")} | {F(repriseVie / 60, "0")} | {tenuesEnFin} | ×{forceEnFin.ToString("G3", CultureInfo.InvariantCulture)} | {gagnes} | {string.Join(", ", neuf.Where(n => !n.StartsWith("creux")))} |");
-                neuf.Clear(); recordAvant = record; maxCreuxVie = 0; fouilleVie = repriseVie = 0;
+                neuf.Clear(); if (R["traverse"] == 0) retour = null; recordAvant = record; maxCreuxVie = 0; fouilleVie = repriseVie = 0;
                 if (fin != null || e.TempsJeuSecondes > R["max"] * 3600) break;
                 e = Simulateur.Simulateur.AcheterAuMieux(Renaissance.Renaitre(e)); debut = e.TempsJeuSecondes;
             }
             durees.Sort();
-            Console.WriteLine($"{nom} | {string.Join(" · ", jalons)} | {(R["but"] > 0 ? "creux " + but : "fin de la Fosse")} {(fin is double x ? F(x / 3600) + " h" : "NON, creux " + record + " à " + F(e.TempsJeuSecondes / 3600) + " h")} | {lignes.Count} vies, médiane {F(durees[durees.Count / 2] / 60, "0")} min, max {F(durees[^1] / 60, "0")} | vides {viesVides} | plus longue attente {F(pireAttente / 60, "0")} min ({pireOu}) | fouilles neuves {F(tempsFouille / 3600)} h, reprises {F(tempsReprise / 3600)} h | force ×{Force.ToString("G3", CultureInfo.InvariantCulture)}, mémoire ×{Densite.Multiplicateur(e).ToString("G3", CultureInfo.InvariantCulture)} | corail {corail.Count}/{(int)R["noeudsDeCorail"]} | cavités {cavites.Count(c => c.Connue)}/{cavites.Count} | en fouille {F(100.0 * minutesAvec / Math.Max(1, minutes), "0")} % du temps | attente au fond {F(auFond / 60.0)} h | travaux {rangs} rangs, dont Noue {rangsNoue}, au plus {rangMax} par cavité");
+            Console.WriteLine($"{nom} | {string.Join(" · ", jalons)} | {(R["but"] > 0 ? "creux " + but : "fin de la Fosse")} {(fin is double x ? F(x / 3600) + " h" : "NON, creux " + record + " à " + F(e.TempsJeuSecondes / 3600) + " h")} | {lignes.Count} vies, médiane {F(durees[durees.Count / 2] / 60, "0")} min, max {F(durees[^1] / 60, "0")} | vides {viesVides} | plus longue attente {F(pireAttente / 60, "0")} min ({pireOu}) | fouilles neuves {F(tempsFouille / 3600)} h, reprises {F(tempsReprise / 3600)} h | force ×{Force.ToString("G3", CultureInfo.InvariantCulture)}, mémoire ×{Densite.Multiplicateur(e).ToString("G3", CultureInfo.InvariantCulture)} | corail {corail.Count}/{(int)R["noeudsDeCorail"]} | cavités {cavites.Count(c => c.Connue)}/{cavites.Count} | en fouille {F(100.0 * minutesAvec / Math.Max(1, minutes), "0")} % du temps | attente au fond {F(auFond / 60.0)} h | travaux {rangs} rangs, dont Noue {rangsNoue}, au plus {rangMax} par cavité" + (R["retours"] > 0 ? $" | voyages : {nProfondes} reliques neuves, {nReleves} relevés, {nPerdues} reprises" : ""));
             if (R["detail"] > 0)
             {
                 Console.WriteLine("| Vie | Minutes | Record avant→atteint | Fouille neuve (min) | Reprises (min) | Reliques | Force | Fragments | Nouveautés |\n|---|---|---|---|---|---|---|---|---|");

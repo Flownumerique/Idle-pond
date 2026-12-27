@@ -4,8 +4,8 @@
 **Rejouer** : `outils/simulation-segments/lancer.sh` (tous les scénarios, une demi-minute environ). L'outil travaille sur
 une copie du noyau ; le jeu n'est pas modifié.
 
-> **Quatre simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
-> quatrième sur l'étape 2 seule (six cavités). Les scénarios
+> **Cinq simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
+> quatrième sur l'étape 2 seule (six cavités), la cinquième y ajoute les expéditions : **c'est elle qui fixe l'étape 2**. Les scénarios
 > de la première portent le préfixe `1-`, ceux de la seconde `2-`.
 
 ## Ce qui est simulé
@@ -161,3 +161,33 @@ plus rien, sauf dans le jeu actuel.
 4. Le réglage est sensible au bonus restant (×1,3 double presque le temps, avec neuf vies vides) : à remesurer dans le vrai noyau.
 
 **Non simulé** : la plume et la dent (reliques de règle), les nouveaux effets des trois connaissances, les touchers.
+
+# Cinquième simulation : des expéditions qui rapportent
+
+Demande de l'auteur : une expédition doit rapporter autre chose que du mana. Un premier essai (découvrir une cavité, reprendre une
+relique connue, ramasser des fragments) **ne changeait rien** : 10,3 h avec ou sans voyages. Le second leur donne des reliques
+que la fouille ne donne pas, une par lieu profond, et un relevé qui avance une première fouille d'un quart. Le voyage passe la renaissance.
+
+Réglage retenu : reliques profondes ×2, voyages de 20 à 45 min, bonus de profondeur ×1,3 au-delà du creux 18.
+
+| Scénario | Creux 62 | Vies | Vies vides |
+|---|---|---|---|
+| **Réglage retenu** | **11,5 h** | 13 | 0 |
+| … sans voyage | 21,7 h | 27 | 9 |
+| … sans relique profonde | 21,4 h | 27 | 9 |
+| … voyage annulé par la renaissance | 22,4 h | 27 | 10 |
+| … sans relevé | 12,6 h | 13 | 0 |
+| … forces ±10 % | 10,6 à 16,9 h | 11 à 18 | 0 à 2 |
+| … travail ±20 % | 11,8 à 12,4 h | 13 | 0 |
+| … joueur qui refuse de fouiller son meilleur lieu | 13,7 h | 15 | 0 |
+| … voyages de 10 / 40 min pour la Noue | 11,4 / 14,2 h | 9 / 15 | 0 / 1 |
+| … reliques profondes ×1,5 | 14,6 h | 16 | 1 |
+| … bonus ×1,35 / ×1,25 | 9,2 h / jamais (creux 60) | 10 / 60 | 0 / 42 |
+| … en brisant tout, puis en gardant dès la vie 20 | 31,1 h | 24 | 7 |
+
+1. **Une expédition ne compte que si elle donne ce que rien d'autre ne donne.** Doubler la fouille ne sert à rien.
+2. **Elle doit passer la renaissance** : sinon elle arrive trop rarement pour compter.
+3. Le relevé pèse peu sur le temps (une heure) : son intérêt est de ne pas faire taire le lieu.
+4. Le bonus restant peut descendre à ×1,3, plus près de sa suppression. À ×1,25, le jeu ne se finit plus.
+
+**Non simulé** : le mana des voyages et l'absence de la tribu partie.

@@ -67,3 +67,20 @@ jeu-actuel-memoire-1.2 fouille=0 memoire=1.2
 4-briser-puis-garder perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 garder=0 raison=20
 4-douze-briser-puis-garder perteAuMur=0.6 garder=0 raison=20
 4-douze-garde-la-plus-faible perteAuMur=0.6 garder=0 auMoinsUne=1
+# ── Cinquième simulation : les expéditions rapportent un relevé ou une relique ──
+5-retenu perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2
+5-bonus-1.25 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 memoire=1.25
+5-bonus-1.35 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 memoire=1.35
+5-force-profonde-1.5 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 forceProfonde=1.5
+5-force-basse perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 force1=1.8 force3=2.2 forceProfonde=1.8
+5-force-haute perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 force1=2.2 force3=2.8 forceProfonde=2.2
+5-obstine perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 perteAuMur=0.15
+5-travail-20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 travail=288000
+5-travail+20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 travail=432000
+5-voyages-10-min perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 retourMin=10
+5-voyages-40-min perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 retourMin=40
+5-annule-a-la-renaissance perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 traverse=0
+5-sans-relique-profonde perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 forceProfonde=0
+5-sans-releve perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 releve=0
+5-briser-puis-garder perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 garder=0 raison=20
+5-sans-voyage perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=0 forceProfonde=2
