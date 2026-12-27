@@ -23,7 +23,7 @@ namespace IdlePond.Tests
         {
             "foi", "fidele", "fideles", "benediction", "benedictions", "benir", "beni", "eclore", "eclosion", "eclosions",
             "ponte", "pondre", "population", "maturation", "acclimatation", "banc", "bancs", "place", "places",
-            "prestige", "rebirth", "gemme", "gemmes", "perle", "perles", "corail", "layer", "layers",
+            "prestige", "rebirth", "gemme", "gemmes", "perle", "perles", "layer", "layers",
             "zone", "zones", "biome", "biomes", "etage", "etages", "strate", "strates",
             "insufflation", "insufflations", "insuffler",
         };
@@ -33,7 +33,7 @@ namespace IdlePond.Tests
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         static readonly Regex MotsMortsALEcran = new Regex(
-            @"\b(foi|fid[èe]les?|b[ée]n[ée]dictions?|b[ée]nir|b[ée]ni[est]?|[ée]clore|ponte|pondre|population|maturation|acclimatation|prestige|rebirth|gemmes?|perles?|corail|insuffl\w*)\b",
+            @"\b(foi|fid[èe]les?|b[ée]n[ée]dictions?|b[ée]nir|b[ée]ni[est]?|[ée]clore|ponte|pondre|population|maturation|acclimatation|prestige|rebirth|gemmes?|perles?|insuffl\w*)\b",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// Codex §7 : « bénédiction » survit une fois, comme terme de fiction.

@@ -74,7 +74,18 @@ namespace IdlePond.Noyau.Donnees
 
         public static readonly IReadOnlyList<Relique> Toutes = Construire();
 
-        public static Relique ParId(string id) => Toutes.FirstOrDefault(r => r.Id == id);
+        /// Les six reliques que rapportent les voyages de la boucle des reliques (2026-12-27), une par lieu.
+        /// À part de `Toutes` : hors de la boucle, elles n'existent pas.
+        public static readonly IReadOnlyList<Relique> DeVoyage = Assises.Toutes.Select(a => new Relique(
+            "relique-" + a.Id + "-voyage", a.Id, SourceDeRelique.Voyage, new string[0], PorteeDeRelique.Tout, null,
+            Constantes.FORCE_D_UNE_RELIQUE_DE_VOYAGE)).ToList();
+
+        static readonly IReadOnlyDictionary<string, Relique> PAR_ID = Toutes.Concat(DeVoyage).ToDictionary(r => r.Id);
+
+        public static Relique ParId(string id) => id != null && PAR_ID.TryGetValue(id, out var r) ? r : null;
+
+        /// Celle que rapporte le premier voyage dans ce lieu.
+        public static Relique DuVoyage(string assiseId) => DeVoyage.FirstOrDefault(r => r.Assise == assiseId);
 
         public static IReadOnlyList<Relique> DuLieu(string assiseId) => Toutes.Where(r => r.Assise == assiseId).ToList();
 

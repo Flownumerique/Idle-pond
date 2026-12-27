@@ -90,6 +90,8 @@ namespace IdlePond.Noyau
         /// </summary>
         public static double Multiplicateur(EtatJeu etat)
         {
+            // La boucle des reliques : la profondeur atteinte ne donne plus rien, le savoir la remplace.
+            if (BoucleDesReliques.Active(etat)) return 1;
             var densite = DuSejour(etat);
             if (Constantes.CONTENANCE_ACTIVE) return Multiplicateur(densite);
             // Une densité est une profondeur : bornée au fond, en défense d'une valeur d'avant.

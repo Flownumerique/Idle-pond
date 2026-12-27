@@ -136,7 +136,9 @@ namespace IdlePond.Noyau
                 .Mul(Densite.Multiplicateur(etat))
                 .Mul(MultiplicateurDuHeros(etat))
                 .Mul(MultiplicateurDesDrapeaux(etat))
-                .Mul(Constantes.ECHELLE_DE_PRODUCTION);
+                .Mul(Constantes.ECHELLE_DE_PRODUCTION)
+                .Fois(BoucleDesReliques.ForceDesReliques(etat))
+                .Fois(BoucleDesReliques.ForceDuSavoir(etat));
 
         /// Ce qu'une espèce apporte à l'assiette additive, avant les multiplicateurs globaux.
         static Decimal DebitDeLEspece(EtatJeu etat, Espece espece)
@@ -144,13 +146,17 @@ namespace IdlePond.Noyau
             if (!etat.Cycle.Especes.TryGetValue(espece.Id, out var vivante) || !vivante.Debloquee || vivante.Niveau == 0)
                 return new Decimal(0);
             // Une tribu en voyage ne capte plus : son mana est promis, pas produit.
-            if (Expeditions.EnVoyage(etat, espece.Id)) return new Decimal(0);
+            if (Expeditions.Manque(etat, espece.Id)) return new Decimal(0);
+            // Un lieu fouillé se tait, tout ou partie (boucle des reliques).
+            var reste = Fouilles.PartQuiReste(etat, espece);
+            if (reste == 0) return new Decimal(0);
             return DebitAmeliore(etat, espece)
                 .Mul(vivante.Niveau)
                 .Mul(MultiplicateurDeSeuil(vivante.Niveau))
                 .Mul(MultiplicateurDAmelioration(etat, espece))
                 .Fois(MultiplicateurDeLieu(etat, espece))
-                .Fois(MultiplicateurDesReliques(etat, espece));
+                .Fois(MultiplicateurDesReliques(etat, espece))
+                .Fois(reste);
         }
 
         /// Ce qu'une espèce donne réellement par seconde, tous termes nommés appliqués.
@@ -257,10 +263,12 @@ namespace IdlePond.Noyau
             {
                 case QuoiSource.DrapeauxPermanents:
                 case QuoiSource.Echelle:
+                case QuoiSource.Savoir:
                     return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.Permanent);
                 case QuoiSource.Profondeur:
                 case QuoiSource.Densite:
                 case QuoiSource.Heros:
+                case QuoiSource.ReliquesDeLaMare:
                     return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.CetteVie);
                 case QuoiSource.Palier:
                     return new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.Permanent);
@@ -329,9 +337,21 @@ namespace IdlePond.Noyau
                     TermeDeFormule.MultiplicateurDuToucher, MultiplicateurDuToucher(etat),
                     new SourceDeTerme(QuoiSource.AmeliorationDeRenaissance, RangDuToucher(etat))),
             };
+            AjouterLaBoucle(lignes, etat);
             var echelle = LigneDeLEchelle(Constantes.ECHELLE_DE_PRODUCTION);
             if (echelle != null) lignes.Add(echelle);
             return lignes;
+        }
+
+        /// Les reliques et les savoirs de la boucle, qui valent pour toute la mare. Rien hors de la boucle.
+        static void AjouterLaBoucle(List<LigneDeCaptation> lignes, EtatJeu etat)
+        {
+            if (!BoucleDesReliques.Active(etat)) return;
+            lignes.RemoveAll(l => l.Terme == TermeDeFormule.MultiplicateurDeReliques);
+            lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDeReliques, BoucleDesReliques.ForceDesReliques(etat),
+                new SourceDeTerme(QuoiSource.ReliquesDeLaMare, etat.Cycle.Reliques.Count)));
+            lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuSavoir, BoucleDesReliques.ForceDuSavoir(etat),
+                new SourceDeTerme(QuoiSource.Savoir, BoucleDesReliques.Acquis(etat).Savoirs.Count)));
         }
 
         /// <summary>
@@ -380,8 +400,11 @@ namespace IdlePond.Noyau
             };
             // Une tribu en voyage ne capte rien (`DebitDeLEspece`) : sans ce facteur nul, le
             // produit des lignes dirait ce qu'elle capterait si elle était là.
-            if (Expeditions.EnVoyage(etat, espece.Id))
+            if (Expeditions.Manque(etat, espece.Id))
                 lignes.Add(new LigneDeCaptation(TermeDeFormule.EnExpedition, 0, new SourceDeTerme(QuoiSource.Expedition, 1)));
+            AjouterLaBoucle(lignes, etat);
+            var reste = Fouilles.PartQuiReste(etat, espece);
+            if (reste != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.EnFouille, reste, new SourceDeTerme(QuoiSource.Fouille, 1)));
             var echelle = LigneDeLEchelle(Constantes.ECHELLE_DE_PRODUCTION);
             if (echelle != null) lignes.Add(echelle);
             return lignes;
@@ -458,7 +481,9 @@ namespace IdlePond.Noyau
         /// déblocage est redevenu un levier ordinaire.
         /// </summary>
         public static Decimal CoutDeDeblocage(EtatJeu etat, Espece espece) =>
-            CoutBaseDuPalier(espece.Palier)
+            // « Coquille épaisse », dans la boucle des reliques : la Noue rejoint le héros sans rien demander.
+            espece.Assise == "noue" && BoucleDesReliques.Habitude(etat, BoucleDesReliques.COQUILLE_EPAISSE) ? Decimal.Zero
+            : CoutBaseDuPalier(espece.Palier)
                 .Mul(Constantes.COUT_DEBLOCAGE_RATIO)
                 .Mul(FacteurDeCout(etat, TermeDeFormule.CoutDeblocage, espece.Assise));
 
@@ -613,7 +638,8 @@ namespace IdlePond.Noyau
                 case PorteeDAmelioration.Toucher:
                     return RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DU_TOUCHER;
                 case PorteeDAmelioration.Reliques:
-                    return RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DES_RELIQUES;
+                    // Dans la boucle, le corail fait garder les reliques : rien à acheter ici.
+                    return BoucleDesReliques.Active(etat) || RangDAmelioration(etat, amelioration.Id) >= Constantes.RANG_MAX_DE_L_AMELIORATION_DES_RELIQUES;
                 default:
                     return false;
             }
@@ -712,7 +738,8 @@ namespace IdlePond.Noyau
 
         /// Le produit des multiplicateurs des reliques qui visent l'espèce ; 1 sans relique.
         public static double MultiplicateurDesReliques(EtatJeu etat, Espece espece) =>
-            ReliquesVisant(etat, espece).Aggregate(1.0, (produit, r) => produit * r.Multiplicateur);
+            // Dans la boucle, une relique vaut pour toute la mare (`MultiplicateursGlobaux`).
+            BoucleDesReliques.Active(etat) ? 1 : ReliquesVisant(etat, espece).Aggregate(1.0, (produit, r) => produit * r.Multiplicateur);
 
         /// Le multiplicateur que les bonus de son lieu donnent à une espèce. 1 sans bonus.
         public static double MultiplicateurDeLieu(EtatJeu etat, Espece espece) =>
@@ -821,7 +848,7 @@ namespace IdlePond.Noyau
                 .ToList();
         }
 
-        public static bool PerceeOuverte(EtatJeu etat) => TribusARallierPourPercer(etat).Count == 0;
+        public static bool PerceeOuverte(EtatJeu etat) => TribusARallierPourPercer(etat).Count == 0 && BoucleDesReliques.RocheOuverte(etat);
 
         /// Rester n'élargit presque plus la mare : l'acquis de séjour a passé
         /// `PART_DE_SEJOUR_PRESQUE_PLEIN` de `A∞` (#115). Ce que l'œuf dit, rien de plus.

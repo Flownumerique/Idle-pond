@@ -26,7 +26,7 @@ poser("Noyau/Economie.cs","PerceeOuverte(EtatJeu etat) => ",f"PerceeOuverte(Etat
 poser("Noyau/Constantes.cs","const double HERITAGE_PAR_PALIER = 1.4",f"static double HERITAGE_PAR_PALIER => {E}Memoire")
 poser("Noyau/Densite.cs","- Constantes.MARGE_D_HERITAGE);",f"- {E}Marge(Constantes.MARGE_D_HERITAGE));")
 poser("Noyau/Donnees/NoeudsTechnique.cs","Constantes.HERITAGE_PAR_PALIER",f"{E}NoeudsDeMemoire",3)
-poser("Simulateur/Simulateur.cs","static EtatJeu DepenserSelonLaPolitique","public static EtatJeu DepenserSelonLaPolitique")
+poser("Simulateur/Simulateur.cs","internal static EtatJeu DepenserSelonLaPolitique","public static EtatJeu DepenserSelonLaPolitique")
 import os, re
 if os.environ.get("NETTOYE"):
     p=f"{sys.argv[1]}/Noyau/Donnees/RegistreDesBonus.cs"; s=open(p,encoding="utf-8-sig").read()

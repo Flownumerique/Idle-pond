@@ -121,8 +121,9 @@ devine, il ne se rencontre qu'à l'acte VIII. La mécanique ne bouge pas : une e
 générateur, aucune monnaie nouvelle.
 
 **Amendé le 2026-12-27.** L'auteur admet une monnaie nouvelle, les **fragments** de relique, et un **corail** de
-prestige unique. Rien de cela n'est encore dans le jeu : les mots entrent au lexique avec l'étape 2 de la refonte
-(`superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`). D'ici là, « corail » reste un mot mort, et le test le garde.
+prestige unique (`superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`). Les règles sont dans le noyau depuis
+l'étape 2, derrière `Reglage.BoucleDesReliques`, encore fermé : le joueur n'en voit rien. « Corail » et « fragment » sont donc
+des mots vivants (§5), et `LexiqueTests` ne refuse plus « corail ». « Prestige » reste un mot mort : le joueur lit « le corail ».
 
 ### Les six magies
 
@@ -918,7 +919,7 @@ revenir — ni en identifiant, ni à l'écran. `tests/canon.test.ts` balaie `src
 
 `foi` · `fidèle` · `bénédiction` · `bénir` · `éclore` · `ponte` · `pondre` · `population` ·
 `maturation` · `acclimatation` · `banc` (comme champ d'état) · `place` · `prestige` ·
-`rebirth` · `gemme` · `perle` · `corail` · `layer` · `zone` · `biome` · `étage` · `strate` ·
+`rebirth` · `gemme` · `perle` · `layer` · `zone` · `biome` · `étage` · `strate` ·
 `insufflation` · `insuffler`
 
 ### Les mots interdits à l'écran seulement

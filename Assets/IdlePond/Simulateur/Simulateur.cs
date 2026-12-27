@@ -343,7 +343,7 @@ namespace IdlePond.Simulateur
         /// sauf si elle épargne pour lui. La politique par défaut n'aménage jamais : c'est
         /// `Depenser`, exactement comme avant.
         /// </summary>
-        static EtatJeu DepenserSelonLaPolitique(EtatJeu etat, Politique politique)
+        internal static EtatJeu DepenserSelonLaPolitique(EtatJeu etat, Politique politique)
         {
             var courant = AmenagerSelonLaPolitique(etat, politique);
             if (EpargnePourAmenager(courant, politique)) return courant;

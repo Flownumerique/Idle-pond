@@ -147,10 +147,17 @@ namespace IdlePond.Noyau
         /// Seules passent celles tenues dans la vie, sans doublon, et pas plus que
         /// `ReliquesGardables` : l'amélioration des reliques fixe le nombre, le joueur le choix.
         /// Une expédition en cours s'efface avec le reste du cycle, et ne verse rien.
-        public static EtatJeu Renaitre(EtatJeu etat, IReadOnlyList<string> gardees = null)
+        public static EtatJeu Renaitre(EtatJeu etat, IReadOnlyList<string> gardees = null) =>
+            Renaitre(etat, gardees == null ? null : new ChoixDansLOeuf(gardees));
+
+        /// La boucle des reliques (2026-12-27) : garder, mettre dans la glace, fondre ; le reste se brise.
+        /// `choix` null : la garde proposée. Hors de la boucle, seules les gardées comptent.
+        public static EtatJeu Renaitre(EtatJeu etat, ChoixDansLOeuf choix)
         {
             // Rentrer apprend à rentrer : le compteur de renaissances vient de monter.
-            var nee = Technique.Apprendre(RenaitreSansApprendre(etat, gardees), BrancheTechnique.Renaissance);
+            var nee = Technique.Apprendre(RenaitreSansApprendre(etat, choix), BrancheTechnique.Renaissance);
+            // Les tribus qui rejoignent seules et les cavités revues : la vie commence avec elles.
+            if (BoucleDesReliques.Active(nee)) nee = Fouilles.Preparer(nee);
             // Le débit du premier instant, tout appris : la vie ne paiera que ce qu'elle bâtit au-delà.
             return nee with { Cycle = nee.Cycle with { ProductionDeDepartParSeconde = Economie.ProductionTotaleParSeconde(nee) } };
         }
@@ -158,13 +165,16 @@ namespace IdlePond.Noyau
         /// Combien de reliques la renaissance laisse garder : le rang, et tout au dernier rang.
         public static int ReliquesGardables(EtatJeu etat)
         {
+            if (BoucleDesReliques.Active(etat)) return Oeuf.ReliquesGardables(etat);
             var rang = Economie.RangDAmelioration(etat, AmeliorationsDeRenaissance.RELIQUES_ID);
             return rang >= Constantes.RANG_MAX_DE_L_AMELIORATION_DES_RELIQUES ? int.MaxValue : rang;
         }
 
-        static EtatJeu RenaitreSansApprendre(EtatJeu etat, IReadOnlyList<string> gardees = null)
+        static EtatJeu RenaitreSansApprendre(EtatJeu etat, ChoixDansLOeuf choix)
         {
-            var gardes = (gardees ?? Array.Empty<string>())
+            var boucle = BoucleDesReliques.Active(etat);
+            var (acquis, vie, tenues) = boucle ? Oeuf.Traverser(etat, choix) : (etat.Permanent.Boucle, etat.Cycle.Boucle, null);
+            var gardes = boucle ? tenues : (choix?.Gardees ?? Array.Empty<string>())
                 .Where(id => etat.Cycle.Reliques.Contains(id))
                 .Distinct()
                 .Take(ReliquesGardables(etat))
@@ -198,9 +208,12 @@ namespace IdlePond.Noyau
                 // Le refuge (2026-12-09, D4, D5) : une fois réalisé, le héros se réveille sous les
                 // racines, la Noue ouverte au-dessus de lui. Sans refuge, le point de réveil est
                 // `PALIERS_OUVERTS_AU_DEPART`, comme avant. Rien d'autre ne change.
-                Cycle = CycleInitial() with { Reliques = gardes, PaliersOuverts = Refuges.PointDeReveil(etat) },
+                Cycle = CycleInitial() with { Reliques = gardes, PaliersOuverts = Refuges.PointDeReveil(etat),
+                    // Un voyage de la boucle passe la renaissance ; sa promesse de mana, non (`Voyages.Arriver`).
+                    Boucle = vie, Expedition = boucle ? etat.Cycle.Expedition : null },
                 Permanent = etat.Permanent with
                 {
+                    Boucle = acquis,
                     Densites = densites,
                     Couches = CouchesApres(etat, etat.Cycle.PaliersOuverts),
                     Souffle = etat.Permanent.Souffle.Add(souffleGagne),
