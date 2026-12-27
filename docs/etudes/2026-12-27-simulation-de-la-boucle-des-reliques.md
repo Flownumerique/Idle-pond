@@ -1,8 +1,11 @@
 # Simulation : fouiller, garder ou briser, nourrir le corail
 
 **Date** : 2026-12-27. **Objet** : §5 du design `docs/superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`.
-**Rejouer** : `outils/simulation-segments/lancer.sh` (vingt scénarios, moins d'une minute). L'outil travaille sur
+**Rejouer** : `outils/simulation-segments/lancer.sh` (tous les scénarios, une demi-minute environ). L'outil travaille sur
 une copie du noyau ; le jeu n'est pas modifié.
+
+> **Deux simulations.** Le réglage à retenir est celui de la **seconde**, en fin de document. Les scénarios
+> de la première portent le préfixe `1-`, ceux de la seconde `2-`.
 
 ## Ce qui est simulé
 
@@ -13,7 +16,7 @@ Il fouille un lieu quand celui-ci donne au plus 15 % de son mana, et rentre quan
 **Non simulés** : les reliques « de règle », les règles propres à chaque lieu, le choix de vie, les expéditions, les représentants, la
 phase finale. Un humain sera plus lent : seules les **comparaisons** entre scénarios sont solides, pas les heures.
 
-## Résultats
+## Première simulation
 
 | Scénario | Aven | Fond de la Fosse | Vies | Vies sans rien de neuf |
 |---|---|---|---|---|
@@ -45,7 +48,7 @@ Décalé (travail −20 à +50 %, forces, reprise ×3, mémoire ×1,15), il donn
 4. **Le mur doit se lire.** Un joueur qui refuse de perdre un peu de mana reste bloqué sans fin au creux 18. L'écran
    doit dire ce que la fouille coûte, et que c'est elle qui ouvre la roche.
 
-## Ce qui ne marche pas encore
+## Ce qui ne marchait pas encore
 
 - **Les anciens lieux ne sont pas vraiment retravaillés.** À la fin, la Noue a 815 niveaux avec les fouilles,
   720 sans : le joueur l'améliore déjà au passage, car ses niveaux ne coûtent plus rien. Les niveaux ne suffisent
@@ -55,3 +58,50 @@ Décalé (travail −20 à +50 %, forces, reprise ×3, mémoire ×1,15), il donn
   sept cavités sur douze et trois nœuds sur sept servent avant le fond de la Fosse.
 - **Garder et briser ne s'opposent pas assez** : remplir toutes ses places est toujours le meilleur choix. La
   décision porte sur *laquelle* garder.
+
+# Seconde simulation : des travaux dans les anciens lieux
+
+Chaque cavité ouvre maintenant ses propres **travaux**, payés en mana, qui portent seuls l'avancée de la fouille.
+S'ajoute une règle du design oubliée la première fois : **quitter la Fosse demande les trois reliques de voyage**.
+Avec cette seule règle, le premier réglage passe de 6,9 h à 10,6 h : les heures des deux parties ne se
+comparent donc pas directement.
+
+| Scénario | Aven | Sortie de la Fosse | Vies | Vies vides | Cavités |
+|---|---|---|---|---|---|
+| Niveaux seuls (premier réglage) | 3,1 h | 10,6 h | 11 | 2 | 11/12 |
+| Travaux sans limite de rangs | 1,7 h | 6,5 h | 7 | 1 | 11/12 |
+| **Réglage retenu : 5 rangs par cavité, sans mémoire de profondeur** | 1,8 h | **13,2 h** | 14 | 1 | 12/12 |
+| … mémoire ×1,1 par creux | 1,6 h | 9,0 h | 10 | 0 | 10/12 |
+| … mémoire ×1,2 par creux | 1,7 h | 8,6 h | 10 | 1 | 10/12 |
+| … sans éveil | 2,4 h | 19,3 h | 21 | 6 | 12/12 |
+| … en brisant tout | 2,6 h | 21,5 h | 15 | 0 | 12/12 |
+| … sans corail | 1,8 h | jamais (creux 31) | 60 | 51 | 6/12 |
+| … reliques sans force | 3,2 h | jamais (creux 24) | 60 | 49 | 8/12 |
+
+« Vie vide » : ni creux nouveau, ni relique, ni nœud de corail.
+
+**Réglage retenu [P]** : cinq rangs par cavité ; le premier coûte un quart du creux record au moment de la découverte,
+chaque rang ×4,5 ; première fouille de 360 000 unités pour la cavité 1 de la Noue, ×2 et ×4 pour les cavités 2 et 3,
+×1,2 par lieu, à 100 unités par rang et par seconde ; reprise deux fois plus courte ; éveil de +50 % par vie gardée,
+**deux fois au plus**. Décalé d'environ 20 % (travail, forces), avec un prix ×4 ou 8 rangs, il reste entre 12,5 et 15,2 h, avec une
+ou deux vies vides. À trois rangs, 16,5 h.
+
+## Ce qu'on apprend
+
+1. **Un prix ne protège rien, un nombre de rangs si.** Sans limite, le joueur montait jusqu'à 59 rangs par cavité et
+   tout s'effondrait à 6,5 h. Avec cinq rangs, une fouille a une durée plancher que la richesse n'efface pas.
+2. **Les anciens lieux revivent.** Trois des six reliques de la Noue et du Gour se trouvent alors que le record est
+   déjà dans l'Aven ou la Fosse, et la Noue reçoit 130 des 330 rangs de la partie.
+3. **La mémoire de profondeur peut disparaître.** Avec elle, la descente arrive au fond bien avant les reliques
+   (3,5 h d'attente sur place à ×1,2, 1 h sans elle). Sans elle, creux et fouilles avancent ensemble.
+4. **Les trois systèmes portent le jeu** : sans force des reliques ou sans corail, le joueur ne finit pas le segment.
+5. **Éveil plafonné** : sans plafond, le joueur garde toujours les mêmes reliques et deux cavités ne servent jamais.
+6. Un mur supplémentaire à l'entrée de la Fosse a été essayé, puis retiré : il ne changeait rien.
+
+## Limites
+
+- Le joueur simulé est présent sans pause et achète au mieux.
+- Les reprises prennent encore 27 % du temps (3,6 h sur 13,2) : c'est la part la plus répétitive. Elle doit s'automatiser tôt
+  (nœud « les cavités connues se fouillent seules », ici à la vie 7).
+- Supprimer la mémoire de profondeur vide de leur effet trois nœuds de Connaissances qui en dépendent : à redéfinir.
+- Les représentants et la phase finale ne sont pas simulés.

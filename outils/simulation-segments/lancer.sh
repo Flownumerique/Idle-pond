@@ -2,7 +2,7 @@
 # Simule la boucle « fouiller, garder ou briser, nourrir le corail » (spec du 2026-12-27, §5).
 # Travaille sur une COPIE du noyau et du simulateur : le jeu n'est jamais modifié.
 #   outils/simulation-segments/lancer.sh            tous les scénarios
-#                                                  (scenarios.txt, quatre à la fois, moins d'une minute)
+#                                                  (scenarios.txt, quatre à la fois, environ une demi-minute)
 #   outils/simulation-segments/lancer.sh NOM k=v …  un seul, réglages remplacés (detail=1 : vie par vie)
 set -euo pipefail
 ici="$(cd "$(dirname "$0")" && pwd)"; jeu="$ici/../../Assets/IdlePond"

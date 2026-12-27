@@ -1,21 +1,42 @@
-# nom  réglages remplacés (les autres : Experience.cs)
+# nom  réglages remplacés (les autres : Experience.cs, le réglage retenu)
 jeu-actuel fouille=0 memoire=1.4 expeditions=1
-jeu-actuel-memoire-1.2 fouille=0
-retenu detail=1
-spec-v2 travail=120000 reprise=5 eveil=0
-spec-v2-sans-corail travail=120000 reprise=5 eveil=0 corail=0
-spec-v2-briser travail=120000 reprise=5 eveil=0 garder=0
-sans-eveil eveil=0
-briser-tout garder=0
-briser-tout-sans-corail garder=0 corail=0
-sans-corail corail=0
-memoire-1.15 memoire=1.15
-memoire-1.4 memoire=1.4
-travail-20 travail=576000
-travail+20 travail=864000
-travail+50 travail=1080000
-reprise-3 reprise=3
-force-basse force1=1.6 force3=2
-force-haute force1=2.5 force3=3
-sans-mur mur=0
-refuse-de-perdre perte=0.05
+jeu-actuel-memoire-1.2 fouille=0 memoire=1.2
+# ── Première simulation : les niveaux portent la vitalité, la Faille n'exige rien ──
+1-spec-v2 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=120000 reprise=5 eveil=0
+1-spec-v2-sans-corail travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=120000 reprise=5 eveil=0 corail=0
+1-spec-v2-briser travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=120000 reprise=5 eveil=0 garder=0
+1-retenu travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000
+1-sans-eveil travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 eveil=0
+1-briser-tout travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 garder=0
+1-briser-tout-sans-corail travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 garder=0 corail=0
+1-sans-corail travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 corail=0
+1-memoire-1.15 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.15 travail=720000
+1-memoire-1.4 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.4 travail=720000
+1-travail-20 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=576000
+1-travail+20 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=864000
+1-travail+50 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=1080000
+1-reprise-3 travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 reprise=3
+1-force-basse travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 force1=1.6 force3=2
+1-force-haute travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 force1=2.5 force3=3
+1-sans-mur travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 mur=0
+1-refuse-de-perdre travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 perte=0.05
+1-trois-reliques-de-voyage travaux=0 voyage=0 eveilMax=1000 parLieu=1.5 memoire=1.2 travail=720000 voyage=1
+# ── Deuxième simulation : des travaux dans les anciens lieux ──
+2-retenu detail=1
+2-travaux-sans-limite rangs=1000 ratio=2.5 poids=0.1 memoire=1.2 parLieu=1.5 eveilMax=1000
+2-travaux-3-rangs rangs=3
+2-travaux-8-rangs rangs=8
+2-prix-x4 prix=1
+2-epargne-15 epargne=0.15
+2-epargne-50 epargne=0.5
+2-memoire-1.1 memoire=1.1
+2-memoire-1.2 memoire=1.2
+2-travail-20 travail=288000
+2-travail+20 travail=432000
+2-force-basse force1=1.8 force3=2.2
+2-force-haute force1=2.2 force3=2.8
+2-eveil-sans-plafond eveilMax=1000
+2-sans-eveil eveil=0
+2-briser-tout garder=0
+2-sans-corail corail=0
+2-sans-reliques force1=1 force3=1

@@ -1,6 +1,6 @@
 # Les segments de jeu : creuser, explorer, relier, fonder — design
 
-**Date** : 2026-12-27, version 3 (représentants, phase finale, première simulation). **Statut** : direction en cours
+**Date** : 2026-12-27, version 4 (travaux des anciens lieux simulés, renaissance en phase finale). **Statut** : direction en cours
 de validation. Aucun code, aucune constante
 changée. **[P]** = graine à régler au simulateur. **[appel]** = choix de Claude, à corriger librement.
 
@@ -74,7 +74,7 @@ fournir. Aujourd'hui la mémoire de profondeur (×1,4 par creux) en couvre la mo
 
 | Part de l'écart fournie par (la phase IV ne creuse plus) | I | II | III |
 |---|---|---|---|
-| mémoire de profondeur + Souffle | 100 % | 40 % | 30 % |
+| Souffle (la mémoire de profondeur disparaît) | 100 % | 40 % | 30 % |
 | reliques et corail | — | **60 %** | 20 % |
 | représentants | — | — | **50 %** |
 
@@ -115,22 +115,21 @@ C'est le jeu actuel, allégé et ralenti au bon endroit.
 Chaque lieu cache **trois cavités** (dix-huit en tout). Une cavité découverte se **fouille** :
 
 1. Une seule fouille à la fois, dans la cavité choisie.
-2. **Seule la vitalité de ce lieu fait avancer la fouille.** Elle dépend des niveaux des tribus du lieu
-   et de ses améliorations locales, et de rien d'autre : ni Souffle, ni mémoire de profondeur, ni
-   production des autres lieux.
+2. **Seuls les travaux faits dans cette cavité font avancer la fouille** : cinq rangs au plus, payés en mana,
+   perdus à la renaissance. Le premier rang se paie au prix du moment où la cavité se découvre, chaque
+   suivant au prix d'un creux plus bas. Ni Souffle, ni reliques, ni niveaux ne remplacent un rang.
 3. Pendant la fouille, les tribus du lieu ne donnent plus de mana.
 4. La fouille n'apparaît **qu'après l'ouverture du Gour** : fouiller son seul lieu productif bloquerait le début.
 5. **La première fouille d'une cavité garde son avancement** d'une vie à l'autre. Terminée, la cavité reste
    ouverte pour toujours, avec l'amélioration locale qu'elle débloque.
 6. À chaque vie suivante, sa relique s'y reforme. La reprendre demande une fouille **deux fois plus
-   courte** **[P]**, toujours selon la vitalité du lieu.
+   courte** **[P]**, toujours selon les travaux refaits dans cette vie.
 
-La règle 2 porte tout le segment. Un joueur très riche ne peut pas payer une fouille ; il doit
-revenir **ré-améliorer l'ancien lieu**. La règle 6 allège les vies suivantes sans rendre la garde inutile.
+La règle 2 porte tout le segment : le joueur doit **réinvestir dans l'ancien lieu**, et une fouille garde une durée
+que la richesse n'efface pas. La règle 6 allège les vies suivantes sans rendre la garde inutile.
 
-**À corriger (simulation)** : les niveaux d'un ancien lieu ne coûtent presque plus rien, le joueur les prend
-déjà au passage. L'essentiel de la vitalité doit donc venir d'**améliorations nouvelles, qui s'ouvrent dans les
-anciens lieux** au prix du moment où leur cavité se découvre.
+Les travaux sont les **nouvelles améliorations** des anciens lieux. Chacun se voit : on étaye, on déblaie, on
+éclaire la cavité. Ils ne sont jamais de simples « +x % ».
 
 L'écran dit toujours ce que la fouille coûte en mana et, devant le mur, que c'est elle qui ouvre la roche.
 
@@ -154,7 +153,7 @@ au corail). Les autres se brisent et donnent des **fragments** :
 | de la cavité 3 | 4 | ×3 |
 
 - **Garder** : la prochaine vie démarre plus fort, et la relique **s'éveille** : +50 % de sa force par vie où elle
-  est gardée **[P]**. La briser remet son éveil à zéro. **Briser** : toutes les vies suivantes s'enrichissent.
+  est gardée, deux fois au plus **[P]**. La briser remet son éveil à zéro. **Briser** : toutes les vies suivantes s'enrichissent.
   C'est la décision qui manque aujourd'hui au moment de renaître.
 - La prime de première fois pousse à la variété plutôt qu'à refaire la même cavité.
 - **On ne perd jamais un accès** : un mur ouvert par une relique reste ouvert, même si elle se brise.
@@ -169,7 +168,7 @@ au corail). Les autres se brisent et donnent des **fragments** :
 | le galet chantant (Noue) | ouvre la percée vers l'Aven |
 | la graine de nénuphar (Noue) | force : ×2 |
 | l'écaille de cristal (Gour) | voyage 1 : on voit où mènent les eaux |
-| la dent de lamproie (Gour) | une fouille prend aussi la vitalité du lieu juste au-dessus |
+| la dent de lamproie (Gour) | les travaux d'une cavité servent aussi à celle du lieu juste au-dessus |
 | l'ammonite qui luit (Aven) | force : ×2,5 |
 | le verre de foudre (Aven) | voyage 2 : une tribu peut partir dans le noir |
 | le cristal de givre (Fosse) | un lieu choisi garde la moitié de ses niveaux à la renaissance |
@@ -254,9 +253,9 @@ domaines de la marraine. Les représentants viennent d'eaux **sous la même roch
 
 ## 6 bis. Phase IV — Fonder
 
-Elle commence quand le héros atteint la pierre, avec les cinq représentants autour de lui. **C'est sa dernière
-vie** : plus de renaissance, plus de creux. Le Codex dit déjà qu'il « passe la fin de sa dernière vie à dédier
-tout ce qu'il possède » (acte IX) ; cette phase en fait un jeu.
+Elle commence quand le héros atteint la pierre, avec les cinq représentants autour de lui. Il n'y a plus de roche
+à ouvrir. Le Codex dit déjà qu'il passe la fin de sa dernière vie à dédier tout ce qu'il possède (acte IX) ; cette
+phase en fait un jeu.
 
 ### La question : bâtir, ou accumuler ?
 
@@ -274,6 +273,24 @@ Jusqu'ici, tout mana gagné était aussitôt dépensé. Ici, pour la première f
 | **Purifier** | une part du mana dédié compte davantage | la Saumure |
 
 Pas de famine, de révolte ni de perte : une mauvaise répartition ralentit, elle ne punit pas.
+
+### Renaître reste possible, jamais nécessaire
+
+La phase peut se jouer **en une seule vie**. Le joueur peut aussi renaître, autant qu'il veut, pour cumuler des
+bonus de prestige.
+
+| À la renaissance | |
+|---|---|
+| **Restent** | la réserve, les paliers franchis, les ouvrages, les représentants |
+| **Se perdent** | le mana non dédié, les niveaux des tribus, les travaux |
+| **Se gagnent** | Souffle et fragments, comme avant, et les derniers nœuds du corail |
+
+- Ce que le joueur a dédié n'est **jamais** perdu : renaître retarde la fin, ne l'éloigne pas.
+- La roche se rouvre seule jusqu'à la pierre : personne ne refait la descente à la main.
+- Le récit ne dit « sa dernière vie » qu'au huitième palier : c'est celle où le joueur a décidé de finir.
+
+*Critère* : une partie sans renaissance et une partie avec quelques-unes doivent se valoir. Si renaître est toujours
+le plus rapide, la phase redevient la boucle d'avant ; si c'est toujours plus lent, le choix est faux.
 
 ### Huit paliers jusqu'à la fin
 
@@ -316,7 +333,8 @@ partie, aucun ne doit être optimal dans plus de 60 % des vies des segments II e
 
 | Système | Son seul rôle | Payé en | Durée |
 |---|---|---|---|
-| Niveaux des tribus | production d'une tribu, et vitalité de son lieu | mana | la vie |
+| Travaux d'une cavité | faire avancer sa fouille | mana | la vie |
+| Niveaux des tribus | production d'une tribu | mana | la vie |
 | Améliorations de lieu | la règle propre du lieu | mana | la vie |
 | Connaissances | coûts en moins, automatismes | usage | toujours |
 | Souffle | production de base | Souffle | toujours |
@@ -374,7 +392,7 @@ Le Gour donne une première raison de ré-améliorer la Noue **avant** l'explora
 | Segment II | On alterne descente et fouille. Les anciens lieux changent à vue d'œil. |
 | Fond de la Fosse | Les trois reliques de voyage sont connues. Une tribu part, et ne revient pas seule. |
 | Segment III | Le refuge se peuple de représentants. Chacun ouvre un morceau de la descente. |
-| La pierre | Il n'y arrive pas seul. Sa dernière vie commence : il fonde un royaume. |
+| La pierre | Il n'y arrive pas seul. Il fonde un royaume, et renaît encore s'il le veut. |
 | La dernière amélioration | L'eau pure. Il franchit. Fin du jeu. |
 
 ## 10. Décisions antérieures que ceci remplace
@@ -392,7 +410,9 @@ Le Gour donne une première raison de ré-améliorer la Noue **avant** l'explora
 - expédition annulée par la renaissance (GDD, amendement du 2026-12-09 bis) ;
 - choix de vie sans multiplicateur (#98) ;
 - améliorations de la Noue en production seule, étendues aux autres lieux à terme (#162) ;
-- ordre J1 à J5 de la roadmap : la refonte passe **avant** la recette et la vraie partie.
+- ordre J1 à J5 de la roadmap : la refonte passe **avant** la recette et la vraie partie ;
+- la production héritée de la profondeur atteinte (mémoire de profondeur) disparaît ; la densité reste dans le
+  récit, son effet en jeu est à redéfinir.
 
 Ne changent pas : le noyau pur et calculé en un pas, les 62 creux, les 21 tribus, les neuf actes,
 aucun combat, le Souffle qui n'ouvre jamais la roche.
@@ -422,8 +442,9 @@ parts du budget de puissance mesurées par segment.
 représentants réduisent l'art à cinq personnages, mais leurs cinq demandes restent cinq mécaniques à régler.
 
 **Simulé** : la boucle du segment II, jusqu'au fond de la Fosse
-(`docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`). Il en ressort que la mémoire de profondeur doit
-passer de ×1,4 à environ **×1,2** par creux, et que le rythme reste encore trop rapide.
+(`docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`). Elle est environ deux fois plus longue
+qu'aujourd'hui, et presque chaque vie apporte du neuf. Elle demande de **supprimer la mémoire de profondeur** (×1,4 par
+creux) et de redéfinir les trois nœuds de Connaissances qui en dépendent.
 **Non simulé** : les reliques de règle, les segments III et IV, le choix de vie.
 
 ## 12. Décisions de l'auteur (2026-12-27)
@@ -436,6 +457,7 @@ passer de ×1,4 à environ **×1,2** par creux, et que le rythme reste encore tr
 
 4. **Corail** : un seul, à deux façons de grandir.
 5. **Eaux voisines** : pas de nouveaux mondes dessinés, des représentants.
-6. **Fin** : une phase de civilisation et d'accumulation de mana, close par une dernière amélioration.
+6. **Fin** : une phase de civilisation et d'accumulation de mana, close par une dernière amélioration. Elle se joue
+   sans renaissance, mais renaître reste permis pour cumuler des bonus de prestige.
 
 **Reste ouvert** : les tâches de la phase IV (§6 bis) ; les cinq demandes et leurs personnages (§6).
