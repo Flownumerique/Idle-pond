@@ -571,7 +571,7 @@ namespace IdlePond.Jeu.UI
                 if (!visible || dernier == null) return;
                 var d = Bibliotheque.Detail(dernier, entree.Succes);
                 detail.Add(Elements.Texte("doux xs", Format.Remplir(E.DETAIL_QUAND, d.Condition)));
-                detail.Add(Elements.Texte("souffle-doux xs", Format.Remplir(E.DETAIL_EFFET, d.Effet)));
+                if (d.Effet != null) detail.Add(Elements.Texte("souffle-doux xs", Format.Remplir(E.DETAIL_EFFET, d.Effet)));
                 if (d.NoteDansLaVie.HasValue) detail.Add(Elements.Texte("tu xs", Format.Remplir(E.DETAIL_NOTE, d.NoteDansLaVie.Value)));
             }
             Montrer(ouvert == entree.Succes.Id);

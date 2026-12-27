@@ -113,15 +113,23 @@ namespace IdlePond.Jeu
         {
             var texte = Textes.DuSucces(succes.Id);
             var entree = etat.Permanent.Succes.TryGetValue(succes.Id, out var e) ? e : null;
-            return new DetailDeSucces(texte.Nom, entree != null ? texte.Rapport : null, texte.Condition, EffetDe(succes.Effet),
+            return new DetailDeSucces(texte.Nom, entree != null ? texte.Rapport : null, texte.Condition,
+                EffetDe(succes.Effet) ?? (entree == null ? EffetDuCentieme(succes.Declencheur) : null),
                 entree != null ? entree.ObtenuAuCycle + 1 : (int?)null);
         }
 
+        /// Le centième niveau d'une tribu monte toute la mare (§2.C) : dit avant d'y être ; après, le rapport le dit.
+        static string EffetDuCentieme(DeclencheurDeSucces declencheur) =>
+            declencheur.Quoi == QuoiDeclencheur.NiveauDEspece && declencheur.Seuil >= Constantes.SEUIL_DU_DRAPEAU_PERMANENT
+                ? string.Format(CultureInfo.InvariantCulture, E.EFFET_CENTIEME, Pourcent(Constantes.BONUS_GLOBAL_A_CENT_INDIVIDUS))
+                : null;
+
+        /// Null : le succès marque un moment, et ne change rien (2026-12-27).
         /// L'effet exact, chiffré (§14.3 : le lieu de l'audit). Jamais de production : un succès
         /// baisse un prix, monte une limite, ou apprend un geste (amendement v1.1 §2.D).
         public static string EffetDe(EffetDeSucces effet)
         {
-            if (effet == null) return E.EFFET_AUCUN;
+            if (effet == null) return null;
             var part = Pourcent(effet.Part);
             switch (effet.Genre)
             {

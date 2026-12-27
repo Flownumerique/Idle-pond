@@ -77,7 +77,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -86,15 +86,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -102,7 +102,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -212,7 +212,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -221,15 +221,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -237,7 +237,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -272,6 +272,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -407,7 +411,7 @@
       },
       "productionPicParSeconde": "6.22087462220963e3",
       "dureeSecondes": 60.1,
-      "acquisDeSejour": 0.75818670332185434,
+      "acquisDeSejour": 0.7581867033218543,
       "niveauDuHeros": 1
      },
      "permanent": {
@@ -456,7 +460,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -465,15 +469,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -481,7 +485,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -516,6 +520,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -700,7 +708,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -709,15 +717,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -725,7 +733,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -760,6 +768,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -944,7 +956,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -953,15 +965,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -969,7 +981,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -1004,6 +1016,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -1188,7 +1204,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -1197,15 +1213,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -1213,7 +1229,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -1248,6 +1264,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -1432,7 +1452,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -1441,15 +1461,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -1457,7 +1477,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -1492,6 +1512,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -1676,7 +1700,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -1685,15 +1709,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -1701,7 +1725,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -1736,6 +1760,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -1871,7 +1899,7 @@
       },
       "productionPicParSeconde": "6.22087462220963e3",
       "dureeSecondes": 33367.3,
-      "acquisDeSejour": 47.593601445653938,
+      "acquisDeSejour": 47.59360144565394,
       "niveauDuHeros": 1
      },
      "permanent": {
@@ -1920,7 +1948,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -1929,15 +1957,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -1945,7 +1973,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -1980,6 +2008,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -2112,7 +2144,7 @@
       },
       "productionPicParSeconde": "2.5e-1",
       "dureeSecondes": 60.0,
-      "acquisDeSejour": 0.90319844632122681,
+      "acquisDeSejour": 0.9031984463212268,
       "niveauDuHeros": 1
      },
      "permanent": {
@@ -2228,7 +2260,7 @@
       "graine": 3
      },
      "cycle": {
-      "manaCourant": "7.56445832773095e1",
+      "manaCourant": "7.1979316761298e1",
       "paliersOuverts": 2,
       "especes": {
        "vairon": {
@@ -2238,7 +2270,7 @@
       },
       "productionPicParSeconde": "7.17869932205302e-1",
       "dureeSecondes": 600.0,
-      "acquisDeSejour": 8.1227230815486138,
+      "acquisDeSejour": 8.122723081548614,
       "niveauDuHeros": 1
      },
      "permanent": {
@@ -2312,7 +2344,7 @@
       "profondeurMaxAtteinte": 2,
       "compteursTechnique": {
        "creusement": 60.0,
-       "amelioration": 101.42999999999999,
+       "amelioration": 103.49999999999999,
        "recrutement": 1.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -2345,11 +2377,11 @@
      },
      "telemetrie": {
       "cycles": [],
-      "secondesDepuisDernierSucces": 104.0,
+      "secondesDepuisDernierSucces": 99.0,
       "intervallesEntreSucces": [
        1.0,
        240.0,
-       255.0
+       260.0
       ]
      },
      "derives": {
@@ -2368,21 +2400,21 @@
       "graine": 3
      },
      "cycle": {
-      "manaCourant": "1.079833945597992e4",
+      "manaCourant": "1.19049979061409e3",
       "paliersOuverts": 6,
       "especes": {
        "vairon": {
         "debloquee": true,
-        "niveau": 38
+        "niveau": 33
        },
        "loche": {
         "debloquee": true,
-        "niveau": 34
+        "niveau": 28
        }
       },
-      "productionPicParSeconde": "1.76322322040167e3",
+      "productionPicParSeconde": "1.46398439454682e3",
       "dureeSecondes": 1800.0,
-      "acquisDeSejour": 20.024949851864069,
+      "acquisDeSejour": 20.042609425313373,
       "niveauDuHeros": 6
      },
      "permanent": {
@@ -2455,8 +2487,8 @@
       "couches": [],
       "profondeurMaxAtteinte": 6,
       "compteursTechnique": {
-       "creusement": 2841.0342038745903,
-       "amelioration": 195780.54793008132,
+       "creusement": 3087.6864,
+       "amelioration": 115581.50452487587,
        "recrutement": 2.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -2491,6 +2523,10 @@
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
+       "acte-septieme-niveau": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
        "acte-dixieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
@@ -2520,10 +2556,6 @@
         "registre": "pente"
        },
        "seuil-mare-45": {
-        "obtenuAuCycle": 0,
-        "registre": "pente"
-       },
-       "seuil-mare-70": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -2564,32 +2596,32 @@
      },
      "telemetrie": {
       "cycles": [],
-      "secondesDepuisDernierSucces": 19.0,
+      "secondesDepuisDernierSucces": 30.0,
       "intervallesEntreSucces": [
        1.0,
        240.0,
-       255.0,
-       288.0,
-       203.0,
-       61.0,
-       309.0,
-       56.0,
-       115.0,
+       260.0,
+       291.0,
+       207.0,
+       64.0,
+       116.0,
+       209.0,
+       35.0,
+       152.0,
        8.0,
-       29.0,
-       87.0,
-       17.0,
-       40.0,
-       72.0
+       24.0,
+       92.0,
+       24.0,
+       47.0
       ]
      },
      "derives": {
-      "production": "1.76322322040167e3",
+      "production": "1.48060877376097e3",
       "contenance": "sans limite",
       "partDeContenance": 0.0,
       "eauTroublee": false,
       "estBloque": false,
-      "gainDeSoufflePrevu": "4.1e1"
+      "gainDeSoufflePrevu": "3.8e1"
      }
     },
     {
@@ -2599,25 +2631,25 @@
       "graine": 3
      },
      "cycle": {
-      "manaCourant": "5.91082047170659e5",
-      "paliersOuverts": 9,
+      "manaCourant": "1.52809065272081e6",
+      "paliersOuverts": 8,
       "especes": {
        "vairon": {
         "debloquee": true,
-        "niveau": 77
+        "niveau": 71
        },
        "loche": {
         "debloquee": true,
-        "niveau": 72
+        "niveau": 66
        },
        "epinoche": {
         "debloquee": true,
-        "niveau": 67
+        "niveau": 61
        }
       },
-      "productionPicParSeconde": "8.72986392705545e4",
+      "productionPicParSeconde": "5.00236637399603e4",
       "dureeSecondes": 3600.0,
-      "acquisDeSejour": 30.832211221689544,
+      "acquisDeSejour": 30.891564369261054,
       "niveauDuHeros": 8
      },
      "permanent": {
@@ -2688,10 +2720,10 @@
       "souffle": "0e0",
       "contenanceMana": "2.82540502950381e3",
       "couches": [],
-      "profondeurMaxAtteinte": 9,
+      "profondeurMaxAtteinte": 8,
       "compteursTechnique": {
-       "creusement": 2033049.4273465872,
-       "amelioration": 52650263.593109936,
+       "creusement": 501313.62390000006,
+       "amelioration": 34653381.0474951,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -2726,6 +2758,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -2793,10 +2829,6 @@
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
-       "seuil-mare-200": {
-        "obtenuAuCycle": 0,
-        "registre": "pente"
-       },
        "seuil-profondeur-3": {
         "obtenuAuCycle": 0,
         "registre": "pente"
@@ -2834,39 +2866,39 @@
      },
      "telemetrie": {
       "cycles": [],
-      "secondesDepuisDernierSucces": 419.0,
+      "secondesDepuisDernierSucces": 720.0,
       "intervallesEntreSucces": [
        1.0,
        240.0,
-       255.0,
-       288.0,
-       203.0,
-       61.0,
-       309.0,
-       56.0,
-       115.0,
+       260.0,
+       291.0,
+       207.0,
+       64.0,
+       116.0,
+       209.0,
+       35.0,
+       152.0,
        8.0,
-       29.0,
-       87.0,
-       17.0,
-       40.0,
-       72.0,
-       364.0,
-       182.0,
-       7.0,
-       5.0,
-       107.0,
-       170.0,
-       565.0
+       24.0,
+       92.0,
+       24.0,
+       47.0,
+       92.0,
+       473.0,
+       102.0,
+       11.0,
+       18.0,
+       190.0,
+       224.0
       ]
      },
      "derives": {
-      "production": "8.72986392705545e4",
+      "production": "5.00236637399603e4",
       "contenance": "sans limite",
       "partDeContenance": 0.0,
       "eauTroublee": false,
       "estBloque": false,
-      "gainDeSoufflePrevu": "2.95e2"
+      "gainDeSoufflePrevu": "2.23e2"
      }
     }
    ]
@@ -2948,7 +2980,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -2957,15 +2989,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "0e0",
       "contenanceMana": "1e14",
@@ -2973,7 +3005,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745492337.70264053,
+       "amelioration": 745492337.7026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -3070,7 +3102,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -3079,15 +3111,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "7.8e1",
       "contenanceMana": "3.0406850915029318e15",
@@ -3098,7 +3130,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745493299.50264049,
+       "amelioration": 745493299.5026405,
        "recrutement": 3.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -3134,6 +3166,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -3269,7 +3305,7 @@
       },
       "productionPicParSeconde": "5.2633e-1",
       "dureeSecondes": 600.0,
-      "acquisDeSejour": 7.0500390487315343,
+      "acquisDeSejour": 7.050039048731534,
       "niveauDuHeros": 1
      },
      "permanent": {
@@ -3318,7 +3354,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -3327,15 +3363,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "7.3e1",
       "contenanceMana": "3.0406850915029318e15",
@@ -3346,7 +3382,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745493299.50264049,
+       "amelioration": 745493299.5026405,
        "recrutement": 4.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -3382,6 +3418,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -3572,7 +3612,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -3581,15 +3621,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "7.3e1",
       "contenanceMana": "1.0065105326428305e17",
@@ -3600,7 +3640,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745494261.30264044,
+       "amelioration": 745494261.3026404,
        "recrutement": 4.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -3637,6 +3677,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -3790,7 +3834,7 @@
       },
       "productionPicParSeconde": "7.8589e-1",
       "dureeSecondes": 600.0,
-      "acquisDeSejour": 7.0500390487315343,
+      "acquisDeSejour": 7.050039048731534,
       "niveauDuHeros": 1
      },
      "permanent": {
@@ -3839,7 +3883,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -3848,15 +3892,15 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "5.3e1",
       "contenanceMana": "1.0065105326428305e17",
@@ -3867,7 +3911,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745494261.30264044,
+       "amelioration": 745494261.3026404,
        "recrutement": 5.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -3904,6 +3948,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -4105,7 +4153,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -4114,18 +4162,18 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "5.3e1",
-      "contenanceMana": "3.3316947392938459e18",
+      "contenanceMana": "3.331694739293846e18",
       "couches": [
        "noue",
        "gour"
@@ -4133,7 +4181,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745495223.10264039,
+       "amelioration": 745495223.1026404,
        "recrutement": 5.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -4170,6 +4218,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -4334,7 +4386,7 @@
       },
       "productionPicParSeconde": "8.18335e-1",
       "dureeSecondes": 600.0,
-      "acquisDeSejour": 7.0500390487315343,
+      "acquisDeSejour": 7.050039048731534,
       "niveauDuHeros": 1
      },
      "permanent": {
@@ -4383,7 +4435,7 @@
        5.33,
        5.46,
        5.59,
-       5.7200000000000006,
+       5.720000000000001,
        5.8500000000000005,
        5.98,
        6.11,
@@ -4392,18 +4444,18 @@
        6.5,
        6.63,
        6.76,
-       6.8900000000000006,
+       6.890000000000001,
        7.0200000000000005,
        7.15,
        7.28,
        7.41,
        7.54,
        7.67,
-       7.8000000000000007,
-       7.9300000000000006
+       7.800000000000001,
+       7.930000000000001
       ],
       "souffle": "2.1e1",
-      "contenanceMana": "3.3316947392938459e18",
+      "contenanceMana": "3.331694739293846e18",
       "couches": [
        "noue",
        "gour"
@@ -4411,7 +4463,7 @@
       "profondeurMaxAtteinte": 9,
       "compteursTechnique": {
        "creusement": 102732.8739,
-       "amelioration": 745495223.10264039,
+       "amelioration": 745495223.1026404,
        "recrutement": 6.0,
        "entretien": 0.0,
        "construction": 0.0,
@@ -4449,6 +4501,10 @@
         "registre": "pente"
        },
        "acte-deux-bancs": {
+        "obtenuAuCycle": 0,
+        "registre": "pente"
+       },
+       "acte-septieme-niveau": {
         "obtenuAuCycle": 0,
         "registre": "pente"
        },
@@ -4605,7 +4661,7 @@
  ],
  "simulation": {
   "instant": {
-   "tempsJeuSecondes": 45000.0,
+   "tempsJeuSecondes": 46080.0,
    "limiteDeContenu": 62,
    "prng": {
     "graine": 7
@@ -4621,59 +4677,59 @@
    },
    "permanent": {
     "densites": [
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
-     53.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     51.0,
+     0.0,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -4684,8 +4740,8 @@
      0.0,
      0.0
     ],
-    "souffle": "3.10764816902266e15",
-    "contenanceMana": "4.8936478377572286e22",
+    "souffle": "5.6989162180923e14",
+    "contenanceMana": "6.911156730040449e22",
     "couches": [
      "noue",
      "gour",
@@ -4693,11 +4749,11 @@
      "fosse",
      "faille"
     ],
-    "profondeurMaxAtteinte": 53,
+    "profondeurMaxAtteinte": 51,
     "compteursTechnique": {
-     "creusement": 9.1820375532248316E+34,
-     "amelioration": 4.3317312707120834E+36,
-     "recrutement": 174.0,
+     "creusement": 6.777030342475402E+33,
+     "amelioration": 5.697252842912277E+35,
+     "recrutement": 170.0,
      "entretien": 0.0,
      "construction": 0.0,
      "renaissance": 15.0
@@ -4746,6 +4802,10 @@
       "registre": "pente"
      },
      "acte-deux-bancs": {
+      "obtenuAuCycle": 0,
+      "registre": "pente"
+     },
+     "acte-septieme-niveau": {
       "obtenuAuCycle": 0,
       "registre": "pente"
      },
@@ -4950,35 +5010,35 @@
       "registre": "directives"
      },
      "seuil-hachette-10": {
-      "obtenuAuCycle": 4,
+      "obtenuAuCycle": 5,
       "registre": "directives"
      },
      "seuil-hachette-25": {
-      "obtenuAuCycle": 4,
+      "obtenuAuCycle": 5,
       "registre": "directives"
      },
      "seuil-hachette-50": {
-      "obtenuAuCycle": 4,
+      "obtenuAuCycle": 5,
       "registre": "directives"
      },
      "seuil-hachette-100": {
-      "obtenuAuCycle": 4,
+      "obtenuAuCycle": 5,
       "registre": "directives"
      },
      "seuil-torpillon-10": {
-      "obtenuAuCycle": 5,
+      "obtenuAuCycle": 6,
       "registre": "directives"
      },
      "seuil-torpillon-25": {
-      "obtenuAuCycle": 5,
+      "obtenuAuCycle": 6,
       "registre": "directives"
      },
      "seuil-torpillon-50": {
-      "obtenuAuCycle": 5,
+      "obtenuAuCycle": 6,
       "registre": "directives"
      },
      "seuil-torpillon-100": {
-      "obtenuAuCycle": 5,
+      "obtenuAuCycle": 6,
       "registre": "directives"
      },
      "seuil-givrin-10": {
@@ -5078,35 +5138,19 @@
       "registre": "directives"
      },
      "seuil-dormeur-10": {
-      "obtenuAuCycle": 12,
+      "obtenuAuCycle": 13,
       "registre": "directives"
      },
      "seuil-dormeur-25": {
-      "obtenuAuCycle": 12,
+      "obtenuAuCycle": 13,
       "registre": "directives"
      },
      "seuil-dormeur-50": {
-      "obtenuAuCycle": 12,
+      "obtenuAuCycle": 13,
       "registre": "directives"
      },
      "seuil-dormeur-100": {
-      "obtenuAuCycle": 12,
-      "registre": "directives"
-     },
-     "seuil-bichir-10": {
-      "obtenuAuCycle": 14,
-      "registre": "directives"
-     },
-     "seuil-bichir-25": {
-      "obtenuAuCycle": 14,
-      "registre": "directives"
-     },
-     "seuil-bichir-50": {
-      "obtenuAuCycle": 14,
-      "registre": "directives"
-     },
-     "seuil-bichir-100": {
-      "obtenuAuCycle": 14,
+      "obtenuAuCycle": 13,
       "registre": "directives"
      },
      "franchissement-premiere-eclosion": {
@@ -5138,7 +5182,7 @@
       "registre": "directives"
      },
      "franchissement-fond-de-la-fosse": {
-      "obtenuAuCycle": 9,
+      "obtenuAuCycle": 10,
       "registre": "directives"
      }
     },
@@ -5160,24 +5204,23 @@
      "esturgeon",
      "cyprin",
      "salamandre",
-     "dormeur",
-     "bichir"
+     "dormeur"
     ],
-    "manaAmbiant": "7.71492853778567e30",
+    "manaAmbiant": "1.70222101667034e30",
     "heuresHorsLigneCreditees": 0.0,
     "ameliorations": {
-     "amelioration-globale": 26,
-     "amelioration-vairon": 26,
-     "amelioration-loche": 26,
-     "amelioration-epinoche": 26,
-     "amelioration-chabot": 26,
-     "amelioration-lamproie": 26,
-     "amelioration-ombre": 26,
-     "amelioration-neonelle": 26,
-     "amelioration-archer": 26,
-     "amelioration-hachette": 26,
-     "amelioration-torpillon": 26,
-     "amelioration-givrin": 26,
+     "amelioration-globale": 25,
+     "amelioration-vairon": 25,
+     "amelioration-loche": 25,
+     "amelioration-epinoche": 25,
+     "amelioration-chabot": 25,
+     "amelioration-lamproie": 25,
+     "amelioration-ombre": 25,
+     "amelioration-neonelle": 25,
+     "amelioration-archer": 25,
+     "amelioration-hachette": 25,
+     "amelioration-torpillon": 25,
+     "amelioration-givrin": 25,
      "amelioration-aveugle": 25,
      "amelioration-silure": 25,
      "amelioration-esturgeon": 25,
@@ -5187,122 +5230,122 @@
      "amelioration-bichir": 25,
      "amelioration-myxine": 25,
      "amelioration-chimere": 25,
-     "amelioration-coelacanthe": 25
+     "amelioration-coelacanthe": 24
     }
    },
    "telemetrie": {
     "cycles": [
      {
       "index": 0,
-      "dureeEcouleeSecondes": 4620.0,
+      "dureeEcouleeSecondes": 5160.0,
       "paliersOuverts": 10,
-      "productionPicParSeconde": "4.23705770258984e5",
-      "souffleGagne": "6.5e2"
+      "productionPicParSeconde": "4.32367958723488e5",
+      "souffleGagne": "6.57e2"
      },
      {
       "index": 1,
-      "dureeEcouleeSecondes": 3120.0,
+      "dureeEcouleeSecondes": 4140.0,
       "paliersOuverts": 14,
-      "productionPicParSeconde": "2.04864153157435e8",
-      "souffleGagne": "1.4313e4"
+      "productionPicParSeconde": "1.99852517446015e8",
+      "souffleGagne": "1.4136e4"
      },
      {
       "index": 2,
-      "dureeEcouleeSecondes": 2700.0,
+      "dureeEcouleeSecondes": 3120.0,
       "paliersOuverts": 18,
-      "productionPicParSeconde": "3.99601444648267e10",
-      "souffleGagne": "1.999e5"
+      "productionPicParSeconde": "3.84346902423002e10",
+      "souffleGagne": "1.96047e5"
      },
      {
       "index": 3,
       "dureeEcouleeSecondes": 2700.0,
       "paliersOuverts": 21,
-      "productionPicParSeconde": "6.58630477621238e12",
-      "souffleGagne": "2.566379e6"
+      "productionPicParSeconde": "6.36224172685877e12",
+      "souffleGagne": "2.522348e6"
      },
      {
       "index": 4,
-      "dureeEcouleeSecondes": 3900.0,
-      "paliersOuverts": 25,
-      "productionPicParSeconde": "2.41165019740031e15",
-      "souffleGagne": "4.9108554e7"
+      "dureeEcouleeSecondes": 2700.0,
+      "paliersOuverts": 24,
+      "productionPicParSeconde": "6.49348791703729e14",
+      "souffleGagne": "2.5482322e7"
      },
      {
       "index": 5,
-      "dureeEcouleeSecondes": 3180.0,
-      "paliersOuverts": 29,
-      "productionPicParSeconde": "6.81140444495217e17",
-      "souffleGagne": "8.25312328e8"
+      "dureeEcouleeSecondes": 2700.0,
+      "paliersOuverts": 27,
+      "productionPicParSeconde": "5.41105420608414e16",
+      "souffleGagne": "2.32616724e8"
      },
      {
       "index": 6,
-      "dureeEcouleeSecondes": 2700.0,
-      "paliersOuverts": 33,
-      "productionPicParSeconde": "2.14259206148621e20",
-      "souffleGagne": "1.4637595632e10"
+      "dureeEcouleeSecondes": 3180.0,
+      "paliersOuverts": 32,
+      "productionPicParSeconde": "4.73367095152693e19",
+      "souffleGagne": "6.880167834e9"
      },
      {
       "index": 7,
       "dureeEcouleeSecondes": 2700.0,
-      "paliersOuverts": 36,
-      "productionPicParSeconde": "3.32962929747111e22",
-      "souffleGagne": "1.82472718422e11"
+      "paliersOuverts": 35,
+      "productionPicParSeconde": "9.66416947132886e21",
+      "souffleGagne": "9.8306507763e10"
      },
      {
       "index": 8,
       "dureeEcouleeSecondes": 2700.0,
-      "paliersOuverts": 39,
-      "productionPicParSeconde": "1.98524343936376e24",
-      "souffleGagne": "1.408986671081e12"
+      "paliersOuverts": 38,
+      "productionPicParSeconde": "8.39802350672688e23",
+      "souffleGagne": "9.16407306075e11"
      },
      {
       "index": 9,
-      "dureeEcouleeSecondes": 2700.0,
-      "paliersOuverts": 42,
-      "productionPicParSeconde": "2.06529720307736e26",
-      "souffleGagne": "1.4371141927709e13"
+      "dureeEcouleeSecondes": 3060.0,
+      "paliersOuverts": 41,
+      "productionPicParSeconde": "6.20736266428685e25",
+      "souffleGagne": "7.878681783282e12"
      },
      {
       "index": 10,
-      "dureeEcouleeSecondes": 2700.0,
-      "paliersOuverts": 45,
-      "productionPicParSeconde": "1.11725893231721e28",
-      "souffleGagne": "1.05700469834125e14"
+      "dureeEcouleeSecondes": 3000.0,
+      "paliersOuverts": 44,
+      "productionPicParSeconde": "4.01016414091276e27",
+      "souffleGagne": "6.3325856811449e13"
      },
      {
       "index": 11,
       "dureeEcouleeSecondes": 2700.0,
-      "paliersOuverts": 47,
-      "productionPicParSeconde": "5.52577706477106e29",
-      "souffleGagne": "7.43355706561068e14"
+      "paliersOuverts": 46,
+      "productionPicParSeconde": "1.5224098330631e29",
+      "souffleGagne": "3.90180705963558e14"
      },
      {
       "index": 12,
       "dureeEcouleeSecondes": 2700.0,
-      "paliersOuverts": 49,
-      "productionPicParSeconde": "1.14740884170524e31",
-      "souffleGagne": "3.38734238261371e15"
+      "paliersOuverts": 48,
+      "productionPicParSeconde": "1.88621589547992e30",
+      "souffleGagne": "1.37339575340813e15"
      },
      {
       "index": 13,
-      "dureeEcouleeSecondes": 2700.0,
-      "paliersOuverts": 51,
-      "productionPicParSeconde": "1.07259044732191e32",
-      "souffleGagne": "1.03565942631825e16"
+      "dureeEcouleeSecondes": 2820.0,
+      "paliersOuverts": 50,
+      "productionPicParSeconde": "3.91828734201153e31",
+      "souffleGagne": "6.25962246626044e15"
      },
      {
       "index": 14,
-      "dureeEcouleeSecondes": 3180.0,
-      "paliersOuverts": 53,
-      "productionPicParSeconde": "2.73525568626582e33",
-      "souffleGagne": "5.22996719517989e16"
+      "dureeEcouleeSecondes": 2700.0,
+      "paliersOuverts": 51,
+      "productionPicParSeconde": "2.56785861515176e32",
+      "souffleGagne": "1.60245393542269e16"
      }
     ],
-    "secondesDepuisDernierSucces": 45000.0,
+    "secondesDepuisDernierSucces": 46080.0,
     "intervallesEntreSucces": []
    },
    "derives": {
-    "production": "2.8990274708117383e5",
+    "production": "1.4502820967816477e5",
     "contenance": "sans limite",
     "partDeContenance": 0.0,
     "eauTroublee": false,
@@ -5311,7 +5354,7 @@
    }
   },
   "cyclesAcheves": 15,
-  "secondesActives": 45000.0,
-  "secondesEcoulees": 45000.0
+  "secondesActives": 46080.0,
+  "secondesEcoulees": 46080.0
  }
 }

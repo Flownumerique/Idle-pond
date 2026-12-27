@@ -76,7 +76,6 @@ namespace IdlePond.Jeu.UI
         /// Ticket #32 (arbitrage du 2026-12-09) : Mare → Améliorations, et les techniques du héros.
         AmeliorationsDuLieu ameliorationsDuLieu;
         PagesDeLaMare pagesDeLaMare;
-        TechniquesDuHeros techniques;
         Annonces annonces;
         Accueil accueil;
         Pause pause;
@@ -325,7 +324,6 @@ namespace IdlePond.Jeu.UI
             pagesDeLaMare = new PagesDeLaMare(racine.Q<VisualElement>("tiroir-especes"),
                 racine.Q<VisualElement>("page-tribus"), racine.Q<VisualElement>("ameliorations-du-lieu"),
                 ameliorationsDuLieu.UneAchetable);
-            techniques = new TechniquesDuHeros(racine.Q<VisualElement>("techniques"), id => p.AcheterUnBonus(id));
             annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id), OuvrirLeChapitre);
             dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir);
             menu = new MenuDesReglages(racine.Q<VisualElement>("menu-reglages"), reglages, FormatReconnu,
@@ -453,7 +451,7 @@ namespace IdlePond.Jeu.UI
                 RafraichirLesTerritoiresDeLaMare, navigationLaterale.Rafraichir, barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
-                ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, techniques.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
+                ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
                 premierRetour.Rafraichir,
             };
             AppliquerLeTiroir();

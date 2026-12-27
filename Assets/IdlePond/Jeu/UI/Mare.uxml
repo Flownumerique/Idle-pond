@@ -41,8 +41,6 @@
                     <ui:VisualElement name="tiroir-toi" class="tiroir-contenu">
                         <ui:VisualElement name="fiche-du-heros" class="panneau" />
                         <ui:VisualElement name="heros" class="panneau" />
-                        <!-- Les techniques, qui valent partout (ticket #32, arbitrage du 2026-12-09). -->
-                        <ui:VisualElement name="techniques" />
                     </ui:VisualElement>
                     <!-- Mare (ticket #32) : deux onglets, les tribus et les améliorations du lieu. -->
                     <ui:VisualElement name="tiroir-especes" class="tiroir-contenu">

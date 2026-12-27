@@ -73,11 +73,11 @@ namespace IdlePond.TestsDeJeu
         public IEnumerator Toutes_les_ameliorations_des_lieux_atteints_se_suivent()
         {
             yield return OuvrirAuGour();
-            foreach (var id in new[] { "noue-vase", "noue-eau-calme", "gour-roche-tendre", "gour-vasques" })
+            foreach (var id in new[] { "noue-vase", "noue-eau-calme", "gour-courant" })
                 Assert.That(Visible(arbre.Q("bonus-" + id)), Is.True, id);
-            Assert.That(Visible(arbre.Q("bonus-aven-veines")), Is.False, "l'Aven n'est pas atteint");
+            Assert.That(Visible(arbre.Q("bonus-aven-eclat")), Is.False, "l'Aven n'est pas atteint");
             Assert.That(arbre.Q("ameliorations-lieux"), Is.Null, "plus de puces de lieu");
-            Assert.That(arbre.Q("bonus-noue-eau-calme").worldBound.yMin, Is.LessThan(arbre.Q("bonus-gour-roche-tendre").worldBound.yMin), "la Noue avant le Gour");
+            Assert.That(arbre.Q("bonus-noue-eau-calme").worldBound.yMin, Is.LessThan(arbre.Q("bonus-gour-courant").worldBound.yMin), "la Noue avant le Gour");
         }
 
         [UnityTest]
@@ -86,7 +86,7 @@ namespace IdlePond.TestsDeJeu
             yield return OuvrirAuGour();
             // Rien ne produit encore : l'en-tête dit ce que le bonus touche, lieu compris (2026-12-23).
             Assert.That(arbre.Q<Label>("bonus-effet-court-noue-vase").text, Is.EqualTo("Tribus de la Noue +10\u00A0%/\u2060rang"));
-            Assert.That(arbre.Q<Label>("bonus-effet-court-gour-roche-tendre").text, Does.StartWith("Creuser"));
+            Assert.That(arbre.Q<Label>("bonus-effet-court-gour-courant").text, Does.StartWith("Tribus du Gour"));
             Assert.That(arbre.Q<Label>("bonus-nom-noue-vase").text, Does.StartWith("Vase nourricière"));
         }
 
@@ -113,7 +113,7 @@ namespace IdlePond.TestsDeJeu
             racine.OuvrirLaMare(PageDeLaMare.Ameliorations, "gour");
             yield return new WaitForSecondsRealtime(0.4f);
             var vue = defilement.contentViewport.worldBound;
-            var rangee = arbre.Q("bonus-gour-roche-tendre").worldBound;
+            var rangee = arbre.Q("bonus-gour-courant").worldBound;
             Assert.That(rangee.yMin, Is.GreaterThanOrEqualTo(vue.yMin - 1).And.LessThan(vue.yMax), "la première amélioration du Gour est en vue");
         }
     }

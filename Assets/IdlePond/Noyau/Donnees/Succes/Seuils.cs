@@ -19,9 +19,8 @@ namespace IdlePond.Noyau.Donnees
     /// registre étant figé (§8). Elles ne seront listées que lorsque son assise sera
     /// atteinte, donc jamais avant qu'elle soit produite.
     ///
-    /// Effet : chiffre, conformément au défaut orientatif du §8.2, et une remise de
-    /// coût plutôt qu'une montée de production — voir la lecture du §4.3 retenue
-    /// dans `EffetDeSucces`.
+    /// Effet : aucun depuis le 2026-12-27 (un succès marque un moment). Le centième niveau garde
+    /// son drapeau permanent, compté à part (`Economie.MultiplicateurDesDrapeaux`).
     /// </summary>
     public static class Seuils
     {
@@ -41,7 +40,7 @@ namespace IdlePond.Noyau.Donnees
                 yield return new Succes(
                     $"seuil-{espece.Id}-{seuil}", FamilleDeSucces.Seuil, VisibiliteDuRang(rang), espece.Assise,
                     new DeclencheurDeSucces(QuoiDeclencheur.NiveauDEspece, seuil, espece.Id),
-                    EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, Constantes.PART_REMISE_D_UN_SUCCES));
+                    null);
             }
         }
 
@@ -86,7 +85,7 @@ namespace IdlePond.Noyau.Donnees
                 liste.Add(new Succes(
                     $"seuil-mare-{seuil}", FamilleDeSucces.Seuil, VisibiliteDuRang(rang), ASSISE,
                     new DeclencheurDeSucces(QuoiDeclencheur.NiveauxCumules, seuil),
-                    EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, Constantes.PART_REMISE_D_UN_SUCCES)));
+                    null));
             }
 
             for (var rang = 0; rang < SEUILS_DE_PROFONDEUR.Count; rang += 1)
@@ -95,7 +94,7 @@ namespace IdlePond.Noyau.Donnees
                 liste.Add(new Succes(
                     $"seuil-profondeur-{seuil}", FamilleDeSucces.Seuil, VisibiliteDuRang(rang), ASSISE,
                     new DeclencheurDeSucces(QuoiDeclencheur.PaliersOuverts, seuil),
-                    EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, Constantes.PART_REMISE_D_UN_SUCCES)));
+                    null));
             }
 
             // Creux au complet : le §8.1 le range explicitement dans les seuils. Le
@@ -108,7 +107,7 @@ namespace IdlePond.Noyau.Donnees
                 liste.Add(new Succes(
                     $"seuil-palier-sature-{palier}", FamilleDeSucces.Seuil, VisibiliteDeSucces.Secret, ASSISE,
                     new DeclencheurDeSucces(QuoiDeclencheur.PalierAuComplet, Palier: palier),
-                    EffetDeSucces.ReductionCout(TermeDeFormule.CoutNiveau, Constantes.PART_REMISE_D_UN_SUCCES)));
+                    null));
             }
 
             foreach (var espece in DE_L_AVEN.Concat(DES_LIEUX_PROFONDS))

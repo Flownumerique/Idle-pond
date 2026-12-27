@@ -438,43 +438,43 @@ namespace IdlePond.Noyau.Donnees
         /// Ce que l'écran dit d'une amélioration — un verbe, ce que ça fait. La globale
         /// a un nom à elle ; une ciblée prend le nom de son espèce.
         /// </summary>
-        public static readonly TexteDAmelioration AMELIORATION_GLOBALE = new("Améliorer l’eau", "tout ce qui vit ici capte un peu plus, et tout ce qui viendra");
+        public static readonly TexteDAmelioration AMELIORATION_GLOBALE = new("Améliorer l’eau", "Chaque rang ajoute 5\u00A0% à la production de base de toutes les tribus. Pour toujours.");
 
-        public static readonly TexteDAmelioration AMELIORATION_CIBLEE = new(null, "ils te donnent moitié plus, à chaque fois");
+        public static readonly TexteDAmelioration AMELIORATION_CIBLEE = new(null, "Cette tribu produit ×1,5 à chaque rang. Pour toujours.");
 
         /// Les nœuds de l'arbre de technique : ce que le héros sait, pour toujours.
         static readonly IReadOnlyDictionary<string, TexteDAmelioration> NOEUDS = new Dictionary<string, TexteDAmelioration>
         {
-            ["creusement-etaiement"] = new("L’étaiement", "creuser te coûte moins"),
-            ["creusement-drainage"] = new("Le drainage", "creuser te coûte encore moins"),
-            ["creusement-file"] = new("La file", "tu peux demander plusieurs creux d’avance"),
-            ["creusement-percement"] = new("Le percement guidé", "creuser te coûte presque un tiers de moins"),
-            ["creusement-galeries"] = new("Galeries connues", "la roche que tu as déjà ouverte dans une autre vie se rouvre seule"),
-            ["amelioration-repetition"] = new("La répétition", "améliorer d’un niveau te coûte moins"),
-            ["amelioration-main-sure"] = new("La main sûre", "l’amélioration la moins chère se fait seule, sans vider ta réserve"),
-            ["amelioration-geste"] = new("Le geste appris", "améliorer d’un niveau te coûte encore moins"),
-            ["amelioration-elan"] = new("L’élan", "ceux que tu accueilles arrivent déjà nombreux"),
-            ["amelioration-suite"] = new("Tout le monde suit", "les niveaux montent seuls jusqu’au prochain bonus de production"),
-            ["recrutement-approche"] = new("L’approche", "accueillir une espèce te coûte moins"),
-            ["recrutement-habitudes"] = new("Les habitudes tiennent", "ceux que tu as déjà accueillis reviennent seuls, dès que tu peux payer"),
-            ["recrutement-memoire"] = new("La mémoire des gestes", "accueillir une espèce te coûte encore moins"),
-            ["recrutement-reputation"] = new("La réputation", "améliorer d’un niveau te coûte un peu moins"),
-            ["recrutement-refuge"] = new("La renommée grandit", "accueillir une espèce te coûte moitié prix"),
-            ["entretien-releve"] = new("La relève", "ton absence compte deux fois plus longtemps"),
-            ["entretien-veille"] = new("La veille", "ton absence compte encore deux fois plus longtemps"),
-            ["entretien-compte"] = new("Compter les siens", "tu vois ce que chacun te donne"),
-            ["entretien-peuple"] = new("Le peuple continue", "ce qui se fait seul se fait aussi quand tu n’es pas là"),
-            ["entretien-rapport"] = new("Ce qui s’est passé pendant", "à ton retour, tu sais tout ce qui a bougé"),
+            ["creusement-etaiement"] = new("L’étaiement", "Creuser coûte 10\u00A0% de moins. Pour toujours."),
+            ["creusement-drainage"] = new("Le drainage", "Creuser coûte encore 11,1\u00A0% de moins. Pour toujours."),
+            ["creusement-file"] = new("La file", "Tu peux demander plusieurs creux d’avance."),
+            ["creusement-percement"] = new("Le percement guidé", "Creuser coûte encore 12,5\u00A0% de moins. Pour toujours."),
+            ["creusement-galeries"] = new("Galeries connues", "La roche que tu as déjà ouverte dans une autre vie se rouvre seule."),
+            ["amelioration-repetition"] = new("La répétition", "Améliorer une tribu coûte 8\u00A0% de moins. Pour toujours."),
+            ["amelioration-main-sure"] = new("La main sûre", "L’amélioration la moins chère se fait seule, sans vider ta réserve."),
+            ["amelioration-geste"] = new("Le geste appris", "Améliorer une tribu coûte encore 7,6\u00A0% de moins. Pour toujours."),
+            ["amelioration-elan"] = new("L’élan", "Une tribu accueillie arrive au niveau 5. Pour toujours."),
+            ["amelioration-suite"] = new("Tout le monde suit", "Les niveaux montent seuls jusqu’au prochain bonus de production."),
+            ["recrutement-approche"] = new("L’approche", "Accueillir une tribu coûte 15\u00A0% de moins. Pour toujours."),
+            ["recrutement-habitudes"] = new("Les habitudes tiennent", "Les tribus que tu as déjà accueillies reviennent seules, dès que tu peux payer."),
+            ["recrutement-memoire"] = new("La mémoire des gestes", "Accueillir une tribu coûte encore 17,6\u00A0% de moins. Pour toujours."),
+            ["recrutement-reputation"] = new("La réputation", "Améliorer une tribu coûte 5\u00A0% de moins. Pour toujours."),
+            ["recrutement-refuge"] = new("La renommée grandit", "Accueillir une tribu coûte encore 28,6\u00A0% de moins. Pour toujours."),
+            ["entretien-releve"] = new("La relève", "Ton absence compte deux fois plus longtemps. Pour toujours."),
+            ["entretien-veille"] = new("La veille", "Ton absence compte encore deux fois plus longtemps. Pour toujours."),
+            ["entretien-compte"] = new("Compter les siens", "Tu vois ce que chaque tribu te donne."),
+            ["entretien-peuple"] = new("Le peuple continue", "Ce qui se fait seul se fait aussi quand tu n’es pas là."),
+            ["entretien-rapport"] = new("Ce qui s’est passé pendant", "À ton retour, tu sais tout ce qui a bougé."),
             ["construction-fondations"] = new("Les fondations", "bâtir te coûte moins"),
             ["construction-tunnels"] = new("Les tunnels", "relier deux eaux te coûte moins"),
             ["construction-signaletique"] = new("La signalétique", "tu vas droit où tu veux"),
             ["construction-reouverture"] = new("La réouverture", "rouvrir un passage te coûte moitié prix"),
             ["construction-collecteurs"] = new("Les collecteurs", "ce qu’on te répond charge mieux l’eau"),
-            ["renaissance-heure"] = new("Rentrer à l’heure", "l’eau garde davantage de ce que tu as porté"),
-            ["renaissance-lire-l-eau"] = new("Lire l’eau", "tu vois toujours ce que rentrer te vaudrait"),
-            ["renaissance-ce-qui-reste"] = new("Ce qui reste", "l’eau se souvient un peu mieux de toi"),
-            ["renaissance-coquille"] = new("Coquille épaisse", Constantes.CONTENANCE_ACTIVE ? "capacité de mana ×2" : "l’œuf garde mieux le souvenir de la profondeur"),
-            ["renaissance-chemin-connu"] = new("Le chemin connu", "tout ce que tu avais refait se refait seul"),
+            ["renaissance-heure"] = new("Rentrer à l’heure", "Toute la mare produit ×1,4. Pour toujours."),
+            ["renaissance-lire-l-eau"] = new("Lire l’eau", "Tu vois toujours ce que rentrer te vaudrait."),
+            ["renaissance-ce-qui-reste"] = new("Ce qui reste", "Toute la mare produit ×1,4. Pour toujours."),
+            ["renaissance-coquille"] = new("Coquille épaisse", Constantes.CONTENANCE_ACTIVE ? "capacité de mana ×2" : "Toute la mare produit ×1,4. Pour toujours."),
+            ["renaissance-chemin-connu"] = new("Le chemin connu", "Au réveil, tes creux, tes tribus et tes améliorations de lieu reviennent seuls."),
         };
 
         /// Lance si le nœud n'a pas de texte : un nœud sans nom ne doit pas arriver à l'écran.
@@ -486,7 +486,7 @@ namespace IdlePond.Noyau.Donnees
 
         /// L'amélioration du toucher (spec du 2026-10-11) : actif, le héros est un courant
         /// dans l'eau — il prend (Codex).
-        public static readonly TexteDAmelioration AMELIORATION_DU_TOUCHER = new("Prendre plus fort", "quand tu touches l’eau, tu emportes davantage, et tu t’y fais plus vite");
+        public static readonly TexteDAmelioration AMELIORATION_DU_TOUCHER = new("Prendre plus fort", "Toucher l’eau rapporte plus à chaque rang. Pour toujours.");
 
         /// L'amélioration des reliques (spec du 2026-11-27) : ce qu'on rapporte d'un lieu
         /// survit à la renaissance.
@@ -501,30 +501,11 @@ namespace IdlePond.Noyau.Donnees
             ["noue-eau-calme"] = new("Eau dormante", "l'eau se pose : ce qui vit dans la Noue te donne {0} % de plus, par rang"),
             // #190 : ne se propose qu'une fois le passage des loches ouvert. PROVISOIRE, comme son prix.
             ["noue-galeries"] = new("Galeries des loches", "les loches creusent plus loin : ce qui vit dans la Noue te donne {0} % de plus, par rang"),
-            ["gour-roche-tendre"] = new("Roche qui cède", "creuser le Gour coûte {0} % de moins, par rang"),
             ["gour-courant"] = new("Courant nourricier", "ce qui vit dans le Gour te donne {0} % de plus, par rang"),
-            ["gour-abris"] = new("Abris d’accueil", "convaincre dans le Gour coûte {0} % de moins, par rang"),
-            ["gour-vasques"] = new("Vasques de croissance", "améliorer dans le Gour coûte {0} % de moins, par rang"),
-            ["aven-veines"] = new("Éclat qui cède", "creuser l’Aven coûte {0} % de moins, par rang"),
             ["aven-eclat"] = new("Lueur nourricière", "ce qui vit dans l’Aven te donne {0} % de plus, par rang"),
-            ["aven-recif"] = new("Récif d’accueil", "convaincre dans l’Aven coûte {0} % de moins, par rang"),
-            ["aven-fossiles"] = new("Fossiles de croissance", "améliorer dans l’Aven coûte {0} % de moins, par rang"),
-            ["fosse-glace-friable"] = new("Glace qui cède", "creuser la Fosse coûte {0} % de moins, par rang"),
             ["fosse-gel"] = new("Gel nourricier", "ce qui vit dans la Fosse te donne {0} % de plus, par rang"),
-            ["fosse-cites"] = new("Cités d’accueil", "convaincre dans la Fosse coûte {0} % de moins, par rang"),
-            ["fosse-silence"] = new("Silence de croissance", "améliorer dans la Fosse coûte {0} % de moins, par rang"),
-            ["faille-basalte"] = new("Basalte qui cède", "creuser la Faille coûte {0} % de moins, par rang"),
             ["faille-braise"] = new("Braise nourricière", "ce qui vit dans la Faille te donne {0} % de plus, par rang"),
-            ["faille-forges"] = new("Forges d’accueil", "convaincre dans la Faille coûte {0} % de moins, par rang"),
-            ["faille-coulees"] = new("Coulées de croissance", "améliorer dans la Faille coûte {0} % de moins, par rang"),
-            ["saumure-sel-tendre"] = new("Sel qui cède", "creuser la Saumure coûte {0} % de moins, par rang"),
             ["saumure-sel"] = new("Saumure nourricière", "ce qui vit dans la Saumure te donne {0} % de plus, par rang"),
-            ["saumure-ruines"] = new("Ruines d’accueil", "convaincre dans la Saumure coûte {0} % de moins, par rang"),
-            ["saumure-memoire"] = new("Mémoire de croissance", "améliorer dans la Saumure coûte {0} % de moins, par rang"),
-            ["technique-pelle"] = new("Pelle de nacre", "creuser coûte {0} % de moins, par rang"),
-            ["technique-geste"] = new("Geste sûr", "améliorer coûte {0} % de moins, par rang"),
-            ["technique-approche"] = new("Approche", "accueillir une espèce coûte {0} % de moins, par rang"),
-            ["technique-croissance"] = new("Mue facile", "grandir coûte {0} % de moins, par rang"),
         };
 
         public static readonly TexteDeBonus BONUS_INCONNU = new("—", "—");
@@ -537,126 +518,130 @@ namespace IdlePond.Noyau.Donnees
             /* — Actes ——————————————————————————————————————————————————————————————— */
             ["acte-premiere-conviction"] = new(
                 "Un banc te suit",
-                "Accueillir une première espèce",
+                "Accueillir une première tribu",
                 "Ils sont venus sans qu’on les appelle deux fois."),
             ["acte-deuxieme-niveau"] = new(
                 "Ils reviennent",
-                "Améliorer une espèce d’un niveau",
+                "Mener les vairons au niveau 2",
                 "Un de plus s’est joint sans qu’on insiste."),
             ["acte-cinquieme-niveau"] = new(
                 "Le geste prend",
-                "Améliorer une espèce de cinq niveaux",
-                "Ça va plus vite qu’au début."),
+                "Mener les vairons au niveau 5",
+                "Tes nageoires ont trouvé le mouvement."),
             ["acte-premier-banc-de-cinq"] = new(
                 "Trois à demeure",
-                "Trois niveaux tenus dans la Noue",
-                "Ils ne repartent plus entre deux passages."),
+                "Réunir trois niveaux de tribus dans la même vie",
+                "Ils t’attendent d’un passage à l’autre."),
             ["acte-premier-creusement"] = new(
                 "La roche cède",
                 "Creuser une fois plus bas",
                 "Le fond s’est ouvert. Il y avait de la place dessous."),
             ["acte-deux-bancs"] = new(
                 "Ils sont deux",
-                "Accueillir deux espèces dans la même vie",
+                "Accueillir deux tribus dans la même vie",
                 "Le second n’a pas fui en voyant le premier."),
             ["acte-trois-bancs"] = new(
                 "La Noue répond",
-                "Améliorer la loche de dix niveaux",
+                "Mener les loches au niveau 10",
                 "On ne peut plus les compter d’un seul regard."),
             ["acte-premier-palier-sature"] = new(
                 "Plein à ras",
-                "Mener un banc jusqu’à cent",
-                "Ce creux ne prend plus personne. Il faudra descendre."),
+                "Mener les vairons au niveau 100",
+                "On ne voit plus la roche derrière eux."),
+            ["acte-septieme-niveau"] = new(
+                "Ils se serrent",
+                "Mener les vairons au niveau 7",
+                "Il reste encore de l’eau autour."),
             ["acte-dixieme-niveau"] = new(
                 "La main est faite",
-                "Améliorer une espèce de dix niveaux",
-                "Le geste se répète tout seul, maintenant."),
+                "Mener les vairons au niveau 10",
+                "Tu n’as plus besoin d’y penser."),
 
             /* — Seuils, engendrés par gabarit ——————————————————————————————————————— */
             ["seuil-vairon-10"] = new("Dix vairons", "Dixième niveau", "Ils tiennent le banc ensemble."),
             ["seuil-vairon-25"] = new("Vingt-cinq vairons", "Vingt-cinquième niveau", "Le banc vire d’un seul tenant."),
             ["seuil-vairon-50"] = new("Cinquante vairons", "Cinquantième niveau", "On entend le courant qu’ils font."),
-            ["seuil-vairon-100"] = new("Cent vairons", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-vairon-100"] = new("Cent vairons", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-loche-10"] = new("Dix loches", "Dixième niveau", "Le fond est remué par en dessous."),
             ["seuil-loche-25"] = new("Vingt-cinq loches", "Vingt-cinquième niveau", "Elles ouvrent des passages qu’on n’a pas creusés."),
             ["seuil-loche-50"] = new("Cinquante loches", "Cinquantième niveau", "La vase ne tient plus en place."),
-            ["seuil-loche-100"] = new("Cent loches", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-loche-100"] = new("Cent loches", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-epinoche-10"] = new("Dix épinoches", "Dixième niveau", "Elles tiennent là où l’eau se charge."),
             ["seuil-epinoche-25"] = new("Vingt-cinq épinoches", "Vingt-cinquième niveau", "Rien ne les déloge du bord."),
             ["seuil-epinoche-50"] = new("Cinquante épinoches", "Cinquantième niveau", "L’eau lourde ne leur fait plus rien."),
-            ["seuil-epinoche-100"] = new("Cent épinoches", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-epinoche-100"] = new("Cent épinoches", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-chabot-10"] = new("Dix chabots", "Dixième niveau", "Chaque pierre a le sien."),
             ["seuil-chabot-25"] = new("Vingt-cinq chabots", "Vingt-cinquième niveau", "Le courant passe au-dessus d’eux sans les prendre."),
             ["seuil-chabot-50"] = new("Cinquante chabots", "Cinquantième niveau", "Le fond des galeries est tenu, pierre à pierre."),
-            ["seuil-chabot-100"] = new("Cent chabots", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-chabot-100"] = new("Cent chabots", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-lamproie-10"] = new("Dix lamproies", "Dixième niveau", "Elles s’accrochent à la roche, et elles attendent."),
             ["seuil-lamproie-25"] = new("Vingt-cinq lamproies", "Vingt-cinquième niveau", "Le courant tire. Elles ne lâchent rien."),
             ["seuil-lamproie-50"] = new("Cinquante lamproies", "Cinquantième niveau", "Les parois portent leurs marques."),
-            ["seuil-lamproie-100"] = new("Cent lamproies", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-lamproie-100"] = new("Cent lamproies", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-ombre-10"] = new("Dix ombres", "Dixième niveau", "On les voit passer, jamais arriver."),
             ["seuil-ombre-25"] = new("Vingt-cinq ombres", "Vingt-cinquième niveau", "Elles remontent le courant sans effort."),
             ["seuil-ombre-50"] = new("Cinquante ombres", "Cinquantième niveau", "Le noir des galeries a pris leur couleur."),
-            ["seuil-ombre-100"] = new("Cent ombres", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-ombre-100"] = new("Cent ombres", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-neonelle-10"] = new("Dix néonelles", "Dixième niveau", "Une première figure s’allume dans le noir."),
             ["seuil-neonelle-25"] = new("Vingt-cinq néonelles", "Vingt-cinquième niveau", "Elles écrivent plus vite qu’on ne lit."),
             ["seuil-neonelle-50"] = new("Cinquante néonelles", "Cinquantième niveau", "L’Aven a son ciel, maintenant."),
-            ["seuil-neonelle-100"] = new("Cent néonelles", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-neonelle-100"] = new("Cent néonelles", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-archer-10"] = new("Dix archers", "Dixième niveau", "Rien ne bouge sur le récif sans qu’ils le voient."),
             ["seuil-archer-25"] = new("Vingt-cinq archers", "Vingt-cinquième niveau", "Leurs traits se croisent sans se toucher."),
             ["seuil-archer-50"] = new("Cinquante archers", "Cinquantième niveau", "Le récif est tenu, de bout en bout."),
-            ["seuil-archer-100"] = new("Cent archers", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-archer-100"] = new("Cent archers", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-hachette-10"] = new("Dix hachettes", "Dixième niveau", "Un éclair, et elles sont ailleurs."),
             ["seuil-hachette-25"] = new("Vingt-cinq hachettes", "Vingt-cinquième niveau", "Leurs ventres renvoient une lumière qui n’est pas d’ici."),
             ["seuil-hachette-50"] = new("Cinquante hachettes", "Cinquantième niveau", "Elles regardent vers le haut, et elles attendent."),
-            ["seuil-hachette-100"] = new("Cent hachettes", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-hachette-100"] = new("Cent hachettes", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-torpillon-10"] = new("Dix torpillons", "Dixième niveau", "L’eau grésille autour d’eux."),
             ["seuil-torpillon-25"] = new("Vingt-cinq torpillons", "Vingt-cinquième niveau", "Un arc a frappé la roche. Elle en garde la trace."),
             ["seuil-torpillon-50"] = new("Cinquante torpillons", "Cinquantième niveau", "On sent leur foudre avant de les voir."),
-            ["seuil-torpillon-100"] = new("Cent torpillons", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-torpillon-100"] = new("Cent torpillons", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-givrin-10"] = new("Dix givrins", "Dixième niveau", "Le sillage gèle derrière eux."),
             ["seuil-givrin-25"] = new("Vingt-cinq givrins", "Vingt-cinquième niveau", "Une première tour de glace s’élève."),
             ["seuil-givrin-50"] = new("Cinquante givrins", "Cinquantième niveau", "La Fosse a ses rues, maintenant."),
-            ["seuil-givrin-100"] = new("Cent givrins", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-givrin-100"] = new("Cent givrins", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-aveugle-10"] = new("Dix aveugles-qui-chantent", "Dixième niveau", "On entend la Fosse avant de la voir."),
             ["seuil-aveugle-25"] = new("Vingt-cinq aveugles-qui-chantent", "Vingt-cinquième niveau", "Leurs chants dessinent les galeries."),
             ["seuil-aveugle-50"] = new("Cinquante aveugles-qui-chantent", "Cinquantième niveau", "Plus rien ici n’est sans nom."),
-            ["seuil-aveugle-100"] = new("Cent aveugles-qui-chantent", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-aveugle-100"] = new("Cent aveugles-qui-chantent", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-silure-10"] = new("Dix silures dormeurs", "Dixième niveau", "Un œil s’est ouvert, puis refermé."),
             ["seuil-silure-25"] = new("Vingt-cinq silures dormeurs", "Vingt-cinquième niveau", "Ils ont répondu à une question qu’on n’a pas posée."),
             ["seuil-silure-50"] = new("Cinquante silures dormeurs", "Cinquantième niveau", "Le fond de la Fosse respire, lentement."),
-            ["seuil-silure-100"] = new("Cent silures dormeurs", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-silure-100"] = new("Cent silures dormeurs", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-esturgeon-10"] = new("Dix esturgeons de quartz", "Dixième niveau", "La cuirasse brille sous le givre."),
             ["seuil-esturgeon-25"] = new("Vingt-cinq esturgeons de quartz", "Vingt-cinquième niveau", "Ils se souviennent de la Noue."),
             ["seuil-esturgeon-50"] = new("Cinquante esturgeons de quartz", "Cinquantième niveau", "La mémoire des eaux est gardée."),
-            ["seuil-esturgeon-100"] = new("Cent esturgeons de quartz", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-esturgeon-100"] = new("Cent esturgeons de quartz", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-cyprin-10"] = new("Dix cyprins de braise", "Dixième niveau", "L’eau chauffe autour d’eux."),
             ["seuil-cyprin-25"] = new("Vingt-cinq cyprins de braise", "Vingt-cinquième niveau", "Ils nagent là où rien d’autre ne tient."),
             ["seuil-cyprin-50"] = new("Cinquante cyprins de braise", "Cinquantième niveau", "La Faille rougeoie de leur nombre."),
-            ["seuil-cyprin-100"] = new("Cent cyprins de braise", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-cyprin-100"] = new("Cent cyprins de braise", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-salamandre-10"] = new("Dix salamandres de faille", "Dixième niveau", "Une branchie perdue a repoussé."),
             ["seuil-salamandre-25"] = new("Vingt-cinq salamandres de faille", "Vingt-cinquième niveau", "Le feu ne leur coûte rien."),
             ["seuil-salamandre-50"] = new("Cinquante salamandres de faille", "Cinquantième niveau", "Elles ont tout repris, et plus."),
-            ["seuil-salamandre-100"] = new("Cent salamandres de faille", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-salamandre-100"] = new("Cent salamandres de faille", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-dormeur-10"] = new("Dix dormeurs de boue", "Dixième niveau", "Des coques de boue cuite tapissent le fond."),
             ["seuil-dormeur-25"] = new("Vingt-cinq dormeurs de boue", "Vingt-cinquième niveau", "Un dormeur s’est réveillé changé."),
             ["seuil-dormeur-50"] = new("Cinquante dormeurs de boue", "Cinquantième niveau", "Ils savent ce que c’est, de rentrer."),
-            ["seuil-dormeur-100"] = new("Cent dormeurs de boue", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-dormeur-100"] = new("Cent dormeurs de boue", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-bichir-10"] = new("Dix bichirs-dragons", "Dixième niveau", "La vapeur monte des crêtes."),
             ["seuil-bichir-25"] = new("Vingt-cinq bichirs-dragons", "Vingt-cinquième niveau", "La Faille siffle de leurs souffles."),
             ["seuil-bichir-50"] = new("Cinquante bichirs-dragons", "Cinquantième niveau", "Les légendes nagent, ici."),
-            ["seuil-bichir-100"] = new("Cent bichirs-dragons", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-bichir-100"] = new("Cent bichirs-dragons", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-myxine-10"] = new("Dix myxines", "Dixième niveau", "Le sel prend là où elles passent."),
             ["seuil-myxine-25"] = new("Vingt-cinq myxines", "Vingt-cinquième niveau", "Plus rien ne s’ouvre sans elles."),
             ["seuil-myxine-50"] = new("Cinquante myxines", "Cinquantième niveau", "Elles gardent le passage, et elles attendent."),
-            ["seuil-myxine-100"] = new("Cent myxines", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-myxine-100"] = new("Cent myxines", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-chimere-10"] = new("Dix chimères", "Dixième niveau", "On ne sait jamais si elles sont là."),
             ["seuil-chimere-25"] = new("Vingt-cinq chimères", "Vingt-cinquième niveau", "Leurs yeux d’argent regardent ailleurs."),
             ["seuil-chimere-50"] = new("Cinquante chimères", "Cinquantième niveau", "Deux mondes, et elles nagent entre."),
-            ["seuil-chimere-100"] = new("Cent chimères", "Centième niveau", "Elles ne repartiront plus. Jamais."),
+            ["seuil-chimere-100"] = new("Cent chimères", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
             ["seuil-coelacanthe-10"] = new("Dix cœlacanthes", "Dixième niveau", "Des traces de pas au fond de la mer."),
             ["seuil-coelacanthe-25"] = new("Vingt-cinq cœlacanthes", "Vingt-cinquième niveau", "La mer close a ses gardiens."),
             ["seuil-coelacanthe-50"] = new("Cinquante cœlacanthes", "Cinquantième niveau", "Rien n’est plus vieux qu’eux, ici."),
-            ["seuil-coelacanthe-100"] = new("Cent cœlacanthes", "Centième niveau", "Ils ne repartiront plus. Jamais."),
+            ["seuil-coelacanthe-100"] = new("Cent cœlacanthes", "Centième niveau", "Toute la mare produit 3\u00A0% de plus, pour toujours."),
 
             /* — Franchissements ————————————————————————————————————————————————————— */
             ["franchissement-premiere-eclosion"] = new(
@@ -673,7 +658,7 @@ namespace IdlePond.Noyau.Donnees
                 "Les mêmes fonds, et plus vite."),
             ["franchissement-densite"] = new(
                 "La Noue est chargée",
-                "Charger le premier creux",
+                "Renaître après avoir creusé la Noue",
                 "Ce qui a été porté là y est resté."),
             ["franchissement-fond-de-la-mare"] = new(
                 "Le fond de la Noue",
@@ -733,8 +718,8 @@ namespace IdlePond.Noyau.Donnees
         static readonly IReadOnlyList<(Regex Motif, System.Func<int, TexteDeSucces> Texte)> GABARITS = new (Regex, System.Func<int, TexteDeSucces>)[]
         {
             (new Regex(@"^seuil-mare-(\d+)$", RegexOptions.CultureInvariant), n => new TexteDeSucces(
-                $"{n} dans la Noue",
-                $"{n} niveaux tenus, toutes espèces confondues",
+                $"{n} niveaux en tout",
+                $"Réunir {n} niveaux de tribus dans la même vie",
                 Tour(RAPPORTS_DE_MARE, n / 20))),
 
             (new Regex(@"^seuil-profondeur-(\d+)$", RegexOptions.CultureInvariant), n => new TexteDeSucces(
@@ -744,8 +729,8 @@ namespace IdlePond.Noyau.Donnees
 
             (new Regex(@"^seuil-palier-sature-(\d+)$", RegexOptions.CultureInvariant), _ => new TexteDeSucces(
                 "Un creux de plus est plein",
-                "Un creux qui ne prendra plus personne",
-                "Celui-là ne prendra plus personne.")),
+                "Mener au niveau 100 la tribu d’un creux",
+                "L’eau y est noire de monde.")),
         };
 
         /// <summary>
@@ -814,7 +799,7 @@ namespace IdlePond.Noyau.Donnees
             public const string JOURNAL_SUIVANT = "Suivant ›";
             public const string RETOUR_UN_CREUX = "Le peuple a creusé un creux de plus.";
             public const string RETOUR_CREUX = "Le peuple a creusé {0} creux de plus.";
-            public const string RETOUR_RALLIES = "Ralliés sans toi : {0}.";
+            public const string RETOUR_RALLIES = "Accueillies sans toi : {0}.";
             public const string RETOUR_UN_CRAN = "{0} : +1 niveau";
             public const string RETOUR_CRANS = "{0} : +{1} niveaux";
             public const string RETOUR_GRANDI_UNE_FOIS = "Tu as grandi une fois.";
@@ -902,7 +887,7 @@ namespace IdlePond.Noyau.Donnees
                 "L’un d’eux y a déposé une brindille.";
             public const string REFUGE_EFFET =
                 "À chaque renaissance, tu te réveilleras ici, et la Noue restera ouverte au-dessus de toi. " +
-                "Plus bas, tout se refermera. Les tribus, elles, seront à reconvaincre.";
+                "Plus bas, tout se refermera. Les tribus, elles, seront à accueillir de nouveau.";
             public const string REFUGE_UNE_FOIS = "Se paie une fois, en mana. Ne se perd jamais.";
             public const string AMENAGER = "Aménager";
             /// Le site n'est pas rouvert dans cette vie : le bouton attend.
@@ -951,7 +936,7 @@ namespace IdlePond.Noyau.Donnees
             /// La percée (2026-11-25) : le creux qui ouvre un nouveau lieu.
             public const string PERCER_VERS = "Percer vers {0}";
             /// Elle se ferme tant que tout le peuple du lieu ne suit pas le héros.
-            public const string RALLIER_POUR_PERCER = "Rallie d’abord {0}";
+            public const string RALLIER_POUR_PERCER = "Accueille d’abord {0}";
 
             /* — La renaissance ———————————————————————————————————————————————————— */
             public const string RENTRER_DANS_L_OEUF = "Rentrer dans l’œuf";
@@ -1053,7 +1038,8 @@ namespace IdlePond.Noyau.Donnees
             public const string RELIQUES_GARDEES_TOUTES = "{0} choisies — tu peux toutes les emporter";
             /// Revue Renaissance (#58) : avertir sans bloquer qu'on peut encore en choisir.
             public const string RELIQUES_ENCORE_A_CHOISIR = "Encore {0} à choisir. Celles que tu ne choisis pas restent ici.";
-            public const string EFFET_AUCUN = "rien d’autre qu’un souvenir";
+            /// Le centième niveau d'une tribu : le seul succès dont le moment rapporte (§2.C).
+            public const string EFFET_CENTIEME = "toute la mare produit {0} de plus, pour toujours";
             public const string EFFET_CREUSER = "creuser coûte {0} de moins";
             public const string EFFET_MONTER = "améliorer coûte {0} de moins";
             public const string EFFET_DEBLOQUER = "accueillir une espèce coûte {0} de moins";
@@ -1089,12 +1075,12 @@ namespace IdlePond.Noyau.Donnees
             public const string PORTEE = "Portée : {0}";
             public const string PORTEE_UNE_TRIBU = "une tribu";
             public const string RANG_SEUL = "rang {0}";
-            public const string TRIBU_RALLIEE = "Ralliée dans cette vie : son rang agit.";
-            public const string TRIBU_CONNUE_PAS_RALLIEE = "Connue, pas encore ralliée dans cette vie : son rang l’attend.";
-            public const string TRIBU_APERCUE_PAS_RALLIEE = "Aperçue, pas encore ralliée : son nom viendra avec elle.";
+            public const string TRIBU_RALLIEE = "Accueillie dans cette vie : son rang agit.";
+            public const string TRIBU_CONNUE_PAS_RALLIEE = "Connue, pas encore accueillie dans cette vie : son rang l’attend.";
+            public const string TRIBU_APERCUE_PAS_RALLIEE = "Aperçue, pas encore accueillie : son nom viendra avec elle.";
             public const string TRIBU_APERCUE_NOM = "Une tribu aperçue {0}";
             public const string APERCU_MULTIPLICATEUR = "×{0} » ×{1} sur ce qu’elle capte";
-            public const string EFFET_DE_FOND_DE_L_EAU = "Rien ne capte encore : l’effet agira dès qu’une tribu sera ralliée.";
+            public const string EFFET_DE_FOND_DE_L_EAU = "Rien ne capte encore : l’effet agira dès qu’une tribu sera accueillie.";
             /* — L'œuf en deux pages (ticket #58) ———————————————————————————————————— */
             public const string PAGE_DE_L_OEUF_RENTRER = "Préparer la renaissance";
             public const string PAGE_DE_L_OEUF_SOUFFLE = "Dépenser le Souffle";
@@ -1140,14 +1126,12 @@ namespace IdlePond.Noyau.Donnees
             public const string DEBLOQUER = "Débloquer";
             /* Arbitrage du 2026-12-09 (ticket #32) : Explorer ne garde que les destinations. */
             public const string SOUS_TITRE_DEBLOQUER = "La carte, les lieux atteints, et ce qu’il faut pour aller plus loin";
-            /* Ticket #32, arbitrage du 2026-12-09 : la gestion locale dans Mare, deux onglets ;
-               les techniques, qui valent partout, chez le héros. */
+            /* Ticket #32, arbitrage du 2026-12-09 : la gestion locale dans Mare, deux onglets. */
             public const string MARE_TERRITOIRE_GERE = "Territoire géré : {0}";
             public const string MARE_CONTEXTE = "Observé : {0} · Héros : {1}";
             public const string MARE_OBSERVER_LE_TERRITOIRE = "Observer ce territoire";
             public const string PAGE_DE_LA_MARE_TRIBUS = "Tribus";
             public const string PAGE_DE_LA_MARE_AMELIORATIONS = "Améliorations";
-            public const string TECHNIQUES = "Techniques";
             public const string PORTEE_PARTOUT = "Tous les lieux";
             public const string REDUCTION_NIVEAU = "Niveau {0} / {1}";
             /// L'en-tête d'une amélioration de lieu (2026-12-23) : le gain réel du prochain rang, puis ce qu'elle touche.
@@ -1212,10 +1196,8 @@ namespace IdlePond.Noyau.Donnees
             };
             public const string AVANT_D_ELARGIR_UN = "Encore une amélioration de la Noue avant qu’elle s’élargisse.";
             public const string AVANT_D_ELARGIR = "Encore {0} améliorations de la Noue avant qu’elle s’élargisse.";
-            public const string TECHNIQUE_S_OUVRE_A = "s’ouvre à {0} creux ouverts";
             public const string LIEU_FERME_CONDITION = "s’ouvre au fond de {0}, quand tout son peuple te suit";
-            public const string BONUS_DU_LIEU_EXPLIQUE = "Ils ne valent que pour leur lieu, et restent ici quand tu rentres dans l’œuf.";
-            public const string TECHNIQUES_EXPLIQUE = "Elles valent partout, et restent ici quand tu rentres dans l’œuf.";
+            public const string BONUS_DU_LIEU_EXPLIQUE = "Elles ne valent que pour leur lieu, et pour cette vie.";
             public const string RANG_SUR = "rang {0} / {1}";
             public const string ACHETER = "Acheter";
             public const string AU_MAXIMUM = "max";
@@ -1285,7 +1267,7 @@ namespace IdlePond.Noyau.Donnees
             /* Ticket #40 : l'objectif de la mare, un seul, tiré de l'état. */
             public const string OBJECTIF = "Objectif";
             public const string OBJECTIF_PREMIERE_TRIBU = "Accueillir un premier banc";
-            public const string OBJECTIF_RALLIER = "Rallier {0} pour percer vers {1}";
+            public const string OBJECTIF_RALLIER = "Accueillir {0} pour percer vers {1}";
             public const string OBJECTIF_PERCER = "Percer vers {0}";
             public const string OBJECTIF_EXPLORER = "Explorer {0} jusqu’au bout";
             public const string OBJECTIF_EXPLORER_DERNIER = "Creuser {0} jusqu’au bout";

@@ -100,7 +100,7 @@ namespace IdlePond.Tests
                 Assert.That(texte.Condition, Is.Not.Empty, succes.Id);
                 Assert.That(texte.Rapport, Is.Not.Empty, succes.Id);
             }
-            Assert.That(RegistreDesBonus.DuLieu("aven").Count, Is.EqualTo(4));
+            Assert.That(RegistreDesBonus.DuLieu("aven").Count, Is.EqualTo(1));
             foreach (var bonus in RegistreDesBonus.DuLieu("aven"))
                 Assert.That(Textes.DuBonus(bonus.Id), Is.Not.SameAs(Textes.BONUS_INCONNU), bonus.Id);
             foreach (var relique in Reliques.DuLieu("aven"))

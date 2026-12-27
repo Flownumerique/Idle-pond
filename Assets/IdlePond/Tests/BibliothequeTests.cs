@@ -74,9 +74,9 @@ namespace IdlePond.Tests
             Assert.That(Bibliotheque.EffetDe(EffetDeSucces.ReductionCout(TermeDeFormule.CoutCreuser, 0.025)), Is.EqualTo("creuser coûte 2,5 % de moins"));
             Assert.That(Bibliotheque.EffetDe(EffetDeSucces.Plafond(TermeDeFormule.ContenanceDeDepart, 0.1)), Is.EqualTo("capacité de mana +10 %"));
             Assert.That(Bibliotheque.EffetDe(EffetDeSucces.Verbe(CapaciteId.CreusementAuto)), Is.EqualTo(Textes.Ecran.EFFET_VERBE));
-            Assert.That(Bibliotheque.EffetDe(null), Is.EqualTo(Textes.Ecran.EFFET_AUCUN));
+            Assert.That(Bibliotheque.EffetDe(null), Is.Null);
             foreach (var succes in RegistreDesSucces.Tous)
-                Assert.That(Bibliotheque.EffetDe(succes.Effet), Is.Not.Empty, succes.Id);
+                Assert.That(Bibliotheque.EffetDe(succes.Effet), Is.Null, succes.Id + " : un succès marque un moment");
         }
 
         [Test, Description("le détail : le rapport et la vie seulement une fois arrivé ; la condition toujours")]
@@ -92,6 +92,9 @@ namespace IdlePond.Tests
             var acquis = new Dictionary<string, EntreeDeSucces>(etat.Permanent.Succes) { [succes.Id] = new EntreeDeSucces(2, PalierDeVoix.Pente) };
             var apres = Bibliotheque.Detail(etat with { Permanent = etat.Permanent with { Succes = acquis } }, succes);
             Assert.That(apres.Rapport, Is.EqualTo(Textes.DuSucces(succes.Id).Rapport));
+            Assert.That(avant.Effet, Is.Null);
+            var centieme = RegistreDesSucces.Tous.First(s => s.Id == "seuil-vairon-100");
+            Assert.That(Bibliotheque.Detail(etat, centieme).Effet, Is.EqualTo("toute la mare produit 3\u00A0% de plus, pour toujours"));
             Assert.That(apres.NoteDansLaVie, Is.EqualTo(3), "noté pendant la troisième vie : deux renaissances avant");
         }
 

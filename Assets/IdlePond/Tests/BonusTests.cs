@@ -11,10 +11,9 @@ using Decimal = IdlePond.Noyau.Decimal;
 namespace IdlePond.Tests
 {
     /// <summary>
-    /// Les bonus de lieu et les techniques — spec du 2026-10-10, l'onglet « Débloquer ».
+    /// Les bonus de lieu — spec du 2026-10-10.
     ///
-    /// Des achats au mana, perdus à la renaissance. Un bonus de lieu ne touche que son lieu ;
-    /// une technique vaut partout. Les règles du canon qui les bornent sont dans CanonTests.
+    /// Des achats au mana, perdus à la renaissance, qui ne touchent que leur lieu. Les règles du canon qui les bornent sont dans CanonTests.
     /// </summary>
     public class BonusTests
     {
@@ -90,8 +89,11 @@ namespace IdlePond.Tests
             Comparateur.ComparerATolerance(apres.Cycle.ManaCourant, avant.Cycle.ManaCourant.Sub(cout));
             Comparateur.ComparerATolerance(Economie.CoutDeBonus(apres, bonus), cout.Mul(bonus.RatioDePrix ?? Constantes.RATIO_COUT_DE_BONUS));
             // Un bonus sans ratio propre suit le ratio commun.
-            var roche = B("gour-roche-tendre");
-            Assert.That(roche.RatioDePrix, Is.Null);
+            var courant = B("gour-courant");
+            Assert.That(courant.RatioDePrix, Is.Null);
+            var auGour = Creusee(Assises.ParId("gour").IndexPremierPalier + courant.MaitriseRequise);
+            Comparateur.ComparerATolerance(Economie.CoutDeBonus(Reducteur.AcheterUnBonus(auGour, courant.Id), courant),
+                Economie.CoutDeBonus(auGour, courant).Mul(Constantes.RATIO_COUT_DE_BONUS));
         }
 
         [Test, Description("le premier rang coûte son prix propre, sinon ce que coûte creuser son palier de prix")]
@@ -136,8 +138,8 @@ namespace IdlePond.Tests
         public void Un_bonus_d_un_lieu_pas_encore_atteint_est_refuse()
         {
             var etat = Creusee(3);
-            Assert.That(Economie.BonusOuvert(etat, B("gour-roche-tendre")), Is.False);
-            Assert.That(Reducteur.AcheterUnBonus(etat, "gour-roche-tendre"), Is.SameAs(etat));
+            Assert.That(Economie.BonusOuvert(etat, B("gour-courant")), Is.False);
+            Assert.That(Reducteur.AcheterUnBonus(etat, "gour-courant"), Is.SameAs(etat));
         }
 
         [Test, Description("un bonus s'ouvre à sa maîtrise : les paliers ouverts dans son lieu")]
@@ -185,9 +187,10 @@ namespace IdlePond.Tests
         public void La_table_des_rangs_suit_l_ordre_du_registre()
         {
             var etat = Creusee();
-            var a = Reducteur.AcheterUnBonus(Reducteur.AcheterUnBonus(etat, "technique-pelle"), "noue-vase");
-            var b = Reducteur.AcheterUnBonus(Reducteur.AcheterUnBonus(etat, "noue-vase"), "technique-pelle");
+            var a = Reducteur.AcheterUnBonus(Reducteur.AcheterUnBonus(etat, "noue-herbier"), "noue-vase");
+            var b = Reducteur.AcheterUnBonus(Reducteur.AcheterUnBonus(etat, "noue-vase"), "noue-herbier");
             Assert.That(a.Cycle.Bonus.Keys.ToList(), Is.EqualTo(b.Cycle.Bonus.Keys.ToList()));
+            Assert.That(a.Cycle.Bonus.Count, Is.EqualTo(2));
             Assert.That(a.Cycle.Bonus.Keys.First(), Is.EqualTo("noue-vase"));
         }
 
@@ -218,33 +221,6 @@ namespace IdlePond.Tests
             }
         }
 
-        [Test, Description("un bonus de coût de lieu ne baisse que ce qui se paie dans son lieu")]
-        public void Un_bonus_de_cout_de_lieu_ne_baisse_que_ce_qui_se_paie_dans_son_lieu()
-        {
-            // Le Gour garde ses remises (le pilote de la Noue passe seul en production, #162).
-            var etat = Creusee(13);
-            var avec = AvecRangs(etat, ("gour-roche-tendre", 2), ("gour-vasques", 1), ("gour-abris", 1));
-            Comparateur.ComparerATolerance(Economie.CoutDeDescente(avec, 8), Economie.CoutDeDescente(etat, 8).Mul(0.92 * 0.92));
-            Assert.That(Economie.CoutDeDescente(avec, 19).Eq(Economie.CoutDeDescente(etat, 19)), Is.True);
-            var loche = Especes.ParId("loche");
-            var chabot = Especes.ParId("chabot");
-            Comparateur.ComparerATolerance(Economie.CoutDeNiveau(avec, chabot, 3), Economie.CoutDeNiveau(etat, chabot, 3).Mul(0.9));
-            Assert.That(Economie.CoutDeNiveau(avec, loche, 3).Eq(Economie.CoutDeNiveau(etat, loche, 3)), Is.True);
-            Comparateur.ComparerATolerance(Economie.CoutDeDeblocage(avec, chabot), Economie.CoutDeDeblocage(etat, chabot).Mul(0.8));
-            Assert.That(Economie.CoutDeDeblocage(avec, loche).Eq(Economie.CoutDeDeblocage(etat, loche)), Is.True);
-        }
-
-        [Test, Description("une technique de coût vaut partout")]
-        public void Une_technique_de_cout_vaut_partout()
-        {
-            var etat = Creusee(4);
-            var avec = AvecRangs(etat, ("technique-pelle", 3), ("technique-croissance", 1));
-            var facteur = System.Math.Pow(0.92, 3);
-            Comparateur.ComparerATolerance(Economie.CoutDeDescente(avec, 4), Economie.CoutDeDescente(etat, 4).Mul(facteur));
-            Comparateur.ComparerATolerance(Economie.CoutDeDescente(avec, 12), Economie.CoutDeDescente(etat, 12).Mul(facteur));
-            Comparateur.ComparerATolerance(Economie.CoutDeCroissance(avec, 3), Economie.CoutDeCroissance(etat, 3).Mul(0.95));
-        }
-
         [Test, Description("#163 : Patience n'est plus une technique ; le plafond d'absence est à l'arbre seul")]
         public void Patience_n_est_plus_une_technique()
         {
@@ -253,29 +229,22 @@ namespace IdlePond.Tests
                 Is.EqualTo(Constantes.CAP_HORS_LIGNE_HEURES_INITIAL).Within(1e-9));
         }
 
-        [Test, Description("#163 : l'approche ne s'ouvre qu'à dix creux, la deuxième tribu du Gour")]
-        public void L_approche_s_ouvre_a_la_deuxieme_tribu_du_Gour()
-        {
-            var approche = RegistreDesBonus.ParId("technique-approche");
-            Assert.That(approche.MaitriseRequise, Is.EqualTo(Especes.ParId("chabot").Palier + 1));
-        }
-
         /* ─── La renaissance et la sauvegarde ─────────────────────────────────── */
 
         [Test, Description("les bonus se perdent à la renaissance")]
         public void Les_bonus_se_perdent_a_la_renaissance()
         {
-            var etat = AvecRangs(Creusee(), ("noue-vase", 2), ("technique-pelle", 1));
+            var etat = AvecRangs(Creusee(), ("noue-vase", 2), ("gour-courant", 1));
             Assert.That(Renaissance.Renaitre(etat).Cycle.Bonus, Is.Empty);
         }
 
         [Test, Description("la sauvegarde garde les rangs, et une save sans bonus se lit comme une vie neuve")]
         public void La_sauvegarde_garde_les_rangs()
         {
-            var etat = AvecRangs(Creusee(), ("noue-vase", 2), ("technique-pelle", 1));
+            var etat = AvecRangs(Creusee(), ("noue-vase", 2), ("gour-courant", 1));
             var relu = Persistance.Deserialiser(Persistance.Serialiser(etat), Reducteur.EtatInitial(1));
             Assert.That(relu.Cycle.Bonus["noue-vase"], Is.EqualTo(2));
-            Assert.That(relu.Cycle.Bonus["technique-pelle"], Is.EqualTo(1));
+            Assert.That(relu.Cycle.Bonus["gour-courant"], Is.EqualTo(1));
 
             var save = Persistance.Serialiser(etat);
             ((JObject)save.Contenu["cycle"]).Remove("bonus");
@@ -336,7 +305,7 @@ namespace IdlePond.Tests
         [Test, Description("le pas ne touche pas aux bonus : un pas de 8 h vaut 480 pas d'une minute")]
         public void Le_pas_ne_touche_pas_aux_bonus()
         {
-            var etat = AvecRangs(EtatDeTravail.Creer(), ("noue-herbier", 2), ("technique-pelle", 1));
+            var etat = AvecRangs(EtatDeTravail.Creer(), ("noue-herbier", 2), ("gour-courant", 1));
             var unPas = Reducteur.Tick(etat, 8 * 3600);
             var pasAPas = etat;
             for (var i = 0; i < 480; i++) pasAPas = Reducteur.Tick(pasAPas, 60);

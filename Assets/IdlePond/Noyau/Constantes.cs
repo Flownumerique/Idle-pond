@@ -775,16 +775,7 @@ namespace IdlePond.Noyau
         public const double CADENCE_MAX_ENTRE_SUCCES_SECONDES = 5 * 60;
         public const double FENETRE_DU_PLANCHER_DE_CADENCE_SECONDES = 30 * 60;
 
-        /// <summary>
-        /// [P] graine — PART retirée d'un coût par un succès de la Noue.
-        ///
-        /// Petite, et volontairement : le §7.2 rappelle qu'une réduction de coût vaut
-        /// `log_g(1/c)` paliers d'avance, soit un décalage additif qui ne compose pas.
-        /// Le registre entier de la Noue pèse moins d'un palier. À mesurer en v0.3.
-        /// </summary>
-        public const double PART_REMISE_D_UN_SUCCES = 0.02;
-
-        /* ─── Bonus de lieu et techniques — spec du 2026-10-10 ─────────────────────*/
+        /* ─── Bonus de lieu — spec du 2026-10-10 ─────────────────────*/
 
         /// <summary>
         /// [P] graine — prix du premier rang d'un bonus, en fraction du coût de creuser son
