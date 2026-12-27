@@ -1117,14 +1117,14 @@ namespace IdlePond.Noyau.Donnees
             public const string MARQUES_NOTE_CROISSANCE = "Grandir est autre chose : c’est la forme de ton corps, pas une marque d’un lieu.";
             public const string MARQUES_NOTE_EVEIL = "L’éveil aussi : il vient de tes renaissances (runes, voile, anneau, étoiles), pas des lieux.";
             /// Le tiroir « Toi » : ce que le héros a appris, et ce qui vient ensuite.
-            public const string SAVOIR_TITRE = "Ce que tu sais";
+            public const string SAVOIR_TITRE = "Tes habitudes";
             /// D (#164) : la pause générale des automatismes.
             public const string AUTOMATISMES_PAUSE = "Tout faire à la main";
-            public const string AUTOMATISMES_REPRISE = "Laisser faire ce que tu sais";
+            public const string AUTOMATISMES_REPRISE = "Laisser faire tes habitudes";
             public const string AUTOMATISMES_EN_PAUSE = "Rien ne se fait seul : tes demandes attendent.";
             public const string SAVOIR_RIEN_ENCORE = "Rien encore. Ça vient en faisant.";
-            public const string SAVOIR_PROCHAIN = "Encore {0} espèces à accueillir, et tu en sauras plus.";
-            public const string SAVOIR_PROCHAIN_UN = "Encore une espèce à accueillir, et tu en sauras plus.";
+            public const string SAVOIR_PROCHAIN = "Encore {0} espèces à accueillir, et tu prendras une habitude de plus.";
+            public const string SAVOIR_PROCHAIN_UN = "Encore une espèce à accueillir, et tu prendras une habitude de plus.";
             public const string AMELIORER_UNE_ESPECE = "Améliorer {0}";
             public const string JAMAIS = "jamais";
             public const string FOIS = "{0} fois";
@@ -1231,7 +1231,7 @@ namespace IdlePond.Noyau.Donnees
             public const string DOCK_OEUF = "L’œuf";
 
             /* — Ce qu'un tiroir dit sous son titre ————————————————————————————————— */
-            public static readonly string SOUS_TITRE_TOI = Constantes.CONTENANCE_ACTIVE ? "Ton mana par seconde, et ce que rester t’a déjà gagné" : "Ton mana par seconde, ce que tu sais, d’où viennent tes chiffres";
+            public static readonly string SOUS_TITRE_TOI = Constantes.CONTENANCE_ACTIVE ? "Ton mana par seconde, et ce que rester t’a déjà gagné" : "Ton mana par seconde, tes habitudes, d’où viennent tes chiffres";
             public const string SOUS_TITRE_ESPECES = "Ceux qui vivent ici, et ce qui améliore le lieu";
             public const string SOUS_TITRE_OEUF = "Ce que tu emportes, ce que tu laisses";
             public const string SOUS_TITRE_JOURNAL = "Ceux qu’il a rencontrés, ce qu’il sait";
@@ -1486,7 +1486,7 @@ namespace IdlePond.Noyau.Donnees
             public const string TERME_ACQUIS_DE_SEJOUR = "acquis_de_sejour";
             public const string SOURCE_RENAISSANCES = "fixée à ta dernière renaissance";
             public const string SOURCE_SEJOUR = "ce que rester a ajouté, perdu en rentrant sauf ce qui se fixe";
-            public const string SOURCE_SAVOIR = "un savoir appris";
+            public const string SOURCE_SAVOIR = "une habitude prise";
             /// Ticket #47 : sur quoi une ligne agit, et combien de temps elle tient.
             public const string PORTEE_TOUTE_LA_MARE = "toute la mare";
             public const string PORTEE_UNE_TRIBU_OU_UN_LIEU = "une tribu ou un lieu";

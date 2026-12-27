@@ -37,6 +37,26 @@ namespace IdlePond.Tests
             Assert.That(Textes.DuNoeud(elan.Id).Effet, Does.Contain("niveau " + Nombre(elan.Effet.Facteur)));
         }
 
+        [Test, Description("la boucle des reliques : savoirs, habitudes, corail et règles de reliques disent la vraie valeur")]
+        public void La_boucle_des_reliques_dit_ses_vraies_valeurs()
+        {
+            var e = Reducteur.EtatInitial(7, Constantes.NOMBRE_DE_PALIERS, Constantes.REGLAGE_CANONIQUE with { BoucleDesReliques = true });
+            e = BoucleDesReliques.Avec(e, BoucleDesReliques.Acquis(e));
+            foreach (var s in RegistreDesSavoirs.Tous)
+            {
+                var su = BoucleDesReliques.Avec(e, BoucleDesReliques.Acquis(e) with { Savoirs = new[] { s.Id } });
+                Assert.That(TextesDeLaBoucle.EffetDuSavoir(s), Does.Contain("×" + Nombre(BoucleDesReliques.ForceDuSavoir(su))), s.Id);
+            }
+            var places = 1;
+            foreach (var n in RegistreDuCorail.Tous.Where(n => n.Effet == EffetDeCorail.UneGardeDePlus))
+                Assert.That(TextesDeLaBoucle.EffetDuNoeudDeCorail(n), Does.Contain($" {++places} "), n.Id);
+            // Ces trois habitudes ne montent plus la production dans la boucle : leur texte ne promet aucun facteur.
+            foreach (var id in new[] { "renaissance-heure", "renaissance-ce-qui-reste", "renaissance-coquille" })
+                Assert.That(TextesDeLaBoucle.EffetDeLHabitude(id), Is.Not.Null.And.Not.Contains("×"), id);
+            foreach (var c in RegistreDesFouilles.Toutes.Where(c => c.Regle != RegleDeRelique.Aucune))
+                Assert.That(TextesDeLaBoucle.RegleDeLaRelique(c.Regle), Is.Not.Null.And.Not.Empty, c.Relique);
+        }
+
         [Test, Description("les améliorations de Souffle disent la part que l'économie applique")]
         public void Les_ameliorations_de_Souffle_disent_leur_part()
         {

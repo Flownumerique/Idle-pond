@@ -873,7 +873,7 @@ vaut pour cette vie ou pour toujours (`TextesVraisTests`).
 
 | Fiction | Écran | Code |
 |---|---|---|
-| Ce que le héros a appris en faisant, pour toujours | **ce que tu sais** | `NoeudsTechnique`, `Technique.Apprendre()` |
+| Ce que le héros a appris en faisant, pour toujours | **tes habitudes** (« ce que tu sais » jusqu'au 2026-12-27 : « savoir » nomme désormais ce que rapportent les voyages) | `NoeudsTechnique`, `Technique.Apprendre()` |
 | Une chose apprise | son nom propre (« Les habitudes tiennent ») | `NoeudTechnique` |
 | Ce qui se fait seul une fois appris | — (ça se voit) | `CapaciteId`, `Automatismes` |
 

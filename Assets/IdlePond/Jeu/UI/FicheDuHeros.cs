@@ -39,7 +39,7 @@ namespace IdlePond.Jeu.UI
         readonly Label retours;
         readonly Label bloque;
 
-        // « Ce que tu sais » : une ligne par nœud de l'arbre de technique, créée une fois et
+        // « Tes habitudes » : une ligne par nœud de l'arbre de technique, créée une fois et
         // montrée quand le nœud est appris ; puis ce qu'il reste à faire pour le suivant.
         readonly List<(NoeudTechnique Noeud, VisualElement Ligne)> savoirs = new List<(NoeudTechnique, VisualElement)>();
         readonly Label savoirProchain;

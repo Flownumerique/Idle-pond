@@ -262,7 +262,7 @@ Les six règles validées par l'auteur, sur le réglage de la septième.
 | Scénario | Creux 62 | Vies | Vies vides |
 |---|---|---|---|
 | Septième simulation, voyages relancés aussitôt | 18,9 h | 20 | 1 |
-| **Les six règles** | **16,7 h** | 14 | 0 |
+| **Les six règles** (vrai noyau : 23,2 h, 16 vies, 1 vide — Finding 30) | **16,7 h** | 14 | 0 |
 | … Noue seule (une seule tribu fouille) | 17,6 h | 17 | 0 |
 | … Gour seul (traverser deux lieux) | 17,3 h | 17 | 0 |
 | … Aven seul (recreuser) | 18,7 h | 17 | 0 |

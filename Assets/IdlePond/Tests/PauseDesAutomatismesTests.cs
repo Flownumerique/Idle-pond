@@ -5,7 +5,7 @@ using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Tests
 {
-    /// #164, décision D : la pause générale se trouve dans « Ce que tu sais », dès qu'un verbe agit seul.
+    /// #164, décision D : la pause générale se trouve dans « Tes habitudes », dès qu'un verbe agit seul.
     public class PauseDesAutomatismesTests
     {
         static bool Montre(VisualElement e) => e.style.display != DisplayStyle.None;

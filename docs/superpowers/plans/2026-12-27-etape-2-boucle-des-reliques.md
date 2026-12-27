@@ -203,7 +203,7 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 
 ## Où on en est (2026-12-27)
 
-Tâches 1 à 6 codées, **boucle éteinte**. Suite pure : 708 réussis, 0 échec, 16 ignorés. **Aucun écran n'a été vu** : Unity n'était pas
+Tâches 1 à 6 codées, **boucle éteinte**. Suite pure : 709 réussis, 0 échec, 16 ignorés. **Aucun écran n'a été vu** : Unity n'était pas
 disponible, l'interface a seulement été compilée contre des références d'Unity 2021.3.
 
 | Joueur simulé, vrai noyau | Temps | Vies | Vies vides |
@@ -220,8 +220,7 @@ disponible, l'interface a seulement été compilée contre des références d'Un
 - Un lieu fouillé ne se visite pas : le joueur doit visiter un lieu avant d'y ouvrir une longue fouille. Le bouton de départ le dit.
 - Le test de non-impasse brise tout pendant huit vies, et non vingt.
 
-**Reste avant la bascule** : les six pages du Carnet, « Connaissances » → « Habitudes », les textes de la boucle dans
-`TextesVraisTests`, une icône pour chacune des six reliques de voyage (une étincelle en attendant).
+**Reste avant la bascule** : les six pages du Carnet, une icône pour chacune des six reliques de voyage (une étincelle en attendant).
 
 ## Tâche 1 — Données et état, sans effet
 
@@ -328,9 +327,9 @@ chiffre, et « pour cette vie » ou « pour toujours ».
   une tribu. » Rien ne s'affiche avant le premier retour de voyage.
 - [x] **Les trois murs du savoir**, sous le bouton de percée et dans l'objectif : « Plus bas, l'eau gèle. Il faut savoir tenir au froid. »
   Un toucher mène aux savoirs, ou à l'expédition s'il en manque.
-- [ ] « Connaissances » devient « Habitudes » à l'écran ; aucun identifiant ne change.
+- [x] « Connaissances » devient « Habitudes » à l'écran (le titre affiché était « Ce que tu sais ») ; aucun identifiant ne change.
 - [x] Lexique : « corail » et « fragment » entrent au Codex §5 et sortent des mots morts (`LexiqueTests`). « Prestige » y reste.
-- [ ] `TextesVraisTests` couvre les reliques, les nœuds du corail et les trois connaissances.
+- [x] `TextesVraisTests` couvre les reliques, les nœuds du corail et les trois connaissances.
 
 Pas de nouveau dessin : les dix-sept cavités neuves n'existent que dans leur fiche. Seul le passage des loches se voit dans la
 scène. Liste des dessins à prévoir pour l'étape 3.
@@ -364,7 +363,7 @@ reliques par lieu ou par tribu, exploit qui rend une relique, amélioration des 
 ## Tâche 8 — Mesurer et mettre les documents d'accord
 
 - [x] Finding 30 dans `docs/RESULTATS.md` : règles changées, temps, vies, vies vides, joueur qui brise tout.
-- [ ] Codex, GDD, noyau, BACKEND, ROADMAP, README : amendements datés. Retirer « décidé, pas encore codé » là où c'est codé.
+- [x] Codex, GDD, noyau, ROADMAP (BACKEND et README décrivent le jeu allumé : à la bascule) : amendements datés. Retirer « décidé, pas encore codé » là où c'est codé.
 - [ ] **[Unity]** suites EditMode et PlayMode ; captures : cavité avant, pendant et après, murs des percées, œuf, corail.
 - [ ] **[Auteur]** jouer une partie neuve jusqu'à la vie 5, avec la grille ci-dessous.
 
