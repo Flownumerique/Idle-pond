@@ -15,15 +15,17 @@ cp "$ici/Experience.cs" "$travail/"; cp "$ici/Simulation.csproj.modele" "$travai
 # Chaque insertion doit trouver sa ligne une fois exactement : sinon le noyau a changé, on s'arrête.
 python3 - "$travail" <<'P'
 import sys
-def poser(f, avant, apres):
+def poser(f, avant, apres, fois=1):
     p=f"{sys.argv[1]}/{f}"; s=open(p,encoding="utf-8-sig").read()
-    if s.count(avant)!=1: sys.exit(f"{f} : {s.count(avant)} fois « {avant} », le noyau a changé")
+    if s.count(avant)!=fois: sys.exit(f"{f} : {s.count(avant)} fois « {avant} », le noyau a changé")
     open(p,"w",encoding="utf-8").write(s.replace(avant,apres))
 E="IdlePond.Experience."
 poser("Noyau/Economie.cs",".Mul(Constantes.ECHELLE_DE_PRODUCTION);\n\n",f".Mul(Constantes.ECHELLE_DE_PRODUCTION).Mul({E}Force);\n\n")
 poser("Noyau/Economie.cs","if (Expeditions.EnVoyage(etat, espece.Id)) return new Decimal(0);",f"if (Expeditions.EnVoyage(etat, espece.Id) || {E}Fouille(espece.Assise)) return new Decimal(0);")
 poser("Noyau/Economie.cs","PerceeOuverte(EtatJeu etat) => ",f"PerceeOuverte(EtatJeu etat) => {E}RocheOuverte(etat.Cycle.PaliersOuverts) && ")
 poser("Noyau/Constantes.cs","const double HERITAGE_PAR_PALIER = 1.4",f"static double HERITAGE_PAR_PALIER => {E}Memoire")
+poser("Noyau/Densite.cs","- Constantes.MARGE_D_HERITAGE);",f"- {E}Marge(Constantes.MARGE_D_HERITAGE));")
+poser("Noyau/Donnees/NoeudsTechnique.cs","Constantes.HERITAGE_PAR_PALIER",f"{E}NoeudsDeMemoire",3)
 poser("Simulateur/Simulateur.cs","static EtatJeu DepenserSelonLaPolitique","public static EtatJeu DepenserSelonLaPolitique")
 import os, re
 if os.environ.get("NETTOYE"):

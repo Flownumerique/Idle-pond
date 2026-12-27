@@ -50,3 +50,20 @@ jeu-actuel-memoire-1.2 fouille=0 memoire=1.2
 3-briser-tout perteAuMur=0.6 garder=0
 3-sans-corail perteAuMur=0.6 corail=0
 3-sans-bonus-ni-reliques fouille=0 memoire=1 expeditions=1
+# ── Quatrième simulation : l'étape 2 seule, six cavités (Noue, Gour), jusqu'au creux 62 ──
+4-jeu-actuel fouille=0 memoire=1.4 expeditions=1 but=62
+4-sans-bonus perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1
+4-retenu perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 detail=1
+4-bonus-1.3 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62
+4-bonus-1.4 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.4 memoireDepuis=18 but=62
+4-bonus-1.4-des-24 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.4 memoireDepuis=24 but=62
+4-obstine perteAuMur=0.15 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62
+4-travail-20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 travail=288000
+4-travail+20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 travail=432000
+4-force-basse perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 force1=1.8 force3=2.2
+4-force-haute perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 force1=2.2 force3=2.8
+4-sans-corail perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 corail=0
+4-briser-tout perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 garder=0
+4-briser-puis-garder perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.35 memoireDepuis=18 but=62 garder=0 raison=20
+4-douze-briser-puis-garder perteAuMur=0.6 garder=0 raison=20
+4-douze-garde-la-plus-faible perteAuMur=0.6 garder=0 auMoinsUne=1

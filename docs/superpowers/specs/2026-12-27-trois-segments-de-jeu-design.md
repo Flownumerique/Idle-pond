@@ -428,8 +428,8 @@ Chaque étape se joue seule et se juge sur les critères du §3 avant la suivant
    **Codé le 2026-12-27** (reste la vérification dans Unity).
    Plan : `docs/superpowers/plans/2026-12-27-etape-1-nettoyer.md`.
 2. **La boucle entière en petit** : six cavités (Noue, Gour), garder ou briser, les premiers nœuds du
-   corail, le mur de l'Aven. **Le bonus de profondeur disparaît ici**, pas avant : seul, son retrait
-   bloque le jeu. C'est ici qu'on saura si le segment II est amusant.
+   corail, le mur de l'Aven. **Le bonus de profondeur disparaît ici** dans la Noue et le Gour ; plus bas, il
+   reste réduit jusqu'à l'étape 3, sans quoi le jeu bloque au creux 35 (à valider par l'auteur). Plan : `docs/superpowers/plans/2026-12-27-etape-2-boucle-des-reliques.md`. C'est ici qu'on saura si le segment II est amusant.
 3. **Le segment II complet** : Aven, Fosse, budget de puissance.
 4. **Un seul représentant**, celui de l'eau basse, du voyage jusqu'à l'accueil.
 5. **Les quatre autres**, et les éveils du héros.

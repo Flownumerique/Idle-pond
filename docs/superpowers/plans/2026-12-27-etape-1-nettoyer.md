@@ -228,6 +228,9 @@ public void Un_noeud_de_cout_dit_sa_vraie_baisse()
 
 ## Première tâche de l'étape 2 : supprimer le bonus de profondeur
 
+> **Remplacé** par le plan de l'étape 2 (`docs/superpowers/plans/2026-12-27-etape-2-boucle-des-reliques.md`) : la mesure a montré que le bonus ne peut
+> pas disparaître partout avec six cavités seulement.
+
 À faire **dans la même livraison** que les reliques qui multiplient la production, jamais avant.
 
 - `Densite.Multiplicateur` rend 1 ; `HERITAGE_PAR_PALIER` et `MARGE_D_HERITAGE` disparaissent. Les densités restent

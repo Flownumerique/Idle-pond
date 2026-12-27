@@ -4,7 +4,8 @@
 **Rejouer** : `outils/simulation-segments/lancer.sh` (tous les scénarios, une demi-minute environ). L'outil travaille sur
 une copie du noyau ; le jeu n'est pas modifié.
 
-> **Trois simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé. Les scénarios
+> **Quatre simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
+> quatrième sur l'étape 2 seule (six cavités). Les scénarios
 > de la première portent le préfixe `1-`, ceux de la seconde `2-`.
 
 ## Ce qui est simulé
@@ -126,7 +127,37 @@ copie simulée.
 3. **Le mur doit parler.** Une fois le jeu nettoyé, le Gour donne une grande part du mana au moment où il faut le fouiller. Un
    joueur qui n'ose pas tourne en rond une vingtaine de vies vers le creux 23. L'écran doit dire que rien d'autre n'ouvrira la
    suite.
-4. **Tout briser mène à une impasse** dans le jeu nettoyé. À corriger à l'étape 2, par exemple avec une place de garde
-   qu'on ne peut pas laisser vide.
+4. **Tout briser sans jamais changer d'habitude** ne finit pas le segment. Ce n'est pas une impasse : voir la quatrième
+   simulation, qui corrige aussi l'idée d'une place de garde obligatoire.
 5. **Le début est déjà vif** : avec trois touchers par seconde, le premier creux s'ouvre à 2,7 min (4,8 min avec un toucher par
    seconde, 10,2 min sans toucher). Rien à accélérer.
+
+# Quatrième simulation : l'étape 2 seule
+
+Six cavités (Noue et Gour), cinq nœuds de corail, partie menée jusqu'au dernier creux. Le prix des travaux part du creux de la
+vie en cours : une partie déjà profonde aurait sinon des travaux impayables. Les trois connaissances de mémoire ne valent
+plus rien, sauf dans le jeu actuel.
+
+| Scénario | Creux 62 | Vies | Vies vides |
+|---|---|---|---|
+| Jeu actuel | 12,5 h | 15 | 0 |
+| Six cavités, plus aucun bonus de profondeur | jamais (creux 35 à 47 h) | 60 | 49 |
+| **Réglage retenu : ×1,35 par creux au-delà du 18e** | **10,3 h** | 12 | 0 |
+| … ×1,3 / ×1,4 | 21,7 h / 8,8 h | 27 / 10 | 9 / 0 |
+| … ×1,4 au-delà du 24e | 14,1 h | 17 | 0 |
+| … travail ±20 % | 10,1 à 11,2 h | 12 à 13 | 0 |
+| … forces ±10 % | 9,5 à 11,9 h | 11 à 14 | 0 |
+| … joueur qui refuse de fouiller son meilleur lieu | 13,2 h | 15 | 0 |
+| … sans corail | jamais (creux 57 à 47 h) | 60 | 37 |
+| … en brisant toujours tout | jamais (creux 59 à 60 h) | 46 | 22 |
+| … en brisant tout, puis en gardant dès la vie 20 | 27,6 h | 23 | 1 |
+
+1. **Le bonus de profondeur ne peut pas disparaître partout à l'étape 2.** Il disparaît là où les reliques le remplacent, et
+   reste plus bas jusqu'aux cavités de l'étape 3.
+2. **Il n'y a pas d'impasse.** Sur les douze cavités, un joueur qui brise tout pendant vingt vies puis garde ses plus fortes
+   reliques sort de la Fosse trois à quatre vies plus tard. Ses fragments ne sont pas perdus.
+3. **Obliger à garder une relique ne protège pas** : s'il garde toujours la plus faible, il reste au creux 41 après 60 h. Mieux
+   vaut cocher d'avance les plus fortes et laisser le choix libre.
+4. Le réglage est sensible au bonus restant (×1,3 double presque le temps, avec neuf vies vides) : à remesurer dans le vrai noyau.
+
+**Non simulé** : la plume et la dent (reliques de règle), les nouveaux effets des trois connaissances, les touchers.
