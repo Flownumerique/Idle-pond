@@ -84,3 +84,22 @@ jeu-actuel-memoire-1.2 fouille=0 memoire=1.2
 5-sans-releve perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 releve=0
 5-briser-puis-garder perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=1 forceProfonde=2 garder=0 raison=20
 5-sans-voyage perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1.3 memoireDepuis=18 but=62 retours=0 forceProfonde=2
+# ── Sixième simulation : les voyages rapportent du savoir, qui remplace le bonus de profondeur ──
+6-retenu perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60
+6-sans-voyage perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 retours=0
+6-savoir-sans-effet perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savForce=1
+6-sans-murs perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savMurs=0
+6-sans-relique-profonde perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 forceProfonde=0
+6-prix+25 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savPrix=3.75
+6-prix-raide perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savRatio=1.3
+6-force-basse perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 force1=1.8 force3=2.2 forceProfonde=1.8 savForce=2.7
+6-force-haute perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 force1=2.2 force3=2.8 forceProfonde=2.2 savForce=3.3
+6-obstine perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 perteAuMur=0.15
+6-travail-20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 travail=288000
+6-travail+20 perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 travail=432000
+6-annule-a-la-renaissance perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 traverse=0
+6-voyages-15-min perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 retourMin=15
+6-voyages-25-min perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 retourMin=25
+6-briser-puis-garder perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 garder=0 raison=20
+6-sans-corail perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 corail=0
+6-relique-sans-savoir perteAuMur=0.6 lieux=2 voyage=0 noeuds=0 ancrageVie=1 noeudsDeCorail=5 memoire=1 but=62 retours=1 forceProfonde=2 releve=0 savoir=1 savNb=12 savPrix=3 savRatio=1.1 savForce=3 max=60 savAvecRelique=0

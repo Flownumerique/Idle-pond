@@ -29,7 +29,7 @@ relier, puis fonder). La durée n'est pas un objectif : chaque étape doit être
 | Étape | État |
 |---|---|
 | 1. Nettoyer les bonus et les textes ([plan](superpowers/plans/2026-12-27-etape-1-nettoyer.md)) | **Codée** le 27 décembre. Restent les suites Unity, les captures et la relecture des textes par l'auteur. |
-| 2. La boucle en petit : fouiller, garder ou briser, le corail, le mur de l'Aven ; le bonus de profondeur disparaît dans la Noue et le Gour ([plan](superpowers/plans/2026-12-27-etape-2-boucle-des-reliques.md)) | **Planifiée** ; restent à valider les points 1, 2 et 4 du plan |
+| 2. La boucle en petit : fouiller, garder ou briser, le corail, le mur de l'Aven, le savoir des expéditions ; le bonus de profondeur disparaît ([plan](superpowers/plans/2026-12-27-etape-2-boucle-des-reliques.md)) | **Planifiée** ; restent à valider les noms des savoirs, « Habitudes », et le point 4 du plan |
 | 3. Le segment II complet | à venir |
 | 4. Un premier représentant | à venir |
 | 5. Les quatre autres, et les éveils | à venir |

@@ -4,8 +4,8 @@
 **Rejouer** : `outils/simulation-segments/lancer.sh` (tous les scénarios, une demi-minute environ). L'outil travaille sur
 une copie du noyau ; le jeu n'est pas modifié.
 
-> **Cinq simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
-> quatrième sur l'étape 2 seule (six cavités), la cinquième y ajoute les expéditions : **c'est elle qui fixe l'étape 2**. Les scénarios
+> **Six simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
+> quatrième sur l'étape 2 seule (six cavités), la cinquième y ajoute les expéditions, la sixième le savoir : **c'est elle qui fixe l'étape 2**. Les scénarios
 > de la première portent le préfixe `1-`, ceux de la seconde `2-`.
 
 ## Ce qui est simulé
@@ -191,3 +191,38 @@ Réglage retenu : reliques profondes ×2, voyages de 20 à 45 min, bonus de prof
 4. Le bonus restant peut descendre à ×1,3, plus près de sa suppression. À ×1,25, le jeu ne se finit plus.
 
 **Non simulé** : le mana des voyages et l'absence de la tribu partie.
+
+# Sixième simulation : le savoir remplace le bonus de profondeur
+
+Décision de l'auteur : le savoir rapporté par les expéditions achète de nouvelles améliorations, et il est nécessaire pour vraiment
+progresser. Le relevé de la cinquième simulation disparaît, et **tout le bonus de profondeur avec lui**.
+
+Réglage retenu : douze savoirs de ×3 chacun, 3 savoirs pour le premier, 10 % de plus par suivant ; un voyage rapporte le rang de
+son lieu (1 à 6) ; percer vers la Fosse, la Faille et la Saumure en demande 2, 5 et 8 ; le premier voyage dans un lieu profond
+rapporte sa relique en plus.
+
+| Scénario | Creux 62 | Vies | Vies vides |
+|---|---|---|---|
+| **Réglage retenu** | **10,7 h** | 10 | 0 |
+| … sans voyage | jamais (creux 30) | 60 | 53 |
+| … savoirs acquis mais sans effet | jamais (creux 39) | 60 | 45 |
+| … voyage annulé par la renaissance | 36,5 h | 45 | 23 |
+| … relique profonde rapportée sans savoir | 13,2 h | 15 | 1 |
+| … sans relique profonde | 11,3 h | 12 | 0 |
+| … sans les trois murs | 10,7 h | 10 | 0 |
+| … sans corail | 13,3 h | 14 | 1 |
+| … prix +25 % / hausse de 30 % au lieu de 10 % | 12,4 / 25,5 h | 11 / 32 | 0 / 15 |
+| … travail ±20 % | 10,5 à 10,8 h | 9 à 10 | 0 |
+| … forces +10 % / −10 % | 9,4 / 22,2 h | 10 / 6 | 0 / 0 |
+| … voyages de 15 / 25 min pour la Noue | 8,5 / 12,8 h | 7 / 13 | 0 / 2 |
+| … joueur qui refuse de fouiller son meilleur lieu | 11,2 h | 10 | 0 |
+| … en brisant tout, puis en gardant dès la vie 20 | 13,5 h | 9 | 0 |
+
+1. **Le savoir est nécessaire** : sans voyage, la partie s'arrête à l'entrée de la Fosse.
+2. **La hausse des prix décide du rythme**, bien plus que leur niveau. Trop raide, elle crée de longues vies sans rien de neuf.
+3. **Une relique ne doit pas coûter un voyage de savoir**, sinon elle ralentit le joueur (13,2 h au lieu de 11,3 h sans relique du
+   tout). Le premier voyage rapporte donc les deux.
+4. **Les trois murs ne ralentissent personne** : ils servent à dire au joueur pourquoi le savoir compte.
+5. **Briser tout ne bloque plus** : le joueur finit en 13,5 h, avant même de changer d'habitude.
+6. **Forces −10 %** : 22,2 h, dont une seule vie de 17 h. Le joueur simulé ne se croit jamais bloqué tant que des savoirs arrivent. Le vrai
+   jeu devra proposer de renaître quand même.

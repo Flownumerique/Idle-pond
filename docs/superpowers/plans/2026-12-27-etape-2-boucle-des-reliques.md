@@ -6,7 +6,7 @@
 le corail avec les autres. À la fin de l'étape, on sait si cette boucle est amusante.
 
 **Design** : `docs/superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`, §5 et §11.
-**Mesures** : `docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`, quatrième et cinquième simulations.
+**Mesures** : `docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`, sixième simulation (scénario `6-retenu`).
 **Avant de commencer** : les suites Unity de l'étape 1 sont passées.
 
 ## Ce que le joueur vivra
@@ -18,51 +18,74 @@ le corail avec les autres. À la fin de l'étape, on sait si cette boucle est am
 | Vie 2 | Trois reliques, une seule place. Il en brise deux : premiers fragments, le corail prend une couleur nouvelle. |
 | La percée vers l'Aven | La roche demande le galet chantant. L'écran le dit, et mène à la cavité. |
 | Vies 3 à 5 | Il revient dans la Noue et le Gour pour les cavités 2 et 3, pendant qu'il descend. |
-| Dès l'Aven | Une tribu part, et revient avec une relique que personne ne peut fouiller. |
+| Vie 3 | Une tribu part, et rapporte du savoir : les deux premières améliorations. |
+| Vie 4 | L'Aven rend sa relique et du savoir. La Fosse s'ouvre à qui sait tenir au froid. |
 | Ensuite | Les reprises se font seules, il choisit chaque fois lesquelles garder. |
 
-## À valider par l'auteur
+## Les choix
 
-**1. Le bonus de profondeur part en deux fois.** Tu as demandé sa suppression, livrée avec la boucle. Avec six cavités
-seulement, le supprimer partout **rend le jeu impossible à finir** : la partie simulée reste au creux 35 après 47 h.
-Proposition : il disparaît dans la Noue et le Gour, là où les reliques le remplacent. Plus bas, il reste, réduit de ×1,4
-à **×1,3 par creux au-delà du 18e**, jusqu'à ce que l'étape 3 y pose ses propres cavités.
+**1. Le bonus de profondeur disparaît partout**, comme l'auteur l'a demandé. Une version précédente de ce plan en gardait une
+partie : le savoir le remplace entièrement.
+
+**2. Les expéditions rapportent du savoir, et le savoir fait descendre** (décision de l'auteur, 2026-12-27 : il achète de
+nouvelles améliorations et il est nécessaire pour vraiment progresser).
+
+- **Le savoir est une monnaie permanente.** Seules les expéditions en rapportent : 1 pour un voyage dans la Noue, 2 dans le Gour,
+  jusqu'à 6 dans la Saumure.
+- **Il achète douze savoirs**, acquis pour toujours. Chacun fait produire toute la mare ×3. Trois d'entre eux ouvrent
+  aussi une percée.
+- **Le premier voyage dans un lieu profond** (Aven, Fosse, Faille, Saumure) rapporte aussi la relique de ce lieu : ×2 sur toute la mare.
+  Elle se garde ou se brise. Une fois brisée, il faut un voyage pour la reprendre : une relique, ou du savoir.
+- **Le premier voyage dans chaque lieu** ajoute une page au Carnet.
+- **Pas de hasard** : l'écran dit avant le départ ce qui reviendra.
+- **Un voyage dure de 20 min (Noue) à 45 min (Saumure) et continue après une renaissance.** Le mana ne revient que si la tribu
+  rentre dans la vie où elle est partie : sinon une vie neuve naîtrait riche. Aujourd'hui les voyages durent de 40 min à 24 h pour des
+  vies d'environ 45 min, et la renaissance les annule : ils n'arrivent presque jamais.
+
+Les douze savoirs, dans l'ordre, avec des noms **[appel]** :
+
+| | Savoir | Prix | Vient de | En plus du ×3 |
+|---|---|---|---|---|
+| 1 | La Sève partagée | 3 | Noue | |
+| 2 | **Tenir au froid** | 3 | Aven | ouvre la percée vers la Fosse |
+| 3 | Le Courant partagé | 4 | Gour | |
+| 4 | L'Éclat partagé | 4 | Aven | |
+| 5 | **Tenir à la chaleur** | 4 | Fosse | ouvre la percée vers la Faille |
+| 6 | Le Gel partagé | 5 | Fosse | |
+| 7 | L'art des fouisseurs | 5 | Faille | |
+| 8 | **Tenir au sel** | 6 | Faille | ouvre la percée vers la Saumure |
+| 9 | La Braise partagée | 6 | Faille | |
+| 10 | L'art des veilleurs | 7 | Saumure | |
+| 11 | Le Sel partagé | 8 | Saumure | |
+| 12 | L'art des anciens | 9 | Saumure | |
+
+« Vient de » dit à partir de quel lieu le savoir se montre : une tribu y est allée, **ou est allée plus profond**. Ils se prennent dans
+l'ordre. La monnaie se lit « 3 de savoir », pour ne pas la confondre avec les savoirs acquis.
 
 | Partie simulée jusqu'au dernier creux | Temps | Vies | Vies vides |
 |---|---|---|---|
-| Jeu actuel | 12,5 h | 15 | 0 |
-| Six cavités, plus aucun bonus | jamais (creux 35) | 60 | 49 |
-| Six cavités, ×1,3 au-delà du creux 18 | 21,7 h | 27 | 9 |
-| **… et les voyages du point 2** | **11,5 h** | 13 | 0 |
-| … avec ×1,35 / ×1,25 | 9,2 h / jamais (creux 60) | 10 / 60 | 0 / 42 |
+| Jeu actuel, avec son bonus de profondeur | 12,5 h | 15 | 0 |
+| **Avec le savoir, sans bonus de profondeur** | **10,7 h** | 10 | 0 |
+| … sans jamais envoyer de tribu | jamais (creux 30) | 60 | 53 |
+| … si la renaissance annule le voyage | 36,5 h | 45 | 23 |
 
-Le jeu ne ralentit donc pas encore dans son ensemble : c'est l'étape 3 qui le fera.
+Le jeu ne ralentit donc pas encore dans son ensemble : les prix du savoir et l'étape 3 le régleront. Le savoir est le
+réglage le plus sensible : avec des prix qui montent de 30 % au lieu de 10 %, la même partie demande 25,5 h.
 
-**2. Les expéditions rapportent toujours autre chose que du mana** (demande de l'auteur, 2026-12-27). Aujourd'hui elles
-durent de 40 min à 24 h, pour des vies d'environ 45 min, et la renaissance les annule : elles n'arrivent presque jamais.
-Proposition :
+**Quatre monnaies, donc un rôle chacune**, montrées l'une après l'autre :
 
-| Où | Ce que la tribu rapporte |
-|---|---|
-| Noue, Gour | **du savoir** : un relevé, qui fait avancer d'un quart la première fouille d'une cavité du lieu sans faire taire le lieu. Quand tout y est connu : une relique du lieu, déjà trouvée une fois et pas tenue. |
-| Aven, Fosse, Faille, Saumure | **une relique des eaux profondes**, une par lieu, ×2 sur toute la mare. Elle se garde ou se brise comme les autres. |
-| Partout, au premier voyage dans un lieu | **une page au Carnet** sur ce que la tribu a vu |
+| Monnaie | Vient de | Sert à | Apparaît |
+|---|---|---|---|
+| Mana | la mare | la vie en cours | au début |
+| Souffle | la renaissance | des tribus plus fortes | à la première renaissance |
+| Fragments | les reliques brisées | mieux fouiller, garder plus de reliques | à la première relique brisée |
+| Savoir | les expéditions | descendre plus profond | au premier retour de voyage |
 
-- Le joueur choisit le but **avant** le départ, et l'écran dit ce qui reviendra : plus de chance à 30 %.
-- Le voyage dure de 20 min (Noue) à 45 min (Saumure), et **continue après une renaissance**. Le mana, lui, ne revient
-  que si la tribu rentre dans la vie où elle est partie : sinon une vie neuve naîtrait riche.
-- Fouille et voyage ont chacun leur place : la fouille trouve les reliques des eaux hautes, la tribu celles des
-  profondeurs. L'étape 3 posera des cavités dans l'Aven et la Fosse ; les reliques déjà rapportées y compteront comme connues.
-
-Les reliques du niveau 100 partent. Dans les quatre lieux profonds, la première relique de chaque lieu agit ; les autres
+Les reliques du niveau 100 partent. Dans les lieux profonds, seule la première relique de chaque lieu agit ; les autres
 dorment jusqu'à l'étape 3 et restent dans la vitrine.
 
-| Partie simulée jusqu'au dernier creux | Temps | Vies | Vies vides |
-|---|---|---|---|
-| **Avec ces voyages** | **11,5 h** | 13 | 0 |
-| … sans les reliques profondes | 21,4 h | 27 | 9 |
-| … si la renaissance annule le voyage | 22,4 h | 27 | 10 |
-| Sans aucun voyage | 21,7 h | 27 | 9 |
+**Un mot à changer** : l'écran appelle déjà « Connaissances » ce qui s'apprend par l'usage. À côté de « Savoirs », on les
+confondrait. Proposition : les Connaissances deviennent **« Habitudes »** (elles viennent en faisant), sans autre changement.
 
 **3. Les six cavités, leurs noms et leurs effets.** Validé par l'auteur pour le moment (2026-12-27).
 
@@ -77,7 +100,7 @@ dorment jusqu'à l'étape 3 et restent dans la vitrine.
 
 Écart avec le design : l'écaille et le galet y sont sans force. La simulation leur en donne une, et le jeu en a besoin.
 
-**4. Trois connaissances changent d'effet**, puisqu'elles relevaient le bonus de profondeur :
+**4. Trois connaissances changent d'effet [appel]**, puisqu'elles relevaient le bonus de profondeur :
 
 | Connaissance | Nouvel effet |
 |---|---|
@@ -106,11 +129,13 @@ le mana d'une tribu de la Fosse, donné à la naissance, paierait toute la Noue 
 - La fouille avance aussi pendant l'absence, comme le reste de la mare.
 - Terminée une fois, la cavité reste ouverte. Le passage des loches ne se referme plus.
 
-**Voyager**
+**Voyager et apprendre**
 - Une expédition à la fois, dès le creux 12, comme aujourd'hui. Durée : 20 minutes pour la Noue, un quart de plus par lieu plus bas.
-- Le but se fixe au départ : un relevé, une relique jamais vue (lieux profonds), ou une relique connue et pas tenue. Un but
-  qui n'a plus de sens à l'arrivée (cavité finie entre-temps, relique déjà reprise) devient un fragment.
-- Après une renaissance, la tribu rapporte son but, sans mana ; elle est de nouveau à accueillir, comme les autres.
+- Deux buts, choisis au départ : **apprendre** (partout), ou **reprendre une relique** (lieux profonds, relique connue et pas
+  tenue). Le premier voyage dans un lieu profond rapporte les deux sans choisir.
+- Après une renaissance, la tribu rapporte son savoir ou sa relique, sans mana ; elle est de nouveau à accueillir, comme les autres.
+- Le savoir gagné ne dépend que du lieu : ni du niveau de la tribu, ni du Souffle.
+- Une percée exige son savoir en plus du mana et des tribus. Percée une fois, elle ne le demande plus.
 
 **Garder ou briser**
 - Dans l'œuf, **les plus fortes sont déjà cochées** ; le joueur change s'il veut. Aucun choix n'est interdit.
@@ -141,7 +166,7 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
   concernent plus que le passage des loches. Les listes « les cavités d'un lieu » ne montrent les nouvelles que boucle active.
 - [ ] `Reliques` : identifiants inchangés. Nouvelle source `Fouille`, champ `Regle` pour la plume et la dent.
 - [ ] Les reliques profondes : `relique-aven-1`, `relique-fosse-1`, `relique-faille-1`, `relique-saumure-1`, source `Expedition`.
-- [ ] `EtatExpedition` : le but (`Releve`, `Relique`) et son identifiant, le numéro de la vie du départ.
+- [ ] `EtatExpedition` : le but (`Apprendre`, `Relique`) et le numéro de la vie du départ.
 - [ ] `Donnees/Corail.cs` : les cinq nœuds, dans l'ordre, avec leur prix.
 - [ ] `EtatCycle` : `Fouilles` (cavités en cours), `FouilleSuivante`, `Travaux` (rang par cavité), `AvanceesDeReprise`.
 - [ ] `EtatPermanent` : `CreuxDeDecouverte` (par cavité, fixe son prix), `AvanceesDeFouille`, `Fragments`, `ReliquesBrisees`,
@@ -173,22 +198,23 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 - [ ] La première avancée passe la renaissance, celle d'une reprise non.
 - [ ] Le graphe des découvertes n'a ni cycle ni impasse : depuis une partie neuve, les six cavités sont atteignables.
 
-## Tâche 3 — Les expéditions qui rapportent
+## Tâche 3 — Les expéditions et le savoir
 
-- [ ] `Expeditions.ButsPossibles(etat, tribu, lieu)` : ce que ce départ peut rapporter, dans l'ordre proposé (relique jamais vue, relevé,
-  relique à reprendre). Un départ sans aucun but est refusé, avec sa raison.
-- [ ] `Expeditions.Arriver` : applique le but, sans tirage de relique ; un relevé peut finir une première fouille à cet instant.
-- [ ] `Renaissance` : le voyage passe la renaissance, sa promesse de mana tombe à zéro. Seconde renaissance pendant le même
-  voyage : même règle.
-- [ ] Nouvelles durées. Un voyage parti avec les anciennes règles garde son mana et rentre au plus tard après la nouvelle durée ;
-  il rapporte le premier but possible de son lieu.
-- [ ] Le Carnet : une page par lieu au premier retour, six textes courts, gardée pour toujours.
+- [ ] `Donnees/Savoirs.cs` : les douze savoirs, leur prix écrit dans la donnée, le lieu qui les montre, la percée qu'ils ouvrent.
+- [ ] `EtatPermanent` : `Savoir` (réserve), `SavoirsAcquis`, `LieuxVisites`. Optionnels, `VERSION_SAVE` inchangé.
+- [ ] `Noyau/Savoirs.cs` : `Montres`, `PeutApprendre`, `Apprendre`, `Facteur`, `OuvreLaPercee`. Un geste refusé rend la même référence.
+- [ ] `Economie` : le facteur du savoir entre dans `MultiplicateursGlobaux`, avec sa ligne au détail de captation.
+- [ ] `Expeditions.ButsPossibles` et `Arriver` : applique le but, sans tirage. L'arrivée coupe déjà le pas à l'instant exact.
+- [ ] `Renaissance` : le voyage passe la renaissance, sa promesse de mana tombe à zéro.
+- [ ] Un voyage parti avec les anciennes règles garde son mana, rentre au plus tard après la nouvelle durée, et rapporte du savoir.
+- [ ] Le Carnet : une page par lieu au premier retour, six textes courts.
 
 **Tests** :
-- [ ] Partir juste avant de renaître ne donne aucun mana à la vie suivante, et livre bien la relique ou le relevé.
+- [ ] Partir juste avant de renaître ne donne aucun mana à la vie suivante, et livre bien le savoir ou la relique.
 - [ ] Arrivée au milieu d'un pas de 8 h : même résultat qu'en pas d'une minute, présent et absent.
-- [ ] Un relevé qui termine une fouille donne la relique une seule fois.
-- [ ] Depuis tout état où un lieu est ouvert, un voyage a toujours un but, ou dit pourquoi il n'en a pas.
+- [ ] Chaque percée fermée par un savoir peut toujours s'ouvrir : ce savoir se gagne avec les lieux déjà ouverts.
+- [ ] Une vie vide ne rapporte pas de Souffle, même avec les douze savoirs.
+- [ ] Le savoir ne se perd jamais et ne se dépense jamais deux fois.
 
 ## Tâche 4 — Garder, briser, le corail
 
@@ -209,9 +235,10 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 ## Tâche 5 — Le joueur simulé
 
 - [ ] `Simulateur.Politique` : fouiller ce qui n'a jamais été trouvé d'abord, puis les reprises ; accepter de fouiller un lieu
-  important quand aucun creux ne s'est ouvert depuis dix minutes ; toujours avoir une tribu en voyage dès que possible ; payer les travaux avec 30 % du débit ; garder la garde proposée ; nourrir
+  important quand aucun creux ne s'est ouvert depuis dix minutes ; toujours avoir une tribu en voyage dès que possible, vers
+  un lieu profond jamais vu, sinon vers le plus profond ; apprendre dès qu'un savoir est payable ; payer les travaux avec 30 % du débit ; garder la garde proposée ; nourrir
   le corail dans l'ordre.
-- [ ] Comparer avec `5-retenu` de l'outil. Le vrai noyau doit donner entre **10 et 15 h**, zéro à deux vies vides, sans compter
+- [ ] Comparer avec `6-retenu` de l'outil. Le vrai noyau doit donner entre **9 et 14 h**, zéro à deux vies vides, sans compter
   l'effet de la plume et de la dent, que l'outil ne simule pas. Hors de cette plage : comprendre avant de continuer.
 - [ ] Test de non-impasse : un joueur qui brise tout pendant vingt vies, puis suit la garde proposée, finit le jeu.
 
@@ -232,8 +259,13 @@ chiffre, et « pour cette vie » ou « pour toujours ».
   relique brisée. Les fragments n'apparaissent nulle part avant ce moment.
 - [ ] **Vitrine** : d'où vient chaque relique, sa force, son éveil. Une relique qui dort dit : « Elle dort encore. »
 - [ ] **Annonces et retour d'absence** : cavité découverte, relique trouvée, fouille finie pendant l'absence.
-- [ ] **L'expédition** : pour chaque lieu, ce que la tribu rapportera, en une phrase et avant le départ : « Elle rapportera l'ammonite qui
+- [ ] **L'expédition** : pour chaque lieu, ce que la tribu rapportera, avant le départ : « Elle rapportera 3 de savoir et l'ammonite qui
   luit : ×2 sur toute la mare. » Puis la durée, et : « Si tu renais, elle rentre quand même, sans mana. »
+- [ ] **Les savoirs** : une liste à côté des Habitudes. Chacun dit son prix, son effet et ce qui manque : « Encore 2 de savoir : envoie
+  une tribu. » Rien ne s'affiche avant le premier retour de voyage.
+- [ ] **Les trois murs du savoir**, sous le bouton de percée et dans l'objectif : « Plus bas, l'eau gèle. Il faut savoir tenir au froid. »
+  Un toucher mène aux savoirs, ou à l'expédition s'il en manque.
+- [ ] « Connaissances » devient « Habitudes » à l'écran ; aucun identifiant ne change.
 - [ ] Lexique : « corail » et « fragment » entrent au Codex §5 et sortent des mots morts (`LexiqueTests`). « Prestige » y reste.
 - [ ] `TextesVraisTests` couvre les reliques, les nœuds du corail et les trois connaissances.
 
@@ -245,9 +277,10 @@ scène. Liste des dessins à prévoir pour l'étape 3, si la boucle est retenue.
 Un seul commit, parce que ces règles ne tiennent qu'ensemble.
 
 - [ ] Le drapeau passe à vrai, puis disparaît avec le code qu'il gardait.
-- [ ] `Densite.Multiplicateur` : ×1,3 par creux **au-delà du 18e**. `MARGE_D_HERITAGE` passe à 18, avec un commentaire qui dit
-  qu'elle part à l'étape 3. Les densités restent enregistrées.
-- [ ] La percée vers l'Aven demande le galet, trouvé un jour, **ou** l'Aven déjà atteint : personne ne perd un accès.
+- [ ] `Densite.Multiplicateur` rend 1 ; `HERITAGE_PAR_PALIER` et `MARGE_D_HERITAGE` disparaissent. Les densités restent enregistrées :
+  un succès et les automatismes de retour les lisent.
+- [ ] La percée vers l'Aven demande le galet, trouvé un jour, **ou** l'Aven déjà atteint. Même règle pour les trois percées du
+  savoir : personne ne perd un accès.
 - [ ] `Exploits.cs` part ; le tirage de relique au retour d'expédition aussi.
 - [ ] L'amélioration des reliques, payée au Souffle, est retirée. Au chargement, son prix est **rendu en Souffle**, une seule fois
   (l'entrée est effacée dans la même opération).
@@ -256,7 +289,10 @@ Un seul commit, parce que ces règles ne tiennent qu'ensemble.
 - [ ] Les parties de recette (`outils/recette/parties`) se chargent toutes. Références de parité régénérées.
 - [ ] L'outil de simulation arrête de poser ce que le jeu fait désormais lui-même, ou part s'il ne sert plus.
 
-**À surveiller** : une partie déjà profonde perd une part de sa production à sa prochaine renaissance. Mesurer sur `fond.json` et
+- [ ] **Une ancienne partie reçoit les savoirs des lieux qu'elle a déjà atteints**, une seule fois, avec un mot à l'écran de retour. Sans
+  cela, une partie au fond perdrait un facteur de plusieurs millions.
+
+**À surveiller** : ce que cette compensation laisse de perte. Mesurer sur `fond.json` et
 `saumure.json` : elle doit retrouver son record en trois vies au plus. Sinon, le dire dans la carte de retour.
 
 ## Tâche 8 — Mesurer et mettre les documents d'accord
@@ -265,6 +301,9 @@ Un seul commit, parce que ces règles ne tiennent qu'ensemble.
 - [ ] Codex, GDD, noyau, BACKEND, ROADMAP, README : amendements datés. Retirer « décidé, pas encore codé » là où c'est codé.
 - [ ] **[Unity]** suites EditMode et PlayMode ; captures : cavité avant, pendant et après, mur de l'Aven, œuf, corail.
 - [ ] **[Auteur]** jouer une partie neuve jusqu'à la vie 5, avec la grille ci-dessous.
+
+**Le signal de renaissance** : dans une simulation à forces réduites de 10 %, le joueur est resté 17 h dans la même vie, parce que
+les savoirs arrivaient encore et qu'il ne se croyait jamais bloqué. Le jeu ne doit pas compter l'arrivée d'un savoir comme une raison de rester.
 
 ## Comment on saura si c'est amusant
 
@@ -275,9 +314,10 @@ L'auteur joue, puis répond. Deux mauvaises réponses ou plus : on corrige la bo
 3. Ai-je hésité entre garder et briser ?
 4. Suis-je revenu dans la Noue par envie, et pas seulement par obligation ?
 5. Les reprises m'ont-elles ennuyé avant de devenir automatiques ?
-6. Ai-je choisi où envoyer une tribu en pensant à ce qu'elle allait rapporter ?
+6. Attendais-je le retour d'une expédition pour ce qu'elle rapportait ?
+7. Ai-je su, à tout moment, à quoi sert chacune des quatre monnaies ?
 
-**L'étape est finie quand** : suite pure et suites Unity vertes, partie simulée entre 10 et 15 h avec deux vies vides au plus, aucune
+**L'étape est finie quand** : suite pure et suites Unity vertes, partie simulée entre 9 et 14 h avec deux vies vides au plus, aucune
 impasse, et l'auteur a répondu à la grille.
 
 ## Ce que cette étape ne fait pas
