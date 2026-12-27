@@ -4,8 +4,8 @@
 **Rejouer** : `outils/simulation-segments/lancer.sh` (tous les scénarios, une demi-minute environ). L'outil travaille sur
 une copie du noyau ; le jeu n'est pas modifié.
 
-> **Six simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
-> quatrième sur l'étape 2 seule (six cavités), la cinquième y ajoute les expéditions, la sixième le savoir : **c'est elle qui fixe l'étape 2**. Les scénarios
+> **Sept simulations.** Le réglage à retenir est celui de la **seconde** ; la troisième le vérifie sur le jeu nettoyé, la
+> quatrième sur l'étape 2 seule (six cavités), la cinquième y ajoute les expéditions, la sixième le savoir, la septième tout le contenu : **c'est elle qui fixe l'étape 2**. Les scénarios
 > de la première portent le préfixe `1-`, ceux de la seconde `2-`.
 
 ## Ce qui est simulé
@@ -226,3 +226,31 @@ rapporte sa relique en plus.
 5. **Briser tout ne bloque plus** : le joueur finit en 13,5 h, avant même de changer d'habitude.
 6. **Forces −10 %** : 22,2 h, dont une seule vie de 17 h. Le joueur simulé ne se croit jamais bloqué tant que des savoirs arrivent. Le vrai
    jeu devra proposer de renaître quand même.
+
+# Septième simulation : ajouter du contenu, ne pas en retirer
+
+L'auteur a refusé la sixième : un nouvel axe de jeu ne peut pas raccourcir la partie. Elle donnait des multiplicateurs sans
+donner assez à faire. Ici : dix-huit cavités au lieu de six, vingt-quatre savoirs de ×1,5, une relique de voyage par lieu, sept nœuds de
+corail, et chaque percée demande deux cavités du lieu d'avant. Aucune fouille avant l'ouverture du Gour.
+
+| Scénario | Creux 62 | Vies | Vies vides |
+|---|---|---|---|
+| Jeu actuel | 12,5 h | 15 | 0 |
+| **Réglage retenu** | **18,4 h** | 19 | 1 |
+| … sans voyage | jamais (creux 30) | 79 | 68 |
+| … sans corail | jamais (creux 30) | 66 | 46 |
+| … savoirs de ×1,4 / ×1,6 | 22,9 / 16,7 h | 23 / 17 | 0 / 0 |
+| … forces hautes / basses | 16,0 / 22,0 h | 15 / 23 | 0 / 0 |
+| … travail −20 / +20 / +50 % | 16,8 / 21,7 / 22,1 h | 16 / 22 / 21 | 0 / 1 / 0 |
+| … prix du savoir +30 % | 23,7 h | 25 | 2 |
+| … une seule cavité par percée | 17,3 h | 18 | 0 |
+| … joueur qui refuse de fouiller son meilleur lieu | 20,7 h | 22 | 2 |
+| … éveil plus fort | 16,1 h | 15 | 0 |
+| … en brisant tout, puis en gardant dès la vie 20 | 28,8 h | 17 | 1 |
+
+1. **Aucun réglage essayé ne finit plus vite que le jeu actuel.**
+2. **Demander trois cavités par percée bloque** : 52 à 58 h et 38 à 45 vies vides, ou jamais. Deux suffisent.
+3. **Le joueur qui refuse de fouiller son meilleur lieu** n'atteint l'Aven qu'à 12,6 h au lieu de 4,1 h. L'écran doit lui montrer
+   que cela vaut le coup.
+4. **Pas simulé** : les six reliques qui changent une règle, les trois connaissances modifiées, les fragments des exploits. Tous
+   accélèrent un peu.

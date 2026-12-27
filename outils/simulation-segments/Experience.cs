@@ -23,14 +23,16 @@ namespace IdlePond
         static bool murOuvert = true;
         public static bool Fouille(string lieu) => !demiMana && enFouille.Contains(lieu);
         public static bool RocheOuverte(int creux) => (murOuvert || creux < DEBUT_AVEN) && (faille || creux < FIN_FOSSE)
-            && creux < murDuSavoir;
+            && creux < murDuSavoir && creux < murDesCles;
+        /// Le premier creux dont la relique-clé du lieu précédent n'a pas été trouvée.
+        static int murDesCles = int.MaxValue;
         /// Le premier creux que le savoir acquis ne permet pas encore de percer.
         static int murDuSavoir = int.MaxValue;
         static bool faille = true;
 
         static readonly int DEBUT_AVEN = Assises.ParId("aven").IndexPremierPalier;
         static readonly int FIN_FOSSE = Assises.ParId("faille").IndexPremierPalier;
-        static readonly string[] LIEUX = { "noue", "gour", "aven", "fosse" };
+        static readonly string[] LIEUX = { "noue", "gour", "aven", "fosse", "faille", "saumure" };
         static bool demiMana;
 
         // ── Les réglages [P] ──
@@ -75,6 +77,11 @@ namespace IdlePond
             ["savForce"] = 3,       // ce que chacune apporte à toute la mare
             ["savAvecRelique"] = 1, // part du savoir d'un voyage que rapporte aussi celui de la première relique d'un lieu profond
             ["savMurs"] = 1,        // 1 : percer vers la Fosse, la Faille, la Saumure en demande 2, 5 et 8
+            // Septième simulation : tout le contenu, dans les six lieux.
+            ["apresGour"] = 0,      // 1 : aucune fouille avant l'ouverture du Gour
+            ["cles"] = 0,           // chaque percée, dès l'Aven, demande tant de cavités connues dans le lieu précédent
+            ["savDecale"] = 0,      // douzièmes de plus exigés du savoir à chaque percée
+            ["profondesDes"] = 3,   // rang du premier lieu qui a une relique de voyage
             ["vies"] = 60, ["detail"] = 0, ["expeditions"] = 0, ["max"] = 60,
         };
 
@@ -147,6 +154,13 @@ namespace IdlePond
                 AcheterUnBonusSelon = fouilleActive && R["travaux"] == 0 ? Investir : null,
             };
             var acquis = 0; var savoir = 0.0; var gagneEnSavoir = 0.0; var voyagesDeSavoir = 0;
+            void Cles()
+            {
+                murDesCles = int.MaxValue;
+                if (R["cles"] > 0) foreach (var l in Assises.Toutes.Where(l => l.Rang >= 3))
+                { var avant = Assises.Toutes.First(a => a.Rang == l.Rang - 1); if (cavites.Any(c => c.Lieu == avant.Id) && cavites.Count(c => c.Lieu == avant.Id && c.Connue) < R["cles"]) murDesCles = Math.Min(murDesCles, l.IndexPremierPalier); }
+            }
+            Cles();
             void Peser()
             {
                 Force = 1;
@@ -170,7 +184,7 @@ namespace IdlePond
             var prets = new List<Cavite>(); var cagnotte = Noyau.Decimal.Zero; int minutes = 0, minutesAvec = 0, rangs = 0, rangsNoue = 0, rangMax = 0;
             var auFond = 0; double reste = 0; Action retour = null; int nReleves = 0, nPerdues = 0, nProfondes = 0;
             var profondes = R["retours"] > 0 && R["forceProfonde"] > 0
-                ? Assises.Toutes.Where(l => l.Rang >= 3).Select(l => new Cavite { Lieu = l.Id, Rang = 0, Force = R["forceProfonde"], Fragments = 2, Travail = 1 }).ToList() : new List<Cavite>();
+                ? Assises.Toutes.Where(l => l.Rang >= R["profondesDes"]).Select(l => new Cavite { Lieu = l.Id, Rang = 0, Force = R["forceProfonde"], Fragments = 2, Travail = 1 }).ToList() : new List<Cavite>();
             void Partir()
             {
                 bool Ouvert(string l) => Assises.ParId(l).IndexPremierPalier < e.Cycle.PaliersOuverts && !enFouille.Contains(l);
@@ -197,7 +211,7 @@ namespace IdlePond
                 Murer();
             }
             void Murer() => murDuSavoir = !(R["savoir"] > 0 && R["savMurs"] > 0) ? int.MaxValue
-                : acquis < 2 ? Assises.ParId("fosse").IndexPremierPalier : acquis < 5 ? FIN_FOSSE : acquis < 8 ? Assises.ParId("saumure").IndexPremierPalier : int.MaxValue;
+                : acquis < R["savNb"] * (2 + R["savDecale"]) / 12 ? Assises.ParId("fosse").IndexPremierPalier : acquis < R["savNb"] * (5 + R["savDecale"]) / 12 ? FIN_FOSSE : acquis < R["savNb"] * (8 + R["savDecale"]) / 12 ? Assises.ParId("saumure").IndexPremierPalier : int.MaxValue;
             Murer();
             void Decouvrir(Cavite c)
             {
@@ -207,6 +221,8 @@ namespace IdlePond
             faille = !(fouilleActive && R["voyage"] > 0);
             void Affecter()
             {
+                // La fouille ne se montre qu'une fois le Gour ouvert (spec §5).
+                if (R["apresGour"] > 0 && record <= Assises.ParId("gour").IndexPremierPalier) return;
                 foreach (var c in cavites.Where(c => !c.Decouverte))
                 {
                     var ouvert = Vitalite(e, c.Lieu) > 0;
@@ -281,7 +297,7 @@ namespace IdlePond
                         c.Avance += 60 * Allant(e, c);
                         if (c.Avance < c.Travail / (c.Connue ? R["reprise"] : 1)) continue;
                         c.Avance = 0; tenues.Add(c);
-                        if (!c.Connue) { c.Connue = true; c.RangFin = c.Travaux; c.RecordFin = record; c.PremiereFois = e.TempsJeuSecondes; Nouvelle("relique " + c.Nom); if (c.Lieu == "noue" && c.Rang == 1) murOuvert = true;
+                        if (!c.Connue) { c.Connue = true; Cles(); c.RangFin = c.Travaux; c.RecordFin = record; c.PremiereFois = e.TempsJeuSecondes; Nouvelle("relique " + c.Nom); if (c.Lieu == "noue" && c.Rang == 1) murOuvert = true;
                             if (cavites.Where(x => (x.Lieu, x.Rang) is ("gour", 1) or ("aven", 2) or ("fosse", 2)).All(x => x.Connue)) faille = true; }
                         Peser();
                     }

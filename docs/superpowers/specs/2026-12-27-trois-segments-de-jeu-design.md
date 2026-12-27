@@ -60,7 +60,7 @@ l'ancienne méthode ne franchit plus, la **découverte** du nouvel outil, puis s
 
 > **Amendé le 2026-12-27** : une quatrième, le **savoir**, rapportée par les expéditions dès l'étape 2. Elle est permanente et fait
 > descendre plus profond. Le budget de puissance ci-dessous et le rôle des voyages au segment III sont à revoir avec elle
-> (sixième simulation).
+> (septième simulation).
 
 | Monnaie | Vient de | Paie | Se perd |
 |---|---|---|---|
@@ -431,10 +431,11 @@ Chaque étape se joue seule et se juge sur les critères du §3 avant la suivant
 1. **Nettoyer** : doublons et réductions de prix retirés, textes réécrits.
    **Codé le 2026-12-27** (reste la vérification dans Unity).
    Plan : `docs/superpowers/plans/2026-12-27-etape-1-nettoyer.md`.
-2. **La boucle entière en petit** : six cavités (Noue, Gour), garder ou briser, les premiers nœuds du
-   corail, le mur de l'Aven. **Le bonus de profondeur disparaît ici**, partout, remplacé par le savoir que
+2. **La boucle entière** : dix-huit cavités dans les six lieux, garder ou briser, les premiers nœuds du
+   corail, les murs de cavités et de savoir. **Le bonus de profondeur disparaît ici**, partout, remplacé par le savoir que
    rapportent les expéditions. Plan : `docs/superpowers/plans/2026-12-27-etape-2-boucle-des-reliques.md`. C'est ici qu'on saura si le segment II est amusant.
-3. **Le segment II complet** : Aven, Fosse, budget de puissance.
+3. **Le segment II complet** : règles propres à chaque lieu, dessins des cavités, budget de puissance. (Les cavités de l'Aven et
+   au-delà sont passées à l'étape 2 : à moitié faite, elle raccourcirait le jeu.)
 4. **Un seul représentant**, celui de l'eau basse, du voyage jusqu'à l'accueil.
 5. **Les quatre autres**, et les éveils du héros.
 6. **La phase IV**, d'abord au simulateur.
@@ -470,5 +471,6 @@ creux) et de redéfinir les trois nœuds de Connaissances qui en dépendent.
 8. **Expéditions** : elles rapportent toujours autre chose que du mana, du savoir ou des reliques.
    **Le savoir achète de nouvelles améliorations et il est nécessaire pour vraiment progresser.**
 9. **Noms et effets des six premières cavités** (plan de l'étape 2) : validés pour le moment.
+10. **Un nouvel axe de jeu ajoute du contenu, il n'en retire pas** : la partie ne peut pas en sortir plus courte.
 
 **Reste ouvert** : les tâches de la phase IV (§6 bis) ; les cinq demandes et leurs personnages (§6).

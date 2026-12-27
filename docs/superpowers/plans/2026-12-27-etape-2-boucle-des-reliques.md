@@ -1,25 +1,25 @@
-# Étape 2 : la boucle des reliques en petit — plan d'implémentation
+# Étape 2 : la boucle des reliques — plan d'implémentation
 
 > À exécuter tâche par tâche. Une case cochée = fait et vérifié. Un commit par tâche, suite pure verte à chaque commit.
 
-**But** : dans la Noue et le Gour, le joueur fouille, tient des reliques, choisit laquelle garder en renaissant, et nourrit
-le corail avec les autres. À la fin de l'étape, on sait si cette boucle est amusante.
+**But** : dans les six lieux, le joueur fouille, envoie ses tribus, tient des reliques, choisit lesquelles garder en renaissant,
+et nourrit le corail avec les autres. À la fin de l'étape, on sait si cette boucle est amusante.
 
 **Design** : `docs/superpowers/specs/2026-12-27-trois-segments-de-jeu-design.md`, §5 et §11.
-**Mesures** : `docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`, sixième simulation (scénario `6-retenu`).
+**Mesures** : `docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`, septième simulation (scénario `7-retenu`).
 **Avant de commencer** : les suites Unity de l'étape 1 sont passées.
 
 ## Ce que le joueur vivra
 
 | Moment simulé | Ce qui se passe |
 |---|---|
-| Vie 1, après l'ouverture du Gour | Une cavité se laisse fouiller. Il paie des travaux, le lieu se tait, une relique apparaît : ×2 sur toute la mare. |
+| Vie 1, après l'ouverture du Gour | Une cavité se laisse fouiller. Il paie des travaux, le lieu se tait, une relique apparaît : ×1,5 sur toute la mare. |
 | Première renaissance | Il garde sa relique, seule : elle s'éveille. |
 | Vie 2 | Trois reliques, une seule place. Il en brise deux : premiers fragments, le corail prend une couleur nouvelle. |
-| La percée vers l'Aven | La roche demande le galet chantant. L'écran le dit, et mène à la cavité. |
-| Vies 3 à 5 | Il revient dans la Noue et le Gour pour les cavités 2 et 3, pendant qu'il descend. |
-| Vie 3 | Une tribu part, et rapporte du savoir : les deux premières améliorations. |
-| Vie 4 | L'Aven rend sa relique et du savoir. La Fosse s'ouvre à qui sait tenir au froid. |
+| Vies 2 à 4 | Les tribus partent : premières reliques de voyage, premiers savoirs. |
+| Vie 5 | L'Aven demandait deux cavités du Gour : il s'ouvre enfin. |
+| Vie 7 | La Fosse s'ouvre à qui a deux cavités de l'Aven et sait tenir au froid. |
+| Vies 11 et 16 | La Faille, puis la Saumure, sur le même principe. |
 | Ensuite | Les reprises se font seules, il choisit chaque fois lesquelles garder. |
 
 ## Les choix
@@ -32,45 +32,57 @@ nouvelles améliorations et il est nécessaire pour vraiment progresser).
 
 - **Le savoir est une monnaie permanente.** Seules les expéditions en rapportent : 1 pour un voyage dans la Noue, 2 dans le Gour,
   jusqu'à 6 dans la Saumure.
-- **Il achète douze savoirs**, acquis pour toujours. Chacun fait produire toute la mare ×3. Trois d'entre eux ouvrent
-  aussi une percée.
-- **Le premier voyage dans un lieu profond** (Aven, Fosse, Faille, Saumure) rapporte aussi la relique de ce lieu : ×2 sur toute la mare.
+- **Il achète vingt-quatre savoirs**, acquis pour toujours. Trois d'entre eux ouvrent aussi une percée.
+- **Le premier voyage dans chaque lieu** rapporte aussi une relique nouvelle : ×1,3 sur toute la mare.
   Elle se garde ou se brise. Une fois brisée, il faut un voyage pour la reprendre : une relique, ou du savoir.
-- **Le premier voyage dans chaque lieu** ajoute une page au Carnet.
+- **Ce même premier voyage** ajoute une page au Carnet.
 - **Pas de hasard** : l'écran dit avant le départ ce qui reviendra.
 - **Un voyage dure de 20 min (Noue) à 45 min (Saumure) et continue après une renaissance.** Le mana ne revient que si la tribu
   rentre dans la vie où elle est partie : sinon une vie neuve naîtrait riche. Aujourd'hui les voyages durent de 40 min à 24 h pour des
   vies d'environ 45 min, et la renaissance les annule : ils n'arrivent presque jamais.
 
-Les douze savoirs, dans l'ordre, avec des noms **[appel]** :
+**Vingt-quatre savoirs, quatre par lieu.** Chacun fait produire toute la mare ×1,5, pour toujours. Prix : 3 de savoir pour le premier,
+3 % de plus par suivant, donc de 3 à 6. Ils se prennent dans l'ordre. Un savoir se montre quand une tribu est allée dans son lieu,
+**ou plus profond**. Noms **[appel]** :
 
-| | Savoir | Prix | Vient de | En plus du ×3 |
-|---|---|---|---|---|
-| 1 | La Sève partagée | 3 | Noue | |
-| 2 | **Tenir au froid** | 3 | Aven | ouvre la percée vers la Fosse |
-| 3 | Le Courant partagé | 4 | Gour | |
-| 4 | L'Éclat partagé | 4 | Aven | |
-| 5 | **Tenir à la chaleur** | 4 | Fosse | ouvre la percée vers la Faille |
-| 6 | Le Gel partagé | 5 | Fosse | |
-| 7 | L'art des fouisseurs | 5 | Faille | |
-| 8 | **Tenir au sel** | 6 | Faille | ouvre la percée vers la Saumure |
-| 9 | La Braise partagée | 6 | Faille | |
-| 10 | L'art des veilleurs | 7 | Saumure | |
-| 11 | Le Sel partagé | 8 | Saumure | |
-| 12 | L'art des anciens | 9 | Saumure | |
+| Lieu | Savoirs | En plus du ×1,5 |
+|---|---|---|
+| Noue | la Sève partagée, l'art des fouilleurs, la vase nourrie, **tenir au froid** | le 4e ouvre la percée vers la Fosse |
+| Gour | le Courant partagé, l'art des grimpeurs, la pierre lue, le fil de l'eau | |
+| Aven | l'Éclat partagé, **tenir à la chaleur**, l'art des veilleurs, la voûte écoutée | le 10e ouvre la percée vers la Faille |
+| Fosse | le Gel partagé, l'art des tailleurs, la glace comprise, **tenir au sel** | le 16e ouvre la percée vers la Saumure |
+| Faille | la Braise partagée, l'art des dormeurs, la roche ouverte, le souffle chaud | |
+| Saumure | le Sel partagé, l'art des anciens, la nuit traversée, la mer entendue | |
 
-« Vient de » dit à partir de quel lieu le savoir se montre : une tribu y est allée, **ou est allée plus profond**. Ils se prennent dans
-l'ordre. La monnaie se lit « 3 de savoir », pour ne pas la confondre avec les savoirs acquis.
+**Faiblesse connue** : vingt et un savoirs sur vingt-quatre ne font que multiplier. Un savoir par lieu devra changer une règle, pas
+seulement un chiffre. À dessiner avec l'auteur ; la simulation ne le compte pas.
+
+**3. Un axe nouveau ajoute du contenu, il n'en retire pas** (décision de l'auteur, 2026-12-27). Une version précédente de ce plan
+raccourcissait la partie (10,7 h) et mettait des reliques au rebut. Désormais :
+
+| | Aujourd'hui | Avec cette étape |
+|---|---|---|
+| Cavités à fouiller | 1 (un passage payé) | **18**, trois par lieu |
+| Reliques | 18, de ×1,1 à ×1,25, sur une tribu ou un lieu | **24** : les 18 mêmes, plus 6 nouvelles rapportées par les voyages |
+| Améliorations de savoir | 0 | **24** |
+| Nœuds du corail nourris aux reliques | 0 | **7** |
+| Exploits du niveau 100 | 6, donnent une relique | 6, donnent 4 fragments chacun, une seule fois |
+| Percées fermées par autre chose que du mana et des tribus | 0 | **5** par les cavités, dont 3 aussi par le savoir |
+
+Seuls partent le bonus de profondeur, à la demande de l'auteur, et deux doublons : le tirage au hasard des reliques, et
+l'amélioration au Souffle qui permet d'en garder plusieurs, reprise par le corail et remboursée.
 
 | Partie simulée jusqu'au dernier creux | Temps | Vies | Vies vides |
 |---|---|---|---|
-| Jeu actuel, avec son bonus de profondeur | 12,5 h | 15 | 0 |
-| **Avec le savoir, sans bonus de profondeur** | **10,7 h** | 10 | 0 |
-| … sans jamais envoyer de tribu | jamais (creux 30) | 60 | 53 |
-| … si la renaissance annule le voyage | 36,5 h | 45 | 23 |
+| Jeu actuel | 12,5 h | 15 | 0 |
+| Version précédente de ce plan | 10,7 h | 10 | 0 |
+| **Ce plan** | **18,4 h** | 19 | 1 |
+| … sans jamais envoyer de tribu | jamais (creux 30) | 79 | 68 |
+| … sans nourrir le corail | jamais (creux 30) | 66 | 46 |
+| … tous les réglages essayés | 16,0 à 28,8 h | 15 à 25 | 0 à 2 |
 
-Le jeu ne ralentit donc pas encore dans son ensemble : les prix du savoir et l'étape 3 le régleront. Le savoir est le
-réglage le plus sensible : avec des prix qui montent de 30 % au lieu de 10 %, la même partie demande 25,5 h.
+**Chaque percée demande deux cavités du lieu d'avant**, à partir de l'Aven. En demander trois bloquait la partie jusqu'à trente heures :
+c'était de l'attente, pas du contenu.
 
 **Quatre monnaies, donc un rôle chacune**, montrées l'une après l'autre :
 
@@ -81,26 +93,40 @@ réglage le plus sensible : avec des prix qui montent de 30 % au lieu de 10 %, l
 | Fragments | les reliques brisées | mieux fouiller, garder plus de reliques | à la première relique brisée |
 | Savoir | les expéditions | descendre plus profond | au premier retour de voyage |
 
-Les reliques du niveau 100 partent. Dans les lieux profonds, seule la première relique de chaque lieu agit ; les autres
-dorment jusqu'à l'étape 3 et restent dans la vitrine.
-
 **Un mot à changer** : l'écran appelle déjà « Connaissances » ce qui s'apprend par l'usage. À côté de « Savoirs », on les
 confondrait. Proposition : les Connaissances deviennent **« Habitudes »** (elles viennent en faisant), sans autre changement.
 
-**3. Les six cavités, leurs noms et leurs effets.** Validé par l'auteur pour le moment (2026-12-27).
+**4. Les dix-huit cavités.** Noms et effets des six premières validés par l'auteur pour le moment (2026-12-27) ; **leur force baisse**
+(×2 devient ×1,5 ; ×2,5 devient ×1,6), parce qu'il y en a trois fois plus. Les douze autres sont **[appel]**.
 
 | Cavité | Relique | Effet |
 |---|---|---|
-| Noue 1 · le passage des loches (existe déjà) | le galet chantant | ×2 sur toute la mare ; ouvre la percée vers l'Aven |
+| Noue 1 · le passage des loches (existe déjà) | le galet chantant | ×1,5 sur toute la mare |
 | Noue 2 · les racines noyées | la plume de héron | toucher la mare fait avancer la fouille |
-| Noue 3 · le berceau des nénuphars | la graine de nénuphar | ×2,5 sur toute la mare |
-| Gour 1 · la veine de cristal | l'écaille de cristal | ×2 sur toute la mare (son rôle de voyage viendra à l'étape 4) |
+| Noue 3 · le berceau des nénuphars | la graine de nénuphar | ×1,6 sur toute la mare |
+| Gour 1 · la veine de cristal | l'écaille de cristal | ×1,5 (son rôle de voyage viendra à l'étape 4) |
 | Gour 2 · le trou des lamproies | la dent de lamproie | les travaux du Gour comptent aussi pour la cavité fouillée dans la Noue |
-| Gour 3 · la marmite de géant | la vasque de pierre | ×2,5 sur toute la mare |
+| Gour 3 · la marmite de géant | la vasque de pierre | ×1,6 |
+| Aven 1 · la spirale de calcaire | l'ammonite qui luit | ×1,5 |
+| Aven 2 · la salle des foudres | le verre de foudre | une fouille finie avance la suivante de 10 % |
+| Aven 3 · le plafond d'étoiles | la constellation figée | ×1,6 |
+| Fosse 1 · la crevasse bleue | le cristal de givre | ×1,5 |
+| Fosse 2 · le lit de l'esturgeon | l'écaille de quartz | une reprise garde la moitié de son avancée d'une vie à l'autre |
+| Fosse 3 · la ville sous la glace | la cité taillée | ×1,6 |
+| Faille 1 · la coulée figée | la pierre de lave | ×1,5 |
+| Faille 2 · le nid des dormeurs | la coque de boue cuite | la tribu en voyage continue de donner son mana |
+| Faille 3 · le foyer | la braise éternelle | ×1,6 |
+| Saumure 1 · la salle des cubes | le cube de sel | ×1,5 |
+| Saumure 2 · la grotte du cœlacanthe | l'écaille de cœlacanthe | les voyages sont un quart plus courts |
+| Saumure 3 · la galerie blanche | la statue de sel | ×1,6 |
 
-Écart avec le design : l'écaille et le galet y sont sans force. La simulation leur en donne une, et le jeu en a besoin.
+Les six reliques de voyage sont des objets **nouveaux**, ×1,3 chacune, une par lieu. Noms **[appel]** : la barque de roseau (Noue),
+la corde de mousse (Gour), la lampe de nacre (Aven), la cloche de glace (Fosse), le masque de cendre (Faille), la
+carte de sel (Saumure).
 
-**4. Trois connaissances changent d'effet [appel]**, puisqu'elles relevaient le bonus de profondeur :
+L'outil ne simule pas les six reliques qui changent une règle : elles accéléreront un peu la partie.
+
+**5. Trois connaissances changent d'effet [appel]**, puisqu'elles relevaient le bonus de profondeur :
 
 | Connaissance | Nouvel effet |
 |---|---|
@@ -116,11 +142,11 @@ le mana d'une tribu de la Fosse, donné à la naissance, paierait toute la Noue 
 **Fouiller**
 - Visible seulement quand le Gour a été ouvert une fois. Une cavité découverte le reste pour toujours.
 - Découverte : cavité 1, une tribu du lieu accueillie et son creux ouvert ; cavité 2, toutes les tribus du lieu au
-  niveau 50 ; cavité 3, une relique **de l'autre lieu** tenue.
+  niveau 50 ; cavité 3, une relique **d'un autre lieu** tenue.
 - Travaux : cinq rangs par cavité et par vie. Le premier coûte un quart du prix du creux où en est la vie au moment de la
   découverte, chaque suivant ×4,5. Ce prix ne change plus.
 - La fouille avance de 100 unités par rang et par seconde, sans rang elle n'avance pas. Elle demande 360 000 unités pour la
-  cavité 1 de la Noue, ×2 et ×4 pour les cavités 2 et 3, ×1,2 dans le Gour : de 12 à 58 minutes à la première fois.
+  cavité 1 de la Noue, ×2 et ×4 pour les cavités 2 et 3, et ×1,2 de plus par lieu plus bas.
 - Une fouille à la fois. Pendant qu'elle dure, les tribus du lieu ne donnent plus de mana. On peut l'arrêter ; ce qui est
   fait reste fait.
 - La première fouille garde son avancée d'une vie à l'autre. Une reprise demande deux fois moins, et recommence à chaque vie.
@@ -131,11 +157,12 @@ le mana d'une tribu de la Fosse, donné à la naissance, paierait toute la Noue 
 
 **Voyager et apprendre**
 - Une expédition à la fois, dès le creux 12, comme aujourd'hui. Durée : 20 minutes pour la Noue, un quart de plus par lieu plus bas.
-- Deux buts, choisis au départ : **apprendre** (partout), ou **reprendre une relique** (lieux profonds, relique connue et pas
-  tenue). Le premier voyage dans un lieu profond rapporte les deux sans choisir.
+- Deux buts, choisis au départ : **apprendre** (partout), ou **reprendre une relique** (de voyage, connue et pas
+  tenue). Le premier voyage dans un lieu rapporte les deux sans choisir.
 - Après une renaissance, la tribu rapporte son savoir ou sa relique, sans mana ; elle est de nouveau à accueillir, comme les autres.
 - Le savoir gagné ne dépend que du lieu : ni du niveau de la tribu, ni du Souffle.
-- Une percée exige son savoir en plus du mana et des tribus. Percée une fois, elle ne le demande plus.
+- Une percée exige deux cavités connues du lieu d'avant, à partir de l'Aven, et son savoir s'il y en a un, en plus du mana et des
+  tribus. Percée une fois, elle ne demande plus rien de cela.
 
 **Garder ou briser**
 - Dans l'œuf, **les plus fortes sont déjà cochées** ; le joueur change s'il veut. Aucun choix n'est interdit.
@@ -153,8 +180,10 @@ le mana d'une tribu de la Fosse, donné à la naissance, paierait toute la Noue 
 | garder trois | 9 | trois reliques gardées |
 | les cavités connues | 12 | les reprises se lancent seules et ne prennent pas de place ; le joueur paie toujours les travaux |
 | la moitié de l'eau | 16 | un lieu fouillé donne encore la moitié de son mana |
+| garder quatre | 22 | quatre reliques gardées |
+| les paires | 30 | deux reliques gardées d'un même lieu se renforcent |
 
-Un nœud demande le précédent. Une relique des eaux profondes vaut 2 fragments. Huit reliques de force pour trois places : le choix reste posé jusqu'au bout.
+Un nœud demande le précédent. Une relique de voyage vaut 2 fragments. Dix-huit reliques de force pour quatre places : le choix reste posé jusqu'au bout.
 
 Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 
@@ -162,12 +191,12 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 
 ## Tâche 1 — Données et état, sans effet
 
-- [ ] `RegistreDesCavites` : cinq entrées en queue, un champ `Rang` (1 à 3) et `Relique`. `Cavites.Ouvrir` et son prix ne
+- [ ] `RegistreDesCavites` : dix-sept entrées en queue, un champ `Rang` (1 à 3) et `Relique`. `Cavites.Ouvrir` et son prix ne
   concernent plus que le passage des loches. Les listes « les cavités d'un lieu » ne montrent les nouvelles que boucle active.
-- [ ] `Reliques` : identifiants inchangés. Nouvelle source `Fouille`, champ `Regle` pour la plume et la dent.
-- [ ] Les reliques profondes : `relique-aven-1`, `relique-fosse-1`, `relique-faille-1`, `relique-saumure-1`, source `Expedition`.
+- [ ] `Reliques` : les dix-huit identifiants restent, source `Fouille`, champ `Regle` pour les six qui changent une règle.
+- [ ] Six entrées nouvelles en queue, `relique-<lieu>-voyage`, source `Expedition`.
 - [ ] `EtatExpedition` : le but (`Apprendre`, `Relique`) et le numéro de la vie du départ.
-- [ ] `Donnees/Corail.cs` : les cinq nœuds, dans l'ordre, avec leur prix.
+- [ ] `Donnees/Corail.cs` : les sept nœuds, dans l'ordre, avec leur prix.
 - [ ] `EtatCycle` : `Fouilles` (cavités en cours), `FouilleSuivante`, `Travaux` (rang par cavité), `AvanceesDeReprise`.
 - [ ] `EtatPermanent` : `CreuxDeDecouverte` (par cavité, fixe son prix), `AvanceesDeFouille`, `Fragments`, `ReliquesBrisees`,
   `Eveils`, `Corail`. « Cavité connue » ne se stocke pas : c'est `ReliquesTrouvees` qui le dit.
@@ -196,11 +225,11 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 - [ ] Même égalité quand une expédition rentre pendant une fouille, avant, après et au même instant.
 - [ ] Sans travaux, rien n'avance. Au-delà de cinq rangs, refus. Arrêter puis reprendre ne perd rien.
 - [ ] La première avancée passe la renaissance, celle d'une reprise non.
-- [ ] Le graphe des découvertes n'a ni cycle ni impasse : depuis une partie neuve, les six cavités sont atteignables.
+- [ ] Le graphe des découvertes n'a ni cycle ni impasse : depuis une partie neuve, les dix-huit cavités sont atteignables.
 
 ## Tâche 3 — Les expéditions et le savoir
 
-- [ ] `Donnees/Savoirs.cs` : les douze savoirs, leur prix écrit dans la donnée, le lieu qui les montre, la percée qu'ils ouvrent.
+- [ ] `Donnees/Savoirs.cs` : les vingt-quatre savoirs, leur prix écrit dans la donnée, le lieu qui les montre, la percée qu'ils ouvrent.
 - [ ] `EtatPermanent` : `Savoir` (réserve), `SavoirsAcquis`, `LieuxVisites`. Optionnels, `VERSION_SAVE` inchangé.
 - [ ] `Noyau/Savoirs.cs` : `Montres`, `PeutApprendre`, `Apprendre`, `Facteur`, `OuvreLaPercee`. Un geste refusé rend la même référence.
 - [ ] `Economie` : le facteur du savoir entre dans `MultiplicateursGlobaux`, avec sa ligne au détail de captation.
@@ -213,7 +242,7 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 - [ ] Partir juste avant de renaître ne donne aucun mana à la vie suivante, et livre bien le savoir ou la relique.
 - [ ] Arrivée au milieu d'un pas de 8 h : même résultat qu'en pas d'une minute, présent et absent.
 - [ ] Chaque percée fermée par un savoir peut toujours s'ouvrir : ce savoir se gagne avec les lieux déjà ouverts.
-- [ ] Une vie vide ne rapporte pas de Souffle, même avec les douze savoirs.
+- [ ] Une vie vide ne rapporte pas de Souffle, même avec tous les savoirs.
 - [ ] Le savoir ne se perd jamais et ne se dépense jamais deux fois.
 
 ## Tâche 4 — Garder, briser, le corail
@@ -238,7 +267,7 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
   important quand aucun creux ne s'est ouvert depuis dix minutes ; toujours avoir une tribu en voyage dès que possible, vers
   un lieu profond jamais vu, sinon vers le plus profond ; apprendre dès qu'un savoir est payable ; payer les travaux avec 30 % du débit ; garder la garde proposée ; nourrir
   le corail dans l'ordre.
-- [ ] Comparer avec `6-retenu` de l'outil. Le vrai noyau doit donner entre **9 et 14 h**, zéro à deux vies vides, sans compter
+- [ ] Comparer avec `7-retenu` de l'outil. Le vrai noyau doit donner entre **16 et 24 h**, zéro à deux vies vides, sans compter
   l'effet de la plume et de la dent, que l'outil ne simule pas. Hors de cette plage : comprendre avant de continuer.
 - [ ] Test de non-impasse : un joueur qui brise tout pendant vingt vies, puis suit la garde proposée, finit le jeu.
 
@@ -250,17 +279,17 @@ chiffre, et « pour cette vie » ou « pour toujours ».
 - [ ] **Fiche d'une cavité**, dans la fiche du lieu (`FicheDeCavite`, aujourd'hui écrite pour le seul passage des loches) : où en est la
   fouille, le temps restant, les cinq rangs, et **ce qu'elle coûte** : « Pendant la fouille, la Noue ne donne plus de mana : 18 %
   de ce que tu captes. » Si elle n'avance pas : « Sans travaux, la fouille n'avance pas. »
-- [ ] **Le mur de l'Aven**, sous le bouton de percée et dans l'objectif : « La roche ne cède qu'au chant du galet. Il dort dans la
-  Noue, dans le passage des loches. » Un toucher mène à la cavité. Cet objectif passe **avant** celui de renaître : le
-  joueur ne doit jamais lire « rentre dans l'œuf » alors que seul le galet manque.
-- [ ] **L'œuf** : les reliques tenues, les plus fortes cochées, et pour chacune les deux issues : « Gardée : ×3 à la prochaine
+- [ ] **Les murs des cavités**, sous le bouton de percée et dans l'objectif : « La roche ne cède pas encore. Trouve deux cavités du
+  Gour : il t'en reste une. » Un toucher mène à la cavité. Cet objectif passe **avant** celui de renaître : le
+  joueur ne doit jamais lire « rentre dans l'œuf » alors que seule une cavité manque.
+- [ ] **L'œuf** : les reliques tenues, les plus fortes cochées, et pour chacune les deux issues : « Gardée : ×2,25 à la prochaine
   vie. Brisée : 3 fragments. » Le total de fragments suit les cases. Une place laissée vide se dit, sans l'interdire.
 - [ ] **Le corail**, sur l'organisme des Connaissances : une branche nourrie, d'une autre couleur, cachée jusqu'à la première
   relique brisée. Les fragments n'apparaissent nulle part avant ce moment.
 - [ ] **Vitrine** : d'où vient chaque relique, sa force, son éveil. Une relique qui dort dit : « Elle dort encore. »
 - [ ] **Annonces et retour d'absence** : cavité découverte, relique trouvée, fouille finie pendant l'absence.
-- [ ] **L'expédition** : pour chaque lieu, ce que la tribu rapportera, avant le départ : « Elle rapportera 3 de savoir et l'ammonite qui
-  luit : ×2 sur toute la mare. » Puis la durée, et : « Si tu renais, elle rentre quand même, sans mana. »
+- [ ] **L'expédition** : pour chaque lieu, ce que la tribu rapportera, avant le départ : « Elle rapportera 3 de savoir et la lampe de
+  nacre : ×1,3 sur toute la mare. » Puis la durée, et : « Si tu renais, elle rentre quand même, sans mana. »
 - [ ] **Les savoirs** : une liste à côté des Habitudes. Chacun dit son prix, son effet et ce qui manque : « Encore 2 de savoir : envoie
   une tribu. » Rien ne s'affiche avant le premier retour de voyage.
 - [ ] **Les trois murs du savoir**, sous le bouton de percée et dans l'objectif : « Plus bas, l'eau gèle. Il faut savoir tenir au froid. »
@@ -269,23 +298,23 @@ chiffre, et « pour cette vie » ou « pour toujours ».
 - [ ] Lexique : « corail » et « fragment » entrent au Codex §5 et sortent des mots morts (`LexiqueTests`). « Prestige » y reste.
 - [ ] `TextesVraisTests` couvre les reliques, les nœuds du corail et les trois connaissances.
 
-Pas de nouveau dessin : les cinq cavités neuves n'existent que dans leur fiche. Seul le passage des loches se voit dans la
-scène. Liste des dessins à prévoir pour l'étape 3, si la boucle est retenue.
+Pas de nouveau dessin : les dix-sept cavités neuves n'existent que dans leur fiche. Seul le passage des loches se voit dans la
+scène. Liste des dessins à prévoir pour l'étape 3.
 
 ## Tâche 7 — La bascule
 
-Un seul commit, parce que ces règles ne tiennent qu'ensemble.
+Un seul commit, parce que ces règles ne tiennent qu'ensemble. **Pas de bascule tant que les six lieux ne sont pas remplis** : à
+moitié faite, l'étape raccourcirait le jeu. L'auteur peut en revanche essayer la Noue et le Gour plus tôt, drapeau levé sur une copie.
 
 - [ ] Le drapeau passe à vrai, puis disparaît avec le code qu'il gardait.
 - [ ] `Densite.Multiplicateur` rend 1 ; `HERITAGE_PAR_PALIER` et `MARGE_D_HERITAGE` disparaissent. Les densités restent enregistrées :
   un succès et les automatismes de retour les lisent.
-- [ ] La percée vers l'Aven demande le galet, trouvé un jour, **ou** l'Aven déjà atteint. Même règle pour les trois percées du
-  savoir : personne ne perd un accès.
-- [ ] `Exploits.cs` part ; le tirage de relique au retour d'expédition aussi.
+- [ ] Une percée vers un lieu déjà atteint ne demande ni cavité ni savoir : personne ne perd un accès.
+- [ ] `Exploits.cs` reste et donne 4 fragments, une seule fois par lieu. Le tirage de relique au retour d'expédition part.
 - [ ] L'amélioration des reliques, payée au Souffle, est retirée. Au chargement, son prix est **rendu en Souffle**, une seule fois
   (l'entrée est effacée dans la même opération).
 - [ ] Une ancienne sauvegarde : ses reliques trouvées comptent comme des cavités connues ; celles qu'elle tient
-  agissent avec leur nouvelle force ; celles qui dorment n'agissent plus.
+  agissent avec leur nouvelle force. Aucune n'est perdue. Un exploit déjà réussi donne ses fragments.
 - [ ] Les parties de recette (`outils/recette/parties`) se chargent toutes. Références de parité régénérées.
 - [ ] L'outil de simulation arrête de poser ce que le jeu fait désormais lui-même, ou part s'il ne sert plus.
 
@@ -299,7 +328,7 @@ Un seul commit, parce que ces règles ne tiennent qu'ensemble.
 
 - [ ] Finding 30 dans `docs/RESULTATS.md` : règles changées, temps, vies, vies vides, joueur qui brise tout.
 - [ ] Codex, GDD, noyau, BACKEND, ROADMAP, README : amendements datés. Retirer « décidé, pas encore codé » là où c'est codé.
-- [ ] **[Unity]** suites EditMode et PlayMode ; captures : cavité avant, pendant et après, mur de l'Aven, œuf, corail.
+- [ ] **[Unity]** suites EditMode et PlayMode ; captures : cavité avant, pendant et après, murs des percées, œuf, corail.
 - [ ] **[Auteur]** jouer une partie neuve jusqu'à la vie 5, avec la grille ci-dessous.
 
 **Le signal de renaissance** : dans une simulation à forces réduites de 10 %, le joueur est resté 17 h dans la même vie, parce que
@@ -307,7 +336,7 @@ les savoirs arrivaient encore et qu'il ne se croyait jamais bloqué. Le jeu ne d
 
 ## Comment on saura si c'est amusant
 
-L'auteur joue, puis répond. Deux mauvaises réponses ou plus : on corrige la boucle avant l'étape 3.
+L'auteur joue, puis répond. Deux mauvaises réponses ou plus : on corrige la boucle avant d'aller plus loin.
 
 1. Ai-je compris seul pourquoi l'Aven était fermé, et quoi faire ?
 2. La première relique m'a-t-elle fait plaisir au moment où je l'ai trouvée ?
@@ -317,10 +346,10 @@ L'auteur joue, puis répond. Deux mauvaises réponses ou plus : on corrige la bo
 6. Attendais-je le retour d'une expédition pour ce qu'elle rapportait ?
 7. Ai-je su, à tout moment, à quoi sert chacune des quatre monnaies ?
 
-**L'étape est finie quand** : suite pure et suites Unity vertes, partie simulée entre 9 et 14 h avec deux vies vides au plus, aucune
+**L'étape est finie quand** : suite pure et suites Unity vertes, partie simulée entre 16 et 24 h, **jamais plus courte que le jeu actuel** avec deux vies vides au plus, aucune
 impasse, et l'auteur a répondu à la grille.
 
 ## Ce que cette étape ne fait pas
 
-Cavités de l'Aven et au-delà, dessins des nouvelles cavités, représentants, phase finale, choix de vie, règles propres à chaque
+Dessins des nouvelles cavités, représentants, phase finale, choix de vie, règles propres à chaque
 lieu, améliorations locales données par la cavité 2 (design §5) : elles viennent avec l'étape 3.
