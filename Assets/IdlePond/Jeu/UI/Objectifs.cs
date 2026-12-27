@@ -7,7 +7,7 @@ using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
 {
-    public enum GenreDObjectif { PremiereTribu, Rallier, Percer, Explorer, Renaissance, Pierre }
+    public enum GenreDObjectif { PremiereTribu, Rallier, Percer, Explorer, Renaissance, Pierre, Fouiller, Apprendre }
 
     /// <summary>
     /// L'objectif de la mare (ticket #40) : UN repère de progression, tiré de l'état réel à
@@ -68,6 +68,19 @@ namespace IdlePond.Jeu.UI
                     Format.Remplir(E.OBJECTIF_RALLIER, noms, Format.NomDeLAssise(Assises.DuPalier(cible).Id)),
                     peuple > 0 ? ralliees / (double)peuple : (double?)null,
                     Format.Remplir(E.OBJECTIF_COMPTE, ralliees, peuple), Tiroir.Especes);
+            }
+
+            // La boucle des reliques (2026-12-27) : la roche demande des cavités, ou un savoir. Dit AVANT la
+            // renaissance : le joueur ne doit pas lire « rentre dans l'œuf » quand seule une cavité manque.
+            if (PhrasesDeLaBoucle.Mur(etat) is string mur)
+            {
+                var savoir = BoucleDesReliques.SavoirManquant(etat);
+                if (BoucleDesReliques.CavitesManquantes(etat) > 0)
+                    return new Objectif(GenreDObjectif.Fouiller, mur, null,
+                        Format.Remplir(E.OBJECTIF_COMPTE, Constantes.CAVITES_POUR_PERCER - BoucleDesReliques.CavitesManquantes(etat), Constantes.CAVITES_POUR_PERCER), Tiroir.Debloquer);
+                // Le prochain savoir est payable : on l'apprend ; sinon, une tribu doit voyager.
+                return new Objectif(GenreDObjectif.Apprendre, mur, null, null,
+                    savoir != null && Voyages.PeutApprendre(etat, Voyages.Suivant(etat)) ? Tiroir.Oeuf : Tiroir.Especes);
             }
 
             // Sans capacité (2026-12-22) : on piétine au mur (`PreteARenaitre`), ou tout est creusé.

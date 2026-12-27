@@ -230,6 +230,13 @@ namespace IdlePond.Noyau.Donnees
             ["relique-faille-exploit"] = ("la braise éternelle", "Offerte par la Faille le jour où tout son peuple l’a suivi."),
             ["relique-saumure-1"] = ("le cube de sel", "Taillé par personne. Il était déjà là."),
             ["relique-saumure-2"] = ("l’écaille de cœlacanthe", "Elle est plus vieille que tout ce qui nage."),
+            // Les six que rapportent les voyages de la boucle des reliques (2026-12-27) [appel].
+            ["relique-noue-voyage"] = ("la barque de roseau", "Une main qui n’est pas d’ici l’a tressée. Elle flotte encore."),
+            ["relique-gour-voyage"] = ("la corde de mousse", "Elle pendait dans le courant, et rien ne l’avait cassée."),
+            ["relique-aven-voyage"] = ("la lampe de nacre", "Elle éclaire à peine. C’est assez pour voir l’Aven."),
+            ["relique-fosse-voyage"] = ("la cloche de glace", "Elle ne sonne que sous l’eau."),
+            ["relique-faille-voyage"] = ("le masque de cendre", "Il a gardé un visage. Personne ne sait lequel."),
+            ["relique-saumure-voyage"] = ("la carte de sel", "Des lignes, des bords, et une eau que tu n’as jamais vue."),
             ["relique-saumure-exploit"] = ("la statue de sel", "Une silhouette que personne ne reconnaît, rongée par la mer."),
         };
 
@@ -1736,6 +1743,8 @@ namespace IdlePond.Noyau.Donnees
                 yield return ($"faune {id}.description", texte.Description);
             }
             foreach (var paire in OBSERVATIONS_DE_LA_FAUNE) yield return ($"faune {paire.Key}.observation", paire.Value);
+
+            foreach (var texte in TextesDeLaBoucle.Tous()) yield return texte;
 
             foreach (var tribu in TEXTES_DES_TRIBUS)
             {

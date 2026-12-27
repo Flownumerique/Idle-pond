@@ -128,7 +128,9 @@ namespace IdlePond.Jeu.UI
             || id == Partie.ANNONCE_DES_EXPEDITIONS || id == Partie.ANNONCE_DE_SECOURS || id == Partie.ANNONCE_D_IMPORT || id == Partie.ANNONCE_D_IMPORT_DE_FICHIER
             // Le refuge (2026-12-09) : sa proposition, sa réalisation, le premier retour (#77).
             || id.StartsWith(Partie.ANNONCE_DE_PROPOSITION) || id.StartsWith(Partie.ANNONCE_D_AMENAGEMENT)
-            || id.StartsWith(Partie.ANNONCE_DE_SCENE);
+            || id.StartsWith(Partie.ANNONCE_DE_SCENE)
+            // Une relique qui sort d'une cavité ne doit pas s'éteindre sans avoir été vue.
+            || id.StartsWith(Partie.ANNONCE_DE_FOUILLE);
 
         /// <summary>
         /// L'annonce à montrer seule : la première narrative arrivée, sinon la dernière des autres
@@ -172,6 +174,9 @@ namespace IdlePond.Jeu.UI
                 // #65 : un septième morceau porte le rendement ; vide ou absent (annonce ancienne) : rien.
                 int? rendement = morceaux.Length > 6 && int.TryParse(morceaux[6], System.Globalization.NumberStyles.Integer,
                     System.Globalization.CultureInfo.InvariantCulture, out var r) ? r : (int?)null;
+                var savoir = morceaux.Length > 7 && int.TryParse(morceaux[7], out var s) ? s : 0;
+                if (PhrasesDeLaBoucle.EstDeLaBoucle(relique, savoir))
+                    return PhrasesDeLaBoucle.Retour(morceaux[0], morceaux[1], relique, savoir, Decimal.Parse(morceaux[3]));
                 return Format.RetourDExpedition(morceaux[0], morceaux[1], relique,
                     Decimal.Parse(morceaux[3]), Decimal.Parse(morceaux[4]), morceaux[5] == "1", rendement);
             }
@@ -181,6 +186,9 @@ namespace IdlePond.Jeu.UI
                 if (bete.Texte != null) return Format.Remplir(Textes.Ecran.FAUNE_OBSERVEE, bete.Texte.Nom);
             }
             if (id.StartsWith(Partie.ANNONCE_D_EXPLOIT)) return Format.ReliqueDExploit(id.Substring(Partie.ANNONCE_D_EXPLOIT.Length));
+            if (id.StartsWith(Partie.ANNONCE_DE_FOUILLE)) return PhrasesDeLaBoucle.FouilleFinie(id.Substring(Partie.ANNONCE_DE_FOUILLE.Length));
+            if (id.StartsWith(Partie.ANNONCE_DE_DECOUVERTE)) return PhrasesDeLaBoucle.CaviteDecouverte(id.Substring(Partie.ANNONCE_DE_DECOUVERTE.Length));
+            if (id.StartsWith(Partie.ANNONCE_DE_PEUPLE)) return PhrasesDeLaBoucle.PeupleAuComplet(id.Substring(Partie.ANNONCE_DE_PEUPLE.Length));
             // Un seul aménagement et une seule mise en scène dans cette tranche : leur texte.
             if (id.StartsWith(Partie.ANNONCE_DE_PROPOSITION)) return Textes.Ecran.REFUGE_PROPOSE;
             if (id.StartsWith(Partie.ANNONCE_D_AMENAGEMENT)) return Textes.Ecran.REFUGE_AMENAGE;

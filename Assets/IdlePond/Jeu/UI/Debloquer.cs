@@ -87,11 +87,14 @@ namespace IdlePond.Jeu.UI
         readonly List<FicheDeCavite> cavites = new List<FicheDeCavite>();
         public IReadOnlyList<FicheDeCavite> FichesDeCavites => cavites;
 
+        /// La boucle des reliques (2026-12-27) : trois cavités à fouiller par lieu ; elles remplacent la fiche payée.
+        readonly List<FicheDeFouille> fouilles = new List<FicheDeFouille>();
+
         static IEnumerable<Assise> LieuxLivres() => Assises.Toutes.Where(a => a.IndexPremierPalier < Assises.PALIERS_LIVRES);
 
         /// `surAmenager` : l'identifiant de l'aménagement que le joueur réalise (2026-12-09) ;
         /// `surOuvrir` : celui de la cavité qu'il ouvre (2026-12-16, #190).
-        public Debloquer(VisualElement racine, Action<string> surAmenager = null, Action<string> surOuvrir = null)
+        public Debloquer(VisualElement racine, Action<string> surAmenager = null, Action<string> surOuvrir = null, GestesDeFouille gestes = null)
         {
             racine.AddToClassList("panneau");
 
@@ -109,6 +112,12 @@ namespace IdlePond.Jeu.UI
                     var fiche = new FicheDeCavite(cavite.Id, surOuvrir);
                     carte.Racine.Add(fiche.Racine);
                     cavites.Add(fiche);
+                }
+                foreach (var cavite in RegistreDesFouilles.DuLieu(lieu.Id))
+                {
+                    var fiche = new FicheDeFouille(cavite, gestes);
+                    carte.Racine.Add(fiche.Racine);
+                    fouilles.Add(fiche);
                 }
                 if (refuge == null && lieu.Id == Amenagements.ParId(Amenagements.REFUGE)?.Lieu)
                 {
@@ -297,6 +306,7 @@ namespace IdlePond.Jeu.UI
                 precedent = lieu;
             }
             foreach (var fiche in cavites) fiche.Rafraichir(etat);
+            foreach (var fiche in fouilles) fiche.Rafraichir(etat);
             refuge?.Rafraichir(etat);
             Elements.Poser(lieuxAtteints, Format.Remplir(E.LIEUX_ATTEINTS, atteints, Assises.Toutes.Count));
             Elements.Montrer(aVenir, premierFerme && Assises.Toutes.Any(a => a.IndexPremierPalier >= Assises.PALIERS_LIVRES));

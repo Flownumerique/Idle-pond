@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using IdlePond.Noyau;
 using UnityEngine.UIElements;
+using B = IdlePond.Noyau.Donnees.TextesDeLaBoucle.Ecran;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
@@ -21,6 +22,7 @@ namespace IdlePond.Jeu.UI
         readonly List<(Tiroir Tiroir, VisualElement Groupe)> groupes = new List<(Tiroir, VisualElement)>();
         readonly List<(VisualElement Lien, Func<bool> Ouvert)> liens = new List<(VisualElement, Func<bool>)>();
         readonly Label pastille;
+        readonly VisualElement versLesSavoirs, versLeCorail;
 
         public NavigationLaterale(VisualElement racine, Dock dock, Action<PageDeLaMare> mare, Func<PageDeLaMare> pageDeLaMare,
             Action carte, Action<PageDeLOeuf> oeuf, Func<PageDeLOeuf> pageDeLOeuf)
@@ -45,6 +47,8 @@ namespace IdlePond.Jeu.UI
             naissance.AddToClassList("navigation-doree");
             Lien(naissance, E.PAGE_DE_L_OEUF_RENTRER, () => oeuf(PageDeLOeuf.Rentrer), () => pageDeLOeuf() == PageDeLOeuf.Rentrer);
             Lien(naissance, E.PAGE_DE_L_OEUF_SOUFFLE, () => oeuf(PageDeLOeuf.Souffle), () => pageDeLOeuf() == PageDeLOeuf.Souffle);
+            versLesSavoirs = Lien(naissance, B.PAGE_SAVOIRS, () => oeuf(PageDeLOeuf.Savoirs), () => pageDeLOeuf() == PageDeLOeuf.Savoirs);
+            versLeCorail = Lien(naissance, B.PAGE_CORAIL, () => oeuf(PageDeLOeuf.Corail), () => pageDeLOeuf() == PageDeLOeuf.Corail);
 
             // Replier : un chevron au pied de la colonne ; repliée, il ne reste que les icônes.
             var replier = Elements.Conteneur("navigation-replier", "navigation-replier");
@@ -68,13 +72,14 @@ namespace IdlePond.Jeu.UI
             return groupe;
         }
 
-        void Lien(VisualElement groupe, string texte, Action action, Func<bool> ouvert)
+        VisualElement Lien(VisualElement groupe, string texte, Action action, Func<bool> ouvert)
         {
             var lien = Elements.Conteneur("navigation-sous-menu");
             lien.Add(Elements.Texte("sm navigation-lien", texte));
             lien.AddManipulator(new Clic(() => { action(); MarquerLesLiens(); }));
             groupe.Add(lien);
             liens.Add((lien, ouvert));
+            return lien;
         }
 
         void MarquerLesLiens()
@@ -89,6 +94,8 @@ namespace IdlePond.Jeu.UI
                 Elements.Montrer(groupe.Groupe, dock.EstMontre(groupe.Tiroir));
                 Elements.Marquer(groupe.Groupe, "actif", dock.Actif == groupe.Tiroir);
             }
+            Elements.Montrer(versLesSavoirs, PhrasesDeLaBoucle.SavoirsVisibles(etat));
+            Elements.Montrer(versLeCorail, PhrasesDeLaBoucle.CorailVisible(etat));
             MarquerLesLiens();
             var nouveaux = dock.SuccesNouveaux;
             Elements.Montrer(pastille, nouveaux > 0);

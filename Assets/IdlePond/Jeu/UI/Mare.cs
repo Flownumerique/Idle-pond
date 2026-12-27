@@ -87,6 +87,8 @@ namespace IdlePond.Jeu.UI
         readonly Action<string> surCaptation;
         readonly Func<string, UnityEngine.Sprite> portraitDe;
         readonly Action<string, string> surExpedition;
+        /// La boucle des reliques : une tribu part (espèce, lieu, but, traversée).
+        public Action<string, string, ButDeVoyage, bool> SurVoyage { get; set; }
         readonly VisualElement plusLoin;
         readonly Dictionary<QuantiteDAchat, VisualElement> pucesDeQuantite = new Dictionary<QuantiteDAchat, VisualElement>();
 
@@ -421,7 +423,8 @@ namespace IdlePond.Jeu.UI
             carte.Achat.PoserLaRaisonDans(infos);
             groupe.Liste.Add(carte.Racine);
 
-            carte.Expedition = new Expedition(espece, (tribu, lieu) => surExpedition(tribu, lieu));
+            carte.Expedition = new Expedition(espece, (tribu, lieu) => surExpedition(tribu, lieu),
+                (tribu, lieu, but, traverse) => SurVoyage?.Invoke(tribu, lieu, but, traverse));
             groupe.Liste.Add(carte.Expedition.Racine);
 
             cartes.Add(carte);

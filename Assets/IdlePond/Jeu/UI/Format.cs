@@ -6,6 +6,7 @@ using System.Text;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
 using Decimal = IdlePond.Noyau.Decimal;
+using B = IdlePond.Noyau.Donnees.TextesDeLaBoucle.Ecran;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 
 namespace IdlePond.Jeu.UI
@@ -412,6 +413,12 @@ namespace IdlePond.Jeu.UI
                     return E.EN_VOYAGE_NE_CAPTE_RIEN;
                 case QuoiSource.Echelle:
                     return E.RYTHME_DE_TOUTE_LA_MARE;
+                case QuoiSource.ReliquesDeLaMare:
+                    return valeur == 0 ? B.SOURCE_SANS_RELIQUE : valeur == 1 ? B.SOURCE_UNE_RELIQUE : Remplir(B.SOURCE_RELIQUES, valeur);
+                case QuoiSource.Savoir:
+                    return valeur == 0 ? B.SOURCE_SANS_SAVOIR : valeur == 1 ? B.SOURCE_UN_SAVOIR : Remplir(B.SOURCE_SAVOIRS, valeur);
+                case QuoiSource.Fouille:
+                    return B.SOURCE_FOUILLE;
                 default:
                     return E.PLUS_BAS;
             }

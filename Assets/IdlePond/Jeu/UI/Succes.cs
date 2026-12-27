@@ -385,7 +385,8 @@ namespace IdlePond.Jeu.UI
             var vitrine = Elements.Conteneur("vitrine");
             foreach (var assise in Assises.Toutes)
             {
-                var duLieu = Reliques.DuLieu(assise.Id);
+                // Celles des voyages (boucle des reliques, 2026-12-27) à la suite ; cachées hors de la boucle.
+                var duLieu = Reliques.DuLieu(assise.Id).Concat(Reliques.DeVoyage.Where(r => r.Assise == assise.Id)).ToList();
                 if (duLieu.Count == 0) continue;
                 var groupe = Elements.Conteneur("vitrine-lieu", "vitrine-groupe-" + assise.Id);
                 groupesDeReliques[assise.Id] = groupe;
@@ -420,15 +421,19 @@ namespace IdlePond.Jeu.UI
         void RafraichirLesReliques(EtatJeu etat)
         {
             var trouvees = etat.Permanent.ReliquesTrouvees;
+            var boucle = BoucleDesReliques.Active(etat);
+            var montrees = boucle ? Reliques.Toutes.Concat(Reliques.DeVoyage).ToList() : Reliques.Toutes.ToList();
+            foreach (var relique in Reliques.DeVoyage) if (niches.TryGetValue(relique.Id, out var n)) Elements.Montrer(n, boucle);
             var profondeur = System.Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts);
             // Revue Carnet : les reliques tenues entrent dans la clé — une perte ou une garde se
             // voit même quand la liste des découvertes ne bouge pas.
-            var cle = string.Join(",", Reliques.Toutes.Where(r => trouvees.Contains(r.Id)).Select(r => r.Id)) + "|"
-                + string.Join(",", etat.Cycle.Reliques) + "|" + profondeur + "|" + Expeditions.Debloquees(etat) + "|" + choisie;
+            var cle = string.Join(",", montrees.Where(r => trouvees.Contains(r.Id)).Select(r => r.Id)) + "|"
+                + string.Join(",", etat.Cycle.Reliques) + "|" + profondeur + "|" + Expeditions.Debloquees(etat) + "|" + choisie
+                + (boucle ? "|" + string.Join(",", BoucleDesReliques.Acquis(etat).Eveils) + BoucleDesReliques.Acquis(etat).DansLaGlace : "");
             if (cle == signatureDesReliques) return;
             signatureDesReliques = cle;
 
-            var compteTrouvees = Reliques.Toutes.Count(r => trouvees.Contains(r.Id));
+            var compteTrouvees = montrees.Count(r => trouvees.Contains(r.Id));
             Elements.Poser(compteDesReliques, compteTrouvees == 0 ? E.VITRINE_TROUVEES_AUCUNE
                 : compteTrouvees == 1 ? E.VITRINE_TROUVEES_UNE : Format.Remplir(E.VITRINE_TROUVEES, compteTrouvees));
             // Un lieu jamais atteint n'a pas de rangée : ni niches, ni nombre de places.
@@ -440,7 +445,7 @@ namespace IdlePond.Jeu.UI
                     Elements.Poser(titres[assise.Id], atteint ? Format.NomDeLAssiseCapitale(assise.Id) : E.INCONNU);
                 }
             if (choisie != null && !Expeditions.LieuAtteint(etat, Assises.ParId(Reliques.ParId(choisie).Assise))) choisie = null;
-            foreach (var relique in Reliques.Toutes)
+            foreach (var relique in montrees)
             {
                 var niche = niches[relique.Id];
                 var trouvee = trouvees.Contains(relique.Id);
@@ -461,10 +466,12 @@ namespace IdlePond.Jeu.UI
                 ficheDeRelique.Add(Elements.Texte("titre sm", Format.NomDeLaRelique(ouverte.Id)));
                 if (Textes.NOM_DES_RELIQUES.TryGetValue(ouverte.Id, out var texte))
                     ficheDeRelique.Add(Elements.Texte("doux xs", texte.Texte));
-                ficheDeRelique.Add(Elements.Texte("souffle-doux xs", Format.EffetDeRelique(ouverte)));
+                if (boucle) foreach (var ligne in PhrasesDeLaBoucle.FicheDeRelique(etat, ouverte.Id)) ficheDeRelique.Add(Elements.Texte("souffle-doux xs", ligne));
+                else ficheDeRelique.Add(Elements.Texte("souffle-doux xs", Format.EffetDeRelique(ouverte)));
                 // Découverte ne veut pas dire effet actif : seule la relique tenue agit.
                 ficheDeRelique.Add(Elements.Texte("tu xs vitrine-etat", etat.Cycle.Reliques.Contains(ouverte.Id) ? E.RELIQUE_TENUE : E.RELIQUE_PAS_TENUE));
-                if (exploit) ficheDeRelique.Add(Elements.Texte("tu xs", condition));
+                if (boucle) ficheDeRelique.Add(Elements.Texte("tu xs", PhrasesDeLaBoucle.DOuVientLaRelique(ouverte)));
+                else if (exploit) ficheDeRelique.Add(Elements.Texte("tu xs", condition));
                 return;
             }
             ficheDeRelique.Add(Elements.Texte("titre tu sm", E.INCONNU));
@@ -472,6 +479,11 @@ namespace IdlePond.Jeu.UI
             if (!Expeditions.LieuAtteint(etat, Assises.ParId(ouverte.Assise)))
             {
                 ficheDeRelique.Add(Elements.Texte("tu xs", E.RELIQUE_LIEU_INCONNU));
+                return;
+            }
+            if (boucle)
+            {
+                ficheDeRelique.Add(Elements.Texte("tu xs", PhrasesDeLaBoucle.DOuVientLaRelique(ouverte)));
                 return;
             }
             if (exploit)

@@ -143,7 +143,10 @@ namespace IdlePond.Jeu.UI
             // Ticket #56 : la cause, sous le bouton. Le libellé dit déjà les tribus à rallier.
             // Allumé quand le geste fait quelque chose : creuser, ou, avec « La file », demander
             // le creux d'avance. Le réducteur tranche, l'écran ne recopie pas sa règle.
-            var disponibilite = manquent.Count > 0 ? Disponibilites.SousCondition(cout, null) : Disponibilites.EnMana(etat, cout);
+            var disponibilite = manquent.Count > 0 ? Disponibilites.SousCondition(cout, null)
+                // La boucle des reliques : la roche demande des cavités, ou un savoir.
+                : PhrasesDeLaBoucle.Mur(etat) is string mur ? Disponibilites.SousCondition(cout, mur)
+                : Disponibilites.EnMana(etat, cout);
             if (!ReferenceEquals(Reducteur.DemanderUnCreux(etat), etat)) disponibilite = disponibilite with { Cause = CauseDeBlocage.Aucune };
             bouton.Expliquer(disponibilite);
             var demandes = etat.Cycle.CreuxDemandes;

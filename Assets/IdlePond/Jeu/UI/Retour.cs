@@ -30,6 +30,7 @@ namespace IdlePond.Jeu.UI
         readonly Label succes;
         readonly Label expeditions;
         readonly Label exploits;
+        readonly Label fouilles;
         readonly Label titreDesMouvements;
         readonly Label mouvements;
         readonly VisualElement voirLeDetail;
@@ -71,13 +72,14 @@ namespace IdlePond.Jeu.UI
             expeditions = Elements.Texte("doux sm retour-ligne-detail", "", "retour-expeditions");
             // Les reliques d'exploit tombées absent : une ligne chacune, comme à l'annonce.
             exploits = Elements.Texte("doux sm retour-ligne-detail", "", "retour-exploits");
+            fouilles = Elements.Texte("doux sm retour-ligne-detail", "", "retour-fouilles");
             // « Ce qui s'est passé pendant » (2026-12-01) : ce que le peuple a fait seul, une
             // ligne par chose, sous un titre. Seulement avec le nœud.
             titreDesMouvements = Elements.Texte("gras sm retour-ligne-detail retour-bouge-titre", E.RETOUR_BOUGE, "retour-bouge-titre");
             mouvements = Elements.Texte("sm retour-ligne-detail", "", "retour-bouge");
             // Le plafond se dit en avant (revue #66) : la durée créditée n'est pas celle de l'absence.
             plafonne = Elements.Texte("doux sm retour-ligne-detail", "", "retour-plafonne");
-            foreach (var evenement in new VisualElement[] { mana, plafonne, plein, succes, expeditions, exploits, titreDesMouvements, mouvements })
+            foreach (var evenement in new VisualElement[] { mana, plafonne, plein, succes, expeditions, exploits, fouilles, titreDesMouvements, mouvements })
             {
                 Elements.Montrer(evenement, false);
                 if (evenement != mana) carte.Add(evenement);
@@ -179,9 +181,13 @@ namespace IdlePond.Jeu.UI
             Ligne(succes, rapport != null && rapport.Succes.Count > 0,
                 () => rapport.Succes.Count == 1 ? E.RETOUR_UN_SUCCES : Format.Remplir(E.RETOUR_SUCCES, rapport.Succes.Count));
             Ligne(expeditions, rapport != null && rapport.Expeditions.Count > 0,
-                () => string.Join("\n", rapport.Expeditions.Select(r => Format.RetourDExpedition(r.Espece, r.Assise, r.Relique, r.Credite, r.Expire, r.PremiereDecouverte, r.RendementPourcent))));
+                () => string.Join("\n", rapport.Expeditions.Select(r => PhrasesDeLaBoucle.EstDeLaBoucle(r.Relique, r.Savoir)
+                    ? PhrasesDeLaBoucle.Retour(r.Espece, r.Assise, r.Relique, r.Savoir, r.Credite)
+                    : Format.RetourDExpedition(r.Espece, r.Assise, r.Relique, r.Credite, r.Expire, r.PremiereDecouverte, r.RendementPourcent))));
             Ligne(exploits, rapport != null && rapport.Exploits.Count > 0,
                 () => string.Join("\n", rapport.Exploits.Select(Format.ReliqueDExploit)));
+            Ligne(fouilles, rapport != null && rapport.Fouillees.Count > 0,
+                () => string.Join("\n", rapport.Fouillees.Select(PhrasesDeLaBoucle.FouilleFinie)));
             var lignes = Format.LignesDeLAbsence(rapport?.Mouvements);
             Elements.Montrer(titreDesMouvements, lignes.Count > 0);
             Ligne(mouvements, lignes.Count > 0, () => string.Join("\n", lignes));

@@ -491,6 +491,13 @@ namespace IdlePond.Jeu.UI
         void RafraichirLaCarte(Carte carte, EtatJeu etat)
         {
             var amelioration = carte.Amelioration;
+            if (amelioration.Portee == PorteeDAmelioration.Reliques)
+            {
+                // Dans la boucle des reliques, le corail décide combien on en garde.
+                var boucle = BoucleDesReliques.Active(etat);
+                Elements.Montrer(carte.Racine, !boucle);
+                if (boucle) return;
+            }
             if (carte.Espece != null)
             {
                 var vue = VueDesTribus.De(etat, carte.Espece);

@@ -54,8 +54,14 @@ namespace IdlePond.Jeu.UI
         long secondesDuVoyage = -1;
         string voyageuseAilleurs;
 
-        public Expedition(Espece espece, Action<string, string> surDepart)
+        /// La boucle des reliques : les départs changent avec ce que le joueur sait, leur liste se refait alors.
+        readonly VisualElement voyages;
+        readonly Action<string, string, ButDeVoyage, bool> surVoyage;
+        string signatureDesVoyages;
+
+        public Expedition(Espece espece, Action<string, string> surDepart, Action<string, string, ButDeVoyage, bool> surVoyage = null)
         {
+            this.surVoyage = surVoyage;
             this.espece = espece;
             Racine = Elements.Conteneur("expedition-de-tribu", "expedition-" + espece.Id);
             Racine.Add(Elements.Texte("souffle-doux xs expedition-titre", E.EXPEDITION));
@@ -81,6 +87,9 @@ namespace IdlePond.Jeu.UI
                 boutons.Add((lieu, bouton, apercu));
             }
             Racine.Add(departs);
+            voyages = Elements.Conteneur("expedition-departs", "voyages-" + espece.Id);
+            Racine.Add(voyages);
+            Elements.Montrer(voyages, false);
 
             rapporter = Elements.Conteneur("expedition-reliques");
             rapporter.Add(Elements.Texte("doux xs expedition-reliques-titre", E.PEUT_RAPPORTER));
@@ -117,6 +126,43 @@ namespace IdlePond.Jeu.UI
             Elements.Poser(apercu, texte);
         }
 
+        /// <summary>
+        /// La boucle des reliques (2026-12-27) : un bouton par départ possible, ce que la tribu rapportera
+        /// dessous, et pourquoi elle attend. Une tribu en voyage dit où elle est.
+        /// </summary>
+        bool RafraichirLesVoyages(EtatJeu etat)
+        {
+            Elements.Montrer(departs, false);
+            Elements.Montrer(rapporter, false);
+            Elements.Montrer(ailleurs, false);
+            var sien = Voyages.EnCours(etat).FirstOrDefault(v => v.Espece == espece.Id && Expeditions.EnVoyage(etat, espece.Id));
+            Elements.Montrer(voyage, sien != null);
+            Elements.Montrer(voyages, sien == null);
+            if (sien != null)
+            {
+                Elements.Poser(voyage, Format.Remplir(E.EN_EXPEDITION, Format.NomDeLAssise(sien.Assise), Format.Duree(sien.SecondesRestantes)));
+                return true;
+            }
+            var possibles = PhrasesDeLaBoucle.Departs(etat, espece);
+            var cle = string.Join("|", possibles.Select(d => d.Libelle + d.Rapportera + d.Refus));
+            if (cle == signatureDesVoyages) return true;
+            signatureDesVoyages = cle;
+            voyages.Clear();
+            foreach (var depart in possibles)
+            {
+                var bouton = Elements.Conteneur("bouton expedition-depart", "voyager-" + espece.Id + "-" + depart.Lieu.Id + "-" + depart.But + (depart.Traverse ? "-traverse" : ""));
+                bouton.Add(Elements.Texte("sm", depart.Libelle));
+                bouton.Add(Elements.Texte("doux xs expedition-apercu", depart.Rapportera));
+                if (depart.Refus != null) bouton.Add(Elements.Texte("doux xs expedition-apercu", depart.Refus));
+                Elements.Marquer(bouton, "inactif", depart.Refus != null);
+                var elle = depart;
+                if (depart.Refus == null) bouton.AddManipulator(new Clic(() => surVoyage?.Invoke(espece.Id, elle.Lieu.Id, elle.But, elle.Traverse)));
+                voyages.Add(bouton);
+            }
+            if (possibles.Count > 0) voyages.Add(Elements.Texte("tu xs", TextesDeLaBoucle.Ecran.VOYAGE_SURVIT));
+            return true;
+        }
+
         /// `convaincue` : la fiche montre la tribu (atteinte et ralliée) ; sinon rien ici.
         /// Rend vrai si le bloc se montre : la fiche au-dessus s'y accroche alors.
         public bool Rafraichir(EtatJeu etat, bool convaincue)
@@ -124,6 +170,7 @@ namespace IdlePond.Jeu.UI
             var montre = convaincue && Expeditions.Debloquees(etat);
             Elements.Montrer(Racine, montre);
             if (!montre) return false;
+            if (BoucleDesReliques.Active(etat)) return RafraichirLesVoyages(etat);
 
             var enCours = etat.Cycle.Expedition;
             var elle = enCours != null && enCours.Espece == espece.Id;

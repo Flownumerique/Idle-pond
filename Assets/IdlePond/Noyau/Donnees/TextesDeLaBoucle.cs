@@ -1,0 +1,286 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+
+namespace IdlePond.Noyau.Donnees
+{
+    /// <summary>
+    /// Les textes de la boucle des reliques (étape 2, 2026-12-27). Un verbe, un vrai chiffre lu dans
+    /// `Constantes`, et « pour cette vie » ou « pour toujours ». Noms des douze dernières cavités, des
+    /// savoirs, des reliques de voyage et des nœuds du corail : [appel], l'auteur les relit.
+    /// </summary>
+    public static class TextesDeLaBoucle
+    {
+        /// Un nombre tel que le jeu l'écrit dans une phrase : 1,5.
+        public static string N(double valeur) => valeur.ToString("0.##", CultureInfo.InvariantCulture).Replace('.', ',');
+        static string Pct(double part) => N(part * 100) + "\u00A0%";
+
+        public static readonly IReadOnlyDictionary<string, (string Nom, string Indice)> CAVITES = new Dictionary<string, (string, string)>
+        {
+            ["cavite-noue-1"] = ("Le passage des loches", "La vase remue sous la berge. Les loches savent où elle cède."),
+            ["cavite-noue-2"] = ("Les racines noyées", "Un vieux saule a laissé ses racines dans l’eau. Quelque chose s’y est pris."),
+            ["cavite-noue-3"] = ("Le berceau des nénuphars", "Les tiges descendent plus bas que le fond."),
+            ["cavite-gour-1"] = ("La veine de cristal", "Une ligne claire court dans la roche et renvoie l’eau."),
+            ["cavite-gour-2"] = ("Le trou des lamproies", "Elles y remontent toutes, une fois dans leur vie."),
+            ["cavite-gour-3"] = ("La marmite de géant", "L’eau tourne là depuis si longtemps qu’elle a creusé un bol."),
+            ["cavite-aven-1"] = ("La spirale de calcaire", "Une coquille prise dans la paroi, plus grande que toi."),
+            ["cavite-aven-2"] = ("La salle des foudres", "Le sable y est devenu du verre."),
+            ["cavite-aven-3"] = ("Le plafond d’étoiles", "Des points de lumière, tout en haut. Ils ne bougent pas."),
+            ["cavite-fosse-1"] = ("La crevasse bleue", "La glace s’est ouverte, et ne s’est pas refermée."),
+            ["cavite-fosse-2"] = ("Le lit de l’esturgeon", "Le fond a gardé la forme de son passage."),
+            ["cavite-fosse-3"] = ("La ville sous la glace", "Des arches, des toits. Personne ne les a finis."),
+            ["cavite-faille-1"] = ("La coulée figée", "La roche a coulé jusqu’ici, puis s’est arrêtée."),
+            ["cavite-faille-2"] = ("Le nid des dormeurs", "Des coques vides, encore chaudes."),
+            ["cavite-faille-3"] = ("Le foyer", "Tout ce qui est chaud, dans la Faille, vient de là."),
+            ["cavite-saumure-1"] = ("La salle des cubes", "Le sel y a poussé droit."),
+            ["cavite-saumure-2"] = ("La grotte du cœlacanthe", "Des traces y entrent. Aucune n’en sort."),
+            ["cavite-saumure-3"] = ("La galerie blanche", "Des silhouettes de sel, le long des murs."),
+        };
+
+        /// Le nom d'un savoir. Ce qu'il fait se dit par `EffetDuSavoir`.
+        static readonly IReadOnlyDictionary<string, string> SAVOIRS = new Dictionary<string, string>
+        {
+            ["savoir-noue-seve"] = "La Sève partagée",
+            ["savoir-noue-fouilleurs"] = "L’art des fouilleurs",
+            ["savoir-noue-vase"] = "La vase nourrie",
+            ["savoir-noue-froid"] = "Tenir au froid",
+            ["savoir-gour-courant"] = "Le Courant partagé",
+            ["savoir-gour-grimpeurs"] = "L’art des grimpeurs",
+            ["savoir-gour-pierre"] = "La pierre lue",
+            ["savoir-gour-fil"] = "Le fil de l’eau",
+            ["savoir-aven-eclat"] = "L’Éclat partagé",
+            ["savoir-aven-chaleur"] = "Tenir à la chaleur",
+            ["savoir-aven-veilleurs"] = "L’art des veilleurs",
+            ["savoir-aven-voute"] = "La voûte écoutée",
+            ["savoir-fosse-gel"] = "Le Gel partagé",
+            ["savoir-fosse-tailleurs"] = "L’art des tailleurs",
+            ["savoir-fosse-glace"] = "La glace comprise",
+            ["savoir-fosse-sel"] = "Tenir au sel",
+            ["savoir-faille-roche"] = "La roche ouverte",
+            ["savoir-faille-braise"] = "La Braise partagée",
+            ["savoir-faille-dormeurs"] = "L’art des dormeurs",
+            ["savoir-faille-souffle"] = "Le souffle chaud",
+            ["savoir-saumure-nuit"] = "La nuit traversée",
+            ["savoir-saumure-sel"] = "Le Sel partagé",
+            ["savoir-saumure-anciens"] = "L’art des anciens",
+            ["savoir-saumure-mer"] = "La mer entendue",
+        };
+
+        public static string NomDuSavoir(string id) => SAVOIRS.TryGetValue(id, out var nom) ? nom : id;
+
+        public static string EffetDuSavoir(Savoir savoir)
+        {
+            var effet = $"Toute la mare produit ×{N(Constantes.FORCE_D_UN_SAVOIR)}, pour toujours.";
+            var regle = RegleDuSavoir(savoir.Regle);
+            return regle == null ? effet : effet + " " + regle;
+        }
+
+        public static string RegleDuSavoir(RegleDeSavoir regle)
+        {
+            switch (regle)
+            {
+                case RegleDeSavoir.UneSeuleTribuFouille:
+                    return $"Tu peux confier une fouille à une seule tribu : les autres continuent de donner leur mana, et la fouille va {N(1 / Constantes.VITESSE_D_UNE_SEULE_TRIBU)} fois moins vite.";
+                case RegleDeSavoir.TraverserDeuxLieux:
+                    return $"Un voyage peut traverser aussi le lieu juste au-dessus : il rapporte le savoir des deux, et dure {Pct(Constantes.DUREE_D_UNE_TRAVERSEE - 1)} de plus.";
+                case RegleDeSavoir.Recreuser:
+                    return $"Tu peux recreuser une cavité dont tu tiens la relique : {Constantes.FRAGMENTS_EN_RECREUSANT} fragments, une fois par vie.";
+                case RegleDeSavoir.MettreDansLaGlace:
+                    return "En renaissant, tu peux mettre une relique dans la glace : elle dort une vie, puis revient en plus de celles que tu gardes.";
+                case RegleDeSavoir.Fondre:
+                    return $"En renaissant, tu peux fondre une relique dans une autre que tu gardes : elle l’éveille d’un cran, {Constantes.FONTES_AU_PLUS} fois au plus.";
+                case RegleDeSavoir.DeuxVoyages:
+                    return "Deux tribus peuvent voyager à la fois, si elles viennent de deux lieux.";
+                default: return null;
+            }
+        }
+
+        /// Ce que fait une relique de règle ; null pour une relique de force.
+        public static string RegleDeLaRelique(RegleDeRelique regle)
+        {
+            switch (regle)
+            {
+                case RegleDeRelique.ToucherFaitFouiller: return "Toucher la mare fait avancer tes fouilles.";
+                case RegleDeRelique.TravauxDuGourPourLaNoue: return "Tes travaux dans le Gour comptent aussi pour la cavité que tu fouilles dans la Noue.";
+                case RegleDeRelique.ElanDeLaFouilleSuivante: return $"Une fouille finie avance la suivante de {Pct(Constantes.ELAN_DE_FOUILLE)}.";
+                case RegleDeRelique.RepriseAMoitieGardee: return $"À la renaissance, une cavité à moitié refouillée garde {Pct(Constantes.REPRISE_GARDEE)} de son avancée.";
+                case RegleDeRelique.TribuEnVoyagePresente: return "Une tribu en voyage continue de donner son mana.";
+                case RegleDeRelique.VoyagesPlusCourts: return $"Les voyages durent {Pct(1 - Constantes.DUREE_AVEC_L_ECAILLE)} de moins.";
+                default: return null;
+            }
+        }
+
+        static readonly IReadOnlyDictionary<string, string> CORAIL = new Dictionary<string, string>
+        {
+            ["corail-garder-deux"] = "Une branche de plus",
+            ["corail-deux-fouilles"] = "Deux chantiers",
+            ["corail-garder-trois"] = "Une autre branche",
+            ["corail-reprises-seules"] = "Les cavités connues",
+            ["corail-moitie-de-l-eau"] = "La moitié de l’eau",
+            ["corail-garder-quatre"] = "La plus haute branche",
+            ["corail-paires"] = "Les paires",
+        };
+
+        public static string NomDuNoeudDeCorail(string id) => CORAIL.TryGetValue(id, out var nom) ? nom : id;
+
+        public static string EffetDuNoeudDeCorail(NoeudDeCorail noeud)
+        {
+            switch (noeud.Effet)
+            {
+                case EffetDeCorail.UneGardeDePlus:
+                    var gardees = 1 + RegistreDuCorail.Tous.TakeWhile(n => n != noeud).Append(noeud).Count(n => n.Effet == EffetDeCorail.UneGardeDePlus);
+                    return $"Tu gardes {gardees} reliques en renaissant. Pour toujours.";
+                case EffetDeCorail.DeuxFouilles: return "Tu mènes deux fouilles à la fois, dans deux lieux. Pour toujours.";
+                case EffetDeCorail.ReprisesSeules:
+                    return $"Une cavité déjà fouillée se reprend seule dès que tu paies ses travaux, dans un lieu qui donne au plus {Pct(Constantes.PART_POUR_REPRENDRE_SEUL)} de ton mana. Pour toujours.";
+                case EffetDeCorail.MoitieDeLEau: return "Un lieu fouillé donne encore la moitié de son mana. Pour toujours.";
+                default: return $"Deux reliques d’un même lieu, tenues ensemble, font produire toute la mare ×{N(Constantes.FORCE_D_UNE_PAIRE)}. Pour toujours.";
+            }
+        }
+
+        /// Ce que font dans la boucle les trois nœuds qui relevaient le bonus de profondeur ; null pour les autres.
+        public static string EffetDeLHabitude(string noeud)
+        {
+            switch (noeud)
+            {
+                case BoucleDesReliques.RENTRER_A_L_HEURE: return "Quand une fouille finit, celle que tu as choisie ensuite commence seule. Pour toujours.";
+                case BoucleDesReliques.CE_QUI_RESTE: return "Chaque cavité déjà fouillée commence la vie avec un rang de travaux. Pour toujours.";
+                case BoucleDesReliques.COQUILLE_EPAISSE: return "Les tribus de la Noue te rejoignent sans rien demander, dès que leur creux s’ouvre. Pour toujours.";
+                default: return null;
+            }
+        }
+
+        /// Les phrases de l'écran. {0}, {1}… : voir `PhrasesDeLaBoucle`.
+        public static class Ecran
+        {
+            // La cavité.
+            public const string CAVITE_PRIX = "Travaux : {0} sur {1}";
+            public const string CAVITE_TRAVAILLER = "Payer les travaux";
+            public const string CAVITE_COMMENCER = "Fouiller";
+            public const string CAVITE_REPRENDRE = "Refouiller";
+            public const string CAVITE_RECREUSER = "Recreuser";
+            public const string CAVITE_ARRETER = "Arrêter la fouille";
+            public const string CAVITE_ENSUITE = "Fouiller ensuite";
+            public const string CAVITE_ENSUITE_CHOISIE = "Commencera seule ensuite";
+            public const string CAVITE_SEULE = "Confier la fouille à {0}";
+            public const string CAVITE_COUTE = "Pendant la fouille, {0} ne donne plus de mana : {1} % de ce que tu captes.";
+            public const string CAVITE_COUTE_LA_MOITIE = "Pendant la fouille, {0} ne donne que la moitié de son mana : tu perds {1} % de ce que tu captes.";
+            public const string CAVITE_RESTE = "Finie dans {0}.";
+            public const string CAVITE_DURERA = "Durera {0}.";
+            public const string CAVITE_EN_COURS = "En fouille";
+            public const string CAVITE_A_FOUILLER = "À fouiller";
+            public const string CAVITE_CONNUE = "Déjà fouillée";
+            public const string CAVITE_VIDE = "Relique tenue";
+            public const string CAVITE_SANS_TRAVAUX = "Sans travaux, la fouille n’avance pas.";
+            public const string CAVITE_LIEU_VIDE = "Accueille d’abord une tribu ici.";
+            public const string CAVITE_LIEU_DEJA_FOUILLE = "Une autre cavité est déjà en fouille ici.";
+            public const string CAVITE_TRIBU_EN_VOYAGE = "Une tribu d’ici est en voyage : attends son retour.";
+            public const string CAVITE_TROP_DE_FOUILLES = "Tu fouilles déjà ailleurs. Arrête l’autre fouille, rien n’en sera perdu.";
+            public const string CAVITE_CACHE = "Elle garde une relique.";
+            public const string CAVITE_RENDRA = "Elle garde {0} : {1}";
+            public const string CAVITE_DONNERA = "Elle donnera {0} fragments.";
+            public const string CAVITE_TROUVEE = "Tu as fouillé la cavité jusqu’au bout : {0} est à toi.";
+            public const string CAVITE_RECREUSEE = "La cavité est recreusée : {0} fragments.";
+            public const string CAVITE_APERCUE = "Une cavité se devine : {0}. Va la voir dans Explorer.";
+
+            // Les murs d'une percée.
+            public const string MUR_UNE_CAVITE = "La roche ne cède pas encore. Fouille encore une cavité {0}.";
+            public const string MUR_DES_CAVITES = "La roche ne cède pas encore. Fouille encore {1} cavités {0}.";
+            public const string MUR_DU_FROID = "Plus bas, l’eau gèle. Il faut savoir tenir au froid.";
+            public const string MUR_DE_LA_CHALEUR = "Plus bas, la roche brûle. Il faut savoir tenir à la chaleur.";
+            public const string MUR_DU_SEL = "Plus bas, le sel ronge tout. Il faut savoir tenir au sel.";
+
+            // Le voyage.
+            public const string VOYAGE_APPRENDRE = "Apprendre : {0} · {1}";
+            public const string VOYAGE_TRAVERSER = "Traverser aussi {0} · {1}";
+            public const string VOYAGE_REPRENDRE = "Reprendre {0} · {1}";
+            public const string VOYAGE_SAVOIR = "Elle rapportera {0} de savoir.";
+            public const string VOYAGE_SAVOIR_ET_RELIQUE = "Elle rapportera {0} de savoir et une relique jamais vue.";
+            public const string VOYAGE_RELIQUE = "Elle rapportera {0} : {1}";
+            public const string VOYAGE_SURVIT = "Si tu renais, elle rentre quand même, sans mana.";
+            public const string VOYAGE_DEJA = "{0} est déjà en voyage.";
+            public const string VOYAGE_LIEU_FOUILLE = "On fouille ici, ou là-bas : personne ne part.";
+            public const string VOYAGE_MEME_LIEU = "Deux tribus en voyage viennent de deux lieux, et vont dans deux lieux.";
+            public const string VOYAGE_RETOUR = "{0} rentre {1}.";
+            public const string VOYAGE_RETOUR_SAVOIR = "Savoir rapporté : {0}.";
+            public const string VOYAGE_RETOUR_RELIQUE = "Rapporté aussi : {0}.";
+
+            // Les savoirs.
+            public const string PAGE_SAVOIRS = "Savoirs";
+            public const string SAVOIRS_INTRO = "Tes tribus rapportent du savoir de leurs voyages. Ce que tu apprends reste pour toujours.";
+            public const string SAVOIR_RESERVE = "Savoir : {0}";
+            public const string SAVOIR_APPRENDRE = "Apprendre";
+            public const string SAVOIR_PRIX = "{0} de savoir";
+            public const string SAVOIR_MANQUE = "Encore {0} de savoir : envoie une tribu en voyage.";
+            public const string SAVOIR_SU = "Appris";
+            public const string SAVOIR_OUVRE = "Il faut le savoir pour percer vers {0}.";
+            public const string SAVOIR_PLUS_LOIN = "Le suivant s’apprend en envoyant une tribu vers {0}, ou plus bas.";
+            public const string SAVOIRS_TOUS = "Tu sais tout ce que ces eaux pouvaient t’apprendre.";
+
+            // Garder ou briser.
+            public const string OEUF_INTRO = "Celles que tu gardes s’éveillent et te suivent. Les autres se brisent en fragments, qui nourrissent le corail.";
+            public const string OEUF_GARDEE = "Gardée : ×{0} à la prochaine vie.";
+            public const string OEUF_GARDEE_REGLE = "Gardée : elle agit encore à la prochaine vie.";
+            public const string OEUF_BRISEE = "Brisée : {0} fragments.";
+            public const string OEUF_BRISEE_UN = "Brisée : 1 fragment.";
+            public const string OEUF_COMPTE = "{0} sur {1} gardées";
+            public const string OEUF_TOTAL = "Les autres te donneront {0} fragments.";
+            public const string OEUF_VIDE = "Tu peux encore en garder {0}.";
+            public const string OEUF_GLACE = "Dans la glace";
+            public const string OEUF_FONDRE = "Fondre dans {0}";
+            public const string OEUF_DORT = "{0} dort dans la glace. Elle revient à ta prochaine naissance.";
+            public const string OEUF_FOUILLES = "tes travaux, et l’avancée des cavités que tu refouillais";
+
+            // Le corail.
+            public const string PAGE_CORAIL = "Corail";
+            public const string CORAIL_INTRO = "Le corail se nourrit des fragments de tes reliques brisées. Ce qu’il donne reste pour toujours.";
+            public const string CORAIL_RESERVE = "Fragments : {0}";
+            public const string CORAIL_NOURRIR = "Nourrir";
+            public const string CORAIL_PRIX = "{0} fragments";
+            public const string CORAIL_MANQUE = "Encore {0} fragments : brise des reliques en renaissant.";
+            public const string CORAIL_NOURRI = "Nourri";
+            public const string CORAIL_TOUT = "Le corail a tout ce qu’il lui faut.";
+
+            // Une relique.
+            public const string RELIQUE_FORCE = "Toute la mare produit ×{0} tant que tu la tiens.";
+            public const string RELIQUE_EVEIL = "Éveil : {0} sur {1}.";
+            public const string RELIQUE_DORT = "Elle dort dans la glace.";
+            public const string RELIQUE_VIENT_D_UNE_CAVITE = "Elle attend dans une cavité {0}.";
+            public const string RELIQUE_VIENT_D_UN_VOYAGE = "Une tribu en voyage {0} la rapportera.";
+
+            // Le détail de ce que capte une tribu, et l'absence.
+            public const string SOURCE_RELIQUES = "{0} reliques tenues";
+            public const string SOURCE_UNE_RELIQUE = "1 relique tenue";
+            public const string SOURCE_SANS_RELIQUE = "aucune relique tenue";
+            public const string SOURCE_SAVOIRS = "{0} savoirs appris";
+            public const string SOURCE_UN_SAVOIR = "1 savoir appris";
+            public const string SOURCE_SANS_SAVOIR = "aucun savoir appris";
+            public const string SOURCE_FOUILLE = "on fouille chez elle";
+            public const string EXPLOIT_PAYE = "Tout le peuple {0} est au niveau {1} : {2} fragments.";
+        }
+
+        public static IEnumerable<(string Ou, string Texte)> Tous()
+        {
+            foreach (var c in RegistreDesFouilles.Toutes)
+            {
+                yield return ($"cavité {c.Id}.nom", CAVITES[c.Id].Nom);
+                yield return ($"cavité {c.Id}.indice", CAVITES[c.Id].Indice);
+                if (c.Regle != RegleDeRelique.Aucune) yield return ($"relique {c.Relique}.règle", RegleDeLaRelique(c.Regle));
+            }
+            foreach (var s in RegistreDesSavoirs.Tous)
+            {
+                yield return ($"savoir {s.Id}.nom", SAVOIRS[s.Id]);
+                yield return ($"savoir {s.Id}.effet", EffetDuSavoir(s));
+            }
+            foreach (var n in RegistreDuCorail.Tous)
+            {
+                yield return ($"corail {n.Id}.nom", CORAIL[n.Id]);
+                yield return ($"corail {n.Id}.effet", EffetDuNoeudDeCorail(n));
+            }
+            foreach (var id in new[] { BoucleDesReliques.RENTRER_A_L_HEURE, BoucleDesReliques.CE_QUI_RESTE, BoucleDesReliques.COQUILLE_EPAISSE })
+                yield return ($"habitude {id}.effet", EffetDeLHabitude(id));
+            foreach (var champ in typeof(Ecran).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
+                if (champ.IsLiteral && champ.GetRawConstantValue() is string chaine) yield return ($"ecran {champ.Name}", chaine);
+        }
+    }
+}

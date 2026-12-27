@@ -249,7 +249,12 @@ namespace IdlePond.Jeu.UI
                 {
                     // L'objectif parle des tribus : Mare s'ouvre sur elles, pas sur les améliorations.
                     if (quel == Tiroir.Especes) OuvrirLaMare(PageDeLaMare.Tribus);
-                    else dock?.Choisir(quel);
+                    else
+                    {
+                        // « Il te manque un savoir » mène à la page des savoirs.
+                        if (quel == Tiroir.Oeuf && PhrasesDeLaBoucle.Mur(p.Etat) != null) pagesDeLOeuf.Ouvrir(PageDeLOeuf.Savoirs);
+                        dock?.Choisir(quel);
+                    }
                 });
             // #74 : toucher l'arche du refuge ouvre sa fiche, dans la carte de la Noue (Explorer).
             _ = new CoucheDuToucher(racine.Q<VisualElement>("toucher"), () => p.Toucher(),
@@ -279,6 +284,7 @@ namespace IdlePond.Jeu.UI
                 (espece, lieu) => { if (TribuAccessible(espece)) p.PartirEnExpedition(espece, lieu); },
                 (id, crans) => { if (TribuAccessible(id)) p.MonterDe(id, crans); },
                 id => { if (TribuAccessible(id)) p.MonterAuMaximum(id); });
+            mare.SurVoyage = (espece, lieu, but, traverse) => { if (TribuAccessible(espece)) p.PartirEnVoyage(espece, lieu, but, traverse); };
             mare.SurObserver = ObserverLaTribu;
             // La quantité achetée (2026-12-21) : un réglage du joueur, gardé dans son fichier.
             mare.SurQuantite = q => { if (reglages != null) reglages.Modifier(r => r with { QuantiteDAchat = q }); else mare.Regler(q); };
@@ -287,7 +293,8 @@ namespace IdlePond.Jeu.UI
             // Le gain prévu ne se calcule que tiroir de l'œuf ouvert : voir `Renaissance`.
             renaissance = new Renaissance(racine.Q<VisualElement>("renaissance"), gardees => p.Renaitre(gardees),
                 () => dock != null && dock.Actif == Tiroir.Oeuf,
-                () => reglages == null || reglages.Courants.ConfirmerLaRenaissance);
+                () => reglages == null || reglages.Courants.ConfirmerLaRenaissance)
+            { SurChoix = choix => p.Renaitre(choix) };
             succes = new Succes(racine.Q<VisualElement>("succes"), id => CatalogueDeLaScene()?.PortraitDe(id),
                 (nom, image) =>
                 {
@@ -299,11 +306,20 @@ namespace IdlePond.Jeu.UI
             succes.Recit.SurLecture = () => { if (defilement != null) defilement.scrollOffset = Vector2.zero; };
             ameliorations = new AmeliorationsDeRenaissance(racine.Q<VisualElement>("ameliorations"), id => p.AcheterUneAmelioration(id), () => p.ToutAmeliorer());
             // Ticket #58 : préparer la renaissance d'un côté, dépenser le Souffle de l'autre.
-            pagesDeLOeuf = new PagesDeLOeuf(racine.Q<VisualElement>("tiroir-oeuf"),
-                racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"));
+            // La boucle des reliques (2026-12-27) y ajoute les savoirs et le corail.
+            var tiroirDeLOeuf = racine.Q<VisualElement>("tiroir-oeuf");
+            var pageDesSavoirs = Elements.Conteneur("", "savoirs");
+            var pageDuCorail = Elements.Conteneur("", "corail");
+            tiroirDeLOeuf?.Add(pageDesSavoirs);
+            tiroirDeLOeuf?.Add(pageDuCorail);
+            var savoirs = PageDAcquis.DesSavoirs(pageDesSavoirs, id => p.ApprendreUnSavoir(id), () => dock != null && dock.Actif == Tiroir.Oeuf);
+            var corail = PageDAcquis.DuCorail(pageDuCorail, id => p.NourrirLeCorail(id), () => dock != null && dock.Actif == Tiroir.Oeuf);
+            pagesDeLOeuf = new PagesDeLOeuf(tiroirDeLOeuf,
+                racine.Q<VisualElement>("renaissance"), racine.Q<VisualElement>("ameliorations"), pageDesSavoirs, pageDuCorail);
             // Le refuge (2026-12-09, #74) : sa fiche, dans la carte de la Noue.
             // Le passage des loches (2026-12-16, #190) : sa fiche aussi, l'ouverture s'achète là.
-            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.Amenager(id), id => p.OuvrirUneCavite(id))
+            debloquer = new Debloquer(racine.Q<VisualElement>("debloquer"), id => p.Amenager(id), id => p.OuvrirUneCavite(id),
+                new GestesDeFouille { Travailler = id => p.Travailler(id), Commencer = (id, tribu) => p.Fouiller(id, tribu), Arreter = id => p.ArreterLaFouille(id), Ensuite = id => p.ChoisirLaFouilleSuivante(id) })
             {
                 SurVisiter = VisiterLeLieu,
                 SurAmeliorations = lieu => OuvrirLesAmeliorations(lieu),
@@ -452,7 +468,7 @@ namespace IdlePond.Jeu.UI
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
                 ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
-                premierRetour.Rafraichir,
+                premierRetour.Rafraichir, pagesDeLOeuf.Rafraichir, savoirs.Rafraichir, corail.Rafraichir,
             };
             AppliquerLeTiroir();
         }
@@ -1035,7 +1051,7 @@ namespace IdlePond.Jeu.UI
                     // Seulement sur la page à l'écran : un cran caché ne retient pas Échap.
                     return PageDeLOeufOuverte == PageDeLOeuf.Rentrer
                         ? renaissance != null && renaissance.ConfirmationDemandee
-                        : ameliorations != null && ameliorations.PeutRemonter;
+                        : PageDeLOeufOuverte == PageDeLOeuf.Souffle && ameliorations != null && ameliorations.PeutRemonter;
                 default:
                     return false;
             }
@@ -1053,7 +1069,7 @@ namespace IdlePond.Jeu.UI
             {
                 // La confirmation d'abord (« Rester »), puis l'aperçu, puis le sous-écran.
                 if (PageDeLOeufOuverte == PageDeLOeuf.Rentrer) renaissance?.Remonter();
-                else ameliorations?.Remonter();
+                else if (PageDeLOeufOuverte == PageDeLOeuf.Souffle) ameliorations?.Remonter();
                 return;
             }
             if (dock.Actif == Tiroir.Reglages) menu.Ouvrir(CategorieDeReglages.Sommaire);

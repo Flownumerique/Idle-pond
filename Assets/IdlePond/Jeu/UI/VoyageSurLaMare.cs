@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
 using UnityEngine.UIElements;
@@ -17,10 +18,12 @@ namespace IdlePond.Jeu.UI
 
         public static Voyage Lire(EtatJeu etat)
         {
-            var e = etat?.Cycle.Expedition;
+            // Deux voyages possibles dans la boucle des reliques : on montre le premier qui rentre.
+            var e = etat == null ? null : BoucleDesReliques.Active(etat)
+                ? Voyages.EnCours(etat).OrderBy(v => v.SecondesRestantes).FirstOrDefault() : etat.Cycle.Expedition;
             if (e == null) return null;
             var lieu = Assises.ParId(e.Assise);
-            var duree = lieu != null ? Expeditions.DureeSecondes(lieu) : 0;
+            var duree = lieu == null ? 0 : BoucleDesReliques.Active(etat) ? Voyages.Duree(etat, lieu, e.Traverse) : Expeditions.DureeSecondes(lieu);
             var part = duree > 0 ? Math.Max(0, Math.Min(1, 1 - e.SecondesRestantes / duree)) : 0;
             return new Voyage(e.Espece, e.Assise, Math.Max(0, e.SecondesRestantes), part);
         }

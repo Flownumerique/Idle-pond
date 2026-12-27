@@ -4,6 +4,7 @@ using System.Linq;
 using IdlePond.Noyau;
 using IdlePond.Noyau.Donnees;
 using UnityEngine.UIElements;
+using B = IdlePond.Noyau.Donnees.TextesDeLaBoucle.Ecran;
 using E = IdlePond.Noyau.Donnees.Textes.Ecran;
 using NoyauRenaissance = IdlePond.Noyau.Renaissance;
 
@@ -49,6 +50,14 @@ namespace IdlePond.Jeu.UI
         readonly List<(Relique Relique, VisualElement Case)> cases = new List<(Relique, VisualElement)>();
         /// Ce que le joueur a coché, le temps de la séance : un choix d'écran, pas un état de jeu.
         readonly HashSet<string> gardees = new HashSet<string>();
+        /// La boucle des reliques (2026-12-27) : les deux issues de chaque relique, et ce que les savoirs y ajoutent.
+        public Action<ChoixDansLOeuf> SurChoix { get; set; }
+        sealed class Issue { public Relique Relique; public Label Effet; public VisualElement Liens, Glace, Fondre; public Label LibelleDeFondre; }
+        readonly List<Issue> issues = new List<Issue>();
+        readonly Label introDeLaGarde, quiDort, fouillesLaissees;
+        string dansLaGlace, fondue, forge;
+        /// Tant que le joueur n'a rien touché, la garde suit la proposition du noyau.
+        bool choisiParLeJoueur;
         EtatJeu dernier;
         /// L'état d'avant le geste « Rentrer », le temps que le noyau réponde : le bilan se lit
         /// sur ce qui a vraiment changé, jamais sur une prévision. Éphémère (rien n'est sauvegardé) :
@@ -138,6 +147,8 @@ namespace IdlePond.Jeu.UI
             // Revue Renaissance : seulement quand une expédition est en route.
             expeditionPerdue = Elements.Texte("doux sm", E.LAISSE_EXPEDITION, "laisse-expedition");
             laisses.Add(expeditionPerdue);
+            fouillesLaissees = Elements.Texte("doux sm", B.OEUF_FOUILLES, "laisse-fouilles");
+            laisses.Add(fouillesLaissees);
             colonnes.Add(laisses);
             racine.Add(colonnes);
 
@@ -147,23 +158,41 @@ namespace IdlePond.Jeu.UI
             compteDeLaGarde = Elements.Texte("chiffre doux xs");
             teteDeLaGarde.Add(compteDeLaGarde);
             garde.Add(teteDeLaGarde);
-            foreach (var relique in Reliques.Toutes)
+            introDeLaGarde = Elements.Texte("doux sm", B.OEUF_INTRO, "garde-intro");
+            garde.Add(introDeLaGarde);
+            foreach (var relique in Reliques.Toutes.Concat(Reliques.DeVoyage))
             {
                 var ligne = Elements.Conteneur("case-de-relique", "garder-" + relique.Id);
                 ligne.Add(Elements.Conteneur("coche"));
                 // Revue Renaissance : l'effet réel se lit ici, sans détour par le Carnet.
                 var libelle = Elements.Conteneur("case-de-relique-libelle");
                 libelle.Add(Elements.Texte("sm", Format.NomDeLaRelique(relique.Id)));
-                libelle.Add(Elements.Texte("doux xs", Format.EffetDeRelique(relique), "effet-" + relique.Id));
+                var effet = Elements.Texte("doux xs", Format.EffetDeRelique(relique), "effet-" + relique.Id);
+                libelle.Add(effet);
                 ligne.Add(libelle);
                 var id = relique.Id;
                 ligne.AddManipulator(new Clic(() => Basculer(id)));
                 garde.Add(ligne);
                 cases.Add((relique, ligne));
+                // Sous la case, jamais dedans : un toucher du lien ne coche pas la relique.
+                var issue = new Issue { Relique = relique, Effet = effet, Liens = Elements.Conteneur("carte-de-lieu-liens rangee-espece-liens", "issues-" + relique.Id) };
+                issue.Glace = Elements.Conteneur("lien", "glace-" + relique.Id);
+                issue.Glace.Add(Elements.Texte("sm", B.OEUF_GLACE));
+                issue.Glace.AddManipulator(new Clic(() => MettreDansLaGlace(id)));
+                issue.Fondre = Elements.Conteneur("lien", "fondre-" + relique.Id);
+                issue.LibelleDeFondre = Elements.Texte("sm");
+                issue.Fondre.Add(issue.LibelleDeFondre);
+                issue.Fondre.AddManipulator(new Clic(() => Fondre(id)));
+                issue.Liens.Add(issue.Glace);
+                issue.Liens.Add(issue.Fondre);
+                garde.Add(issue.Liens);
+                issues.Add(issue);
             }
             // Un avertissement, jamais un blocage : on peut rentrer sans tout remplir.
             encoreAChoisir = Elements.Texte("doux xs", "", "reliques-encore-a-choisir");
             garde.Add(encoreAChoisir);
+            quiDort = Elements.Texte("doux xs", "", "relique-qui-dort");
+            garde.Add(quiDort);
             racine.Add(garde);
             Elements.Montrer(garde, false);
 
@@ -196,8 +225,11 @@ namespace IdlePond.Jeu.UI
         {
             // Dans l'ordre du registre : le choix ne dépend pas de l'ordre des touchers.
             avantLeRetour = dernier;
-            surRenaissance(Reliques.Toutes.Select(r => r.Id).Where(gardees.Contains).ToList());
+            if (BoucleDesReliques.Active(dernier)) SurChoix?.Invoke(Choix());
+            else surRenaissance(Reliques.Toutes.Select(r => r.Id).Where(gardees.Contains).ToList());
             gardees.Clear();
+            dansLaGlace = fondue = forge = null;
+            choisiParLeJoueur = false;
             Confirmer(false);
         }
 
@@ -228,9 +260,38 @@ namespace IdlePond.Jeu.UI
             return true;
         }
 
+        ChoixDansLOeuf Choix() => new ChoixDansLOeuf(
+            issues.Select(i => i.Relique.Id).Where(gardees.Contains).ToList(), dansLaGlace, fondue, forge);
+
+        void MettreDansLaGlace(string relique)
+        {
+            choisiParLeJoueur = true;
+            dansLaGlace = dansLaGlace == relique ? null : relique;
+            if (dansLaGlace != null) gardees.Remove(relique);
+            if (fondue == relique) fondue = forge = null;
+            RafraichirLaGarde(dernier);
+        }
+
+        /// Un toucher propose la première relique gardée où celle-ci peut fondre, le suivant une autre, puis aucune.
+        void Fondre(string relique)
+        {
+            choisiParLeJoueur = true;
+            var forges = Forges(dernier, relique);
+            var suivante = fondue == relique ? forges.IndexOf(forge) + 1 : 0;
+            (fondue, forge) = suivante < forges.Count ? (relique, forges[suivante]) : (null, null);
+            if (fondue != null && dansLaGlace == relique) dansLaGlace = null;
+            RafraichirLaGarde(dernier);
+        }
+
+        List<string> Forges(EtatJeu etat, string relique) =>
+            issues.Select(i => i.Relique.Id).Where(f => gardees.Contains(f) && Oeuf.PeutFondre(etat, relique, f)).ToList();
+
         void Basculer(string relique)
         {
             if (dernier == null) return;
+            choisiParLeJoueur = true;
+            if (dansLaGlace == relique) dansLaGlace = null;
+            if (fondue == relique || forge == relique) fondue = forge = null;
             if (!gardees.Remove(relique) && gardees.Count < NoyauRenaissance.ReliquesGardables(dernier)
                 && dernier.Cycle.Reliques.Contains(relique))
                 gardees.Add(relique);
@@ -243,7 +304,15 @@ namespace IdlePond.Jeu.UI
             // Une relique qui n'est plus tenue (une autre vie) ne reste pas cochée.
             gardees.RemoveWhere(id => !etat.Cycle.Reliques.Contains(id));
             Elements.Montrer(garde, permises > 0 && etat.Cycle.Reliques.Count > 0);
+            var boucle = BoucleDesReliques.Active(etat);
+            Elements.Montrer(introDeLaGarde, boucle);
+            Elements.Montrer(quiDort, false);
             if (permises <= 0) return;
+            if (boucle && !choisiParLeJoueur)
+            {
+                gardees.Clear();
+                gardees.UnionWith(Oeuf.GardeProposee(etat));
+            }
             Elements.Poser(compteDeLaGarde, permises == int.MaxValue
                 ? Format.Remplir(E.RELIQUES_GARDEES_TOUTES, gardees.Count)
                 : Format.Remplir(E.RELIQUES_GARDEES_SUR, gardees.Count, permises));
@@ -258,6 +327,43 @@ namespace IdlePond.Jeu.UI
                 Elements.Marquer(ligne, "cochee", cochee);
                 Elements.Marquer(ligne, "eteinte", pleine && !cochee);
             }
+            if (!boucle)
+            {
+                foreach (var issue in issues) Elements.Montrer(issue.Liens, false);
+                return;
+            }
+            RafraichirLesIssues(etat, permises);
+        }
+
+        void RafraichirLesIssues(EtatJeu etat, int permises)
+        {
+            Elements.Poser(compteDeLaGarde, Format.Remplir(B.OEUF_COMPTE, gardees.Count, permises));
+            foreach (var issue in issues)
+            {
+                var id = issue.Relique.Id;
+                var tenue = etat.Cycle.Reliques.Contains(id);
+                var libre = tenue && !gardees.Contains(id);
+                if (tenue)
+                {
+                    var (gardee, brisee) = PhrasesDeLaBoucle.Issues(etat, id);
+                    Elements.Poser(issue.Effet, PhrasesDeLaBoucle.EffetDeRelique(etat, id) + "\n" + gardee + " " + brisee);
+                }
+                var glace = libre && Oeuf.PeutMettreDansLaGlace(etat, id);
+                var forges = libre ? Forges(etat, id) : new List<string>();
+                Elements.Montrer(issue.Liens, glace || forges.Count > 0);
+                Elements.Montrer(issue.Glace, glace);
+                Elements.Marquer(issue.Glace, "actif", dansLaGlace == id);
+                Elements.Montrer(issue.Fondre, forges.Count > 0);
+                Elements.Marquer(issue.Fondre, "actif", fondue == id);
+                if (forges.Count > 0)
+                    Elements.Poser(issue.LibelleDeFondre, Format.Remplir(B.OEUF_FONDRE, PhrasesDeLaBoucle.Nommer(fondue == id ? forge : forges[0])));
+            }
+            var bilanDuChoix = PhrasesDeLaBoucle.BilanDuChoix(etat, Choix());
+            Elements.Montrer(encoreAChoisir, bilanDuChoix.Length > 0);
+            Elements.Poser(encoreAChoisir, bilanDuChoix);
+            var dort = BoucleDesReliques.Acquis(etat).DansLaGlace;
+            Elements.Montrer(quiDort, dort != null);
+            if (dort != null) Elements.Poser(quiDort, Format.Remplir(B.OEUF_DORT, Format.NomDeLaRelique(dort)));
         }
 
         /// Le bilan se pose dès que le noyau a compté la renaissance, une fois par renaissance :
@@ -288,7 +394,9 @@ namespace IdlePond.Jeu.UI
             if (!estVisible()) return;
             dernier = etat;
             RafraichirLaGarde(etat);
-            Elements.Montrer(expeditionPerdue, etat.Cycle.Expedition != null);
+            // Dans la boucle des reliques, un voyage survit à la renaissance ; les travaux, non.
+            Elements.Montrer(expeditionPerdue, etat.Cycle.Expedition != null && !BoucleDesReliques.Active(etat));
+            Elements.Montrer(fouillesLaissees, BoucleDesReliques.Active(etat));
             var prevu = NoyauRenaissance.GainDeSoufflePrevu(etat);
             Elements.Poser(gain, Format.Montant(prevu));
             Elements.Poser(apres, Format.Remplir(E.SOUFFLE_APRES_LE_RETOUR,
