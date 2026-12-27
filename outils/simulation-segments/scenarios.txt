@@ -1,0 +1,21 @@
+# nom  réglages remplacés (les autres : Experience.cs)
+jeu-actuel fouille=0 memoire=1.4 expeditions=1
+jeu-actuel-memoire-1.2 fouille=0
+retenu detail=1
+spec-v2 travail=120000 reprise=5 eveil=0
+spec-v2-sans-corail travail=120000 reprise=5 eveil=0 corail=0
+spec-v2-briser travail=120000 reprise=5 eveil=0 garder=0
+sans-eveil eveil=0
+briser-tout garder=0
+briser-tout-sans-corail garder=0 corail=0
+sans-corail corail=0
+memoire-1.15 memoire=1.15
+memoire-1.4 memoire=1.4
+travail-20 travail=576000
+travail+20 travail=864000
+travail+50 travail=1080000
+reprise-3 reprise=3
+force-basse force1=1.6 force3=2
+force-haute force1=2.5 force3=3
+sans-mur mur=0
+refuse-de-perdre perte=0.05

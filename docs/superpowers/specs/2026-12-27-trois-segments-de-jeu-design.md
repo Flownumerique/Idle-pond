@@ -1,6 +1,6 @@
-# Trois segments de jeu : creuser, explorer, relier — design
+# Les segments de jeu : creuser, explorer, relier, fonder — design
 
-**Date** : 2026-12-27, version 2 (réponses de l'auteur intégrées, §12). **Statut** : direction en cours
+**Date** : 2026-12-27, version 3 (représentants, phase finale, première simulation). **Statut** : direction en cours
 de validation. Aucun code, aucune constante
 changée. **[P]** = graine à régler au simulateur. **[appel]** = choix de Claude, à corriger librement.
 
@@ -16,6 +16,9 @@ changée. **[P]** = graine à régler au simulateur. **[appel]** = choix de Clau
   monnaie, qui ouvrent des améliorations dans le **corail de prestige**.
 - Les expéditions ouvrent la descente **et d'autres zones reliées à la mare**, différentes des couches à
   creuser : un réseau souterrain, un royaume, qui justifie la croissance du héros.
+- Pas de nouveaux mondes à dessiner : des **représentants** de ces zones.
+- Ils mènent à une **phase finale** : gérer une civilisation et accumuler du mana jusqu'à la dernière
+  amélioration, qui signe la fin du jeu.
 - La durée totale n'est pas un critère. La qualité l'est.
 - Premiers tests : **progression trop rapide** ; textes, bonus et explications **sans logique**.
 
@@ -42,13 +45,13 @@ de jeu actif, et la renaissance les annule.
 **Chaque segment change la question que le joueur se pose.** L'ancien segment ne disparaît pas : il
 devient le carburant du suivant, et s'automatise.
 
-| | I · Creuser | II · Explorer | III · Relier |
-|---|---|---|---|
-| Lieux | Noue, Gour (18 creux) | Aven, Fosse (24) | Faille, Saumure (20) et les **eaux voisines** |
-| La question | Qu'est-ce que j'achète ensuite ? | Quel lieu je fais revivre ? Quelle relique je garde ? | Qui j'envoie, et quel royaume je bâtis ? |
-| Le geste principal | accueillir, améliorer, creuser | développer un lieu pour le fouiller | composer un voyage, unir une eau |
-| Ce qui fait avancer | mana, Souffle | **reliques et fragments** | **le réseau** |
-| Ce qui devient automatique | — | rachats du segment I | fouilles déjà réussies |
+| | I · Creuser | II · Explorer | III · Relier | IV · Fonder |
+|---|---|---|---|---|
+| Lieux | Noue, Gour (18 creux) | Aven, Fosse (24) | Faille, Saumure (20) | toute la mare, autour de la pierre |
+| La question | Qu'est-ce que j'achète ensuite ? | Quel lieu je fais revivre ? Quelle relique je garde ? | Qui j'envoie, et que me demandent ces peuples ? | Je bâtis encore, ou j'accumule ? |
+| Le geste principal | accueillir, améliorer, creuser | développer un lieu pour le fouiller | voyager, accueillir un représentant | confier une tâche à chaque peuple |
+| Ce qui fait avancer | mana, Souffle | **reliques et fragments** | **les représentants** | **la civilisation** |
+| Ce qui devient automatique | — | rachats du segment I | fouilles déjà réussies | la descente, les voyages |
 
 Chaque segment suit quatre temps : un **avant-goût** dans le segment précédent, un **mur** que
 l'ancienne méthode ne franchit plus, la **découverte** du nouvel outil, puis sa **maîtrise**.
@@ -69,11 +72,11 @@ pourcentage, il est au mauvais endroit.
 Un creux coûte ×4,5 et ne rapporte que ×2,31 : il manque ×1,95 par creux, que la progression doit
 fournir. Aujourd'hui la mémoire de profondeur (×1,4 par creux) en couvre la moitié. Répartition visée **[P]** :
 
-| Part de l'écart fournie par | I | II | III |
+| Part de l'écart fournie par (la phase IV ne creuse plus) | I | II | III |
 |---|---|---|---|
 | mémoire de profondeur + Souffle | 100 % | 40 % | 30 % |
 | reliques et corail | — | **60 %** | 20 % |
-| réseau | — | — | **50 %** |
+| représentants | — | — | **50 %** |
 
 Ordre de grandeur : pour couvrir 60 % des 24 creux du segment II, il faut environ dix gains de **×2,6** sur
 toute la production, contre des reliques à ×1,10 ou ×1,25 aujourd'hui, le plus souvent sur un seul lieu.
@@ -116,13 +119,20 @@ Chaque lieu cache **trois cavités** (dix-huit en tout). Une cavité découverte
    et de ses améliorations locales, et de rien d'autre : ni Souffle, ni mémoire de profondeur, ni
    production des autres lieux.
 3. Pendant la fouille, les tribus du lieu ne donnent plus de mana.
-4. **La première fouille d'une cavité garde son avancement** d'une vie à l'autre. Terminée, la cavité reste
+4. La fouille n'apparaît **qu'après l'ouverture du Gour** : fouiller son seul lieu productif bloquerait le début.
+5. **La première fouille d'une cavité garde son avancement** d'une vie à l'autre. Terminée, la cavité reste
    ouverte pour toujours, avec l'amélioration locale qu'elle débloque.
-5. À chaque vie suivante, sa relique s'y reforme. La reprendre demande une fouille **cinq fois plus
+6. À chaque vie suivante, sa relique s'y reforme. La reprendre demande une fouille **deux fois plus
    courte** **[P]**, toujours selon la vitalité du lieu.
 
 La règle 2 porte tout le segment. Un joueur très riche ne peut pas payer une fouille ; il doit
-revenir **ré-améliorer l'ancien lieu**. La règle 5 évite de refaire toute l'exploration à chaque vie.
+revenir **ré-améliorer l'ancien lieu**. La règle 6 allège les vies suivantes sans rendre la garde inutile.
+
+**À corriger (simulation)** : les niveaux d'un ancien lieu ne coûtent presque plus rien, le joueur les prend
+déjà au passage. L'essentiel de la vitalité doit donc venir d'**améliorations nouvelles, qui s'ouvrent dans les
+anciens lieux** au prix du moment où leur cavité se découvre.
+
+L'écran dit toujours ce que la fouille coûte en mana et, devant le mur, que c'est elle qui ouvre la roche.
 
 | Cavité | Se découvre quand | Donne |
 |---|---|---|
@@ -143,7 +153,8 @@ au corail). Les autres se brisent et donnent des **fragments** :
 | de la cavité 2 | 2 | ×3 |
 | de la cavité 3 | 4 | ×3 |
 
-- **Garder** : la prochaine vie démarre plus fort. **Briser** : toutes les vies suivantes s'enrichissent.
+- **Garder** : la prochaine vie démarre plus fort, et la relique **s'éveille** : +50 % de sa force par vie où elle
+  est gardée **[P]**. La briser remet son éveil à zéro. **Briser** : toutes les vies suivantes s'enrichissent.
   C'est la décision qui manque aujourd'hui au moment de renaître.
 - La prime de première fois pousse à la variété plutôt qu'à refaire la même cavité.
 - **On ne perd jamais un accès** : un mur ouvert par une relique reste ouvert, même si elle se brise.
@@ -179,51 +190,42 @@ second arbre : **un seul corail, deux façons de grandir**.
 |---|---|
 | **Fouille** | deux fouilles à la fois · les cavités connues se fouillent seules · une fouille laisse la moitié du mana |
 | **Reliques** | garder 2, 3, puis 4 reliques · deux reliques d'un même lieu se renforcent · choisir laquelle se reforme |
-| **Royaume** (segment III) | deux voyages à la fois · emporter une relique de plus · une tribu peut s'installer dans deux eaux |
+| **Royaume** (segments III et IV) | deux voyages à la fois · emporter une relique de plus · un peuple tient deux tâches |
 
 Quinze nœuds environ. Chacun ouvre une possibilité ou retire une corvée ; aucun n'est un simple « +x % ».
 
 ## 6. Segment III — Relier
 
-### Les eaux voisines
+### Des représentants, pas de nouveaux mondes
 
-Sous la roche, d'autres eaux touchent la mare. Ce ne sont pas des couches : **on ne les creuse pas, on
-s'y relie.** Elles s'étendent sur les côtés, chacune petite, avec son peuple et son problème.
+Sous la roche, d'autres eaux touchent la mare. **Le joueur n'y va jamais** : une tribu part en expédition, et en
+revient avec quelqu'un. Chaque eau n'existe à l'écran que par son **représentant**, qui vient vivre au refuge.
+À dessiner : un personnage et sa place au refuge, pas un lieu.
 
-| | Un lieu de la mare | Une eau voisine |
-|---|---|---|
-| On y entre | en creusant, au mana | par une expédition |
-| On y progresse | creux après creux | en résolvant **son** problème |
-| Elle donne | du mana | **un service**, et un peuple pour le royaume |
-| À la renaissance | se referme | **reste unie** : la roche qui se referme est celle de la mare |
+1. **Rencontrer** : une expédition trouve le chemin et ramène le représentant.
+2. **Répondre** : il a une demande, propre à son eau. Le joueur y répond **avec ce qu'il a dans la mare**.
+   L'avancement est conservé d'une vie à l'autre.
+3. **Accueillir** : il s'installe pour toujours, rend un service, et son peuple rejoint le royaume.
 
-### Trois étapes par eau
+### Cinq représentants, cinq façons de jouer
 
-1. **Relier** : une expédition trouve le chemin.
-2. **Installer** : une tribu du joueur part y vivre pour cette vie. Elle ne produit plus dans la mare,
-   et fait avancer la résolution du problème. L'avancement est conservé.
-3. **Unir** : le peuple rejoint le royaume, pour toujours. L'eau change à l'écran.
+Demandes et services sont provisoires **[appel]**. La règle de chacun prolonge la magie d'un lieu.
 
-### Cinq eaux, cinq façons de jouer
-
-Noms, problèmes et services sont provisoires **[appel]**. La règle de chacune prolonge la magie d'un lieu.
-
-| Eau | Le problème | Ce que le joueur fait | Le service, une fois unie |
+| Représentant de | Sa demande | Ce que le joueur fait | Son service |
 |---|---|---|---|
-| **L'eau basse** (Courant) | elle se vide | détourne une part de son débit de mana, plus ou moins vite | une part du mana de la vie passée attend au réveil |
-| **L'eau d'orage** (Éclat) | la foudre frappe par vagues | choisit quand envoyer et quand attendre | une fouille avance aussi pendant l'absence |
-| **L'eau prise** (Gel) | tout y est lent | lance un long travail qui traverse plusieurs vies | une tribu choisie ne perd plus ses niveaux |
-| **L'eau rouge** (Braise) | rien n'y survit tel quel | y laisse des reliques, qui fondent | une relique brisée donne plus de fragments |
-| **L'eau close** (Sel) | elle est scellée | réunit une relique de chacun des cinq premiers lieux | une relique de plus est gardée |
+| **L'eau basse** (Courant) | son eau se vide | lui cède une part de son débit de mana, plus ou moins vite | une part du mana de la vie passée attend au réveil |
+| **L'eau d'orage** (Éclat) | la foudre frappe par vagues | choisit quand envoyer des tribus, et quand attendre | une fouille avance aussi pendant l'absence |
+| **L'eau prise** (Gel) | tout y est lent | tient une promesse sur plusieurs vies | une tribu choisie ne perd plus ses niveaux |
+| **L'eau rouge** (Braise) | tout s'y consume | lui donne des reliques, qui fondent | une relique brisée donne plus de fragments |
+| **L'eau close** (Sel) | elle a tout oublié | lui montre une relique de chacun des cinq premiers lieux | une relique de plus est gardée |
 
-L'eau d'orage reprend l'anguille électrique, première venue d'une autre eau selon le GDD (§8).
+L'eau d'orage a déjà son représentant dans le GDD (§8) : l'anguille électrique, première venue d'ailleurs.
 
-### Le réseau ouvre la descente
+### Les représentants ouvrent la descente
 
-Les vingt creux de la Faille et de la Saumure forment cinq tronçons de quatre. La roche y est trop dure
-pour être prise d'en haut : **chaque eau unie rejoint un tronçon par le côté et l'ouvre**. Cinq eaux, cinq
-tronçons. Le mana paie ensuite les creux, comme avant. Le royaume n'est donc pas une activité à part :
-**c'est lui qui descend.**
+Les vingt creux de la Faille et de la Saumure forment cinq tronçons de quatre, trop durs pour être pris
+d'en haut. **Chaque représentant accueilli apprend au royaume à en ouvrir un.** Le mana paie ensuite les
+creux, comme avant. Le royaume n'est donc pas une activité à part : **c'est lui qui descend.**
 
 ### Composer un voyage
 
@@ -240,15 +242,53 @@ plus un voyage** ; tout est figé au départ. Une relique en voyage n'est ni gar
 Le Codex donne déjà la raison. Le Souffle est ce que le vivant exhale ; la légitimité du héros vient de
 ceux qu'il accueille, pas de sa force (acte IV).
 
-- **Chaque eau unie exhale vers lui** : le Souffle de chaque renaissance augmente nettement.
+- **Chaque peuple accueilli exhale vers lui** : le Souffle de chaque renaissance augmente nettement.
 - **Ses quatre éveils** (runes, voile, étincelles et anneau, aura) suivent le royaume au lieu d'un simple
-  compte de renaissances : le premier à la première renaissance, les autres à une, trois et cinq eaux unies.
+  compte de renaissances : le premier à la première renaissance, les autres au premier, au troisième et au cinquième
+  représentant.
 - **Son corps le raconte** : le joueur voit qu'il grandit parce qu'on compte sur lui.
-- **Le refuge devient le centre** : un habitant de chaque peuple uni vient y vivre.
+- **Le refuge devient le centre** : c'est là que vivent les représentants, et là que naît la phase IV.
 
 **Limite du récit** : jusqu'à l'acte VIII, le jeu ne révèle ni l'extérieur, ni le continent, ni les autres
-domaines de la marraine. Les eaux voisines sont **sous la même roche** et se présentent sans explication.
-L'acte VIII pourra révéler ce que ce réseau était vraiment.
+domaines de la marraine. Les représentants viennent d'eaux **sous la même roche** et ne savent rien de plus.
+
+## 6 bis. Phase IV — Fonder
+
+Elle commence quand le héros atteint la pierre, avec les cinq représentants autour de lui. **C'est sa dernière
+vie** : plus de renaissance, plus de creux. Le Codex dit déjà qu'il « passe la fin de sa dernière vie à dédier
+tout ce qu'il possède » (acte IX) ; cette phase en fait un jeu.
+
+### La question : bâtir, ou accumuler ?
+
+Jusqu'ici, tout mana gagné était aussitôt dépensé. Ici, pour la première fois, **le mana mis de côté est le but**.
+
+- **La réserve** : le mana dédié à la pierre s'y accumule et n'en ressort pas.
+- **Les tâches** : chaque tribu et chaque peuple accueilli reçoit une tâche. Le joueur arbitre entre elles.
+- **Bâtir** accélère tout le reste mais prend du mana ; **dédier** rapproche la fin.
+
+| Tâche | Ce qu'elle fait | Portée le mieux par |
+|---|---|---|
+| **Capter** | produit le mana | la Noue, le Gour |
+| **Bâtir** | élève les ouvrages du royaume | la Fosse, la Faille |
+| **Veiller** | garde le rendement stable quand la population grandit | l'Aven, les représentants |
+| **Purifier** | une part du mana dédié compte davantage | la Saumure |
+
+Pas de famine, de révolte ni de perte : une mauvaise répartition ralentit, elle ne punit pas.
+
+### Huit paliers jusqu'à la fin
+
+Les huit offrandes actuelles deviennent les **huit paliers de la réserve**. Chacun change le royaume à l'écran
+et ouvre un ouvrage, un peuple par peuple ; le récit des actes VII à IX garde sa place. Le huitième est la
+**dernière amélioration, l'eau pure** : il franchit, et le jeu se termine.
+
+- La dernière amélioration est **visible dès le premier palier**, avec son prix et le temps restant au débit
+  courant. Le joueur voit la fin approcher et choisit son chemin.
+- Ce qu'il a fait avant compte : reliques gardées, corail et services des représentants fixent son départ.
+- Cette phase doit rester la plus courte des quatre : elle conclut, elle ne recommence pas un jeu.
+- Après la fin, la partie reste ouverte et le royaume continue de vivre.
+
+*Risque* : une longue attente devant une barre. Critère : à chaque palier, au moins une nouvelle décision, et la
+bonne répartition doit changer d'un palier à l'autre.
 
 ## 7. Le choix de vie
 
@@ -258,12 +298,12 @@ Dans l'œuf, à chaque renaissance, le joueur choisit ce que cette vie cherchera
 |---|---|---|---|
 | **Creuser** | production ×2, Souffle ×1,5 | fouille deux fois plus lente | un prix en mana me bloque |
 | **Explorer** | fouille ×3 ; les tribus des anciens lieux commencent au niveau 10 | Souffle divisé par deux | une relique me manque |
-| **Relier** | un voyage de plus à la fois, installations deux fois plus rapides | production −30 % | une eau me bloque |
+| **Relier** | un voyage de plus à la fois, demandes avancées deux fois plus vite | production −30 % | un représentant me bloque |
 
 - Le choix **apparaît avec son segment** : aucun au segment I, deux au II, trois au III. Il n'y a
   donc rien à expliquer avant que ce soit utile.
 - Il est **lié au mur du moment** : le jeu dit ce qui bloque, le joueur décide.
-- Il est figé pour la vie, sans perte durable : premières fouilles, voyages et eaux sont conservés.
+- Il est figé pour la vie, sans perte durable : premières fouilles, voyages et demandes sont conservés.
 - **Peu de préparation** : trois jeux de multiplicateurs sur des systèmes déjà construits, sans
   contenu propre. Il se fait en dernier.
 
@@ -282,7 +322,8 @@ partie, aucun ne doit être optimal dans plus de 60 % des vies des segments II e
 | Souffle | production de base | Souffle | toujours |
 | Reliques | grands multiplicateurs de la vie | fouille | la vie, sauf gardées |
 | Corail nourri | règles nouvelles, corvées en moins | fragments | toujours |
-| Eaux unies | services, Souffle, ouverture des tronçons | voyages | toujours |
+| Représentants | services, Souffle, ouverture des tronçons | leur demande | toujours |
+| Réserve (phase IV) | mener à la dernière amélioration | mana dédié | toujours |
 | Succès | marquer un moment, **aucun effet chiffré** | — | toujours |
 
 **Supprimés** : les quatre techniques achetées au mana (doublons des connaissances), les remises de 2 %
@@ -331,9 +372,10 @@ Le Gour donne une première raison de ré-améliorer la Noue **avant** l'explora
 | La première relique | La production bondit, l'Aven s'ouvre. |
 | La renaissance d'après | Garder ou briser ? Premiers fragments, le corail prend une couleur nouvelle. |
 | Segment II | On alterne descente et fouille. Les anciens lieux changent à vue d'œil. |
-| Fond de la Fosse | Les trois reliques de voyage sont connues. Une tribu part, et trouve une autre eau. |
-| Segment III | Eau après eau, un royaume se relie. Chacune ouvre un morceau de la descente. |
-| La pierre | Il n'y arrive plus seul. La fin actuelle garde son texte, et gagne sa raison. |
+| Fond de la Fosse | Les trois reliques de voyage sont connues. Une tribu part, et ne revient pas seule. |
+| Segment III | Le refuge se peuple de représentants. Chacun ouvre un morceau de la descente. |
+| La pierre | Il n'y arrive pas seul. Sa dernière vie commence : il fonde un royaume. |
+| La dernière amélioration | L'eau pure. Il franchit. Fin du jeu. |
 
 ## 10. Décisions antérieures que ceci remplace
 
@@ -342,7 +384,8 @@ Le Gour donne une première raison de ré-améliorer la Noue **avant** l'explora
 - reliques gardées par un achat au Souffle (spec du 2026-11-27) : c'est le corail qui le permet ;
 - « aucune monnaie nouvelle » (Codex §2 et §5, GDD §4) : les fragments s'ajoutent ;
 - « corail », mot interdit, et l'arbre permanent qui ne s'achète jamais (Codex §5, GDD §11, noyau §6) ;
-- les liaisons entre eaux s'effondrent à la renaissance (GDD §8.3) : une eau unie reste unie ;
+- les liaisons entre eaux s'effondrent à la renaissance (GDD §8.3) : un représentant accueilli reste ;
+- les huit offrandes de la pierre (BACKEND lot 5) deviennent les paliers de la phase IV ;
 - portails en réserve, non bloquants (roadmap §7) : ils deviennent le segment III, sans temples ni alliés ;
 - expéditions ouvertes à douze creux, qui rapportent du mana et une relique par chance (même spec),
   avec un rendement de 95 à 125 % (#65) ;
@@ -365,19 +408,23 @@ Chaque étape se joue seule et se juge sur les critères du §3 avant la suivant
 2. **La boucle entière en petit** : six cavités (Noue, Gour), garder ou briser, les premiers nœuds du
    corail, le mur de l'Aven. C'est ici qu'on saura si le segment II est amusant.
 3. **Le segment II complet** : Aven, Fosse, budget de puissance.
-4. **Une seule eau voisine**, l'eau basse, du voyage jusqu'à l'union.
-5. **Les quatre autres eaux**, une par une, et les éveils du héros.
-6. **Le choix de vie.**
+4. **Un seul représentant**, celui de l'eau basse, du voyage jusqu'à l'accueil.
+5. **Les quatre autres**, et les éveils du héros.
+6. **La phase IV**, d'abord au simulateur.
+7. **Le choix de vie.**
 
-**Tests à prévoir** : fouille, voyage et installation identiques en un pas de 8 h ou en petits pas ; aucune
+**Tests à prévoir** : fouille, voyage et demande identiques en un pas de 8 h ou en petits pas ; aucune
 impasse dans les exigences ; aucun moyen de tirer des fragments d'une vie vide ; migration des sauvegardes ;
 parts du budget de puissance mesurées par segment.
 
 **Risques** : trois monnaies et un corail à deux régimes peuvent embrouiller, d'où une révélation stricte
-(les fragments n'existent pas à l'écran avant la première relique brisée). Les cinq eaux sont le plus gros
-morceau de contenu et d'art du projet : la première doit prouver son intérêt avant qu'on dessine les autres.
+(les fragments n'existent pas à l'écran avant la première relique brisée). Les
+représentants réduisent l'art à cinq personnages, mais leurs cinq demandes restent cinq mécaniques à régler.
 
-**Non vérifié** : aucun chiffre de ce document n'a été simulé. Le calcul du §3 ignore l'apport des niveaux.
+**Simulé** : la boucle du segment II, jusqu'au fond de la Fosse
+(`docs/etudes/2026-12-27-simulation-de-la-boucle-des-reliques.md`). Il en ressort que la mémoire de profondeur doit
+passer de ×1,4 à environ **×1,2** par creux, et que le rythme reste encore trop rapide.
+**Non simulé** : les reliques de règle, les segments III et IV, le choix de vie.
 
 ## 12. Décisions de l'auteur (2026-12-27)
 
@@ -387,5 +434,8 @@ morceau de contenu et d'art du projet : la première doit prouver son intérêt 
    couches, pour un réseau souterrain et un royaume qui justifie la croissance du héros.
 3. **Durée** : sans importance. Le jeu doit être bon, court ou long.
 
-**Reste ouvert** : un seul corail à deux façons de grandir, ou un arbre séparé (§5) ; les cinq eaux,
-leurs noms et leurs problèmes (§6).
+4. **Corail** : un seul, à deux façons de grandir.
+5. **Eaux voisines** : pas de nouveaux mondes dessinés, des représentants.
+6. **Fin** : une phase de civilisation et d'accumulation de mana, close par une dernière amélioration.
+
+**Reste ouvert** : les tâches de la phase IV (§6 bis) ; les cinq demandes et leurs personnages (§6).

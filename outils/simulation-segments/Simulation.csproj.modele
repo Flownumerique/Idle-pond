@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings><AssemblyName>Simulation</AssemblyName>
+    <NoWarn>CS0618;CS8632;CS0436;CS1591;CS1587</NoWarn>
+  </PropertyGroup>
+</Project>
