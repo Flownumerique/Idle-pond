@@ -25,6 +25,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Racine.cs" />
+    <Compile Include="RegenererLesReferences.cs" />
     <Compile Include="$(IdlePond)/Noyau/**/*.cs" />
     <Compile Include="$(IdlePond)/Jeu/*.cs" />
     <Compile Include="$(IdlePond)/Jeu/Scene/Gabarits.cs" />
@@ -124,7 +125,6 @@
     <Compile Remove="$(IdlePond)/Tests/NageTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/NoueElargieTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/ObjectifsTests.cs" />
-    <Compile Remove="$(IdlePond)/Tests/Outils/GenerateurDeReferences.cs" />
     <Compile Remove="$(IdlePond)/Tests/PagesDeLOeufTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PartieTests.cs" />
     <Compile Remove="$(IdlePond)/Tests/PassageDesLochesDeSceneTests.cs" />
