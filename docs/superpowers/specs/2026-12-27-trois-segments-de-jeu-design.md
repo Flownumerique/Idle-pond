@@ -20,8 +20,8 @@ franchit plus, et s'annonce. Rien n'apparaît avant sa phase ; ce qui est ouvert
 | 3. Voyager | au creux 30, devant la Fosse | les expéditions, une collection propre et les vingt-quatre savoirs | **savoir**, la nouvelle monnaie |
 | 4. Fonder | au creux 62, à la pierre | confier une tâche à chaque peuple, bâtir, remplir la réserve | huit seuils, l'eau pure |
 
-[appel] La « nouvelle monnaie » de la phase 3 est lue comme le savoir. Les fragments viennent dès la phase 2, avec les
-premières reliques brisées. Codé dans `Noyau/Phases.cs`, `Noyau/Royaume.cs` ; mesures : `RESULTATS.md`, Finding 31.
+Confirmé par l'auteur le 2026-12-28 : la nouvelle monnaie de la phase 3 est le **savoir** ; les **fragments** viennent dès
+la phase 2, avec les premières reliques brisées. Codé dans `Noyau/Phases.cs`, `Noyau/Royaume.cs` ; mesures : `RESULTATS.md`, Finding 31.
 
 ## 1. Ce que l'auteur demande
 
