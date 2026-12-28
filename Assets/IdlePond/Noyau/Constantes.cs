@@ -925,8 +925,8 @@ namespace IdlePond.Noyau
         /// Les huit paliers de la réserve ; le dernier est l'eau pure.
         public const int PALIERS_DU_ROYAUME = 8;
         /// Le premier palier, en part du prix du creux qui suivrait le dernier ; puis ce ratio.
-        public const double PREMIER_PALIER_DU_ROYAUME = 4;
-        public const double PROGRESSION_DU_ROYAUME = 2.1;
+        public const double PREMIER_PALIER_DU_ROYAUME = 200;
+        public const double PROGRESSION_DU_ROYAUME = 2.5;
         /// Ce que demande un ouvrage, en part du palier qui l'a ouvert.
         public const double PART_DU_PALIER_POUR_UN_OUVRAGE = 0.6;
         /// Un peuple à la tâche qui est la sienne ; et une fois la maison commune bâtie.
@@ -937,6 +937,19 @@ namespace IdlePond.Noyau
         /// Un peuple qui veille suffit à tant d'ouvrages ; chaque ouvrage de trop pèse sur tous.
         public const double OUVRAGES_PAR_VEILLEUR = 2;
         public const double PEINE_PAR_OUVRAGE_SANS_VEILLEUR = 0.25;
+        /// Autour de la pierre, chaque niveau d'une tribu au-delà de celui-ci augmente ce qu'elle produit d'autant :
+        /// sans cela un niveau mettait des heures à se rembourser, plus que la phase entière.
+        public const int NIVEAU_DU_ROYAUME = 500;
+        public const double FORCE_PAR_NIVEAU_AU_ROYAUME = 0.05;
+
+        /* ─── Le représentant de l'eau basse (2026-12-28) ───────────────────────────
+         * [P] partout : jamais encore joué. */
+
+        /// Ce qu'il demande : une heure de tout le mana de la mare. À moitié cédé, deux heures.
+        public const double DON_A_L_EAU_BASSE_SECONDES = 3600;
+        /// Accueilli, il double la mare pendant la première heure de chaque vie.
+        public const double DUREE_DU_REVEIL_SECONDES = 3600;
+        public const double FORCE_DU_REVEIL = 2;
 
         /* ─── Le refuge (2026-12-09, spec du premier refuge permanent, D3) ──────────*/
 

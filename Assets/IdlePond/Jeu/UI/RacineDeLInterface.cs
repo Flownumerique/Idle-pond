@@ -77,6 +77,7 @@ namespace IdlePond.Jeu.UI
         AmeliorationsDuLieu ameliorationsDuLieu;
         PagesDeLaMare pagesDeLaMare;
         PageDuRoyaume royaume;
+        CarteDuRepresentant representant;
         Annonces annonces;
         Accueil accueil;
         Pause pause;
@@ -234,6 +235,9 @@ namespace IdlePond.Jeu.UI
             versLaCarte.Add(Elements.Texte("sm", E.EXPLORER_LA_CARTE));
             versLaCarte.AddManipulator(new Clic(OuvrirLaCarte));
             racine.Q<VisualElement>("tiroir-debloquer")?.Insert(0, versLaCarte);
+            var carteDuRepresentant = Elements.Conteneur("carte", "representant-eau-basse");
+            racine.Q<VisualElement>("tiroir-debloquer")?.Insert(1, carteDuRepresentant);
+            representant = new CarteDuRepresentant(carteDuRepresentant, part => p.CederALEauBasse(part));
 
             // Ticket #43 : le voyage en cours, sous l'objectif ; il mène à la fiche de la tribu.
             voyage = new VoyageSurLaMare(racine.Q<VisualElement>("voyage"), OuvrirLaFicheDeLEspece);
@@ -473,7 +477,7 @@ namespace IdlePond.Jeu.UI
                 RafraichirLesTerritoiresDeLaMare, navigationLaterale.Rafraichir, barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
-                ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, royaume.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
+                ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, royaume.Rafraichir, representant.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
                 premierRetour.Rafraichir, pagesDeLOeuf.Rafraichir, savoirs.Rafraichir, corail.Rafraichir,
             };
             AppliquerLeTiroir();

@@ -1746,6 +1746,7 @@ namespace IdlePond.Noyau.Donnees
 
             foreach (var texte in TextesDeLaBoucle.Tous()) yield return texte;
             foreach (var texte in TextesDuRoyaume.Tous()) yield return texte;
+            foreach (var texte in TextesDesRepresentants.Tous()) yield return texte;
 
             foreach (var tribu in TEXTES_DES_TRIBUS)
             {

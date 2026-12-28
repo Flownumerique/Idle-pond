@@ -20,7 +20,7 @@ namespace IdlePond.Simulateur
     public sealed record JoueurDeLaBoucle(
         double PartPourLesTravaux = 0.3, double PartPerdueEnFouillant = 0.15, double PartPerdueAuMur = 1, int ViesOuIlBrise = 0,
         bool Voyage = true, bool NourritLeCorail = true, double HeuresMax = 60, int ViesMax = int.MaxValue,
-        int ArretAuCreux = int.MaxValue);
+        int ArretAuCreux = int.MaxValue, double CedeALEauBasse = 0.5);
 
     /// <summary>
     /// IdlePond — un joueur attentif dans la boucle des reliques (étape 2, 2026-12-27), sur le vrai noyau.
@@ -42,7 +42,7 @@ namespace IdlePond.Simulateur
             var cagnotte = Decimal.Zero;
             while (true)
             {
-                e = Simulateur.DepenserSelonLaPolitique(ApprendreEtNourrir(e, joueur), politique);
+                e = Representants.Ceder(Simulateur.DepenserSelonLaPolitique(ApprendreEtNourrir(e, joueur), politique), joueur.CedeALEauBasse);
                 foreach (var a in Assises.Toutes)
                     if (a.IndexPremierPalier < e.Cycle.PaliersOuverts && !atteints.ContainsKey(a.Id)) atteints[a.Id] = e.TempsJeuSecondes / 3600;
                 // D'abord les lieux neufs, puis les fouilles, puis les autres voyages : sinon l'un empêche toujours l'autre.

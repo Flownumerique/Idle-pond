@@ -419,6 +419,10 @@ namespace IdlePond.Jeu.UI
                     return valeur == 0 ? B.SOURCE_SANS_SAVOIR : valeur == 1 ? B.SOURCE_UN_SAVOIR : Remplir(B.SOURCE_SAVOIRS, valeur);
                 case QuoiSource.Fouille:
                     return B.SOURCE_FOUILLE;
+                case QuoiSource.Royaume:
+                    return Remplir(IdlePond.Noyau.Donnees.TextesDuRoyaume.Ecran.SOURCE_NIVEAU, Constantes.NIVEAU_DU_ROYAUME);
+                case QuoiSource.Reveil:
+                    return IdlePond.Noyau.Donnees.TextesDesRepresentants.Ecran.SOURCE_REVEIL;
                 default:
                     return E.PLUS_BAS;
             }

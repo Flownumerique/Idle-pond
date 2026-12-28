@@ -14,7 +14,7 @@ namespace IdlePond.Noyau.Donnees
             switch (phase)
             {
                 case PhaseDeJeu.Explorer: return "Le mana seul n’ouvre plus la roche. Des cavités se devinent dans tes anciens lieux, et chacune garde une relique : va voir dans Explorer.";
-                case PhaseDeJeu.Voyager: return "Tes tribus peuvent partir en voyage. Elles en rapportent du savoir, et il en faut pour descendre plus bas.";
+                case PhaseDeJeu.Voyager: return "Au fond d’une cavité de la Noue, un passage continue. Envoie une première expédition : elle rapportera du savoir, et il en faut pour descendre plus bas.";
                 case PhaseDeJeu.Fonder: return "Tu as rejoint la pierre, et tout ton peuple avec toi. Confie une tâche à chacun : ouvre Mare, puis Royaume.";
                 default: return null;
             }
@@ -65,6 +65,8 @@ namespace IdlePond.Noyau.Donnees
             }
         }
 
+        public const string DE_L_EAU_BASSE = "de l’eau basse";
+
         public static class Ecran
         {
             public const string PAGE = "Royaume";
@@ -87,6 +89,8 @@ namespace IdlePond.Noyau.Donnees
             public const string DON = "Son don : {0}";
             public const string LOIN_DE_LA_PIERRE = "Dans cette vie, tu n’as pas encore rejoint la pierre. Tes peuples captent en attendant, et rien de ce qu’ils ont bâti n’est perdu.";
             public const string ANNONCE_D_OUVRAGE = "{0} : c’est debout. {1}";
+            public const string SOURCE_NIVEAU = "ses niveaux au-delà de {0}";
+            public const string NIVEAUX = "Autour de la pierre, chaque niveau d’une tribu au-delà de {0} lui donne {1} % de mana en plus, cumulés : la monter vaut le coup.";
             public const string OBJECTIF = "Remplis la réserve de la pierre";
         }
 

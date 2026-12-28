@@ -36,6 +36,9 @@ namespace IdlePond.Noyau
         // production, ajoutés le 2026-12-27 : la boucle des reliques. Les savoirs acquis multiplient toute
         // la mare ; un lieu fouillé se tait. Visibles au détail seulement quand la boucle est active.
         MultiplicateurDuSavoir, EnFouille,
+        // production, ajoutés le 2026-12-28 : les niveaux qui comptent plus autour de la pierre, et l'heure du
+        // réveil. Visibles au détail seulement quand ils ne sont pas neutres.
+        MultiplicateurDuRoyaume, MultiplicateurDuReveil,
     }
 
     public enum CapaciteId
@@ -257,12 +260,17 @@ namespace IdlePond.Noyau
         IReadOnlyList<string> LieuxVisites,
         IReadOnlyList<string> ExploitsPayes,
         string DansLaGlace = null,
-        EtatRoyaume Royaume = null)
+        EtatRoyaume Royaume = null,
+        EtatRepresentant EauBasse = null)
     {
         public static readonly BouclePermanente VIDE = new BouclePermanente(
             new Dictionary<string, int>(), new Dictionary<string, double>(), 0, new string[0], new Dictionary<string, int>(),
             new Dictionary<string, int>(), new string[0], 0, new string[0], new string[0], new string[0]);
     }
+
+    /// Le représentant de l'eau basse, rencontré. `Donne` : ce qu'il a reçu, en secondes de toute la mare ;
+    /// `Cession` : la part du mana qu'on lui cède en ce moment.
+    public sealed record EtatRepresentant(double Donne, double Cession);
 
     /* ─── Le royaume (phase 4, 2026-12-28) ────────────────────────────────── */
 
@@ -451,7 +459,9 @@ namespace IdlePond.Noyau
 
     public enum QuoiSource { Niveau, Palier, DrapeauxPermanents, Profondeur, Densite, Heros, AmeliorationDeRenaissance, BonusDeLieu, Reliques, Expedition, Echelle,
         // 2026-12-27, la boucle des reliques : elles valent alors pour toute la mare.
-        ReliquesDeLaMare, Savoir, Fouille }
+        ReliquesDeLaMare, Savoir, Fouille,
+        // 2026-12-28 : le niveau d'une tribu au royaume, l'heure du réveil.
+        Royaume, Reveil }
 
     /// Une structure, jamais une phrase : le noyau ne fabrique aucun texte d'écran.
     /// `Valeur` est le niveau, le palier, le nombre d'espèces, les paliers ouverts,

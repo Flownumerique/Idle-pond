@@ -23,6 +23,17 @@ franchit plus, et s'annonce. Rien n'apparaît avant sa phase ; ce qui est ouvert
 Confirmé par l'auteur le 2026-12-28 : la nouvelle monnaie de la phase 3 est le **savoir** ; les **fragments** viennent dès
 la phase 2, avec les premières reliques brisées. Codé dans `Noyau/Phases.cs`, `Noyau/Royaume.cs` ; mesures : `RESULTATS.md`, Finding 31.
 
+**Trois décisions de l'auteur, le même jour :**
+
+1. **Une renaissance remet vraiment à zéro.** On repart avec un bonus, et on refait le trajet. La roche ne se rouvre jamais seule.
+2. **Monter une tribu rapporte toujours**, au royaume aussi : elle produit plus.
+3. **L'enchaînement** : explorer, découvrir une cavité, envoyer sa première expédition, puis **rencontrer un représentant**.
+
+Codé : la première expédition ramène le représentant de l'eau basse. On lui cède 0, 25 ou 50 % du mana qui arrive, jusqu'à une
+heure de toute la mare **[P]** ; ce don passe les vies. Accueilli, il double la mare pendant la première heure de chaque vie, et
+son peuple prend une tâche au royaume. [appel] Le service d'origine, « une part du mana de la vie passée attend au réveil »,
+est remplacé : cette somme aurait payé presque toute la descente, contre la décision 1.
+
 ## 1. Ce que l'auteur demande
 
 - Une qualité réelle à chaque étape ; une fin, mais **le chemin compte plus que la fin**.
@@ -235,7 +246,7 @@ Demandes et services sont provisoires **[appel]**. La règle de chacun prolonge 
 
 | Représentant de | Sa demande | Ce que le joueur fait | Son service |
 |---|---|---|---|
-| **L'eau basse** (Courant) | son eau se vide | lui cède une part de son débit de mana, plus ou moins vite | une part du mana de la vie passée attend au réveil |
+| **L'eau basse** (Courant) | son eau se vide | lui cède une part de son débit de mana, plus ou moins vite | la première heure de chaque vie, toute la mare donne deux fois plus (§0) |
 | **L'eau d'orage** (Éclat) | la foudre frappe par vagues | choisit quand envoyer des tribus, et quand attendre | une fouille avance aussi pendant l'absence |
 | **L'eau prise** (Gel) | tout y est lent | tient une promesse sur plusieurs vies | une tribu choisie ne perd plus ses niveaux |
 | **L'eau rouge** (Braise) | tout s'y consume | lui donne des reliques, qui fondent | une relique brisée donne plus de fragments |
@@ -281,7 +292,7 @@ Elle commence quand le héros atteint la pierre, avec les cinq représentants au
 phase en fait un jeu.
 
 > **Codé le 2026-12-28, boucle éteinte.** Les **six peuples** de la mare y tiennent les tâches ; les représentants (§6)
-> n'existent pas encore. Restent à faire : la roche qui se rouvre seule après une renaissance, et le royaume qui change
+> n'existent pas encore, sauf celui de l'eau basse, qui apporte un septième peuple. Reste à faire : le royaume qui change
 > à l'écran à chaque seuil.
 
 ### La question : bâtir, ou accumuler ?
@@ -313,7 +324,7 @@ bonus de prestige.
 | **Se gagnent** | Souffle et fragments, comme avant, et les derniers nœuds du corail |
 
 - Ce que le joueur a dédié n'est **jamais** perdu : renaître retarde la fin, ne l'éloigne pas.
-- La roche se rouvre seule jusqu'à la pierre : personne ne refait la descente à la main.
+- La descente se refait en entier, plus vite grâce aux bonus (§0, décision 1).
 - Le récit ne dit « sa dernière vie » qu'au huitième palier : c'est celle où le joueur a décidé de finir.
 
 *Critère* : une partie sans renaissance et une partie avec quelques-unes doivent se valoir. Si renaître est toujours

@@ -884,5 +884,40 @@ Le joueur prudent atteint la pierre en 27,9 h, avec 6 vies vides. Avec l'ancien 
 
 La meilleure répartition change plusieurs fois d'un seuil à l'autre : c'était le critère du design.
 
+**Corrigé par le Finding 32** : le tableau ci-dessus sur les niveaux est faux, le joueur simulé n'en achetait aucun.
+
 **Limite** : en phase 4, monter une tribu ne rapporte jamais ce qu'il coûte. Le choix « investir ou dédier » n'existe donc
 que par les ouvrages. À revoir avec les représentants. Ces temps mesurent un joueur simulé toujours présent, pas le plaisir de jouer.
+
+## Finding 32 — monter une tribu rapporte au royaume, et un premier représentant (2026-12-28)
+
+**Rien ne change pour le joueur** : `Reglage.BoucleDesReliques` est éteint.
+
+**L'erreur du Finding 31** : le joueur simulé du royaume mettait du mana de côté mais n'achetait aucun niveau. Le défaut était
+pourtant réel. Calculé sur la partie arrivée au fond, un niveau de plus se remboursait en 2,8 h au mieux, souvent en 5 à 12 h :
+les tribus y sont au niveau 550 environ, et leur dernier seuil est au niveau 100.
+
+**Changements voulus** : autour de la pierre, chaque niveau au-delà de 500 ajoute 5 %, cumulés. Les seuils ont été recalés
+(premier ×200 le prix du creux, puis ×2,5). Le joueur simulé achète vraiment, tant qu'un niveau se rembourse assez vite.
+
+| Du fond à l'eau pure | Temps |
+|---|---|
+| Monte ce qui se rembourse en moins d'1 h 30 | **4,5 h** |
+| … en moins de 3 h | 4,0 h |
+| … en moins de 45 min | 5,9 h |
+| … en moins de 15 min | 10,0 h |
+| Ne confie aucune tâche | 7,6 h |
+| Ne bâtit rien | 9,1 h |
+
+Avec des seuils plus bas, trop monter faisait aussi perdre du temps ; avec ceux-ci, la mesure s'arrête à 3 h et ne le montre plus.
+
+**Le représentant de l'eau basse** : la première expédition le ramène, on lui cède une part du mana, puis il double la première
+heure de chaque vie. Jusqu'au fond :
+
+| Joueur attentif | Temps |
+|---|---|
+| Ne lui cède jamais rien | 25,2 h |
+| Lui cède 25 % | 25,0 h |
+| Lui cède 50 % | **24,3 h** |
+
+Le prudent finit en 28,0 h, avec 2 vies vides au lieu de 6 ; celui qui brise tout huit vies, en 28,4 h.

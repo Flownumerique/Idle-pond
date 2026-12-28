@@ -406,6 +406,7 @@ namespace IdlePond.Jeu
                 ["exploitsPayes"] = Textes(b.ExploitsPayes),
             };
             if (b.DansLaGlace != null) o["dansLaGlace"] = b.DansLaGlace;
+            if (b.EauBasse != null) o["eauBasse"] = new JObject { ["donne"] = N(b.EauBasse.Donne), ["cession"] = N(b.EauBasse.Cession) };
             if (b.Royaume != null)
                 o["royaume"] = new JObject
                 {
@@ -423,9 +424,17 @@ namespace IdlePond.Jeu
             var lus = ListeDeTextes(o["ouvrages"], new string[0]);
             var positif = new Func<JToken, Decimal>(v => { var d = DeserialiserDecimal(v, Decimal.Zero); return d.Gt(0) ? d : Decimal.Zero; });
             return new EtatRoyaume(positif(o["reserve"]), positif(o["avancee"]),
-                LireTable(o["taches"], Assises.Toutes.Select(a => a.Id),
+                LireTable(o["taches"], RegistreDesOuvrages.PEUPLES,
                     v => Enum.TryParse<Tache>((string)(v as JValue), out var t) && Enum.IsDefined(typeof(Tache), t) ? t : Tache.Capter, t => t != Tache.Capter),
                 RegistreDesOuvrages.Tous.Select(x => x.Id).TakeWhile(lus.Contains).ToArray());
+        }
+
+        static EtatRepresentant LireLEauBasse(JToken jeton)
+        {
+            if (!(jeton is JObject o)) return null;
+            var cession = Nombre(o["cession"], 0);
+            return new EtatRepresentant(Math.Max(0, Math.Min(Constantes.DON_A_L_EAU_BASSE_SECONDES, Nombre(o["donne"], 0))),
+                Representants.CESSIONS.Contains(cession) ? cession : 0);
         }
 
         static BouclePermanente LireLaBouclePermanente(JToken jeton)
@@ -446,7 +455,7 @@ namespace IdlePond.Jeu
                 Math.Max(0, Entier(o["savoir"], 0)),
                 DansLeRegistre(o["savoirs"], RegistreDesSavoirs.Tous.Select(s => s.Id)),
                 DansLeRegistre(o["lieuxVisites"], lieux), DansLeRegistre(o["exploitsPayes"], lieux),
-                reliques.Contains(glace) ? glace : null, LireLeRoyaume(o["royaume"]));
+                reliques.Contains(glace) ? glace : null, LireLeRoyaume(o["royaume"]), LireLEauBasse(o["eauBasse"]));
         }
 
         /// Null quand aucune expédition n'est en route. Le rendement et la base ne s'écrivent que

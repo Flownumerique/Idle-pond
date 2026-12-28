@@ -225,17 +225,20 @@ namespace IdlePond.Noyau
                 var chantier = Royaume.SecondesDuChantier(etat);
                 var palier = Royaume.SecondesDuPalier(etat);
                 var morceau = Math.Min(Math.Min(reste, Math.Min(premier, second)), enCours.Count == 0 ? reste : enCours.Min(f => f.Fin));
-                morceau = Math.Min(morceau, Math.Min(chantier, palier));
+                var don = Representants.SecondesDuDon(etat);
+                morceau = Math.Min(Math.Min(morceau, Representants.SecondesDuReveil(etat)), Math.Min(don, Math.Min(chantier, palier)));
                 if (morceau > 0)
                 {
                     // La production du morceau se lit avant tout événement : on avance d'abord la mare.
+                    var avantLeMorceau = etat;
                     var pas = TickContinu(etat, morceau, absent, dejaAbsentSecondes + ecoule);
                     declenches.AddRange(pas.Declenches);
                     etat = Royaume.Avancer(etat, Voyages.Avancer(Fouilles.Avancer(pas.Etat, morceau), morceau), morceau, chantier <= morceau, palier <= morceau);
+                    etat = Representants.Avancer(avantLeMorceau, etat, morceau, don <= morceau);
                     ecoule += morceau;
                 }
                 else etat = Royaume.Avancer(etat, etat, 0, chantier <= 0, palier <= 0);
-                var evenement = chantier <= morceau || palier <= morceau;
+                var evenement = chantier <= morceau || palier <= morceau || don <= morceau;
                 foreach (var (fin, estSecond) in new[] { (premier, false), (second, true) })
                 {
                     if (fin > morceau) continue;
@@ -304,8 +307,8 @@ namespace IdlePond.Noyau
 
             // La contenance limite le stock, pas la production, et elle monte PENDANT le
             // cycle avec l'acquis : le plafond se lit donc à la FIN du pas.
-            // Autour de la pierre, une part du travail va ailleurs qu'au mana (`Royaume`) ; le débit, lui, reste entier.
-            var capte = Royaume.AuTravail(etat) ? production.Mul(Royaume.Part(etat, Tache.Capter)) : production;
+            // Autour de la pierre, une part du travail va ailleurs qu'au mana (`Royaume`), et l'eau basse en reçoit une (`Representants`) ; le débit, lui, reste entier.
+            var capte = Royaume.ManaParSeconde(etat, production);
             var brut = etat.Cycle.ManaCourant.Add(capte.Mul(dt));
             var plafond = Economie.Contenance(etat with { Cycle = etat.Cycle with { AcquisDeSejour = acquisDeSejour } });
             var manaCourant = Decimal.Min(brut, plafond);

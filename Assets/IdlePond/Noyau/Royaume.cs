@@ -29,9 +29,13 @@ namespace IdlePond.Noyau
 
         /* ─── Les peuples et leurs tâches ────────────────────────────────────── */
 
-        /// Un peuple vit au royaume dès qu'une de ses tribus est accueillie dans cette vie.
-        public static IReadOnlyList<Assise> Peuples(EtatJeu etat) => Assises.Toutes.Where(a => Especes.DeLAssise(a.Id)
-            .Any(e => etat.Cycle.Especes.TryGetValue(e.Id, out var v) && v.Debloquee && v.Niveau > 0)).ToList();
+        /// Un peuple de la mare vit au royaume dès qu'une de ses tribus est accueillie dans cette vie.
+        static IReadOnlyList<string> PeuplesDeLaMare(EtatJeu etat) => Assises.Toutes.Where(a => Especes.DeLAssise(a.Id)
+            .Any(e => etat.Cycle.Especes.TryGetValue(e.Id, out var v) && v.Debloquee && v.Niveau > 0)).Select(a => a.Id).ToList();
+
+        /// Les identifiants des peuples : les lieux de la mare, puis l'eau basse si son représentant est accueilli.
+        public static IReadOnlyList<string> Peuples(EtatJeu etat) =>
+            Representants.Accueilli(etat) ? PeuplesDeLaMare(etat).Append(Representants.EAU_BASSE).ToList() : PeuplesDeLaMare(etat);
 
         public static Tache TacheDe(EtatJeu etat, string lieu) => Lire(etat).Taches.TryGetValue(lieu, out var t) ? t : Tache.Capter;
 
@@ -45,7 +49,7 @@ namespace IdlePond.Noyau
         /// Confier une tâche. Se change quand on veut, sans rien coûter ni rien perdre.
         public static EtatJeu Confier(EtatJeu etat, string lieu, Tache tache)
         {
-            if (!Phases.Ouverte(etat, PhaseDeJeu.Fonder) || Assises.ParId(lieu) == null || !Enum.IsDefined(typeof(Tache), tache) || TacheDe(etat, lieu) == tache) return etat;
+            if (!Phases.Ouverte(etat, PhaseDeJeu.Fonder) || !RegistreDesOuvrages.PEUPLES.Contains(lieu) || lieu == Representants.EAU_BASSE && !Representants.Accueilli(etat) || !Enum.IsDefined(typeof(Tache), tache) || TacheDe(etat, lieu) == tache) return etat;
             var royaume = Lire(etat);
             return Poser(etat, royaume with { Taches = Pose(royaume.Taches, lieu, tache) });
         }
@@ -110,7 +114,7 @@ namespace IdlePond.Noyau
         static double Force(EtatJeu etat, string lieu) => RegistreDesOuvrages.DonDuPeuple(lieu) != TacheTenue(etat, lieu) ? 1
             : Lire(etat).Ouvrages.Any(id => RegistreDesOuvrages.ParId(id).Effet == EffetDOuvrage.Dons) ? Constantes.FORCE_D_UN_DON_CULTIVE : Constantes.FORCE_D_UN_DON;
 
-        static double ForceA(EtatJeu etat, Tache tache) => Peuples(etat).Where(a => TacheTenue(etat, a.Id) == tache).Sum(a => Force(etat, a.Id));
+        static double ForceA(EtatJeu etat, Tache tache) => Peuples(etat).Where(a => TacheTenue(etat, a) == tache).Sum(a => Force(etat, a));
 
         /// Sur combien d'ouvrages les veilleurs veillent.
         public static double OuvragesVeilles(EtatJeu etat) => ForceA(etat, Tache.Veiller) * Constantes.OUVRAGES_PAR_VEILLEUR * Effet(etat, EffetDOuvrage.Veiller);
@@ -123,7 +127,8 @@ namespace IdlePond.Noyau
         public static double Part(EtatJeu etat, Tache tache)
         {
             if (!AuTravail(etat)) return tache == Tache.Capter ? 1 : 0;
-            var peuples = Peuples(etat).Count;
+            // L'eau basse vient en plus : elle ajoute ses bras, elle ne prend la part de personne.
+            var peuples = PeuplesDeLaMare(etat).Count;
             if (peuples == 0) return tache == Tache.Capter ? 1 : 0;
             var effet = tache == Tache.Capter ? Effet(etat, EffetDOuvrage.Capter)
                 : tache == Tache.Batir ? Effet(etat, EffetDOuvrage.Batir)
@@ -132,11 +137,19 @@ namespace IdlePond.Noyau
         }
 
         /// Le mana qui arrive vraiment, par seconde : ce que montre l'écran.
-        public static Decimal ManaParSeconde(EtatJeu etat)
+        public static Decimal ManaParSeconde(EtatJeu etat) => ManaParSeconde(etat, Economie.ProductionTotaleParSeconde(etat));
+
+        /// Le même, pour une production déjà calculée.
+        public static Decimal ManaParSeconde(EtatJeu etat, Decimal production)
         {
-            var production = Economie.ProductionTotaleParSeconde(etat);
-            return AuTravail(etat) ? production.Mul(Part(etat, Tache.Capter)) : production;
+            if (AuTravail(etat)) production = production.Mul(Part(etat, Tache.Capter));
+            var gardee = Representants.PartGardee(etat);
+            return gardee == 1 ? production : production.Mul(gardee);
         }
+
+        /// Ce que ses niveaux donnent en plus à une tribu, autour de la pierre.
+        public static double ForceDuNiveau(EtatJeu etat, int niveau) => !AuTravail(etat) || niveau <= Constantes.NIVEAU_DU_ROYAUME ? 1
+            : Math.Pow(1 + Constantes.FORCE_PAR_NIVEAU_AU_ROYAUME, niveau - Constantes.NIVEAU_DU_ROYAUME);
 
         /* ─── Le temps ───────────────────────────────────────────────────────── */
 

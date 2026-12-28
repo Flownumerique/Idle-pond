@@ -21,6 +21,8 @@ namespace IdlePond.Jeu.UI
         public sealed record Page(string Seuil, string Reserve, double Part, string Temps, string Reste, string Entente,
             string Chantier, string Effet, string Avancee, IReadOnlyList<Peuple> Peuples, IReadOnlyList<(string Nom, string Effet)> Debout);
 
+        public static string Niveaux() => R(T.NIVEAUX, Constantes.NIVEAU_DU_ROYAUME, Format.Pourcent(Constantes.FORCE_PAR_NIVEAU_AU_ROYAUME));
+
         public static string Seuil(EtatJeu etat) => R(T.SEUILS, Math.Min(etat.Permanent.Offrandes + 1, Constantes.PALIERS_DU_ROYAUME), Constantes.PALIERS_DU_ROYAUME);
 
         public static string Reserve(EtatJeu etat) => R(T.RESERVE, Format.Montant(Royaume.Lire(etat).Reserve), Format.Montant(Royaume.PrixDuPalier(etat)));
@@ -53,8 +55,8 @@ namespace IdlePond.Jeu.UI
                 royaume.Ouvrages.Count == 0 ? null : entente >= 1 ? T.ENTENTE_ENTIERE : R(T.ENTENTE_BASSE, Pour100(entente)),
                 chantier == null ? null : R(T.CHANTIER, TextesDuRoyaume.NomDeLOuvrage(chantier.Id)),
                 chantier == null ? null : TextesDuRoyaume.EffetDeLOuvrage(chantier), avancee,
-                Royaume.Peuples(etat).Select(a => new Peuple(a.Id, R(T.PEUPLE, Format.DuLieu(a.Id)),
-                    R(T.DON, TextesDuRoyaume.NomDeLaTache(RegistreDesOuvrages.DonDuPeuple(a.Id))), Royaume.TacheDe(etat, a.Id))).ToList(),
+                Royaume.Peuples(etat).Select(a => new Peuple(a, R(T.PEUPLE, a == Representants.EAU_BASSE ? TextesDuRoyaume.DE_L_EAU_BASSE : Format.DuLieu(a)),
+                    R(T.DON, TextesDuRoyaume.NomDeLaTache(RegistreDesOuvrages.DonDuPeuple(a))), Royaume.TacheDe(etat, a))).ToList(),
                 debout);
         }
 

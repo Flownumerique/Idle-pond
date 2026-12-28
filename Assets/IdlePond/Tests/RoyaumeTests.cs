@@ -127,6 +127,19 @@ namespace IdlePond.Tests
             Assert.That(Royaume.Entente(Royaume.Confier(e, "aven", Tache.Veiller)), Is.GreaterThan(Royaume.Entente(e)));
         }
 
+        [Test, Description("un niveau de la tribu qui produit le plus se rembourse en moins d'une heure à l'arrivée")]
+        public void Monter_une_tribu_rapporte_autour_de_la_pierre()
+        {
+            var texte = File.ReadAllText(Path.GetFullPath("outils/recette/parties/phase-4.json"));
+            var e = Persistance.ImporterUnFichier(texte, new HorlogeFigee(1_800_000_000_000L), Reducteur.EtatInitial(1, Constantes.NOMBRE_DE_PALIERS, BOUCLE)).Etat;
+            e = e with { Cycle = e.Cycle with { ManaCourant = Royaume.PrixDuPalier(e) } };
+            var production = Economie.ProductionTotaleParSeconde(e);
+            var retours = e.Cycle.Especes.Where(x => x.Value.Debloquee).Select(x => Reducteur.Ameliorer(e, x.Key))
+                .Select(m => (Cout: e.Cycle.ManaCourant.Sub(m.Cycle.ManaCourant), Gain: Economie.ProductionTotaleParSeconde(m).Sub(production)))
+                .Where(x => x.Gain.Gt(0)).Select(x => x.Cout.Div(x.Gain).ToNumber()).ToList();
+            Assert.That(retours.Min(), Is.LessThan(3600));
+        }
+
         [Test]
         public void Le_royaume_se_relit_tel_qu_il_a_ete_ecrit()
         {
@@ -152,20 +165,21 @@ namespace IdlePond.Tests
             Assert.IsEmpty(vie.Peuples);
         }
 
-        [Test, Description("du fond à l'eau pure : quelques heures, et bâtir comme répartir y comptent")]
-        public void Repartir_et_batir_font_gagner_du_temps()
+        [Test, Description("du fond à l'eau pure : quelques heures, bâtir, répartir et monter les tribus y comptent")]
+        public void Repartir_batir_et_monter_les_tribus_font_gagner_du_temps()
         {
             var texte = File.ReadAllText(Path.GetFullPath("outils/recette/parties/phase-4.json"));
             var depart = Persistance.ImporterUnFichier(texte, new HorlogeFigee(1_800_000_000_000L), Reducteur.EtatInitial(1, Constantes.NOMBRE_DE_PALIERS, BOUCLE)).Etat;
             double Heures(string nom, JoueurDuRoyaume j)
             {
                 var p = RoyaumeSimule.Jouer(depart, j);
-                Assert.IsTrue(p.Finie, nom);
+                if (!p.Finie) return j.HeuresMax;
                 TestContext.WriteLine(FormattableString.Invariant($"{nom} : {p.Heures:0.0} h"));
                 return p.Heures;
             }
             var attentif = Heures("attentif", new JoueurDuRoyaume());
             Assert.That(attentif, Is.InRange(2, 8));
+            Assert.That(Heures("sans monter de tribu", new JoueurDuRoyaume(HeuresPourRembourser: 0, HeuresMax: attentif * 2)), Is.GreaterThan(attentif * 1.5));
             Assert.That(Heures("sans bâtir", new JoueurDuRoyaume(Batit: false)), Is.GreaterThan(attentif * 1.1));
             Assert.That(Heures("sans rien confier", new JoueurDuRoyaume(Repartit: false)), Is.GreaterThan(attentif * 1.5));
         }

@@ -106,6 +106,7 @@ namespace IdlePond.Noyau
                 Savoir = Acquis(etat).Savoir + savoir,
                 LieuxVisites = Assises.Toutes.Select(a => a.Id).Where(visites.Contains).ToList(),
             });
+            etat = Representants.Rencontrer(etat);
             etat = second ? Avec(etat, DeLaVie(etat) with { SecondVoyage = null }) : etat with { Cycle = etat.Cycle with { Expedition = null } };
             var (_, prng) = Prng.Tirer(etat.Prng); // le rendement du prochain départ change
             etat = etat with
