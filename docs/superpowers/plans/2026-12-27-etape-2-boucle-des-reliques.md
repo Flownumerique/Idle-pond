@@ -201,7 +201,14 @@ Tous ces chiffres sont **[P]** et vivent dans `Constantes.cs`.
 
 ---
 
-## Où on en est (2026-12-27)
+## Où on en est (2026-12-28)
+
+Les quatre phases (design, §0) changent trois points de ce plan : les cavités ne se montrent qu'au creux 18, les voyages
+qu'au creux 30, et la percée de l'Aven demande deux cavités de la **Noue**, non du Gour (le joueur prudent restait bloqué).
+Le voyage de base dure 10 minutes au lieu de 20. Temps mesurés : `RESULTATS.md`, Finding 31.
+**Corrigé** : une fouille en cours sans tribu désignée rendait la sauvegarde illisible.
+
+## Au 2026-12-27
 
 Tâches 1 à 6 codées, **boucle éteinte**. Suite pure : 709 réussis, 0 échec, 16 ignorés. **Aucun écran n'a été vu** : Unity n'était pas
 disponible, l'interface a seulement été compilée contre des références d'Unity 2021.3.

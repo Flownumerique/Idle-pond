@@ -266,6 +266,10 @@ namespace IdlePond.Jeu
         public const string ANNONCE_DE_DECOUVERTE = "cavite-decouverte:";
         public const string ANNONCE_DE_PEUPLE = "peuple-au-complet:";
 
+        /// Une phase qui s'ouvre, un ouvrage debout (2026-12-28) : son nom, son identifiant.
+        public const string ANNONCE_DE_PHASE = "phase:";
+        public const string ANNONCE_D_OUVRAGE = "ouvrage:";
+
         static string AnnonceDeRetour(RetourDExpedition retour) =>
             ANNONCE_D_EXPEDITION + retour.Espece + "|" + retour.Assise + "|" + retour.Relique
             + "|" + retour.Credite + "|" + retour.Expire + "|" + (retour.PremiereDecouverte ? "1" : "0")
@@ -289,7 +293,10 @@ namespace IdlePond.Jeu
                         aAnnoncer.Add(ANNONCE_DE_LIEU + lieu);
                         LieuAtteint?.Invoke(lieu);
                     }
-            if (!Expeditions.Debloquees(avant) && Expeditions.Debloquees(apres))
+            // Dans la boucle, chaque phase s'annonce ; Voyager dit déjà que les tribus partent.
+            var phase = Phases.De(apres);
+            if (phase > Phases.De(avant)) aAnnoncer.Add(ANNONCE_DE_PHASE + phase);
+            if (!BoucleDesReliques.Active(apres) && !Expeditions.Debloquees(avant) && Expeditions.Debloquees(apres))
                 aAnnoncer.Add(ANNONCE_DES_EXPEDITIONS);
             // Les chapitres qui viennent de s'ouvrir, dans l'ordre du récit (2026-12-01).
             if (!ReferenceEquals(avant.Permanent.Chapitres, apres.Permanent.Chapitres))
@@ -318,6 +325,7 @@ namespace IdlePond.Jeu
                 // Une ancienne partie en découvre d'un coup bien davantage : Explorer les montre, on ne les récite pas.
                 var decouvertes = bouclesApres.CreuxDeDecouverte.Keys.Where(id => !bouclesAvant.CreuxDeDecouverte.ContainsKey(id)).ToList();
                 if (decouvertes.Count <= 2) foreach (var id in decouvertes) aAnnoncer.Add(ANNONCE_DE_DECOUVERTE + id);
+                foreach (var id in Royaume.Lire(apres).Ouvrages.Except(Royaume.Lire(avant).Ouvrages)) aAnnoncer.Add(ANNONCE_D_OUVRAGE + id);
                 var payes = bouclesApres.ExploitsPayes.Except(bouclesAvant.ExploitsPayes).ToList();
                 if (payes.Count <= 2) foreach (var id in payes) aAnnoncer.Add(ANNONCE_DE_PEUPLE + id);
             }
@@ -479,6 +487,7 @@ namespace IdlePond.Jeu
             Appliquer(e => Fouilles.ChoisirLaSuivante(e, BoucleDesReliques.DeLaVie(e).Suivante == cavite ? null : cavite));
         public void PartirEnVoyage(string espece, string lieu, ButDeVoyage but, bool traverse) => Appliquer(e => Voyages.Partir(e, espece, lieu, but, traverse));
         public void ApprendreUnSavoir(string id) => Appliquer(e => Voyages.Apprendre(e, id));
+        public void ConfierUneTache(string lieu, Tache tache) => Appliquer(e => Royaume.Confier(e, lieu, tache));
         public void NourrirLeCorail(string id) => Appliquer(e => Oeuf.Nourrir(e, id));
 
         public void PartirEnExpedition(string especeId, string assiseId) =>

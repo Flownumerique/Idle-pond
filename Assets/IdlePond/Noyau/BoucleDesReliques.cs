@@ -107,12 +107,23 @@ namespace IdlePond.Noyau
             return Assises.DuPalier(cible);
         }
 
-        /// Combien de cavités du lieu d'avant manquent encore pour percer. À partir de l'Aven.
-        public static int CavitesManquantes(EtatJeu etat)
+        /// <summary>
+        /// Le lieu dont la percée qui se présente demande des cavités ; null si elle n'en demande pas. Le
+        /// lieu d'avant, sauf pour l'Aven : il renvoie à la Noue (2026-12-28). Devant ce premier mur, le
+        /// Gour donne presque tout le mana ; le faire taire arrêtait pour toujours un joueur prudent.
+        /// </summary>
+        public static Assise LieuAFouiller(EtatJeu etat)
         {
             var vers = PerceeNeuve(etat);
-            if (vers == null || vers.Rang < 3) return 0;
-            var avant = Assises.Toutes.First(a => a.Rang == vers.Rang - 1);
+            if (vers == null || vers.Rang < 3) return null;
+            return Assises.Toutes.First(a => a.Rang == (vers.Rang == 3 ? 1 : vers.Rang - 1));
+        }
+
+        /// Combien de ses cavités manquent encore pour percer.
+        public static int CavitesManquantes(EtatJeu etat)
+        {
+            var avant = LieuAFouiller(etat);
+            if (avant == null) return 0;
             return Math.Max(0, Constantes.CAVITES_POUR_PERCER - RegistreDesFouilles.DuLieu(avant.Id).Count(c => Fouilles.Connue(etat, c)));
         }
 

@@ -4,6 +4,25 @@
 de validation. Aucun code, aucune constante
 changée. **[P]** = graine à régler au simulateur. **[appel]** = choix de Claude, à corriger librement.
 
+## 0. Les quatre phases (décision de l'auteur, 2026-12-28)
+
+> « Phase une, idle classique ; phase 2, exploration, déblocage de nouvelles cavités et début de collection de reliques ;
+> phase 3, expédition, et on rentre dans une phase de collection et d'amélioration avec une nouvelle monnaie ; puis la
+> phase 4, de gestion de civilisation. »
+
+**Cette section prévaut** sur les suivantes là où elles divergent. Chaque phase s'ouvre devant le mur que la précédente ne
+franchit plus, et s'annonce. Rien n'apparaît avant sa phase ; ce qui est ouvert le reste.
+
+| Phase | S'ouvre | Mécanique principale | Ce qu'on gagne |
+|---|---|---|---|
+| 1. Creuser | au départ | la mare, les tribus, les creux | mana, Souffle |
+| 2. Explorer | au creux 18, devant l'Aven | fouiller les cavités des anciens lieux ; **l'Aven demande deux cavités de la Noue** | reliques, fragments |
+| 3. Voyager | au creux 30, devant la Fosse | les expéditions, une collection propre et les vingt-quatre savoirs | **savoir**, la nouvelle monnaie |
+| 4. Fonder | au creux 62, à la pierre | confier une tâche à chaque peuple, bâtir, remplir la réserve | huit seuils, l'eau pure |
+
+[appel] La « nouvelle monnaie » de la phase 3 est lue comme le savoir. Les fragments viennent dès la phase 2, avec les
+premières reliques brisées. Codé dans `Noyau/Phases.cs`, `Noyau/Royaume.cs` ; mesures : `RESULTATS.md`, Finding 31.
+
 ## 1. Ce que l'auteur demande
 
 - Une qualité réelle à chaque étape ; une fin, mais **le chemin compte plus que la fin**.
@@ -260,6 +279,10 @@ domaines de la marraine. Les représentants viennent d'eaux **sous la même roch
 Elle commence quand le héros atteint la pierre, avec les cinq représentants autour de lui. Il n'y a plus de roche
 à ouvrir. Le Codex dit déjà qu'il passe la fin de sa dernière vie à dédier tout ce qu'il possède (acte IX) ; cette
 phase en fait un jeu.
+
+> **Codé le 2026-12-28, boucle éteinte.** Les **six peuples** de la mare y tiennent les tâches ; les représentants (§6)
+> n'existent pas encore. Restent à faire : la roche qui se rouvre seule après une renaissance, et le royaume qui change
+> à l'écran à chaque seuil.
 
 ### La question : bâtir, ou accumuler ?
 

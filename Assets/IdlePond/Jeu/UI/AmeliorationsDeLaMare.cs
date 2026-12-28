@@ -351,7 +351,8 @@ namespace IdlePond.Jeu.UI
         public PageDeLaMare Ouverte { get; private set; } = PageDeLaMare.Tribus;
         public Action<PageDeLaMare> SurChoix { get; set; }
 
-        public PagesDeLaMare(VisualElement tiroir, VisualElement tribus, VisualElement ameliorations, Func<EtatJeu, bool> achetable)
+        public PagesDeLaMare(VisualElement tiroir, VisualElement tribus, VisualElement ameliorations, Func<EtatJeu, bool> achetable,
+            VisualElement royaume = null)
         {
             this.achetable = achetable;
             if (tiroir == null) return;
@@ -361,7 +362,10 @@ namespace IdlePond.Jeu.UI
             point = Elements.Conteneur("point-achetable", "mare-ameliorations-point");
             puce.Add(point);
             Elements.Montrer(point, false);
+            // Phase 4 (2026-12-28) : les tâches des peuples, une fois la pierre rejointe.
+            Elements.Montrer(Puce(barre, PageDeLaMare.Royaume, TextesDuRoyaume.Ecran.PAGE, "mare-royaume"), false);
             tiroir.Insert(0, barre);
+            pages[PageDeLaMare.Royaume] = royaume;
             pages[PageDeLaMare.Tribus] = tribus;
             pages[PageDeLaMare.Ameliorations] = ameliorations;
             Ouvrir(Ouverte);
@@ -388,6 +392,12 @@ namespace IdlePond.Jeu.UI
         public void Rafraichir(EtatJeu etat)
         {
             if (point != null) Elements.Montrer(point, achetable != null && achetable(etat));
+            if (!puces.TryGetValue(PageDeLaMare.Royaume, out var puce)) return;
+            var visible = PhrasesDuRoyaume.Visible(etat);
+            Elements.Montrer(puce, visible);
+            // Une autre partie chargée, sans royaume : la page rend la place aux tribus.
+            if (visible || Ouverte != PageDeLaMare.Royaume) return;
+            if (SurChoix != null) SurChoix(PageDeLaMare.Tribus); else Ouvrir(PageDeLaMare.Tribus);
         }
     }
 }

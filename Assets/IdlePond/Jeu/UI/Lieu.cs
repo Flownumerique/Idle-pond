@@ -81,6 +81,17 @@ namespace IdlePond.Jeu.UI
             // ticket #56 : elle dit ce qui manque et l'attente estimée.
             Elements.Poser(bouton.Cout, Format.Cout(Pierre.Prix(etat)));
             bouton.Expliquer(Disponibilites.PourDedier(etat));
+            // Le royaume (phase 4) : tout mana s'ajoute à la réserve ; on montre où elle en est.
+            if (Royaume.AuTravail(etat))
+            {
+                var acheve = Royaume.Acheve(etat);
+                Elements.Montrer(bouton.Racine, !acheve);
+                Elements.Poser(bouton.Cout, Format.Cout(Royaume.ResteADedier(etat)));
+                Elements.Montrer(compte, true);
+                Elements.Poser(compte, acheve ? TextesDuRoyaume.Ecran.ACHEVE : PhrasesDuRoyaume.Seuil(etat) + ". " + PhrasesDuRoyaume.Reserve(etat));
+                return;
+            }
+            Elements.Montrer(bouton.Racine, true);
             var offrandes = etat.Permanent.Offrandes;
             Elements.Montrer(compte, offrandes > 0);
             Elements.Poser(compte, Format.Offrandes(offrandes));

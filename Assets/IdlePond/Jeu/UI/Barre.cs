@@ -112,7 +112,7 @@ namespace IdlePond.Jeu.UI
             Elements.Poser(mana, TexteDuMana(etat));
             Elements.Poser(debit, plein
                 ? E.CAPTATION_ARRETEE
-                : Format.Remplir(E.DEBIT, Format.Montant(Economie.ProductionTotaleParSeconde(etat))));
+                : Format.Remplir(E.DEBIT, Format.Montant(Royaume.ManaParSeconde(etat))));
             Elements.Marquer(debit, "trouble", plein);
             Elements.Poser(toucher, TexteDuToucher(etat));
             Elements.Poser(souffle, Format.Montant(etat.Permanent.Souffle));

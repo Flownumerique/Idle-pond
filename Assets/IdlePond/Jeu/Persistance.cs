@@ -406,7 +406,26 @@ namespace IdlePond.Jeu
                 ["exploitsPayes"] = Textes(b.ExploitsPayes),
             };
             if (b.DansLaGlace != null) o["dansLaGlace"] = b.DansLaGlace;
+            if (b.Royaume != null)
+                o["royaume"] = new JObject
+                {
+                    ["reserve"] = SerialiserDecimal(b.Royaume.Reserve), ["avancee"] = SerialiserDecimal(b.Royaume.Avancee),
+                    ["taches"] = Table(b.Royaume.Taches, t => new JValue(t.ToString())),
+                    ["ouvrages"] = Textes(b.Royaume.Ouvrages),
+                };
             return o;
+        }
+
+        /// Les ouvrages se bâtissent dans l'ordre : on ne relit que ceux qui se suivent depuis le premier.
+        static EtatRoyaume LireLeRoyaume(JToken jeton)
+        {
+            if (!(jeton is JObject o)) return null;
+            var lus = ListeDeTextes(o["ouvrages"], new string[0]);
+            var positif = new Func<JToken, Decimal>(v => { var d = DeserialiserDecimal(v, Decimal.Zero); return d.Gt(0) ? d : Decimal.Zero; });
+            return new EtatRoyaume(positif(o["reserve"]), positif(o["avancee"]),
+                LireTable(o["taches"], Assises.Toutes.Select(a => a.Id),
+                    v => Enum.TryParse<Tache>((string)(v as JValue), out var t) && Enum.IsDefined(typeof(Tache), t) ? t : Tache.Capter, t => t != Tache.Capter),
+                RegistreDesOuvrages.Tous.Select(x => x.Id).TakeWhile(lus.Contains).ToArray());
         }
 
         static BouclePermanente LireLaBouclePermanente(JToken jeton)
@@ -427,7 +446,7 @@ namespace IdlePond.Jeu
                 Math.Max(0, Entier(o["savoir"], 0)),
                 DansLeRegistre(o["savoirs"], RegistreDesSavoirs.Tous.Select(s => s.Id)),
                 DansLeRegistre(o["lieuxVisites"], lieux), DansLeRegistre(o["exploitsPayes"], lieux),
-                reliques.Contains(glace) ? glace : null);
+                reliques.Contains(glace) ? glace : null, LireLeRoyaume(o["royaume"]));
         }
 
         /// Null quand aucune expédition n'est en route. Le rendement et la base ne s'écrivent que
@@ -1065,9 +1084,9 @@ namespace IdlePond.Jeu
         /// <summary>
         /// Relit un fichier choisi, avec les mêmes garanties que le code : ne lève jamais, et
         /// rien n'est écrit ici. Un fichier qui contient un code de partie (un code gardé dans
-        /// un `.txt`) se lit comme un code.
+        /// un `.txt`) se lit comme un code. `repli` : la partie dont le réglage est repris (l'atelier).
         /// </summary>
-        public static Import ImporterUnFichier(string texte, IHorloge horloge)
+        public static Import ImporterUnFichier(string texte, IHorloge horloge, EtatJeu repli = null)
         {
             if (string.IsNullOrWhiteSpace(texte)) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_VIDE);
             if (texte.Length > TAILLE_MAX_D_UN_FICHIER) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_INCONNU);
@@ -1076,7 +1095,7 @@ namespace IdlePond.Jeu
             if (!net.StartsWith("{", StringComparison.Ordinal)) return new Import(null, Noyau.Donnees.Textes.Ecran.FICHIER_INCONNU);
             try
             {
-                var (etat, _) = LireLaPartie(net, Partie.NouvelEtat(horloge), horloge.MaintenantMs());
+                var (etat, _) = LireLaPartie(net, repli ?? Partie.NouvelEtat(horloge), horloge.MaintenantMs());
                 return new Import(etat, null);
             }
             catch (Exception)

@@ -256,11 +256,29 @@ namespace IdlePond.Noyau
         IReadOnlyList<string> Savoirs,
         IReadOnlyList<string> LieuxVisites,
         IReadOnlyList<string> ExploitsPayes,
-        string DansLaGlace = null)
+        string DansLaGlace = null,
+        EtatRoyaume Royaume = null)
     {
         public static readonly BouclePermanente VIDE = new BouclePermanente(
             new Dictionary<string, int>(), new Dictionary<string, double>(), 0, new string[0], new Dictionary<string, int>(),
             new Dictionary<string, int>(), new string[0], 0, new string[0], new string[0], new string[0]);
+    }
+
+    /* ─── Le royaume (phase 4, 2026-12-28) ────────────────────────────────── */
+
+    /// Ce qu'un peuple fait autour de la pierre. L'ordre est celui de l'écran ; le nom entre dans les saves.
+    public enum Tache { Capter, Batir, Veiller, Purifier }
+
+    /// Ce qu'un ouvrage renforce : une tâche, ou les dons des peuples.
+    public enum EffetDOuvrage { Capter, Batir, Veiller, Purifier, Dons }
+
+    public sealed record Ouvrage(string Id, EffetDOuvrage Effet, double Facteur);
+
+    /// Ce que le royaume garde pour toujours. `Taches` par lieu, absent = capter ; `Avancee` : celle du
+    /// chantier en cours. Les paliers franchis sont `EtatPermanent.Offrandes`, que lit le récit.
+    public sealed record EtatRoyaume(Decimal Reserve, Decimal Avancee, IReadOnlyDictionary<string, Tache> Taches, IReadOnlyList<string> Ouvrages)
+    {
+        public static readonly EtatRoyaume VIDE = new EtatRoyaume(Decimal.Zero, Decimal.Zero, new Dictionary<string, Tache>(), new string[0]);
     }
 
     /// Ce que le joueur décide dans l'œuf. `Fondue` disparaît dans `Forge`, qui doit être gardée.

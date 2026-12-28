@@ -115,7 +115,7 @@ namespace IdlePond.Jeu.UI
         {
             var cavites = BoucleDesReliques.CavitesManquantes(etat);
             if (cavites > 0)
-                return R(cavites == 1 ? B.MUR_UNE_CAVITE : B.MUR_DES_CAVITES, Format.DuLieu(Assises.DuPalier(etat.Cycle.PaliersOuverts - 1).Id), cavites);
+                return R(cavites == 1 ? B.MUR_UNE_CAVITE : B.MUR_DES_CAVITES, Format.DuLieu(BoucleDesReliques.LieuAFouiller(etat).Id), cavites);
             switch (BoucleDesReliques.SavoirManquant(etat)?.OuvreVers)
             {
                 case "fosse": return B.MUR_DU_FROID;

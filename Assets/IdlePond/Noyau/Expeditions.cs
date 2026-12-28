@@ -15,7 +15,9 @@ namespace IdlePond.Noyau
     public static class Expeditions
     {
         /// Vrai dès que `PROFONDEUR_DES_EXPEDITIONS` paliers ont été ouverts, dans ce cycle ou un précédent.
+        /// Dans la boucle des reliques, elles attendent la troisième phase, devant le mur de la Fosse.
         public static bool Debloquees(EtatJeu etat) =>
+            BoucleDesReliques.Active(etat) ? Phases.Ouverte(etat, PhaseDeJeu.Voyager) :
             Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts) >= Constantes.PROFONDEUR_DES_EXPEDITIONS;
 
         /// Un lieu est ouvert quand son premier palier est creusé.

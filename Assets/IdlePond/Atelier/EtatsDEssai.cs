@@ -69,6 +69,22 @@ namespace IdlePond.Atelier
 
         /* ─── Les états types ───────────────────────────────────────────────────────*/
 
+        /// <summary>
+        /// Le début d'une des quatre phases (2026-12-28), boucle des reliques ALLUMÉE : c'est ici qu'on
+        /// l'essaie tant que le jeu livré la garde éteinte. Les phases 2 à 4 viennent d'une partie
+        /// simulée (`outils/recette/parties/phase-N.json`) ; null si le fichier ne se lit pas.
+        /// </summary>
+        public static EtatJeu Phase(PhaseDeJeu phase, IHorloge horloge)
+        {
+            var neuf = Reducteur.EtatInitial(Horloge.GrainePourNouvellePartie(horloge), Assises.PALIERS_LIVRES,
+                Constantes.REGLAGE_CANONIQUE with { BoucleDesReliques = true });
+            if (phase == PhaseDeJeu.Creuser) return neuf;
+            var chemin = System.IO.Path.Combine("outils", "recette", "parties", $"phase-{(int)phase}.json");
+            if (!System.IO.File.Exists(chemin)) return null;
+            var lue = Persistance.ImporterUnFichier(System.IO.File.ReadAllText(chemin), horloge, neuf);
+            return lue.Reussi ? lue.Etat : null;
+        }
+
         public static EtatJeu Depart(IHorloge horloge) => Partie.NouvelEtat(horloge);
 
         /// La Noue ouverte, toutes ses espèces, le héros au stade 2, l'eau claire.

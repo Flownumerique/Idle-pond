@@ -913,11 +913,30 @@ namespace IdlePond.Noyau
         public const int CAVITES_POUR_PERCER = 2;
 
         /// Un voyage vers la Noue, puis un quart de plus par lieu plus bas.
-        public const double DUREE_DU_PREMIER_VOYAGE_SECONDES = 1200;
+        public const double DUREE_DU_PREMIER_VOYAGE_SECONDES = 600;
         public const double DUREE_DE_VOYAGE_PAR_LIEU = 0.25;
         /// Traverser deux lieux ; et l'écaille de cœlacanthe.
         public const double DUREE_D_UNE_TRAVERSEE = 1.6;
         public const double DUREE_AVEC_L_ECAILLE = 0.75;
+
+        /* ─── Le royaume (phase 4, 2026-12-28) ──────────────────────────────────────
+         * [P] partout : réglé au simulateur (RESULTATS.md, finding 31), jamais encore joué. */
+
+        /// Les huit paliers de la réserve ; le dernier est l'eau pure.
+        public const int PALIERS_DU_ROYAUME = 8;
+        /// Le premier palier, en part du prix du creux qui suivrait le dernier ; puis ce ratio.
+        public const double PREMIER_PALIER_DU_ROYAUME = 4;
+        public const double PROGRESSION_DU_ROYAUME = 2.1;
+        /// Ce que demande un ouvrage, en part du palier qui l'a ouvert.
+        public const double PART_DU_PALIER_POUR_UN_OUVRAGE = 0.6;
+        /// Un peuple à la tâche qui est la sienne ; et une fois la maison commune bâtie.
+        public const double FORCE_D_UN_DON = 1.5;
+        public const double FORCE_D_UN_DON_CULTIVE = 2;
+        /// Le mana purifié compte tant de fois celui qu'on dédie à la main.
+        public const double FORCE_DE_LA_PURIFICATION = 1.2;
+        /// Un peuple qui veille suffit à tant d'ouvrages ; chaque ouvrage de trop pèse sur tous.
+        public const double OUVRAGES_PAR_VEILLEUR = 2;
+        public const double PEINE_PAR_OUVRAGE_SANS_VEILLEUR = 0.25;
 
         /* ─── Le refuge (2026-12-09, spec du premier refuge permanent, D3) ──────────*/
 

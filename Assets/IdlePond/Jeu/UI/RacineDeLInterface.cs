@@ -76,6 +76,7 @@ namespace IdlePond.Jeu.UI
         /// Ticket #32 (arbitrage du 2026-12-09) : Mare → Améliorations, et les techniques du héros.
         AmeliorationsDuLieu ameliorationsDuLieu;
         PagesDeLaMare pagesDeLaMare;
+        PageDuRoyaume royaume;
         Annonces annonces;
         Accueil accueil;
         Pause pause;
@@ -248,7 +249,8 @@ namespace IdlePond.Jeu.UI
                 quel =>
                 {
                     // L'objectif parle des tribus : Mare s'ouvre sur elles, pas sur les améliorations.
-                    if (quel == Tiroir.Especes) OuvrirLaMare(PageDeLaMare.Tribus);
+                    // À la pierre, il parle du royaume : la page des tâches.
+                    if (quel == Tiroir.Especes) OuvrirLaMare(Royaume.AuTravail(p.Etat) ? PageDeLaMare.Royaume : PageDeLaMare.Tribus);
                     else
                     {
                         // « Il te manque un savoir » mène à la page des savoirs.
@@ -337,9 +339,13 @@ namespace IdlePond.Jeu.UI
             // le lieu actuel est celui que la mare montre, comme l'étiquette du lieu.
             ameliorationsDuLieu = new AmeliorationsDuLieu(racine.Q<VisualElement>("ameliorations-du-lieu"),
                 id => { if (BonusAccessible(id)) p.AcheterUnBonus(id); }, () => SceneDessinee()?.BandeObservee);
+            var pageDuRoyaume = Elements.Conteneur("", "page-royaume");
+            racine.Q<VisualElement>("tiroir-especes")?.Add(pageDuRoyaume);
+            royaume = new PageDuRoyaume(pageDuRoyaume, (lieu, tache) => p.ConfierUneTache(lieu, tache),
+                () => PageDeLaMareOuverte == PageDeLaMare.Royaume && dock?.Actif == Tiroir.Especes);
             pagesDeLaMare = new PagesDeLaMare(racine.Q<VisualElement>("tiroir-especes"),
                 racine.Q<VisualElement>("page-tribus"), racine.Q<VisualElement>("ameliorations-du-lieu"),
-                ameliorationsDuLieu.UneAchetable);
+                ameliorationsDuLieu.UneAchetable, pageDuRoyaume);
             annonces = new Annonces(racine.Q<VisualElement>("annonces"), id => p.OublierAnnonce(id), OuvrirLeChapitre);
             dock = new Dock(racine.Q<VisualElement>("dock"), AppliquerLeTiroir);
             menu = new MenuDesReglages(racine.Q<VisualElement>("menu-reglages"), reglages, FormatReconnu,
@@ -467,7 +473,7 @@ namespace IdlePond.Jeu.UI
                 RafraichirLesTerritoiresDeLaMare, navigationLaterale.Rafraichir, barre.Rafraichir, lieu.Rafraichir, objectif.Rafraichir, voyage.Rafraichir, visite.Rafraichir, carteDesProfondeurs.Rafraichir, creusement.Rafraichir, pierre.Rafraichir, fiche.Rafraichir,
                 heros.Rafraichir, captation.Rafraichir, mare.Rafraichir, renaissance.Rafraichir,
                 succes.Rafraichir, ameliorations.Rafraichir, debloquer.Rafraichir, dock.Rafraichir,
-                ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
+                ameliorationsDuLieu.Rafraichir, pagesDeLaMare.Rafraichir, royaume.Rafraichir, vues.Rafraichir, e => Elements.Montrer(versLaCarte, e.Cycle.PaliersOuverts > 1),
                 premierRetour.Rafraichir, pagesDeLOeuf.Rafraichir, savoirs.Rafraichir, corail.Rafraichir,
             };
             AppliquerLeTiroir();

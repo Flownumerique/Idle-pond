@@ -207,7 +207,7 @@ namespace IdlePond.Tests
         [Test]
         public void Le_premier_voyage_rapporte_la_relique_et_du_savoir_le_suivant_du_savoir()
         {
-            var e = Voyages.Partir(Partie(), "epinoche", "gour");
+            var e = Voyages.Partir(Partie(creux: 30), "epinoche", "gour");
             var un = Reducteur.TickDetaille(e, 1500);
             Assert.AreEqual("relique-gour-voyage", un.Retours.Single().Relique);
             Assert.AreEqual(2, BoucleDesReliques.Acquis(un.Etat).Savoir);
@@ -219,7 +219,7 @@ namespace IdlePond.Tests
         [Test]
         public void Un_voyage_passe_la_renaissance_sans_son_mana()
         {
-            var e = Renaissance.Renaitre(Reducteur.Tick(Voyages.Partir(Partie(), "epinoche", "gour"), 1400));
+            var e = Renaissance.Renaitre(Reducteur.Tick(Voyages.Partir(Partie(creux: 30), "epinoche", "gour"), 700));
             Assert.IsFalse(Expeditions.EnVoyage(e, "epinoche"));
             var r = Reducteur.TickDetaille(e, 100).Retours.Single();
             Assert.IsTrue(r.Mana.Eq(0));
@@ -230,18 +230,18 @@ namespace IdlePond.Tests
         [Test]
         public void Fouille_et_voyage_ne_se_melangent_pas()
         {
-            var e = Fouilles.Commencer(Travaille(Partie(), NOUE_1, 1), NOUE_1);
+            var e = Fouilles.Commencer(Travaille(Partie(creux: 30), NOUE_1, 1), NOUE_1);
             Assert.AreSame(e, Voyages.Partir(e, "vairon", "noue"), "une tribu d'un lieu fouillé reste");
             var gour = Especes.DeLAssise("gour")[0].Id;
             Assert.AreSame(e, Voyages.Partir(e, gour, "noue"), "personne ne va dans un lieu fouillé");
-            var parti = Voyages.Partir(Travaille(Partie(), NOUE_1, 1), "vairon", "noue");
+            var parti = Voyages.Partir(Travaille(Partie(creux: 30), NOUE_1, 1), "vairon", "noue");
             Assert.AreEqual(Fouilles.Refus.TribuEnVoyage, Fouilles.Raison(parti, C(NOUE_1)));
         }
 
         [Test]
         public void Traverser_et_deux_voyages_demandent_leur_savoir()
         {
-            var e = Partie();
+            var e = Partie(creux: 30);
             Assert.AreSame(e, Voyages.Partir(e, "epinoche", "gour", traverse: true));
             var traversee = Reducteur.TickDetaille(Voyages.Partir(Savant(e, 8), "epinoche", "gour", traverse: true), 2400).Retours.Single();
             Assert.AreEqual(3, traversee.Savoir);
@@ -352,7 +352,7 @@ namespace IdlePond.Tests
         [TestCase(false), TestCase(true)]
         public void Huit_heures_d_un_coup_ou_minute_par_minute(bool absent)
         {
-            var e = Changer(Partie(creux: 24, mana: 1e40), b => b with { Corail = RegistreDuCorail.Tous.Take(4).Select(n => n.Id).ToList() });
+            var e = Changer(Partie(creux: 30, mana: 1e40), b => b with { Corail = RegistreDuCorail.Tous.Take(4).Select(n => n.Id).ToList() });
             e = Apprendre(Savant(e, 21), BoucleDesReliques.RENTRER_A_L_HEURE);
             foreach (var c in new[] { NOUE_1, GOUR_1, "cavite-noue-2" }) e = Travaille(e, c, 1);
             e = Fouilles.ChoisirLaSuivante(Fouilles.Commencer(Fouilles.Commencer(e, NOUE_1), GOUR_1), "cavite-noue-2");
@@ -372,7 +372,7 @@ namespace IdlePond.Tests
         [Test]
         public void La_boucle_se_sauve_et_se_relit_a_l_identique()
         {
-            var e = Changer(Savant(Tenir(Partie(), "relique-noue-1", "relique-gour-voyage"), 21), b => b with
+            var e = Changer(Savant(Tenir(Partie(creux: 30), "relique-noue-1", "relique-gour-voyage"), 21), b => b with
             {
                 Fragments = 7, Savoir = 3, DansLaGlace = "relique-aven-1", Brisees = new[] { "relique-noue-3" , "relique-noue-1" }.Where(r => Reliques.ParId(r) != null).ToList(),
                 Eveils = new Dictionary<string, int> { ["relique-noue-1"] = 2 }, Fondues = new Dictionary<string, int> { ["relique-noue-1"] = 1 },
@@ -386,6 +386,16 @@ namespace IdlePond.Tests
             Assert.AreEqual(save.Contenu.ToString(), Persistance.Serialiser(relu).Contenu.ToString());
             Assert.AreEqual(e.Cycle.Expedition, relu.Cycle.Expedition);
             Assert.IsNotNull(relu.Cycle.Boucle.Fouilles.Single().Tribu);
+        }
+
+        /// Le 2026-12-28 : une fouille menée par tout le lieu, sans tribu désignée, rendait la partie illisible.
+        [Test]
+        public void Une_fouille_sans_tribu_designee_se_relit()
+        {
+            var e = Fouilles.Commencer(Travaille(Partie(), NOUE_1, 1), NOUE_1);
+            Assert.IsNull(e.Cycle.Boucle.Fouilles.Single().Tribu);
+            var relu = Persistance.Deserialiser(Persistance.Serialiser(e), Reducteur.EtatInitial(1, Constantes.NOMBRE_DE_PALIERS, BOUCLE));
+            Assert.AreEqual(NOUE_1, relu.Cycle.Boucle.Fouilles.Single().Cavite);
         }
 
         [Test]

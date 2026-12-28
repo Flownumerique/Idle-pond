@@ -228,6 +228,16 @@ namespace IdlePond.Atelier
 
         void SectionInterface()
         {
+            // Les quatre phases, boucle des reliques allumée (2026-12-28).
+            GUILayout.BeginHorizontal();
+            for (var phase = PhaseDeJeu.Creuser; phase <= PhaseDeJeu.Fonder; phase++)
+                if (GUILayout.Button($"Phase {(int)phase}"))
+                {
+                    var etat = EtatsDEssai.Phase(phase, horloge);
+                    if (etat != null) partie.Remplacer(etat);
+                    else Debug.LogWarning($"Atelier : outils/recette/parties/phase-{(int)phase}.json manque ou ne se lit pas.");
+                }
+            GUILayout.EndHorizontal();
             if (GUILayout.Button("Début de partie")) partie.Remplacer(EtatsDEssai.Depart(horloge));
             if (GUILayout.Button("Mi-partie")) partie.Remplacer(EtatsDEssai.MiPartie(horloge));
             if (GUILayout.Button("Contenance pleine")) partie.Remplacer(EtatsDEssai.ContenancePleine(horloge));

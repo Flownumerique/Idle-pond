@@ -112,9 +112,9 @@ namespace IdlePond.Tests
         [Test]
         public void Un_depart_dit_ce_que_la_tribu_rapportera_et_pourquoi_elle_attend()
         {
-            var e = Partie(20);
+            var e = Partie(30);
             var total = 0;
-            foreach (var espece in Especes.Toutes.Where(x => x.Palier < 20))
+            foreach (var espece in Especes.Toutes.Where(x => x.Palier < 30))
                 foreach (var depart in PhrasesDeLaBoucle.Departs(e, espece))
                 {
                     total++;

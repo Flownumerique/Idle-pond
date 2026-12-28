@@ -22,7 +22,7 @@ namespace IdlePond.Jeu.UI
         readonly List<(Tiroir Tiroir, VisualElement Groupe)> groupes = new List<(Tiroir, VisualElement)>();
         readonly List<(VisualElement Lien, Func<bool> Ouvert)> liens = new List<(VisualElement, Func<bool>)>();
         readonly Label pastille;
-        readonly VisualElement versLesSavoirs, versLeCorail;
+        readonly VisualElement versLesSavoirs, versLeCorail, versLeRoyaume;
 
         public NavigationLaterale(VisualElement racine, Dock dock, Action<PageDeLaMare> mare, Func<PageDeLaMare> pageDeLaMare,
             Action carte, Action<PageDeLOeuf> oeuf, Func<PageDeLOeuf> pageDeLOeuf)
@@ -37,6 +37,7 @@ namespace IdlePond.Jeu.UI
             var gestion = Groupe(liste, Tiroir.Especes, Icones.ESPECES, E.DOCK_MARE);
             Lien(gestion, E.PAGE_DE_LA_MARE_TRIBUS, () => mare(PageDeLaMare.Tribus), () => pageDeLaMare() == PageDeLaMare.Tribus);
             Lien(gestion, E.PAGE_DE_LA_MARE_AMELIORATIONS, () => mare(PageDeLaMare.Ameliorations), () => pageDeLaMare() == PageDeLaMare.Ameliorations);
+            versLeRoyaume = Lien(gestion, IdlePond.Noyau.Donnees.TextesDuRoyaume.Ecran.PAGE, () => mare(PageDeLaMare.Royaume), () => pageDeLaMare() == PageDeLaMare.Royaume);
             var explorer = Groupe(liste, Tiroir.Debloquer, Icones.BOUSSOLE, E.DOCK_EXPLORER);
             Lien(explorer, E.EXPLORER_LA_CARTE, carte, () => false);
             var journal = Groupe(liste, Tiroir.Journal, Icones.JOURNAL, E.DOCK_JOURNAL);
@@ -96,6 +97,7 @@ namespace IdlePond.Jeu.UI
             }
             Elements.Montrer(versLesSavoirs, PhrasesDeLaBoucle.SavoirsVisibles(etat));
             Elements.Montrer(versLeCorail, PhrasesDeLaBoucle.CorailVisible(etat));
+            Elements.Montrer(versLeRoyaume, PhrasesDuRoyaume.Visible(etat));
             MarquerLesLiens();
             var nouveaux = dock.SuccesNouveaux;
             Elements.Montrer(pastille, nouveaux > 0);

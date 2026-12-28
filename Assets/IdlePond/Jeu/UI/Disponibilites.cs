@@ -58,7 +58,7 @@ namespace IdlePond.Jeu.UI
             var manque = prix.Sub(mana);
             if (Constantes.CONTENANCE_ACTIVE && prix.Gt(ContenanceAtteignable(etat)))
                 return new Disponibilite(CauseDeBlocage.Contenance, prix, manque, part);
-            if (!Economie.ProductionTotaleParSeconde(etat).Gt(0))
+            if (!Royaume.ManaParSeconde(etat).Gt(0))
                 return new Disponibilite(CauseDeBlocage.ProductionNulle, prix, manque, part);
             var attente = AttenteEnMana(etat, prix);
             return new Disponibilite(CauseDeBlocage.ManqueDeMana, prix, manque, part, attente,
@@ -82,6 +82,7 @@ namespace IdlePond.Jeu.UI
         /// </summary>
         public static Disponibilite PourDedier(EtatJeu etat)
         {
+            if (Royaume.AuTravail(etat)) return PhrasesDuRoyaume.PourDedier(etat);
             var prix = Pierre.Prix(etat);
             if (!Pierre.Atteinte(etat)) return SousCondition(prix, null);
             return EnMana(etat, prix);
@@ -129,7 +130,7 @@ namespace IdlePond.Jeu.UI
         static double? Attente(EtatJeu etat, Func<EtatJeu, bool> condition, Decimal cible)
         {
             if (condition(etat)) return 0;
-            var production = Economie.ProductionTotaleParSeconde(etat);
+            var production = Royaume.ManaParSeconde(etat);
             if (!production.Gt(0)) return null;
             bool Atteint(double t) => condition(Reducteur.Tick(etat, t));
             var prix = cible;

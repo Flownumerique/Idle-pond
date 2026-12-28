@@ -120,7 +120,7 @@ namespace IdlePond.Jeu
         static double? Attente(EtatJeu etat, Decimal seuil, Func<EtatJeu, bool> deja)
         {
             if (etat.Cycle.ManaCourant.Gte(seuil)) return null;
-            var production = Economie.ProductionTotaleParSeconde(etat);
+            var production = Royaume.ManaParSeconde(etat);
             if (!production.Gt(0)) return null;
             bool Atteint(double t)
             {

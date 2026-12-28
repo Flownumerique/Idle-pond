@@ -16,10 +16,11 @@ namespace IdlePond.Simulateur
         public int ViesVides => Vies.Count(v => v.Nouveautes == 0);
     }
 
-    /// Ce que la mesure fait varier. `ViesOuIlBrise` : il ne garde rien pendant ces premières vies.
+    /// `ArretAuCreux` : la partie s'arrête dès qu'il l'atteint (une partie d'essai). Ce que la mesure fait varier. `ViesOuIlBrise` : il ne garde rien pendant ces premières vies.
     public sealed record JoueurDeLaBoucle(
         double PartPourLesTravaux = 0.3, double PartPerdueEnFouillant = 0.15, double PartPerdueAuMur = 1, int ViesOuIlBrise = 0,
-        bool Voyage = true, bool NourritLeCorail = true, double HeuresMax = 60, int ViesMax = int.MaxValue);
+        bool Voyage = true, bool NourritLeCorail = true, double HeuresMax = 60, int ViesMax = int.MaxValue,
+        int ArretAuCreux = int.MaxValue);
 
     /// <summary>
     /// IdlePond — un joueur attentif dans la boucle des reliques (étape 2, 2026-12-27), sur le vrai noyau.
@@ -49,7 +50,7 @@ namespace IdlePond.Simulateur
                 e = Fouiller(e, joueur);
                 if (joueur.Voyage) e = Envoyer(e, seulementLesNeufs: false);
 
-                var fini = Economie.ToutEstCreuse(e);
+                var fini = Economie.ToutEstCreuse(e) || e.Cycle.PaliersOuverts >= joueur.ArretAuCreux;
                 var trop = e.TempsJeuSecondes - parti > joueur.HeuresMax * 3600 || vies.Count >= joueur.ViesMax;
                 var bientot = BoucleDesReliques.DeLaVie(e).Fouilles.Any(f => Fouilles.SecondesRestantes(e, f) < 900);
                 if (fini || trop || (!bientot && Simulateur.DoitRenaitre(e, politique)))

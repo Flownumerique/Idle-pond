@@ -172,7 +172,7 @@ namespace IdlePond.Jeu.UI
             var acquis = (int)Math.Round(etat.Cycle.AcquisDeSejour * 100, MidpointRounding.AwayFromZero);
             Elements.Poser(sejour, Format.Remplir(E.POURCENT_DE_CONTENANCE, acquis));
             // Saturé, on ne capte plus rien : le débit dit zéro, comme la barre du haut.
-            Elements.Poser(captation, Format.Remplir(E.DEBIT, plein ? "0" : Format.Montant(Economie.ProductionTotaleParSeconde(etat))));
+            Elements.Poser(captation, Format.Remplir(E.DEBIT, plein ? "0" : Format.Montant(Royaume.ManaParSeconde(etat))));
             Elements.Poser(contenance, Format.Montant(Economie.Contenance(etat)));
             Elements.Poser(parToucher, Format.Remplir(E.GAIN_DU_TOUCHER, Format.Montant(Economie.ValeurDuToucher(etat))));
             Elements.Poser(sejourParToucher, Format.Remplir(E.SEJOUR_PAR_TOUCHER, Format.Secondes(Economie.SejourDuToucher(etat))));

@@ -854,3 +854,35 @@ l'ancien noyau et reste une approximation ; le noyau fait foi.
 
 **Piège trouvé en route** : un lieu fouillé ne se visite pas. Le joueur simulé fouillait la Saumure sans fin et n'y voyageait jamais :
 50 h, 10 vies vides. Il visite maintenant avant de fouiller. Un vrai joueur peut tomber dans le même piège : à surveiller.
+
+## Finding 31 — quatre phases, et une phase de civilisation de quatre heures (2026-12-28)
+
+**Rien ne change pour le joueur** : `Reglage.BoucleDesReliques` est éteint. Chiffres du vrai noyau, boucle allumée.
+
+**Changement voulu** : cavités au creux 18, voyages au creux 30, royaume au creux 62 ; l'Aven demande deux cavités de la
+Noue ; le premier voyage passe de 20 à 10 minutes.
+
+| Joueur attentif | Ouverture |
+|---|---|
+| Phase 2, Explorer | 3,6 h, 4e vie |
+| Phase 3, Voyager | 13,8 h, 14e vie |
+| Phase 4, Fonder | 25,2 h, 21e vie (23,2 h avant) |
+| L'eau pure | 29 h environ |
+
+Le joueur prudent atteint la pierre en 27,9 h, avec 6 vies vides. Avec l'ancien voyage de 20 minutes, l'attentif demandait
+33,9 h ; avec l'ancien mur (deux cavités du Gour), le prudent restait bloqué au creux 18 pour toujours.
+
+**Du fond à l'eau pure** (`RoyaumeTests`) :
+
+| Joueur | Temps |
+|---|---|
+| Attentif | **4,0 h** |
+| Dédie tout, ne monte plus aucun niveau | 3,1 h |
+| Met 90 % en niveaux | 5,7 h |
+| Ne bâtit rien | 5,1 h |
+| Ne confie aucune tâche | 9,7 h |
+
+La meilleure répartition change plusieurs fois d'un seuil à l'autre : c'était le critère du design.
+
+**Limite** : en phase 4, monter une tribu ne rapporte jamais ce qu'il coûte. Le choix « investir ou dédier » n'existe donc
+que par les ouvrages. À revoir avec les représentants. Ces temps mesurent un joueur simulé toujours présent, pas le plaisir de jouer.

@@ -93,7 +93,7 @@ namespace IdlePond.Noyau.Donnees
 
         static readonly IReadOnlyDictionary<string, Espece> PAR_ID = Toutes.ToDictionary(e => e.Id);
 
-        public static Espece ParId(string id) => PAR_ID.TryGetValue(id, out var espece) ? espece : null;
+        public static Espece ParId(string id) => id != null && PAR_ID.TryGetValue(id, out var espece) ? espece : null;
 
         public static IReadOnlyList<Espece> DeLAssise(string assiseId) => Toutes.Where(e => e.Assise == assiseId).ToList();
     }

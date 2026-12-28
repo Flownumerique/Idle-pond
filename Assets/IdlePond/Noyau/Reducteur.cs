@@ -206,8 +206,8 @@ namespace IdlePond.Noyau
         }
 
         /// <summary>
-        /// Le pas de la boucle des reliques : un voyage qui rentre et une fouille qui finit changent la
-        /// production. Le pas se coupe à l'instant exact de chacun, dans l'ordre du temps ; au même
+        /// Le pas de la boucle des reliques : un voyage qui rentre, une fouille qui finit, un ouvrage debout ou
+        /// un palier franchi changent la production ou son partage. Le pas se coupe à l'instant exact de chacun, dans l'ordre du temps ; au même
         /// instant, les voyages d'abord.
         /// </summary>
         static ResultatDeTick TickDeLaBoucle(EtatJeu etat, double dt, bool absent, double dejaAbsentSecondes)
@@ -222,16 +222,20 @@ namespace IdlePond.Noyau
                 var premier = etat.Cycle.Expedition?.SecondesRestantes ?? double.PositiveInfinity;
                 var second = BoucleDesReliques.DeLaVie(etat).SecondVoyage?.SecondesRestantes ?? double.PositiveInfinity;
                 var enCours = BoucleDesReliques.DeLaVie(etat).Fouilles.Select(f => (f.Cavite, Fin: Fouilles.SecondesRestantes(etat, f))).ToList();
+                var chantier = Royaume.SecondesDuChantier(etat);
+                var palier = Royaume.SecondesDuPalier(etat);
                 var morceau = Math.Min(Math.Min(reste, Math.Min(premier, second)), enCours.Count == 0 ? reste : enCours.Min(f => f.Fin));
+                morceau = Math.Min(morceau, Math.Min(chantier, palier));
                 if (morceau > 0)
                 {
                     // La production du morceau se lit avant tout événement : on avance d'abord la mare.
                     var pas = TickContinu(etat, morceau, absent, dejaAbsentSecondes + ecoule);
                     declenches.AddRange(pas.Declenches);
-                    etat = Voyages.Avancer(Fouilles.Avancer(pas.Etat, morceau), morceau);
+                    etat = Royaume.Avancer(etat, Voyages.Avancer(Fouilles.Avancer(pas.Etat, morceau), morceau), morceau, chantier <= morceau, palier <= morceau);
                     ecoule += morceau;
                 }
-                var evenement = false;
+                else etat = Royaume.Avancer(etat, etat, 0, chantier <= 0, palier <= 0);
+                var evenement = chantier <= morceau || palier <= morceau;
                 foreach (var (fin, estSecond) in new[] { (premier, false), (second, true) })
                 {
                     if (fin > morceau) continue;
@@ -300,7 +304,9 @@ namespace IdlePond.Noyau
 
             // La contenance limite le stock, pas la production, et elle monte PENDANT le
             // cycle avec l'acquis : le plafond se lit donc à la FIN du pas.
-            var brut = etat.Cycle.ManaCourant.Add(production.Mul(dt));
+            // Autour de la pierre, une part du travail va ailleurs qu'au mana (`Royaume`) ; le débit, lui, reste entier.
+            var capte = Royaume.AuTravail(etat) ? production.Mul(Royaume.Part(etat, Tache.Capter)) : production;
+            var brut = etat.Cycle.ManaCourant.Add(capte.Mul(dt));
             var plafond = Economie.Contenance(etat with { Cycle = etat.Cycle with { AcquisDeSejour = acquisDeSejour } });
             var manaCourant = Decimal.Min(brut, plafond);
             // Le surplus n'est pas détruit : il expire vers l'ambiant (Tier 0 §5).
@@ -388,6 +394,8 @@ namespace IdlePond.Noyau
         /// </summary>
         public static EtatJeu Dedier(EtatJeu etat)
         {
+            // Dans la boucle des reliques, le mana dédié s'accumule dans la réserve du royaume (phase 4).
+            if (BoucleDesReliques.Active(etat)) return Royaume.Dedier(etat);
             if (!Pierre.PeutDedier(etat)) return etat;
             return etat with
             {

@@ -18,9 +18,8 @@ namespace IdlePond.Noyau
     {
         /* ─── Ce qu'une cavité est ───────────────────────────────────────────── */
 
-        /// Les cavités n'existent pour le joueur qu'une fois le Gour ouvert, dans cette vie ou une autre.
-        public static bool Visibles(EtatJeu etat) =>
-            Active(etat) && Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts) > Assises.Toutes[1].IndexPremierPalier;
+        /// Les cavités n'existent pour le joueur qu'à la deuxième phase, devant le mur de l'Aven.
+        public static bool Visibles(EtatJeu etat) => Phases.Ouverte(etat, PhaseDeJeu.Explorer);
 
         public static bool Decouverte(EtatJeu etat, CaviteAFouiller c) => Visibles(etat) && Acquis(etat).CreuxDeDecouverte.ContainsKey(c.Id);
 

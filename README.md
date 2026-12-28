@@ -61,7 +61,8 @@ entre Tribus et Améliorations, indépendamment de la caméra.
 v10.3.0) : Claude Code compile, lance les tests, génère, joue et capture dans l'éditeur
 ouvert. Les **ateliers** (`Assets/IdlePond/Scenes/Ateliers/`) sont des bacs à sable :
 on ouvre `Atelier-Heros`, `-Especes`, `-Economie` ou `-Interface`, on appuie sur Play,
-et un panneau change l'état (stades, espèces, mana, vitesse, absence de 8 h…). Leur
+et un panneau change l’état (stades, espèces, mana, vitesse, absence de 8 h…). `-Interface`
+ouvre aussi chacune des quatre phases, boucle des reliques allumée (« Phase 1 » à « Phase 4 »). Leur
 sauvegarde va dans un dossier temporaire : la vraie partie n'est jamais touchée.
 
 **Éditeur fermé** — tout ce qui passe en batch :

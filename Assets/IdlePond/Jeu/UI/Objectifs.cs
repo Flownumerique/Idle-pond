@@ -38,6 +38,12 @@ namespace IdlePond.Jeu.UI
             if (etat == null || guidageEnCours) return null;
             var mana = etat.Cycle.ManaCourant;
 
+            // Le royaume (phase 4, 2026-12-28) : la réserve monte, et c'est là qu'on confie les tâches.
+            if (Royaume.AuTravail(etat))
+                return Royaume.Acheve(etat) ? null : new Objectif(GenreDObjectif.Pierre, TextesDuRoyaume.Ecran.OBJECTIF,
+                    Progression.Part(Royaume.Lire(etat).Reserve, Royaume.PrixDuPalier(etat)),
+                    Format.Remplir(E.OBJECTIF_COMPTE, etat.Permanent.Offrandes, Constantes.PALIERS_DU_ROYAUME), Tiroir.Especes);
+
             if (Economie.ToutEstCreuse(etat))
                 // Sans capacité (revue finale I2) : l'offrande a un prix, la jauge le suit.
                 return new Objectif(GenreDObjectif.Pierre, E.OBJECTIF_PIERRE,

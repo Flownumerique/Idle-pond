@@ -6,7 +6,7 @@ using IdlePond.Noyau.Donnees;
 
 namespace IdlePond.Jeu.UI
 {
-    public enum PageDeLaMare { Tribus, Ameliorations }
+    public enum PageDeLaMare { Tribus, Ameliorations, Royaume }
     public sealed record PositionDeListe(double X = 0, double Y = 0);
 
     /// Consultation de séance uniquement. Le lieu géré n'est ni le regard ni la position du héros.
