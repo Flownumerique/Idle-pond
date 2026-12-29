@@ -132,7 +132,7 @@ namespace IdlePond.Jeu.UI
             // Une relique qui sort d'une cavité ne doit pas s'éteindre sans avoir été vue.
             || id.StartsWith(Partie.ANNONCE_DE_FOUILLE)
             || id.StartsWith(Partie.ANNONCE_DE_PHASE) || id.StartsWith(Partie.ANNONCE_D_OUVRAGE)
-            || id == Partie.ANNONCE_DE_RENCONTRE || id == Partie.ANNONCE_D_ACCUEIL;
+            || id.StartsWith(Partie.ANNONCE_DE_RENCONTRE) || id.StartsWith(Partie.ANNONCE_D_ACCUEIL);
 
         /// <summary>
         /// L'annonce à montrer seule : la première narrative arrivée, sinon la dernière des autres
@@ -191,8 +191,8 @@ namespace IdlePond.Jeu.UI
             if (id.StartsWith(Partie.ANNONCE_DE_FOUILLE)) return PhrasesDeLaBoucle.FouilleFinie(id.Substring(Partie.ANNONCE_DE_FOUILLE.Length));
             if (id.StartsWith(Partie.ANNONCE_DE_DECOUVERTE)) return PhrasesDeLaBoucle.CaviteDecouverte(id.Substring(Partie.ANNONCE_DE_DECOUVERTE.Length));
             if (id.StartsWith(Partie.ANNONCE_DE_PEUPLE)) return PhrasesDeLaBoucle.PeupleAuComplet(id.Substring(Partie.ANNONCE_DE_PEUPLE.Length));
-            if (id == Partie.ANNONCE_DE_RENCONTRE) return TextesDesRepresentants.Ecran.RENCONTRE;
-            if (id == Partie.ANNONCE_D_ACCUEIL) return TextesDesRepresentants.Accueil();
+            if (id.StartsWith(Partie.ANNONCE_DE_RENCONTRE)) return TextesDesRepresentants.Rencontre(id.Substring(Partie.ANNONCE_DE_RENCONTRE.Length));
+            if (id.StartsWith(Partie.ANNONCE_D_ACCUEIL)) return TextesDesRepresentants.Accueil(id.Substring(Partie.ANNONCE_D_ACCUEIL.Length));
             if (id.StartsWith(Partie.ANNONCE_DE_PHASE))
                 return TextesDuRoyaume.Ouverture((IdlePond.Noyau.PhaseDeJeu)Enum.Parse(typeof(IdlePond.Noyau.PhaseDeJeu), id.Substring(Partie.ANNONCE_DE_PHASE.Length)));
             if (id.StartsWith(Partie.ANNONCE_D_OUVRAGE)) return PhrasesDuRoyaume.OuvrageDebout(id.Substring(Partie.ANNONCE_D_OUVRAGE.Length));

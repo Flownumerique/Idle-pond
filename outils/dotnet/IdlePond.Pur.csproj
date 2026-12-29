@@ -42,7 +42,7 @@
     <Compile Include="$(IdlePond)/Jeu/Reglages/Reglages.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/PhrasesDeLaBoucle.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/PhrasesDuRoyaume.cs" />
-    <Compile Include="$(IdlePond)/Jeu/UI/PhrasesDuRepresentant.cs" />
+    <Compile Include="$(IdlePond)/Jeu/UI/PhrasesDesRepresentants.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/LectureDeLaCarte.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/ContexteDeLaMare.cs" />
     <Compile Include="$(IdlePond)/Jeu/UI/DispositionDeLaVisite.cs" />

@@ -566,6 +566,13 @@ joueur trouve seul. *Bossu* est attachant et maladroit, jamais caricatural. D'au
 pourront plus tard rejoindre les territoires stabilisés ; pas de système de population pour
 l'instant.
 
+**Les cinq eaux (proposé le 2026-12-29, à relire par l'auteur).** Sous la même roche, cinq autres eaux touchent la
+sienne, et chacune a un mal : l'une baisse, l'une gronde, l'une s'est figée, l'une brûle, l'une a tout oublié. Chacune lui
+envoie quelqu'un. Ils ne parlent pas, et aucun ne sait d'où vient le mal. En les aidant, il apprend cinq gestes qu'il
+n'avait jamais faits : céder, attendre, tenir parole, renoncer, se rappeler. À la pierre (acte VII), il comprend que
+ces eaux viennent toutes d'elle et se chargent en chemin : il soignait cinq maux, il n'y en avait qu'un. Et ces cinq
+gestes, ensemble, sont l'offrande que personne ne lui avait apprise.
+
 À mesure que les bassins voisins se relient au sien, les éveillés des autres eaux
 convergent vers lui. Sa mare devient la plus dense du réseau parce qu'elle est la plus
 peuplée, et non l'inverse.

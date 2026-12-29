@@ -932,13 +932,13 @@ namespace IdlePond.Noyau
         /// Les huit paliers de la réserve ; le dernier est l'eau pure.
         public const int PALIERS_DU_ROYAUME = 8;
         /// Le premier palier, en secondes de ce que la mare produisait en arrivant à la pierre ; puis ce ratio.
-        public const double PREMIER_PALIER_DU_ROYAUME_SECONDES = 3000;
-        public const double PROGRESSION_DU_ROYAUME = 3;
+        public const double PREMIER_PALIER_DU_ROYAUME_SECONDES = 9000;
+        public const double PROGRESSION_DU_ROYAUME = 4;
         /// Chaque seuil franchi multiplie toute la mare, tant qu'elle touche la pierre : la phase avance aussi pour
         /// qui arrive avec des tribus déjà trop chères à monter.
-        public const double FORCE_D_UN_SEUIL = 2;
+        public const double FORCE_D_UN_SEUIL = 3;
         /// Ce que demande un ouvrage, en part du palier qui l'a ouvert.
-        public const double PART_DU_PALIER_POUR_UN_OUVRAGE = 0.3;
+        public const double PART_DU_PALIER_POUR_UN_OUVRAGE = 0.1;
         /// Un peuple à la tâche qui est la sienne ; et une fois la maison commune bâtie.
         public const double FORCE_D_UN_DON = 1.5;
         public const double FORCE_D_UN_DON_CULTIVE = 2;
@@ -950,7 +950,7 @@ namespace IdlePond.Noyau
         /// Autour de la pierre, chaque niveau d'une tribu au-delà de celui-ci augmente ce qu'elle produit d'autant :
         /// sans cela un niveau mettait des heures à se rembourser, plus que la phase entière.
         public const int NIVEAU_DU_ROYAUME = 500;
-        public const double FORCE_PAR_NIVEAU_AU_ROYAUME = 0.03;
+        public const double FORCE_PAR_NIVEAU_AU_ROYAUME = 0.02;
 
         /* ─── Le représentant de l'eau basse (2026-12-28) ───────────────────────────
          * [P] partout : jamais encore joué. */
@@ -964,6 +964,29 @@ namespace IdlePond.Noyau
         /// Accueilli, il double la mare pendant la première heure de chaque vie.
         public const double DUREE_DU_REVEIL_SECONDES = 3600;
         public const double FORCE_DU_REVEIL = 2;
+
+        /* ─── Les quatre autres eaux (2026-12-29) ───────────────────────────────────
+         * [P] partout : jamais encore joué. Ce qui les fait venir est caché, sans indice. */
+
+        public const int RELIQUES_DE_L_AVEN_POUR_L_EAU_D_ORAGE = 3;
+        public const int RELIQUES_DE_LA_FOSSE_POUR_L_EAU_PRISE = 2;
+        public const int BRISEES_POUR_L_EAU_ROUGE = 8;
+
+        /// L'eau d'orage : l'orage revient, dure un peu, et compte les expéditions parties pendant qu'il gronde.
+        public const double ENTRE_DEUX_ORAGES_SECONDES = 1800;
+        public const double DUREE_D_UN_ORAGE_SECONDES = 600;
+        public const int DEPARTS_SOUS_L_ORAGE = 5;
+        public const int SAVOIR_DE_L_EAU_D_ORAGE = 1;
+        /// L'eau prise : une relique gardée tant de vies de suite ; puis une tribu par vie produit autant de fois plus.
+        public const int VIES_D_UNE_PROMESSE = 3;
+        public const double FORCE_DE_L_EAU_PRISE = 3;
+        /// L'eau rouge : des reliques données, sans rien recevoir ; puis une relique brisée rend davantage.
+        public const int RELIQUES_SACRIFIEES = 5;
+        public const double FRAGMENTS_DE_L_EAU_ROUGE = 1.5;
+        /// L'eau close : tant de reliques de chacun des cinq premiers lieux, tenues en même temps.
+        public const int RELIQUES_A_MONTRER_PAR_LIEU = 2;
+        /// Ce que chaque peuple accueilli, l'eau basse comprise, ajoute au Souffle d'une renaissance.
+        public const double SOUFFLE_PAR_PEUPLE_ACCUEILLI = 0.25;
 
         /* ─── Le refuge (2026-12-09, spec du premier refuge permanent, D3) ──────────*/
 

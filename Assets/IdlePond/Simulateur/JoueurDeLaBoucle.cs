@@ -10,7 +10,7 @@ namespace IdlePond.Simulateur
     /// Une vie de la partie simulée. `Creux` : jusqu'où elle est descendue. `Nouveautes` : creux jamais atteints, reliques, savoirs, corail.
     public sealed record VieDeLaBoucle(double Secondes, int Creux, int Record, int Nouveautes, int Reliques, int Fragments);
 
-    public sealed record PartieDeLaBoucle(EtatJeu Etat, IReadOnlyList<VieDeLaBoucle> Vies, bool AuFond, IReadOnlyDictionary<string, double> LieuxAtteints, double? HeureDeLEauBasse = null)
+    public sealed record PartieDeLaBoucle(EtatJeu Etat, IReadOnlyList<VieDeLaBoucle> Vies, bool AuFond, IReadOnlyDictionary<string, double> LieuxAtteints, IReadOnlyDictionary<string, (double Rencontre, double? Accueil)> Eaux, double? HeureDuCorail = null)
     {
         public double Heures => Etat.TempsJeuSecondes / 3600;
         public int ViesVides => Vies.Count(v => v.Nouveautes == 0);
@@ -20,7 +20,7 @@ namespace IdlePond.Simulateur
     public sealed record JoueurDeLaBoucle(
         double PartPourLesTravaux = 0.3, double PartPerdueEnFouillant = 0.15, double PartPerdueAuMur = 1, int ViesOuIlBrise = 0,
         bool Voyage = true, bool NourritLeCorail = true, double HeuresMax = 60, int ViesMax = int.MaxValue,
-        int ArretAuCreux = int.MaxValue, double CedeALEauBasse = 0.5, VoieDuSavoir Voie = VoieDuSavoir.Tribus);
+        int ArretAuCreux = int.MaxValue, double CedeALEauBasse = 0.5, VoieDuSavoir Voie = VoieDuSavoir.Tribus, bool AideLesEaux = true);
 
     /// Ce que le joueur achète d'abord en savoir ; la zone qui le bloque passe toujours avant.
     public enum VoieDuSavoir { Tribus, CeQuiRapporte, Hasard, Ameliorations }
@@ -43,11 +43,18 @@ namespace IdlePond.Simulateur
             var debut = parti;
             var avant = Compte(e);
             var cagnotte = Decimal.Zero;
-            double? eauBasse = null;
+            var eaux = new Dictionary<string, (double Rencontre, double? Accueil)>();
+            double? corail = null;
             while (true)
             {
                 e = Representants.Ceder(Simulateur.DepenserSelonLaPolitique(ApprendreEtNourrir(e, joueur), politique), joueur.CedeALEauBasse);
-                if (eauBasse == null && Representants.Rencontre(e)) eauBasse = e.TempsJeuSecondes / 3600;
+                if (joueur.AideLesEaux) e = Repondre(e);
+                foreach (var eau in Eaux.Toutes.Where(x => Eaux.Rencontree(e, x)))
+                {
+                    if (!eaux.ContainsKey(eau)) eaux[eau] = (e.TempsJeuSecondes / 3600, null);
+                    if (eaux[eau].Accueil == null && Eaux.Accueillie(e, eau)) eaux[eau] = (eaux[eau].Rencontre, e.TempsJeuSecondes / 3600);
+                }
+                if (Oeuf.NoeudSuivant(e) == null) corail ??= e.TempsJeuSecondes / 3600;
                 foreach (var a in Assises.Toutes)
                     if (a.IndexPremierPalier < e.Cycle.PaliersOuverts && !atteints.ContainsKey(a.Id)) atteints[a.Id] = e.TempsJeuSecondes / 3600;
                 // D'abord les lieux neufs, puis les fouilles, puis les autres voyages : sinon l'un empêche toujours l'autre.
@@ -61,11 +68,12 @@ namespace IdlePond.Simulateur
                 if (fini || trop || (!bientot && Simulateur.DoitRenaitre(e, politique)))
                 {
                     var brise = !fini && !trop && vies.Count < joueur.ViesOuIlBrise;
+                    if (!fini && !trop && joueur.AideLesEaux) e = DonnerALEauRouge(e);
                     var apres = fini || trop ? e : Renaissance.Renaitre(e, brise ? new ChoixDansLOeuf(new string[0]) : Choisir(e));
                     if (!fini && !trop) apres = ApprendreEtNourrir(Simulateur.AcheterAuMieux(apres), joueur);
                     vies.Add(new VieDeLaBoucle(e.TempsJeuSecondes - debut, e.Cycle.PaliersOuverts, e.Permanent.ProfondeurMaxAtteinte, Compte(apres) - avant,
                         e.Cycle.Reliques.Count, BoucleDesReliques.Acquis(apres).Fragments));
-                    if (fini || trop) return new PartieDeLaBoucle(e, vies, fini, atteints, eauBasse);
+                    if (fini || trop) return new PartieDeLaBoucle(e, vies, fini, atteints, eaux, corail);
                     e = apres; debut = e.TempsJeuSecondes; avant = Compte(e); cagnotte = Decimal.Zero;
                     continue;
                 }
@@ -122,10 +130,31 @@ namespace IdlePond.Simulateur
             return offerts.OrderBy(Rang).ThenBy(s => s.Prix).ThenByDescending(s => Assises.ParId(s.Lieu).Rang).First();
         }
 
+        /// Promettre la plus forte, montrer quand il peut, faire porter sa meilleure tribu.
+        static EtatJeu Repondre(EtatJeu e)
+        {
+            e = Eaux.Montrer(e);
+            if (Eaux.Attend(e, Eaux.PRISE) && Eaux.Promise(e) == null && Oeuf.GardeProposee(e).FirstOrDefault() is string relique) e = Eaux.Promettre(e, relique);
+            // Une heure après la naissance : ses tribus sont revenues.
+            return Eaux.Accueillie(e, Eaux.PRISE) && e.Cycle.DureeSecondes > 3600
+                ? Eaux.Porter(e, Especes.Toutes.OrderByDescending(t => Economie.ProductionDeLEspece(e, t).Log10()).First().Id) : e;
+        }
+
+        /// Juste avant de rentrer, il donne ce qu'il allait briser, la plus faible d'abord.
+        static EtatJeu DonnerALEauRouge(EtatJeu e)
+        {
+            var choix = Choisir(e);
+            foreach (var r in Oeuf.Brisees(e, choix).OrderBy(r => BoucleDesReliques.Force(e, r))) e = Eaux.Sacrifier(e, r);
+            return e;
+        }
+
         /// Il garde les plus fortes, met la suivante dans la glace et fond la plus faible dans une relique bien éveillée.
         static ChoixDansLOeuf Choisir(EtatJeu e)
         {
             var gardees = Oeuf.GardeProposee(e);
+            // Une promesse se tient, même quand une autre serait plus forte.
+            if (Eaux.Promise(e) is string promise && !gardees.Contains(promise) && BoucleDesReliques.Tient(e, promise))
+                gardees = gardees.Take(gardees.Count - 1).Append(promise).ToList();
             var reste = e.Cycle.Reliques.Where(r => !gardees.Contains(r)).OrderByDescending(r => BoucleDesReliques.Force(e, r)).ToList();
             var glace = reste.FirstOrDefault(r => BoucleDesReliques.ForceDeBase(r) > 1 && Oeuf.PeutMettreDansLaGlace(e, r));
             var fondue = reste.LastOrDefault(r => r != glace);
@@ -177,6 +206,8 @@ namespace IdlePond.Simulateur
         /// Une relique de lieu jamais rapportée, sinon du savoir au plus profond, sinon une relique à reprendre.
         static EtatJeu Envoyer(EtatJeu e, bool seulementLesNeufs)
         {
+            // L'eau d'orage attend : il laisse passer le calme.
+            if (Eaux.Attend(e, Eaux.ORAGE) && !Eaux.OrageEnCours(e)) return e;
             var toutSu = Voyages.ToutSu(e);
             for (var garde = 0; garde < 2; garde++)
             {

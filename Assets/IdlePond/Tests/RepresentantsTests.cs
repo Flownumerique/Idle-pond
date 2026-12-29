@@ -53,7 +53,7 @@ namespace IdlePond.Tests
             var rentre = Rentrer(Attirant());
             Assert.IsTrue(Representants.Rencontre(rentre));
             Assert.IsFalse(Representants.Accueilli(rentre));
-            Assert.IsNull(PhrasesDuRepresentant.Lire(Attirant()), "aucun indice avant lui");
+            Assert.IsEmpty(PhrasesDesRepresentants.Lire(Attirant()), "aucun indice avant lui");
         }
 
         [Test]
@@ -130,12 +130,12 @@ namespace IdlePond.Tests
         [Test]
         public void La_carte_dit_ce_qui_manque_puis_ce_qu_il_apporte()
         {
-            var carte = PhrasesDuRepresentant.Lire(Partie(new EtatRepresentant(1800, 0.5)));
+            var carte = PhrasesDesRepresentants.Lire(Partie(new EtatRepresentant(1800, 0.5))).Single();
             Assert.That(carte.Avancee, Does.Contain("50 %").And.Contain("Pleine dans"));
-            Assert.AreEqual(0.5, carte.Cession);
-            var chezToi = PhrasesDuRepresentant.Lire(Partie(ACCUEILLI));
-            Assert.IsNull(chezToi.Cession);
-            Assert.That(chezToi.Avancee, Does.Contain("60 premières minutes").And.Contain("×2"));
+            Assert.AreEqual("ceder-50", carte.Choix.Single(c => c.Actif).Id);
+            var chezToi = PhrasesDesRepresentants.Lire(Partie(ACCUEILLI)).Single();
+            Assert.IsEmpty(chezToi.Choix);
+            Assert.That(chezToi.Demande, Does.Contain("60 premières minutes").And.Contain("×2"));
         }
     }
 }

@@ -57,7 +57,7 @@ namespace IdlePond.Jeu.UI
                 royaume.Ouvrages.Count == 0 ? null : entente >= 1 ? T.ENTENTE_ENTIERE : R(T.ENTENTE_BASSE, Pour100(entente)),
                 chantier == null ? null : R(T.CHANTIER, TextesDuRoyaume.NomDeLOuvrage(chantier.Id)),
                 chantier == null ? null : TextesDuRoyaume.EffetDeLOuvrage(chantier), avancee,
-                Royaume.Peuples(etat).Select(a => new Peuple(a, R(T.PEUPLE, a == Representants.EAU_BASSE ? TextesDuRoyaume.DE_L_EAU_BASSE : Format.DuLieu(a)),
+                Royaume.Peuples(etat).Select(a => new Peuple(a, R(T.PEUPLE, Eaux.Toutes.Contains(a) ? TextesDesRepresentants.DeLEau(a) : Format.DuLieu(a)),
                     R(T.DON, TextesDuRoyaume.NomDeLaTache(RegistreDesOuvrages.DonDuPeuple(a))), Royaume.TacheDe(etat, a))).ToList(),
                 debout);
         }

@@ -43,6 +43,8 @@ namespace IdlePond.Noyau
         MultiplicateurDuStade,
         // 2026-12-29 : les seuils franchis au royaume.
         MultiplicateurDesSeuils,
+        // 2026-12-29 : la tribu que porte l'eau prise dans cette vie.
+        MultiplicateurDeLaPrise,
     }
 
     public enum CapaciteId
@@ -86,6 +88,9 @@ namespace IdlePond.Noyau
         // seuil qui ne redescend pas. `AmenagementsRealises` : combien d'aménagements sont
         // réalisés, toutes vies confondues. Aucun succès ne les utilise.
         Chapitre, AmenagementsRealises,
+        // Les cinq eaux (2026-12-29). `EauRencontree`, `EauAccueillie` : celle que nomme `Espece`.
+        // `EauxALaPierre` : les cinq accueillies, la pierre atteinte, et `Seuil` offrandes faites.
+        EauRencontree, EauAccueillie, EauxALaPierre,
     }
 
     /// Toujours un SEUIL relu sur l'état de fin de tick, jamais un événement
@@ -243,7 +248,9 @@ namespace IdlePond.Noyau
         IReadOnlyList<string> Retenues,
         string Suivante = null,
         bool Elan = false,
-        EtatExpedition SecondVoyage = null)
+        EtatExpedition SecondVoyage = null,
+        // La tribu que porte l'eau prise dans cette vie (2026-12-29).
+        string Portee = null)
     {
         public static readonly BoucleDeVie VIDE = new BoucleDeVie(
             new EtatFouille[0], new Dictionary<string, int>(), new Dictionary<string, double>(), new string[0], new string[0]);
@@ -267,7 +274,8 @@ namespace IdlePond.Noyau
         IReadOnlyList<string> ExploitsPayes,
         string DansLaGlace = null,
         EtatRoyaume Royaume = null,
-        EtatRepresentant EauBasse = null)
+        EtatRepresentant EauBasse = null,
+        EtatDesEaux Eaux = null)
     {
         public static readonly BouclePermanente VIDE = new BouclePermanente(
             new Dictionary<string, int>(), new Dictionary<string, double>(), 0, new string[0], new Dictionary<string, int>(),
@@ -277,6 +285,13 @@ namespace IdlePond.Noyau
     /// Le représentant de l'eau basse, rencontré. `Donne` : ce qu'il a reçu, en secondes de toute la mare ;
     /// `Cession` : la part du mana qu'on lui cède en ce moment.
     public sealed record EtatRepresentant(double Donne, double Cession);
+
+    /// Les quatre autres eaux (2026-12-29). `Avancees` : le geste demandé, compté ; une eau absente n'est pas rencontrée.
+    /// `Promise` : la relique que le joueur a promis de garder.
+    public sealed record EtatDesEaux(IReadOnlyDictionary<string, int> Avancees, string Promise = null)
+    {
+        public static readonly EtatDesEaux VIDE = new EtatDesEaux(new Dictionary<string, int>());
+    }
 
     /* ─── Le royaume (phase 4, 2026-12-28) ────────────────────────────────── */
 
@@ -473,7 +488,9 @@ namespace IdlePond.Noyau
         // 2026-12-29 : le stade où la tribu a évolué.
         Stade,
         // 2026-12-29 : combien de seuils franchis au royaume.
-        Seuils }
+        Seuils,
+        // 2026-12-29 : portée par l'eau prise.
+        EauPrise }
 
     /// Une structure, jamais une phrase : le noyau ne fabrique aucun texte d'écran.
     /// `Valeur` est le niveau, le palier, le nombre d'espèces, les paliers ouverts,

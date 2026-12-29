@@ -141,7 +141,7 @@ namespace IdlePond.Tests
         }
 
         [Test, Description("la pierre prend la mesure de la mare une fois : ni un voyage, ni une production qui monte n'y changent rien")]
-        public void Les_seuils_suivent_la_mare_a_l_arrivee_et_doublent_la_production()
+        public void Les_seuils_suivent_la_mare_a_l_arrivee_et_multiplient_la_production()
         {
             var e = Partie();
             var prix = Royaume.PrixDuPalier(e);
@@ -202,7 +202,24 @@ namespace IdlePond.Tests
                 return p.Heures;
             }
             var attentif = Heures("attentif", new JoueurDuRoyaume());
-            Assert.That(attentif, Is.InRange(2, 8));
+            Assert.That(attentif, Is.InRange(1.5, 8));
+            // Les cinq eaux aident sans être nécessaires : la fin s'atteint sans elles.
+            var depuis = depart;
+            EtatJeu Avec(bool toutes) => BoucleDesReliques.Avec(depuis, BoucleDesReliques.Acquis(depuis) with
+            {
+                EauBasse = toutes ? new EtatRepresentant(Constantes.DON_A_L_EAU_BASSE_SECONDES, 0) : null,
+                Eaux = toutes ? new EtatDesEaux(Eaux.DeGestes.ToDictionary(x => x, Eaux.Demande)) : null,
+            });
+            double Fin(string nom, bool toutes)
+            {
+                var p = RoyaumeSimule.Jouer(Avec(toutes), new JoueurDuRoyaume());
+                Assert.IsTrue(p.Finie, nom);
+                TestContext.WriteLine(FormattableString.Invariant($"{nom} : {p.Heures:0.0} h"));
+                return p.Heures;
+            }
+            var seul = Fin("sans aucune eau", false);
+            Assert.That(seul, Is.LessThan(8));
+            Assert.That(Fin("avec les cinq eaux", true), Is.LessThan(seul));
             Assert.That(Heures("sans monter de tribu", new JoueurDuRoyaume(HeuresPourRembourser: 0, HeuresMax: attentif * 2)), Is.GreaterThan(attentif * 1.5));
             Assert.That(Heures("sans bâtir", new JoueurDuRoyaume(Batit: false)), Is.GreaterThan(attentif * 1.1));
             Assert.That(Heures("sans rien confier", new JoueurDuRoyaume(Repartit: false)), Is.GreaterThan(attentif * 1.3));

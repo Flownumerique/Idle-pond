@@ -21,7 +21,7 @@ namespace IdlePond.Tests
         static PartieDeLaBoucle Jouer(string nom, JoueurDeLaBoucle joueur)
         {
             var p = PartieSimulee.Jouer(joueur);
-            FormattableString ligne = $"{nom} | {(p.AuFond ? "au fond" : "creux " + p.Etat.Permanent.ProfondeurMaxAtteinte)} à {p.Heures:0.0} h | {p.Vies.Count} vies, max {p.Vies.Max(v => v.Secondes) / 60:0} min | vides {p.ViesVides} | reliques {p.Etat.Permanent.ReliquesTrouvees.Count}/24 | savoirs {BoucleDesReliques.Acquis(p.Etat).Savoirs.Count}/{RegistreDesSavoirs.Tous.Count}, reste {BoucleDesReliques.Acquis(p.Etat).Savoir} | eau basse {p.HeureDeLEauBasse:0.0} | corail {BoucleDesReliques.Acquis(p.Etat).Corail.Count}/7 | {string.Join(" · ", p.LieuxAtteints.Select(l => l.Key + " " + l.Value.ToString("0.0", CultureInfo.InvariantCulture)))}";
+            FormattableString ligne = $"{nom} | {(p.AuFond ? "au fond" : "creux " + p.Etat.Permanent.ProfondeurMaxAtteinte)} à {p.Heures:0.0} h | {p.Vies.Count} vies, max {p.Vies.Max(v => v.Secondes) / 60:0} min | vides {p.ViesVides} | reliques {p.Etat.Permanent.ReliquesTrouvees.Count}/24 | savoirs {BoucleDesReliques.Acquis(p.Etat).Savoirs.Count}/{RegistreDesSavoirs.Tous.Count}, reste {BoucleDesReliques.Acquis(p.Etat).Savoir} | eaux {string.Join(" ", p.Eaux.Select(x => FormattableString.Invariant($"{x.Key} {x.Value.Rencontre:0.0}>{x.Value.Accueil:0.0}")))} | corail {BoucleDesReliques.Acquis(p.Etat).Corail.Count}/7 à {p.HeureDuCorail:0.0} | {string.Join(" · ", p.LieuxAtteints.Select(l => l.Key + " " + l.Value.ToString("0.0", CultureInfo.InvariantCulture)))}";
             TestContext.WriteLine(ligne.ToString(CultureInfo.InvariantCulture));
             return p;
         }
@@ -42,7 +42,7 @@ namespace IdlePond.Tests
             var p = Jouer("savoir " + voie, new JoueurDeLaBoucle(Voie: voie));
             Assert.That(p.AuFond);
             Assert.That(p.Heures, Is.LessThan(35));
-            Assert.That(p.HeureDeLEauBasse, Is.Not.Null);
+            Assert.That(p.Eaux.Keys, Does.Contain(Eaux.BASSE));
         }
 
         [Test]

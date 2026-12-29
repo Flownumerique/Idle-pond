@@ -35,7 +35,9 @@ namespace IdlePond.Tests
             var permis = new[] { QuoiDeclencheur.Renaissances, QuoiDeclencheur.ProfondeurMax,
                 QuoiDeclencheur.EspecesDebloquees, QuoiDeclencheur.NiveauxCumules, QuoiDeclencheur.Offrandes,
                 // Le refuge (2026-12-09, D8) : un aménagement réalisé ne se défait pas.
-                QuoiDeclencheur.AmenagementsRealises };
+                QuoiDeclencheur.AmenagementsRealises,
+                // Les cinq eaux (2026-12-29) : une rencontre et un accueil sont pour toujours.
+                QuoiDeclencheur.EauRencontree, QuoiDeclencheur.EauAccueillie, QuoiDeclencheur.EauxALaPierre };
             foreach (var c in Chapitres.Tous) Assert.That(permis, Does.Contain(c.Declencheur.Quoi), c.Id);
         }
 

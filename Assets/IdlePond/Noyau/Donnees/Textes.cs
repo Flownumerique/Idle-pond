@@ -341,12 +341,30 @@ namespace IdlePond.Noyau.Donnees
                     "Sous les racines, l’arche affaissée tient de nouveau : des racines entrelacées portent l’ouverture, " +
                     "et les égarés y sont entrés les premiers. Ce n’est pas grand. C’est le premier endroit que tu bâtis " +
                     "pour durer : quand tu rentreras dans l’œuf, c’est ici que tu te réveilleras."),
+                // Les cinq eaux (2026-12-29) : PROVISOIRES. Une eau malade, puis le geste qu'elle t'apprend. Personne n'y
+                // parle, et personne ne sait d'où vient le mal : la pierre reste cachée jusqu'à l'acte VII.
+                ["chapitre-une-eau-qui-baisse"] = ("Une eau qui baisse",
+                    "Quelqu’un a suivi les tiens jusqu’ici. Sous la même roche, il y a une autre eau, et elle baisse. Il ne demande pas la tienne : il te montre, sur la paroi, jusqu’où montait la sienne. Tu croyais être seul sous cette forêt."),
+                ["chapitre-ceder"] = ("Céder",
+                    "L’eau basse est remontée jusqu’à la marque, et il n’est pas reparti. Tu n’avais jamais rien donné : tu prenais aux morts et tu dépensais pour descendre. Tu as cédé une part de ce qui venait, et tu n’en es pas plus petit."),
+                ["chapitre-une-eau-qui-gronde"] = ("Une eau qui gronde",
+                    "Celui-ci arrive en travers, comme quelqu’un qu’on a poussé. Chez lui, la foudre passe d’un corps à l’autre, et les siens restent collés au fond. Ils ne savent plus quand sortir. Cela n’a pas toujours été ainsi : il te le montre, et ne sait pas dire depuis quand."),
+                ["chapitre-attendre"] = ("Attendre",
+                    "Les siens t’ont regardé envoyer tes tribus au plus fort de l’orage, et les revoir rentrer. Ils sortent, maintenant. Tu as toujours suivi la pente dès que tu la sentais. Pour eux, tu as attendu le bon moment, et tu l’as reconnu."),
+                ["chapitre-une-eau-immobile"] = ("Une eau immobile",
+                    "Il a mis si longtemps à venir que tu l’as cru mort. Dans son eau, tout s’est arrêté : on y promet, et personne ne vit assez vite pour voir la suite. Il te regarde rentrer dans l’œuf et en ressortir. Il veut savoir ce qui, chez toi, reste."),
+                ["chapitre-tenir-parole"] = ("Tenir parole",
+                    "La roche oublie, ton peuple oublie. Toi, vie après vie, tu es ressorti avec la même chose entre les nageoires. Il a posé la sienne à côté, et il est resté. C’est la première fois que quelqu’un te croit sans qu’il faille le convaincre de nouveau."),
                 ["chapitre-des-mots"] = ("Des mots",
                     "Ce que tu prenais pour la pente de l’eau a des bords, maintenant. " +
                     "Des impératifs isolés d’abord, sans syntaxe. Puis une voix."),
                 ["chapitre-quelqu-un"] = ("Quelqu’un",
                     "Il y a quelqu’un. Elle n’explique rien, elle ne sait pas expliquer : elle pousse. " +
                     "C’est sa seule façon de vouloir quelque chose. Tu sais que tu es guidé ; tu ne sais pas vers quoi."),
+                ["chapitre-une-eau-qui-consume"] = ("Une eau qui consume",
+                    "L’eau rougit là où il passe. Rien n’a tenu chez lui, ni les parois, ni les œufs, ni les noms. Il n’a rien apporté : il n’a plus rien. Il regarde ce que tu gardes, et tu comprends ce qu’il lui faudrait."),
+                ["chapitre-renoncer"] = ("Renoncer",
+                    "Tu lui as donné ce que tu avais mis des vies à trouver, et tu l’as regardé fondre. Rien ne t’est revenu. Son eau s’est apaisée, une relique après l’autre. Ce que tu gardes t’a mené loin ; cette fois, c’est ce que tu as lâché qui tient quelqu’un en vie."),
                 ["chapitre-la-frontiere"] = ("La frontière",
                     "Plus bas, l’eau change de nature : salée, plus lourde, plus vieille. Il y a une frontière " +
                     "que rien de la surface ne franchit sans y laisser quelque chose."),
@@ -354,13 +372,21 @@ namespace IdlePond.Noyau.Donnees
                     "De l’autre côté, une mer entière, scellée sous la roche depuis une époque dont plus rien " +
                     "ne témoigne. Ce qui y vit ne descend pas de ce que tu connais. Pour la première fois, " +
                     "ce n’est pas une version plus profonde de ce que tu as traversé."),
+                ["chapitre-une-eau-qui-a-oublie"] = ("Une eau qui a oublié",
+                    "Celui-là ne sait plus pourquoi il est venu. Son eau est fermée depuis si longtemps qu’elle a perdu jusqu’à son nom. Il tourne chez toi comme dans une maison qu’il aurait connue, et s’arrête devant chaque relique."),
+                ["chapitre-se-rappeler"] = ("Se rappeler",
+                    "Tu as posé devant lui ce que tu avais rapporté de chaque lieu, du plus clair au plus noir. Il les a touchées dans l’ordre, du bas vers le haut : à l’envers de ton chemin. Il n’a pas retrouvé son nom. Il s’est rappelé que cette eau, un jour, était venue de quelque part."),
                 ["chapitre-la-source"] = ("La source",
                     "Sous la mer, les cavités continuent, noyées. Et tu la trouves : la pierre. La source, " +
                     "celle dont la pente te tirait depuis ta naissance. Elle fait de l’eau depuis des ères, " +
                     "et autour d’elle l’eau est pure — la chose la plus rare de ce monde."),
+                ["chapitre-cinq-eaux"] = ("Cinq eaux",
+                    "Ils sont venus avec toi, tous les cinq, et ils se taisent. L’eau qui baissait, celle qui grondait, celle qui s’était prise, celle qui brûlait, celle qui avait oublié : elles viennent toutes d’ici. Elles partent pures, et se chargent en chemin. Tu soignais cinq maux. Il n’y en avait qu’un."),
                 ["chapitre-donner"] = ("Donner",
                     "Plus tu dédies de mana à la pierre, plus l’eau qu’elle rend est pure. Pendant des vies, " +
                     "tu as amassé pour creuser ; ici, tu donnes. Tu n’amassais pas une fortune : tu te préparais à en dédier une."),
+                ["chapitre-cinq-gestes"] = ("Cinq gestes",
+                    "Personne ne t’avait dit comment on fait une offrande. Tu cèdes ce qui vient. Tu attends le bon moment. Tu tiens parole. Tu renonces à ce que tu gardais. Et tu te rappelles pour qui. Cinq peuples te l’ont appris, un geste chacun, en croyant te demander de l’aide."),
                 ["chapitre-quelque-chose-repond"] = ("Quelque chose répond",
                     "Ce n’est pas un simple minéral : c’est un reste d’œuf, et un œuf a eu un occupant. " +
                     "Tu dédies tout ce mana à celui qui en est sorti. Une offrande, pas une prière : " +

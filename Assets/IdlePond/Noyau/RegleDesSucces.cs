@@ -104,6 +104,13 @@ namespace IdlePond.Noyau
                     return declencheur.Espece != null && etat.Permanent.Chapitres.ContainsKey(declencheur.Espece);
                 case QuoiDeclencheur.AmenagementsRealises:
                     return Refuges.Realises(etat) >= declencheur.Seuil;
+                case QuoiDeclencheur.EauRencontree:
+                    return Eaux.Rencontree(etat, declencheur.Espece);
+                case QuoiDeclencheur.EauAccueillie:
+                    return Eaux.Accueillie(etat, declencheur.Espece);
+                case QuoiDeclencheur.EauxALaPierre:
+                    return Eaux.Accueillies(etat) == Eaux.Toutes.Count
+                        && etat.Permanent.ProfondeurMaxAtteinte >= Constantes.NOMBRE_DE_PALIERS && etat.Permanent.Offrandes >= declencheur.Seuil;
                 default:
                     throw new InvalidOperationException($"Déclencheur inconnu : {declencheur.Quoi}");
             }

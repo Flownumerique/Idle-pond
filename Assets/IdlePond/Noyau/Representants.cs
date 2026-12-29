@@ -35,7 +35,7 @@ namespace IdlePond.Noyau
         public static bool Attire(EtatJeu etat) =>
             etat.Cycle.Especes.TryGetValue("loche", out var loches) && loches.Debloquee && loches.Niveau >= Constantes.NIVEAU_DES_LOCHES_POUR_L_EAU_BASSE
             && Especes.DeLAssise("noue").Any(e => StadeAchete(etat, e.Id) >= 3)
-            && Reliques.DuLieu("noue").Count(r => etat.Permanent.ReliquesTrouvees.Contains(r.Id)) >= Constantes.RELIQUES_DE_LA_NOUE_POUR_L_EAU_BASSE;
+            && etat.Permanent.ReliquesTrouvees.Count(r => Reliques.ParId(r)?.Assise == "noue") >= Constantes.RELIQUES_DE_LA_NOUE_POUR_L_EAU_BASSE;
 
         /// Une expédition rentre. Si tout y est, elle ne revient pas seule.
         public static EtatJeu Rencontrer(EtatJeu etat) => !Active(etat) || Rencontre(etat) || !Attire(etat) ? etat : Poser(etat, new EtatRepresentant(0, 0));

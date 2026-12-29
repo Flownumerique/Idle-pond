@@ -39,7 +39,8 @@ namespace IdlePond.Noyau
             // Le Souffle de la vie (2026-12-21, option A de l'auteur) : ce que la vie a construit,
             // au-delà du débit qu'elle avait en naissant. Une vie vide ne rapporte rien.
             var gain = SouffleDuDebit(etat.Cycle.ProductionPicParSeconde).Sub(SouffleDuDebit(etat.Cycle.ProductionDeDepartParSeconde));
-            return gain.Gt(0) ? gain : new Decimal(0);
+            // Les peuples accueillis exhalent vers lui (2026-12-29).
+            return !gain.Gt(0) ? new Decimal(0) : Eaux.Accueillies(etat) == 0 ? gain : gain.Mul(Eaux.ForceDuSouffle(etat)).Floor();
         }
 
         /// <summary>

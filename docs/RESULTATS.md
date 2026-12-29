@@ -950,3 +950,37 @@ niveau au-delà de 500 passe de 5 à 3 %, un ouvrage de 60 à 30 % de son seuil.
 | Ne bâtit rien | 5,3 h | 4,2 h |
 | Ne confie aucune tâche | 6,0 h | 4,9 h |
 | Ne monte aucune tribu | 17,6 h | 17,6 h |
+
+## Finding 34 — les cinq eaux, et une phase 4 remesurée (2026-12-29)
+
+**Rien ne change pour le joueur** : `Reglage.BoucleDesReliques` est éteint.
+
+**Changement voulu** : quatre représentants de plus, leur demande, leur service, +25 % de Souffle par peuple accueilli, douze
+chapitres. Le joueur simulé les aide dès qu'il peut, sans rien faire pour les attirer. Heures de rencontre > d'accueil :
+
+| Achète d'abord | Au fond | Basse | Orage | Prise | Rouge | Close |
+|---|---|---|---|---|---|---|
+| Les tribus (attentif) | 24,7 h | 15,7 > 17,7 | 16,5 > 18,5 | 20,6 > — | 21,8 > 23,7 | — |
+| Ce qui rapporte | 23,7 h | 16,3 > 18,3 | 15,5 > 17,5 | 19,5 > — | 21,2 > 22,9 | — |
+| Au hasard | 24,4 h | 14,6 > 16,6 | 18,6 > 20,0 | 21,5 > — | 23,4 > — | 24,3 > 24,3 |
+| Les améliorations | 30,8 h | 23,4 > 25,4 | 24,8 > 26,0 | 23,6 > 26,7 | 27,2 > 27,8 | — |
+
+La plus longue vie du joueur attentif passe de 489 à 149 min : le défaut noté au Finding 33 a disparu.
+
+**Deux défauts trouvés, non corrigés** :
+1. **Le service de l'eau rouge ne sert à rien.** Le corail est fini à 14,1 h et rien d'autre n'achète avec des fragments ; l'eau
+   rouge arrive après 21 h.
+2. **Personne n'arrive au fond avec les cinq.** L'eau prise demande trois renaissances, l'eau close arrive à la toute fin. Voir
+   « Cinq eaux » demande donc de renaître encore après avoir touché la pierre.
+
+**Correction du Finding 33.** Il disait la phase 4 stable selon l'arrivée ; c'était faux pour une arrivée après une vie courte
+(1,6 h, et bâtir n'y rapportait rien). Nouveaux chiffres : premier seuil 9 000 s, puis ×4 ; chaque seuil multiplie la mare par 3 ;
+2 % par niveau au-delà de 500 ; un ouvrage coûte 10 % de son seuil.
+
+| Du fond à l'eau pure | Vie d'arrivée de 1 h | Vie d'arrivée de 8 h |
+|---|---|---|
+| Attentif | **2,4 h** | 8,6 h |
+| Ne bâtit rien | 3,0 h | 12,2 h |
+| Ne confie aucune tâche | 3,5 h | non mesuré |
+
+La durée dépend donc encore de l'arrivée ; les parties mesurées aujourd'hui n'ont plus de vie de 8 h.

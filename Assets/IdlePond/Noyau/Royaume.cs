@@ -35,7 +35,7 @@ namespace IdlePond.Noyau
 
         /// Les identifiants des peuples : les lieux de la mare, puis l'eau basse si son représentant est accueilli.
         public static IReadOnlyList<string> Peuples(EtatJeu etat) =>
-            Representants.Accueilli(etat) ? PeuplesDeLaMare(etat).Append(Representants.EAU_BASSE).ToList() : PeuplesDeLaMare(etat);
+            PeuplesDeLaMare(etat).Concat(Eaux.Toutes.Where(e => Eaux.Accueillie(etat, e))).ToList();
 
         public static Tache TacheDe(EtatJeu etat, string lieu) => Lire(etat).Taches.TryGetValue(lieu, out var t) ? t : Tache.Capter;
 
@@ -49,7 +49,7 @@ namespace IdlePond.Noyau
         /// Confier une tâche. Se change quand on veut, sans rien coûter ni rien perdre.
         public static EtatJeu Confier(EtatJeu etat, string lieu, Tache tache)
         {
-            if (!Phases.Ouverte(etat, PhaseDeJeu.Fonder) || !RegistreDesOuvrages.PEUPLES.Contains(lieu) || lieu == Representants.EAU_BASSE && !Representants.Accueilli(etat) || !Enum.IsDefined(typeof(Tache), tache) || TacheDe(etat, lieu) == tache) return etat;
+            if (!Phases.Ouverte(etat, PhaseDeJeu.Fonder) || !RegistreDesOuvrages.PEUPLES.Contains(lieu) || Eaux.Toutes.Contains(lieu) && !Eaux.Accueillie(etat, lieu) || !Enum.IsDefined(typeof(Tache), tache) || TacheDe(etat, lieu) == tache) return etat;
             var royaume = Lire(etat);
             return Poser(etat, royaume with { Taches = Pose(royaume.Taches, lieu, tache) });
         }

@@ -150,7 +150,7 @@ namespace IdlePond.Jeu.UI
             var libelle = but == ButDeVoyage.Relique ? R(B.VOYAGE_REPRENDRE, Nommer(relique), duree)
                 : traverse ? R(B.VOYAGE_TRAVERSER, Format.NomDeLAssise(Voyages.AuDessus(lieu).Id), duree)
                 : R(B.VOYAGE_APPRENDRE, Format.NomDeLAssise(lieu.Id), duree);
-            var savoir = Voyages.SavoirDuVoyage(lieu, traverse);
+            var savoir = Voyages.SavoirRapporte(etat, lieu, traverse);
             var rapportera = but == ButDeVoyage.Relique ? R(B.VOYAGE_RELIQUE, Nommer(relique), EffetDeRelique(etat, relique))
                 : R(relique != null ? B.VOYAGE_SAVOIR_ET_RELIQUE : B.VOYAGE_SAVOIR, savoir);
             return new Depart(lieu, but, traverse, libelle, rapportera, Pourquoi(etat, Voyages.Raison(etat, espece, lieu, but, traverse)));

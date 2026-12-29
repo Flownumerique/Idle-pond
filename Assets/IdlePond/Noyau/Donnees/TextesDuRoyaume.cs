@@ -65,8 +65,6 @@ namespace IdlePond.Noyau.Donnees
             }
         }
 
-        public const string DE_L_EAU_BASSE = "de l’eau basse";
-
         public static class Ecran
         {
             public const string PAGE = "Royaume";

@@ -34,7 +34,7 @@ voyager, puis fonder : quatre phases qui s'ouvrent l'une après l'autre, §0 du 
 | 3. Le segment II complet | à venir |
 | 4. Un premier représentant, celui de l'eau basse | **Règles et carte codées, éteintes.** Sa rencontre a des conditions cachées, et le savoir se dépense au choix (design, §0 bis) : codé, éteint. Restent son personnage et sa place au refuge, à dessiner, et la relecture de ses textes. |
 | 5. Les quatre autres, et les éveils | à venir |
-| 6. La phase IV, jusqu'à la dernière amélioration | **Première version codée, éteinte** : tâches, sept ouvrages, huit seuils, l'eau pure. Restent les quatre autres représentants et le royaume à l'écran. |
+| 6. La phase IV, jusqu'à la dernière amélioration | **Première version codée, éteinte** : tâches, sept ouvrages, huit seuils, l'eau pure. Reste le royaume à l'écran. Les cinq représentants et leurs douze chapitres sont codés, éteints (design, §6). |
 | 7. Le choix de vie | à venir |
 
 ---

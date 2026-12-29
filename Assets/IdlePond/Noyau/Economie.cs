@@ -160,6 +160,7 @@ namespace IdlePond.Noyau
                 .Fois(MultiplicateurDesReliques(etat, espece))
                 .Fois(Royaume.ForceDuNiveau(etat, vivante.Niveau))
                 .Fois(BoucleDesReliques.ForceDuStade(etat, espece))
+                .Fois(Eaux.ForceDeLaPrise(etat, espece))
                 .Fois(reste);
         }
 
@@ -415,6 +416,8 @@ namespace IdlePond.Noyau
             AjouterLaBoucle(lignes, etat);
             var evoluee = BoucleDesReliques.ForceDuStade(etat, espece);
             if (evoluee != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuStade, evoluee, new SourceDeTerme(QuoiSource.Stade, 3)));
+            var portee = Eaux.ForceDeLaPrise(etat, espece);
+            if (portee != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDeLaPrise, portee, new SourceDeTerme(QuoiSource.EauPrise, 1)));
             var auRoyaume = Royaume.ForceDuNiveau(etat, niveau);
             if (auRoyaume != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuRoyaume, auRoyaume, new SourceDeTerme(QuoiSource.Royaume, niveau)));
             var reste = Fouilles.PartQuiReste(etat, espece);

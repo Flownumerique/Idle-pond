@@ -19,7 +19,7 @@ namespace IdlePond.Noyau
             TermeDeFormule.MultiplicateurDeReliques, TermeDeFormule.EnExpedition, TermeDeFormule.EchelleDeProduction,
             TermeDeFormule.MultiplicateurDuSavoir, TermeDeFormule.EnFouille,
             TermeDeFormule.MultiplicateurDuRoyaume, TermeDeFormule.MultiplicateurDuReveil, TermeDeFormule.MultiplicateurDuStade,
-            TermeDeFormule.MultiplicateurDesSeuils,
+            TermeDeFormule.MultiplicateurDesSeuils, TermeDeFormule.MultiplicateurDeLaPrise,
         };
 
         public static readonly IReadOnlyList<TermeDeFormule> DE_COUT = new[]

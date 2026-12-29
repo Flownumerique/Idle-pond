@@ -366,6 +366,7 @@ namespace IdlePond.Jeu
             if (b.Suivante != null) o["suivante"] = b.Suivante;
             if (b.Elan) o["elan"] = true;
             if (b.SecondVoyage != null) o["secondVoyage"] = SerialiserExpedition(b.SecondVoyage);
+            if (b.Portee != null) o["portee"] = b.Portee;
             return o;
         }
 
@@ -386,7 +387,7 @@ namespace IdlePond.Jeu
                 LireTable(o["travaux"], cavites, v => Math.Min(Entier(v, 0), Constantes.RANGS_DE_TRAVAUX), v => v > 0),
                 LireTable(o["reprises"], cavites, v => Nombre(v, 0), v => v > 0),
                 DansLeRegistre(o["recreusees"], cavites), DansLeRegistre(o["retenues"], cavites),
-                RegistreDesFouilles.ParId((string)(o["suivante"] as JValue))?.Id, Booleen(o["elan"], false), LireExpedition(o["secondVoyage"]));
+                RegistreDesFouilles.ParId((string)(o["suivante"] as JValue))?.Id, Booleen(o["elan"], false), LireExpedition(o["secondVoyage"]), Especes.ParId((string)(o["portee"] as JValue))?.Id);
         }
 
         static JObject EcrireLaBoucle(BouclePermanente b)
@@ -407,6 +408,11 @@ namespace IdlePond.Jeu
             };
             if (b.DansLaGlace != null) o["dansLaGlace"] = b.DansLaGlace;
             if (b.EauBasse != null) o["eauBasse"] = new JObject { ["donne"] = N(b.EauBasse.Donne), ["cession"] = N(b.EauBasse.Cession) };
+            if (b.Eaux != null)
+            {
+                o["eaux"] = new JObject { ["avancees"] = Table(b.Eaux.Avancees, v => new JValue(v)) };
+                if (b.Eaux.Promise != null) o["eaux"]["promise"] = b.Eaux.Promise;
+            }
             if (b.Royaume != null)
                 o["royaume"] = new JObject
                 {
@@ -439,6 +445,14 @@ namespace IdlePond.Jeu
                 Representants.CESSIONS.Contains(cession) ? cession : 0);
         }
 
+        static EtatDesEaux LireLesEaux(JToken jeton, IReadOnlyList<string> reliques)
+        {
+            if (!(jeton is JObject o)) return null;
+            var promise = (string)(o["promise"] as JValue);
+            return new EtatDesEaux(LireTable(o["avancees"], Eaux.DeGestes, v => Math.Max(0, Entier(v, 0)), _ => true),
+                reliques.Contains(promise) ? promise : null);
+        }
+
         static BouclePermanente LireLaBouclePermanente(JToken jeton)
         {
             if (!(jeton is JObject o)) return null;
@@ -457,7 +471,8 @@ namespace IdlePond.Jeu
                 Math.Max(0, Entier(o["savoir"], 0)),
                 DansLeRegistre(o["savoirs"], RegistreDesSavoirs.Tous.Select(s => s.Id)),
                 DansLeRegistre(o["lieuxVisites"], lieux), DansLeRegistre(o["exploitsPayes"], lieux),
-                reliques.Contains(glace) ? glace : null, LireLeRoyaume(o["royaume"]), LireLEauBasse(o["eauBasse"]));
+                reliques.Contains(glace) ? glace : null, LireLeRoyaume(o["royaume"]), LireLEauBasse(o["eauBasse"]),
+                LireLesEaux(o["eaux"], reliques));
         }
 
         /// Null quand aucune expédition n'est en route. Le rendement et la base ne s'écrivent que

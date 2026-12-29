@@ -17,13 +17,13 @@ namespace IdlePond.Noyau
     {
         /// Combien de reliques passent dans la vie suivante, éveillées.
         public static int ReliquesGardables(EtatJeu etat) =>
-            1 + RegistreDuCorail.Tous.Count(n => n.Effet == EffetDeCorail.UneGardeDePlus && Acquis(etat).Corail.Contains(n.Id));
+            1 + RegistreDuCorail.Tous.Count(n => n.Effet == EffetDeCorail.UneGardeDePlus && Acquis(etat).Corail.Contains(n.Id)) + Eaux.GardesDePlus(etat);
 
         /// Ce que donne la relique si on la brise maintenant.
         public static int FragmentsDe(EtatJeu etat, string relique)
         {
             var fragments = RegistreDesFouilles.DeLaRelique(relique)?.Fragments ?? Constantes.FRAGMENTS_D_UNE_RELIQUE_DE_VOYAGE;
-            return Acquis(etat).Brisees.Contains(relique) ? fragments : fragments * Constantes.PRIME_DE_PREMIERE_BRISURE;
+            return Eaux.AvecLEauRouge(etat, Acquis(etat).Brisees.Contains(relique) ? fragments : fragments * Constantes.PRIME_DE_PREMIERE_BRISURE);
         }
 
         /// La force qu'aura la relique à la prochaine vie, si on la garde.
@@ -85,7 +85,7 @@ namespace IdlePond.Noyau
             foreach (var r in retenu.Gardees) acquis = UnEveilDePlus(acquis, r);
 
             var reliques = acquis.DansLaGlace == null ? retenu.Gardees : Avec(retenu.Gardees, acquis.DansLaGlace);
-            acquis = acquis with { DansLaGlace = retenu.DansLaGlace };
+            acquis = Eaux.Tenir(etat, acquis with { DansLaGlace = retenu.DansLaGlace }, retenu.Gardees);
 
             var moitie = Joue(etat, RegleDeRelique.RepriseAMoitieGardee);
             var suite = BoucleDeVie.VIDE with
@@ -102,7 +102,7 @@ namespace IdlePond.Noyau
         }
 
         /// Une relique qui ne passe pas la vie perd tout ce qu'elle avait gagné.
-        static BouclePermanente Perdre(BouclePermanente acquis, string relique) =>
+        public static BouclePermanente Perdre(BouclePermanente acquis, string relique) =>
             acquis with { Eveils = Sans(acquis.Eveils, relique), Fondues = Sans(acquis.Fondues, relique) };
 
         /* ─── Le corail ──────────────────────────────────────────────────────── */

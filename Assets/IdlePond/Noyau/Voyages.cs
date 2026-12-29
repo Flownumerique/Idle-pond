@@ -33,6 +33,9 @@ namespace IdlePond.Noyau
         /// Le savoir que rapporte un voyage : le rang du lieu, et celui du lieu traversé.
         public static int SavoirDuVoyage(Assise lieu, bool traverse) => lieu.Rang + (traverse && AuDessus(lieu) != null ? lieu.Rang - 1 : 0);
 
+        /// Avec ce que l'eau d'orage y ajoute.
+        public static int SavoirRapporte(EtatJeu etat, Assise lieu, bool traverse) => SavoirDuVoyage(lieu, traverse) + Eaux.SavoirDePlus(etat);
+
         /// La relique que ce voyage rapportera : celle du lieu la première fois, ou celle qu'on va reprendre.
         public static string ReliqueDuVoyage(EtatJeu etat, Assise lieu, ButDeVoyage but)
         {
@@ -76,9 +79,9 @@ namespace IdlePond.Noyau
             var b = Economie.ProductionDeLEspece(etat, espece).Mul(duree);
             var r = Expeditions.RendementAuDepart(etat);
             var voyage = new EtatExpedition(especeId, assiseId, duree, b.Mul(r / 100.0), r, b, but, etat.Permanent.NombreDeRenaissances, traverse);
-            return etat.Cycle.Expedition == null
+            return Eaux.Partie(etat.Cycle.Expedition == null
                 ? etat with { Cycle = etat.Cycle with { Expedition = voyage } }
-                : Avec(etat, DeLaVie(etat) with { SecondVoyage = voyage });
+                : Avec(etat, DeLaVie(etat) with { SecondVoyage = voyage }));
         }
 
         /// Les voyages en cours avancent de `secondes`.
@@ -100,7 +103,7 @@ namespace IdlePond.Noyau
             var mana = voyage.Vie == etat.Permanent.NombreDeRenaissances ? voyage.ManaPromis : Decimal.Zero;
             var relique = ReliqueDuVoyage(etat, lieu, voyage.But);
             // Partie reprendre une relique : elle ne rapporte du savoir que si la relique est déjà là.
-            var savoir = voyage.But == ButDeVoyage.Relique && relique != null ? 0 : SavoirDuVoyage(lieu, voyage.Traverse);
+            var savoir = voyage.But == ButDeVoyage.Relique && relique != null ? 0 : SavoirRapporte(etat, lieu, voyage.Traverse);
             var premiere = relique != null && !etat.Permanent.ReliquesTrouvees.Contains(relique);
 
             var visites = Avec(Acquis(etat).LieuxVisites, lieu.Id);
@@ -123,7 +126,7 @@ namespace IdlePond.Noyau
                 Permanent = relique == null ? etat.Permanent : etat.Permanent with { ReliquesTrouvees = Avec(etat.Permanent.ReliquesTrouvees, relique) },
             };
             // Après ce qu'elle rapporte : une relique qui rentre compte.
-            etat = Representants.Rencontrer(etat);
+            etat = Eaux.Rencontrer(etat);
             return (etat, new RetourDExpedition(voyage.Espece, lieu.Id, mana, relique, mana, Decimal.Zero, premiere,
                 voyage.RendementPourcent, savoir));
         }

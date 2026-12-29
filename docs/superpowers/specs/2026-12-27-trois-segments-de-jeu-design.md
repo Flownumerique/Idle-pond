@@ -36,8 +36,7 @@ est remplacé : cette somme aurait payé presque toute la descente, contre la d�
 
 ## 0 bis. Dépenser le savoir (décisions de l'auteur, 2026-12-29)
 
-**Statut : achats et rencontre de l'eau basse codés, éteints** (`Reglage.BoucleDesReliques`). Les quatre autres
-représentants restent à concevoir et à coder. Décisions de l'auteur :
+**Statut : achats et cinq représentants codés, éteints** (`Reglage.BoucleDesReliques`). Décisions de l'auteur :
 
 1. Le savoir est une **monnaie qu'on dépense où l'on veut** : faire évoluer une tribu à un stade supérieur, ouvrir une nouvelle
    zone, une nouvelle expédition ou une amélioration. Ceci remplace la liste de vingt-quatre savoirs achetés dans l'ordre.
@@ -65,25 +64,25 @@ au niveau, gratuitement. Un stade III ou IV sans dessin (neuf tribus) agit quand
 
 | Ce que le joueur achète d'abord | Temps |
 |---|---|
-| Les tribus | 25,6 h |
-| Ce qui rapporte le plus | 26,4 h |
-| Au hasard | 27,4 h |
-| Les améliorations | 29,6 h |
+| Les tribus | 24,7 h |
+| Ce qui rapporte le plus | 23,7 h |
+| Au hasard | 24,4 h |
+| Les améliorations | 30,8 h |
 
-Mesuré dans le jeu (`RESULTATS.md`, Finding 33). Le joueur simulé achète toujours d'abord le lieu qui le bloque.
+Mesuré dans le jeu (`RESULTATS.md`, Finding 34). Le joueur simulé achète toujours d'abord le lieu qui le bloque.
 
 ### Les conditions cachées des représentants [appel] [P]
 
 Vérifiées au retour d'une expédition : c'est toujours elle qui ramène le représentant. Rien à l'écran ne les annonce.
-L'heure est mesurée dans le jeu pour l'eau basse, sur une copie pour les autres.
+Heures mesurées dans le jeu, quand il arrive avant le fond.
 
 | Représentant | Conditions | Remplies à |
 |---|---|---|
 | Eau basse | les loches au niveau 100, une tribu de la Noue au stade III, trois reliques de la Noue trouvées | 14,6 à 23,4 h |
-| Eau d'orage | l'Aven visité, une de ses tribus au stade IV, trois de ses reliques trouvées | 15,2 à 26,3 h |
-| Eau prise | la Fosse visitée, deux de ses tribus au stade III, deux de ses reliques trouvées, une relique éveillée | 18,8 à 26,4 h |
-| Eau rouge | la Faille visitée, une de ses tribus au stade III, huit reliques brisées | 20,8 à 27,3 h |
-| Eau close | la Saumure visitée, une de ses tribus au stade III, une relique tenue de chacun des cinq premiers lieux | 24,0 à 31,8 h |
+| Eau d'orage | l'Aven visité, une de ses tribus au stade IV, trois de ses reliques trouvées | 15,5 à 24,8 h |
+| Eau prise | la Fosse visitée, deux de ses tribus au stade III, deux de ses reliques trouvées, une relique éveillée | 19,5 à 23,6 h |
+| Eau rouge | la Faille visitée, une de ses tribus au stade III, huit reliques brisées | 21,2 à 27,2 h |
+| Eau close | la Saumure visitée, une de ses tribus au stade III, une relique tenue de chacun des cinq premiers lieux | 24,3 à 25,8 h, deux parties sur six |
 
 ## 1. Ce que l'auteur demande
 
@@ -293,17 +292,34 @@ revient avec quelqu'un. Chaque eau n'existe à l'écran que par son **représent
 
 ### Cinq représentants, cinq façons de jouer
 
-Demandes et services sont provisoires **[appel]**. La règle de chacun prolonge la magie d'un lieu.
+La règle de chacun prolonge la magie d'un lieu.
+
+Demandes et services des quatre derniers : acceptés par l'auteur et codés le 2026-12-29.
 
 | Représentant de | Sa demande | Ce que le joueur fait | Son service |
 |---|---|---|---|
 | **L'eau basse** (Courant) | son eau se vide | lui cède une part de son débit de mana, plus ou moins vite | la première heure de chaque vie, toute la mare donne deux fois plus (§0) |
-| **L'eau d'orage** (Éclat) | la foudre frappe par vagues | choisit quand envoyer des tribus, et quand attendre | une fouille avance aussi pendant l'absence |
-| **L'eau prise** (Gel) | tout y est lent | tient une promesse sur plusieurs vies | une tribu choisie ne perd plus ses niveaux |
-| **L'eau rouge** (Braise) | tout s'y consume | lui donne des reliques, qui fondent | une relique brisée donne plus de fragments |
-| **L'eau close** (Sel) | elle a tout oublié | lui montre une relique de chacun des cinq premiers lieux | une relique de plus est gardée |
+| **L'eau d'orage** (Éclat) | les siens n'osent plus sortir | fait partir 5 expéditions pendant ses orages : 10 minutes toutes les 30 | une expédition qui rapporte du savoir en rapporte 1 de plus |
+| **L'eau prise** (Gel) | personne n'y tient plus parole | garde la même relique pendant 3 renaissances de suite ; la glace suspend le compte | une tribu choisie à chaque vie donne ×3 |
+| **L'eau rouge** (Braise) | tout s'y consume | lui donne 5 reliques, sans fragments | une relique brisée donne ×1,5 fragments |
+| **L'eau close** (Sel) | elle a tout oublié | tient en même temps 2 reliques de chacun des cinq premiers lieux | une relique de plus est gardée |
 
 L'eau d'orage a déjà son représentant dans le GDD (§8) : l'anguille électrique, première venue d'ailleurs.
+
+### Pourquoi ils comptent dans l'histoire (2026-12-29) [appel]
+
+Demandé par l'auteur ; la proposition et les textes sont provisoires. Douze chapitres, codés.
+
+- **Un seul mal.** Une eau baisse, une gronde, une se fige, une brûle, une oublie. Personne ne sait pourquoi. À la pierre, le
+  héros comprend : elles viennent toutes d'elle, et se chargent en chemin.
+- **Un geste chacun.** En croyant demander de l'aide, chacun lui apprend quelque chose : **céder, attendre, tenir parole,
+  renoncer, se rappeler**. Il n'avait jamais fait que prendre et descendre.
+- **Les cinq gestes font l'offrande.** Le Codex laissait un trou : personne ne lui a dit comment on donne à la pierre. Eux, si.
+- **Il n'est plus seul.** Chaque peuple accueilli ajoute 25 % au Souffle des renaissances et prend une tâche autour de la pierre.
+
+Deux chapitres par eau (la rencontre, le geste), plus « Cinq eaux » à la pierre et « Cinq gestes » à la première offrande, ces
+deux-là **seulement si les cinq sont accueillis**. La fin s'ouvre sans eux : le jeu ne le dit pas, et ne punit pas. Les
+représentants ne parlent pas : le premier à parler reste l'esprit (acte VIII).
 
 ### Les représentants ouvrent la descente
 
@@ -361,8 +377,8 @@ Jusqu'ici, tout mana gagné était aussitôt dépensé. Ici, pour la première f
 | **Veiller** | garde le rendement stable quand la population grandit | l'Aven, les représentants |
 | **Purifier** | une part du mana dédié compte davantage | la Saumure |
 
-**Les seuils** (2026-12-29) [appel] : la pierre prend la mesure de la mare à la première arrivée, et chaque seuil franchi double la
-production. Sans cela, la phase durait de moins d'une heure à plus de cinquante, selon la dernière vie du joueur.
+**Les seuils** (2026-12-29) [appel] : la pierre prend la mesure de la mare à la première arrivée, et chaque seuil franchi multiplie la
+production par 3. Sans cela, la phase durait de moins d'une heure à plus de cinquante, selon la dernière vie du joueur.
 
 Pas de famine, de révolte ni de perte : une mauvaise répartition ralentit, elle ne punit pas.
 

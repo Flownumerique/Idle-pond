@@ -22,8 +22,8 @@ namespace IdlePond.Noyau.Donnees
 
         public static Ouvrage ParId(string id) => Tous.FirstOrDefault(o => o.Id == id);
 
-        /// Tous les peuples qui peuvent tenir une tâche : les six lieux, puis l'eau basse.
-        public static readonly IReadOnlyList<string> PEUPLES = Assises.Toutes.Select(a => a.Id).Append(Representants.EAU_BASSE).ToList();
+        /// Tous les peuples qui peuvent tenir une tâche : les six lieux, puis les cinq eaux.
+        public static readonly IReadOnlyList<string> PEUPLES = Assises.Toutes.Select(a => a.Id).Concat(Eaux.Toutes).ToList();
 
         /// La tâche que le peuple de ce lieu porte le mieux (design des segments, §6 bis).
         public static Tache DonDuPeuple(string lieu)
@@ -31,8 +31,8 @@ namespace IdlePond.Noyau.Donnees
             switch (lieu)
             {
                 case "noue": case "gour": return Tache.Capter;
-                case "fosse": case "faille": return Tache.Batir;
-                case "aven": case Representants.EAU_BASSE: return Tache.Veiller;
+                case "fosse": case "faille": case Eaux.PRISE: case Eaux.ROUGE: return Tache.Batir;
+                case "aven": case Eaux.BASSE: case Eaux.ORAGE: return Tache.Veiller;
                 default: return Tache.Purifier;
             }
         }
