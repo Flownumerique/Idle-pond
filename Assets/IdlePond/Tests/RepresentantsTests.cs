@@ -29,16 +29,31 @@ namespace IdlePond.Tests
 
         static readonly EtatRepresentant ACCUEILLI = new EtatRepresentant(Constantes.DON_A_L_EAU_BASSE_SECONDES, 0);
 
-        [Test]
-        public void La_premiere_expedition_ne_revient_pas_seule()
+        /// Tout y est sauf ce qu'on retire.
+        static EtatJeu Attirant(int loches = 100, bool evoluee = true, int reliques = 3)
         {
-            var parti = Voyages.Partir(Partie(), "epinoche", "gour");
-            Assert.IsNotNull(parti.Cycle.Expedition);
-            Assert.IsFalse(Representants.Rencontre(parti));
-            Assert.IsNull(PhrasesDuRepresentant.Lire(parti));
-            var rentre = Reducteur.Tick(parti, 3600);
+            var e = Partie();
+            e = e with
+            {
+                Cycle = e.Cycle with { Especes = e.Cycle.Especes.ToDictionary(p => p.Key, p => p.Key == "loche" ? p.Value with { Niveau = loches } : p.Value) },
+                Permanent = e.Permanent with { ReliquesTrouvees = Reliques.DuLieu("noue").Take(reliques).Select(r => r.Id).ToList() },
+            };
+            return BoucleDesReliques.Avec(e, BoucleDesReliques.Acquis(e) with { Savoirs = evoluee ? new[] { "savoir-stade-3-vairon" } : new string[0] });
+        }
+
+        [Test]
+        public void Une_expedition_le_ramene_quand_tout_est_reuni_et_pas_avant()
+        {
+            EtatJeu Rentrer(EtatJeu e) => Reducteur.Tick(Voyages.Partir(e, "epinoche", "gour"), 3600);
+            Assert.IsFalse(Representants.Rencontre(Rentrer(Partie())), "la première expédition ne suffit pas");
+            Assert.IsFalse(Representants.Rencontre(Rentrer(Attirant(loches: 99))));
+            Assert.IsFalse(Representants.Rencontre(Rentrer(Attirant(evoluee: false))));
+            Assert.IsFalse(Representants.Rencontre(Rentrer(Attirant(reliques: 2))));
+            Assert.IsFalse(Representants.Rencontre(Reducteur.Tick(Attirant(), 3600)), "sans expédition, personne ne vient");
+            var rentre = Rentrer(Attirant());
             Assert.IsTrue(Representants.Rencontre(rentre));
             Assert.IsFalse(Representants.Accueilli(rentre));
+            Assert.IsNull(PhrasesDuRepresentant.Lire(Attirant()), "aucun indice avant lui");
         }
 
         [Test]

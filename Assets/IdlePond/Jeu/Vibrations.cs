@@ -35,7 +35,8 @@ namespace IdlePond.Jeu
             switch (e.Genre)
             {
                 case GenreDEvenement.CreuxOuvert: return Economie.EstUnePercee((int)e.Valeur) ? PERCEE_MS : 0;
-                case GenreDEvenement.SeuilFranchi: return SEUIL_MS;
+                case GenreDEvenement.SeuilFranchi:
+                case GenreDEvenement.TribuEvoluee: return SEUIL_MS;
                 case GenreDEvenement.HerosGrandi:
                     return e.Sujet == Evenements.SUJET_TRANSFORMATION ? TRANSFORMATION_MS : HEROS_GRANDI_MS;
                 case GenreDEvenement.EspeceConvaincue: return RALLIEMENT_MS;

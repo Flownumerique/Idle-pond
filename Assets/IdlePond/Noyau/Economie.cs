@@ -139,7 +139,8 @@ namespace IdlePond.Noyau
                 .Mul(Constantes.ECHELLE_DE_PRODUCTION)
                 .Fois(BoucleDesReliques.ForceDesReliques(etat))
                 .Fois(BoucleDesReliques.ForceDuSavoir(etat))
-                .Fois(Representants.ForceDuReveil(etat));
+                .Fois(Representants.ForceDuReveil(etat))
+                .Fois(Royaume.ForceDesSeuils(etat));
 
         /// Ce qu'une espèce apporte à l'assiette additive, avant les multiplicateurs globaux.
         static Decimal DebitDeLEspece(EtatJeu etat, Espece espece)
@@ -158,6 +159,7 @@ namespace IdlePond.Noyau
                 .Fois(MultiplicateurDeLieu(etat, espece))
                 .Fois(MultiplicateurDesReliques(etat, espece))
                 .Fois(Royaume.ForceDuNiveau(etat, vivante.Niveau))
+                .Fois(BoucleDesReliques.ForceDuStade(etat, espece))
                 .Fois(reste);
         }
 
@@ -272,6 +274,7 @@ namespace IdlePond.Noyau
                 case QuoiSource.Heros:
                 case QuoiSource.ReliquesDeLaMare:
                 case QuoiSource.Reveil:
+                case QuoiSource.Seuils:
                     return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.CetteVie);
                 case QuoiSource.Palier:
                     return new NatureDeTerme(PorteeDeTerme.UneTribuOuUnLieu, DureeDeTerme.Permanent);
@@ -354,7 +357,9 @@ namespace IdlePond.Noyau
             lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDeReliques, BoucleDesReliques.ForceDesReliques(etat),
                 new SourceDeTerme(QuoiSource.ReliquesDeLaMare, etat.Cycle.Reliques.Count)));
             lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuSavoir, BoucleDesReliques.ForceDuSavoir(etat),
-                new SourceDeTerme(QuoiSource.Savoir, BoucleDesReliques.Acquis(etat).Savoirs.Count)));
+                new SourceDeTerme(QuoiSource.Savoir, BoucleDesReliques.TribusAuStadeIV(etat))));
+            var seuils = Royaume.ForceDesSeuils(etat);
+            if (seuils != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDesSeuils, seuils, new SourceDeTerme(QuoiSource.Seuils, etat.Permanent.Offrandes)));
             var reveil = Representants.ForceDuReveil(etat);
             if (reveil != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuReveil, reveil, new SourceDeTerme(QuoiSource.Reveil, 1)));
         }
@@ -408,6 +413,8 @@ namespace IdlePond.Noyau
             if (Expeditions.Manque(etat, espece.Id))
                 lignes.Add(new LigneDeCaptation(TermeDeFormule.EnExpedition, 0, new SourceDeTerme(QuoiSource.Expedition, 1)));
             AjouterLaBoucle(lignes, etat);
+            var evoluee = BoucleDesReliques.ForceDuStade(etat, espece);
+            if (evoluee != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuStade, evoluee, new SourceDeTerme(QuoiSource.Stade, 3)));
             var auRoyaume = Royaume.ForceDuNiveau(etat, niveau);
             if (auRoyaume != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuRoyaume, auRoyaume, new SourceDeTerme(QuoiSource.Royaume, niveau)));
             var reste = Fouilles.PartQuiReste(etat, espece);

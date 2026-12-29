@@ -45,7 +45,10 @@ namespace IdlePond.Noyau
         public static bool PeutReprendre(EtatJeu etat, Assise lieu) =>
             etat.Permanent.ReliquesTrouvees.Contains(Reliques.DuVoyage(lieu.Id)?.Id) && ReliqueDuVoyage(etat, lieu, ButDeVoyage.Relique) != null;
 
-        public enum Refus { Aucun, Impossible, DejaEnVoyage, MemeLieu, LieuFouille }
+        /// À partir de l'Aven, une expédition vers un lieu s'achète une fois, en savoir.
+        public static bool CheminConnu(EtatJeu etat, Assise lieu) => RegistreDesSavoirs.QuiMene(lieu.Id) is not Savoir chemin || A(etat, chemin);
+
+        public enum Refus { Aucun, Impossible, DejaEnVoyage, MemeLieu, LieuFouille, SansChemin }
 
         public static Refus Raison(EtatJeu etat, Espece espece, Assise lieu, ButDeVoyage but, bool traverse)
         {
@@ -54,6 +57,7 @@ namespace IdlePond.Noyau
             if (!Expeditions.LieuxCompatibles(etat, espece).Contains(lieu)) return Refus.Impossible;
             if (traverse && !PeutTraverser(etat, lieu)) return Refus.Impossible;
             if (but == ButDeVoyage.Relique && !PeutReprendre(etat, lieu)) return Refus.Impossible;
+            if (!CheminConnu(etat, lieu)) return Refus.SansChemin;
             var enCours = EnCours(etat);
             if (enCours.Count >= VoyagesPermis(etat)) return Refus.DejaEnVoyage;
             var chezElles = enCours.Where(x => x.Vie == etat.Permanent.NombreDeRenaissances).Select(x => Especes.ParId(x.Espece).Assise);
@@ -106,7 +110,6 @@ namespace IdlePond.Noyau
                 Savoir = Acquis(etat).Savoir + savoir,
                 LieuxVisites = Assises.Toutes.Select(a => a.Id).Where(visites.Contains).ToList(),
             });
-            etat = Representants.Rencontrer(etat);
             etat = second ? Avec(etat, DeLaVie(etat) with { SecondVoyage = null }) : etat with { Cycle = etat.Cycle with { Expedition = null } };
             var (_, prng) = Prng.Tirer(etat.Prng); // le rendement du prochain départ change
             etat = etat with
@@ -119,21 +122,32 @@ namespace IdlePond.Noyau
                 },
                 Permanent = relique == null ? etat.Permanent : etat.Permanent with { ReliquesTrouvees = Avec(etat.Permanent.ReliquesTrouvees, relique) },
             };
+            // Après ce qu'elle rapporte : une relique qui rentre compte.
+            etat = Representants.Rencontrer(etat);
             return (etat, new RetourDExpedition(voyage.Espece, lieu.Id, mana, relique, mana, Decimal.Zero, premiere,
                 voyage.RendementPourcent, savoir));
         }
 
         /* ─── Apprendre ──────────────────────────────────────────────────────── */
 
-        /// Le savoir qui vient après ceux qu'on a ; null quand on les a tous.
-        public static Savoir Suivant(EtatJeu etat) => RegistreDesSavoirs.Tous.FirstOrDefault(s => !Acquis(etat).Savoirs.Contains(s.Id));
+        /// Tout ce qui se paie en savoir est à lui.
+        public static bool ToutSu(EtatJeu etat) => RegistreDesSavoirs.Tous.All(s => A(etat, s));
 
-        /// Il se montre quand une tribu est allée dans son lieu, ou plus profond.
+        /// Il se montre quand une tribu est allée dans son lieu, ou plus profond ; le stade IV, après le III.
         public static bool SeMontre(EtatJeu etat, Savoir savoir) =>
-            Active(etat) && Acquis(etat).LieuxVisites.Any(l => Assises.ParId(l).Rang >= Assises.ParId(savoir.Lieu).Rang);
+            Active(etat) && Acquis(etat).LieuxVisites.Any(l => Assises.ParId(l).Rang >= Assises.ParId(savoir.Lieu).Rang)
+            && (savoir.Stade != 4 || StadeAchete(etat, savoir.Tribu) >= 3);
 
-        public static bool PeutApprendre(EtatJeu etat, Savoir savoir) =>
-            savoir != null && savoir.Id == Suivant(etat)?.Id && SeMontre(etat, savoir) && Acquis(etat).Savoir >= savoir.Prix;
+        /// Le niveau que la tribu doit avoir dans cette vie pour évoluer ; 0 pour les autres achats.
+        public static int NiveauDemande(Savoir savoir) =>
+            savoir.Tribu == null ? 0 : savoir.Stade == 3 ? Constantes.NIVEAU_DU_STADE_III : Constantes.NIVEAU_DU_STADE_IV;
+
+        /// Tout y est, sauf peut-être le savoir.
+        public static bool EstOffert(EtatJeu etat, Savoir savoir) =>
+            savoir != null && !A(etat, savoir) && SeMontre(etat, savoir)
+            && (savoir.Tribu == null || etat.Cycle.Especes.TryGetValue(savoir.Tribu, out var v) && v.Debloquee && v.Niveau >= NiveauDemande(savoir));
+
+        public static bool PeutApprendre(EtatJeu etat, Savoir savoir) => EstOffert(etat, savoir) && Acquis(etat).Savoir >= savoir.Prix;
 
         public static EtatJeu Apprendre(EtatJeu etat, string id)
         {

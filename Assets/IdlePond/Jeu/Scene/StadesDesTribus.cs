@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using IdlePond.Noyau;
 
 namespace IdlePond.Jeu.Scene
 {
@@ -41,6 +42,25 @@ namespace IdlePond.Jeu.Scene
         /// Le stade dessiné pour cette tribu : son stade, si ses dessins existent ; sinon le I.
         public static int StadeDessine(string tribu, int niveau) =>
             TRIBUS_DESSINEES.Contains(tribu) ? StadeDe(niveau) : SAUVAGE;
+
+        /// <summary>
+        /// Le stade dans cette partie. Dans la boucle des reliques (2026-12-29), le niveau n'ouvre que le II ; le III
+        /// et le IV se paient en savoir et restent d'une vie à l'autre.
+        /// </summary>
+        public static int StadeDe(EtatJeu etat, string tribu, int niveau)
+        {
+            if (!BoucleDesReliques.Active(etat)) return StadeDe(niveau);
+            var achete = BoucleDesReliques.StadeAchete(etat, tribu);
+            return achete > 0 ? achete - 1 : Math.Min(EVEILLE, StadeDe(niveau));
+        }
+
+        public static int StadeDessine(EtatJeu etat, string tribu, int niveau) =>
+            TRIBUS_DESSINEES.Contains(tribu) ? StadeDe(etat, tribu, niveau) : SAUVAGE;
+
+        /// Ce seuil de niveau fait-il encore changer cette tribu de dessin, dans cette partie ?
+        public static bool EstUnSeuilDeStade(EtatJeu etat, string tribu, int seuil) =>
+            EstUnSeuilDeStade(tribu, seuil)
+            && (!BoucleDesReliques.Active(etat) || seuil == SEUILS_DE_NIVEAU[0] && BoucleDesReliques.StadeAchete(etat, tribu) == 0);
 
         /// Le niveau qui ouvre ce stade (de II à IV).
         public static int SeuilDe(int stade) => SEUILS_DE_NIVEAU[stade - 1];

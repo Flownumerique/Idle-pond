@@ -28,7 +28,8 @@ namespace IdlePond.Tests
         }
 
         static EtatJeu Changer(EtatJeu e, Func<BouclePermanente, BouclePermanente> f) => BoucleDesReliques.Avec(e, f(BoucleDesReliques.Acquis(e)));
-        static EtatJeu Savant(EtatJeu e, int combien) => Changer(e, b => b with { Savoirs = RegistreDesSavoirs.Tous.Take(combien).Select(s => s.Id).ToList() });
+        /// Zones, chemins et améliorations : rien qui change la production.
+        static EtatJeu Savant(EtatJeu e) => Changer(e, b => b with { Savoirs = RegistreDesSavoirs.Tous.Where(s => s.Tribu == null).Select(s => s.Id).ToList() });
         static EtatJeu Tenir(EtatJeu e, params string[] reliques) => e with
         {
             Cycle = e.Cycle with { Reliques = reliques },
@@ -46,19 +47,17 @@ namespace IdlePond.Tests
         {
             CollectionAssert.AreEquivalent(Reliques.Toutes.Select(r => r.Id), RegistreDesFouilles.Toutes.Select(c => c.Relique));
             Assert.AreEqual(6, Reliques.DeVoyage.Count);
-            Assert.AreEqual(24, RegistreDesSavoirs.Tous.Count);
+            Assert.AreEqual(3 + 4 + 6 + 2 * Especes.Toutes.Count, RegistreDesSavoirs.Tous.Count);
             Assert.AreEqual(7, RegistreDuCorail.Tous.Count);
             foreach (var regle in Enum.GetValues(typeof(RegleDeSavoir)).Cast<RegleDeSavoir>().Where(r => r != RegleDeSavoir.Aucune))
                 Assert.AreEqual(1, RegistreDesSavoirs.Tous.Count(s => s.Regle == regle), regle.ToString());
-            CollectionAssert.AreEqual(Assises.Toutes.Select(a => a.Id), RegistreDesSavoirs.Tous.Where(s => s.Regle != RegleDeSavoir.Aucune).Select(s => s.Lieu));
         }
 
         [Test]
         public void Le_savoir_qui_ouvre_une_percee_se_gagne_dans_les_lieux_d_avant()
         {
-            foreach (var savoir in RegistreDesSavoirs.Tous.Where(s => s.OuvreVers != null))
-                foreach (var requis in RegistreDesSavoirs.Tous.TakeWhile(s => s != savoir).Append(savoir))
-                    Assert.Less(Assises.ParId(requis.Lieu).Rang, Assises.ParId(savoir.OuvreVers).Rang, requis.Id);
+            foreach (var savoir in RegistreDesSavoirs.Tous.Where(s => (s.OuvreVers ?? s.MeneVers) != null))
+                Assert.Less(Assises.ParId(savoir.Lieu).Rang, Assises.ParId(savoir.OuvreVers ?? savoir.MeneVers).Rang, savoir.Id);
         }
 
         [Test]
@@ -150,7 +149,7 @@ namespace IdlePond.Tests
         {
             var e = Travaille(Partie(), NOUE_1, 1);
             Assert.AreSame(e, Fouilles.Commencer(e, NOUE_1, "vairon"), "il faut le savoir");
-            e = Fouilles.Commencer(Savant(e, 2), NOUE_1, "vairon");
+            e = Fouilles.Commencer(Savant(e), NOUE_1, "vairon");
             Assert.AreEqual(7200, Fouilles.SecondesRestantes(e, BoucleDesReliques.DeLaVie(e).Fouilles[0]), 1e-6);
             Assert.IsTrue(Economie.ProductionDeLEspece(e, Especes.ParId("vairon")).Eq(0));
             Assert.IsTrue(Economie.ProductionDeLEspece(e, Especes.ParId("loche")).Gt(0));
@@ -169,7 +168,7 @@ namespace IdlePond.Tests
         [Test]
         public void Recreuser_donne_des_fragments_une_fois_par_vie()
         {
-            var e = Travaille(Savant(Tenir(Partie(), "relique-noue-1"), 12), NOUE_1, 5);
+            var e = Travaille(Savant(Tenir(Partie(), "relique-noue-1")), NOUE_1, 5);
             e = Reducteur.Tick(Fouilles.Commencer(e, NOUE_1), 3600);
             Assert.AreEqual(Constantes.FRAGMENTS_EN_RECREUSANT, BoucleDesReliques.Acquis(e).Fragments);
             Assert.AreSame(e, Fouilles.Commencer(e, NOUE_1));
@@ -243,23 +242,50 @@ namespace IdlePond.Tests
         {
             var e = Partie(creux: 30);
             Assert.AreSame(e, Voyages.Partir(e, "epinoche", "gour", traverse: true));
-            var traversee = Reducteur.TickDetaille(Voyages.Partir(Savant(e, 8), "epinoche", "gour", traverse: true), 2400).Retours.Single();
+            var traversee = Reducteur.TickDetaille(Voyages.Partir(Savant(e), "epinoche", "gour", traverse: true), 2400).Retours.Single();
             Assert.AreEqual(3, traversee.Savoir);
             var un = Voyages.Partir(e, "epinoche", "gour");
             Assert.AreSame(un, Voyages.Partir(un, "vairon", "noue"));
-            Assert.AreEqual(2, Voyages.EnCours(Voyages.Partir(Savant(un, 21), "vairon", "noue")).Count);
+            Assert.AreEqual(2, Voyages.EnCours(Voyages.Partir(Savant(un), "vairon", "noue")).Count);
         }
 
         [Test]
-        public void Un_savoir_se_prend_dans_l_ordre_se_paie_une_fois_et_vaut_une_fois_et_demie()
+        public void Le_savoir_se_depense_dans_l_ordre_qu_on_veut_et_chaque_achat_se_paie_une_fois()
         {
-            var e = Changer(Partie(), b => b with { Savoir = 4, LieuxVisites = new[] { "aven" } });
-            Assert.AreSame(e, Voyages.Apprendre(e, "savoir-noue-fouilleurs"));
-            var su = Voyages.Apprendre(e, "savoir-noue-seve");
-            Assert.AreEqual(1, BoucleDesReliques.Acquis(su).Savoir);
-            Assert.AreEqual(Debit(e) + Math.Log10(1.5), Debit(su), 1e-9);
-            Assert.AreSame(su, Voyages.Apprendre(su, "savoir-noue-seve"));
-            Assert.AreSame(su, Voyages.Apprendre(su, "savoir-noue-fouilleurs"), "pas assez de savoir");
+            var e = Changer(Partie(), b => b with { Savoir = 5, LieuxVisites = new[] { "gour" } });
+            var su = Voyages.Apprendre(e, "savoir-gour-fil");
+            Assert.AreEqual(0, BoucleDesReliques.Acquis(su).Savoir);
+            Assert.AreEqual(Debit(e), Debit(su), 1e-12, "une règle ne multiplie rien");
+            Assert.AreSame(su, Voyages.Apprendre(su, "savoir-gour-fil"));
+            Assert.AreSame(su, Voyages.Apprendre(su, "savoir-noue-froid"), "pas assez de savoir");
+            Assert.AreSame(e, Voyages.Apprendre(e, "savoir-chemin-fosse"), "personne n'est allé dans l'Aven");
+        }
+
+        [Test]
+        public void Une_tribu_evolue_au_niveau_demande_et_le_reste_dans_la_vie_suivante()
+        {
+            var jeune = Changer(Partie(niveau: 49), b => b with { Savoir = 9, LieuxVisites = new[] { "noue" } });
+            Assert.AreSame(jeune, Voyages.Apprendre(jeune, "savoir-stade-3-vairon"), "niveau 50");
+            var e = Changer(Partie(niveau: 100), b => b with { Savoir = 9, LieuxVisites = new[] { "noue" } });
+            Assert.AreSame(e, Voyages.Apprendre(e, "savoir-stade-4-vairon"), "le III d'abord");
+            var vairon = Especes.ParId("vairon");
+            var trois = Voyages.Apprendre(e, "savoir-stade-3-vairon");
+            Assert.AreEqual(3, Economie.ProductionDeLEspece(trois, vairon).Div(Economie.ProductionDeLEspece(e, vairon)).ToNumber(), 1e-9);
+            Assert.AreEqual(1, Economie.ProductionDeLEspece(trois, Especes.ParId("loche")).Div(Economie.ProductionDeLEspece(e, Especes.ParId("loche"))).ToNumber(), 1e-9);
+            var quatre = Voyages.Apprendre(trois, "savoir-stade-4-vairon");
+            Assert.AreEqual(Debit(trois) + Math.Log10(1.6), Debit(quatre), 1e-9);
+            Assert.AreEqual(6, BoucleDesReliques.Acquis(quatre).Savoir);
+            Assert.AreEqual(4, BoucleDesReliques.StadeAchete(Renaissance.Renaitre(quatre), "vairon"));
+        }
+
+        [Test]
+        public void Une_expedition_vers_l_Aven_demande_son_chemin()
+        {
+            var e = Partie(creux: 30);
+            var aven = Especes.DeLAssise("aven").First(x => x.Palier < 24);
+            Assert.AreEqual(Voyages.Refus.SansChemin, Voyages.Raison(e, aven, Assises.ParId("aven"), ButDeVoyage.Apprendre, false));
+            Assert.AreSame(e, Voyages.Partir(e, aven.Id, "aven"));
+            Assert.IsNotNull(Voyages.Partir(Savant(e), aven.Id, "aven").Cycle.Expedition);
         }
 
         [Test]
@@ -270,7 +296,7 @@ namespace IdlePond.Tests
             Assert.AreEqual(2, BoucleDesReliques.CavitesManquantes(e));
             Assert.AreEqual("savoir-noue-froid", BoucleDesReliques.SavoirManquant(e).Id);
             Assert.AreSame(e, Reducteur.Creuser(e));
-            var ouvert = Savant(Tenir(e, "relique-aven-1", "relique-aven-2"), 4);
+            var ouvert = Savant(Tenir(e, "relique-aven-1", "relique-aven-2"));
             Assert.AreEqual(fosse + 1, Reducteur.Creuser(ouvert).Cycle.PaliersOuverts);
             var dejaFait = e with { Permanent = e.Permanent with { ProfondeurMaxAtteinte = fosse + 1 } };
             Assert.IsTrue(Economie.PerceeOuverte(dejaFait));
@@ -292,7 +318,7 @@ namespace IdlePond.Tests
         [Test]
         public void Des_vies_vides_ne_rapportent_ni_fragment_ni_souffle()
         {
-            var e = Renaissance.Renaitre(Savant(Tenir(Partie(), "relique-noue-1"), 24));
+            var e = Renaissance.Renaitre(Savant(Tenir(Partie(), "relique-noue-1")));
             var souffle = e.Permanent.Souffle;
             for (var i = 0; i < 20; i++) e = Renaissance.Renaitre(Reducteur.Tick(e, 60));
             Assert.AreEqual(0, BoucleDesReliques.Acquis(e).Fragments);
@@ -310,7 +336,7 @@ namespace IdlePond.Tests
         [Test]
         public void Une_relique_dans_la_glace_dort_une_vie_puis_revient_sans_prendre_de_place()
         {
-            var e = Tenir(Savant(Partie(), 15), "relique-noue-1", "relique-gour-1");
+            var e = Tenir(Savant(Partie()), "relique-noue-1", "relique-gour-1");
             e = Changer(e, b => b with { Eveils = new Dictionary<string, int> { ["relique-gour-1"] = 1 } });
             e = Renaissance.Renaitre(e, new ChoixDansLOeuf(new[] { "relique-noue-1" }, DansLaGlace: "relique-gour-1"));
             CollectionAssert.AreEqual(new[] { "relique-noue-1" }, e.Cycle.Reliques);
@@ -323,7 +349,7 @@ namespace IdlePond.Tests
         [Test]
         public void Fondre_ajoute_un_eveil_au_dela_de_la_limite_sans_fragments()
         {
-            var e = Changer(Tenir(Savant(Partie(), 17), "relique-noue-1", "relique-gour-1"), b => b with { Eveils = new Dictionary<string, int> { ["relique-noue-1"] = 2 } });
+            var e = Changer(Tenir(Savant(Partie()), "relique-noue-1", "relique-gour-1"), b => b with { Eveils = new Dictionary<string, int> { ["relique-noue-1"] = 2 } });
             var apres = Renaissance.Renaitre(e, new ChoixDansLOeuf(new[] { "relique-noue-1" }, Fondue: "relique-gour-1", Forge: "relique-noue-1"));
             Assert.AreEqual(3, BoucleDesReliques.Eveil(apres, "relique-noue-1"));
             Assert.AreEqual(0, BoucleDesReliques.Acquis(apres).Fragments);
@@ -353,7 +379,7 @@ namespace IdlePond.Tests
         public void Huit_heures_d_un_coup_ou_minute_par_minute(bool absent)
         {
             var e = Changer(Partie(creux: 30, mana: 1e40), b => b with { Corail = RegistreDuCorail.Tous.Take(4).Select(n => n.Id).ToList() });
-            e = Apprendre(Savant(e, 21), BoucleDesReliques.RENTRER_A_L_HEURE);
+            e = Apprendre(Savant(e), BoucleDesReliques.RENTRER_A_L_HEURE);
             foreach (var c in new[] { NOUE_1, GOUR_1, "cavite-noue-2" }) e = Travaille(e, c, 1);
             e = Fouilles.ChoisirLaSuivante(Fouilles.Commencer(Fouilles.Commencer(e, NOUE_1), GOUR_1), "cavite-noue-2");
             var aven = Especes.DeLAssise("aven").First(x => x.Palier < 24).Id;
@@ -372,7 +398,7 @@ namespace IdlePond.Tests
         [Test]
         public void La_boucle_se_sauve_et_se_relit_a_l_identique()
         {
-            var e = Changer(Savant(Tenir(Partie(creux: 30), "relique-noue-1", "relique-gour-voyage"), 21), b => b with
+            var e = Changer(Savant(Tenir(Partie(creux: 30), "relique-noue-1", "relique-gour-voyage")), b => b with
             {
                 Fragments = 7, Savoir = 3, DansLaGlace = "relique-aven-1", Brisees = new[] { "relique-noue-3" , "relique-noue-1" }.Where(r => Reliques.ParId(r) != null).ToList(),
                 Eveils = new Dictionary<string, int> { ["relique-noue-1"] = 2 }, Fondues = new Dictionary<string, int> { ["relique-noue-1"] = 1 },
@@ -415,7 +441,7 @@ namespace IdlePond.Tests
             var e = Persistance.Deserialiser(Persistance.Serialiser(vieille), depart);
             Assert.AreEqual(5 + 50 + 300, e.Permanent.Souffle.ToNumber(), 1e-9, "deux rangs rendus");
             Assert.IsTrue(Fouilles.Connue(e, C("cavite-aven-1")));
-            Assert.That(BoucleDesReliques.Acquis(e).Savoirs, Does.Contain("savoir-noue-froid"));
+            Assert.That(BoucleDesReliques.Acquis(e).Savoirs, Does.Contain("savoir-noue-froid").And.Contain("savoir-stade-4-vairon"));
             var encore = Persistance.Deserialiser(Persistance.Serialiser(e), depart);
             Assert.AreEqual(355, encore.Permanent.Souffle.ToNumber(), 1e-9);
         }
@@ -423,7 +449,7 @@ namespace IdlePond.Tests
         [Test]
         public void Le_detail_de_captation_dit_vrai_dans_la_boucle()
         {
-            var e = Changer(Savant(Tenir(Partie(), "relique-noue-1", "relique-gour-voyage"), 5), b => b with { Corail = RegistreDuCorail.Tous.Take(5).Select(n => n.Id).ToList() });
+            var e = Changer(Savant(Tenir(Partie(), "relique-noue-1", "relique-gour-voyage")), b => b with { Savoirs = b.Savoirs.Concat(new[] { "savoir-stade-3-vairon", "savoir-stade-3-loche", "savoir-stade-4-loche" }).ToList(), Corail = RegistreDuCorail.Tous.Take(5).Select(n => n.Id).ToList() });
             e = Fouilles.Commencer(Travaille(e, "cavite-noue-2", 1), "cavite-noue-2");
             foreach (var t in new[] { "vairon", "epinoche" }.Select(Especes.ParId))
             {

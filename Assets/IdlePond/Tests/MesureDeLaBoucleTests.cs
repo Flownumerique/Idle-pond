@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using IdlePond.Jeu;
 using IdlePond.Noyau;
+using IdlePond.Noyau.Donnees;
 using IdlePond.Simulateur;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -20,7 +21,7 @@ namespace IdlePond.Tests
         static PartieDeLaBoucle Jouer(string nom, JoueurDeLaBoucle joueur)
         {
             var p = PartieSimulee.Jouer(joueur);
-            FormattableString ligne = $"{nom} | {(p.AuFond ? "au fond" : "creux " + p.Etat.Permanent.ProfondeurMaxAtteinte)} à {p.Heures:0.0} h | {p.Vies.Count} vies, max {p.Vies.Max(v => v.Secondes) / 60:0} min | vides {p.ViesVides} | reliques {p.Etat.Permanent.ReliquesTrouvees.Count}/24 | savoirs {BoucleDesReliques.Acquis(p.Etat).Savoirs.Count}/24 | corail {BoucleDesReliques.Acquis(p.Etat).Corail.Count}/7 | {string.Join(" · ", p.LieuxAtteints.Select(l => l.Key + " " + l.Value.ToString("0.0", CultureInfo.InvariantCulture)))}";
+            FormattableString ligne = $"{nom} | {(p.AuFond ? "au fond" : "creux " + p.Etat.Permanent.ProfondeurMaxAtteinte)} à {p.Heures:0.0} h | {p.Vies.Count} vies, max {p.Vies.Max(v => v.Secondes) / 60:0} min | vides {p.ViesVides} | reliques {p.Etat.Permanent.ReliquesTrouvees.Count}/24 | savoirs {BoucleDesReliques.Acquis(p.Etat).Savoirs.Count}/{RegistreDesSavoirs.Tous.Count}, reste {BoucleDesReliques.Acquis(p.Etat).Savoir} | eau basse {p.HeureDeLEauBasse:0.0} | corail {BoucleDesReliques.Acquis(p.Etat).Corail.Count}/7 | {string.Join(" · ", p.LieuxAtteints.Select(l => l.Key + " " + l.Value.ToString("0.0", CultureInfo.InvariantCulture)))}";
             TestContext.WriteLine(ligne.ToString(CultureInfo.InvariantCulture));
             return p;
         }
@@ -32,6 +33,16 @@ namespace IdlePond.Tests
             Assert.That(p.AuFond);
             Assert.That(p.Heures, Is.InRange(HEURES_DU_JEU_D_AVANT, 26));
             Assert.That(p.ViesVides, Is.LessThanOrEqualTo(2));
+        }
+
+        /// Aucune façon de dépenser son savoir n'est un piège, et l'eau basse arrive dans toutes.
+        [TestCase(VoieDuSavoir.CeQuiRapporte), TestCase(VoieDuSavoir.Hasard), TestCase(VoieDuSavoir.Ameliorations)]
+        public void Toute_facon_de_depenser_son_savoir_mene_au_fond(VoieDuSavoir voie)
+        {
+            var p = Jouer("savoir " + voie, new JoueurDeLaBoucle(Voie: voie));
+            Assert.That(p.AuFond);
+            Assert.That(p.Heures, Is.LessThan(35));
+            Assert.That(p.HeureDeLEauBasse, Is.Not.Null);
         }
 
         [Test]

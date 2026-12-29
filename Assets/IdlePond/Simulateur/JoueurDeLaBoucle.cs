@@ -10,7 +10,7 @@ namespace IdlePond.Simulateur
     /// Une vie de la partie simulée. `Creux` : jusqu'où elle est descendue. `Nouveautes` : creux jamais atteints, reliques, savoirs, corail.
     public sealed record VieDeLaBoucle(double Secondes, int Creux, int Record, int Nouveautes, int Reliques, int Fragments);
 
-    public sealed record PartieDeLaBoucle(EtatJeu Etat, IReadOnlyList<VieDeLaBoucle> Vies, bool AuFond, IReadOnlyDictionary<string, double> LieuxAtteints)
+    public sealed record PartieDeLaBoucle(EtatJeu Etat, IReadOnlyList<VieDeLaBoucle> Vies, bool AuFond, IReadOnlyDictionary<string, double> LieuxAtteints, double? HeureDeLEauBasse = null)
     {
         public double Heures => Etat.TempsJeuSecondes / 3600;
         public int ViesVides => Vies.Count(v => v.Nouveautes == 0);
@@ -20,7 +20,10 @@ namespace IdlePond.Simulateur
     public sealed record JoueurDeLaBoucle(
         double PartPourLesTravaux = 0.3, double PartPerdueEnFouillant = 0.15, double PartPerdueAuMur = 1, int ViesOuIlBrise = 0,
         bool Voyage = true, bool NourritLeCorail = true, double HeuresMax = 60, int ViesMax = int.MaxValue,
-        int ArretAuCreux = int.MaxValue, double CedeALEauBasse = 0.5);
+        int ArretAuCreux = int.MaxValue, double CedeALEauBasse = 0.5, VoieDuSavoir Voie = VoieDuSavoir.Tribus);
+
+    /// Ce que le joueur achète d'abord en savoir ; la zone qui le bloque passe toujours avant.
+    public enum VoieDuSavoir { Tribus, CeQuiRapporte, Hasard, Ameliorations }
 
     /// <summary>
     /// IdlePond — un joueur attentif dans la boucle des reliques (étape 2, 2026-12-27), sur le vrai noyau.
@@ -40,9 +43,11 @@ namespace IdlePond.Simulateur
             var debut = parti;
             var avant = Compte(e);
             var cagnotte = Decimal.Zero;
+            double? eauBasse = null;
             while (true)
             {
                 e = Representants.Ceder(Simulateur.DepenserSelonLaPolitique(ApprendreEtNourrir(e, joueur), politique), joueur.CedeALEauBasse);
+                if (eauBasse == null && Representants.Rencontre(e)) eauBasse = e.TempsJeuSecondes / 3600;
                 foreach (var a in Assises.Toutes)
                     if (a.IndexPremierPalier < e.Cycle.PaliersOuverts && !atteints.ContainsKey(a.Id)) atteints[a.Id] = e.TempsJeuSecondes / 3600;
                 // D'abord les lieux neufs, puis les fouilles, puis les autres voyages : sinon l'un empêche toujours l'autre.
@@ -60,7 +65,7 @@ namespace IdlePond.Simulateur
                     if (!fini && !trop) apres = ApprendreEtNourrir(Simulateur.AcheterAuMieux(apres), joueur);
                     vies.Add(new VieDeLaBoucle(e.TempsJeuSecondes - debut, e.Cycle.PaliersOuverts, e.Permanent.ProfondeurMaxAtteinte, Compte(apres) - avant,
                         e.Cycle.Reliques.Count, BoucleDesReliques.Acquis(apres).Fragments));
-                    if (fini || trop) return new PartieDeLaBoucle(e, vies, fini, atteints);
+                    if (fini || trop) return new PartieDeLaBoucle(e, vies, fini, atteints, eauBasse);
                     e = apres; debut = e.TempsJeuSecondes; avant = Compte(e); cagnotte = Decimal.Zero;
                     continue;
                 }
@@ -91,9 +96,30 @@ namespace IdlePond.Simulateur
 
         static EtatJeu ApprendreEtNourrir(EtatJeu e, JoueurDeLaBoucle joueur)
         {
-            while (Voyages.PeutApprendre(e, Voyages.Suivant(e))) e = Voyages.Apprendre(e, Voyages.Suivant(e).Id);
+            while (Viser(e, joueur.Voie) is Savoir vise && Voyages.PeutApprendre(e, vise)) e = Voyages.Apprendre(e, vise.Id);
             while (joueur.NourritLeCorail && Oeuf.PeutNourrir(e, Oeuf.NoeudSuivant(e))) e = Oeuf.Nourrir(e, Oeuf.NoeudSuivant(e).Id);
             return e;
+        }
+
+        /// Le prochain achat en savoir. Il attend d'en avoir assez plutôt que de prendre autre chose.
+        static Savoir Viser(EtatJeu e, VoieDuSavoir voie)
+        {
+            var offerts = RegistreDesSavoirs.Tous.Where(s => Voyages.EstOffert(e, s)).ToList();
+            if (offerts.Count == 0) return null;
+            var mur = BoucleDesReliques.SavoirManquant(e);
+            if (mur != null && offerts.Contains(mur)) return mur;
+            // Un mélange fixe : la mesure doit se refaire à l'identique.
+            if (voie == VoieDuSavoir.Hasard) return offerts.OrderBy(s => (s.Id.Length * 7919 + s.Id.Sum(c => c) * 104729) % 1000).First();
+            if (voie == VoieDuSavoir.CeQuiRapporte)
+            {
+                // Une zone, un chemin ou une règle ne se chiffre pas : une valeur fixe, au jugé. Un stade III ouvre aussi le IV.
+                double Valeur(Savoir s) => s.OuvreVers != null ? 0.01 : s.MeneVers != null ? 0.05 : s.Tribu == null ? 0.03
+                    : (Economie.ProductionTotaleParSeconde(BoucleDesReliques.Avec(e, BoucleDesReliques.Acquis(e) with { Savoirs = BoucleDesReliques.Acquis(e).Savoirs.Append(s.Id).ToList() })).Log10()
+                        - Economie.ProductionTotaleParSeconde(e).Log10() + (s.Stade == 3 ? 0.04 : 0)) / s.Prix;
+                return offerts.OrderByDescending(Valeur).ThenBy(s => s.Prix).First();
+            }
+            int Rang(Savoir s) => s.Tribu != null ? voie == VoieDuSavoir.Tribus ? 0 : 3 : s.MeneVers != null ? 1 : s.OuvreVers != null ? 2 : voie == VoieDuSavoir.Tribus ? 3 : 0;
+            return offerts.OrderBy(Rang).ThenBy(s => s.Prix).ThenByDescending(s => Assises.ParId(s.Lieu).Rang).First();
         }
 
         /// Il garde les plus fortes, met la suivante dans la glace et fond la plus faible dans une relique bien éveillée.
@@ -120,8 +146,8 @@ namespace IdlePond.Simulateur
                          .OrderBy(c => Fouilles.SeRecreuse(e, c) ? 2 : Fouilles.Connue(e, c) ? 0 : 1).ThenBy(c => Fouilles.Travail(e, c) - Fouilles.Avancee(e, c)))
             {
                 if (enCours.Any(x => x.Lieu == c.Lieu)) continue;
-                // Un lieu où aucune tribu n'est allée se visite avant de se fouiller : son savoir fait descendre.
-                if (joueur.Voyage && Expeditions.Debloquees(e) && !e.Permanent.ReliquesTrouvees.Contains(Reliques.DuVoyage(c.Lieu).Id)) continue;
+                // Un lieu dont on sait le chemin et où aucune tribu n'est allée se visite avant de se fouiller : son savoir fait descendre.
+                if (joueur.Voyage && Expeditions.Debloquees(e) && Voyages.CheminConnu(e, Assises.ParId(c.Lieu)) && !e.Permanent.ReliquesTrouvees.Contains(Reliques.DuVoyage(c.Lieu).Id)) continue;
                 var gratuite = seules && Fouilles.Connue(e, c) && !Fouilles.SeRecreuse(e, c);
                 if (!gratuite && libres <= 0) continue;
                 if (!Especes.DeLAssise(c.Lieu).Any(t => e.Cycle.Especes.TryGetValue(t.Id, out var v) && v.Debloquee)) continue;
@@ -151,7 +177,7 @@ namespace IdlePond.Simulateur
         /// Une relique de lieu jamais rapportée, sinon du savoir au plus profond, sinon une relique à reprendre.
         static EtatJeu Envoyer(EtatJeu e, bool seulementLesNeufs)
         {
-            var toutSu = Voyages.Suivant(e) == null;
+            var toutSu = Voyages.ToutSu(e);
             for (var garde = 0; garde < 2; garde++)
             {
                 (Espece Espece, Assise Lieu, ButDeVoyage But, bool Traverse, double Valeur, Decimal Perte)? choix = null;

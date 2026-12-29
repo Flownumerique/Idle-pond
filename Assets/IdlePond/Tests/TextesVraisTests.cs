@@ -44,8 +44,10 @@ namespace IdlePond.Tests
             e = BoucleDesReliques.Avec(e, BoucleDesReliques.Acquis(e));
             foreach (var s in RegistreDesSavoirs.Tous)
             {
+                if (s.Tribu == null) continue;
                 var su = BoucleDesReliques.Avec(e, BoucleDesReliques.Acquis(e) with { Savoirs = new[] { s.Id } });
-                Assert.That(TextesDeLaBoucle.EffetDuSavoir(s), Does.Contain("×" + Nombre(BoucleDesReliques.ForceDuSavoir(su))), s.Id);
+                var force = s.Stade == 3 ? BoucleDesReliques.ForceDuStade(su, Especes.ParId(s.Tribu)) : BoucleDesReliques.ForceDuSavoir(su);
+                Assert.That(TextesDeLaBoucle.EffetDuSavoir(s), Does.Contain("×" + Nombre(force)), s.Id);
             }
             var places = 1;
             foreach (var n in RegistreDuCorail.Tous.Where(n => n.Effet == EffetDeCorail.UneGardeDePlus))

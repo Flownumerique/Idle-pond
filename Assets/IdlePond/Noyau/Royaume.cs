@@ -67,16 +67,32 @@ namespace IdlePond.Noyau
         }
 
         /// Ce que l'ouvrage demande : une part du palier qui l'a ouvert.
-        public static Decimal PrixDeLOuvrage(Ouvrage ouvrage) =>
-            PrixDuPalier(RegistreDesOuvrages.Tous.ToList().IndexOf(ouvrage)).Mul(Constantes.PART_DU_PALIER_POUR_UN_OUVRAGE);
+        public static Decimal PrixDeLOuvrage(EtatJeu etat, Ouvrage ouvrage) =>
+            PrixDuPalier(etat, RegistreDesOuvrages.Tous.ToList().IndexOf(ouvrage)).Mul(Constantes.PART_DU_PALIER_POUR_UN_OUVRAGE);
 
         /* ─── Les paliers ────────────────────────────────────────────────────── */
 
-        static Decimal PrixDuPalier(int franchis) => Economie.CoutBaseDuPalier(Constantes.NOMBRE_DE_PALIERS)
-            .Mul(Constantes.PREMIER_PALIER_DU_ROYAUME).Mul(Decimal.Pow(Constantes.PROGRESSION_DU_ROYAUME, franchis));
+        /// <summary>
+        /// L'échelle des prix : ce que la mare produisait en arrivant à la pierre la première fois, sans compter ce
+        /// qui passe (un voyage, une fouille, le réveil). Un prix fixe donnait une phase d'une heure ou de cinquante,
+        /// selon la vie qui menait au fond (2026-12-29).
+        /// </summary>
+        static Decimal Mesure(EtatJeu etat)
+        {
+            if (Lire(etat).Mesure is Decimal mesure) return mesure;
+            var calme = etat with { Cycle = etat.Cycle with { Expedition = null, Boucle = BoucleDeVie.VIDE } };
+            return Economie.ProductionTotaleParSeconde(calme).Div(Representants.ForceDuReveil(etat) * ForceDesSeuils(etat));
+        }
+
+        /// La pierre prend la mesure de la mare, une fois pour toutes.
+        public static EtatJeu Mesurer(EtatJeu etat) =>
+            !AuTravail(etat) || Lire(etat).Mesure != null ? etat : Poser(etat, Lire(etat) with { Mesure = Mesure(etat) });
+
+        static Decimal PrixDuPalier(EtatJeu etat, int franchis) =>
+            Mesure(etat).Mul(Constantes.PREMIER_PALIER_DU_ROYAUME_SECONDES).Mul(Decimal.Pow(Constantes.PROGRESSION_DU_ROYAUME, franchis));
 
         /// Ce que demande le palier en cours.
-        public static Decimal PrixDuPalier(EtatJeu etat) => PrixDuPalier(Math.Min(etat.Permanent.Offrandes, Constantes.PALIERS_DU_ROYAUME - 1));
+        public static Decimal PrixDuPalier(EtatJeu etat) => PrixDuPalier(etat, Math.Min(etat.Permanent.Offrandes, Constantes.PALIERS_DU_ROYAUME - 1));
 
         public static Decimal ResteADedier(EtatJeu etat) => Decimal.Max(Decimal.Zero, PrixDuPalier(etat).Sub(Lire(etat).Reserve));
 
@@ -85,7 +101,7 @@ namespace IdlePond.Noyau
         {
             if (Acheve(etat)) return Decimal.Zero;
             var reste = ResteADedier(etat);
-            for (var i = etat.Permanent.Offrandes + 1; i < Constantes.PALIERS_DU_ROYAUME; i++) reste = reste.Add(PrixDuPalier(i));
+            for (var i = etat.Permanent.Offrandes + 1; i < Constantes.PALIERS_DU_ROYAUME; i++) reste = reste.Add(PrixDuPalier(etat, i));
             return reste;
         }
 
@@ -93,6 +109,7 @@ namespace IdlePond.Noyau
         public static EtatJeu Dedier(EtatJeu etat)
         {
             if (!AuTravail(etat) || Acheve(etat) || !etat.Cycle.ManaCourant.Gt(0)) return etat;
+            etat = Mesurer(etat);
             var reste = ResteADedier(etat);
             var suffit = etat.Cycle.ManaCourant.Gte(reste);
             var don = suffit ? reste : etat.Cycle.ManaCourant;
@@ -147,6 +164,10 @@ namespace IdlePond.Noyau
             return gardee == 1 ? production : production.Mul(gardee);
         }
 
+        /// Ce que les seuils franchis font à toute la mare, autour de la pierre.
+        public static double ForceDesSeuils(EtatJeu etat) =>
+            AuTravail(etat) ? Math.Pow(Constantes.FORCE_D_UN_SEUIL, Math.Min(etat.Permanent.Offrandes, Constantes.PALIERS_DU_ROYAUME)) : 1;
+
         /// Ce que ses niveaux donnent en plus à une tribu, autour de la pierre.
         public static double ForceDuNiveau(EtatJeu etat, int niveau) => !AuTravail(etat) || niveau <= Constantes.NIVEAU_DU_ROYAUME ? 1
             : Math.Pow(1 + Constantes.FORCE_PAR_NIVEAU_AU_ROYAUME, niveau - Constantes.NIVEAU_DU_ROYAUME);
@@ -160,7 +181,7 @@ namespace IdlePond.Noyau
 
         /// Les secondes avant que l'ouvrage soit debout ; infini sans bâtisseur ou sans chantier.
         public static double SecondesDuChantier(EtatJeu etat) => !AuTravail(etat) || Chantier(etat) is not Ouvrage o ? double.PositiveInfinity
-            : Attente(PrixDeLOuvrage(o).Sub(Lire(etat).Avancee), Debit(etat, Tache.Batir));
+            : Attente(PrixDeLOuvrage(etat, o).Sub(Lire(etat).Avancee), Debit(etat, Tache.Batir));
 
         /// Les secondes avant que les purificateurs seuls franchissent le palier.
         public static double SecondesDuPalier(EtatJeu etat) => !AuTravail(etat) || Acheve(etat) ? double.PositiveInfinity

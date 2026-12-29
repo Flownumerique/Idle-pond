@@ -84,9 +84,9 @@ namespace IdlePond.Jeu.UI
                 if (BoucleDesReliques.CavitesManquantes(etat) > 0)
                     return new Objectif(GenreDObjectif.Fouiller, mur, null,
                         Format.Remplir(E.OBJECTIF_COMPTE, Constantes.CAVITES_POUR_PERCER - BoucleDesReliques.CavitesManquantes(etat), Constantes.CAVITES_POUR_PERCER), Tiroir.Debloquer);
-                // Le prochain savoir est payable : on l'apprend ; sinon, une tribu doit voyager.
+                // Ce savoir est payable : on l'apprend ; sinon, une tribu doit voyager.
                 return new Objectif(GenreDObjectif.Apprendre, mur, null, null,
-                    savoir != null && Voyages.PeutApprendre(etat, Voyages.Suivant(etat)) ? Tiroir.Oeuf : Tiroir.Especes);
+                    Voyages.PeutApprendre(etat, savoir) ? Tiroir.Oeuf : Tiroir.Especes);
             }
 
             // Sans capacité (2026-12-22) : on piétine au mur (`PreteARenaitre`), ou tout est creusé.

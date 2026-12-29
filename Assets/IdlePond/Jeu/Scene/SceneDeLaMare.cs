@@ -66,6 +66,7 @@ namespace IdlePond.Jeu.Scene
             FauneDAmbiance = new FauneDAmbiance(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
             RetoursVisuels = new RetoursVisuels(transform, catalogue) { MouvementReduit = MouvementReduitPermis };
             Reactions.MouvementReduit = MouvementReduitPermis;
+            Reactions.ChangeDeStade = (tribu, seuil) => partie != null && StadesDesTribus.EstUnSeuilDeStade(partie.Etat, tribu, seuil);
             FileDuCortege = new FileDuCortege(transform, catalogue);
             Passages = new PassagesEntreLieux(transform, catalogue);
             EauVivante = new EauVivante(transform, catalogue)

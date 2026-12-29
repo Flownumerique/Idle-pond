@@ -4,29 +4,35 @@ using System.Linq;
 namespace IdlePond.Noyau.Donnees
 {
     /// <summary>
-    /// IdlePond — les vingt-quatre savoirs (étape 2, 2026-12-27), quatre par lieu, pris dans l'ordre. Les
-    /// prix sont écrits ici : 3 pour le premier, 3 % de plus par suivant, arrondis. Identifiants figés.
+    /// IdlePond — ce qui se paie en savoir (2026-12-29) : le joueur le dépense où il veut, dans l'ordre qu'il
+    /// veut. Zones, expéditions, améliorations, puis deux stades par tribu. `Lieu` : où une tribu doit être
+    /// allée, là ou plus bas, pour que l'achat se montre. Identifiants figés.
     /// </summary>
     public static class RegistreDesSavoirs
     {
         public static readonly IReadOnlyList<Savoir> Tous = new[]
         {
-            S("noue-seve", "noue", 3), S("noue-fouilleurs", "noue", 3, RegleDeSavoir.UneSeuleTribuFouille),
-            S("noue-vase", "noue", 3), S("noue-froid", "noue", 3, ouvreVers: "fosse"),
-            S("gour-courant", "gour", 3), S("gour-grimpeurs", "gour", 3),
-            S("gour-pierre", "gour", 4), S("gour-fil", "gour", 4, RegleDeSavoir.TraverserDeuxLieux),
-            S("aven-eclat", "aven", 4), S("aven-chaleur", "aven", 4, ouvreVers: "faille"),
-            S("aven-veilleurs", "aven", 4), S("aven-voute", "aven", 4, RegleDeSavoir.Recreuser),
-            S("fosse-gel", "fosse", 4), S("fosse-tailleurs", "fosse", 4),
-            S("fosse-glace", "fosse", 5, RegleDeSavoir.MettreDansLaGlace), S("fosse-sel", "fosse", 5, ouvreVers: "saumure"),
-            S("faille-roche", "faille", 5, RegleDeSavoir.Fondre), S("faille-braise", "faille", 5),
-            S("faille-dormeurs", "faille", 5), S("faille-souffle", "faille", 5),
-            S("saumure-nuit", "saumure", 5, RegleDeSavoir.DeuxVoyages), S("saumure-sel", "saumure", 6),
-            S("saumure-anciens", "saumure", 6), S("saumure-mer", "saumure", 6),
-        };
+            new Savoir("savoir-noue-froid", "noue", 3, OuvreVers: "fosse"),
+            new Savoir("savoir-aven-chaleur", "aven", 5, OuvreVers: "faille"),
+            new Savoir("savoir-fosse-sel", "fosse", 7, OuvreVers: "saumure"),
+            new Savoir("savoir-chemin-aven", "gour", 3, MeneVers: "aven"),
+            new Savoir("savoir-chemin-fosse", "aven", 5, MeneVers: "fosse"),
+            new Savoir("savoir-chemin-faille", "fosse", 7, MeneVers: "faille"),
+            new Savoir("savoir-chemin-saumure", "faille", 9, MeneVers: "saumure"),
+            new Savoir("savoir-noue-fouilleurs", "noue", 4, RegleDeSavoir.UneSeuleTribuFouille),
+            new Savoir("savoir-gour-fil", "gour", 5, RegleDeSavoir.TraverserDeuxLieux),
+            new Savoir("savoir-aven-voute", "aven", 6, RegleDeSavoir.Recreuser),
+            new Savoir("savoir-fosse-glace", "fosse", 7, RegleDeSavoir.MettreDansLaGlace),
+            new Savoir("savoir-faille-roche", "faille", 8, RegleDeSavoir.Fondre),
+            new Savoir("savoir-saumure-nuit", "gour", 10, RegleDeSavoir.DeuxVoyages),
+        }.Concat(Especes.Toutes.SelectMany(e => new[]
+        {
+            new Savoir($"savoir-stade-3-{e.Id}", e.Assise, 1, Tribu: e.Id, Stade: 3),
+            new Savoir($"savoir-stade-4-{e.Id}", e.Assise, 2, Tribu: e.Id, Stade: 4),
+        })).ToList();
 
-        static Savoir S(string id, string lieu, int prix, RegleDeSavoir regle = RegleDeSavoir.Aucune, string ouvreVers = null) =>
-            new Savoir("savoir-" + id, lieu, prix, regle, ouvreVers);
+        /// L'évolution de cette tribu à ce stade, III ou IV.
+        public static Savoir DuStade(string tribu, int stade) => ParId($"savoir-stade-{stade}-{tribu}");
 
         static readonly IReadOnlyDictionary<string, Savoir> PAR_ID = Tous.ToDictionary(s => s.Id);
 
@@ -36,6 +42,9 @@ namespace IdlePond.Noyau.Donnees
 
         /// Le savoir que demande la percée vers ce lieu ; null si elle n'en demande pas.
         public static Savoir QuiOuvre(string lieu) => Tous.FirstOrDefault(s => s.OuvreVers == lieu);
+
+        /// Le savoir que demande une expédition vers ce lieu ; null si elle n'en demande pas.
+        public static Savoir QuiMene(string lieu) => Tous.FirstOrDefault(s => s.MeneVers == lieu);
     }
 
     /// <summary>

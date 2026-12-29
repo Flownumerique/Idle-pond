@@ -90,6 +90,9 @@ namespace IdlePond.Noyau.Donnees
             public const string LOIN_DE_LA_PIERRE = "Dans cette vie, tu n’as pas encore rejoint la pierre. Tes peuples captent en attendant, et rien de ce qu’ils ont bâti n’est perdu.";
             public const string ANNONCE_D_OUVRAGE = "{0} : c’est debout. {1}";
             public const string SOURCE_NIVEAU = "ses niveaux au-delà de {0}";
+            public const string SOURCE_SEUILS = "{0} seuils franchis à la pierre";
+            public const string SOURCE_UN_SEUIL = "1 seuil franchi à la pierre";
+            public const string FORCE_DES_SEUILS = "Chaque seuil franchi multiplie le mana de toute la mare par {0}.";
             public const string NIVEAUX = "Autour de la pierre, chaque niveau d’une tribu au-delà de {0} lui donne {1} % de mana en plus, cumulés : la monter vaut le coup.";
             public const string OBJECTIF = "Remplis la réserve de la pierre";
         }

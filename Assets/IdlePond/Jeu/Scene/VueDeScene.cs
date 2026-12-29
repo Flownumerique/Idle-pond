@@ -7,7 +7,7 @@ using IdlePond.Noyau.Donnees;
 
 namespace IdlePond.Jeu.Scene
 {
-    public sealed record VueDEspece(string Id, int Rang, int Niveau);
+    public sealed record VueDEspece(string Id, int Rang, int Niveau, int StadeDessine = 0);
 
     public sealed record VueDePalier(
         int Index,
@@ -132,7 +132,8 @@ namespace IdlePond.Jeu.Scene
                 {
                     var definition = Especes.ParId(palier.Espece);
                     if (etat.Cycle.Especes.TryGetValue(palier.Espece, out var vivante) && vivante.Debloquee && definition != null)
-                        espece = new VueDEspece(definition.Id, definition.Rang, vivante.Niveau);
+                        espece = new VueDEspece(definition.Id, definition.Rang, vivante.Niveau,
+                            StadesDesTribus.StadeDessine(etat, definition.Id, vivante.Niveau));
                 }
                 paliers.Add(new VueDePalier(index, assise.Id, assise.Rang, espece, espece != null && Expeditions.EnVoyage(etat, espece.Id)));
             }
@@ -185,7 +186,7 @@ namespace IdlePond.Jeu.Scene
                 foreach (var p in Paliers)
                 {
                     sb.Append(p.Index).Append(':').Append(p.Assise).Append(':').Append(p.RangDAssise);
-                    if (p.Espece != null) sb.Append(':').Append(p.Espece.Id).Append(':').Append(p.Espece.Rang).Append(':').Append(p.Espece.Niveau);
+                    if (p.Espece != null) sb.Append(':').Append(p.Espece.Id).Append(':').Append(p.Espece.Rang).Append(':').Append(p.Espece.Niveau).Append(':').Append(p.Espece.StadeDessine);
                     if (p.EnVoyage) sb.Append(":v");
                     sb.Append(';');
                 }

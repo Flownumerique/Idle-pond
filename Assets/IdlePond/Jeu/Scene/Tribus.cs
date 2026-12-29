@@ -415,6 +415,9 @@ namespace IdlePond.Jeu.Scene
         /// #141 : en mouvement réduit, la tribu disparaît et reparaît sans traverser la bande.
         public Func<bool> MouvementReduit { get; set; }
 
+        /// Ce seuil de niveau change-t-il le dessin de la tribu ? Dans la boucle, cela dépend de la partie.
+        public Func<string, int, bool> ChangeDeStade { get; set; } = StadesDesTribus.EstUnSeuilDeStade;
+
         /// `presentes` : les tribus convaincues dans cette vie (celles qu'on voit nager).
         public void Recevoir(IEnumerable<EvenementDeJeu> evenements, double instant, ICollection<string> presentes)
         {
@@ -458,8 +461,9 @@ namespace IdlePond.Jeu.Scene
                 }
                 // La mue : une seule par tribu, même si un achat groupé franchit deux stades d'un
                 // coup. En mouvement réduit, le dessin change sans elle.
-                if (e.Genre == GenreDEvenement.SeuilFranchi && e.Sujet != null && presentes.Contains(e.Sujet)
-                    && StadesDesTribus.EstUnSeuilDeStade(e.Sujet, (int)e.Valeur) && !(MouvementReduit?.Invoke() ?? false))
+                if (e.Sujet != null && presentes.Contains(e.Sujet)
+                    && (e.Genre == GenreDEvenement.SeuilFranchi && ChangeDeStade(e.Sujet, (int)e.Valeur)
+                        || e.Genre == GenreDEvenement.TribuEvoluee && StadesDesTribus.TRIBUS_DESSINEES.Contains(e.Sujet)) && !(MouvementReduit?.Invoke() ?? false))
                 {
                     enCours.RemoveAll(r => r.Genre == GenreDeReaction.Mue && r.Source == e.Sujet);
                     enCours.Add(new Reaction(GenreDeReaction.Mue, e.Sujet, instant));

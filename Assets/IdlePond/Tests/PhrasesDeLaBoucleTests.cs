@@ -132,23 +132,30 @@ namespace IdlePond.Tests
         }
 
         [Test]
-        public void Savoirs_et_corail_montrent_le_prochain_et_lui_seul_se_paie()
+        public void Le_corail_montre_le_prochain_et_les_savoirs_tout_ce_qui_se_prend()
         {
-            var e = Changer(Partie(20), b => b with { Savoir = 99, Fragments = 99, LieuxVisites = new[] { "noue" } });
+            var e = Changer(Partie(20), b => b with { Savoir = 4, Fragments = 99, LieuxVisites = new[] { "noue" } });
             Assert.IsTrue(PhrasesDeLaBoucle.SavoirsVisibles(e));
             Assert.IsTrue(PhrasesDeLaBoucle.CorailVisible(e));
-            for (var i = 0; i < 3; i++)
+            void Relire()
             {
-                var savoirs = PhrasesDeLaBoucle.Savoirs(e);
-                Assert.AreEqual(1, savoirs.Count(s => s.Prix != null), "un seul à prendre");
-                e = Voyages.Apprendre(e, savoirs.Single(s => s.Payable).Id);
-                e = Oeuf.Nourrir(e, PhrasesDeLaBoucle.Corail(e).Single(c => c.Payable).Id);
-                Assert.AreEqual(i + 1, BoucleDesReliques.Acquis(e).Savoirs.Count);
-                Assert.AreEqual(i + 1, BoucleDesReliques.Acquis(e).Corail.Count);
-                foreach (var s in savoirs.Concat(PhrasesDeLaBoucle.Corail(e)))
-                    foreach (var phrase in new[] { s.Nom, s.Effet, s.Etat, s.Prix, s.Manque }) Propre(phrase, s.Id);
-                if (PhrasesDeLaBoucle.SuiteDesSavoirs(e) is string suite) { Propre(suite, "suite"); break; }
+                foreach (var s in PhrasesDeLaBoucle.Savoirs(e).Concat(PhrasesDeLaBoucle.Corail(e)))
+                {
+                    foreach (var phrase in new[] { s.Nom, s.Effet, s.Etat, s.Prix, s.Manque, s.Groupe, s.Verbe }) Propre(phrase, s.Id);
+                    if (s.Prix != null) Assert.AreEqual(s.Manque == null, s.Payable, s.Id + " : payable, ou dit pourquoi pas");
+                }
+                Propre(PhrasesDeLaBoucle.SuiteDesSavoirs(e), "suite");
             }
+            Relire();
+            var groupes = PhrasesDeLaBoucle.Savoirs(e).Select(s => s.Groupe).ToList();
+            CollectionAssert.AreEqual(groupes.Distinct().SelectMany(g => groupes.Where(x => x == g)), groupes, "chaque titre une seule fois");
+            Assert.AreEqual(1, PhrasesDeLaBoucle.Corail(e).Count(c => c.Prix != null));
+            Assert.That(PhrasesDeLaBoucle.Savoirs(e).Count(s => s.Payable), Is.GreaterThan(1), "on choisit");
+            e = Voyages.Apprendre(e, "savoir-stade-3-vairon");
+            Assert.That(PhrasesDeLaBoucle.Savoirs(e).Where(s => s.Prix != null).Select(s => s.Id),
+                Does.Contain("savoir-stade-4-vairon").And.No.Member("savoir-stade-3-vairon"));
+            e = Oeuf.Nourrir(e, PhrasesDeLaBoucle.Corail(e).Single(c => c.Payable).Id);
+            Relire();
         }
 
         [Test]

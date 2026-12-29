@@ -23,6 +23,8 @@ namespace IdlePond.Jeu.UI
 
         public static string Niveaux() => R(T.NIVEAUX, Constantes.NIVEAU_DU_ROYAUME, Format.Pourcent(Constantes.FORCE_PAR_NIVEAU_AU_ROYAUME));
 
+        public static string Seuils() => R(T.FORCE_DES_SEUILS, TextesDeLaBoucle.N(Constantes.FORCE_D_UN_SEUIL));
+
         public static string Seuil(EtatJeu etat) => R(T.SEUILS, Math.Min(etat.Permanent.Offrandes + 1, Constantes.PALIERS_DU_ROYAUME), Constantes.PALIERS_DU_ROYAUME);
 
         public static string Reserve(EtatJeu etat) => R(T.RESERVE, Format.Montant(Royaume.Lire(etat).Reserve), Format.Montant(Royaume.PrixDuPalier(etat)));
@@ -47,7 +49,7 @@ namespace IdlePond.Jeu.UI
             if (chantier == null) avancee = royaume.Ouvrages.Count == RegistreDesOuvrages.Tous.Count ? T.CHANTIERS_FINIS : T.CHANTIER_VIDE;
             else
             {
-                var fait = Pour100(Progression.Part(royaume.Avancee, Royaume.PrixDeLOuvrage(chantier)));
+                var fait = Pour100(Progression.Part(royaume.Avancee, Royaume.PrixDeLOuvrage(etat, chantier)));
                 var secondes = Royaume.SecondesDuChantier(etat);
                 avancee = double.IsInfinity(secondes) ? R(T.CHANTIER_AVANCE, fait) : R(T.CHANTIER_TEMPS, fait, Format.Duree(secondes));
             }

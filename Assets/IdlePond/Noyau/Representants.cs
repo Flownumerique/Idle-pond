@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using IdlePond.Noyau.Donnees;
 using static IdlePond.Noyau.BoucleDesReliques;
 
 namespace IdlePond.Noyau
@@ -8,7 +9,7 @@ namespace IdlePond.Noyau
     /// <summary>
     /// IdlePond — le représentant de l'eau basse (2026-12-28 ; design des segments, §6). Le premier des cinq.
     ///
-    /// La première expédition le ramène (`Voyages.Arriver`). Son eau se vide : le joueur lui cède une part du
+    /// Une expédition le ramène quand tout ce qui l'attire est réuni (`Attire`). Son eau se vide : le joueur lui cède une part du
     /// mana qui arrive, qu'il choisit et change quand il veut. Ce qu'il a donné passe les vies. L'eau remontée,
     /// il s'installe pour toujours : le début de chaque vie va plus vite, et son peuple rejoint le royaume.
     /// Le trajet se refait en entier : il l'accélère, il n'en saute rien.
@@ -27,8 +28,17 @@ namespace IdlePond.Noyau
 
         static EtatJeu Poser(EtatJeu etat, EtatRepresentant r) => Avec(etat, Acquis(etat) with { EauBasse = r });
 
-        /// Une expédition rentre : la première ne revient pas seule.
-        public static EtatJeu Rencontrer(EtatJeu etat) => !Active(etat) || Rencontre(etat) ? etat : Poser(etat, new EtatRepresentant(0, 0));
+        /// <summary>
+        /// Ce qui le fait venir : des loches montées dans cette vie, une tribu de la Noue évoluée, et des reliques de
+        /// la Noue trouvées un jour. Caché, sans indice : décision de l'auteur, 2026-12-29.
+        /// </summary>
+        public static bool Attire(EtatJeu etat) =>
+            etat.Cycle.Especes.TryGetValue("loche", out var loches) && loches.Debloquee && loches.Niveau >= Constantes.NIVEAU_DES_LOCHES_POUR_L_EAU_BASSE
+            && Especes.DeLAssise("noue").Any(e => StadeAchete(etat, e.Id) >= 3)
+            && Reliques.DuLieu("noue").Count(r => etat.Permanent.ReliquesTrouvees.Contains(r.Id)) >= Constantes.RELIQUES_DE_LA_NOUE_POUR_L_EAU_BASSE;
+
+        /// Une expédition rentre. Si tout y est, elle ne revient pas seule.
+        public static EtatJeu Rencontrer(EtatJeu etat) => !Active(etat) || Rencontre(etat) || !Attire(etat) ? etat : Poser(etat, new EtatRepresentant(0, 0));
 
         /// Choisir la part du mana qu'on lui cède.
         public static EtatJeu Ceder(EtatJeu etat, double part) =>

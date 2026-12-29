@@ -214,7 +214,7 @@ namespace IdlePond.Noyau
         {
             var declenches = new List<string>(); var retours = new List<RetourDExpedition>(); var fouillees = new List<string>();
             var ecoule = 0.0;
-            etat = BoucleDesReliques.Entrer(etat);
+            etat = Royaume.Mesurer(BoucleDesReliques.Entrer(etat));
             while (true)
             {
                 etat = Fouilles.Preparer(etat);

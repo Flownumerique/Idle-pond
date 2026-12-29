@@ -89,5 +89,22 @@ namespace IdlePond.Tests
                 for (var rang = 0; rang < 6; rang++)
                     Assert.That(StadesDesTribus.LueurDeLaMue(rang, 6, t), Is.InRange(0.0, 1.0));
         }
+
+        [Test, Description("dans la boucle des reliques, le niveau n'ouvre que le stade II ; le III et le IV se paient en savoir et restent")]
+        public void Dans_la_boucle_le_III_et_le_IV_se_paient()
+        {
+            var avant = Reducteur.EtatInitial(1, Constantes.NOMBRE_DE_PALIERS, Constantes.REGLAGE_CANONIQUE with { BoucleDesReliques = false });
+            Assert.That(StadesDesTribus.StadeDessine(avant, "vairon", 60), Is.EqualTo(StadesDesTribus.CIVILISE), "le jeu livré ne change pas");
+            var e = Reducteur.EtatInitial(1, Constantes.NOMBRE_DE_PALIERS, Constantes.REGLAGE_CANONIQUE with { BoucleDesReliques = true });
+            Assert.That(StadesDesTribus.StadeDessine(e, "vairon", 9), Is.EqualTo(StadesDesTribus.SAUVAGE));
+            Assert.That(StadesDesTribus.StadeDessine(e, "vairon", 60), Is.EqualTo(StadesDesTribus.EVEILLE));
+            Assert.That(StadesDesTribus.EstUnSeuilDeStade(e, "vairon", 10), Is.True);
+            Assert.That(StadesDesTribus.EstUnSeuilDeStade(e, "vairon", 25), Is.False);
+            var trois = BoucleDesReliques.Avec(e, BoucleDesReliques.Acquis(e) with { Savoirs = new[] { "savoir-stade-3-vairon" } });
+            Assert.That(StadesDesTribus.StadeDessine(trois, "vairon", 1), Is.EqualTo(StadesDesTribus.ORGANISE));
+            Assert.That(StadesDesTribus.EstUnSeuilDeStade(trois, "vairon", 10), Is.False);
+            var evenement = IdlePond.Jeu.Evenements.Entre(e, trois).Single();
+            Assert.That(evenement, Is.EqualTo(new IdlePond.Jeu.EvenementDeJeu(IdlePond.Jeu.GenreDEvenement.TribuEvoluee, "vairon", 3)));
+        }
     }
 }

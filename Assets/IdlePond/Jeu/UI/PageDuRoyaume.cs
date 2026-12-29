@@ -31,6 +31,7 @@ namespace IdlePond.Jeu.UI
             racine.Add(tete);
             racine.Add(Elements.Texte("doux sm", T.INTRO));
             racine.Add(Elements.Texte("doux sm", PhrasesDuRoyaume.Niveaux()));
+            racine.Add(Elements.Texte("doux sm", PhrasesDuRoyaume.Seuils()));
 
             var pierre = Elements.Conteneur("carte", "royaume-reserve");
             reserve = Ajouter(pierre, "titre base");

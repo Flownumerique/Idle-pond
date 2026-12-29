@@ -162,6 +162,7 @@ namespace IdlePond.Jeu.UI
             {
                 case Voyages.Refus.DejaEnVoyage:
                     return R(B.VOYAGE_DEJA, Format.Capitale(Format.NomDeLEspece(Voyages.EnCours(etat)[0].Espece)));
+                case Voyages.Refus.SansChemin: return B.VOYAGE_SANS_CHEMIN;
                 case Voyages.Refus.LieuFouille: return B.VOYAGE_LIEU_FOUILLE;
                 case Voyages.Refus.MemeLieu: return B.VOYAGE_MEME_LIEU;
                 default: return null;
@@ -184,33 +185,45 @@ namespace IdlePond.Jeu.UI
 
         /* ─── Savoirs et corail : la même liste ──────────────────────────────── */
 
-        /// `Etat` : appris ou nourri, sinon null. `Prix` et `Manque` : seulement pour le prochain.
-        public sealed record Entree(string Id, string Nom, string Effet, string Etat, string Prix, string Manque, bool Payable);
+        /// `Etat` : appris ou nourri, sinon null. `Prix` et `Manque` : seulement pour ce qui reste à prendre.
+        /// `Groupe` : le titre au-dessus ; `Verbe` : celui du bouton, sinon celui de la page.
+        public sealed record Entree(string Id, string Nom, string Effet, string Etat, string Prix, string Manque, bool Payable, string Groupe = null, string Verbe = null);
 
-        /// Ceux qu'on sait, et le prochain s'il se montre : la suite reste à découvrir.
+        /// Ce que le savoir peut acheter, par genre, puis ce qu'on a déjà. Une tribu ne montre que son prochain stade.
         public static IReadOnlyList<Entree> Savoirs(EtatJeu etat)
         {
             var acquis = BoucleDesReliques.Acquis(etat);
             var liste = new List<Entree>();
-            var suivant = Voyages.Suivant(etat);
-            if (suivant != null && Voyages.SeMontre(etat, suivant))
-            {
-                var effet = TextesDeLaBoucle.EffetDuSavoir(suivant);
-                if (suivant.OuvreVers != null) effet += " " + R(B.SAVOIR_OUVRE, Format.NomDeLAssise(suivant.OuvreVers));
-                liste.Add(new Entree(suivant.Id, TextesDeLaBoucle.NomDuSavoir(suivant.Id), effet, null, R(B.SAVOIR_PRIX, suivant.Prix),
-                    acquis.Savoir >= suivant.Prix ? null : R(B.SAVOIR_MANQUE, suivant.Prix - acquis.Savoir), Voyages.PeutApprendre(etat, suivant)));
-            }
-            foreach (var s in RegistreDesSavoirs.Tous.Where(s => acquis.Savoirs.Contains(s.Id)).Reverse())
-                liste.Add(new Entree(s.Id, TextesDeLaBoucle.NomDuSavoir(s.Id), TextesDeLaBoucle.EffetDuSavoir(s), B.SAVOIR_SU, null, null, false));
+            foreach (var groupe in new[] { B.SAVOIRS_LIEUX, B.SAVOIRS_CHEMINS, B.SAVOIRS_TRIBUS, B.SAVOIRS_AMELIORATIONS })
+                foreach (var s in RegistreDesSavoirs.Tous.Where(s => GroupeDuSavoir(s) == groupe && !BoucleDesReliques.A(etat, s) && Voyages.SeMontre(etat, s)))
+                {
+                    var niveau = 0;
+                    if (s.Tribu != null)
+                    {
+                        // Une tribu qui n'est pas là dans cette vie ne se propose pas.
+                        if (!etat.Cycle.Especes.TryGetValue(s.Tribu, out var v) || !v.Debloquee) continue;
+                        niveau = v.Niveau;
+                        }
+                    var manque = niveau < Voyages.NiveauDemande(s) ? R(B.SAVOIR_NIVEAU, Voyages.NiveauDemande(s))
+                        : acquis.Savoir < s.Prix ? R(B.SAVOIR_MANQUE, s.Prix - acquis.Savoir) : null;
+                    liste.Add(new Entree(s.Id, TextesDeLaBoucle.NomDuSavoir(s.Id), TextesDeLaBoucle.EffetDuSavoir(s), null, R(B.SAVOIR_PRIX, s.Prix),
+                        manque, Voyages.PeutApprendre(etat, s), groupe, s.Tribu != null ? B.SAVOIR_EVOLUER : null));
+                }
+            foreach (var s in RegistreDesSavoirs.Tous.Where(s => BoucleDesReliques.A(etat, s)).Reverse())
+                liste.Add(new Entree(s.Id, TextesDeLaBoucle.NomDuSavoir(s.Id), TextesDeLaBoucle.EffetDuSavoir(s), B.SAVOIR_SU, null, null, false, B.SAVOIRS_ACQUIS));
             return liste;
         }
 
-        /// Ce que la page des savoirs dit sous sa liste : où apprendre la suite, ou que tout est su.
+        static string GroupeDuSavoir(Savoir s) => s.OuvreVers != null ? B.SAVOIRS_LIEUX : s.MeneVers != null ? B.SAVOIRS_CHEMINS
+            : s.Tribu != null ? B.SAVOIRS_TRIBUS : B.SAVOIRS_AMELIORATIONS;
+
+        /// Ce que la page des savoirs dit sous sa liste : où en trouver d'autres, ou que tout est su.
         public static string SuiteDesSavoirs(EtatJeu etat)
         {
-            var suivant = Voyages.Suivant(etat);
-            if (suivant == null) return B.SAVOIRS_TOUS;
-            return Voyages.SeMontre(etat, suivant) ? null : R(B.SAVOIR_PLUS_LOIN, Format.NomDeLAssise(suivant.Lieu));
+            if (Voyages.ToutSu(etat)) return B.SAVOIRS_TOUS;
+            var profond = BoucleDesReliques.Acquis(etat).LieuxVisites.Select(l => Assises.ParId(l).Rang).DefaultIfEmpty(0).Max();
+            var suivant = Assises.Toutes.FirstOrDefault(a => a.Rang == profond + 1);
+            return suivant == null ? null : R(B.SAVOIR_PLUS_LOIN, Format.NomDeLAssise(suivant.Id));
         }
 
         public static IReadOnlyList<Entree> Corail(EtatJeu etat)

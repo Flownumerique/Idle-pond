@@ -39,6 +39,10 @@ namespace IdlePond.Noyau
         // production, ajoutés le 2026-12-28 : les niveaux qui comptent plus autour de la pierre, et l'heure du
         // réveil. Visibles au détail seulement quand ils ne sont pas neutres.
         MultiplicateurDuRoyaume, MultiplicateurDuReveil,
+        // 2026-12-29 : la tribu a évolué au stade III.
+        MultiplicateurDuStade,
+        // 2026-12-29 : les seuils franchis au royaume.
+        MultiplicateurDesSeuils,
     }
 
     public enum CapaciteId
@@ -207,11 +211,13 @@ namespace IdlePond.Noyau
     /// toute la mare (1 pour une relique de règle), `Travail` ce que demande la première fouille.
     public sealed record CaviteAFouiller(string Id, string Lieu, int Rang, string Relique, double Force, RegleDeRelique Regle, double Travail, int Fragments);
 
-    /// Ce que change un savoir, en plus de multiplier.
+    /// Ce que change une amélioration payée en savoir.
     public enum RegleDeSavoir { Aucune, UneSeuleTribuFouille, TraverserDeuxLieux, Recreuser, MettreDansLaGlace, Fondre, DeuxVoyages }
 
-    /// Un savoir, acquis pour toujours. `OuvreVers` : le lieu dont la percée le demande, ou null.
-    public sealed record Savoir(string Id, string Lieu, int Prix, RegleDeSavoir Regle, string OuvreVers);
+    /// Un achat payé en savoir, acquis pour toujours : une zone (`OuvreVers`, le lieu dont la percée le demande),
+    /// une expédition (`MeneVers`), l'évolution d'une tribu (`Tribu` et `Stade`) ou une règle. Un seul à la fois.
+    public sealed record Savoir(string Id, string Lieu, int Prix, RegleDeSavoir Regle = RegleDeSavoir.Aucune,
+        string OuvreVers = null, string MeneVers = null, string Tribu = null, int Stade = 0);
 
     public enum EffetDeCorail { UneGardeDePlus, DeuxFouilles, ReprisesSeules, MoitieDeLEau, Paires }
 
@@ -284,7 +290,9 @@ namespace IdlePond.Noyau
 
     /// Ce que le royaume garde pour toujours. `Taches` par lieu, absent = capter ; `Avancee` : celle du
     /// chantier en cours. Les paliers franchis sont `EtatPermanent.Offrandes`, que lit le récit.
-    public sealed record EtatRoyaume(Decimal Reserve, Decimal Avancee, IReadOnlyDictionary<string, Tache> Taches, IReadOnlyList<string> Ouvrages)
+    public sealed record EtatRoyaume(Decimal Reserve, Decimal Avancee, IReadOnlyDictionary<string, Tache> Taches, IReadOnlyList<string> Ouvrages,
+        // Ce que la mare produisait par seconde la première fois à la pierre : l'échelle de ses prix. Null avant.
+        Decimal? Mesure = null)
     {
         public static readonly EtatRoyaume VIDE = new EtatRoyaume(Decimal.Zero, Decimal.Zero, new Dictionary<string, Tache>(), new string[0]);
     }
@@ -461,7 +469,11 @@ namespace IdlePond.Noyau
         // 2026-12-27, la boucle des reliques : elles valent alors pour toute la mare.
         ReliquesDeLaMare, Savoir, Fouille,
         // 2026-12-28 : le niveau d'une tribu au royaume, l'heure du réveil.
-        Royaume, Reveil }
+        Royaume, Reveil,
+        // 2026-12-29 : le stade où la tribu a évolué.
+        Stade,
+        // 2026-12-29 : combien de seuils franchis au royaume.
+        Seuils }
 
     /// Une structure, jamais une phrase : le noyau ne fabrique aucun texte d'écran.
     /// `Valeur` est le niveau, le palier, le nombre d'espèces, les paliers ouverts,

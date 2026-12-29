@@ -93,8 +93,22 @@ namespace IdlePond.Noyau
             return force;
         }
 
-        public static double ForceDuSavoir(EtatJeu etat) =>
-            Active(etat) ? Math.Pow(Constantes.FORCE_D_UN_SAVOIR, Acquis(etat).Savoirs.Count) : 1;
+        /* ─── L'évolution des tribus (2026-12-29) ────────────────────────────── */
+
+        public static bool A(EtatJeu etat, Savoir savoir) => savoir != null && Active(etat) && Acquis(etat).Savoirs.Contains(savoir.Id);
+
+        /// Le stade payé en savoir : 3, 4, ou 0. Il reste d'une vie à l'autre, quel que soit le niveau.
+        public static int StadeAchete(EtatJeu etat, string tribu) =>
+            A(etat, RegistreDesSavoirs.DuStade(tribu, 4)) ? 4 : A(etat, RegistreDesSavoirs.DuStade(tribu, 3)) ? 3 : 0;
+
+        /// Ce que gagne la tribu elle-même.
+        public static double ForceDuStade(EtatJeu etat, Espece espece) => StadeAchete(etat, espece.Id) >= 3 ? Constantes.FORCE_DU_STADE_III : 1;
+
+        public static int TribusAuStadeIV(EtatJeu etat) =>
+            Active(etat) ? Acquis(etat).Savoirs.Count(id => RegistreDesSavoirs.ParId(id)?.Stade == 4) : 0;
+
+        /// Ce que les tribus au stade IV font à toute la mare.
+        public static double ForceDuSavoir(EtatJeu etat) => Math.Pow(Constantes.FORCE_DU_STADE_IV, TribusAuStadeIV(etat));
 
         /* ─── Les percées ────────────────────────────────────────────────────── */
 
@@ -151,9 +165,8 @@ namespace IdlePond.Noyau
             var profondeur = Math.Max(etat.Permanent.ProfondeurMaxAtteinte, etat.Cycle.PaliersOuverts);
             var depasses = Assises.Toutes.Where(a => a.IndexPremierPalier + a.NombreDePaliers <= profondeur).Select(a => a.Id).ToList();
             var atteints = Assises.Toutes.Where(a => a.IndexPremierPalier < profondeur).Select(a => a.Id).ToList();
-            // Ce que demandait la percée du dernier lieu atteint, et tout ce qui la précède.
-            var dernierMur = RegistreDesSavoirs.Tous.Select((s, i) => (s, i)).Where(x => x.s.OuvreVers != null && atteints.Contains(x.s.OuvreVers)).Select(x => x.i + 1).DefaultIfEmpty(0).Max();
-            var savoirs = RegistreDesSavoirs.Tous.Where((s, i) => i < dernierMur || depasses.Contains(s.Lieu)).Select(s => s.Id).ToList();
+            // Les zones et les expéditions des lieux atteints, et tout ce qui s'apprenait dans les lieux dépassés.
+            var savoirs = RegistreDesSavoirs.Tous.Where(s => atteints.Contains(s.OuvreVers ?? s.MeneVers) || depasses.Contains(s.Lieu)).Select(s => s.Id).ToList();
 
             var souffle = etat.Permanent.Souffle;
             var ameliorations = etat.Permanent.AmeliorationsDeRenaissance;

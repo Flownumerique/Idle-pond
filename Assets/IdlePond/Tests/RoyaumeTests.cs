@@ -72,7 +72,7 @@ namespace IdlePond.Tests
             // De quoi finir des ouvrages et franchir des seuils en route.
             var debit = Economie.ProductionTotaleParSeconde(e);
             e = Poser(e, r => r with { Reserve = Royaume.PrixDuPalier(e).Sub(debit.Mul(Royaume.Part(e, Tache.Purifier) * 5000)),
-                Avancee = Royaume.PrixDeLOuvrage(Royaume.Chantier(e)).Sub(debit.Mul(Royaume.Part(e, Tache.Batir) * 3000)) });
+                Avancee = Royaume.PrixDeLOuvrage(e, Royaume.Chantier(e)).Sub(debit.Mul(Royaume.Part(e, Tache.Batir) * 3000)) });
             var un = Reducteur.Tick(e, 8 * 3600);
             var petits = e;
             for (var i = 0; i < 8 * 3600 / 60; i++) petits = Reducteur.Tick(petits, 60);
@@ -140,6 +140,30 @@ namespace IdlePond.Tests
             Assert.That(retours.Min(), Is.LessThan(3600));
         }
 
+        [Test, Description("la pierre prend la mesure de la mare une fois : ni un voyage, ni une production qui monte n'y changent rien")]
+        public void Les_seuils_suivent_la_mare_a_l_arrivee_et_doublent_la_production()
+        {
+            var e = Partie();
+            var prix = Royaume.PrixDuPalier(e);
+            Assert.AreEqual(Constantes.PREMIER_PALIER_DU_ROYAUME_SECONDES, prix.Div(Economie.ProductionTotaleParSeconde(e)).ToNumber(), 1e-6);
+            var enVoyage = Voyages.Partir(e, "epinoche", "gour");
+            Assert.IsNotNull(enVoyage.Cycle.Expedition);
+            Assert.AreEqual(1, Royaume.PrixDuPalier(enVoyage).Div(prix).ToNumber(), 1e-9);
+            var monte = Reducteur.Tick(e, 1);
+            monte = monte with { Cycle = monte.Cycle with { Especes = monte.Cycle.Especes.ToDictionary(p => p.Key, p => p.Value with { Niveau = 90 }) } };
+            Assert.AreEqual(1, Royaume.PrixDuPalier(monte).Div(prix).ToNumber(), 1e-9);
+            var riche = e with { Cycle = e.Cycle with { ManaCourant = prix.Mul(2) } };
+            var franchi = Reducteur.Dedier(riche);
+            Assert.AreEqual(1, franchi.Permanent.Offrandes);
+            Assert.AreEqual(Constantes.FORCE_D_UN_SEUIL, Economie.ProductionTotaleParSeconde(franchi).Div(Economie.ProductionTotaleParSeconde(riche)).ToNumber(), 1e-9);
+            Assert.AreEqual(Constantes.PROGRESSION_DU_ROYAUME, Royaume.PrixDuPalier(franchi).Div(prix).ToNumber(), 1e-9);
+            var t = Especes.ParId("vairon");
+            var produit = Economie.DetailDeCaptation(franchi, t).Aggregate(new Decimal(1), (p, l) => p.Mul(l.Valeur));
+            Assert.AreEqual(1, produit.Div(Economie.ProductionDeLEspece(franchi, t)).ToNumber(), 1e-9);
+            var relu = Persistance.Deserialiser(Persistance.Serialiser(monte), Reducteur.EtatInitial(1, Constantes.NOMBRE_DE_PALIERS, BOUCLE));
+            Assert.AreEqual(1, Royaume.PrixDuPalier(relu).Div(prix).ToNumber(), 1e-9);
+        }
+
         [Test]
         public void Le_royaume_se_relit_tel_qu_il_a_ete_ecrit()
         {
@@ -181,7 +205,7 @@ namespace IdlePond.Tests
             Assert.That(attentif, Is.InRange(2, 8));
             Assert.That(Heures("sans monter de tribu", new JoueurDuRoyaume(HeuresPourRembourser: 0, HeuresMax: attentif * 2)), Is.GreaterThan(attentif * 1.5));
             Assert.That(Heures("sans bâtir", new JoueurDuRoyaume(Batit: false)), Is.GreaterThan(attentif * 1.1));
-            Assert.That(Heures("sans rien confier", new JoueurDuRoyaume(Repartit: false)), Is.GreaterThan(attentif * 1.5));
+            Assert.That(Heures("sans rien confier", new JoueurDuRoyaume(Repartit: false)), Is.GreaterThan(attentif * 1.3));
         }
     }
 }

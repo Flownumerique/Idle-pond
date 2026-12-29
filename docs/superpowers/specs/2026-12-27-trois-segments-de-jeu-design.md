@@ -36,7 +36,8 @@ est remplacé : cette somme aurait payé presque toute la descente, contre la d�
 
 ## 0 bis. Dépenser le savoir (décisions de l'auteur, 2026-12-29)
 
-**Statut : proposé et simulé sur une copie, pas encore codé dans le jeu.** Décisions de l'auteur :
+**Statut : achats et rencontre de l'eau basse codés, éteints** (`Reglage.BoucleDesReliques`). Les quatre autres
+représentants restent à concevoir et à coder. Décisions de l'auteur :
 
 1. Le savoir est une **monnaie qu'on dépense où l'on veut** : faire évoluer une tribu à un stade supérieur, ouvrir une nouvelle
    zone, une nouvelle expédition ou une amélioration. Ceci remplace la liste de vingt-quatre savoirs achetés dans l'ordre.
@@ -44,7 +45,10 @@ est remplacé : cette somme aurait payé presque toute la descente, contre la d�
 3. Un représentant n'arrive **pas forcément à la première expédition** : il a des **conditions cachées** (niveau d'une tribu,
    reliques trouvées…) qui lient les systèmes entre eux. Ceci remplace le point 3 du §0 et la rencontre déjà codée de l'eau basse.
 
-### Les quatre achats [appel] [P]
+4. **Le jeu ne donne aucun indice** sur les conditions cachées.
+5. **Le stade II reste gratuit**, ouvert par le niveau ; le III et le IV se paient en savoir. Prix ci-dessous acceptés.
+
+### Les quatre achats [P]
 
 | Achat | Prix en savoir | Condition | Effet |
 |---|---|---|---|
@@ -61,22 +65,21 @@ au niveau, gratuitement. Un stade III ou IV sans dessin (neuf tribus) agit quand
 
 | Ce que le joueur achète d'abord | Temps |
 |---|---|
-| Les tribus | 25,3 h |
-| Ce qui rapporte le plus | 27,0 h |
-| Au hasard | 27,2 h |
-| Les améliorations | 31,8 h |
+| Les tribus | 25,6 h |
+| Ce qui rapporte le plus | 26,4 h |
+| Au hasard | 27,4 h |
+| Les améliorations | 29,6 h |
 
-Avec la liste actuelle dans l'ordre : 24,3 h. Dans tous les cas simulés, le joueur achète d'abord la zone qui le bloque. Les
-services des représentants ne sont pas simulés, sauf celui de l'eau basse, encore ramené par la première expédition.
+Mesuré dans le jeu (`RESULTATS.md`, Finding 33). Le joueur simulé achète toujours d'abord le lieu qui le bloque.
 
 ### Les conditions cachées des représentants [appel] [P]
 
-Vérifiées au retour d'une expédition : c'est toujours elle qui ramène le représentant. Le jeu ne montre pas la liste ; il donne un
-indice, par exemple « Les loches écoutent quelque chose sous la vase ».
+Vérifiées au retour d'une expédition : c'est toujours elle qui ramène le représentant. Rien à l'écran ne les annonce.
+L'heure est mesurée dans le jeu pour l'eau basse, sur une copie pour les autres.
 
 | Représentant | Conditions | Remplies à |
 |---|---|---|
-| Eau basse | les loches au niveau 100, une tribu de la Noue au stade III, trois reliques de la Noue trouvées | 15,5 à 24,4 h |
+| Eau basse | les loches au niveau 100, une tribu de la Noue au stade III, trois reliques de la Noue trouvées | 14,6 à 23,4 h |
 | Eau d'orage | l'Aven visité, une de ses tribus au stade IV, trois de ses reliques trouvées | 15,2 à 26,3 h |
 | Eau prise | la Fosse visitée, deux de ses tribus au stade III, deux de ses reliques trouvées, une relique éveillée | 18,8 à 26,4 h |
 | Eau rouge | la Faille visitée, une de ses tribus au stade III, huit reliques brisées | 20,8 à 27,3 h |
@@ -357,6 +360,9 @@ Jusqu'ici, tout mana gagné était aussitôt dépensé. Ici, pour la première f
 | **Bâtir** | élève les ouvrages du royaume | la Fosse, la Faille |
 | **Veiller** | garde le rendement stable quand la population grandit | l'Aven, les représentants |
 | **Purifier** | une part du mana dédié compte davantage | la Saumure |
+
+**Les seuils** (2026-12-29) [appel] : la pierre prend la mesure de la mare à la première arrivée, et chaque seuil franchi double la
+production. Sans cela, la phase durait de moins d'une heure à plus de cinquante, selon la dernière vie du joueur.
 
 Pas de famine, de révolte ni de perte : une mauvaise répartition ralentit, elle ne punit pas.
 

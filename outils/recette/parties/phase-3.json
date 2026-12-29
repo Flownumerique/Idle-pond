@@ -66,12 +66,12 @@
       },
       "creuxDemandes": 0,
       "expedition": {
-        "espece": "neonelle",
-        "lieu": "aven",
-        "secondesRestantes": "900",
-        "manaPromis": "3.668141542554629e20",
+        "espece": "vairon",
+        "lieu": "noue",
+        "secondesRestantes": "600",
+        "manaPromis": "5.213030062651779e18",
         "rendementPourcent": 99,
-        "base": "3.7051934773279083e20",
+        "base": "5.265686931971493e18",
         "but": "Apprendre",
         "vie": 13
       },

@@ -45,6 +45,8 @@ namespace IdlePond.Jeu
         /// Une tribu revient d'expédition (#141). `Sujet` : son identifiant ; `Valeur` : 1 si elle
         /// rapporte une relique, 0 sinon.
         ExpeditionRevenue,
+        /// Une tribu évolue, payée en savoir (2026-12-29). `Sujet` : son identifiant ; `Valeur` : son stade, 3 ou 4.
+        TribuEvoluee,
     }
 
     /// <summary>
@@ -104,6 +106,12 @@ namespace IdlePond.Jeu
             foreach (var espece in voyagesAvant.Except(voyagesApres))
                 Noter(GenreDEvenement.ExpeditionRevenue, espece, apres.Cycle.Reliques.Count > avant.Cycle.Reliques.Count ? 1 : 0);
             foreach (var espece in voyagesApres.Except(voyagesAvant)) Noter(GenreDEvenement.ExpeditionPartie, espece);
+
+            var savoirsAvant = BoucleDesReliques.Acquis(avant).Savoirs;
+            var savoirsApres = BoucleDesReliques.Acquis(apres).Savoirs;
+            if (!ReferenceEquals(savoirsAvant, savoirsApres))
+                foreach (var savoir in savoirsApres.Except(savoirsAvant).Select(RegistreDesSavoirs.ParId).Where(s => s?.Tribu != null))
+                    Noter(GenreDEvenement.TribuEvoluee, savoir.Tribu, savoir.Stade);
 
             for (var palier = avant.Cycle.PaliersOuverts; palier < apres.Cycle.PaliersOuverts; palier += 1)
                 Noter(GenreDEvenement.CreuxOuvert, null, palier);

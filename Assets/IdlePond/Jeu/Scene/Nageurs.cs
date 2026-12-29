@@ -76,8 +76,8 @@ namespace IdlePond.Jeu.Scene
                 if (p.Espece == null) continue;
                 var cadre = Gabarits.CadreDEspece(p.Espece.Rang);
                 var largeur = cadre.Largeur;
-                // Le dessin de la troupe suit le stade de la tribu (option D, provisoirement par niveau).
-                var images = catalogue.ImagesDeLEspece(p.Espece.Id, StadesDesTribus.StadeDessine(p.Espece.Id, p.Espece.Niveau));
+                // Le dessin de la troupe suit le stade de la tribu (`StadesDesTribus`).
+                var images = catalogue.ImagesDeLEspece(p.Espece.Id, p.Espece.StadeDessine);
                 var effectif = VueDeScene.EffectifDesPoissons(p.Espece.Niveau);
                 var accroche = p.Espece.Id == Tribus.LAMPROIE;
                 var absent = p.EnVoyage;

@@ -35,6 +35,7 @@ namespace IdlePond.Jeu
                     return IntensiteDeRetour.Exceptionnel;
                 case GenreDEvenement.SeuilFranchi:
                 case GenreDEvenement.EspeceConvaincue:
+                case GenreDEvenement.TribuEvoluee:
                 case GenreDEvenement.HerosGrandi:
                 case GenreDEvenement.TechniqueApprise:
                 case GenreDEvenement.SuccesObtenu:

@@ -8,9 +8,9 @@ using B = IdlePond.Noyau.Donnees.TextesDeLaBoucle.Ecran;
 namespace IdlePond.Jeu.UI
 {
     /// <summary>
-    /// Une page de l'œuf où l'on prend, dans l'ordre, ce qui reste pour toujours (étape 2, 2026-12-27) :
-    /// les savoirs, payés en savoir, et le corail, nourri de fragments. En tête la réserve, puis le
-    /// prochain avec son bouton, puis ceux qu'on a. La liste ne se refait que si ce qu'elle dit change.
+    /// Une page de l'œuf où l'on prend ce qui reste pour toujours (étape 2, 2026-12-27) : ce qui se paie en
+    /// savoir, dans l'ordre qu'on veut (2026-12-29), et le corail, nourri de fragments dans l'ordre. En tête la
+    /// réserve, puis ce qu'on peut prendre, puis ce qu'on a. La liste ne se refait que si ce qu'elle dit change.
     /// </summary>
     public sealed class PageDAcquis
     {
@@ -71,8 +71,11 @@ namespace IdlePond.Jeu.UI
             if (cle == signature) return;
             signature = cle;
             liste.Clear();
+            string groupe = null;
             foreach (var entree in lues)
             {
+                if (entree.Groupe != groupe && entree.Groupe != null) liste.Add(Elements.Texte("titre doux base", entree.Groupe));
+                groupe = entree.Groupe;
                 var carte = Elements.Conteneur("carte", nom + "-" + entree.Id);
                 var tete = Elements.Conteneur("rangee entre");
                 tete.Add(Elements.Texte("titre base", entree.Nom));
@@ -84,7 +87,7 @@ namespace IdlePond.Jeu.UI
                 {
                     var id = entree.Id;
                     var bouton = Elements.Conteneur("bouton bouton-souffle", nom + "-prendre");
-                    bouton.Add(Elements.Texte("base", verbe));
+                    bouton.Add(Elements.Texte("base", entree.Verbe ?? verbe));
                     Elements.Marquer(bouton, "inactif", !entree.Payable);
                     if (entree.Payable) bouton.AddManipulator(new Clic(() => prendre?.Invoke(id)));
                     carte.Add(bouton);

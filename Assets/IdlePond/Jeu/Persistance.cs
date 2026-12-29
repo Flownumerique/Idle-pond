@@ -414,6 +414,7 @@ namespace IdlePond.Jeu
                     ["taches"] = Table(b.Royaume.Taches, t => new JValue(t.ToString())),
                     ["ouvrages"] = Textes(b.Royaume.Ouvrages),
                 };
+            if (b.Royaume?.Mesure is Decimal mesure) o["royaume"]["mesure"] = SerialiserDecimal(mesure);
             return o;
         }
 
@@ -426,7 +427,8 @@ namespace IdlePond.Jeu
             return new EtatRoyaume(positif(o["reserve"]), positif(o["avancee"]),
                 LireTable(o["taches"], RegistreDesOuvrages.PEUPLES,
                     v => Enum.TryParse<Tache>((string)(v as JValue), out var t) && Enum.IsDefined(typeof(Tache), t) ? t : Tache.Capter, t => t != Tache.Capter),
-                RegistreDesOuvrages.Tous.Select(x => x.Id).TakeWhile(lus.Contains).ToArray());
+                RegistreDesOuvrages.Tous.Select(x => x.Id).TakeWhile(lus.Contains).ToArray(),
+                positif(o["mesure"]) is var mesure && mesure.Gt(0) ? mesure : (Decimal?)null);
         }
 
         static EtatRepresentant LireLEauBasse(JToken jeton)

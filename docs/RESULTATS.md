@@ -921,3 +921,32 @@ heure de chaque vie. Jusqu'au fond :
 | Lui cède 50 % | **24,3 h** |
 
 Le prudent finit en 28,0 h, avec 2 vies vides au lieu de 6 ; celui qui brise tout huit vies, en 28,4 h.
+
+## Finding 33 — le savoir se dépense au choix, et un royaume qui dure pareil pour tous (2026-12-29)
+
+**Rien ne change pour le joueur** : `Reglage.BoucleDesReliques` est éteint.
+
+**Changement voulu** : les 24 savoirs pris dans l'ordre (×1,5 chacun) laissent la place à 55 achats libres : 3 lieux, 4 expéditions,
+6 améliorations, et les stades III et IV des 21 tribus. L'eau basse n'arrive plus au premier voyage, mais sous conditions cachées.
+
+| Ce que le joueur achète d'abord | Au fond | L'eau basse arrive |
+|---|---|---|
+| Les tribus (joueur attentif) | 25,6 h | 15,7 h |
+| Ce qui rapporte le plus | 26,4 h | 17,2 h |
+| Au hasard | 27,4 h | 14,6 h |
+| Les améliorations | 29,6 h | 23,4 h |
+
+**À surveiller** : le joueur attentif passe 8 h dans sa vie la plus longue (489 min), contre 4 h avant. Les autres façons de jouer
+restent entre 2 et 5 h.
+
+**Un défaut trouvé en route** : avec cette longue vie, la phase 4 passait de 4,5 h à 52 h. Ses tribus arrivaient à des niveaux déjà si
+chers que leur production ne montait plus, alors que les seuils, eux, triplaient presque. Les prix étaient calés sur celui d'un creux.
+Ils suivent maintenant ce que la mare produit à la première arrivée (3 000 s, puis ×3), et chaque seuil double la mare. Le bonus par
+niveau au-delà de 500 passe de 5 à 3 %, un ouvrage de 60 à 30 % de son seuil. Ces chiffres remplacent ceux du Finding 32.
+
+| Du fond à l'eau pure | Arrivée après une vie de 8 h | Arrivée après des vies courtes |
+|---|---|---|
+| Attentif | **4,0 h** | **3,3 h** |
+| Ne bâtit rien | 5,3 h | 4,2 h |
+| Ne confie aucune tâche | 6,0 h | 4,9 h |
+| Ne monte aucune tribu | 17,6 h | 17,6 h |

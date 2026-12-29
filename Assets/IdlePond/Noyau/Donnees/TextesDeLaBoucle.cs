@@ -37,42 +37,40 @@ namespace IdlePond.Noyau.Donnees
             ["cavite-saumure-3"] = ("La galerie blanche", "Des silhouettes de sel, le long des murs."),
         };
 
-        /// Le nom d'un savoir. Ce qu'il fait se dit par `EffetDuSavoir`.
+        /// Le nom d'une zone, d'un chemin ou d'une amélioration. Une évolution porte le nom de sa tribu.
         static readonly IReadOnlyDictionary<string, string> SAVOIRS = new Dictionary<string, string>
         {
-            ["savoir-noue-seve"] = "La Sève partagée",
-            ["savoir-noue-fouilleurs"] = "L’art des fouilleurs",
-            ["savoir-noue-vase"] = "La vase nourrie",
             ["savoir-noue-froid"] = "Tenir au froid",
-            ["savoir-gour-courant"] = "Le Courant partagé",
-            ["savoir-gour-grimpeurs"] = "L’art des grimpeurs",
-            ["savoir-gour-pierre"] = "La pierre lue",
-            ["savoir-gour-fil"] = "Le fil de l’eau",
-            ["savoir-aven-eclat"] = "L’Éclat partagé",
             ["savoir-aven-chaleur"] = "Tenir à la chaleur",
-            ["savoir-aven-veilleurs"] = "L’art des veilleurs",
-            ["savoir-aven-voute"] = "La voûte écoutée",
-            ["savoir-fosse-gel"] = "Le Gel partagé",
-            ["savoir-fosse-tailleurs"] = "L’art des tailleurs",
-            ["savoir-fosse-glace"] = "La glace comprise",
             ["savoir-fosse-sel"] = "Tenir au sel",
+            ["savoir-chemin-aven"] = "Le chemin de l’Aven",
+            ["savoir-chemin-fosse"] = "Le chemin de la Fosse",
+            ["savoir-chemin-faille"] = "Le chemin de la Faille",
+            ["savoir-chemin-saumure"] = "Le chemin de la Saumure",
+            ["savoir-noue-fouilleurs"] = "L’art des fouilleurs",
+            ["savoir-gour-fil"] = "Le fil de l’eau",
+            ["savoir-aven-voute"] = "La voûte écoutée",
+            ["savoir-fosse-glace"] = "La glace comprise",
             ["savoir-faille-roche"] = "La roche ouverte",
-            ["savoir-faille-braise"] = "La Braise partagée",
-            ["savoir-faille-dormeurs"] = "L’art des dormeurs",
-            ["savoir-faille-souffle"] = "Le souffle chaud",
             ["savoir-saumure-nuit"] = "La nuit traversée",
-            ["savoir-saumure-sel"] = "Le Sel partagé",
-            ["savoir-saumure-anciens"] = "L’art des anciens",
-            ["savoir-saumure-mer"] = "La mer entendue",
         };
 
-        public static string NomDuSavoir(string id) => SAVOIRS.TryGetValue(id, out var nom) ? nom : id;
+        public static string NomDuSavoir(string id)
+        {
+            var savoir = RegistreDesSavoirs.ParId(id);
+            if (savoir?.Tribu == null) return SAVOIRS.TryGetValue(id, out var nom) ? nom : id;
+            var tribu = Textes.NOM_DES_ESPECES[savoir.Tribu];
+            return $"{char.ToUpperInvariant(tribu[0])}{tribu.Substring(1)} · stade {(savoir.Stade == 3 ? "III" : "IV")}";
+        }
 
         public static string EffetDuSavoir(Savoir savoir)
         {
-            var effet = $"Toute la mare produit ×{N(Constantes.FORCE_D_UN_SAVOIR)}, pour toujours.";
-            var regle = RegleDuSavoir(savoir.Regle);
-            return regle == null ? effet : effet + " " + regle;
+            if (savoir.Stade == 3) return $"Cette tribu produit ×{N(Constantes.FORCE_DU_STADE_III)}, pour toujours.";
+            if (savoir.Stade == 4) return $"Toute la mare produit ×{N(Constantes.FORCE_DU_STADE_IV)}, pour toujours.";
+            if (savoir.OuvreVers != null) return $"Tu peux creuser plus bas, vers {Textes.NOM_DES_ASSISES[savoir.OuvreVers]}.";
+            if (savoir.MeneVers != null)
+                return $"Tes tribus peuvent voyager vers {Textes.NOM_DES_ASSISES[savoir.MeneVers]} : {Assises.ParId(savoir.MeneVers).Rang} de savoir par voyage.";
+            return RegleDuSavoir(savoir.Regle);
         }
 
         public static string RegleDuSavoir(RegleDeSavoir regle)
@@ -199,6 +197,7 @@ namespace IdlePond.Noyau.Donnees
             public const string VOYAGE_RELIQUE = "Elle rapportera {0} : {1}";
             public const string VOYAGE_SURVIT = "Si tu renais, elle rentre quand même, sans mana.";
             public const string VOYAGE_DEJA = "{0} est déjà en voyage.";
+            public const string VOYAGE_SANS_CHEMIN = "Il faut d’abord en apprendre le chemin, dans Savoirs.";
             public const string VOYAGE_LIEU_FOUILLE = "On fouille ici, ou là-bas : personne ne part.";
             public const string VOYAGE_MEME_LIEU = "Deux tribus en voyage viennent de deux lieux, et vont dans deux lieux.";
             public const string VOYAGE_RETOUR = "{0} rentre {1}.";
@@ -207,14 +206,20 @@ namespace IdlePond.Noyau.Donnees
 
             // Les savoirs.
             public const string PAGE_SAVOIRS = "Savoirs";
-            public const string SAVOIRS_INTRO = "Tes tribus rapportent du savoir de leurs voyages. Ce que tu apprends reste pour toujours.";
+            public const string SAVOIRS_INTRO = "Tes tribus rapportent du savoir de leurs voyages. Dépense-le où tu veux : ce que tu prends reste pour toujours.";
             public const string SAVOIR_RESERVE = "Savoir : {0}";
             public const string SAVOIR_APPRENDRE = "Apprendre";
             public const string SAVOIR_PRIX = "{0} de savoir";
             public const string SAVOIR_MANQUE = "Encore {0} de savoir : envoie une tribu en voyage.";
             public const string SAVOIR_SU = "Appris";
-            public const string SAVOIR_OUVRE = "Il faut le savoir pour percer vers {0}.";
-            public const string SAVOIR_PLUS_LOIN = "Le suivant s’apprend en envoyant une tribu vers {0}, ou plus bas.";
+            public const string SAVOIR_EVOLUER = "Faire évoluer";
+            public const string SAVOIR_NIVEAU = "Monte cette tribu au niveau {0}.";
+            public const string SAVOIRS_LIEUX = "Nouveaux lieux";
+            public const string SAVOIRS_CHEMINS = "Nouvelles expéditions";
+            public const string SAVOIRS_TRIBUS = "Évolution des tribus";
+            public const string SAVOIRS_AMELIORATIONS = "Améliorations";
+            public const string SAVOIRS_ACQUIS = "Déjà appris";
+            public const string SAVOIR_PLUS_LOIN = "D’autres choses s’apprennent en envoyant une tribu vers {0}, ou plus bas.";
             public const string SAVOIRS_TOUS = "Tu sais tout ce que ces eaux pouvaient t’apprendre.";
 
             // Garder ou briser.
@@ -252,9 +257,10 @@ namespace IdlePond.Noyau.Donnees
             public const string SOURCE_RELIQUES = "{0} reliques tenues";
             public const string SOURCE_UNE_RELIQUE = "1 relique tenue";
             public const string SOURCE_SANS_RELIQUE = "aucune relique tenue";
-            public const string SOURCE_SAVOIRS = "{0} savoirs appris";
-            public const string SOURCE_UN_SAVOIR = "1 savoir appris";
-            public const string SOURCE_SANS_SAVOIR = "aucun savoir appris";
+            public const string SOURCE_SAVOIRS = "{0} tribus au stade IV";
+            public const string SOURCE_UN_SAVOIR = "1 tribu au stade IV";
+            public const string SOURCE_SANS_SAVOIR = "aucune tribu au stade IV";
+            public const string SOURCE_STADE = "elle a évolué au stade III";
             public const string SOURCE_FOUILLE = "on fouille chez elle";
             public const string EXPLOIT_PAYE = "Tout le peuple {0} est au niveau {1} : {2} fragments.";
         }
@@ -269,7 +275,7 @@ namespace IdlePond.Noyau.Donnees
             }
             foreach (var s in RegistreDesSavoirs.Tous)
             {
-                yield return ($"savoir {s.Id}.nom", SAVOIRS[s.Id]);
+                yield return ($"savoir {s.Id}.nom", NomDuSavoir(s.Id));
                 yield return ($"savoir {s.Id}.effet", EffetDuSavoir(s));
             }
             foreach (var n in RegistreDuCorail.Tous)

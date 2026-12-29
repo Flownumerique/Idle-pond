@@ -70,7 +70,7 @@ namespace IdlePond.Tests
             etat = Reducteur.Debloquer(etat, Especes.Toutes[0].Id);
             etat = Reducteur.Ameliorer(etat, Especes.Toutes[0].Id);
             var premier = VueDeScene.Depuis(etat).Paliers[0];
-            Assert.That(premier.Espece, Is.EqualTo(new VueDEspece(Especes.Toutes[0].Id, 0, 2)));
+            Assert.That(premier.Espece, Is.EqualTo(new VueDEspece(Especes.Toutes[0].Id, 0, 2, 0)));
         }
 
         [Test, Description("DA §3 — la vue : le héros porte son niveau, son stade et ses couches")]

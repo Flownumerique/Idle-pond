@@ -26,7 +26,8 @@ namespace IdlePond.Jeu.Scene
             switch (e.Genre)
             {
                 case GenreDEvenement.CreuxOuvert: return Lieux.OuvreUnLieu((int)e.Valeur) ? Effet.Percee : Effet.Roche;
-                case GenreDEvenement.SeuilFranchi: return Effet.Seuil;
+                case GenreDEvenement.SeuilFranchi:
+                case GenreDEvenement.TribuEvoluee: return Effet.Seuil;
                 case GenreDEvenement.EspeceConvaincue: return Effet.Ralliement;
                 case GenreDEvenement.EauTroublee: return Effet.Trouble;
                 case GenreDEvenement.Renaissance: return Effet.Renaissance;

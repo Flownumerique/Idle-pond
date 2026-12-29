@@ -908,7 +908,14 @@ namespace IdlePond.Noyau
         public const double FORCE_D_UNE_PAIRE = 1.5;
         public const int FRAGMENTS_D_UN_EXPLOIT = 4;
 
-        public const double FORCE_D_UN_SAVOIR = 1.5;
+        /* Dépenser le savoir (2026-12-29). [P] : prix et forces réglés au simulateur, jamais encore joués. */
+
+        /// Évoluer au stade III : ce que gagne la tribu. Au stade IV : ce que gagne toute la mare.
+        public const double FORCE_DU_STADE_III = 3;
+        public const double FORCE_DU_STADE_IV = 1.6;
+        public const int NIVEAU_DU_STADE_III = 50;
+        public const int NIVEAU_DU_STADE_IV = 100;
+
         /// Combien de cavités connues du lieu d'avant demande une percée, à partir de l'Aven.
         public const int CAVITES_POUR_PERCER = 2;
 
@@ -924,11 +931,14 @@ namespace IdlePond.Noyau
 
         /// Les huit paliers de la réserve ; le dernier est l'eau pure.
         public const int PALIERS_DU_ROYAUME = 8;
-        /// Le premier palier, en part du prix du creux qui suivrait le dernier ; puis ce ratio.
-        public const double PREMIER_PALIER_DU_ROYAUME = 200;
-        public const double PROGRESSION_DU_ROYAUME = 2.5;
+        /// Le premier palier, en secondes de ce que la mare produisait en arrivant à la pierre ; puis ce ratio.
+        public const double PREMIER_PALIER_DU_ROYAUME_SECONDES = 3000;
+        public const double PROGRESSION_DU_ROYAUME = 3;
+        /// Chaque seuil franchi multiplie toute la mare, tant qu'elle touche la pierre : la phase avance aussi pour
+        /// qui arrive avec des tribus déjà trop chères à monter.
+        public const double FORCE_D_UN_SEUIL = 2;
         /// Ce que demande un ouvrage, en part du palier qui l'a ouvert.
-        public const double PART_DU_PALIER_POUR_UN_OUVRAGE = 0.6;
+        public const double PART_DU_PALIER_POUR_UN_OUVRAGE = 0.3;
         /// Un peuple à la tâche qui est la sienne ; et une fois la maison commune bâtie.
         public const double FORCE_D_UN_DON = 1.5;
         public const double FORCE_D_UN_DON_CULTIVE = 2;
@@ -940,10 +950,14 @@ namespace IdlePond.Noyau
         /// Autour de la pierre, chaque niveau d'une tribu au-delà de celui-ci augmente ce qu'elle produit d'autant :
         /// sans cela un niveau mettait des heures à se rembourser, plus que la phase entière.
         public const int NIVEAU_DU_ROYAUME = 500;
-        public const double FORCE_PAR_NIVEAU_AU_ROYAUME = 0.05;
+        public const double FORCE_PAR_NIVEAU_AU_ROYAUME = 0.03;
 
         /* ─── Le représentant de l'eau basse (2026-12-28) ───────────────────────────
          * [P] partout : jamais encore joué. */
+
+        /// Ce qui le fait venir, au retour d'une expédition. Caché : le jeu ne le dit nulle part (l'auteur, 2026-12-29).
+        public const int NIVEAU_DES_LOCHES_POUR_L_EAU_BASSE = 100;
+        public const int RELIQUES_DE_LA_NOUE_POUR_L_EAU_BASSE = 3;
 
         /// Ce qu'il demande : une heure de tout le mana de la mare. À moitié cédé, deux heures.
         public const double DON_A_L_EAU_BASSE_SECONDES = 3600;
