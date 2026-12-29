@@ -34,6 +34,54 @@ heure de toute la mare **[P]** ; ce don passe les vies. Accueilli, il double la 
 son peuple prend une tâche au royaume. [appel] Le service d'origine, « une part du mana de la vie passée attend au réveil »,
 est remplacé : cette somme aurait payé presque toute la descente, contre la décision 1.
 
+## 0 bis. Dépenser le savoir (décisions de l'auteur, 2026-12-29)
+
+**Statut : proposé et simulé sur une copie, pas encore codé dans le jeu.** Décisions de l'auteur :
+
+1. Le savoir est une **monnaie qu'on dépense où l'on veut** : faire évoluer une tribu à un stade supérieur, ouvrir une nouvelle
+   zone, une nouvelle expédition ou une amélioration. Ceci remplace la liste de vingt-quatre savoirs achetés dans l'ordre.
+2. **Aucune relique n'est emportée en voyage.** La ligne correspondante du §6, « Composer un voyage », est abandonnée.
+3. Un représentant n'arrive **pas forcément à la première expédition** : il a des **conditions cachées** (niveau d'une tribu,
+   reliques trouvées…) qui lient les systèmes entre eux. Ceci remplace le point 3 du §0 et la rencontre déjà codée de l'eau basse.
+
+### Les quatre achats [appel] [P]
+
+| Achat | Prix en savoir | Condition | Effet |
+|---|---|---|---|
+| Tribu au stade III | 1 | tribu au niveau 50, lieu visité (ou un plus profond) | cette tribu produit ×3 |
+| Tribu au stade IV | 2 | stade III, niveau 100 | toute la mare ×1,6 |
+| Zone : Fosse, Faille, Saumure | 3, 5, 7 | Noue, Aven, Fosse visités | la descente continue |
+| Expédition vers l'Aven, la Fosse, la Faille, la Saumure | 3, 5, 7, 9 | lieu d'avant visité | ce lieu devient une destination |
+| Amélioration (les six règles des savoirs actuels) | 4 à 10 | lieu visité | une règle, sans multiplicateur |
+
+Les effets et les stades achetés restent d'une vie à l'autre ; les niveaux, eux, repartent de zéro. Le stade II s'ouvre toujours
+au niveau, gratuitement. Un stade III ou IV sans dessin (neuf tribus) agit quand même. Total : 142 savoirs.
+
+### Mesures, du départ au fond
+
+| Ce que le joueur achète d'abord | Temps |
+|---|---|
+| Les tribus | 25,3 h |
+| Ce qui rapporte le plus | 27,0 h |
+| Au hasard | 27,2 h |
+| Les améliorations | 31,8 h |
+
+Avec la liste actuelle dans l'ordre : 24,3 h. Dans tous les cas simulés, le joueur achète d'abord la zone qui le bloque. Les
+services des représentants ne sont pas simulés, sauf celui de l'eau basse, encore ramené par la première expédition.
+
+### Les conditions cachées des représentants [appel] [P]
+
+Vérifiées au retour d'une expédition : c'est toujours elle qui ramène le représentant. Le jeu ne montre pas la liste ; il donne un
+indice, par exemple « Les loches écoutent quelque chose sous la vase ».
+
+| Représentant | Conditions | Remplies à |
+|---|---|---|
+| Eau basse | les loches au niveau 100, une tribu de la Noue au stade III, trois reliques de la Noue trouvées | 15,5 à 24,4 h |
+| Eau d'orage | l'Aven visité, une de ses tribus au stade IV, trois de ses reliques trouvées | 15,2 à 26,3 h |
+| Eau prise | la Fosse visitée, deux de ses tribus au stade III, deux de ses reliques trouvées, une relique éveillée | 18,8 à 26,4 h |
+| Eau rouge | la Faille visitée, une de ses tribus au stade III, huit reliques brisées | 20,8 à 27,3 h |
+| Eau close | la Saumure visitée, une de ses tribus au stade III, une relique tenue de chacun des cinq premiers lieux | 24,0 à 31,8 h |
+
 ## 1. Ce que l'auteur demande
 
 - Une qualité réelle à chaque étape ; une fin, mais **le chemin compte plus que la fin**.
@@ -264,7 +312,7 @@ creux, comme avant. Le royaume n'est donc pas une activité à part : **c'est lu
 
 - **La destination**, qui annonce la force et la magie demandées.
 - **La tribu**, avec la magie de son lieu et une force selon son niveau.
-- **Une à trois reliques emportées. En voyage, elles n'agissent plus dans la mare.**
+- ~~Une à trois reliques emportées.~~ Refusé par l'auteur le 2026-12-29 (§0 bis).
 
 Le joueur sait avant de partir si le voyage réussira : pas de dé, un voyage trop faible ne part pas. La
 force en trop rapporte des fragments. Durées de 30 minutes à 8 heures **[P]**. **La renaissance n'annule

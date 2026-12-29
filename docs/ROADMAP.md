@@ -32,7 +32,7 @@ voyager, puis fonder : quatre phases qui s'ouvrent l'une après l'autre, §0 du 
 | 2. La boucle des reliques, dans les six lieux : fouiller, garder ou briser, le corail, les murs, le savoir des expéditions ; le bonus de profondeur disparaît ([plan](superpowers/plans/2026-12-27-etape-2-boucle-des-reliques.md)) | **Codée, éteinte** (`Reglage.BoucleDesReliques`). Restent à voir les écrans dans Unity, à finir la liste du plan (« Où on en est »), puis à allumer. |
 | 2 bis. Les quatre phases, chacune devant le mur de la précédente, annoncées à l'ouverture | **Codées, éteintes** (même interrupteur). À essayer dans `Atelier-Interface`, boutons « Phase 1 » à « Phase 4 ». |
 | 3. Le segment II complet | à venir |
-| 4. Un premier représentant, celui de l'eau basse | **Règles et carte codées, éteintes.** Restent son personnage et sa place au refuge, à dessiner, et la relecture de ses textes. |
+| 4. Un premier représentant, celui de l'eau basse | **Règles et carte codées, éteintes.** Sa rencontre passera à des conditions cachées, avec le savoir à dépenser (design, §0 bis : proposé, à coder après accord). Restent son personnage et sa place au refuge, à dessiner, et la relecture de ses textes. |
 | 5. Les quatre autres, et les éveils | à venir |
 | 6. La phase IV, jusqu'à la dernière amélioration | **Première version codée, éteinte** : tâches, sept ouvrages, huit seuils, l'eau pure. Restent les quatre autres représentants et le royaume à l'écran. |
 | 7. Le choix de vie | à venir |
