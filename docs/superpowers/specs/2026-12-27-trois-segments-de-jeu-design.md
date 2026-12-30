@@ -277,6 +277,39 @@ second arbre : **un seul corail, deux façons de grandir**.
 
 Quinze nœuds environ. Chacun ouvre une possibilité ou retire une corvée ; aucun n'est un simple « +x % ».
 
+## 5 bis. Refonte du corail (2026-12-30) [appel]
+
+**Statut : proposé et essayé sur une copie, pas codé dans le jeu.** Demande de l'auteur : le corail finit bien trop tôt
+(14,1 h) ; il doit être un arbre d'améliorations, avec quelques noyaux de bonus à niveau infini. Remplace « Le corail » du §5,
+y compris sa règle « aucun n'est un simple +x % », que les cœurs ne suivent pas.
+
+- **Un arbre, plus une liste.** Un pied (garder deux reliques), puis des branches. Un nœud s'ouvre quand celui d'avant est nourri :
+  le joueur choisit sa branche.
+- **Un cœur par branche, sans fin** (deux dans la branche Mare). Il s'ouvre en cours de branche, pas au bout : continuer la branche
+  ou renforcer le cœur est le choix de chaque renaissance. Chaque niveau coûte 30 % de plus que le précédent.
+- **Les reliques profondes valent plus.** Les fragments suivent la profondeur : ×1,6 par lieu, soit environ dix fois plus dans la
+  Saumure que dans la Noue. Aujourd'hui toutes valent pareil.
+
+| Branche | Nœuds, dans l'ordre (prix en fragments) | Cœur (s'ouvre après) | Un niveau de cœur |
+|---|---|---|---|
+| Pied | garder 2 reliques (4) | — | — |
+| **Reliques** | garder 3 (12), les paires (35), garder 4 (90), un éveil de plus (220), garder 5 (550) | les paires | +1 % de mana par relique tenue |
+| **Fouille** | deux fouilles (8), reprises seules (25), moitié de l'eau (70), trois fouilles (180), un lieu fouillé donne tout (450) | reprises seules | fouilles +10 % plus rapides |
+| **Mare** | tribus accueillies au niveau 10 (15), au niveau 25 (60) | niveau 10 | deux cœurs : mana ×1,1 ; Souffle +20 % |
+| **Royaume**, à la pierre | un peuple tient deux tâches, deux ouvrages à la fois | à régler | l'eau pure avance plus vite |
+
+La branche Royaume n'a pas été essayée. Les quatre autres coûtent 1 719 fragments sans les cœurs.
+
+| Ce que le joueur nourrit d'abord | Au fond | Nœuds finis, sur 13 | Niveaux de cœurs |
+|---|---|---|---|
+| Le moins cher | 30,1 h | 7 | 17 |
+| Les branches | 29,1 h | 10 | 0 |
+| Les cœurs | 38,8 h | 5 | 15 |
+
+À régler avant de livrer : la descente s'allonge de 4 à 14 h (24,7 h aujourd'hui) et l'entrée dans la Fosse recule à 18-19 h.
+
+Le simulateur a dû apprendre à attendre une fouille après une vie sans aucun gain : sans cela il recommençait la même vie sans fin.
+
 ## 6. Segment III — Relier
 
 ### Des représentants, pas de nouveaux mondes
