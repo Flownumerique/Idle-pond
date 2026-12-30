@@ -49,9 +49,6 @@ namespace IdlePond.Noyau
         public static bool Sait(EtatJeu etat, RegleDeSavoir regle) =>
             Active(etat) && Acquis(etat).Savoirs.Contains(RegistreDesSavoirs.De(regle).Id);
 
-        public static bool Nourri(EtatJeu etat, EffetDeCorail effet) =>
-            Active(etat) && RegistreDuCorail.Tous.Any(n => n.Effet == effet && Acquis(etat).Corail.Contains(n.Id));
-
         /// Les trois nœuds de l'arbre qui relevaient le bonus de profondeur ont ici un autre effet.
         public const string RENTRER_A_L_HEURE = "renaissance-heure", CE_QUI_RESTE = "renaissance-ce-qui-reste", COQUILLE_EPAISSE = "renaissance-coquille";
         public static bool Habitude(EtatJeu etat, string noeud) => Active(etat) && etat.Permanent.NoeudsTechnique.Contains(noeud);
@@ -64,7 +61,7 @@ namespace IdlePond.Noyau
             var acquis = Acquis(etat);
             acquis.Eveils.TryGetValue(relique, out var vies);
             acquis.Fondues.TryGetValue(relique, out var fondues);
-            return Math.Min(vies, Constantes.EVEILS_AU_PLUS) + Math.Min(fondues, Constantes.FONTES_AU_PLUS);
+            return Math.Min(vies, CorailNourri.EveilsAuPlus(acquis)) + Math.Min(fondues, CorailNourri.FontesAuPlus(acquis));
         }
 
         /// Ce que fait la relique sans éveil : 1 pour une relique de règle.
@@ -73,13 +70,14 @@ namespace IdlePond.Noyau
             ?? (Reliques.ParId(relique)?.Source == SourceDeRelique.Voyage ? Constantes.FORCE_D_UNE_RELIQUE_DE_VOYAGE : 1);
 
         /// Ce que ferait la relique avec tant d'éveils. Une relique de règle ne gagne rien à s'éveiller.
-        public static double Force(string relique, int eveils)
+        public static double Force(string relique, int eveils, double parEveil = Constantes.EVEIL_PAR_VIE)
         {
             var force = ForceDeBase(relique);
-            return force <= 1 ? 1 : force * (1 + Constantes.EVEIL_PAR_VIE * eveils);
+            return force <= 1 ? 1 : force * (1 + parEveil * eveils);
         }
 
-        public static double Force(EtatJeu etat, string relique) => Force(relique, Eveil(etat, relique));
+        public static double Force(EtatJeu etat, string relique) =>
+            Force(relique, Eveil(etat, relique), Constantes.EVEIL_PAR_VIE + CorailNourri.Somme(etat, EffetDeCorail.EveilPlusFort));
 
         /// Ce que les reliques tenues font à toute la mare. 1 hors de la boucle.
         public static double ForceDesReliques(EtatJeu etat)
@@ -87,9 +85,14 @@ namespace IdlePond.Noyau
             if (!Active(etat)) return 1;
             var force = 1.0;
             foreach (var id in etat.Cycle.Reliques) force *= Force(etat, id);
-            if (Nourri(etat, EffetDeCorail.Paires))
+            var paires = CorailNourri.Porte(etat, EffetDeCorail.Paires);
+            var trios = CorailNourri.Porte(etat, EffetDeCorail.Trios);
+            if (paires || trios)
                 foreach (var lieu in etat.Cycle.Reliques.Select(id => Reliques.ParId(id)?.Assise).Where(l => l != null).GroupBy(l => l))
-                    if (lieu.Count() >= 2) force *= Constantes.FORCE_D_UNE_PAIRE;
+                {
+                    if (paires && lieu.Count() >= 2) force *= Constantes.FORCE_D_UNE_PAIRE;
+                    if (trios && lieu.Count() >= 3) force *= Constantes.FORCE_D_UN_TRIO;
+                }
             return force;
         }
 
@@ -102,7 +105,8 @@ namespace IdlePond.Noyau
             A(etat, RegistreDesSavoirs.DuStade(tribu, 4)) ? 4 : A(etat, RegistreDesSavoirs.DuStade(tribu, 3)) ? 3 : 0;
 
         /// Ce que gagne la tribu elle-même.
-        public static double ForceDuStade(EtatJeu etat, Espece espece) => StadeAchete(etat, espece.Id) >= 3 ? Constantes.FORCE_DU_STADE_III : 1;
+        public static double ForceDuStade(EtatJeu etat, Espece espece) => StadeAchete(etat, espece.Id) >= 3 ? ForceDuStadeIII(etat) : 1;
+        public static double ForceDuStadeIII(EtatJeu etat) => Constantes.FORCE_DU_STADE_III + CorailNourri.Somme(etat, EffetDeCorail.StadeTroisPlusFort);
 
         public static int TribusAuStadeIV(EtatJeu etat) =>
             Active(etat) ? Acquis(etat).Savoirs.Count(id => RegistreDesSavoirs.ParId(id)?.Stade == 4) : 0;

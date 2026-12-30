@@ -149,12 +149,16 @@ namespace IdlePond.Tests
             Relire();
             var groupes = PhrasesDeLaBoucle.Savoirs(e).Select(s => s.Groupe).ToList();
             CollectionAssert.AreEqual(groupes.Distinct().SelectMany(g => groupes.Where(x => x == g)), groupes, "chaque titre une seule fois");
-            Assert.AreEqual(1, PhrasesDeLaBoucle.Corail(e).Count(c => c.Prix != null));
+            Assert.AreEqual("corail-garder-deux", PhrasesDeLaBoucle.Corail(e).Single(c => c.Payable).Id);
             Assert.That(PhrasesDeLaBoucle.Savoirs(e).Count(s => s.Payable), Is.GreaterThan(1), "on choisit");
             e = Voyages.Apprendre(e, "savoir-stade-3-vairon");
             Assert.That(PhrasesDeLaBoucle.Savoirs(e).Where(s => s.Prix != null).Select(s => s.Id),
                 Does.Contain("savoir-stade-4-vairon").And.No.Member("savoir-stade-3-vairon"));
-            e = Oeuf.Nourrir(e, PhrasesDeLaBoucle.Corail(e).Single(c => c.Payable).Id);
+            foreach (var pied in new[] { "corail-garder-deux", "corail-deux-fouilles", "corail-garder-trois" }) e = CorailNourri.Nourrir(e, pied);
+            Relire();
+            Assert.That(PhrasesDeLaBoucle.Corail(e).Count(c => c.Payable), Is.GreaterThan(3), "on choisit sa branche");
+            e = Changer(e, b => b with { Corail = RegistreDuCorail.Finis.Select(n => n.Id).ToList(), Noyaux = new Dictionary<string, int> { ["corail-noyau-mare"] = 2 } });
+            Assert.That(PhrasesDeLaBoucle.Corail(e).Single(c => c.Id == "corail-noyau-mare").Nom, Does.EndWith("niveau 2"));
             Relire();
         }
 

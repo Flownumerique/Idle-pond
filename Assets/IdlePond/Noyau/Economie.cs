@@ -140,6 +140,7 @@ namespace IdlePond.Noyau
                 .Fois(BoucleDesReliques.ForceDesReliques(etat))
                 .Fois(BoucleDesReliques.ForceDuSavoir(etat))
                 .Fois(Representants.ForceDuReveil(etat))
+                .Fois(CorailNourri.ForceDesNoyaux(etat))
                 .Fois(Royaume.ForceDesSeuils(etat));
 
         /// Ce qu'une espèce apporte à l'assiette additive, avant les multiplicateurs globaux.
@@ -275,6 +276,7 @@ namespace IdlePond.Noyau
                 case QuoiSource.Heros:
                 case QuoiSource.ReliquesDeLaMare:
                 case QuoiSource.Reveil:
+                case QuoiSource.Corail:
                 case QuoiSource.Seuils:
                     return new NatureDeTerme(PorteeDeTerme.ToutLaMare, DureeDeTerme.CetteVie);
                 case QuoiSource.Palier:
@@ -361,6 +363,8 @@ namespace IdlePond.Noyau
                 new SourceDeTerme(QuoiSource.Savoir, BoucleDesReliques.TribusAuStadeIV(etat))));
             var seuils = Royaume.ForceDesSeuils(etat);
             if (seuils != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDesSeuils, seuils, new SourceDeTerme(QuoiSource.Seuils, etat.Permanent.Offrandes)));
+            var noyaux = CorailNourri.ForceDesNoyaux(etat);
+            if (noyaux != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuCorail, noyaux, new SourceDeTerme(QuoiSource.Corail, CorailNourri.NiveauxDeNoyaux(etat))));
             var reveil = Representants.ForceDuReveil(etat);
             if (reveil != 1) lignes.Add(new LigneDeCaptation(TermeDeFormule.MultiplicateurDuReveil, reveil, new SourceDeTerme(QuoiSource.Reveil, 1)));
         }
@@ -502,7 +506,8 @@ namespace IdlePond.Noyau
             espece.Assise == "noue" && BoucleDesReliques.Habitude(etat, BoucleDesReliques.COQUILLE_EPAISSE) ? Decimal.Zero
             : CoutBaseDuPalier(espece.Palier)
                 .Mul(Constantes.COUT_DEBLOCAGE_RATIO)
-                .Mul(FacteurDeCout(etat, TermeDeFormule.CoutDeblocage, espece.Assise));
+                .Mul(FacteurDeCout(etat, TermeDeFormule.CoutDeblocage, espece.Assise))
+                .Fois(1 - CorailNourri.Somme(etat, EffetDeCorail.AccueilMoinsCher));
 
         /// <summary>
         /// Coût du niveau suivant. Achat répétable de la boucle, ×1.15.
@@ -514,7 +519,8 @@ namespace IdlePond.Noyau
             DebitBaseDeLEspece(espece)
                 .Mul(Constantes.COUT_NIVEAU_PAR_DEBIT)
                 .Mul(Echelles.PuissanceDuCoutDeNiveau(Math.Max(0, niveau)))
-                .Mul(FacteurDeCout(etat, TermeDeFormule.CoutNiveau, espece.Assise));
+                .Mul(FacteurDeCout(etat, TermeDeFormule.CoutNiveau, espece.Assise))
+                .Fois(1 - CorailNourri.Somme(etat, EffetDeCorail.NiveauxMoinsChers));
 
         /// <summary>
         /// Ce que coûte de faire grandir le héros de `niveau` à `niveau + 1` — spec
@@ -776,7 +782,7 @@ namespace IdlePond.Noyau
             index >= 0 && index < Constantes.NOMBRE_DE_PALIERS ? Assises.DuPalier(index).Id : null;
 
         /// Multiplie par un facteur, sauf s'il est neutre : une partie sans bonus reste exacte au bit près.
-        static Decimal Fois(this Decimal valeur, double facteur) => facteur == 1 ? valeur : valeur.Mul(facteur);
+        internal static Decimal Fois(this Decimal valeur, double facteur) => facteur == 1 ? valeur : valeur.Mul(facteur);
 
         /* ─── Contenance et blocage doux (§6.4) ─────────────────────────────────────*/
 
@@ -801,7 +807,8 @@ namespace IdlePond.Noyau
         /// (arbre, branche Amélioration). Le facteur du terme EST le niveau de départ.
         /// </summary>
         public static int NiveauDeDepart(EtatJeu etat) =>
-            Math.Max(1, (int)Math.Round(Technique.FacteurDeTechnique(etat, TermeDeFormule.NiveauDeDepart)));
+            Math.Max(Math.Max(1, (int)CorailNourri.Somme(etat, EffetDeCorail.NiveauALArrivee)),
+                (int)Math.Round(Technique.FacteurDeTechnique(etat, TermeDeFormule.NiveauDeDepart)));
 
         /* ─── La jauge et sa saturation — GDD §2.4 ──────────────────────────────────
          *

@@ -29,7 +29,7 @@ namespace IdlePond.Jeu.UI
             var lignes = new List<string> { EffetDeRelique(etat, relique) };
             var eveil = BoucleDesReliques.Eveil(etat, relique);
             if (eveil > 0 && BoucleDesReliques.ForceDeBase(relique) > 1)
-                lignes.Add(R(B.RELIQUE_EVEIL, eveil, Constantes.EVEILS_AU_PLUS + (BoucleDesReliques.Sait(etat, RegleDeSavoir.Fondre) ? Constantes.FONTES_AU_PLUS : 0)));
+                lignes.Add(R(B.RELIQUE_EVEIL, eveil, CorailNourri.EveilsAuPlus(BoucleDesReliques.Acquis(etat)) + (BoucleDesReliques.Sait(etat, RegleDeSavoir.Fondre) ? CorailNourri.FontesAuPlus(BoucleDesReliques.Acquis(etat)) : 0)));
             if (BoucleDesReliques.Acquis(etat).DansLaGlace == relique) lignes.Add(B.RELIQUE_DORT);
             return lignes;
         }
@@ -78,8 +78,9 @@ namespace IdlePond.Jeu.UI
         static string CeQueCouteLeLieu(EtatJeu etat, string lieu)
         {
             var part = Fouilles.PartDuLieu(etat, lieu) * 100;
-            var moitie = BoucleDesReliques.Nourri(etat, EffetDeCorail.MoitieDeLEau);
-            return R(moitie ? B.CAVITE_COUTE_LA_MOITIE : B.CAVITE_COUTE, Format.NomDeLAssise(lieu), Math.Round(moitie ? part / 2 : part, MidpointRounding.AwayFromZero));
+            var garde = Math.Min(1, CorailNourri.Somme(etat, EffetDeCorail.ManaPendantLaFouille));
+            if (garde >= 1) return R(B.CAVITE_NE_COUTE_RIEN, Format.NomDeLAssise(lieu));
+            return R(garde > 0 ? B.CAVITE_COUTE_LA_MOITIE : B.CAVITE_COUTE, Format.NomDeLAssise(lieu), Math.Round(part * (1 - garde), MidpointRounding.AwayFromZero));
         }
 
         public static string Pourquoi(Fouilles.Refus refus)
@@ -153,6 +154,8 @@ namespace IdlePond.Jeu.UI
             var savoir = Voyages.SavoirRapporte(etat, lieu, traverse);
             var rapportera = but == ButDeVoyage.Relique ? R(B.VOYAGE_RELIQUE, Nommer(relique), EffetDeRelique(etat, relique))
                 : R(relique != null ? B.VOYAGE_SAVOIR_ET_RELIQUE : B.VOYAGE_SAVOIR, savoir);
+            var fragments = CorailNourri.FragmentsDuVoyage(etat, lieu);
+            if (fragments > 0) rapportera += " " + R(B.VOYAGE_FRAGMENTS, fragments);
             return new Depart(lieu, but, traverse, libelle, rapportera, Pourquoi(etat, Voyages.Raison(etat, espece, lieu, but, traverse)));
         }
 
@@ -206,11 +209,11 @@ namespace IdlePond.Jeu.UI
                         }
                     var manque = niveau < Voyages.NiveauDemande(s) ? R(B.SAVOIR_NIVEAU, Voyages.NiveauDemande(s))
                         : acquis.Savoir < s.Prix ? R(B.SAVOIR_MANQUE, s.Prix - acquis.Savoir) : null;
-                    liste.Add(new Entree(s.Id, TextesDeLaBoucle.NomDuSavoir(s.Id), TextesDeLaBoucle.EffetDuSavoir(s), null, R(B.SAVOIR_PRIX, s.Prix),
+                    liste.Add(new Entree(s.Id, TextesDeLaBoucle.NomDuSavoir(s.Id), TextesDeLaBoucle.EffetDuSavoir(s, BoucleDesReliques.ForceDuStadeIII(etat), CorailNourri.FontesAuPlus(acquis)), null, R(B.SAVOIR_PRIX, s.Prix),
                         manque, Voyages.PeutApprendre(etat, s), groupe, s.Tribu != null ? B.SAVOIR_EVOLUER : null));
                 }
             foreach (var s in RegistreDesSavoirs.Tous.Where(s => BoucleDesReliques.A(etat, s)).Reverse())
-                liste.Add(new Entree(s.Id, TextesDeLaBoucle.NomDuSavoir(s.Id), TextesDeLaBoucle.EffetDuSavoir(s), B.SAVOIR_SU, null, null, false, B.SAVOIRS_ACQUIS));
+                liste.Add(new Entree(s.Id, TextesDeLaBoucle.NomDuSavoir(s.Id), TextesDeLaBoucle.EffetDuSavoir(s, BoucleDesReliques.ForceDuStadeIII(etat), CorailNourri.FontesAuPlus(acquis)), B.SAVOIR_SU, null, null, false, B.SAVOIRS_ACQUIS));
             return liste;
         }
 
@@ -226,16 +229,25 @@ namespace IdlePond.Jeu.UI
             return suivant == null ? null : R(B.SAVOIR_PLUS_LOIN, Format.NomDeLAssise(suivant.Id));
         }
 
+        /// L'arbre, branche par branche : ce qu'on peut nourrir, et ce qui pousse juste après. Puis ce qui a poussé.
         public static IReadOnlyList<Entree> Corail(EtatJeu etat)
         {
-            var acquis = BoucleDesReliques.Acquis(etat);
+            var fragments = BoucleDesReliques.Acquis(etat).Fragments;
             var liste = new List<Entree>();
-            var suivant = Oeuf.NoeudSuivant(etat);
-            if (suivant != null)
-                liste.Add(new Entree(suivant.Id, TextesDeLaBoucle.NomDuNoeudDeCorail(suivant.Id), TextesDeLaBoucle.EffetDuNoeudDeCorail(suivant), null,
-                    R(B.CORAIL_PRIX, suivant.Prix), acquis.Fragments >= suivant.Prix ? null : R(B.CORAIL_MANQUE, suivant.Prix - acquis.Fragments), Oeuf.PeutNourrir(etat, suivant)));
-            foreach (var n in RegistreDuCorail.Tous.Where(n => acquis.Corail.Contains(n.Id)).Reverse())
-                liste.Add(new Entree(n.Id, TextesDeLaBoucle.NomDuNoeudDeCorail(n.Id), TextesDeLaBoucle.EffetDuNoeudDeCorail(n), B.CORAIL_NOURRI, null, null, false));
+            foreach (var n in RegistreDuCorail.Tous.Where(n => n.SansFin || CorailNourri.Niveau(etat, n) == 0).OrderBy(n => n.Branche))
+            {
+                var offert = CorailNourri.EstOffert(etat, n);
+                var avant = RegistreDuCorail.ParId(n.Apres);
+                if (!offert && !(CorailNourri.BrancheOuverte(etat, n.Branche) && CorailNourri.EstOffert(etat, avant))) continue;
+                var prix = CorailNourri.Prix(etat, n);
+                var niveau = CorailNourri.Niveau(etat, n);
+                var nom = TextesDeLaBoucle.NomDuNoeudDeCorail(n.Id);
+                liste.Add(new Entree(n.Id, niveau > 0 ? R(B.CORAIL_NIVEAU, nom, niveau) : nom, TextesDeLaBoucle.EffetDuNoeudDeCorail(n), null, R(B.CORAIL_PRIX, prix),
+                    !offert ? R(B.CORAIL_APRES, TextesDeLaBoucle.NomDuNoeudDeCorail(avant.Id)) : fragments < prix ? R(B.CORAIL_MANQUE, prix - fragments) : null,
+                    CorailNourri.PeutNourrir(etat, n), TextesDeLaBoucle.NomDeLaBranche(n.Branche)));
+            }
+            foreach (var n in RegistreDuCorail.Finis.Where(n => CorailNourri.Niveau(etat, n) > 0).Reverse())
+                liste.Add(new Entree(n.Id, TextesDeLaBoucle.NomDuNoeudDeCorail(n.Id), TextesDeLaBoucle.EffetDuNoeudDeCorail(n), B.CORAIL_NOURRI, null, null, false, B.CORAIL_ACQUIS));
             return liste;
         }
 

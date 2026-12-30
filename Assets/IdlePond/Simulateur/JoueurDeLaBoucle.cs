@@ -20,7 +20,11 @@ namespace IdlePond.Simulateur
     public sealed record JoueurDeLaBoucle(
         double PartPourLesTravaux = 0.3, double PartPerdueEnFouillant = 0.15, double PartPerdueAuMur = 1, int ViesOuIlBrise = 0,
         bool Voyage = true, bool NourritLeCorail = true, double HeuresMax = 60, int ViesMax = int.MaxValue,
-        int ArretAuCreux = int.MaxValue, double CedeALEauBasse = 0.5, VoieDuSavoir Voie = VoieDuSavoir.Tribus, bool AideLesEaux = true);
+        int ArretAuCreux = int.MaxValue, double CedeALEauBasse = 0.5, VoieDuSavoir Voie = VoieDuSavoir.Tribus, bool AideLesEaux = true,
+        VoieDuCorail Corail = VoieDuCorail.MoinsCher, BrancheDeCorail? BrancheDAbord = null);
+
+    /// Ce que le joueur nourrit d'abord : le moins cher, les nœuds avant les noyaux, ou les noyaux jusqu'à trois fois plus chers.
+    public enum VoieDuCorail { MoinsCher, Noeuds, Noyaux }
 
     /// Ce que le joueur achète d'abord en savoir ; la zone qui le bloque passe toujours avant.
     public enum VoieDuSavoir { Tribus, CeQuiRapporte, Hasard, Ameliorations }
@@ -54,7 +58,7 @@ namespace IdlePond.Simulateur
                     if (!eaux.ContainsKey(eau)) eaux[eau] = (e.TempsJeuSecondes / 3600, null);
                     if (eaux[eau].Accueil == null && Eaux.Accueillie(e, eau)) eaux[eau] = (eaux[eau].Rencontre, e.TempsJeuSecondes / 3600);
                 }
-                if (Oeuf.NoeudSuivant(e) == null) corail ??= e.TempsJeuSecondes / 3600;
+                if (CorailNourri.Entier(e)) corail ??= e.TempsJeuSecondes / 3600;
                 foreach (var a in Assises.Toutes)
                     if (a.IndexPremierPalier < e.Cycle.PaliersOuverts && !atteints.ContainsKey(a.Id)) atteints[a.Id] = e.TempsJeuSecondes / 3600;
                 // D'abord les lieux neufs, puis les fouilles, puis les autres voyages : sinon l'un empêche toujours l'autre.
@@ -64,7 +68,9 @@ namespace IdlePond.Simulateur
 
                 var fini = Economie.ToutEstCreuse(e) || e.Cycle.PaliersOuverts >= joueur.ArretAuCreux;
                 var trop = e.TempsJeuSecondes - parti > joueur.HeuresMax * 3600 || vies.Count >= joueur.ViesMax;
-                var bientot = BoucleDesReliques.DeLaVie(e).Fouilles.Any(f => Fouilles.SecondesRestantes(e, f) < 900);
+                // Après une vie sans rien de neuf, il reste jusqu'à trouver quelque chose, quatre heures au plus : renaître plus tôt rejouerait la même.
+                var bientot = BoucleDesReliques.DeLaVie(e).Fouilles.Any(f => Fouilles.SecondesRestantes(e, f) < 900)
+                    || (vies.Count > 0 && vies[^1].Nouveautes == 0 && Compte(e) == avant && e.Cycle.DureeSecondes < 14400);
                 if (fini || trop || (!bientot && Simulateur.DoitRenaitre(e, politique)))
                 {
                     var brise = !fini && !trop && vies.Count < joueur.ViesOuIlBrise;
@@ -100,14 +106,20 @@ namespace IdlePond.Simulateur
 
         /// Tout ce qui est neuf pour toujours.
         static int Compte(EtatJeu e) => e.Permanent.ProfondeurMaxAtteinte + e.Permanent.ReliquesTrouvees.Count
-            + BoucleDesReliques.Acquis(e).Savoirs.Count + BoucleDesReliques.Acquis(e).Corail.Count;
+            + BoucleDesReliques.Acquis(e).Savoirs.Count + BoucleDesReliques.Acquis(e).Corail.Count + CorailNourri.NiveauxDeNoyaux(e);
 
         static EtatJeu ApprendreEtNourrir(EtatJeu e, JoueurDeLaBoucle joueur)
         {
             while (Viser(e, joueur.Voie) is Savoir vise && Voyages.PeutApprendre(e, vise)) e = Voyages.Apprendre(e, vise.Id);
-            while (joueur.NourritLeCorail && Oeuf.PeutNourrir(e, Oeuf.NoeudSuivant(e))) e = Oeuf.Nourrir(e, Oeuf.NoeudSuivant(e).Id);
+            while (joueur.NourritLeCorail && Vise(e, joueur) is NoeudDeCorail n && CorailNourri.PeutNourrir(e, n)) e = CorailNourri.Nourrir(e, n.Id);
             return e;
         }
+
+        /// Le prochain nœud du corail. Comme pour le savoir, il attend d'avoir assez.
+        static NoeudDeCorail Vise(EtatJeu e, JoueurDeLaBoucle joueur) => RegistreDuCorail.Tous.Where(n => CorailNourri.EstOffert(e, n))
+            .OrderBy(n => joueur.BrancheDAbord is BrancheDeCorail b && n.Branche != b ? 1 : 0)
+            .ThenBy(n => joueur.Corail == VoieDuCorail.Noeuds && n.SansFin ? 1 : 0)
+            .ThenBy(n => CorailNourri.Prix(e, n) / (joueur.Corail == VoieDuCorail.Noyaux && n.SansFin ? 3.0 : 1)).FirstOrDefault();
 
         /// Le prochain achat en savoir. Il attend d'en avoir assez plutôt que de prendre autre chose.
         static Savoir Viser(EtatJeu e, VoieDuSavoir voie)
@@ -158,21 +170,25 @@ namespace IdlePond.Simulateur
             var reste = e.Cycle.Reliques.Where(r => !gardees.Contains(r)).OrderByDescending(r => BoucleDesReliques.Force(e, r)).ToList();
             var glace = reste.FirstOrDefault(r => BoucleDesReliques.ForceDeBase(r) > 1 && Oeuf.PeutMettreDansLaGlace(e, r));
             var fondue = reste.LastOrDefault(r => r != glace);
-            var forge = gardees.FirstOrDefault(r => fondue != null && BoucleDesReliques.Eveil(e, r) >= Constantes.EVEILS_AU_PLUS && Oeuf.PeutFondre(e, fondue, r));
+            var forge = gardees.FirstOrDefault(r => fondue != null && BoucleDesReliques.Eveil(e, r) >= CorailNourri.EveilsAuPlus(BoucleDesReliques.Acquis(e)) && Oeuf.PeutFondre(e, fondue, r));
             return new ChoixDansLOeuf(gardees, glace, forge == null ? null : fondue, forge);
         }
+
+        /// Cette cavité neuve est de celles que la roche attend : la carte le dit, il la fouille d'abord.
+        static bool Perce(EtatJeu e, CaviteAFouiller c) => BoucleDesReliques.CavitesManquantes(e) > 0
+            && c.Lieu == BoucleDesReliques.LieuAFouiller(e).Id && !Fouilles.Connue(e, c);
 
         /// Les cavités qu'il fouille ou voudrait fouiller, une par lieu.
         static IReadOnlyList<CaviteAFouiller> Visees(EtatJeu e, JoueurDeLaBoucle joueur)
         {
             var enCours = BoucleDesReliques.DeLaVie(e).Fouilles.Select(f => RegistreDesFouilles.ParId(f.Cavite)).ToList();
-            if (Fouilles.FouillesMenees(e) >= Fouilles.FouillesPermises(e) && !BoucleDesReliques.Nourri(e, EffetDeCorail.ReprisesSeules)) return enCours;
+            if (Fouilles.FouillesMenees(e) >= Fouilles.FouillesPermises(e) && !CorailNourri.Porte(e, EffetDeCorail.ReprisesSeules)) return enCours;
             var libres = Fouilles.FouillesPermises(e) - Fouilles.FouillesMenees(e);
-            var seules = BoucleDesReliques.Nourri(e, EffetDeCorail.ReprisesSeules);
+            var seules = CorailNourri.Porte(e, EffetDeCorail.ReprisesSeules);
             var limite = e.Cycle.DureeSecondes - e.Cycle.DureeAuDernierCreux > 600
                 ? Math.Max(joueur.PartPerdueEnFouillant, joueur.PartPerdueAuMur) : joueur.PartPerdueEnFouillant;
             foreach (var c in RegistreDesFouilles.Toutes.Where(c => Fouilles.AFouiller(e, c))
-                         .OrderBy(c => Fouilles.SeRecreuse(e, c) ? 2 : Fouilles.Connue(e, c) ? 0 : 1).ThenBy(c => Fouilles.Travail(e, c) - Fouilles.Avancee(e, c)))
+                         .OrderBy(c => Perce(e, c) ? -1 : Fouilles.SeRecreuse(e, c) ? 2 : Fouilles.Connue(e, c) ? 0 : 1).ThenBy(c => Fouilles.Travail(e, c) - Fouilles.Avancee(e, c)))
             {
                 if (enCours.Any(x => x.Lieu == c.Lieu)) continue;
                 // Un lieu dont on sait le chemin et où aucune tribu n'est allée se visite avant de se fouiller : son savoir fait descendre.
@@ -181,7 +197,7 @@ namespace IdlePond.Simulateur
                 if (!gratuite && libres <= 0) continue;
                 if (!Especes.DeLAssise(c.Lieu).Any(t => e.Cycle.Especes.TryGetValue(t.Id, out var v) && v.Debloquee)) continue;
                 var seule = BoucleDesReliques.Sait(e, RegleDeSavoir.UneSeuleTribuFouille);
-                if (!seule && !BoucleDesReliques.Nourri(e, EffetDeCorail.MoitieDeLEau) && Fouilles.PartDuLieu(e, c.Lieu) > limite) continue;
+                if (!seule && !CorailNourri.Porte(e, EffetDeCorail.ManaPendantLaFouille) && Fouilles.PartDuLieu(e, c.Lieu) > limite) continue;
                 enCours.Add(c); if (!gratuite) libres--;
             }
             return enCours;

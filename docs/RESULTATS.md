@@ -984,3 +984,25 @@ La plus longue vie du joueur attentif passe de 489 à 149 min : le défaut noté
 | Ne confie aucune tâche | 3,5 h | non mesuré |
 
 La durée dépend donc encore de l'arrivée ; les parties mesurées aujourd'hui n'ont plus de vie de 8 h.
+
+## Finding 35 — Le corail devient un arbre qu'on ne finit pas (2026-12-30)
+
+38 nœuds et 7 noyaux sans fin, en un pied et six branches ; 5 809 fragments sans compter les noyaux. Simulé jusqu'au dernier creux :
+
+| Ce que le joueur nourrit d'abord | Au fond | Nœuds, sur 38 | Niveaux de noyaux |
+|---|---|---|---|
+| Le moins cher | 26,0 h | 12 | 14 |
+| Les nœuds avant les noyaux | 23,9 h | 17 | 0 |
+| Les noyaux | 30,2 h | 5 | 8 |
+| Reliques | 22,2 h | 5 | 5 |
+| Fouille | 29,4 h | 7 | 8 |
+| Mare | 32,8 h | 6 | 5 |
+| Voyages | 28,1 h | 9 | 7 |
+| Œuf | 27,8 h | 6 | 13 |
+
+- **Le joueur simulé a changé** : après une vie sans rien de neuf, il reste jusqu'à trouver quelque chose, quatre heures au plus.
+  Avant, il rejouait la même vie sans fin. Les durées d'avant ce Finding ne se comparent donc pas exactement à celles-ci.
+- **Bornes de test desserrées** : le joueur attentif a droit à 28 h (26 avant) et à trois vies sans rien de neuf (deux avant).
+- **La phase 4 raccourcit** : 1,8 h pour un joueur attentif, contre 2,4 h. Cause non cherchée.
+- **Pas mesuré** : l'effet de la branche Royaume sur la durée de la phase 4, et ce que devient le corail après la fin.
+

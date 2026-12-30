@@ -18,7 +18,8 @@ namespace IdlePond.Noyau
 
         public static double Duree(EtatJeu etat, Assise lieu, bool traverse = false) =>
             DureeDeBase(lieu) * (traverse ? Constantes.DUREE_D_UNE_TRAVERSEE : 1)
-            * (Joue(etat, RegleDeRelique.VoyagesPlusCourts) ? Constantes.DUREE_AVEC_L_ECAILLE : 1);
+            * (Joue(etat, RegleDeRelique.VoyagesPlusCourts) ? Constantes.DUREE_AVEC_L_ECAILLE : 1)
+            * (1 - CorailNourri.Somme(etat, EffetDeCorail.VoyagesPlusCourts)) / (1 + CorailNourri.Somme(etat, EffetDeCorail.VitesseDeVoyage));
 
         public static IReadOnlyList<EtatExpedition> EnCours(EtatJeu etat) =>
             new[] { etat.Cycle.Expedition, DeLaVie(etat).SecondVoyage }.Where(v => v != null).ToList();
@@ -33,8 +34,8 @@ namespace IdlePond.Noyau
         /// Le savoir que rapporte un voyage : le rang du lieu, et celui du lieu traversé.
         public static int SavoirDuVoyage(Assise lieu, bool traverse) => lieu.Rang + (traverse && AuDessus(lieu) != null ? lieu.Rang - 1 : 0);
 
-        /// Avec ce que l'eau d'orage y ajoute.
-        public static int SavoirRapporte(EtatJeu etat, Assise lieu, bool traverse) => SavoirDuVoyage(lieu, traverse) + Eaux.SavoirDePlus(etat);
+        /// Avec ce que l'eau d'orage et le corail y ajoutent.
+        public static int SavoirRapporte(EtatJeu etat, Assise lieu, bool traverse) => SavoirDuVoyage(lieu, traverse) + Eaux.SavoirDePlus(etat) + (int)CorailNourri.Somme(etat, EffetDeCorail.SavoirDePlus);
 
         /// La relique que ce voyage rapportera : celle du lieu la première fois, ou celle qu'on va reprendre.
         public static string ReliqueDuVoyage(EtatJeu etat, Assise lieu, ButDeVoyage but)
@@ -111,6 +112,7 @@ namespace IdlePond.Noyau
             etat = Avec(etat, Acquis(etat) with
             {
                 Savoir = Acquis(etat).Savoir + savoir,
+                Fragments = Acquis(etat).Fragments + CorailNourri.FragmentsDuVoyage(etat, lieu),
                 LieuxVisites = Assises.Toutes.Select(a => a.Id).Where(visites.Contains).ToList(),
             });
             etat = second ? Avec(etat, DeLaVie(etat) with { SecondVoyage = null }) : etat with { Cycle = etat.Cycle with { Expedition = null } };

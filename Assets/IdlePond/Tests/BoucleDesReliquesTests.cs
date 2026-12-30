@@ -48,7 +48,6 @@ namespace IdlePond.Tests
             CollectionAssert.AreEquivalent(Reliques.Toutes.Select(r => r.Id), RegistreDesFouilles.Toutes.Select(c => c.Relique));
             Assert.AreEqual(6, Reliques.DeVoyage.Count);
             Assert.AreEqual(3 + 4 + 6 + 2 * Especes.Toutes.Count, RegistreDesSavoirs.Tous.Count);
-            Assert.AreEqual(7, RegistreDuCorail.Tous.Count);
             foreach (var regle in Enum.GetValues(typeof(RegleDeSavoir)).Cast<RegleDeSavoir>().Where(r => r != RegleDeSavoir.Aucune))
                 Assert.AreEqual(1, RegistreDesSavoirs.Tous.Count(s => s.Regle == regle), regle.ToString());
         }
@@ -68,7 +67,7 @@ namespace IdlePond.Tests
             Assert.AreSame(e, BoucleDesReliques.Entrer(e));
             Assert.AreSame(e, Fouilles.Travailler(e, NOUE_1));
             Assert.AreSame(e, Voyages.Partir(e, "vairon", "noue"));
-            Assert.AreSame(e, Oeuf.Nourrir(e, "corail-garder-deux"));
+            Assert.AreSame(e, CorailNourri.Nourrir(e, "corail-garder-deux"));
             Assert.IsFalse(Persistance.Serialiser(e).Contenu.ToString().Contains("boucle"));
         }
 
@@ -179,7 +178,7 @@ namespace IdlePond.Tests
         {
             var e = Partie(creux: 40);
             e = e with { Permanent = e.Permanent with { ReliquesTrouvees = new[] { "relique-noue-1" } } };
-            e = Changer(e, b => b with { Corail = RegistreDuCorail.Tous.Take(4).Select(n => n.Id).ToList() });
+            e = Changer(e, b => b with { Corail = new[] { "corail-garder-deux", "corail-deux-fouilles", "corail-reprises-seules" } });
             Assert.Less(Fouilles.PartDuLieu(e, "noue"), Constantes.PART_POUR_REPRENDRE_SEUL);
             e = Reducteur.Tick(Travaille(e, NOUE_1, 1), 1);
             Assert.IsNotNull(Fouilles.EnCours(e, NOUE_1));
@@ -357,16 +356,6 @@ namespace IdlePond.Tests
         }
 
         [Test]
-        public void Le_corail_se_nourrit_dans_l_ordre_et_ouvre_des_places()
-        {
-            var e = Changer(Partie(), b => b with { Fragments = 10 });
-            Assert.AreSame(e, Oeuf.Nourrir(e, "corail-deux-fouilles"));
-            e = Oeuf.Nourrir(e, "corail-garder-deux");
-            Assert.AreEqual(2, Renaissance.ReliquesGardables(e));
-            Assert.AreEqual(6, BoucleDesReliques.Acquis(e).Fragments);
-        }
-
-        [Test]
         public void L_exploit_d_un_lieu_donne_des_fragments_une_seule_fois()
         {
             var e = Reducteur.Tick(Reducteur.Tick(Partie(creux: 6, niveau: 100), 1), 1);
@@ -378,7 +367,7 @@ namespace IdlePond.Tests
         [TestCase(false), TestCase(true)]
         public void Huit_heures_d_un_coup_ou_minute_par_minute(bool absent)
         {
-            var e = Changer(Partie(creux: 30, mana: 1e40), b => b with { Corail = RegistreDuCorail.Tous.Take(4).Select(n => n.Id).ToList() });
+            var e = Changer(Partie(creux: 30, mana: 1e40), b => b with { Corail = new[] { "corail-garder-deux", "corail-deux-fouilles", "corail-reprises-seules" } });
             e = Apprendre(Savant(e), BoucleDesReliques.RENTRER_A_L_HEURE);
             foreach (var c in new[] { NOUE_1, GOUR_1, "cavite-noue-2" }) e = Travaille(e, c, 1);
             e = Fouilles.ChoisirLaSuivante(Fouilles.Commencer(Fouilles.Commencer(e, NOUE_1), GOUR_1), "cavite-noue-2");
@@ -402,7 +391,7 @@ namespace IdlePond.Tests
             {
                 Fragments = 7, Savoir = 3, DansLaGlace = "relique-aven-1", Brisees = new[] { "relique-noue-3" , "relique-noue-1" }.Where(r => Reliques.ParId(r) != null).ToList(),
                 Eveils = new Dictionary<string, int> { ["relique-noue-1"] = 2 }, Fondues = new Dictionary<string, int> { ["relique-noue-1"] = 1 },
-                Corail = new[] { "corail-garder-deux", "corail-deux-fouilles" }, LieuxVisites = new[] { "gour" }, ExploitsPayes = new[] { "noue" },
+                Corail = new[] { "corail-garder-deux", "corail-deux-fouilles" }, Noyaux = new Dictionary<string, int> { ["corail-noyau-mare"] = 40 }, LieuxVisites = new[] { "gour" }, ExploitsPayes = new[] { "noue" },
             });
             e = Fouilles.Commencer(Travaille(e, "cavite-noue-2", 2), "cavite-noue-2", "vairon");
             e = Voyages.Partir(Voyages.Partir(e, "epinoche", "gour", traverse: false), Especes.DeLAssise("aven")[0].Id, "aven");
@@ -449,7 +438,7 @@ namespace IdlePond.Tests
         [Test]
         public void Le_detail_de_captation_dit_vrai_dans_la_boucle()
         {
-            var e = Changer(Savant(Tenir(Partie(), "relique-noue-1", "relique-gour-voyage")), b => b with { Savoirs = b.Savoirs.Concat(new[] { "savoir-stade-3-vairon", "savoir-stade-3-loche", "savoir-stade-4-loche" }).ToList(), Corail = RegistreDuCorail.Tous.Take(5).Select(n => n.Id).ToList() });
+            var e = Changer(Savant(Tenir(Partie(), "relique-noue-1", "relique-gour-voyage")), b => b with { Savoirs = b.Savoirs.Concat(new[] { "savoir-stade-3-vairon", "savoir-stade-3-loche", "savoir-stade-4-loche" }).ToList(), Corail = RegistreDuCorail.Finis.Where(n => n.Id != "corail-eau-entiere").Select(n => n.Id).ToList(), Noyaux = RegistreDuCorail.Noyaux.ToDictionary(n => n.Id, _ => 3) });
             e = Fouilles.Commencer(Travaille(e, "cavite-noue-2", 1), "cavite-noue-2");
             foreach (var t in new[] { "vairon", "epinoche" }.Select(Especes.ParId))
             {

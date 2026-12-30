@@ -45,6 +45,8 @@ namespace IdlePond.Noyau
         MultiplicateurDesSeuils,
         // 2026-12-29 : la tribu que porte l'eau prise dans cette vie.
         MultiplicateurDeLaPrise,
+        // 2026-12-30 : les noyaux du corail.
+        MultiplicateurDuCorail,
     }
 
     public enum CapaciteId
@@ -224,10 +226,22 @@ namespace IdlePond.Noyau
     public sealed record Savoir(string Id, string Lieu, int Prix, RegleDeSavoir Regle = RegleDeSavoir.Aucune,
         string OuvreVers = null, string MeneVers = null, string Tribu = null, int Stade = 0);
 
-    public enum EffetDeCorail { UneGardeDePlus, DeuxFouilles, ReprisesSeules, MoitieDeLEau, Paires }
+    public enum BrancheDeCorail { Pied, Reliques, Fouille, Mare, Voyages, Oeuf, Royaume }
 
-    /// Un nœud du corail nourri, payé en fragments, dans l'ordre, pour toujours.
-    public sealed record NoeudDeCorail(string Id, int Prix, EffetDeCorail Effet);
+    /// Ce que porte un nœud du corail ; `NoeudDeCorail.Valeur` dit combien.
+    public enum EffetDeCorail
+    {
+        UneGardeDePlus, Paires, Trios, EveilDePlus, FonteDePlus, EveilPlusFort, ManaParRelique,
+        FouilleDePlus, ReprisesSeules, ManaPendantLaFouille, TravauxMoinsChers, RangOffert, ReprisesPlusCourtes, VitesseDeFouille,
+        NiveauALArrivee, AccueilMoinsCher, NiveauxMoinsChers, StadeTroisPlusFort, ManaDeLaMare,
+        VoyagesPlusCourts, SavoirDePlus, FragmentsDeVoyage, VitesseDeVoyage,
+        FragmentsDePlus, PremiereBrisure, SouffleDePlus,
+        OuvragesMoinsChers, ForceDesVeilleurs, ForceDesBatisseurs, ForceDesCapteurs, ForceDesPurificateurs, ForceDesPeuples,
+    }
+
+    /// Un nœud du corail, payé en fragments, pour toujours. `Apres` : celui qu'il faut avoir nourri avant.
+    /// `SansFin` : un noyau, qu'on nourrit autant de fois qu'on veut.
+    public sealed record NoeudDeCorail(string Id, BrancheDeCorail Branche, int Prix, EffetDeCorail Effet, double Valeur, string Apres, bool SansFin = false);
 
     /// Une fouille en cours. `Tribu` null : tout le lieu fouille et se tait ; sinon cette tribu seule.
     public sealed record EtatFouille(string Cavite, string Tribu = null);
@@ -275,7 +289,9 @@ namespace IdlePond.Noyau
         string DansLaGlace = null,
         EtatRoyaume Royaume = null,
         EtatRepresentant EauBasse = null,
-        EtatDesEaux Eaux = null)
+        EtatDesEaux Eaux = null,
+        // Le niveau de chaque noyau du corail (2026-12-30) ; absent = 0.
+        IReadOnlyDictionary<string, int> Noyaux = null)
     {
         public static readonly BouclePermanente VIDE = new BouclePermanente(
             new Dictionary<string, int>(), new Dictionary<string, double>(), 0, new string[0], new Dictionary<string, int>(),
@@ -490,7 +506,9 @@ namespace IdlePond.Noyau
         // 2026-12-29 : combien de seuils franchis au royaume.
         Seuils,
         // 2026-12-29 : portée par l'eau prise.
-        EauPrise }
+        EauPrise,
+        // 2026-12-30 : combien de niveaux de noyaux.
+        Corail }
 
     /// Une structure, jamais une phrase : le noyau ne fabrique aucun texte d'écran.
     /// `Valeur` est le niveau, le palier, le nombre d'espèces, les paliers ouverts,

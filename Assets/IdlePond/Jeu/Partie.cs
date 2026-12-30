@@ -499,7 +499,7 @@ namespace IdlePond.Jeu
         public void ConfierUneTache(string lieu, Tache tache) => Appliquer(e => Royaume.Confier(e, lieu, tache));
         /// Le geste qu'un représentant attend, tel que sa carte le propose.
         public void Repondre(Func<EtatJeu, EtatJeu> geste) => Appliquer(geste);
-        public void NourrirLeCorail(string id) => Appliquer(e => Oeuf.Nourrir(e, id));
+        public void NourrirLeCorail(string id) => Appliquer(e => CorailNourri.Nourrir(e, id));
 
         public void PartirEnExpedition(string especeId, string assiseId) =>
             Appliquer(e => Reducteur.PartirEnExpedition(e, especeId, assiseId));

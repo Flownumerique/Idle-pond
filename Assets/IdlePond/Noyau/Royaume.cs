@@ -68,7 +68,8 @@ namespace IdlePond.Noyau
 
         /// Ce que l'ouvrage demande : une part du palier qui l'a ouvert.
         public static Decimal PrixDeLOuvrage(EtatJeu etat, Ouvrage ouvrage) =>
-            PrixDuPalier(etat, RegistreDesOuvrages.Tous.ToList().IndexOf(ouvrage)).Mul(Constantes.PART_DU_PALIER_POUR_UN_OUVRAGE);
+            PrixDuPalier(etat, RegistreDesOuvrages.Tous.ToList().IndexOf(ouvrage)).Mul(Constantes.PART_DU_PALIER_POUR_UN_OUVRAGE)
+                .Fois(1 - CorailNourri.Somme(etat, EffetDeCorail.OuvragesMoinsChers));
 
         /* ─── Les paliers ────────────────────────────────────────────────────── */
 
@@ -131,7 +132,7 @@ namespace IdlePond.Noyau
         static double Force(EtatJeu etat, string lieu) => RegistreDesOuvrages.DonDuPeuple(lieu) != TacheTenue(etat, lieu) ? 1
             : Lire(etat).Ouvrages.Any(id => RegistreDesOuvrages.ParId(id).Effet == EffetDOuvrage.Dons) ? Constantes.FORCE_D_UN_DON_CULTIVE : Constantes.FORCE_D_UN_DON;
 
-        static double ForceA(EtatJeu etat, Tache tache) => Peuples(etat).Where(a => TacheTenue(etat, a) == tache).Sum(a => Force(etat, a));
+        static double ForceA(EtatJeu etat, Tache tache) => Peuples(etat).Where(a => TacheTenue(etat, a) == tache).Sum(a => Force(etat, a)) * CorailNourri.ForceDeLaTache(etat, tache);
 
         /// Sur combien d'ouvrages les veilleurs veillent.
         public static double OuvragesVeilles(EtatJeu etat) => ForceA(etat, Tache.Veiller) * Constantes.OUVRAGES_PAR_VEILLEUR * Effet(etat, EffetDOuvrage.Veiller);

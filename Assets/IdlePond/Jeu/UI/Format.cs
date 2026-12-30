@@ -428,6 +428,8 @@ namespace IdlePond.Jeu.UI
                         : Remplir(IdlePond.Noyau.Donnees.TextesDuRoyaume.Ecran.SOURCE_SEUILS, valeur);
                 case QuoiSource.EauPrise:
                     return IdlePond.Noyau.Donnees.TextesDesRepresentants.Ecran.SOURCE_EAU_PRISE;
+                case QuoiSource.Corail:
+                    return valeur == 1 ? B.SOURCE_UN_CORAIL : Remplir(B.SOURCE_CORAIL, valeur);
                 case QuoiSource.Reveil:
                     return IdlePond.Noyau.Donnees.TextesDesRepresentants.Ecran.SOURCE_REVEIL;
                 default:

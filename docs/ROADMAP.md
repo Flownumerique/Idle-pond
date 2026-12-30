@@ -30,6 +30,7 @@ voyager, puis fonder : quatre phases qui s'ouvrent l'une après l'autre, §0 du 
 |---|---|
 | 1. Nettoyer les bonus et les textes ([plan](superpowers/plans/2026-12-27-etape-1-nettoyer.md)) | **Codée** le 27 décembre. Restent les suites Unity, les captures et la relecture des textes par l'auteur. |
 | 2. La boucle des reliques, dans les six lieux : fouiller, garder ou briser, le corail, les murs, le savoir des expéditions ; le bonus de profondeur disparaît ([plan](superpowers/plans/2026-12-27-etape-2-boucle-des-reliques.md)) | **Codée, éteinte** (`Reglage.BoucleDesReliques`). Restent à voir les écrans dans Unity, à finir la liste du plan (« Où on en est »), puis à allumer. |
+| 2 ter. Le corail refait en arbre : un pied, six branches, sept noyaux sans fin (design, §5 bis) | **Codé, éteint** (même interrupteur). Restent à voir : la page à l'écran, et la branche Royaume en partie longue. |
 | 2 bis. Les quatre phases, chacune devant le mur de la précédente, annoncées à l'ouverture | **Codées, éteintes** (même interrupteur). À essayer dans `Atelier-Interface`, boutons « Phase 1 » à « Phase 4 ». |
 | 3. Le segment II complet | à venir |
 | 4. Un premier représentant, celui de l'eau basse | **Règles et carte codées, éteintes.** Sa rencontre a des conditions cachées, et le savoir se dépense au choix (design, §0 bis) : codé, éteint. Restent son personnage et sa place au refuge, à dessiner, et la relecture de ses textes. |

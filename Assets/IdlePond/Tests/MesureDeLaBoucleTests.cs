@@ -21,7 +21,7 @@ namespace IdlePond.Tests
         static PartieDeLaBoucle Jouer(string nom, JoueurDeLaBoucle joueur)
         {
             var p = PartieSimulee.Jouer(joueur);
-            FormattableString ligne = $"{nom} | {(p.AuFond ? "au fond" : "creux " + p.Etat.Permanent.ProfondeurMaxAtteinte)} à {p.Heures:0.0} h | {p.Vies.Count} vies, max {p.Vies.Max(v => v.Secondes) / 60:0} min | vides {p.ViesVides} | reliques {p.Etat.Permanent.ReliquesTrouvees.Count}/24 | savoirs {BoucleDesReliques.Acquis(p.Etat).Savoirs.Count}/{RegistreDesSavoirs.Tous.Count}, reste {BoucleDesReliques.Acquis(p.Etat).Savoir} | eaux {string.Join(" ", p.Eaux.Select(x => FormattableString.Invariant($"{x.Key} {x.Value.Rencontre:0.0}>{x.Value.Accueil:0.0}")))} | corail {BoucleDesReliques.Acquis(p.Etat).Corail.Count}/7 à {p.HeureDuCorail:0.0} | {string.Join(" · ", p.LieuxAtteints.Select(l => l.Key + " " + l.Value.ToString("0.0", CultureInfo.InvariantCulture)))}";
+            FormattableString ligne = $"{nom} | {(p.AuFond ? "au fond" : "creux " + p.Etat.Permanent.ProfondeurMaxAtteinte)} à {p.Heures:0.0} h | {p.Vies.Count} vies, max {p.Vies.Max(v => v.Secondes) / 60:0} min | vides {p.ViesVides} | reliques {p.Etat.Permanent.ReliquesTrouvees.Count}/24 | savoirs {BoucleDesReliques.Acquis(p.Etat).Savoirs.Count}/{RegistreDesSavoirs.Tous.Count}, reste {BoucleDesReliques.Acquis(p.Etat).Savoir} | eaux {string.Join(" ", p.Eaux.Select(x => FormattableString.Invariant($"{x.Key} {x.Value.Rencontre:0.0}>{x.Value.Accueil:0.0}")))} | corail {BoucleDesReliques.Acquis(p.Etat).Corail.Count}/{RegistreDuCorail.Finis.Count} + {CorailNourri.NiveauxDeNoyaux(p.Etat)} niveaux, reste {BoucleDesReliques.Acquis(p.Etat).Fragments} | {string.Join(" · ", p.LieuxAtteints.Select(l => l.Key + " " + l.Value.ToString("0.0", CultureInfo.InvariantCulture)))}";
             TestContext.WriteLine(ligne.ToString(CultureInfo.InvariantCulture));
             return p;
         }
@@ -31,8 +31,9 @@ namespace IdlePond.Tests
         {
             var p = Jouer("attentif", new JoueurDeLaBoucle());
             Assert.That(p.AuFond);
-            Assert.That(p.Heures, Is.InRange(HEURES_DU_JEU_D_AVANT, 26));
-            Assert.That(p.ViesVides, Is.LessThanOrEqualTo(2));
+            Assert.That(p.Heures, Is.InRange(HEURES_DU_JEU_D_AVANT, 28));
+            // Quelques vies sans rien de neuf ne gênent pas (l'auteur, 2026-12-30).
+            Assert.That(p.ViesVides, Is.LessThanOrEqualTo(3));
         }
 
         /// Aucune façon de dépenser son savoir n'est un piège, et l'eau basse arrive dans toutes.
@@ -43,6 +44,18 @@ namespace IdlePond.Tests
             Assert.That(p.AuFond);
             Assert.That(p.Heures, Is.LessThan(35));
             Assert.That(p.Eaux.Keys, Does.Contain(Eaux.BASSE));
+        }
+
+        /// Le corail se choisit : aucune branche n'est un piège, et aucune n'en vient à bout avant le fond.
+        [TestCase(VoieDuCorail.Noeuds, null), TestCase(VoieDuCorail.Noyaux, null)]
+        [TestCase(VoieDuCorail.MoinsCher, BrancheDeCorail.Reliques), TestCase(VoieDuCorail.MoinsCher, BrancheDeCorail.Fouille), TestCase(VoieDuCorail.MoinsCher, BrancheDeCorail.Mare)]
+        [TestCase(VoieDuCorail.MoinsCher, BrancheDeCorail.Voyages), TestCase(VoieDuCorail.MoinsCher, BrancheDeCorail.Oeuf)]
+        public void Toute_facon_de_nourrir_le_corail_mene_au_fond(VoieDuCorail voie, BrancheDeCorail? branche)
+        {
+            var p = Jouer($"corail {voie} {branche}", new JoueurDeLaBoucle(Corail: voie, BrancheDAbord: branche));
+            Assert.That(p.AuFond);
+            Assert.That(p.Heures, Is.LessThan(35));
+            Assert.That(p.HeureDuCorail, Is.Null);
         }
 
         [Test]

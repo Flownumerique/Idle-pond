@@ -277,38 +277,29 @@ second arbre : **un seul corail, deux façons de grandir**.
 
 Quinze nœuds environ. Chacun ouvre une possibilité ou retire une corvée ; aucun n'est un simple « +x % ».
 
-## 5 bis. Refonte du corail (2026-12-30) [appel]
+## 5 bis. Refonte du corail (2026-12-30) [codé, éteint avec la boucle]
 
-**Statut : proposé et essayé sur une copie, pas codé dans le jeu.** Demande de l'auteur : le corail finit bien trop tôt
-(14,1 h) ; il doit être un arbre d'améliorations, avec quelques noyaux de bonus à niveau infini. Remplace « Le corail » du §5,
-y compris sa règle « aucun n'est un simple +x % », que les cœurs ne suivent pas.
+Demande de l'auteur : le corail finissait trop tôt (14,1 h) ; il doit être un arbre d'améliorations, avec quelques noyaux de
+bonus à niveau infini, « avec plein de choses ». Remplace « Le corail » du §5, y compris « aucun n'est un simple +x % ».
 
-- **Un arbre, plus une liste.** Un pied (garder deux reliques), puis des branches. Un nœud s'ouvre quand celui d'avant est nourri :
-  le joueur choisit sa branche.
-- **Un cœur par branche, sans fin** (deux dans la branche Mare). Il s'ouvre en cours de branche, pas au bout : continuer la branche
-  ou renforcer le cœur est le choix de chaque renaissance. Chaque niveau coûte 30 % de plus que le précédent.
-- **Les reliques profondes valent plus.** Les fragments suivent la profondeur : ×1,6 par lieu, soit environ dix fois plus dans la
-  Saumure que dans la Noue. Aujourd'hui toutes valent pareil.
+- **Un pied commun, puis six branches.** Le pied porte ce dont toute partie a besoin. Le mettre dans les branches faisait un
+  piège : ne nourrir que l'Œuf menait au fond en 56 h, contre 28 h depuis.
+- **Une branche se divise.** Un nœud s'ouvre quand celui d'avant est nourri ; plusieurs s'offrent à la fois.
+- **Des noyaux sans fin**, ouverts en cours de branche. Chaque niveau coûte 30 % de plus que le précédent.
+- **Les reliques profondes valent plus** : ×1,6 fragments par lieu, soit environ dix fois plus dans la Saumure que dans la Noue.
+- **Voyages** s'ouvre au premier retour d'expédition, **Royaume** au dernier creux.
 
-| Branche | Nœuds, dans l'ordre (prix en fragments) | Cœur (s'ouvre après) | Un niveau de cœur |
-|---|---|---|---|
-| Pied | garder 2 reliques (4) | — | — |
-| **Reliques** | garder 3 (12), les paires (35), garder 4 (90), un éveil de plus (220), garder 5 (550) | les paires | +1 % de mana par relique tenue |
-| **Fouille** | deux fouilles (8), reprises seules (25), moitié de l'eau (70), trois fouilles (180), un lieu fouillé donne tout (450) | reprises seules | fouilles +10 % plus rapides |
-| **Mare** | tribus accueillies au niveau 10 (15), au niveau 25 (60) | niveau 10 | deux cœurs : mana ×1,1 ; Souffle +20 % |
-| **Royaume**, à la pierre | un peuple tient deux tâches, deux ouvrages à la fois | à régler | l'eau pure avance plus vite |
+| Branche | Nœuds (prix en fragments) | Noyau sans fin, par niveau (prix du premier) |
+|---|---|---|
+| **Le pied** | Tu gardes 2 reliques en renaissant (4) ; Tu mènes 2 fouilles à la fois, chacune dans son lieu (8) ; Tu gardes 3 reliques en renaissant (12) | — |
+| **Les reliques** | Deux reliques d’un même lieu, tenues ensemble, font produire toute la mare ×1,5 (35) ; Tu gardes 4 reliques en renaissant (90) ; Une relique gardée peut s’éveiller 3 fois au lieu de 2 (200) ; Tu gardes 5 reliques en renaissant (600) ; Trois reliques d’un même lieu, tenues ensemble, font encore produire toute la mare ×1,5 (150) ; Tu peux fondre 3 reliques dans une même relique au lieu de 2, si tu sais fondre (180) ; Chaque éveil ajoute 75 % de sa force à une relique, au lieu de 50 % (350) | +2 % de mana par relique tenue (30) |
+| **La fouille** | Une cavité déjà fouillée se reprend seule dès que tu paies ses travaux, dans un lieu qui donne au plus 15 % de ton mana (25) ; Un lieu fouillé donne encore 50 % de son mana (70) ; Tu mènes 3 fouilles à la fois, chacune dans son lieu (190) ; Un lieu fouillé donne encore tout son mana (480) ; Les travaux des cavités coûtent 25 % de moins (40) ; Chaque cavité déjà fouillée commence la vie avec un rang de travaux de plus (110) ; Refouiller une cavité connue demande 25 % de travail en moins (160) | fouilles 10 % plus rapides (20) |
+| **La mare** | Une tribu accueillie arrive au niveau 10 (15) ; Une tribu accueillie arrive au niveau 25 (60) ; Une tribu accueillie arrive au niveau 50 (240) ; Accueillir une tribu coûte 25 % de moins (45) ; Faire grandir une tribu coûte 10 % de moins (120) ; Une tribu au stade III produit ×4 au lieu de ×3 (220) | toute la mare donne ×1,25 mana (25) |
+| **Les voyages** | Les expéditions durent 15 % de moins (20) ; Une expédition qui rapporte du savoir en rapporte 1 de plus (50) ; Les expéditions durent 30 % de moins (140) ; Une expédition qui rapporte du savoir en rapporte 2 de plus (260) ; Une expédition rapporte aussi des fragments : 1 depuis la Noue, 6 depuis la Saumure (40) ; Une expédition rapporte aussi des fragments : 2 depuis la Noue, 12 depuis la Saumure (200) | expéditions 5 % plus rapides (30) |
+| **L’œuf** | Une relique brisée donne 50 % de fragments en plus (30) ; La première fois que tu brises une relique, elle donne ×5 fragments au lieu de ×3 (45) ; Une relique brisée donne 150 % de fragments en plus (220) ; +100 % de Souffle à chaque renaissance (100) | +50 % de Souffle à chaque renaissance (25) ; +10 % de fragments par relique brisée (50) |
+| **Le royaume** | Les ouvrages du royaume demandent 25 % de moins (150) ; Les peuples qui veillent comptent 50 % de plus (200) ; Les peuples qui bâtissent travaillent 50 % de plus (250) ; Les peuples qui captent donnent 25 % de plus (300) ; Les peuples qui purifient donnent 25 % de plus (400) | tous les peuples travaillent 5 % de plus (150) |
 
-La branche Royaume n'a pas été essayée. Les quatre autres coûtent 1 719 fragments sans les cœurs.
-
-| Ce que le joueur nourrit d'abord | Au fond | Nœuds finis, sur 13 | Niveaux de cœurs |
-|---|---|---|---|
-| Le moins cher | 30,1 h | 7 | 17 |
-| Les branches | 29,1 h | 10 | 0 |
-| Les cœurs | 38,8 h | 5 | 15 |
-
-À régler avant de livrer : la descente s'allonge de 4 à 14 h (24,7 h aujourd'hui) et l'entrée dans la Fosse recule à 18-19 h.
-
-Le simulateur a dû apprendre à attendre une fouille après une vie sans aucun gain : sans cela il recommençait la même vie sans fin.
+Prix et valeurs [P] : `Noyau/Donnees/RegistreDuCorail.cs` fait foi. Mesures : Finding 35.
 
 ## 6. Segment III — Relier
 

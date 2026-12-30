@@ -401,6 +401,7 @@ namespace IdlePond.Jeu
                 ["eveils"] = Table(b.Eveils, v => new JValue(v)),
                 ["fondues"] = Table(b.Fondues, v => new JValue(v)),
                 ["corail"] = Textes(b.Corail),
+                ["noyaux"] = Table(b.Noyaux ?? new Dictionary<string, int>(), v => new JValue(v)),
                 ["savoir"] = b.Savoir,
                 ["savoirs"] = Textes(b.Savoirs),
                 ["lieuxVisites"] = Textes(b.LieuxVisites),
@@ -460,19 +461,21 @@ namespace IdlePond.Jeu
             var reliques = Reliques.Toutes.Concat(Reliques.DeVoyage).Select(r => r.Id).ToList();
             var lieux = Assises.Toutes.Select(a => a.Id).ToList();
             var glace = (string)(o["dansLaGlace"] as JValue);
+            var corail = BouclePermanente.VIDE with { Corail = DansLeRegistre(o["corail"], RegistreDuCorail.Finis.Select(n => n.Id)) };
+            var noyaux = LireTable(o["noyaux"], RegistreDuCorail.Noyaux.Select(n => n.Id), v => Entier(v, 0), v => v > 0);
             return new BouclePermanente(
                 LireTable(o["creuxDeDecouverte"], cavites, v => Math.Min(Entier(v, 0), Constantes.NOMBRE_DE_PALIERS), v => v > 0),
                 LireTable(o["avancees"], cavites, v => Nombre(v, 0), v => v > 0),
                 Math.Max(0, Entier(o["fragments"], 0)),
                 ListeDeTextes(o["brisees"], new string[0]).Where(reliques.Contains).Distinct().ToArray(),
-                LireTable(o["eveils"], reliques, v => Math.Min(Entier(v, 0), Constantes.EVEILS_AU_PLUS), v => v > 0),
-                LireTable(o["fondues"], reliques, v => Math.Min(Entier(v, 0), Constantes.FONTES_AU_PLUS), v => v > 0),
-                DansLeRegistre(o["corail"], RegistreDuCorail.Tous.Select(n => n.Id)),
+                LireTable(o["eveils"], reliques, v => Math.Min(Entier(v, 0), CorailNourri.EveilsAuPlus(corail)), v => v > 0),
+                LireTable(o["fondues"], reliques, v => Math.Min(Entier(v, 0), CorailNourri.FontesAuPlus(corail)), v => v > 0),
+                corail.Corail,
                 Math.Max(0, Entier(o["savoir"], 0)),
                 DansLeRegistre(o["savoirs"], RegistreDesSavoirs.Tous.Select(s => s.Id)),
                 DansLeRegistre(o["lieuxVisites"], lieux), DansLeRegistre(o["exploitsPayes"], lieux),
                 reliques.Contains(glace) ? glace : null, LireLeRoyaume(o["royaume"]), LireLEauBasse(o["eauBasse"]),
-                LireLesEaux(o["eaux"], reliques));
+                LireLesEaux(o["eaux"], reliques), noyaux.Count > 0 ? noyaux : null);
         }
 
         /// Null quand aucune expédition n'est en route. Le rendement et la base ne s'écrivent que

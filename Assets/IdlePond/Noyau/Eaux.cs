@@ -150,9 +150,8 @@ namespace IdlePond.Noyau
             return etat with { Cycle = etat.Cycle with { Reliques = Sans(etat.Cycle.Reliques, relique) } };
         }
 
-        /// Une relique brisée donne plus de fragments, arrondi au-dessus.
-        public static int AvecLEauRouge(EtatJeu etat, int fragments) =>
-            Accueillie(etat, ROUGE) ? (int)Math.Ceiling(fragments * Constantes.FRAGMENTS_DE_L_EAU_ROUGE - 1e-9) : fragments;
+        /// Une relique brisée donne plus de fragments.
+        public static double AvecLEauRouge(EtatJeu etat, double fragments) => Accueillie(etat, ROUGE) ? fragments * Constantes.FRAGMENTS_DE_L_EAU_ROUGE : fragments;
 
         /* ─── L'eau close : se rappeler ──────────────────────────────────────── */
 

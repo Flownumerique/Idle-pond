@@ -908,6 +908,15 @@ namespace IdlePond.Noyau
         public const double FORCE_D_UNE_PAIRE = 1.5;
         public const int FRAGMENTS_D_UN_EXPLOIT = 4;
 
+        /* Le corail refait (2026-12-30). [P] : réglé au simulateur, jamais encore joué. Les nœuds portent leurs valeurs. */
+
+        /// Chaque niveau d'un noyau coûte tant de fois le précédent.
+        public const double RATIO_D_UN_NOYAU = 1.3;
+        /// Une relique vaut tant de fois plus de fragments par lieu plus bas.
+        public const double FRAGMENTS_PAR_LIEU = 1.6;
+        /// Trois reliques tenues d'un même lieu, en plus de la paire.
+        public const double FORCE_D_UN_TRIO = 1.5;
+
         /* Dépenser le savoir (2026-12-29). [P] : prix et forces réglés au simulateur, jamais encore joués. */
 
         /// Évoluer au stade III : ce que gagne la tribu. Au stade IV : ce que gagne toute la mare.

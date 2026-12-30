@@ -48,7 +48,8 @@ namespace IdlePond.Noyau
         {
             Acquis(etat).CreuxDeDecouverte.TryGetValue(c.Id, out var creux);
             return Economie.CoutBaseDuPalier(Math.Max(1, Math.Min(creux, Constantes.NOMBRE_DE_PALIERS - 1)))
-                .Mul(Constantes.PART_DU_CREUX_POUR_LES_TRAVAUX).Mul(Decimal.Pow(Constantes.RATIO_DES_TRAVAUX, Rangs(etat, c)));
+                .Mul(Constantes.PART_DU_CREUX_POUR_LES_TRAVAUX).Mul(Decimal.Pow(Constantes.RATIO_DES_TRAVAUX, Rangs(etat, c)))
+                .Fois(1 - CorailNourri.Somme(etat, EffetDeCorail.TravauxMoinsChers));
         }
 
         public static bool AFouiller(EtatJeu etat, CaviteAFouiller c) =>
@@ -69,7 +70,8 @@ namespace IdlePond.Noyau
         /* ─── La fouille ─────────────────────────────────────────────────────── */
 
         /// Ce que demande la fouille, première ou reprise.
-        public static double Travail(EtatJeu etat, CaviteAFouiller c) => Connue(etat, c) ? c.Travail / Constantes.VITESSE_DE_REPRISE : c.Travail;
+        public static double Travail(EtatJeu etat, CaviteAFouiller c) => Connue(etat, c)
+            ? c.Travail / Constantes.VITESSE_DE_REPRISE * (1 - CorailNourri.Somme(etat, EffetDeCorail.ReprisesPlusCourtes)) : c.Travail;
 
         /// Ce qui est déjà fait. La première fouille passe les vies ; une reprise appartient à la sienne.
         public static double Avancee(EtatJeu etat, CaviteAFouiller c)
@@ -86,7 +88,7 @@ namespace IdlePond.Noyau
             double rangs = Rangs(etat, c);
             if (c.Lieu == "noue" && Joue(etat, RegleDeRelique.TravauxDuGourPourLaNoue))
                 rangs += RegistreDesFouilles.DuLieu("gour").Sum(g => Rangs(etat, g));
-            return rangs * Constantes.FOUILLE_PAR_RANG * (uneSeuleTribu ? Constantes.VITESSE_D_UNE_SEULE_TRIBU : 1);
+            return rangs * Constantes.FOUILLE_PAR_RANG * (1 + CorailNourri.Somme(etat, EffetDeCorail.VitesseDeFouille)) * (uneSeuleTribu ? Constantes.VITESSE_D_UNE_SEULE_TRIBU : 1);
         }
 
         /// Les secondes qui restent, à la vitesse d'aujourd'hui ; infini sans travaux.
@@ -99,10 +101,10 @@ namespace IdlePond.Noyau
         public static double SecondesRestantes(EtatJeu etat, EtatFouille f) => SecondesRestantes(etat, RegistreDesFouilles.ParId(f.Cavite), f.Tribu != null);
 
         /// Combien de fouilles le joueur mène à la fois. Les reprises qui partent seules n'en prennent pas.
-        public static int FouillesPermises(EtatJeu etat) => Nourri(etat, EffetDeCorail.DeuxFouilles) ? 2 : 1;
+        public static int FouillesPermises(EtatJeu etat) => 1 + (int)CorailNourri.Somme(etat, EffetDeCorail.FouilleDePlus);
 
         static bool SeCompte(EtatJeu etat, CaviteAFouiller c) =>
-            !(Connue(etat, c) && !Tenue(etat, c) && Nourri(etat, EffetDeCorail.ReprisesSeules));
+            !(Connue(etat, c) && !Tenue(etat, c) && CorailNourri.Porte(etat, EffetDeCorail.ReprisesSeules));
 
         public static int FouillesMenees(EtatJeu etat) => DeLaVie(etat).Fouilles.Count(f => SeCompte(etat, RegistreDesFouilles.ParId(f.Cavite)));
 
@@ -225,7 +227,7 @@ namespace IdlePond.Noyau
                 var acquis = Acquis(etat);
                 etat = Avec(etat, acquis with { CreuxDeDecouverte = Pose(acquis.CreuxDeDecouverte, c.Id, etat.Cycle.PaliersOuverts) });
             }
-            if (Nourri(etat, EffetDeCorail.ReprisesSeules))
+            if (CorailNourri.Porte(etat, EffetDeCorail.ReprisesSeules))
                 foreach (var c in RegistreDesFouilles.Toutes)
                     if (Connue(etat, c) && !Tenue(etat, c) && !DeLaVie(etat).Retenues.Contains(c.Id)
                         && Raison(etat, c) == Refus.Aucun && PartDuLieu(etat, c.Lieu) <= Constantes.PART_POUR_REPRENDRE_SEUL)
@@ -254,7 +256,7 @@ namespace IdlePond.Noyau
             var fouille = DuLieu(etat, espece.Assise);
             if (fouille == null) return 1;
             if (fouille.Tribu != null) return fouille.Tribu == espece.Id ? 0 : 1;
-            return Nourri(etat, EffetDeCorail.MoitieDeLEau) ? 0.5 : 0;
+            return CorailNourri.Somme(etat, EffetDeCorail.ManaPendantLaFouille);
         }
 
         /// La part du mana que donne ce lieu quand rien ne le fouille : ce que coûte de le fouiller.

@@ -4,56 +4,56 @@
     "prng": {
       "graine": 1
     },
-    "tempsJeuSecondes": "49620",
+    "tempsJeuSecondes": "56040",
     "limiteDeContenu": 62,
     "cycle": {
-      "manaCourant": "9.709485712415e16",
+      "manaCourant": "5.407491592125e16",
       "paliersOuverts": 30,
       "especes": {
         "vairon": {
           "debloquee": true,
-          "niveau": 262
+          "niveau": 253
         },
         "loche": {
           "debloquee": true,
-          "niveau": 262
+          "niveau": 250
         },
         "epinoche": {
           "debloquee": true,
-          "niveau": 262
+          "niveau": 248
         },
         "chabot": {
           "debloquee": true,
-          "niveau": 261
+          "niveau": 247
         },
         "lamproie": {
           "debloquee": true,
-          "niveau": 261
+          "niveau": 247
         },
         "ombre": {
           "debloquee": true,
-          "niveau": 259
+          "niveau": 247
         },
         "neonelle": {
           "debloquee": true,
-          "niveau": 258
+          "niveau": 247
         },
         "archer": {
           "debloquee": true,
-          "niveau": 255
+          "niveau": 246
         },
         "hachette": {
           "debloquee": true,
-          "niveau": 256
+          "niveau": 245
         },
         "torpillon": {
           "debloquee": true,
-          "niveau": 251
+          "niveau": 237
         }
       },
-      "productionPicParSeconde": "2.7556486716246e18",
-      "dureeSecondes": "2700",
-      "acquisDeSejour": "18.305753912286175",
+      "productionPicParSeconde": "2.48298935650768e18",
+      "dureeSecondes": "3180",
+      "acquisDeSejour": "21.086289244716845",
       "niveauDuHeros": 29,
       "bonus": {
         "noue-vase": 5,
@@ -66,37 +66,32 @@
       },
       "creuxDemandes": 0,
       "expedition": {
-        "espece": "vairon",
-        "lieu": "noue",
-        "secondesRestantes": "600",
-        "manaPromis": "5.213030062651779e18",
+        "espece": "epinoche",
+        "lieu": "gour",
+        "secondesRestantes": "750",
+        "manaPromis": "1.2675039428597341e19",
         "rendementPourcent": 99,
-        "base": "5.265686931971493e18",
+        "base": "1.2803070129896303e19",
         "but": "Apprendre",
-        "vie": 13
+        "vie": 14
       },
       "reliques": [
         "relique-noue-exploit",
         "relique-gour-1",
         "relique-noue-1",
-        "relique-aven-exploit",
-        "relique-aven-1",
         "relique-noue-2",
         "relique-gour-2",
-        "relique-aven-2"
+        "relique-aven-1",
+        "relique-aven-exploit",
+        "relique-gour-exploit"
       ],
-      "productionDeDepart": "2.88592479703125e4",
-      "dureeAuDernierCreux": "2700",
+      "productionDeDepart": "4.69832891414063e4",
+      "dureeAuDernierCreux": "3180",
       "boucle": {
-        "fouilles": [
-          {
-            "cavite": "cavite-gour-3"
-          }
-        ],
+        "fouilles": [],
         "travaux": {
           "cavite-aven-1": 5,
-          "cavite-aven-2": 3,
-          "cavite-aven-3": 1,
+          "cavite-aven-3": 5,
           "cavite-gour-1": 1,
           "cavite-gour-2": 5,
           "cavite-gour-3": 5,
@@ -104,45 +99,42 @@
           "cavite-noue-2": 5,
           "cavite-noue-3": 1
         },
-        "reprises": {
-          "cavite-gour-3": "810000"
-        },
+        "reprises": {},
         "recreusees": [],
-        "retenues": [],
-        "elan": true
+        "retenues": []
       }
     },
     "permanent": {
       "densites": [
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
-        "29",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "27",
+        "0",
+        "0",
         "0",
         "0",
         "0",
@@ -177,8 +169,8 @@
         "0",
         "0"
       ],
-      "souffle": "1.37621607e8",
-      "contenanceMana": "6.609764467459961e21",
+      "souffle": "1.3418301e7",
+      "contenanceMana": "1.9667959830221537e23",
       "couches": [
         "noue",
         "gour",
@@ -186,12 +178,12 @@
       ],
       "profondeurMaxAtteinte": 30,
       "compteursTechnique": {
-        "creusement": "1.5461483746153018E+20",
-        "amelioration": "3.980650563265427E+21",
-        "recrutement": "105",
+        "creusement": "1.0897924471865949E+20",
+        "amelioration": "4.259199069964981E+20",
+        "recrutement": "104",
         "entretien": "0",
         "construction": "0",
-        "renaissance": "13"
+        "renaissance": "14"
       },
       "noeudsTechnique": [
         "creusement-etaiement",
@@ -443,35 +435,35 @@
           "registre": "directives"
         },
         "seuil-hachette-10": {
-          "obtenuAuCycle": 9,
+          "obtenuAuCycle": 10,
           "registre": "directives"
         },
         "seuil-hachette-25": {
-          "obtenuAuCycle": 9,
+          "obtenuAuCycle": 10,
           "registre": "directives"
         },
         "seuil-hachette-50": {
-          "obtenuAuCycle": 9,
+          "obtenuAuCycle": 10,
           "registre": "directives"
         },
         "seuil-hachette-100": {
-          "obtenuAuCycle": 9,
+          "obtenuAuCycle": 10,
           "registre": "directives"
         },
         "seuil-torpillon-10": {
-          "obtenuAuCycle": 11,
+          "obtenuAuCycle": 14,
           "registre": "directives"
         },
         "seuil-torpillon-25": {
-          "obtenuAuCycle": 11,
+          "obtenuAuCycle": 14,
           "registre": "directives"
         },
         "seuil-torpillon-50": {
-          "obtenuAuCycle": 11,
+          "obtenuAuCycle": 14,
           "registre": "directives"
         },
         "seuil-torpillon-100": {
-          "obtenuAuCycle": 11,
+          "obtenuAuCycle": 14,
           "registre": "directives"
         },
         "franchissement-premiere-eclosion": {
@@ -499,7 +491,7 @@
           "registre": "directives"
         }
       },
-      "nombreDeRenaissances": 13,
+      "nombreDeRenaissances": 14,
       "especesAyantAtteintCent": [
         "vairon",
         "loche",
@@ -512,31 +504,31 @@
         "hachette",
         "torpillon"
       ],
-      "manaAmbiant": "3.11919722129179e17",
+      "manaAmbiant": "6.93740517488223e16",
       "heuresHorsLigneCreditees": "0",
       "ameliorations": {
-        "amelioration-globale": 14,
-        "amelioration-vairon": 14,
-        "amelioration-loche": 14,
-        "amelioration-epinoche": 14,
-        "amelioration-chabot": 14,
-        "amelioration-lamproie": 14,
-        "amelioration-ombre": 14,
-        "amelioration-neonelle": 14,
+        "amelioration-globale": 13,
+        "amelioration-vairon": 13,
+        "amelioration-loche": 13,
+        "amelioration-epinoche": 13,
+        "amelioration-chabot": 13,
+        "amelioration-lamproie": 13,
+        "amelioration-ombre": 13,
+        "amelioration-neonelle": 13,
         "amelioration-archer": 13,
         "amelioration-hachette": 13,
         "amelioration-torpillon": 13,
         "amelioration-givrin": 13,
-        "amelioration-aveugle": 13,
-        "amelioration-silure": 13,
-        "amelioration-esturgeon": 13,
-        "amelioration-cyprin": 13,
-        "amelioration-salamandre": 13,
-        "amelioration-dormeur": 13,
-        "amelioration-bichir": 13,
-        "amelioration-myxine": 13,
-        "amelioration-chimere": 13,
-        "amelioration-coelacanthe": 13
+        "amelioration-aveugle": 12,
+        "amelioration-silure": 12,
+        "amelioration-esturgeon": 12,
+        "amelioration-cyprin": 12,
+        "amelioration-salamandre": 12,
+        "amelioration-dormeur": 12,
+        "amelioration-bichir": 12,
+        "amelioration-myxine": 12,
+        "amelioration-chimere": 12,
+        "amelioration-coelacanthe": 12
       },
       "reliquesTrouvees": [
         "relique-noue-1",
@@ -546,8 +538,7 @@
         "relique-gour-2",
         "relique-noue-exploit",
         "relique-gour-exploit",
-        "relique-aven-exploit",
-        "relique-aven-2"
+        "relique-aven-exploit"
       ],
       "chapitres": {
         "chapitre-la-premiere-heure": {
@@ -612,7 +603,7 @@
       "boucle": {
         "creuxDeDecouverte": {
           "cavite-aven-1": 19,
-          "cavite-aven-2": 28,
+          "cavite-aven-2": 29,
           "cavite-aven-3": 19,
           "cavite-gour-1": 18,
           "cavite-gour-2": 18,
@@ -622,16 +613,14 @@
           "cavite-noue-3": 20
         },
         "avancees": {},
-        "fragments": 22,
+        "fragments": 18,
         "brisees": [
           "relique-noue-2",
           "relique-aven-1",
           "relique-gour-2",
-          "relique-gour-exploit",
-          "relique-aven-exploit"
+          "relique-gour-exploit"
         ],
         "eveils": {
-          "relique-aven-exploit": 1,
           "relique-gour-1": 2,
           "relique-noue-1": 2,
           "relique-noue-exploit": 2
@@ -641,10 +630,12 @@
           "corail-garder-deux",
           "corail-deux-fouilles",
           "corail-garder-trois",
-          "corail-reprises-seules",
-          "corail-moitie-de-l-eau",
-          "corail-garder-quatre"
+          "corail-arrivee-10",
+          "corail-reprises-seules"
         ],
+        "noyaux": {
+          "corail-noyau-fouille": 1
+        },
         "savoir": 0,
         "savoirs": [],
         "lieuxVisites": [],
@@ -689,29 +680,29 @@
           "index": 4,
           "dureeEcouleeSecondes": "2700",
           "paliersOuverts": 18,
-          "productionPicParSeconde": "6.58460990508114e10",
-          "souffleGagne": "2.56604e5"
+          "productionPicParSeconde": "1.14283809892842e11",
+          "souffleGagne": "3.38058e5"
         },
         {
           "index": 5,
-          "dureeEcouleeSecondes": "5340",
+          "dureeEcouleeSecondes": "5160",
           "paliersOuverts": 20,
-          "productionPicParSeconde": "1.09871161311496e12",
-          "souffleGagne": "1.048194e6"
+          "productionPicParSeconde": "1.94664768018102e12",
+          "souffleGagne": "1.395223e6"
         },
         {
           "index": 6,
-          "dureeEcouleeSecondes": "4140",
+          "dureeEcouleeSecondes": "3720",
           "paliersOuverts": 21,
-          "productionPicParSeconde": "1.29521389283186e13",
-          "souffleGagne": "3.598901e6"
+          "productionPicParSeconde": "1.29455062290448e13",
+          "souffleGagne": "3.597979e6"
         },
         {
           "index": 7,
           "dureeEcouleeSecondes": "3660",
           "paliersOuverts": 23,
           "productionPicParSeconde": "1.84720628176143e14",
-          "souffleGagne": "1.3591187e7"
+          "souffleGagne": "1.3591185e7"
         },
         {
           "index": 8,
@@ -723,33 +714,40 @@
         {
           "index": 9,
           "dureeEcouleeSecondes": "2700",
-          "paliersOuverts": 27,
-          "productionPicParSeconde": "4.60643860745632e16",
-          "souffleGagne": "2.14626099e8"
+          "paliersOuverts": 16,
+          "productionPicParSeconde": "1.2096858676456e10",
+          "souffleGagne": "1.09874e5"
         },
         {
           "index": 10,
-          "dureeEcouleeSecondes": "3480",
+          "dureeEcouleeSecondes": "6420",
           "paliersOuverts": 27,
-          "productionPicParSeconde": "8.27929574141815e16",
-          "souffleGagne": "2.87737583e8"
+          "productionPicParSeconde": "4.60928053847392e16",
+          "souffleGagne": "2.14692212e8"
         },
         {
           "index": 11,
-          "dureeEcouleeSecondes": "3960",
-          "paliersOuverts": 29,
-          "productionPicParSeconde": "8.58884124841279e17",
-          "souffleGagne": "9.26759927e8"
+          "dureeEcouleeSecondes": "2700",
+          "paliersOuverts": 17,
+          "productionPicParSeconde": "2.68123542998725e10",
+          "souffleGagne": "1.63604e5"
         },
         {
           "index": 12,
-          "dureeEcouleeSecondes": "4140",
-          "paliersOuverts": 29,
-          "productionPicParSeconde": "2.68311378336277e18",
-          "souffleGagne": "1.638021192e9"
+          "dureeEcouleeSecondes": "5820",
+          "paliersOuverts": 27,
+          "productionPicParSeconde": "1.50357495840985e17",
+          "souffleGagne": "3.87759411e8"
+        },
+        {
+          "index": 13,
+          "dureeEcouleeSecondes": "3180",
+          "paliersOuverts": 27,
+          "productionPicParSeconde": "8.58306343066224e16",
+          "souffleGagne": "2.92968483e8"
         }
       ],
-      "secondesDepuisDernierSucces": "49620",
+      "secondesDepuisDernierSucces": "56040",
       "intervallesEntreSucces": []
     }
   },

@@ -46,24 +46,4 @@ namespace IdlePond.Noyau.Donnees
         /// Le savoir que demande une expédition vers ce lieu ; null si elle n'en demande pas.
         public static Savoir QuiMene(string lieu) => Tous.FirstOrDefault(s => s.MeneVers == lieu);
     }
-
-    /// <summary>
-    /// Le corail nourri aux reliques brisées (étape 2, 2026-12-27) : sept nœuds, payés en fragments, dans
-    /// l'ordre. Chacun ouvre une possibilité ou retire une corvée. Identifiants figés.
-    /// </summary>
-    public static class RegistreDuCorail
-    {
-        public static readonly IReadOnlyList<NoeudDeCorail> Tous = new[]
-        {
-            new NoeudDeCorail("corail-garder-deux", 4, EffetDeCorail.UneGardeDePlus),
-            new NoeudDeCorail("corail-deux-fouilles", 6, EffetDeCorail.DeuxFouilles),
-            new NoeudDeCorail("corail-garder-trois", 9, EffetDeCorail.UneGardeDePlus),
-            new NoeudDeCorail("corail-reprises-seules", 12, EffetDeCorail.ReprisesSeules),
-            new NoeudDeCorail("corail-moitie-de-l-eau", 16, EffetDeCorail.MoitieDeLEau),
-            new NoeudDeCorail("corail-garder-quatre", 22, EffetDeCorail.UneGardeDePlus),
-            new NoeudDeCorail("corail-paires", 30, EffetDeCorail.Paires),
-        };
-
-        public static NoeudDeCorail ParId(string id) => Tous.FirstOrDefault(n => n.Id == id);
-    }
 }
